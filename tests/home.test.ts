@@ -5,7 +5,7 @@
 import crypto from "node:crypto";
 import { DbConnection } from "../web/src/module_bindings/index.ts";
 import { VIEWS, TABLES } from "../shared/views.ts";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import {
   Home,
   HOUSEHOLD_CHANGES,
@@ -1018,7 +1018,10 @@ check(
   back.digest === m.digest && back.view("my_recipe_index").length === 5000,
 );
 const queued = [
-  ...readFileSync(new URL("../web/src/store.ts", import.meta.url), "utf8").matchAll(/\b(?:queue|put)\(\s*"(\w+)"/g),
+  ...readdirSync(new URL("../web/src/store/", import.meta.url))
+    .map(f => readFileSync(new URL(`../web/src/store/${f}`, import.meta.url), "utf8"))
+    .join("\n")
+    .matchAll(/\b(?:queue|put)\(\s*"(\w+)"/g),
 ].map(m => m[1]!);
 check(
   `all ${new Set(queued).size} kinds of change the app makes are known here`,

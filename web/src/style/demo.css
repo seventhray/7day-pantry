@@ -1,0 +1,17 @@
+/* The demo household (demo-apart.ts). */
+.demo-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: max(0.85rem, 11px);
+}
+.demo-bar a {
+  color: var(--accent);
+  font-weight: 600;
+  padding: calc(var(--u) * 8);
+  margin: calc(var(--u) * -8);
+}

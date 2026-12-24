@@ -1,0 +1,353 @@
+/* Export, the recipe box and the Meals tab. */
+.kinds {
+  display: grid;
+  gap: calc(var(--u) * 8);
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 16);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.kind {
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kind.on {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.kind .muted {
+  font-size: max(0.85rem, 11px);
+}
+.kind:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Recipes and Meals tabs */
+.page {
+  padding-top: calc(var(--u) * 8);
+}
+/* The recipe box: its buttons, search and list stand apart. */
+.page > .inline + *,
+.page > .recipe-find + *,
+.page > p + .recipe-find,
+.page > p + .recipes {
+  margin-top: calc(var(--u) * 10);
+}
+.page > .inline {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.recipe-find {
+  display: flex;
+  gap: calc(var(--u) * 8);
+}
+.recipe-find input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.recipe-find select {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 56%;
+  field-sizing: content;
+  text-overflow: ellipsis;
+}
+[data-fit="tight"] .recipe-find {
+  flex-wrap: wrap;
+}
+[data-fit="tight"] .recipe-find > * {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+.page-title {
+  font-family: var(--serif);
+  font-size: calc(0.8rem + 13.6px);
+  line-height: 1.2;
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 12);
+}
+.page .back {
+  margin: 0 0 calc(var(--u) * 4);
+}
+.meals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 12);
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  margin-bottom: calc(var(--u) * 8);
+}
+.week-nav b {
+  min-width: 9em;
+  text-align: center;
+}
+.week-nav .go-to {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  min-height: calc(var(--u) * 40);
+  color: var(--ink);
+  white-space: normal;
+}
+.week-nav .go-to b {
+  min-width: 0;
+}
+.flip {
+  transform: scaleX(-1);
+}
+/* A month to pick a day from. Six rows of room always, so the arrows stay in their place from month to month. */
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: calc(var(--u) * 46);
+  gap: calc(var(--u) * 2);
+  min-height: calc(var(--u) * 312);
+  align-content: start;
+}
+.month > span {
+  text-align: center;
+  overflow: hidden;
+  font-size: min(max(0.85rem, 11px), 5vw);
+} /* seven fit across at any text size */
+.month-day {
+  position: relative;
+  font-size: min(1rem, 8.5vw);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.month-day.past {
+  color: var(--muted);
+}
+.month-day.shown {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.month-day.today {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.month-day.has::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 6);
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  margin-left: calc(var(--u) * -3);
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* What a recipe is opened for, and the days it can be planned on: large enough for a thumb, with room between. */
+.recipe-do {
+  gap: calc(var(--u) * 10);
+  margin-bottom: calc(var(--u) * 12);
+}
+.recipe-do .chip {
+  flex: 1 1 auto;
+  max-width: 100%;
+  white-space: normal;
+  min-height: calc(var(--u) * 46);
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.recipe-do .chip.on {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.plan-days {
+  gap: calc(var(--u) * 10);
+  margin-bottom: calc(var(--u) * 16);
+}
+.plan-days .chip {
+  min-height: calc(var(--u) * 42);
+  padding: 0 calc(var(--u) * 12);
+}
+.week {
+  touch-action: pan-y;
+}
+.days {
+  display: grid;
+  gap: calc(var(--u) * 10);
+}
+.day {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius, 12px);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+}
+.day.today {
+  box-shadow: inset 3px 0 0 var(--focus);
+}
+.today-tag {
+  color: var(--focus-ink);
+  font-size: max(0.85rem, 11px);
+}
+.day.past h3,
+.day.past .meal-name {
+  color: var(--muted);
+} /* not faded: faded text is too faint to read */
+.day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+}
+.day-head h3 {
+  margin: calc(var(--u) * 4) 0;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--u) * 6);
+}
+.day:not(.past) .day-head h3 {
+  color: var(--ink);
+}
+.day-head h3 .muted {
+  font-weight: 400;
+  font-size: max(0.85rem, 11px);
+}
+.day-meals {
+  display: grid;
+}
+.meal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  min-height: calc(var(--u) * 44);
+  border-top: 1px solid var(--line);
+}
+.meal-name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-align: left;
+}
+.meal-name.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+}
+.meal-add {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 4);
+}
+.meal-add .hits {
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+.meal-add .hits button {
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.week-shop {
+  width: 100%;
+  margin-top: calc(var(--u) * 14);
+}
+.week-recipe h3 {
+  margin: calc(var(--u) * 14) 0 calc(var(--u) * 4);
+}
+.ingredients.reading {
+  display: block;
+  text-align: left;
+  padding-left: 1.2em;
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * 8);
+}
+.ingredients.reading li {
+  padding: calc(var(--u) * 4) 0;
+  line-height: 1.4;
+}
+.ingredients.reading li.ing-head {
+  list-style: none;
+  margin-left: -1.2em;
+}
+.steps-list .step {
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  line-height: 1.5;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.steps-list .step.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Ingredients matched to the household's items, scaling, what goes on the list */
+.item-tag {
+  margin-left: calc(var(--u) * 8);
+  padding: 1px calc(var(--u) * 7);
+  border-radius: 999px;
+  font-size: max(0.72rem, 11px);
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-family:
+    Inter Variable,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+.ing-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  flex-wrap: wrap;
+}
+.stepper.scale {
+  gap: calc(var(--u) * 8);
+}
+.stepper.scale span {
+  flex: none;
+}
+.stepper.scale button {
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+}
+.stepper.scale b {
+  min-width: 3ch;
+}
+.goes-on {
+  margin: calc(var(--u) * 12) 0;
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.goes-on h3 {
+  margin: 0 0 calc(var(--u) * 6);
+  font-size: max(0.9rem, 11px);
+}
+.goes-on li {
+  padding: 3px 0;
+}
+.need-title {
+  font-weight: 600;
+  margin: calc(var(--u) * 4) 0 0;
+}

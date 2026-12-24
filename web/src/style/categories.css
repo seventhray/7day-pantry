@@ -1,0 +1,28 @@
+/* Recipe categories. */
+.page > .recipe-cats,
+.page > .recipe-cats + * {
+  margin-top: calc(var(--u) * 10);
+}
+.cat-pick {
+  display: grid;
+  gap: calc(var(--u) * 6);
+}
+.cat-list .listrow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+}
+.cat-list .listrow input,
+.cat-list .grow {
+  flex: 1;
+  min-width: 0;
+}
+.cat-list .muted {
+  white-space: nowrap;
+  font-size: max(0.85rem, 11px);
+  min-width: 5.6em;
+  text-align: right;
+}
+.cat-list button:disabled {
+  opacity: 0.4;
+}

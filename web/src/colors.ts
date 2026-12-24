@@ -340,7 +340,7 @@ export function shades(theme: ColorTheme, bright: Brightness, accent: Accent): S
   };
   const behind = [greys.bg, greys.surface, greys["bg-2"]],
     text = (hex: string) => readable(hex, behind, dark);
-  // The accent is also text on its own faint tint (style.css, --accent-soft), so it reads there too.
+  // The accent is also text on its own faint tint (style/theme.css, --accent-soft), so it reads there too.
   const wanted = quiet && !accent.quiet ? hexFrom({ ...lch, l: lch.l - (dark ? 0 : 0.03), c: lch.c * 0.75 }) : picked;
   const w = lchOf(wanted);
   let a = readable(faded && quiet ? hexFrom({ ...w, c: w.c * 0.5 }) : wanted, [greys.bg, greys.surface], dark);

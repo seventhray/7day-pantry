@@ -53,5 +53,11 @@ carry web/dist web/dist-next
 rm -rf web/dist-before; [ ! -d web/dist ] || mv web/dist web/dist-before
 mv web/dist-next web/dist
 [ -z "$was" ] || echo "$was" > "$HOME/.local/state/shopping-list/before"
+# The gateway writes its reports here, and nowhere else (deploy/shopping-gateway.service).
+state="$HOME/.local/state/shopping-list"; mkdir -p "$state/reports"
+[ ! -f "$state/errors.json" ] || [ -f "$state/reports/errors.json" ] || mv "$state/errors.json" "$state/reports/errors.json"
 systemctl --user restart shopping-gateway
+port="$(sed -n 's/^LIST_PORT=//p' deploy/live.env)"
+for _ in $(seq 40); do up="$(curl -sf -m 2 "http://127.0.0.1:$port/version" || true)"; [ -z "$up" ] || break; sleep 0.5; done
+[ -n "$up" ] || { journalctl --user -u shopping-gateway -n 15 --no-pager >&2; echo "the gateway doesn't answer. Back to the version before: scripts/rollback.sh" >&2; exit 1; }
 echo "deployed $(git log --oneline -1)"

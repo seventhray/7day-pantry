@@ -1,0 +1,249 @@
+/* Receipts, recovery codes and the household. */
+.file-button {
+  position: relative;
+  text-align: center;
+  color: var(--on-accent);
+  display: block;
+}
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.receipt-lines {
+  gap: 0;
+}
+.receipt-line {
+  display: grid;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 7) 0;
+  border-bottom: 1px solid var(--line);
+}
+.receipt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.9em 5em;
+  gap: calc(var(--u) * 6);
+  align-items: center;
+}
+.receipt-row > * {
+  width: 100%;
+  min-width: 0;
+}
+.receipt-row > input,
+.receipt-pick {
+  height: 100%;
+  box-sizing: border-box;
+}
+.receipt-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 6);
+  text-align: left;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: calc(var(--u) * 7) calc(var(--u) * 10);
+  min-height: calc(var(--u) * 40);
+}
+.receipt-pick span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.receipt-pick .ico {
+  flex: none;
+  color: var(--muted);
+}
+/* "12 ct, 17.6 oz" needs more room than "64 oz" */
+:root:not([data-fit="tight"]) .storeopt:has(.offer-pack) .offer {
+  grid-template-columns: 1fr calc(var(--u) * 122) calc(var(--u) * 80) calc(var(--u) * 32);
+}
+.offer-pack {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 4) calc(var(--u) * 6);
+  font-size: max(0.8rem, 11px);
+}
+.recovery-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+}
+.recovery-row > b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recovery-row > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.recovery-row .mono {
+  color: var(--ink-2);
+  font-size: max(0.85rem, 11px);
+  overflow-wrap: anywhere;
+}
+.recovery-row .muted {
+  font-size: max(0.8rem, 11px);
+}
+.ways-out {
+  display: grid;
+  gap: calc(var(--u) * 8);
+  margin-top: calc(var(--u) * 16);
+  padding-top: calc(var(--u) * 14);
+  border-top: 1px solid var(--line);
+}
+.ways-out button {
+  margin: 0;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: calc(var(--u) * 11);
+  font-weight: 600;
+}
+.ways-out button:disabled {
+  opacity: 0.4;
+}
+.ways-out .small-note {
+  margin: calc(var(--u) * -2) 0 calc(var(--u) * 6);
+}
+.pick-do {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(var(--u) * 8);
+}
+.sheet select.whole {
+  width: 100%;
+  max-width: none;
+}
+.pick-do.last {
+  margin-top: calc(var(--u) * 14);
+}
+.pick-do button {
+  min-height: calc(var(--u) * 48);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.also-name {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
+.also-name button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.also-name button::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -10) -8px;
+}
+.receipt-also {
+  padding: calc(var(--u) * 2) 0;
+}
+.receipt-same {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 4) calc(var(--u) * 8);
+  padding: calc(var(--u) * 2) 0;
+}
+.receipt-same .muted {
+  font-size: max(0.8rem, 11px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pick-list .past-name {
+  width: 100%;
+  min-height: calc(var(--u) * 40);
+}
+.receipt-row input {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.receipt-head {
+  font-size: max(0.72rem, 11px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: calc(var(--u) * -8);
+}
+.receipt-head span:not(:first-child) {
+  text-align: right;
+  padding-right: calc(var(--u) * 6);
+}
+.receipt-as {
+  font-size: max(0.8rem, 11px);
+  overflow-wrap: anywhere;
+}
+.receipt-total {
+  display: grid;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+.receipt-total b {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.receipt-total .muted {
+  font-size: max(0.8rem, 11px);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.receipt-total ~ .primary {
+  flex: 0 1 auto;
+  padding-left: calc(var(--u) * 20);
+  padding-right: calc(var(--u) * 20);
+}
+.add-line {
+  align-self: flex-start;
+}
+.sheet > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.sheet > h3 {
+  margin: calc(var(--u) * 12) 0 calc(var(--u) * -2);
+} /* with the gap: 24 above, 10 to what it names */
+.receipt-cta {
+  display: block;
+  margin: calc(var(--u) * 16) auto 0;
+}
+.reorder li {
+  padding: calc(var(--u) * 4) 0;
+  background: var(--bg);
+  transition: transform 0.15s;
+}
+.reorder li.dragging {
+  transition: none;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+.handle {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: calc(var(--u) * 22);
+  padding: calc(var(--u) * 6) calc(var(--u) * 8);
+}
+.reorder .grow {
+  flex: 1;
+}

@@ -1,0 +1,120 @@
+/* Choosing the text size, and what gives way first when it is large. The page after a crash. */
+.text-size {
+  display: grid;
+  gap: calc(var(--u) * 8);
+}
+.text-slide {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+}
+.text-slide input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+  height: 44px;
+}
+.text-slide button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.text-slide button:disabled {
+  opacity: 0.4;
+}
+.text-slide button:first-child {
+  font-size: 14px;
+}
+.text-slide button:last-child {
+  font-size: 22px;
+}
+.text-size .spread {
+  padding: calc(var(--u) * 12) 0 0;
+}
+.text-size .text-note {
+  padding: 0;
+  gap: calc(var(--u) * 10);
+}
+.text-note p {
+  margin: 0;
+  font-size: max(0.8rem, 11px);
+}
+.text-size h3 {
+  margin: 0;
+}
+.text-size .chip:disabled {
+  opacity: 0.4;
+}
+/* The sample is the list's own rows, in a text size and a --u of their own, seen through a window that never changes
+  its height. */
+.text-sample {
+  height: calc(var(--u) * 176);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.text-sample > div {
+  --side: calc(var(--u) * 12);
+}
+/* Its rows fit themselves to the size picked (data-as), whatever the page around them does (data-fit). */
+.text-sample [data-as] .check {
+  gap: calc(var(--u) * 12);
+}
+[data-rows="compact"] .text-sample [data-as] .check,
+.text-sample [data-as="tight"] .check {
+  gap: calc(var(--u) * 10);
+}
+[data-rows="compact"] .text-sample [data-as="usual"] .check .name {
+  flex-wrap: nowrap;
+  gap: calc(var(--u) * 8);
+}
+[data-rows="compact"] .text-sample [data-as="tight"] .check .name {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.text-sample > [data-as="tight"] {
+  --side: 8px;
+}
+[data-rows="compact"] .text-sample {
+  background: var(--bg);
+}
+.text-sample .name {
+  font-size: 1.05em;
+}
+.text-sample .note {
+  font-size: max(0.762em, 11px);
+}
+
+/* Few words fit across the screen (theme.ts counts them): large text, a narrow phone, or both. What sat side by side
+  goes one under the other, and side margins give way to the words. */
+[data-fit="tight"] .list {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+[data-fit="tight"] .sheet {
+  --pad: 12px;
+}
+[data-fit="tight"] .list {
+  --pad: 8px;
+}
+.broke {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 12);
+  align-content: start;
+  padding-top: calc(var(--u) * 40);
+}
+.broke > * {
+  margin: 0;
+}

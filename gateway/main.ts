@@ -129,6 +129,10 @@ server.on("upgrade", connect);
 if (SITE && !IP_HEADER)
   console.warn("LIST_IP_HEADER isn't set, so visitors that come through a proxy have no limits (.env.example).");
 
+// Said here because the live gateway is the first program in a space of its own (deploy/shopping-gateway.service), and
+// Linux ends that one only if it ends itself.
+for (const s of ["SIGTERM", "SIGINT"] as const) process.once(s, () => process.exit(0));
+
 server.listen(PORT, HOST, () =>
   console.log(
     `gateway on http://${HOST}:${PORT} (database ${DB}, server ${STDB.origin}, app ${DIST}${WITHOUT && `, without ${WITHOUT}`})`,

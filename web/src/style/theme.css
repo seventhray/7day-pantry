@@ -1,0 +1,84 @@
+/* Colors, sizes and focus. */
+/* The reader app's interface with the seventhray accents: cool neutral greys, white by day and charcoal
+   at night; Inter for the interface and EB Garamond for titles and item names; bordered cards with 8 to 10 px corners;
+   spaced capitals for section labels. The phone's accent (violet by default) is for actions. Status colors mean one
+   thing each: green for new, done and connected, the logo's pomegranate for here and now (the field in use,
+   today), Cherenkov blue for saving. Text shades keep 4.5:1. theme.ts sets data-mode
+   and data-text on <html>, and the colors themselves for the theme, brightness and accent picked (colors.ts);
+   the ones here are only what shows before it runs. */
+:root {
+  /* Inter and EB Garamond cover Latin (with accents), Greek, Cyrillic and Vietnamese. Any other script (Chinese,
+    Japanese, Korean, Arabic, Hebrew, Hindi, Thai) and emoji fall through to the phone's own fonts, named here so each
+    platform picks its best match in the same style (broader character support). */
+  --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ui:
+    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC",
+    "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", "PingFang SC", "Hiragino Sans",
+    "Microsoft YaHei", sans-serif, var(--emoji);
+  --serif: "EB Garamond Variable", Georgia, "Noto Serif", "Noto Serif CJK SC", "Songti SC", serif, var(--emoji);
+  --mono: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace, var(--emoji);
+  --accent: #5c4299;
+  --on-accent: #ffffff;
+  --bg: #f9f8f4;
+  --bg-2: #f1efe9;
+  --surface: #fefdfb;
+  --ink: #29272b;
+  --ink-2: #4f4c53;
+  --muted: #656268;
+  --line: #e1ded9;
+  --control-line: #cfcbc4;
+  --danger: #a33b38;
+  --fresh: #4f6c41;
+  --live: #53669f;
+  --focus: #d11a6b;
+  --edge: #87847d;
+  --fresh-soft: #e9ece5;
+  --fresh-ink: #4f6c41;
+  --focus-ink: #cf176a;
+  --focus-undo: #f96195;
+  --radius: 8px;
+  --card-radius: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
+  color-scheme: only light;
+  font-family: var(--ui);
+  /* Text size: 17px at 100%, times the size picked in Appearance (--text, set by theme.ts), times the phone's own text
+    size, which a percentage follows (--phone: iPhones give theirs only through an Apple font name, measured by
+    theme.ts). */
+  font-size: clamp(12px, calc(var(--phone, 106.25%) * var(--text, 1)), 40px);
+}
+/* The layout's unit: 1px at the usual text size, and half as fast up or down as the text. Paddings, icons, buttons and
+  bars are counted in it, so they keep in proportion without wasting the screen when text is large, or crowding when it
+  is small. */
+/* 0.0294118rem is half a pixel at 17px, rounded up: a hair less, and rows land a fraction of a pixel off. */
+:root {
+  --u: calc(0.5px + 0.0294118rem);
+}
+:root[data-mode="dark"] {
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, var(--bg));
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+[tabindex="-1"]:focus,
+.sheet:focus {
+  outline: none;
+}
+* {
+  box-sizing: border-box;
+}

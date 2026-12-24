@@ -1,0 +1,76 @@
+/* Stores, sections and products. */
+.chips.stores {
+  padding: 0 0 calc(var(--u) * 6);
+}
+.chip.small {
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  font-size: max(0.8rem, 11px);
+}
+.group h3 {
+  margin: calc(var(--u) * 14) calc(var(--u) * 4) 2px;
+  font-size: max(0.75rem, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.chipwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 6);
+}
+.storeopt {
+  display: grid;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 6) 0;
+  border-bottom: 1px solid var(--line);
+}
+.product-link {
+  color: var(--accent);
+  font-size: max(0.9rem, 11px);
+  text-decoration: none;
+}
+.hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+.hits button {
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 10);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: max(0.85rem, 11px);
+}
+.note.store {
+  color: var(--ink-2);
+}
+a.edit,
+a.plain {
+  text-decoration: none;
+}
+.listrow {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  align-items: center;
+}
+.listrow input {
+  flex: 1;
+}
+select {
+  font: inherit;
+  color: inherit;
+  padding: calc(var(--u) * 10);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  max-width: 45%;
+}
+.hidden-note {
+  display: block;
+  margin: calc(var(--u) * 8) auto 0;
+}
+.order li {
+  padding: 2px 0;
+}

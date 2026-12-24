@@ -1,0 +1,211 @@
+/* Items on the list: Spacious, Compact, and in the cart. */
+/* Spacious items keep every detail and spend less height on it: a note sits beside the name when it fits, the
+   product and the price have a line each, and History and Select share the line of the first aisle's name. */
+.check {
+  min-height: calc(var(--u) * 46);
+  padding: calc(var(--u) * 7) calc(var(--u) * 4);
+  gap: calc(var(--u) * 12);
+}
+.check .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 8px;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.check .name > span:first-child {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.check .note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.check .note.store,
+.check .note.price {
+  flex: 1 1 100%;
+}
+/* An item from a recipe has a small book by its name; the item's sheet says which recipe, and which ingredient. */
+.check .for {
+  display: inline-flex;
+  margin-left: 0.4em;
+  color: var(--muted);
+  vertical-align: -0.1em;
+}
+.for-recipes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+  margin: calc(var(--u) * 10) 0;
+}
+.for-recipes .label {
+  font-size: max(0.85rem, 11px);
+  color: var(--muted);
+}
+.for-recipes > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.for-recipes button {
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
+}
+.for-recipes button .ico {
+  flex: none;
+}
+.check .qty {
+  display: inline-block;
+  max-width: 100%;
+} /* "4 lb" goes to the next line whole */
+.check .note.price b {
+  color: var(--ink);
+  font-weight: 600;
+} /* the price, what one unit costs and what the line comes to: a wrong one has to be seen */
+.row .edit {
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+}
+.group h3 {
+  margin: calc(var(--u) * 12) calc(var(--u) * 4) calc(var(--u) * 4);
+}
+.list-tools:has(+ .group) {
+  margin: 0 0 -1.45rem;
+}
+[data-fit="tight"] .list-tools:has(+ .group) {
+  margin-bottom: -4px;
+}
+.bought {
+  margin-top: calc(var(--u) * 16);
+}
+.bought .done .what {
+  text-decoration: none;
+} /* the checked box and the grey say it */
+.check.open {
+  padding-left: calc(var(--u) * 6);
+}
+/* In the cart: one line an item, whatever the rest of the list is (data-rows on the section) */
+.cart h2 {
+  margin: 0;
+}
+/* Compact items: one line each. The name is always whole; the note and the price follow, cut where the line ends. The
+  product is left out: its link button stays, and the item's sheet names it. */
+[data-rows="compact"] .check {
+  min-height: calc(var(--u) * 36);
+  min-width: 0;
+  padding: 2px calc(var(--u) * 4);
+  gap: calc(var(--u) * 10);
+}
+[data-rows="compact"] .check .box {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+[data-rows="compact"] .check .name {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 8);
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+/* The name comes first: it has all the room it needs, and wraps between words only where the line is too short for it.
+  A note asks for no room of its own and gets what is left. Asking for some and shrinking took a hair off the name too,
+  enough to break it. */
+[data-rows="compact"] .check .name > span:first-child {
+  flex: 0 1 auto;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+[data-rows="compact"] .check .note {
+  flex: 1 1 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-rows="compact"] .check .note.paid {
+  flex-grow: 1000;
+  max-width: max-content;
+}
+[data-rows="compact"] .check .note.price:has(.sum) .one {
+  display: none;
+} /* one figure there: what the line comes to */
+[data-rows="compact"] .check .note.price {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* Prices end at one line down the list: a row without a product link leaves the room the link would take. */
+[data-rows="compact"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
+  padding-right: calc(var(--u) * 42);
+}
+[data-rows="compact"][data-fit="tight"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
+  padding-right: calc(var(--u) * 22 + 12px);
+}
+[data-rows="compact"] .check .note.store,
+[data-rows="compact"] .check .note .more {
+  display: none;
+}
+[data-rows="compact"] .row .edit {
+  padding-top: calc(var(--u) * 4);
+  padding-bottom: calc(var(--u) * 4);
+}
+[data-rows="compact"] .row .edit::after {
+  inset: calc(var(--u) * -5) -2px;
+}
+/* No boxes: tightly packed rows run from edge to edge, parted by thin lines, under their aisle's name. --side is
+   the page's side margin, which the rows cross and their words keep. */
+[data-rows="compact"] {
+  --side: calc(var(--u) * 12);
+}
+[data-rows="compact"][data-fit="tight"] {
+  --side: 8px;
+}
+[data-rows="compact"] .items {
+  margin: 0 calc(-1 * var(--side));
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+[data-rows="compact"] .items .row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+[data-rows="compact"] .row-inner {
+  background: var(--bg);
+  padding: 0 calc(var(--side) - 6px) 0 var(--side);
+}
+[data-rows="compact"] .row.selected .row-inner {
+  background: var(--accent-soft);
+}
+[data-rows="compact"] .check {
+  padding-left: 4px;
+}
+[data-rows="compact"] .check .box {
+  border-radius: 4px;
+}
+/* Where the list has boxes, the cart has one too. */
+:root:not([data-rows="compact"]) .cart .items {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+:root:not([data-rows="compact"]) .cart .items .row:last-child {
+  border-bottom: 0;
+}
+:root:not([data-rows="compact"]) .cart .row-inner {
+  background: var(--surface);
+  padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 8);
+}
+/* Less room between aisles */
+[data-rows="compact"] .group {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+[data-rows="compact"] .group h3 {
+  margin: calc(var(--u) * 8) calc(var(--u) * 4) 3px;
+}

@@ -1,0 +1,107 @@
+/* History, adding a store, and the calendar link. */
+.past-list h3 {
+  margin: 0;
+  padding: calc(var(--u) * 12) 0 calc(var(--u) * 2);
+  font-family: var(--ui);
+  font-size: max(0.72rem, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.past-list section:first-child h3 {
+  padding-top: 0;
+}
+.past {
+  gap: 0;
+} /* the name's own padding is all the space a row has, so the whole row can be tapped */
+.past .spread {
+  padding: 0;
+}
+.past > li {
+  border-bottom: 1px solid var(--line);
+}
+.past > li:last-child {
+  border-bottom: 0;
+}
+.past-name {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  line-height: 1.25;
+  padding: calc(var(--u) * 7) 0;
+  min-height: calc(var(--u) * 42);
+  align-content: center;
+}
+.past-name b {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.past-name .muted {
+  font-size: max(0.8rem, 11px);
+}
+.purchases li {
+  padding: 2px 0;
+  font-size: max(0.85rem, 11px);
+}
+.list-tools {
+  gap: calc(var(--u) * 4);
+}
+.sheet:has(> .past-list) {
+  min-height: 90vh;
+  min-height: 90dvh;
+  align-content: start;
+} /* its largest size always: the search box stays put, above the keyboard, as results narrow */
+@media (min-width: 720px) {
+  .sheet:has(> .past-list) {
+    min-height: 85vh;
+    min-height: 85dvh;
+  }
+}
+
+/* Any store */
+.add-store {
+  display: grid;
+  gap: calc(var(--u) * 8);
+}
+.store-line {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.store-line b {
+  overflow-wrap: anywhere;
+}
+.store-line .muted {
+  font-size: max(0.8rem, 11px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.sheet label > select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+} /* long currency names, large text */
+
+/* The plan in a calendar app */
+.to-calendar {
+  display: flex;
+  margin: calc(var(--u) * 8) auto 0;
+}
+.calendar-link {
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+  font-size: max(0.8rem, 11px);
+  background: var(--bg-2);
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+  border-radius: 8px;
+  margin: 0;
+}
+
+.tripbar .primary.small {
+  font-size: max(0.9rem, 11px);
+}

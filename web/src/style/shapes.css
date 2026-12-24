@@ -1,0 +1,181 @@
+/* The shapes of cards, rows and fields. */
+h1,
+.sheet-title,
+.sheet h2:first-child {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sheet-title,
+.sheet h2:first-child {
+  font-size: calc(0.65rem + 11.05px);
+  line-height: 1.2;
+}
+.sheet h2:first-child button {
+  font-size: 1rem;
+}
+.name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+} /* lighter than titles, so those stand out */
+.done .name {
+  font-weight: 400;
+}
+.name .note {
+  font-family: var(--ui);
+  font-weight: 400;
+}
+.qty {
+  font-family: var(--ui);
+  font-weight: 500;
+}
+.group h3,
+.offer-head {
+  font-family: var(--ui);
+  font-size: max(0.72rem, 11px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+.bought h2,
+.sheet h3 {
+  font-family: var(--ui);
+  font-size: max(0.85rem, 11px);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.group h3 {
+  margin: calc(var(--u) * 18) calc(var(--u) * 4) calc(var(--u) * 6);
+}
+.items {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+.items:empty {
+  display: none;
+}
+.items .row:last-child {
+  border-bottom: 0;
+}
+.row-inner {
+  background: var(--surface);
+  padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 8);
+}
+.box {
+  border-radius: 6px;
+  border-width: 2px;
+  border-color: var(--edge);
+}
+@media (hover: hover) {
+  :where(.check:hover) .box {
+    border-color: var(--accent);
+  }
+} /* a phone's tap leaves its hover behind; a checked box stays green */
+.check:focus-visible .box {
+  border-color: var(--focus);
+}
+.done .box {
+  border-color: var(--fresh);
+}
+.chip {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  font-weight: 500;
+}
+.chip.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.chip.outline {
+  box-shadow: none;
+}
+.icon {
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  padding: 0;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  background: var(--surface);
+}
+.storebar .icon,
+.small-icon,
+.edit {
+  box-shadow: none;
+  background: none;
+}
+.primary {
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+input,
+select {
+  border-radius: var(--radius);
+  border-color: var(--edge);
+  background: var(--surface);
+}
+.suggest {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--card-radius);
+}
+.sheet {
+  background: var(--bg);
+  border-radius: 14px 14px 0 0;
+}
+.hint {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  color: var(--ink-2);
+}
+.hits button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.stepper button {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+}
+.notice,
+.undo {
+  border-radius: var(--card-radius);
+}
+.ask-price {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow);
+  border-radius: var(--card-radius);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+}
+.menu-icon {
+  color: var(--ink-2);
+}
+.storeopt {
+  border-bottom-color: var(--line);
+}
+.sheet h2 button {
+  font-family: var(--ui);
+}
+.sheet .ask-price {
+  margin: 0;
+}
+/* The price field a store page was opened for, on coming back: a brief ring in the accent. */
+.store-price.asked {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: box-shadow 0.6s;
+}

@@ -1,0 +1,144 @@
+/* The bottom bar and shopping trips. */
+.bottombar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* The Android app says when the keyboard is open: its window is smaller then, and these would take half of what is
+  left. */
+:root[data-keyboard] :is(.bottombar, .tripbar, .fab) {
+  display: none;
+}
+.bottombar button {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(var(--u) * 160);
+  height: min(calc(var(--u) * 64), 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: min(max(0.75rem, 11px), 3.9vw);
+  font-weight: 600;
+  color: var(--muted);
+} /* 3.9vw: five names side by side always fit */
+.bottombar button.on {
+  color: var(--accent);
+  position: relative;
+}
+.bottombar button.on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--u) * 32);
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+} /* the tab is not told by its color alone */
+.tripbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--bar, 64px);
+  z-index: 5;
+  min-height: calc(var(--u) * 60);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 6) calc(var(--u) * 16);
+  max-width: calc(var(--u) * 640);
+  margin: 0 auto;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+[data-add-in-bar] .tripbar {
+  min-height: calc(var(--u) * 68);
+  padding-right: calc(var(--u) * 84);
+}
+.tripbar b {
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.tripbar.thin {
+  min-height: 0;
+  margin: 0 auto;
+  padding: calc(var(--u) * 4) calc(var(--u) * 16);
+  justify-content: center;
+  font-size: max(0.8rem, 11px);
+  color: var(--muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.trip-sums {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* All of it: cut off, nobody knew what it said, and it looked as if a tap would show the rest. */
+.trip-sums span {
+  overflow-wrap: anywhere;
+}
+.trip-sums .muted {
+  font-size: max(0.8rem, 11px);
+}
+.tripbar .primary.small {
+  padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  flex: none;
+}
+[data-add-in-bar] .tripbar .primary.small {
+  width: min-content;
+  white-space: normal;
+  line-height: 1.2;
+  padding-block: calc(var(--u) * 7);
+} /* on two lines: the sums get the room */
+.list {
+  padding-bottom: calc(var(--bar, 64px) + var(--u) * 156);
+}
+/* --bar, --trip, --select and --head are the heights those have on the screen now (useBars in hooks.ts), safe areas
+  included. */
+.undo {
+  bottom: calc(var(--bar, 64px) + var(--u) * 12);
+}
+.undo.above-trip {
+  bottom: calc(var(--bar, 64px) + var(--trip, 60px) + var(--u) * 12);
+}
+.state.shop {
+  position: sticky;
+  top: var(--head, 52px);
+  z-index: 1;
+  background: var(--bg);
+  padding: calc(var(--u) * 4) 0;
+  margin: 0;
+  font-weight: 600;
+}
+.state.shop.off {
+  color: var(--ink);
+} /* offline in a store is no error */
+.row.fresh .row-inner {
+  box-shadow: inset 3px 0 0 var(--fresh);
+}
+.new-tag {
+  margin-left: calc(var(--u) * 8);
+  padding: 1px calc(var(--u) * 6);
+  border-radius: 999px;
+  font-size: max(0.7rem, 11px);
+  font-weight: 700;
+  vertical-align: middle;
+  background: var(--fresh-soft);
+  color: var(--fresh-ink);
+  font-family:
+    Inter Variable,
+    system-ui,
+    sans-serif;
+}

@@ -1,0 +1,191 @@
+/* Select, and Done shopping. */
+.list-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 2px 0 calc(var(--u) * -6);
+}
+.row.selecting .box.pick {
+  background: transparent;
+  color: var(--on-accent);
+  border-color: var(--edge);
+}
+.row.selected .box.pick {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.row.selected .row-inner {
+  background: var(--accent-soft);
+}
+.row.selecting .what {
+  text-decoration: none;
+}
+.row.selecting.done .name {
+  opacity: 0.7;
+}
+.select-space {
+  height: calc(var(--select, 120px) + var(--u) * 10);
+}
+.selectbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--bar, 64px);
+  z-index: 6;
+  max-width: calc(var(--u) * 640);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 10);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.select-count {
+  font-weight: 600;
+}
+.select-actions {
+  display: flex;
+  gap: calc(var(--u) * 6);
+  margin-top: calc(var(--u) * 6);
+}
+.select-actions button {
+  flex: 1;
+  min-height: calc(var(--u) * 44);
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: max(0.85rem, 11px);
+  color: var(--ink);
+  padding: 0 calc(var(--u) * 4);
+}
+.select-actions button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.select-actions button:disabled {
+  opacity: 0.4;
+}
+.select-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 6);
+  padding-bottom: calc(var(--u) * 8);
+  margin-bottom: calc(var(--u) * 4);
+  border-bottom: 1px solid var(--line);
+}
+.undo.above-select {
+  bottom: calc(var(--bar, 64px) + var(--select, 120px) + var(--u) * 12);
+}
+.row .row-inner {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Done shopping check (release roadmap 1) */
+.checkout-checks li {
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 26);
+  position: relative;
+}
+.checkout-checks li::before {
+  position: absolute;
+  left: 2px;
+  font-weight: 700;
+}
+.checkout-checks li.ok::before {
+  content: "✓";
+  color: var(--fresh);
+}
+.checkout-checks li.warn {
+  color: var(--danger);
+}
+.checkout-checks li.warn::before {
+  content: "!";
+  color: var(--danger);
+}
+.checkout-line.busy {
+  color: var(--muted);
+}
+.checkout-left li {
+  padding: calc(var(--u) * 4) 0;
+}
+.join-code {
+  font-family: var(--mono);
+  font-size: calc(0.65rem + 11.05px);
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin: calc(var(--u) * 8) 0;
+}
+.incoming {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  margin: calc(var(--u) * 6) 0;
+  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fresh) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--fresh) 40%, var(--bg));
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.incoming > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.scan-note {
+  padding-top: calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * 2);
+}
+.scan-note.busy {
+  background: var(--bg-2);
+  border-color: var(--line);
+}
+.scan-note.bad {
+  background: var(--bg);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--bg));
+}
+.incoming > .scan-what {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--u) * 8);
+}
+.scan-what b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scan-what .muted {
+  font-size: max(0.85rem, 11px);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.incoming-names {
+  font-size: max(0.85rem, 11px);
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.receipt-line.ignored .receipt-as {
+  text-decoration: line-through;
+}
+.receipt-line.ignored input {
+  opacity: 0.55;
+}
+
+.people > li {
+  padding: calc(var(--u) * 6) 0;
+}
+.people .inline {
+  margin-top: calc(var(--u) * 4);
+}
+.recovery .join-code {
+  user-select: all;
+}

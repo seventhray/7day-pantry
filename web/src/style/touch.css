@@ -1,0 +1,139 @@
+/* The add button, how a row slides away, and what a finger can hit. */
+/* The floating add button */
+.fab {
+  position: fixed;
+  z-index: 6;
+  width: calc(var(--u) * 56);
+  height: calc(var(--u) * 56);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow:
+    0 4px 14px rgb(0 0 0 / 0.28),
+    0 1px 3px rgb(0 0 0 / 0.2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    left 0.18s ease-out,
+    top 0.18s ease-out,
+    transform 0.1s;
+}
+.fab .ico {
+  color: var(--on-accent);
+}
+.fab.dragging {
+  transition: none;
+  transform: scale(1.08);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.32);
+}
+.fab:active {
+  transform: scale(0.96);
+}
+/* In the shopping bar, whose right end is kept free for it (AddButton in AddBox.tsx). */
+.fab.in-bar {
+  right: max(calc(var(--u) * 16), calc(50vw - var(--u) * 304));
+  bottom: calc(var(--bar, 64px) + (var(--trip, 68px) - var(--u) * 56) / 2);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition: none;
+  }
+}
+.chip.new-list {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  font-size: max(0.85rem, 11px);
+  color: var(--accent);
+}
+.chip.new-list .ico {
+  display: inline-block;
+}
+
+/* Swipes as in AnyList: an icon on the band; the row slides out and its space closes. Remove stays grey (above). */
+.swipe-bg span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  font-weight: 600;
+}
+.row.gone .swipe-bg {
+  visibility: visible;
+  background: var(--muted);
+  color: var(--on-accent);
+}
+.row.gone .swipe-bg span:first-child {
+  visibility: hidden;
+}
+.row.gone .row-inner {
+  transition: transform 0.16s ease-in;
+}
+.row.gone.closing {
+  height: 0 !important;
+  border-bottom-width: 0;
+  transition: height 0.2s ease-out;
+}
+
+/* Touch areas of at least 44 px. The look stays; an invisible margin takes the tap. */
+.chip,
+.conn,
+header button,
+.storebar button,
+.row .edit,
+.plain.small,
+.hint button {
+  position: relative;
+}
+.chip::after,
+.conn::after,
+header button::after,
+.storebar button::after,
+.row .edit::after,
+.plain.small::after,
+.hint button::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -8) -2px;
+}
+.notice .plain.small,
+.hint .plain.small {
+  z-index: 1;
+} /* the box below must not take their taps */
+.conn::after {
+  inset: calc(var(--u) * -8) -8px;
+} /* no further than the side margin, or the page gets wider than the screen */
+.row .edit::after {
+  inset: calc(var(--u) * -5) -2px;
+}
+/* A strip that scrolls cuts off what sticks out of it, the taps' margin too: it is that much higher, and takes no more
+  room. */
+.chips {
+  padding-top: calc(var(--u) * 5);
+  margin-top: calc(var(--u) * -5);
+  padding-bottom: calc(var(--u) * 5);
+  margin-bottom: calc(var(--u) * -5);
+}
+.chips.stores {
+  padding-top: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * -2);
+  padding-bottom: calc(var(--u) * 13);
+  margin-bottom: calc(var(--u) * -7);
+}
+.chips.stores .chip::after {
+  inset: calc(var(--u) * -2) -2px calc(var(--u) * -13);
+} /* downward: the lists' bar is above */
+.tripbar .primary {
+  position: relative;
+}
+.tripbar .primary::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -5) -2px;
+}
+.addbox input {
+  min-height: calc(var(--u) * 44);
+}

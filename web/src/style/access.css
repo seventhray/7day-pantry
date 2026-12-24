@@ -1,0 +1,42 @@
+/* Moving without dragging, less motion, and the status under the dot. */
+.move-buttons {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  padding-left: calc(var(--u) * 40);
+}
+.listrow {
+  flex-wrap: wrap;
+}
+.listrow > input {
+  flex: 1;
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* The status popup under the dot */
+.list > header {
+  position: sticky;
+}
+.conn-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--u) * 4);
+  z-index: 7;
+  margin: 0;
+  max-width: min(calc(var(--u) * 280), 80vw);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  font-size: max(0.85rem, 11px);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}

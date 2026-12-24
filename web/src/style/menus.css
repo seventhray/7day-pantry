@@ -1,0 +1,314 @@
+/* Icons, menus, hints, Help, questions, and sheets on a wide screen. */
+.ico {
+  display: block;
+  flex: none;
+}
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
+.chip.add,
+.chip.small.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.chip.small .ico {
+  display: inline-block;
+  vertical-align: -2px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 10px;
+}
+.small-icon {
+  padding: calc(var(--u) * 6);
+  color: var(--muted);
+  flex: none;
+}
+.box .ico {
+  color: var(--on-accent);
+}
+.edit {
+  display: grid;
+  place-items: center;
+}
+/* Chip rows that scroll fade at the right edge, so a cut-off chip reads as "there's more". */
+.chips.fade {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: calc(var(--u) * 28);
+}
+.storebar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  position: relative;
+  z-index: 1;
+} /* its taps' margin is over what follows */
+.storebar .chips {
+  flex: 1;
+  min-width: 0;
+}
+.menu-item {
+  display: flex;
+  gap: calc(var(--u) * 14);
+  align-items: center;
+}
+.menu-item > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+a.menu-item {
+  color: inherit;
+  text-decoration: none;
+}
+.menu-icon {
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.choice h3 {
+  margin-top: calc(var(--u) * 6);
+}
+.hint {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  align-items: center;
+  justify-content: space-between;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 14);
+  margin: calc(var(--u) * 6) 0;
+  font-size: max(0.85rem, 11px);
+}
+.empty {
+  text-align: center;
+  padding: calc(var(--u) * 28) calc(var(--u) * 12) calc(var(--u) * 8);
+}
+.empty p {
+  margin: 0 0 calc(var(--u) * 8);
+}
+.notice {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  align-items: flex-start;
+  justify-content: space-between;
+  color: var(--danger);
+  font-size: max(0.9rem, 11px);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--bg));
+  border-radius: 12px;
+  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 12);
+  margin: calc(var(--u) * 6) 0;
+}
+.notice .small-icon {
+  color: var(--danger);
+}
+.notice.warn {
+  align-items: center;
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--accent-soft);
+}
+.welcome p a,
+.sheet p a {
+  color: var(--accent);
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 4) calc(var(--u) * 24);
+}
+.about-links a {
+  padding: calc(var(--u) * 10) 0;
+}
+.notice.slim {
+  padding-top: calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * 2);
+}
+/* What was just typed is answered first: the tip waits. */
+.addbox:has(.already) ~ .swipe-hint {
+  display: none;
+}
+.recovery label {
+  display: block;
+  margin: calc(var(--u) * 10) 0;
+}
+.help p {
+  margin: 0 0 calc(var(--u) * 10);
+  line-height: 1.45;
+}
+.help ul {
+  margin: 0 0 calc(var(--u) * 14);
+  padding-left: calc(var(--u) * 18);
+  display: grid;
+  gap: calc(var(--u) * 7);
+  line-height: 1.45;
+}
+.help .ico {
+  display: inline-block;
+  vertical-align: -3px;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  vertical-align: 0;
+  background: var(--muted);
+}
+.dot.ok {
+  background: var(--fresh);
+}
+.dot.busy {
+  background: var(--live);
+}
+.backdrop.top {
+  z-index: 20;
+}
+.sheet.confirm {
+  max-width: calc(var(--u) * 440);
+}
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 8);
+}
+.danger-fill {
+  background: var(--danger);
+}
+.offer-head {
+  font-size: max(0.7rem, 11px);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.offer-head span {
+  padding-left: 2px;
+}
+.remove-offer {
+  justify-self: end;
+}
+.other-stores {
+  margin-top: calc(var(--u) * 4);
+}
+.reading {
+  text-align: center;
+  display: grid;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 12) 0;
+}
+.reading p {
+  margin: 0;
+}
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+progress {
+  accent-color: var(--live);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--live);
+  transition: width 2.5s linear;
+}
+.file-button.with-icon {
+  justify-content: center;
+  display: flex;
+}
+.handle .ico {
+  color: var(--muted);
+}
+/* On a computer or tablet, sheets open as centered dialogs instead of rising from the bottom. */
+@media (min-width: 720px) {
+  .backdrop {
+    align-items: center;
+  }
+  .sheet {
+    border-radius: 18px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    max-width: calc(var(--u) * 560);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.25);
+  }
+  .list {
+    padding-top: calc(var(--u) * 16);
+  }
+}
+.chip.outline {
+  background: none;
+  border: 1px dashed color-mix(in srgb, var(--accent) 50%, var(--bg));
+}
+.hint .plain {
+  white-space: nowrap;
+}
+.product-link .ico {
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.code b,
+.mono {
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+}
+.offer-size,
+.store-price,
+.stepper b,
+.hit-price {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ico.cut {
+  color: var(--accent);
+}
+.plain-link {
+  color: var(--accent);
+}
+.receipt-cta.with-icon {
+  display: flex;
+  width: fit-content;
+  margin: calc(var(--u) * 16) auto 0;
+}
+.ask-price {
+  margin: calc(var(--u) * 6) 0;
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ask-price label {
+  color: var(--ink);
+  font-size: max(0.9rem, 11px);
+}
+.ask-price .inline {
+  display: flex;
+  gap: calc(var(--u) * 6);
+  align-items: center;
+}
+.ask-price input {
+  flex: 1;
+  min-width: 0;
+}
+.ask-price label,
+.ask-price button {
+  text-transform: none;
+  letter-spacing: normal;
+  font-variant: normal;
+}
+.ask-price label {
+  font-size: 1rem;
+}
+.ask-price {
+  display: grid;
+  gap: calc(var(--u) * 6);
+}
+.ask-price .ask-title {
+  margin: 0;
+  font-size: 1rem;
+}

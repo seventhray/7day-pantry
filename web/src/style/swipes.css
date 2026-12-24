@@ -1,0 +1,169 @@
+/* Swipes, the item menu and Undo. */
+.row {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  display: block;
+}
+.row-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  transition: transform 0.15s ease-out;
+}
+.swipe-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 calc(var(--u) * 20);
+  font-weight: 600;
+  color: var(--on-accent);
+  visibility: hidden;
+}
+.swipe-bg:not(.armed) {
+  color: var(--ink);
+} /* the color is only half there yet */
+.swipe-bg.right {
+  visibility: visible;
+  background: color-mix(in srgb, var(--fresh) 45%, var(--bg));
+}
+.swipe-bg.right.armed {
+  background: var(--fresh);
+}
+.swipe-bg.right span:last-child,
+.swipe-bg.left span:first-child {
+  visibility: hidden;
+}
+/* Remove takes an item off the to-buy list; it stays in suggestions and history, so it is grey, not a red delete. */
+.swipe-bg.left {
+  visibility: visible;
+  background: color-mix(in srgb, var(--muted) 45%, var(--bg));
+}
+.swipe-bg.left.armed {
+  background: var(--muted);
+}
+.menu-item {
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 16) calc(var(--u) * 8);
+  font-size: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.danger-text {
+  color: var(--danger);
+  font-weight: 600;
+}
+.undo {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom));
+  max-width: calc(var(--u) * 616);
+  margin: 0 auto;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.undo .plain {
+  color: var(--focus-undo);
+} /* there for a few seconds only */
+.suggest {
+  display: block;
+  margin: calc(var(--u) * -4) 0 calc(var(--u) * 6);
+  text-align: left;
+}
+.hit-price {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.small-note {
+  font-size: max(0.8rem, 11px);
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 4);
+}
+/* Where the parent already spaces its rows, a little closer to what the note is about. Anywhere else that would pull it
+  over it. */
+.sheet > .small-note {
+  margin-top: calc(var(--u) * -4);
+}
+.text-size > .small-note,
+.spread > .small-note {
+  margin: 0;
+}
+.paste {
+  display: grid;
+  gap: calc(var(--u) * 6);
+}
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 4) calc(var(--u) * 12);
+}
+.store-actions > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 4) calc(var(--u) * 12);
+}
+.store-actions {
+  position: relative;
+}
+.store-price {
+  width: calc(var(--u) * 92);
+  margin-left: auto;
+  padding: calc(var(--u) * 6) calc(var(--u) * 8);
+  font-size: max(0.9rem, 11px);
+  text-align: right;
+}
+.store-actions > span {
+  flex-basis: 100%;
+}
+.offer {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--u) * 76) calc(var(--u) * 84) calc(var(--u) * 36);
+  gap: calc(var(--u) * 8);
+  align-items: center;
+  font-size: max(0.85rem, 11px);
+}
+.offer-name {
+  overflow-wrap: anywhere;
+}
+.offer-size {
+  padding: calc(var(--u) * 6) calc(var(--u) * 8);
+  font-size: max(0.9rem, 11px);
+}
+.offer .store-price {
+  width: auto;
+  margin: 0;
+}
+.add-offer {
+  justify-self: start;
+}
+.price-mode {
+  display: flex;
+  gap: calc(var(--u) * 6);
+  justify-content: flex-end;
+  padding: 0 0 calc(var(--u) * 6);
+}
+.hits button {
+  display: flex;
+  gap: calc(var(--u) * 10);
+  align-items: center;
+}
+.hit-img {
+  flex: none;
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  border-radius: 6px;
+  object-fit: contain;
+  background: #fff;
+}

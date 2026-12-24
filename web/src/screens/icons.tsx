@@ -5,7 +5,7 @@ type P = { size?: number; label?: string };
 
 function Svg({ size = 20, label, children }: P & { children: React.ReactNode }) {
   return (
-    // Counted in the layout's unit (style.css, --u), so icons keep in proportion to the text beside them.
+    // Counted in the layout's unit (style/theme.css, --u), so icons keep in proportion to the text beside them.
     <svg
       className="ico"
       width={size}

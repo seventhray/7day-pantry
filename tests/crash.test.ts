@@ -247,7 +247,7 @@ try {
   const shown = execFileSync("node", ["scripts/errors.ts"], { env, encoding: "utf8" });
   check(
     "…and reads as places in the source",
-    /web\/src\/store\.ts:\d+|src\/store\.ts:\d+/.test(shown) && /Duplicates\.tsx:\d+/.test(shown),
+    /src\/store\/recipes\.ts:\d+/.test(shown) && /Duplicates\.tsx:\d+/.test(shown),
     shown,
   );
   await p.evaluate(() => localStorage.removeItem("list.apart"));

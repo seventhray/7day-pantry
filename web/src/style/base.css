@@ -1,0 +1,471 @@
+/* The page, fields, buttons, chips, rows and sheets. */
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+} /* the browser's own grey is too dark on a dark page */
+input {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+input,
+textarea {
+  caret-color: var(--focus);
+}
+/* A thin line in pomegranate with a soft glow (this color in subtler ways). The outline shows only where a phone or
+  computer is set to high contrast, which takes glows away. */
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus,
+textarea:focus {
+  outline: 2px solid transparent;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 16%, transparent);
+}
+label {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  font-size: max(0.85rem, 11px);
+  color: var(--muted);
+}
+label :is(input, textarea, select) {
+  color: var(--ink);
+} /* what is typed never looks like the hint of an empty field */
+h1 {
+  font-size: calc(0.8rem + 13.6px);
+  margin: 0 0 calc(var(--u) * 8);
+}
+h2 {
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+}
+h3 {
+  font-size: max(0.9rem, 11px);
+  color: var(--muted);
+  margin: calc(var(--u) * 18) 0 calc(var(--u) * 6);
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+  font-size: max(0.85rem, 11px);
+}
+.center {
+  text-align: center;
+  padding: calc(var(--u) * 24) 0;
+}
+.error {
+  color: var(--danger);
+  font-size: max(0.9rem, 11px);
+}
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  padding: calc(var(--u) * 14) calc(var(--u) * 18);
+  font-weight: 600;
+}
+.primary:disabled {
+  opacity: 0.4;
+}
+.plain {
+  color: var(--accent);
+  padding: calc(var(--u) * 12);
+  font-weight: 600;
+}
+.plain:disabled {
+  opacity: 0.4;
+}
+.small {
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  font-size: max(0.85rem, 11px);
+}
+.danger {
+  color: var(--danger);
+  padding: calc(var(--u) * 14);
+  font-weight: 600;
+  width: 100%;
+  margin-top: calc(var(--u) * 12);
+}
+
+/* The logo's own violet, whatever the theme's accent. */
+.wordmark {
+  margin: 0;
+  background: #38236a;
+  border-radius: 18px;
+  padding: calc(var(--u) * 14) calc(var(--u) * 16);
+}
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+h2 > .wordmark {
+  width: calc(var(--u) * 176);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: 10px;
+} /* the menu's title */
+.welcome {
+  max-width: calc(var(--u) * 440);
+  margin: 0 auto;
+  padding: calc(var(--u) * 48) 20px;
+  display: grid;
+  gap: calc(var(--u) * 16);
+}
+.steps {
+  padding-left: calc(var(--u) * 20);
+  line-height: 1.6;
+}
+
+.list {
+  max-width: calc(var(--u) * 640);
+  margin: 0 auto;
+  padding: calc(var(--u) * 8) 12px 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: calc(var(--u) * 8) 0;
+  z-index: 2;
+}
+/* Sideways only: with overflow-x alone the row scrolls up and down as well, and on an iPhone it could be pulled out of
+  its place. */
+.chips {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  overflow: auto hidden;
+  flex: 1;
+  scrollbar-width: none;
+}
+.chip {
+  white-space: nowrap;
+  padding: calc(var(--u) * 8) calc(var(--u) * 14);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: max(0.9rem, 11px);
+}
+.chip.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.chip.add {
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+}
+.icon {
+  font-size: calc(0.65rem + 11.05px);
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+}
+.state {
+  margin: calc(var(--u) * 4) 0;
+  font-size: max(0.85rem, 11px);
+  color: var(--muted);
+  text-align: center;
+}
+
+.addbox {
+  position: relative;
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 4);
+}
+.addbox form {
+  display: flex;
+  gap: calc(var(--u) * 8);
+}
+.suggest {
+  list-style: none;
+  margin: calc(var(--u) * 4) 0 0;
+  padding: calc(var(--u) * 4);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+}
+.suggest button {
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 12);
+  border-radius: 8px;
+}
+.suggest button:active {
+  background: var(--accent-soft);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.check {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14) calc(var(--u) * 4);
+  text-align: left;
+  min-height: calc(var(--u) * 56);
+}
+.box {
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  font-size: max(0.85rem, 11px);
+  font-weight: 700;
+}
+.done .box {
+  background: var(--fresh);
+}
+.done .name {
+  color: var(--muted);
+}
+/* The name alone: the amount is in another face, and its line came out at another height. */
+.done .what {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.name {
+  display: grid;
+}
+.qty {
+  font-weight: 600;
+}
+.note {
+  font-size: max(0.8rem, 11px);
+  color: var(--muted);
+}
+.edit {
+  padding: calc(var(--u) * 14) calc(var(--u) * 10);
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+.bought {
+  margin-top: calc(var(--u) * 24);
+}
+.bought h2 {
+  color: var(--muted);
+  font-size: max(0.9rem, 11px);
+  padding: calc(var(--u) * 4);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 10;
+}
+.sheet {
+  background: var(--bg);
+  width: 100%;
+  max-width: calc(var(--u) * 640);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  --pad: calc(var(--u) * 16);
+  --end: calc(var(--u) * 24 + env(safe-area-inset-bottom));
+  padding: var(--pad) var(--pad) var(--end);
+  /* A column, not a grid: a grid would hold the title row in its own row, and it could not stay at the top. */
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  scroll-padding: calc(var(--u) * 64) 0 calc(var(--u) * 76);
+}
+.sheet > * {
+  flex: none;
+}
+/* Sheets rise and recipes slide in as they open. The tabs' pages do so in ListScreen.tsx. A device set to less motion gets
+  none of it (below). */
+.sheet {
+  animation: rise 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.backdrop {
+  animation: dim 0.18s ease-out;
+}
+.backdrop.after {
+  animation: none;
+}
+.recipe {
+  animation: slide 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 40));
+  }
+}
+@keyframes dim {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+/* The title row, with Done, stays at the top however far the sheet is scrolled. Sticky distances count from
+   inside the sheet's padding, hence the minus. */
+.sheet > h2:first-child {
+  position: sticky;
+  top: calc(-1 * var(--pad));
+  z-index: 4;
+  background: var(--bg);
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(var(--u) * -8);
+  padding: calc(var(--u) * 14) var(--pad) calc(var(--u) * 8);
+}
+/* A line under it once something has gone beneath, where the browser can tell. */
+@supports (animation-timeline: scroll()) {
+  .sheet > h2:first-child {
+    animation: under linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 0 8px;
+  }
+  @keyframes under {
+    from {
+      box-shadow: 0 1px 0 transparent;
+    }
+    to {
+      box-shadow: 0 1px 0 var(--line);
+    }
+  }
+}
+/* The button a long page ends in (Save, Confirm, Add) stays at the bottom of the screen while its part of the page is
+  in view. */
+.foot {
+  position: sticky;
+  bottom: calc(-1 * var(--end));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  margin: 0 calc(-1 * var(--pad));
+  padding: calc(var(--u) * 8) var(--pad) calc(var(--u) * 8 + env(safe-area-inset-bottom));
+}
+.foot .primary {
+  flex: 1;
+}
+.list {
+  --pad: 12px;
+  position: relative;
+  overflow-x: clip;
+} /* clip: nothing in it can make the page wider than the screen; unlike hidden, the sticky header still sticks */
+.list .foot {
+  bottom: var(--bar, 64px);
+  padding-bottom: calc(var(--u) * 8);
+} /* on a page, above the tabs */
+.sheet .foot {
+  bottom: calc(-1 * var(--end));
+  padding-bottom: calc(var(--u) * 8 + env(safe-area-inset-bottom));
+} /* sheets are drawn inside the page, so this comes after */
+.sheet > .foot:last-child,
+.sheet > .part:last-child > .foot:last-child {
+  margin-bottom: calc(-1 * var(--end));
+}
+.part,
+.add-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+}
+.part > *,
+.add-ingredients > * {
+  flex: none;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+}
+.stepper span {
+  flex: 1;
+  color: var(--muted);
+  font-size: max(0.85rem, 11px);
+}
+.stepper button {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-size: 1.2rem;
+}
+.stepper b {
+  min-width: 2ch;
+  text-align: center;
+}
+.plainlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--u) * 8);
+}
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--u) * 6) 0;
+}
+.inline {
+  display: flex;
+  gap: calc(var(--u) * 8);
+}
+.qr {
+  width: 200px;
+  height: 200px;
+  justify-self: center;
+  align-self: center;
+  image-rendering: pixelated;
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+}
+.code {
+  text-align: center;
+  letter-spacing: 0.08em;
+  margin: 0;
+}

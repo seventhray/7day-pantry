@@ -30,6 +30,7 @@
     "test:left": "tsx tests/left.test.ts",
     "test:full": "tsx tests/full.test.ts",
     "test:fresh": "tsx --import ./tests/with-rules.mjs tests/fresh-db.test.ts",
+    "test:confined": "tsx tests/confined.test.ts",
     "test:own": "tsx --import ./tests/with-rules.mjs tests/own.test.ts",
     "test:container": "tsx --import ./tests/with-rules.mjs tests/container.test.ts",
     "test:clean": "tsx --import ./tests/with-rules.mjs tests/clean-history.test.ts",

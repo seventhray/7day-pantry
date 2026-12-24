@@ -1,0 +1,155 @@
+/* A recipe, and imports. */
+textarea {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  resize: vertical;
+}
+.recipes {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.recipes li {
+  border-bottom: 1px solid var(--line);
+}
+.recipes li:last-child {
+  border-bottom: 0;
+}
+.recipes li.muted {
+  padding: calc(var(--u) * 12);
+}
+.recipe-row {
+  width: 100%;
+  text-align: left;
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  display: grid;
+  gap: 2px;
+}
+.recipe-row b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.recipe-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  margin-bottom: calc(var(--u) * 8);
+}
+.page .recipe-top .back {
+  margin: 0 auto 0 0;
+  align-self: center;
+}
+.recipe-top button:disabled {
+  opacity: 0.4;
+}
+.recipe-meta {
+  margin: 0 0 calc(var(--u) * 8);
+}
+.recipe-meta a {
+  text-decoration: none;
+}
+.tick {
+  display: flex;
+  gap: calc(var(--u) * 10);
+  align-items: flex-start;
+  color: var(--ink);
+  font-size: 0.95rem;
+  padding: calc(var(--u) * 6) 0;
+}
+.tick input {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.ingredients {
+  gap: 0;
+}
+.ing-head {
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-top: calc(var(--u) * 8);
+  list-style: none;
+}
+.steps-list {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: calc(var(--u) * 8);
+  line-height: 1.45;
+}
+.recipe-note {
+  margin: 0 0 calc(var(--u) * 6);
+  line-height: 1.45;
+}
+.recipe-edit {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+} /* a column: in a grid, Save could not stay at the bottom */
+.back {
+  justify-self: start;
+  align-self: flex-start;
+  padding-left: 0;
+}
+.inline.wrap {
+  flex-wrap: wrap;
+}
+.help-more summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: max(0.9rem, 11px);
+}
+.help-more p {
+  font-size: max(0.9rem, 11px);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.ok-note {
+  color: var(--fresh);
+  font-weight: 600;
+  margin: 0;
+}
+.file-button.primary {
+  color: var(--on-accent);
+}
+
+/* Compact text boxes: one line of text with a little room, same size type. */
+input,
+select {
+  padding: calc(var(--u) * 7) calc(var(--u) * 10);
+  line-height: 1.3;
+}
+textarea {
+  padding: calc(var(--u) * 7) calc(var(--u) * 10);
+  line-height: 1.4;
+}
+.addbox input {
+  padding: calc(var(--u) * 9) calc(var(--u) * 12);
+}
+.store-price,
+.offer-size {
+  padding: calc(var(--u) * 5) calc(var(--u) * 8);
+}
+label {
+  gap: calc(var(--u) * 4);
+}
+.recipe-meta .ico {
+  display: inline-block;
+  vertical-align: -2px;
+}
+.recipe .small-note {
+  margin-top: calc(var(--u) * 14);
+}

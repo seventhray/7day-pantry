@@ -166,17 +166,17 @@ function measured(font: string): number {
   probe.remove();
   return px;
 }
-/** The text's size in pixels if this percentage were picked: the same sum as :root's font-size in style.css. */
+/** The text's size in pixels if this percentage were picked: the same sum as :root's font-size in style/theme.css. */
 export const textPxAt = (percent: number) =>
   Math.min(40, Math.max(12, ((applePhoneText() || (measured("medium sans-serif") || 16) * 1.0625) * percent) / 100));
 
-/** The text's size on the screen now, in pixels, and the layout's unit (style.css, --u) that goes with it. */
+/** The text's size on the screen now, in pixels, and the layout's unit (style/theme.css, --u) that goes with it. */
 export const textPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 17;
 export const unitPx = (text = textPx()) => 0.5 + text / 34;
 
 /**
  * How the layout fits the text: "tight" when the screen is under 18 letters-high wide (390 px at 17 px is 23), so what
- * sits side by side goes one under the other (style.css). Counted from both, so a small phone and a large text size are
+ * sits side by side goes one under the other (style/tight.css). Counted from both, so a small phone and a large text size are
  * the same case.
  */
 export const fitOf = (text: number) => (innerWidth / text < 18 ? "tight" : "usual");

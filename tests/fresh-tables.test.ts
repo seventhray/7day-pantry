@@ -33,8 +33,8 @@ check(
 {
   const read = (f: string) => fs.readFileSync(new URL(`../web/src/${f}`, import.meta.url), "utf8"),
     sealed = read("sealed.ts"),
-    store = read("store.ts"),
-    body = store.slice(store.indexOf("function fromServer("), store.indexOf("// ---- an encrypted household"));
+    rows = read("store/rows.ts"),
+    body = rows.slice(rows.indexOf("function fromServer("), rows.indexOf("/** With no connection yet"));
   const has = new Set(
       [.../export const WORDS = \[([^\]]*)\]/.exec(sealed)![1]!.matchAll(/"(\w+)"/g)]
         .map(m => `my${m[1]}`)

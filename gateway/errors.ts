@@ -8,7 +8,7 @@ import path from "node:path";
 import { asReport, sameFault, type ErrorReport } from "../shared/errors.ts";
 
 const STATE = path.join(os.homedir(), ".local/state/shopping-list");
-export const ERRORS_FILE = process.env.LIST_ERRORS ?? path.join(STATE, "errors.json"),
+export const ERRORS_FILE = process.env.LIST_ERRORS ?? path.join(STATE, "reports/errors.json"),
   MAPS = process.env.LIST_MAPS ?? path.join(STATE, "maps");
 export type Fault = ErrorReport & {
   id: string;

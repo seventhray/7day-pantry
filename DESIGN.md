@@ -178,7 +178,7 @@ again. The devices send what the copy lacks: each keeps its last 500 changes for
 - **Messages** say what is wrong and the next step, without explaining.
 - **What can be undone** shows Undo for six seconds. What can't asks first.
 - **Touch areas** are 44 px, even where the button looks smaller.
-- **Sizes** are counted in `--u` (`web/src/style.css`), which grows half as fast as the text. The text goes from 70% to 200%, and
+- **Sizes** are counted in `--u` (`web/src/style/theme.css`), which grows half as fast as the text. The text goes from 70% to 200%, and
   `npm run test:textsize` looks for anything cut off.
 - **Colors** come from three choices: brightness, color theme and accent (`web/src/colors.ts`). Text keeps 4.5:1 in all of them.
 - **Accessibility:** WCAG 2.2 AA, checked by `npm run test:a11y`. Everything works by keyboard, and rows can be moved without dragging.

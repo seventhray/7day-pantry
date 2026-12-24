@@ -13,7 +13,7 @@ const TURN = 60; // pixels a finger has to travel to change the days
 
 /**
  * A finger across the days changes them: left for the seven after, right for the seven before. The days go along with
- * the finger, and go back if it is lifted too soon. Up and down stays the page's (touch-action, style.css). off: a meal
+ * the finger, and go back if it is lifted too soon. Up and down stays the page's (touch-action, style/meals.css). off: a meal
  * is being typed, which would be lost. now: the first day shown.
  */
 function useDaysSwipe(off: boolean, turn: (by: 1 | -1) => void, now: string) {

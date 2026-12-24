@@ -4,7 +4,6 @@ After=shopping-stdb.service
 Wants=shopping-stdb.service
 
 [Service]
-# The machine has other services: at this much something is wrong, and systemd starts it again.
 MemoryMax=1500M
 Type=simple
 WorkingDirectory=%h/Projects/shopping-list
@@ -12,6 +11,38 @@ EnvironmentFile=%h/Projects/shopping-list/deploy/live.env
 ExecStart=/usr/bin/node gateway/main.ts
 Restart=always
 RestartSec=5
+
+# It faces the internet, so it gets what it works with and nothing else (npm run test:confined). Of the home folder:
+# this project, the database owner's sign-in and the reader's models, to read, and the error reports, to write. The
+# folder with the session's sockets goes with the home folder: through them it could start programs outside of this.
+# What stays open to it is the network, this computer's own ports included.
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml -%h/.local/state/shopping-list/ocr-models
+BindPaths=%h/.local/state/shopping-list/reports
+InaccessiblePaths=-%h/Projects/shopping-list/.git
+ProtectSystem=strict
+TemporaryFileSystem=/mnt:ro /media:ro /srv:ro
+PrivateTmp=yes
+PrivateDevices=yes
+PrivatePIDs=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+UMask=0077
+TasksMax=200
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=default.target

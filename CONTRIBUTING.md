@@ -13,7 +13,8 @@ After a change in `server/`, run `npm run publish:dev`, and `npm run generate` i
 ## Where things are
 
     web/src/screens     the app's screens and sheets, a file each; what they share is in web/src
-    web/src/store.ts    what the screens show, and every change they make
+    web/src/store.ts    what the screens show, and every change they make; its parts are in web/src/store, each with a line on what it does
+    web/src/style.css   how it looks: the parts in web/src/style, in the order that counts
     shared              the rules both sides use: home.ts is the household as a device keeps it
     server/src          the database's module
     gateway             the web server in front of the database: files, limits, product search, reading pictures and receipts
