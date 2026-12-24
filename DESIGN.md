@@ -1,0 +1,179 @@
+# How 7day Pantry works
+
+A household shares lists, recipes and a meal plan. Every device has all of it, works with no signal, and shows a change from another
+device as soon as it arrives. The server passes changes on and can't read them.
+
+What the app is measured by is friction: few taps, no account form, no sync button, nothing to set up before the first item is on the
+list.
+
+[docs/ENCRYPTION.md](docs/ENCRYPTION.md) has the encryption, what it promises and what it does not. This document has the rest.
+
+## The parts
+
+- **The app** (`web`): React and Vite, installed from the browser or run in the Android app's WebView (`android`).
+- **The rules** (`server/src/index.ts`): what adding, merging, checking off, pricing and renaming do. They are the reducers of a
+  SpacetimeDB module. For an encrypted household they run on every device, over a small database in memory (`shared/local-db.ts`), so
+  there is one set of rules.
+- **The database**: SpacetimeDB. It keeps each household's log of locked changes, who may read which household, and roles.
+- **The gateway** (`gateway`): the only thing people's devices talk to. It serves the app and passes two of the database's addresses
+  through. SpacetimeDB by itself lets anyone who reaches it create databases. The gateway also does what a browser may not: product
+  searches, fetching a recipe's page, and reading pictures with a language model.
+- **The receipt reader for a server** (`ocr`), for devices that can't read a receipt themselves.
+
+## A change, from tap to everyone
+
+1. The app gives the change an ID and puts it in the outbox, on the device's disk. The screen shows it at once.
+2. While there is a connection the outbox sends its changes in order. The household's keeper (`shared/keeper.ts`) signs and locks them.
+3. The server gives each change the household's next number and the time, and passes it on.
+4. Every device applies the same changes in the same order with the same rules, and comes to the same state.
+5. The outbox lets a change go once this device has applied it from the log.
+
+### The outbox contract
+
+What every reducer keeps to, so that sending again is always safe:
+
+- A change carries its ID and the device's time. An ID that was applied already does nothing.
+- A change to something that is gone does nothing. It never throws, as that would hold up what waits behind it.
+- The newest edit wins, field by field. A device that was offline for an hour can't put old values over newer ones.
+- Only real errors throw: someone who is not in the household, or a text over its limit. The outbox drops the change and says so.
+
+### When you change a rule
+
+- A reducer that takes a change ID may use its arguments, the state and `ctx`. A clock, a random number or the device's language would
+  make devices come out differently.
+- When a reducer, or a word list it uses, comes out differently than before, `RULES` in `shared/home.ts` goes up. `npm run test:home`
+  fails until it does. Devices on older versions then ask to be restarted.
+- Tables only ever get more columns and more tables, so that the version before still works with the database.
+- Nobody can repair a household on the server. What needs mending is mended on the devices.
+
+## On the device
+
+- **The app opens with no signal.** The service worker (`web/src/sw.ts`) keeps the app. The last state and the outbox are in IndexedDB
+  (`web/src/disk.ts`). A device without IndexedDB keeps them in local storage.
+- **Several tabs** each write their own rows, and tell each other. Two of them sending one change does no harm.
+- **Offline is said when it is known.** A lost connection first shows on the dot alone. The word comes once an attempt to connect has
+  failed. A change with no answer for 8 seconds counts as a lost connection.
+- **The list is current** is what the app has to be right about. Done shopping asks the server, waits for every change to be saved, and
+  shows what is still open and what others have just added.
+- **Rows stay under the finger.** An item that was checked off stays in place for 3 seconds. A change from another device keeps the row
+  at the top of the screen where it is.
+
+## Joining
+
+An encrypted household is joined with an invite: 20 characters, in a link or a QR code after `#`, which browsers don't send to a
+server. docs/ENCRYPTION.md has what follows from it.
+
+On an iPhone an installed web app has storage of its own, apart from Safari's. So the join has to finish in the installed app: the page
+says to install first, and the manifest it uses then has no start address, so that the page's own address, code and all, is what gets
+installed.
+
+A household from before encryption has a join code of 12 characters. No new ones can be made, except on a server that
+allows it (`server_rules`), as the tests' does.
+
+## People and roles
+
+A person is an account: a first name, the devices signed in to it, and a membership in a household. There is no password and no email
+address. A recovery code signs a new device in as the same person. A code from one of their devices adds another.
+
+Admins invite, remove people, promote and demote, and delete the household. There is always one. Deleting takes 7 days, and any admin
+can stop it. If no admin has been there for 30 days, any member can become one.
+
+(In the code an admin is an `owner`, as in the first version.)
+
+## Items, stores and prices
+
+- **An item is known by its name.** History has every name the household has used, with its section, stores, products and prices. Another
+  name can lead to the same item (`also_called`).
+- **What a line on the list costs** is worked out in one place (`shared/totals.ts`): the package's size against the amount wanted, else
+  the price times the quantity. A price with no size, of something that is weighed, is a package's. Weight and volume are never worked
+  out from one another.
+- **Prices are whole numbers of a currency's smallest unit** (`shared/money.ts`), and are never converted. Offers in different
+  currencies are not compared.
+- **A package's size** is read from its name (`shared/sizes.ts`). Where the text leaves it open whether a measure is for each piece or
+  for all of them, the app shows its guess with a ~ and lets a person say.
+- **Any store** is a name and, if it has one, a website. A search for a product is limited to that website, and one page is read for its
+  price when a person picks it. Nothing is crawled, and a site that refuses is left alone.
+- **Sections** come from a word list (`shared/sections.ts`) until the household moves an item, which always wins.
+
+## Recipes and meals
+
+- **Imports** are read on the device (`shared/import-read.ts`, `shared/recipe-files.ts`): text, tables, and the files of about twenty
+  recipe apps, known by their shape and not by their name. A recipe link is fetched by the server. A picture is read by its language
+  model, after a yes. Nothing is saved before the person has seen it.
+- **From an ingredient to something to buy** (`shared/ingredients.ts`, `shared/purchase.ts`): the household's own item when one fits by
+  name, and the amount rounded to what is sold. "3 large eggs" is a dozen eggs, and two recipes with 3 eggs each are still one dozen.
+- **A meal** is a day, and a recipe or words. The calendar link hands out days and names, and only while it is on.
+
+## Receipts
+
+The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). `shared/receipt-ocr.ts` puts the words
+back into rows: it tries many tilts and curls, and keeps the one where the receipt's own sums come out right. `shared/receipt-names.ts`
+names the lines from what the household has taught, by barcode, then by the words printed.
+
+Lines nobody has taught can go to a language model on the server, as words alone, if the household allows it. The photo itself goes there
+only when the device can't read it, and after a yes.
+
+A person checks every line before anything is saved. Confirming makes all the changes at once.
+
+## Limits on strangers
+
+Anyone who can open a server's address can start a household there. These limits keep one person from filling the disk or stopping
+others:
+
+- **Households:** 50 new ones a day (`server_rules` can say otherwise).
+- **What a household hands in:** 64 MB a day, and 32 MB for its whole state (`shared/room.ts`). A full household can still delete, leave
+  and take someone out.
+- **Connections:** 60 a minute, 40 new sign-ins an hour and 80 open at once from one address, 3000 open in all.
+- **Lookups:** 30 a minute for a household, and 120 a minute and 5000 a day in all.
+- **Pictures and files:** 15 pictures and 90 other imports an hour for a household.
+- **The database's own tables,** which name every device that is connected, can't be asked for: the gateway reads what a device sends and
+  closes the connection.
+- **Fetching pages:** public addresses only, checked when connecting and after each redirect.
+
+The gateway knows visitors apart only when `LIST_IP_HEADER` is set (`.env.example`).
+
+## What the server learns about people
+
+`web/public/privacy.html` says it for the people who use a server. It has to stay true. A change to what leaves a device, what is stored
+or how long it is kept changes that page too. Error reports (`shared/errors.ts`) are asked for once, leave out names and texts, and don't
+say whose device it was. There are no usage statistics.
+
+SpacetimeDB keeps every change in its files for good, deleted rows included. `scripts/clean-history.sh` makes the database anew from the
+rows it has, checks it, and deletes the old files. 7daypantry.com does that every month.
+
+## Looking after a server
+
+`npm start` and the container need nothing of this. The scripts are how 7daypantry.com is run (`deploy`), with its settings in
+`deploy/live.env`.
+
+- **`scripts/deploy.sh`** builds everything first. The database, the app and the gateway then change within a second or two. Files of the
+  version before stay for one more, as an open app may still load one.
+- **`scripts/rollback.sh`** goes back to the version before in seconds. The data stays. It refuses when that version could not read a
+  household.
+- **`scripts/backup.sh`** copies the database and the keys that sign people's sign-ins. Without the keys a restored server knows nobody.
+  The database stops for the second the copy takes.
+- **`scripts/restore-test.sh`** starts a server from the newest copy, signs in and makes a change, every week.
+
+### Restoring
+
+Stop the gateway and the database, move the database's folder aside, unpack the copy with `tar -C / --zstd -xf <copy>`, and start both
+again. The devices send what the copy lacks: each keeps its last 500 changes for that.
+
+## How the app looks and speaks
+
+- **"Device", not "phone",** in what people read. Comments may say phone.
+- **Buttons** have the simplest word that informs: Add, not Add one more. Nouns for fields, verbs for buttons, sentence case.
+- **Messages** say what is wrong and the next step, without explaining.
+- **What can be undone** shows Undo for six seconds. What can't asks first.
+- **Touch areas** are 44 px, even where the button looks smaller.
+- **Sizes** are counted in `--u` (`web/src/style.css`), which grows half as fast as the text. The text goes from 70% to 200%, and
+  `npm run test:textsize` looks for anything cut off.
+- **Colors** come from three choices: brightness, color theme and accent (`web/src/colors.ts`). Text keeps 4.5:1 in all of them.
+- **Accessibility:** WCAG 2.2 AA, checked by `npm run test:a11y`. Everything works by keyboard, and rows can be moved without dragging.
+
+## Not there yet
+
+- Other languages. Item names can be in any script, but sections, units and ingredients are read as English.
+- A security review by people who do that for a living.
+- An app that doesn't come from the server each time it is updated, which end-to-end encryption in a web page can't get around.
+- One person in several households at a time.

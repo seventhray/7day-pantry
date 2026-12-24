@@ -1,0 +1,594 @@
+// An item at a store: products, prices and sizes.
+import { useState, useRef, useEffect } from "react";
+import { formatSize, readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
+import { searchLink, readPastedLink, domainOf, readsPrice } from "../../../shared/stores.ts";
+import { has } from "../extras.ts";
+import { money, plain, readPrice, about, perUnit } from "../format.ts";
+import { keyOf } from "../parse.ts";
+import * as S from "../store.ts";
+import type { Store } from "../store.ts";
+import { CheckIcon, OpenIcon, PlusIcon, CloseIcon } from "./icons.tsx";
+
+/**
+ * One store in an item's sheet: its linked product, or a search link and a product lookup. Both search for the name and
+ * note.
+ */
+export function StoreOption({
+  store,
+  name,
+  query,
+  itemKey,
+}: {
+  store: Store;
+  name: string;
+  query: string;
+  itemKey: string;
+}) {
+  const d = S.useList();
+  const option = d.options.find(o => o.key === itemKey && o.storeUid === store.uid);
+  const plainUid = `${store.uid}|${itemKey}`;
+  // A bare number typed as a size takes the unit this item's other offers use ("96" next to "64 oz" is 96 oz).
+  const usualUnit = d.storePrices.find(p => p.key === itemKey && p.sizeQty > 0)?.sizeUnit ?? "ct";
+  // The store's offers for this item: its plain price first, then products and sizes in the order they were added.
+  const offers = d.storePrices
+    .filter(p => p.key === itemKey && p.storeUid === store.uid)
+    .sort((a, b) => Number(b.uid === plainUid) - Number(a.uid === plainUid) || a.at - b.at);
+  const [blank, setBlank] = useState<string[]>([]); // new offers being typed, not saved yet
+  const here_ = useRef<HTMLLIElement>(null);
+  // Back from this store's page with the item's sheet open: go to the field the page was for. A product's page puts the
+  // cursor in that product's price; a search opens Paste link. No separate question.
+  useEffect(() => {
+    const a = d.asking;
+    if (!a || a.storeUid !== store.uid || keyOf(a.name) !== itemKey) return;
+    S.stopAsking();
+    if (!a.url) {
+      setPasting(true);
+      return;
+    }
+    const o = offers.find(x => x.url === a.url) ?? offers[0];
+    const el =
+      (o && here_.current?.querySelector<HTMLInputElement>(`input.store-price[data-offer="${o.uid}"]`)) ??
+      here_.current?.querySelector<HTMLInputElement>("input.store-price");
+    if (!el) return;
+    el.scrollIntoView({ block: "center" });
+    el.focus();
+    el.select();
+    el.classList.add("asked");
+    setTimeout(() => el.classList.remove("asked"), 2400);
+  }, [d.asking]);
+  const paid = d.prices.filter(p => p.key === itemKey && p.storeUid === store.uid).sort((a, b) => b.at - a.at)[0];
+  const [hits, setHits] = useState<{ title: string; url: string; price: number; image: string }[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const search = searchLink(store, d.sealed ? name : query); // encrypted: never the note
+  const find = async () => {
+    setBusy(true);
+    setError("");
+    // encrypted: the item's name alone, never its note
+    const r = await S.findProducts(store.uid, d.sealed ? name : query);
+    setHits(r.hits);
+    setError(r.error);
+    setBusy(false);
+  };
+  const here = !!option;
+  const assign = () => {
+    if (!here) S.linkOption(name, store.uid, "", "");
+  };
+  /** A found or pasted product becomes an offer at this store, with the size read from its name. */
+  const addProduct = (product: string, url: string, cents: number) => {
+    saveProduct(offers, { name, store, product, url, cents }, setReading);
+    assign();
+  };
+  const [pasting, setPasting] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [pasted, setPasted] = useState("");
+  const [pastedName, setPastedName] = useState("");
+  const [nameEdited, setNameEdited] = useState(false); // until someone edits the name, it follows the link
+  const link = readPastedLink(pasted);
+  const onPaste = (v: string) => {
+    setPasted(v);
+    if (!nameEdited) setPastedName(readPastedLink(v)?.product ?? "");
+  };
+  const savePasted = () => {
+    if (!link) return;
+    addProduct((pastedName.trim() || link.product || name).slice(0, 160), link.url, -1);
+    setPasting(false);
+    setPasted("");
+    setPastedName("");
+    setNameEdited(false);
+    setHits(null);
+  };
+  const rows = [
+    ...offers.map(o => ({ uid: o.uid, offer: o as S.StorePrice | undefined })),
+    ...(offers.length ? [] : [{ uid: plainUid, offer: undefined }]),
+    ...blank.filter(u => !offers.some(o => o.uid === u)).map(u => ({ uid: u, offer: undefined })),
+  ];
+  return (
+    <li className="storeopt" ref={here_}>
+      <div className="store-actions">
+        <button
+          className={here ? "chip small on" : "chip small"}
+          aria-pressed={here}
+          aria-label={`Buy at ${store.name}`}
+          onClick={() => (here ? S.unlinkOption(option!.uid) : S.linkOption(name, store.uid, "", ""))}
+        >
+          {here && <CheckIcon size={14} />} {store.name}
+        </button>
+        <span>
+          {search && (
+            <a
+              className="plain small with-icon"
+              href={search}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => S.noteOpened(name, store.uid, "", "")}
+            >
+              Search <OpenIcon size={14} />
+            </a>
+          )}
+          {has("search") && domainOf(store) && (
+            <button className="plain small" disabled={busy} onClick={find}>
+              {busy ? "Finding…" : "Find"}
+            </button>
+          )}
+          <button className="plain small" onClick={() => setPasting(!pasting)}>
+            Paste link
+          </button>
+        </span>
+      </div>
+      {option?.product && (
+        <div className="spread">
+          {option.url ? (
+            <a
+              className="product-link"
+              href={option.url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => S.noteOpened(name, store.uid, option.product, option.url)}
+            >
+              {option.product} <OpenIcon size={13} />
+            </a>
+          ) : (
+            <span className="muted">{option.product}</span>
+          )}
+          <button
+            className="plain small"
+            onClick={() => S.linkOption(name, store.uid, "", "")}
+            aria-label="Remove product"
+          >
+            Remove
+          </button>
+        </div>
+      )}
+      <div className="offer offer-head" aria-hidden>
+        <span />
+        <span>Size</span>
+        <span>Price</span>
+        <span />
+      </div>
+      {rows.map((r, i) => (
+        <OfferRow
+          key={r.uid}
+          uid={r.uid}
+          offer={r.offer}
+          store={store}
+          name={name}
+          first={i === 0}
+          usualUnit={usualUnit}
+          pound={d.storePrices.some(p => p.key === itemKey && p.sizeUnit === "lb")}
+          hint={i === 0 && paid ? `${money(paid.price, store.uid)} paid` : money(0, store.uid)}
+        />
+      ))}
+      <button
+        aria-label="Add another size or product"
+        className="plain small add-offer with-icon"
+        onClick={() => setBlank([...blank, crypto.randomUUID().replace(/-/g, "").slice(0, 16)])}
+      >
+        <PlusIcon size={14} /> Add
+      </button>
+      {pasting && d.sealed && <p className="muted small-note">The server opens the page to read its price.</p>}
+      {pasting && (
+        <form
+          className="paste"
+          onSubmit={e => {
+            e.preventDefault();
+            savePasted();
+          }}
+        >
+          <input
+            value={pasted}
+            onChange={e => onPaste(e.target.value)}
+            placeholder={`Paste a ${store.name} product link`}
+            aria-label={`Product link at ${store.name}`}
+            inputMode="url"
+            autoFocus
+          />
+          {pasted.trim() && !link && <p className="error">That isn't an https link.</p>}
+          {link && (
+            <input
+              value={pastedName}
+              onChange={e => {
+                setPastedName(e.target.value);
+                setNameEdited(true);
+              }}
+              placeholder={name}
+              maxLength={160}
+              aria-label="Product name"
+            />
+          )}
+          <button className="primary small" disabled={!link} aria-label="Save link">
+            Save
+          </button>
+        </form>
+      )}
+      {reading && (
+        <p className="muted small-note" role="status">
+          Reading the price from {store.name}'s page…
+        </p>
+      )}
+      {error && <p className="error">{error}</p>}
+      {hits && hits.length === 0 && !error && (
+        <p className="muted">No products found. Try Search, then paste the product's link.</p>
+      )}
+      {hits && hits.length > 0 && (
+        <ul className="hits">
+          {hits.map(h => (
+            <li key={h.url}>
+              <button
+                onClick={() => {
+                  addProduct(h.title, h.url, h.price);
+                  setHits(null);
+                }}
+              >
+                {h.image ? (
+                  <img
+                    className="hit-img"
+                    src={h.image}
+                    alt=""
+                    loading="lazy"
+                    width={48}
+                    height={48}
+                    onError={e => {
+                      (e.target as HTMLImageElement).style.visibility = "hidden";
+                    }}
+                  />
+                ) : (
+                  <span className="hit-img" aria-hidden />
+                )}
+                <span>
+                  {h.title}
+                  {h.price > 0 && <span className="hit-price"> {money(h.price, store.uid)} online</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+/**
+ * One offer at a store: its product (if any), price and package size, saved when a field is left or the sheet closes.
+ */
+function OfferRow({
+  uid,
+  offer,
+  store,
+  name,
+  first,
+  hint,
+  usualUnit,
+  pound,
+}: {
+  uid: string;
+  offer?: S.StorePrice;
+  store: Store;
+  name: string;
+  first: boolean;
+  hint: string;
+  usualUnit: string;
+  pound: boolean;
+}) {
+  const [price, setPrice] = useState(offer && offer.price >= 0 ? plain(offer.price, store.uid) : "");
+  const [size, setSize] = useState(
+    offer ? formatSize(offer.sizeQty > 0 ? { qty: offer.sizeQty, unit: offer.sizeUnit } : null, offer.pack) : "",
+  );
+  // A size or price set elsewhere (a found product, another phone) shows here unless this field is being typed in.
+  const whole = offer && offer.sizeQty > 0 ? { qty: offer.sizeQty, unit: offer.sizeUnit } : null,
+    pack = offer?.pack ?? null,
+    shownSize = formatSize(whole, pack);
+  const shownPrice = offer && offer.price >= 0 ? plain(offer.price, store.uid) : "";
+  const editing = useRef(false);
+  useEffect(() => {
+    if (!editing.current) {
+      setSize(shownSize);
+      setPrice(shownPrice);
+    }
+  }, [shownSize, shownPrice]);
+  const save = (priceText: string, sizeText: string) => {
+    editing.current = false;
+    const cents = priceText.trim() === "" ? -1 : readPrice(priceText, store.uid);
+    if (cents === null) return;
+    const as = sizeText.trim() === shownSize,
+      read = as ? null : readSize(sizeText.trim().replace(/^(\d+(?:[.,]\d+)?)$/, `$1 ${usualUnit}`));
+    const sz = as ? (whole ?? { qty: 0, unit: "" }) : (read?.size ?? (sizeText.trim() ? null : { qty: 0, unit: "" }));
+    if (!sz) return;
+    if (as && offer ? offer.price === (cents < 0 ? -1 : cents) : !offer && cents < 0 && !sz.qty) return;
+    S.putOffer({
+      uid,
+      name,
+      storeUid: store.uid,
+      product: offer?.product ?? "",
+      url: offer?.url ?? "",
+      cents: cents < 0 ? -1 : cents,
+      sizeQty: sz.qty,
+      sizeUnit: sz.unit,
+      source: cents < 0 ? "" : "typed",
+      ...(as ? {} : { pack: read?.pack ?? null }),
+    });
+  };
+  const latest = useRef({ price, size, save });
+  latest.current = { price, size, save };
+  useEffect(
+    () => () => {
+      const l = latest.current;
+      if (editing.current) l.save(l.price, l.size);
+    },
+    [],
+  );
+  const per = offer ? unitPrice(offer.price, whole) : null;
+  /** Which one the printed measure is: said by a person, it is no guess any more. */
+  const settle = (how: "each" | "total") => {
+    if (!offer || !whole || !pack) return;
+    const sz = asPack(whole, pack, how);
+    S.putOffer({
+      uid,
+      name,
+      storeUid: store.uid,
+      product: offer.product,
+      url: offer.url,
+      cents: offer.price,
+      sizeQty: sz.qty,
+      sizeUnit: sz.unit,
+      source: (offer.source ?? "") as S.PriceSource,
+      pack: { count: pack.count, how, sure: true },
+    });
+  };
+  const what = first ? "" : `${offer?.product || "another size"} `;
+  const blur = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+  };
+  return (
+    <div className="offer">
+      <span className="offer-name">
+        {offer?.product ? (
+          offer.url ? (
+            <a
+              className="product-link"
+              href={offer.url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => S.noteOpened(name, store.uid, offer.product, offer.url)}
+            >
+              {offer.product} <OpenIcon size={13} />
+            </a>
+          ) : (
+            offer.product
+          )
+        ) : (
+          <span className="muted">{first ? "Usual size" : "Other size"}</span>
+        )}
+        {per && (
+          <span className="muted">
+            {" "}
+            · {about(offer!, perUnit(per, store.uid, pound))}
+            {pack && ` · ${money(Math.round(offer!.price / pack.count), store.uid)}/ea`}
+          </span>
+        )}
+        {offer?.code && (
+          <span className="muted barcode" title="Barcode number, from a receipt">
+            {" "}
+            · <span className="mono">{offer.code}</span>
+          </span>
+        )}
+      </span>
+      <input
+        className="offer-size"
+        value={size}
+        placeholder={S.region().measures === "metric" ? "500 g" : "64 oz"}
+        aria-label={`Size ${first ? "" : "for " + what}at ${store.name}`.replace("  ", " ")}
+        onChange={e => {
+          editing.current = true;
+          setSize(e.target.value);
+        }}
+        onBlur={e => save(price, e.target.value)}
+        onKeyDown={blur}
+      />
+      <input
+        className="store-price"
+        data-offer={uid}
+        value={price}
+        inputMode="decimal"
+        placeholder={hint}
+        aria-label={`Price ${first ? "" : "for " + what}at ${store.name}`.replace("  ", " ")}
+        onChange={e => {
+          editing.current = true;
+          setPrice(e.target.value);
+        }}
+        onBlur={e => save(e.target.value, size)}
+        onKeyDown={blur}
+      />
+      {offer ? (
+        <button
+          className="icon small-icon remove-offer"
+          aria-label={`Remove ${offer.product || "this price"} at ${store.name}`}
+          title="Remove (Undo appears)"
+          onClick={() => S.removeOffer(offer, name, store.name)}
+        >
+          <CloseIcon size={16} />
+        </button>
+      ) : (
+        <span />
+      )}
+      {pack && whole && (
+        <div className="offer-pack" role="group" aria-label={`What ${formatSize(printedOf(whole, pack))} is`}>
+          <span className="muted">
+            {pack.count} in it. {formatSize(printedOf(whole, pack))} is
+          </span>
+          <button
+            className={pack.how === "each" ? "chip small on" : "chip small"}
+            aria-pressed={pack.how === "each"}
+            onClick={() => settle("each")}
+          >
+            each
+          </button>
+          <button
+            className={pack.how === "total" ? "chip small on" : "chip small"}
+            aria-pressed={pack.how === "total"}
+            onClick={() => settle("total")}
+          >
+            in all
+          </button>
+          {!pack.sure && <span className="muted">a guess</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A product at a store becomes a price for that product (a SKU): the offer with the same link is updated, a plain price
+ * with no product yet takes it, or it is a new offer. The size is read from its name. Where the store's pages answer,
+ * the page's own price and barcode number follow (shared/stores.ts, pagePrice). Returns the offer's uid.
+ */
+function saveProduct(
+  offers: S.StorePrice[],
+  p: {
+    name: string;
+    store: S.Store;
+    product: string;
+    url: string;
+    cents: number;
+    size?: { qty: number; unit: string } | null;
+    typed?: boolean;
+  },
+  reading?: (busy: boolean) => void,
+) {
+  const same = p.url ? offers.find(o => o.url === p.url) : undefined;
+  const plain = offers.find(o => !o.product && !o.url);
+  const base = same ?? plain;
+  const got = p.size ? null : readSize(p.product),
+    size = p.size ?? got?.size ?? null;
+  const offer = {
+    name: p.name,
+    storeUid: p.store.uid,
+    product: p.product || base?.product || "",
+    url: p.url,
+    cents: p.cents > 0 ? p.cents : (base?.price ?? -1),
+    sizeQty: size?.qty ?? base?.sizeQty ?? 0,
+    sizeUnit: size?.unit ?? base?.sizeUnit ?? "",
+    ...(size ? { pack: got?.pack ?? null } : {}),
+  };
+  const uid = S.putOffer({
+    uid: base?.uid,
+    ...offer,
+    source: p.cents > 0 ? (p.typed ? "typed" : "search") : ((base?.source as S.PriceSource | undefined) ?? ""),
+  });
+  if (p.url && readsPrice(p.url)) {
+    reading?.(true);
+    void S.readPage(p.store.uid, p.url).then(r => {
+      reading?.(false);
+      const from = offer.sizeQty > 0 ? null : readSize(r.title),
+        sz = from?.size;
+      // A price the person typed stands; the page fills in one that is missing or came from a search snippet.
+      // One in another currency than the store's is not its price (a site showing its prices for abroad).
+      if (r.price > 0 && (!r.currency || r.currency === S.currencyAt(p.store.uid)) && !(p.typed && p.cents > 0))
+        S.putOffer({
+          uid,
+          ...offer,
+          cents: r.price,
+          sizeQty: sz?.qty ?? offer.sizeQty,
+          sizeUnit: sz?.unit ?? offer.sizeUnit,
+          ...(from ? { pack: from.pack } : {}),
+          source: "page",
+        });
+      if (r.code) S.setOfferCode(uid, r.code);
+    });
+  }
+  return uid;
+}
+
+/**
+ * Back from a product's page with no sheet open (it was opened from the list), the list asks that product's price:
+ * "Price at Sam's Club for Member's Mark Coffee, 40 oz?". With the item's sheet open, the sheet's own price field takes
+ * the cursor instead (StoreOption).
+ */
+export function AskPrice({ ask }: { ask: S.Opened }) {
+  const d = S.useList();
+  const [price, setPrice] = useState("");
+  const st = d.stores.find(s => s.uid === ask.storeUid);
+  if (!st || !ask.url) return null;
+  const key = keyOf(ask.name);
+  const offers = d.storePrices.filter(p => p.key === key && p.storeUid === st.uid);
+  const o = offers.find(x => x.url === ask.url);
+  const sz = o?.sizeQty ? { qty: o.sizeQty, unit: o.sizeUnit } : parseSize(ask.product);
+  const what = [ask.product || ask.name, sz ? formatSize(sz) : ""].filter(Boolean).join(", ");
+  const cents = readPrice(price, st.uid) || -1;
+  const save = () => {
+    if (cents < 0) return;
+    if (o)
+      S.putOffer({
+        uid: o.uid,
+        name: ask.name,
+        storeUid: st.uid,
+        product: o.product,
+        url: o.url,
+        cents,
+        sizeQty: o.sizeQty,
+        sizeUnit: o.sizeUnit,
+        source: "typed",
+      });
+    else
+      saveProduct(offers, {
+        name: ask.name,
+        store: st,
+        product: ask.product,
+        url: ask.url,
+        cents,
+        size: sz,
+        typed: true,
+      });
+    if (!d.options.some(x => x.key === key && x.storeUid === st.uid)) S.linkOption(ask.name, st.uid, "", "");
+    S.stopAsking();
+  };
+  return (
+    <form
+      className="ask-price"
+      onSubmit={e => {
+        e.preventDefault();
+        save();
+      }}
+    >
+      <label>
+        Price at {st.name} for {what}?
+        <span className="inline">
+          <input
+            value={price}
+            onChange={e => setPrice(e.target.value)}
+            inputMode="decimal"
+            placeholder={o && o.price >= 0 ? plain(o.price, st.uid) : money(0, st.uid)}
+            aria-label={`Price at ${st.name} for ${ask.name}`}
+            autoFocus
+          />
+          <button className="primary small" disabled={cents < 0}>
+            Save
+          </button>
+          <button type="button" className="plain small" onClick={S.stopAsking}>
+            Not now
+          </button>
+        </span>
+      </label>
+    </form>
+  );
+}

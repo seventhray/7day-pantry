@@ -1,0 +1,264 @@
+// The way to the Android app's test group: offered on Android in the browser, and to nobody else.
+//   npm run test:beta       (needs npm run dev)
+import { later as past } from "./phones.ts";
+import fs from "node:fs";
+import puppeteer, { type Page } from "puppeteer-core";
+
+const APP = "http://127.0.0.1:4280",
+  SHOTS = new URL("./screens/", import.meta.url).pathname,
+  GROUP = "https://groups.google.com/g/7day-pantry-closed-testing/about";
+const ANDROID =
+    "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  ASK = "Help test the Android app.",
+  LINE = "Android beta",
+  NEXT = "Joined the group?",
+  APP_LINE = "Get the Android app",
+  OPT_IN = "https://play.google.com/apps/testing/com.sevendaypantry.app";
+fs.mkdirSync(SHOTS, { recursive: true });
+let passed = 0,
+  failed = 0;
+const check = (name: string, ok: boolean, extra = "") => {
+  ok ? passed++ : failed++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${!ok && extra ? "  (" + extra + ")" : ""}`);
+};
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",
+  headless: true,
+  args: ["--no-sandbox"],
+});
+const text = (p: Page) => p.evaluate(() => document.body.innerText);
+const until = async (p: Page, f: (s: string) => boolean, ms = 10_000) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (f(await text(p).catch(() => ""))) return true;
+    await sleep(80);
+  }
+  return false;
+};
+const tap = async (p: Page, l: string, ms = 4000) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (
+      await p.evaluate(l => {
+        const b = [...document.querySelectorAll<HTMLElement>("button:not(:disabled), a")]
+          .filter(x => x.getAttribute("aria-label") === l || x.textContent?.trim() === l)
+          .at(-1);
+        b?.click();
+        return !!b;
+      }, l)
+    )
+      return true;
+    await sleep(80);
+  }
+  return false;
+};
+const inMenu = async (p: Page) => {
+  await p.evaluate(() =>
+    ([...document.querySelectorAll(".bottombar button")].find(b => b.textContent === "More") as HTMLElement).click(),
+  );
+  await until(p, s => s.includes("Send feedback"));
+  const there = (await text(p)).includes(LINE);
+  await tap(p, "Done");
+  await sleep(200);
+  return there;
+};
+/** Someone in a new household with one thing on the list. The code is put off, or noted as saved. */
+async function someone(agent: string, before?: (p: Page) => Promise<unknown>) {
+  const p = await (await browser.createBrowserContext()).newPage();
+  await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  if (agent) await p.setUserAgent(agent);
+  await before?.(p);
+  await p.goto(APP);
+  await until(p, s => s.includes("New household"));
+  await p.type("input[autocomplete=given-name]", "Ruth");
+  await tap(p, "Start a new household");
+  return p;
+}
+/** Saves the recovery code the first screen shows, as a person does. */
+const save = async (p: Page) => {
+  await until(p, s => s.includes("last four characters"));
+  const code = await p.$eval(".join-code", e => e.textContent!.trim());
+  await p.type(".recovery input", code.slice(-4));
+  await sleep(100);
+  await p.evaluate(() =>
+    [...document.querySelectorAll<HTMLButtonElement>(".recovery button")]
+      .find(b => /Done|Save|Continue|Confirm/.test(b.textContent!) && !b.disabled)
+      ?.click(),
+  );
+};
+const add = async (p: Page, name: string) => {
+  await p.waitForSelector(".addbox input");
+  await p.type(".addbox input", name);
+  await p.keyboard.press("Enter");
+  await until(p, s => s.includes(name));
+};
+
+try {
+  await Promise.all([
+    (async () => {
+      const p = await someone(ANDROID);
+      await save(p);
+      await add(p, "Radish");
+      check("the notice waits for the other questions", !(await text(p)).includes(ASK));
+      await tap(p, "Got it");
+      await until(p, s => s.includes("Send error reports?"));
+      check("…one at a time", !(await text(p)).includes(ASK));
+      await tap(p, "No");
+      check(
+        "on Android, the list asks for testers",
+        await until(p, s => s.includes(ASK)),
+        (await text(p)).slice(0, 400),
+      );
+      await p.screenshot({ path: SHOTS + "beta-1-notice.png" });
+      await tap(p, "Not now");
+      check("…and stops when told so", await until(p, s => !s.includes(ASK)));
+      await p.reload();
+      await until(p, s => s.includes("Radish"));
+      await sleep(500);
+      check("…for good, with no second step", !(await text(p)).includes(ASK) && !(await text(p)).includes(NEXT));
+      check("More keeps the way there", await inMenu(p));
+      await p.evaluate(() =>
+        (
+          [...document.querySelectorAll(".bottombar button")].find(b => b.textContent === "More") as HTMLElement
+        ).click(),
+      );
+      await until(p, s => s.includes(LINE));
+      await p.screenshot({ path: SHOTS + "beta-2-more.png" });
+      const looks = await p.evaluate(
+        l =>
+          [
+            [...document.querySelectorAll("a.menu-item")].find(a => a.textContent!.includes(l))!,
+            document.querySelector("button.menu-item")!,
+          ].map(e => {
+            const c = getComputedStyle(e);
+            return [c.color, c.textDecorationLine, c.fontSize].join();
+          }),
+        LINE,
+      );
+      check("…as a line like the others", looks[0] === looks[1], looks.join(" | "));
+      check(
+        "…to the group's page",
+        (await p.evaluate(
+          l => [...document.querySelectorAll("a")].find(a => a.textContent!.includes(l))?.href,
+          LINE,
+        )) === GROUP,
+      );
+      check(
+        "…and the app's own page under it",
+        (await p.evaluate(
+          l =>
+            [...document.querySelectorAll("a.menu-item")].find(a => a.textContent!.includes(l))?.getAttribute("href"),
+          APP_LINE,
+        )) === OPT_IN,
+      );
+      await p.goto(APP + "/demo");
+      await until(p, s => s.includes("Bananas"));
+      check("the demo has none of it", !(await inMenu(p)));
+    })(),
+    (async () => {
+      const p = await someone(ANDROID);
+      await save(p);
+      await add(p, "Radish");
+      await tap(p, "Got it");
+      await tap(p, "No");
+      await until(p, s => s.includes(ASK));
+      const ctx = p.browserContext(),
+        opened = new Promise<string>(y =>
+          ctx.on("targetcreated", t => {
+            if (t.url().includes("google") || t.type() === "page") y(t.url());
+          }),
+        );
+      await tap(p, "Join group");
+      check(
+        "Join group opens a page of its own",
+        await Promise.race([opened.then(() => true), sleep(4000).then(() => false)]),
+      );
+      check("…and the second step takes its place", await until(p, s => !s.includes(ASK) && s.includes(NEXT)));
+      await p.bringToFront();
+      await p.reload();
+      check("…still there after a reload", await until(p, s => s.includes("Radish") && s.includes(NEXT)));
+      await p.screenshot({ path: SHOTS + "beta-3-app.png" });
+      check(
+        "…to the page for testers",
+        (await p.evaluate(() =>
+          [...document.querySelectorAll<HTMLAnchorElement>(".hint a")]
+            .find(a => a.textContent === "Get app")
+            ?.getAttribute("href"),
+        )) === OPT_IN,
+      );
+      await tap(p, "Not now");
+      check("…and stops when told so", await until(p, s => !s.includes(NEXT)));
+    })(),
+    (async () => {
+      const p = await someone(ANDROID);
+      await past(p);
+      await add(p, "Radish");
+      await tap(p, "Got it");
+      await sleep(300);
+      await tap(p, "No", 1500);
+      await sleep(500);
+      check(
+        "without a recovery code, that comes first",
+        !(await text(p)).includes(ASK) && (await text(p)).includes("No recovery code"),
+        (await text(p)).slice(0, 300),
+      );
+    })(),
+    (async () => {
+      const p = await someone(ANDROID, p =>
+        p.evaluateOnNewDocument(() => {
+          if (!sessionStorage.getItem("opened")) {
+            sessionStorage.setItem("opened", "1");
+            Object.defineProperty(document, "referrer", { value: "android-app://com.sevendaypantry.app/" });
+          }
+        }),
+      );
+      await save(p);
+      await add(p, "Radish");
+      await tap(p, "Got it");
+      await tap(p, "No");
+      await sleep(600);
+      check(
+        "the app from Google Play doesn't ask for testers of itself",
+        !(await text(p)).includes(ASK) && !(await inMenu(p)),
+        (await text(p)).slice(0, 300),
+      );
+      await p.reload();
+      await until(p, s => s.includes("Radish"));
+      await sleep(500);
+      check("…nor when it loads again", !(await text(p)).includes(ASK) && !(await inMenu(p)));
+    })(),
+    (async () => {
+      // As the page of a server that isn't the app's own (gateway/files.ts)
+      const p = await someone(ANDROID, p =>
+        p.evaluateOnNewDocument(`new MutationObserver((_, o) => {
+          if (!document.head) return;
+          const m = document.createElement("meta");
+          m.name = "without";
+          m.content = "android";
+          document.head.append(m);
+          o.disconnect();
+        }).observe(document, { childList: true, subtree: true })`),
+      );
+      await save(p);
+      await add(p, "Radish");
+      await tap(p, "Got it");
+      await tap(p, "No");
+      await sleep(600);
+      check("another server's app doesn't ask", !(await text(p)).includes(ASK) && !(await inMenu(p)));
+    })(),
+    (async () => {
+      const p = await someone("");
+      await save(p);
+      await add(p, "Radish");
+      await tap(p, "Got it");
+      await tap(p, "No");
+      await sleep(600);
+      check("a computer is not asked", !(await text(p)).includes(ASK) && !(await inMenu(p)));
+    })(),
+  ]);
+} finally {
+  await browser.close();
+}
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

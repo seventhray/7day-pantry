@@ -1,0 +1,16 @@
+[Unit]
+Description=Shopping list: make the database anew, without the history of what was deleted (scripts/clean-history.sh)
+OnFailure=notify-failure@%n.service
+
+# Tried again an hour later, twice; the alert comes when none of it worked.
+StartLimitIntervalSec=20h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+Restart=on-failure
+RestartSec=1h
+ExecStart=%h/Projects/shopping-list/scripts/clean-history.sh
+TimeoutStartSec=30min
+# However it ends, also when systemd stops it at the timeout, the app is there after it: the scripts' own traps do not get to run then.
+ExecStopPost=-/usr/bin/systemctl --user --no-block start shopping-stdb shopping-gateway

@@ -1,0 +1,9 @@
+[Unit]
+Description=Shopping list: delete the database's history on the 1st of each month
+
+[Timer]
+OnCalendar=*-*-01 03:25
+Persistent=true
+
+[Install]
+WantedBy=timers.target

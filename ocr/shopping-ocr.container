@@ -1,0 +1,20 @@
+# Receipt OCR for 7day Pantry (ocr/server.py), installed by scripts/deploy.sh from the repo. Local only: the gateway sends
+# it receipt photos on 127.0.0.1:8897. No network out, nothing kept on disk.
+[Unit]
+Description=Shopping list receipt OCR (127.0.0.1:8897)
+
+[Container]
+ContainerName=shopping-ocr
+Image=localhost/shopping-ocr:current
+PublishPort=127.0.0.1:8897:8897
+Network=shopping-ocr.network
+ReadOnly=true
+Tmpfs=/tmp
+PodmanArgs=--memory=2g --cpus=6
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

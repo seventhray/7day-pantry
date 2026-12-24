@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sevendaypantry.app",
+      "sha256_cert_fingerprints": [
+        "42:F6:84:F4:85:A6:21:E0:86:23:C3:54:C8:B5:83:1C:6B:11:C2:61:28:84:A6:2C:0D:0E:3D:3B:B4:67:C8:47",
+        "4E:30:06:A3:3A:07:52:BB:47:0F:C5:55:78:FD:A2:4C:3D:84:5F:B4:11:7B:0E:E7:41:AD:09:CE:31:DC:D2:53",
+        "EA:21:1E:74:72:21:7C:DD:3B:8D:B9:59:0F:67:3C:EA:15:E9:C8:AA:D6:CB:8E:08:16:F2:67:C0:87:AE:82:3C",
+        "CA:24:33:8A:D1:17:F0:04:44:9B:89:4C:36:72:C8:77:1D:8B:2B:45:B5:9A:47:2A:AA:A7:8D:79:B8:C0:85:9C"
+      ]
+    }
+  }
+]

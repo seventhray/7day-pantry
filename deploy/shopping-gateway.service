@@ -1,0 +1,17 @@
+[Unit]
+Description=Shopping list gateway (the app and two SpacetimeDB routes, 127.0.0.1:4290)
+After=shopping-stdb.service
+Wants=shopping-stdb.service
+
+[Service]
+# The machine has other services: at this much something is wrong, and systemd starts it again.
+MemoryMax=1500M
+Type=simple
+WorkingDirectory=%h/Projects/shopping-list
+EnvironmentFile=%h/Projects/shopping-list/deploy/live.env
+ExecStart=/usr/bin/node gateway/main.ts
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Look for new shopping list feedback every 15 minutes
+
+[Timer]
+OnCalendar=*:07/15
+
+[Install]
+WantedBy=timers.target

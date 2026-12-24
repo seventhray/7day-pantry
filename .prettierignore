@@ -1,0 +1,11 @@
+web/src/module_bindings
+**/dist
+web/dist-*
+.data
+.tools
+android
+package-lock.json
+*.md
+docs
+tests/fixtures
+tests/screens

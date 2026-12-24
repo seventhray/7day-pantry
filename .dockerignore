@@ -1,0 +1,13 @@
+.git
+.env
+.data
+.tools
+**/node_modules
+**/dist
+web/dist-*
+android
+docs
+private
+tests
+ocr
+deploy

@@ -1,0 +1,13 @@
+[Unit]
+Description=Shopping list Cloudflare tunnel (7daypantry.com and list.viiono.me to the gateway)
+After=network-online.target shopping-gateway.service
+Wants=shopping-gateway.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config %h/Projects/shopping-list/deploy/shopping.yml tunnel run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

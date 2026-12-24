@@ -1,0 +1,8 @@
+<resources>
+    <string name="name">7day Pantry</string>
+    <string name="offline">Couldn\'t connect.</string>
+    <string name="again">Try again</string>
+    <string name="no_webview">7day Pantry needs Android System WebView. Turn it on in Settings, under Apps.</string>
+    <string name="no_app">No app can open this.</string>
+    <string name="not_saved">Couldn\'t save it.</string>
+</resources>

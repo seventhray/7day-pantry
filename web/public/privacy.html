@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="What the app stores on this server, what the server can't read, and how to delete it."
+    />
+    <title>Privacy</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/privacy.css" />
+  </head>
+  <body>
+    <!-- The general page, for a server that has no page of its own. Another can take its place: LIST_PRIVACY in .env.example. -->
+    <main>
+      <p class="top"><a href="/">Back to the app</a></p>
+      <h1>Privacy</h1>
+
+      <p>
+        The person or group who set up this server runs it. They decide how long backups and logs are kept, and who can
+        use the server. The developers of the app don't run it and get no data from it. If you don't know who runs this
+        server, ask the person who gave you its address.
+      </p>
+      <p>This page says what the app itself does with your data.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#encrypted">What the server can't read</a></li>
+          <li><a href="#stored">What the server knows</a></li>
+          <li><a href="#features">What some features send</a></li>
+          <li><a href="#device">What stays on your device</a></li>
+          <li><a href="#delete">Delete your account and data</a></li>
+          <li><a href="#security">Security</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="encrypted">What the server can't read</h2>
+      <p>Your device encrypts this before sending it. The server stores the encrypted copy and doesn't have the key.</p>
+      <ul>
+        <li>The first names of the people in your household, the household's name and the names of your devices</li>
+        <li>Your lists, items, notes and stores, and who added or bought what</li>
+        <li>Prices, purchase history and receipts</li>
+        <li>Your recipes and meal plan</li>
+      </ul>
+      <p>
+        Everyone in your household can see all of this. The section
+        <a href="#features">What some features send</a> lists the exceptions.
+      </p>
+
+      <h2 id="stored">What the server knows</h2>
+      <ul>
+        <li>
+          ID numbers for your household, your account and each of your devices, which of them belong together, and who
+          is an admin
+        </li>
+        <li>
+          When your household was started, when each person joined, when each device signed in, and the last day each
+          person used the app
+        </li>
+        <li>For each change you make: which device sent it, when, and roughly how large it is</li>
+        <li>When each device connects, and how much data your household sends in a day</li>
+        <li>
+          Whether you have an open invite, a recovery code or a code for another device, and when it was made or
+          expires. The server can check a code, but it never gets the code itself.
+        </li>
+        <li>How well syncing worked each day, added up for everyone, and when each device last sent its numbers</li>
+        <li>
+          Your IP address, in memory, to limit misuse. The app doesn't save it. A service that carries the traffic to
+          this server can see it too.
+        </li>
+      </ul>
+
+      <h2 id="features">What some features send</h2>
+      <p>
+        The server has to read something to do these jobs. They run only when someone in your household uses them or
+        turns them on. The app hides the ones this server doesn't have.
+      </p>
+      <h3>Product search</h3>
+      <p>The server gets the item's name and the store, and passes them to the search service its operator chose.</p>
+      <h3>Product and recipe links</h3>
+      <p>
+        When you add a product or import a recipe from a link, the server opens that page to read it. The website sees
+        the server's address and doesn't get yours.
+      </p>
+      <h3>Receipt photos</h3>
+      <p>
+        Your device reads the photo itself where it can. If it can't, the app asks whether to send the photo to the
+        server. The server keeps the photo in memory while it reads it and doesn't save it to disk.
+      </p>
+      <h3>Pictures of lists and recipes</h3>
+      <p>
+        The app asks each time before it sends a picture you import. The AI service that this server's operator chose
+        reads it.
+      </p>
+      <h3>Names for new receipt items</h3>
+      <p>
+        This is off unless you turn on <b>Suggest product names from receipts</b> in Settings. The server's AI service
+        then gets the printed text and product numbers of items you haven't bought before, and up to 150 of your item
+        names.
+      </p>
+      <h3>Calendar link</h3>
+      <p>
+        This is off unless an admin turns it on for the household. While it's on, the server can read the dates and
+        names of everyone's planned meals. Anyone who has the link can see them too, including the calendar service you
+        add it to.
+      </p>
+      <h3>Feedback</h3>
+      <p>
+        When you send feedback, the operator of this server gets your message, your first name, the app version, your
+        type of device, your household's and account's ID numbers, and your email if you add it.
+      </p>
+      <h3>Error reports</h3>
+      <p>
+        These are off unless you allow them. They go to this server. A report has the error, where in the app's code it
+        happened, the app version, your type of device and browser, the screen you were on, whether you were online, and
+        the last few actions in the app, such as "add item". It has no name and no ID.
+      </p>
+
+      <h2 id="device">What stays on your device</h2>
+      <p>
+        The app keeps your household's data, its keys, your sign-in and your settings in your browser's storage, so it
+        works without a connection. Anyone who can unlock your device can open the app and read your lists.
+      </p>
+      <p>
+        The app uses one cookie, <code>list-test</code>. It lets the app read receipts faster. It has no ID in it and
+        isn't used to track you.
+      </p>
+      <p>
+        Signing out or leaving the household deletes your household's data from that device. Your settings and a random
+        device ID stay until you clear the website's data in your browser.
+      </p>
+
+      <section id="delete" class="box">
+        <h2>Delete your account and data</h2>
+        <ol>
+          <li>Open <b>More</b>, then <b>Household</b>.</li>
+          <li>
+            To delete everything for everyone, tap <b>Delete household</b>. This takes effect after 7 days, and any
+            admin can cancel it until then. Only an admin can do this.
+          </li>
+          <li>
+            To delete only your own account, tap <b>Leave household</b>. This takes effect right away. What you added
+            stays in the household, with your first name on it.
+          </li>
+        </ol>
+        <p>
+          The data is then removed from the server's database. The database's old files, logs and backups can hold it
+          for longer. The operator of this server decides how long.
+        </p>
+        <p>If you can't sign in, ask an admin in your household or the operator of this server.</p>
+      </section>
+
+      <h2 id="security">Security</h2>
+      <p>
+        The app loads from this server, so you're trusting its operator to send you the real one. No outside security
+        firm has reviewed the encryption yet. If your household loses all its devices and recovery codes, nobody can
+        recover its data, including the operator.
+      </p>
+    </main>
+  </body>
+</html>

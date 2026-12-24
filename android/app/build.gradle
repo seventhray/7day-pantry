@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.sevendaypantry.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.sevendaypantry.app'
+        minSdk 24
+        targetSdk 36
+        // Play takes no versionCode twice: raise both for every upload.
+        versionCode 5
+        versionName '1.0.4'
+        resValue 'string', 'site', 'https://7daypantry.com'
+        resValue 'string', 'host', '7daypantry.com'
+    }
+    signingConfigs {
+        // The key and its password come from scripts/android.sh.
+        upload {
+            storeFile file(System.getenv('PANTRY_KEY') ?: 'none')
+            storePassword System.getenv('BUBBLEWRAP_KEYSTORE_PASSWORD')
+            keyAlias 'upload'
+            keyPassword System.getenv('BUBBLEWRAP_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.upload
+        }
+        // For trying things in the emulator: opens a web server on this computer (adb reverse) and is a separate app on the device.
+        debug {
+            applicationIdSuffix '.debug'
+            resValue 'string', 'site', System.getenv('PANTRY_SITE') ?: 'http://localhost:4281'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}

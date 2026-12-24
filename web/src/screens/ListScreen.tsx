@@ -1,0 +1,809 @@
+// The main screen: the list under its tabs, and every sheet that opens over it.
+import { useRef, useState, useMemo, useEffect, useLayoutEffect } from "react";
+import { RECENT_MS } from "../../../shared/recent.ts";
+import { unitPrice } from "../../../shared/sizes.ts";
+import { lastMeasured } from "../../../shared/totals.ts";
+import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
+import { mayReport, setMayReport } from "../crash.ts";
+import { DEMO } from "../demo-apart.ts";
+import { shortDay, hint } from "../format.ts";
+import { useLinger, useWakeLock, useRowAnchor, useBars } from "../hooks.ts";
+import { lookup, forStore, walkingOrder, pickOffer, estimate } from "../overlay.ts";
+import { amount } from "../parse.ts";
+import * as S from "../store.ts";
+import type { Item } from "../store.ts";
+import { loadTheme } from "../theme.ts";
+import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
+import { PhoneSheet } from "./Appearance.tsx";
+import { type SheetName, BottomBar } from "./BottomBar.tsx";
+import { EditSheet } from "./EditItem.tsx";
+import { PastSheet } from "./History.tsx";
+import { HouseholdSheet } from "./Household.tsx";
+import { PlusIcon, ViewIcon, CloseIcon, CameraIcon } from "./icons.tsx";
+import { NewListSheet, ListsSheet } from "./Lists.tsx";
+import { MealPlan } from "./Meals.tsx";
+import { MenuSheet, HelpSheet, FeedbackSheet, AboutSheet, ViewSheet, ImportAndSort } from "./Menu.tsx";
+import { AskPrice } from "./Offers.tsx";
+import { LeftBehind } from "./Plight.tsx";
+import { ScanNotes, ReceiptSheet } from "./Receipt.tsx";
+import { RecipeBox } from "./Recipes.tsx";
+import { Row, SelectBar } from "./Row.tsx";
+import { SettingsSheet } from "./Settings.tsx";
+import { useBack, Sheet } from "./Sheet.tsx";
+import { sortedStores, AddStoreSheet } from "./Stores.tsx";
+import { TripBar, CheckoutSheet } from "./Trip.tsx";
+
+export function ListScreen() {
+  const d = S.useList(),
+    codeTold = useRef(S.hintSeen("code-told"));
+  const { linger, add: lingerAdd } = useLinger();
+  const [sheet, setSheet] = useState<null | SheetName | { item: Item }>(null);
+  const current = d.lists.find(l => l.uid === S.currentListUid()) ?? d.lists[0];
+  const stores = sortedStores(d);
+  const pickedUid = current ? S.pickedStore(current.uid, current.storeUid) : "";
+  const store = stores.find(s => s.uid === pickedUid);
+  const items = d.items.filter(x => x.listUid === current?.uid);
+  // The first item checked off starts a trip (opening Shop did, also for a look at it). What is checked during it goes
+  // to In the cart, at the bottom, until Done shopping. Items are checked off in Shop and not in Plan, or on the one
+  // tab for both. Put back again, the only one in the cart was a slip of the finger: then there is no trip.
+  const tab = S.tab();
+  const onList = tab === "list" || tab === "shop";
+  const one = S.oneTab(),
+    canBuy = tab === "shop" || one;
+  const began = tab === "shop" || (one && tab === "list") ? S.trip() : null,
+    trip = began && d.items.some(x => x.checked && x.checkAt >= began.since) ? began : null;
+  const shopping = tab === "shop" || !!trip,
+    planning = !shopping || one;
+  const inPlace = (x: Item) => !x.checked || linger.has(x.uid);
+  // The trip's bar: in Shop always, on the one tab only a thin line once something is in the cart.
+  const barOn = onList && (one ? !!trip && items.some(x => x.checked && x.checkAt >= trip.since) : shopping);
+  const cart = trip
+    ? items.filter(x => !inPlace(x) && x.checkAt >= trip.since).sort((a, b) => b.checkAt - a.checkAt)
+    : [];
+  const ix = useMemo(() => lookup(d.options, d.storePrices, d.prices), [d.options, d.storePrices, d.prices]);
+  const { shown, hidden } = forStore(items.filter(inPlace), ix.options, store?.uid ?? "");
+  // Bought in the last day; then an item is only in History.
+  const bought = items
+    .filter(x => !inPlace(x) && !cart.includes(x) && x.checkAt > Date.now() - RECENT_MS)
+    .sort((a, b) => b.checkAt - a.checkAt);
+  // addedBy is the adder's name, as the server and the overlay both write it (compared to the identity).
+  // Asked for by someone else during the trip: new, more of it, or put back after buying.
+  const fresh = (x: Item) => !!trip && !x.checked && x.askedAt > trip.since && x.askedBy !== d.me?.name;
+  // Until reviewed, a banner names them, the ones the store filter hides too; nothing scrolls the shopper away.
+  const incoming = trip
+    ? items.filter(x => fresh(x) && x.askedAt > (trip.seen ?? 0)).sort((a, b) => b.askedAt - a.askedAt)
+    : [];
+  const heard = useRef(0);
+  useEffect(() => {
+    if (incoming.length > heard.current) navigator.vibrate?.([40, 60, 40]);
+    heard.current = incoming.length;
+  }, [incoming.length]);
+  useWakeLock(shopping && loadTheme().screen === "yes");
+  useRowAnchor();
+  // Select: Select, or a long press on a row, picks several items to remove, move, check off or file.
+  const [sel, setSel] = useState<Set<string> | null>(null);
+  const selecting = !!sel && onList && planning;
+  const picked = selecting ? items.filter(x => sel!.has(x.uid)) : [];
+  const pick = (uid: string) =>
+    setSel(s => {
+      const t = new Set(s ?? []);
+      t.has(uid) ? t.delete(uid) : t.add(uid);
+      return t;
+    });
+  useEffect(() => {
+    setSel(null);
+  }, [current?.uid, tab]);
+  useBack(selecting, () => setSel(null));
+  useBars(`${tab}|${barOn}|${one}|${selecting}`);
+  // Open items grouped by section, in the picked store's walking order; items with no section go last.
+  const order = walkingOrder(d.sections, store);
+  const groups = order.map(sec => ({ sec, items: shown.filter(x => x.sectionUid === sec.uid) }));
+  const loose = shown.filter(x => !order.some(sec => sec.uid === x.sectionUid));
+  const other = groups.find(g => g.sec.name === "Other");
+  if (other) other.items.push(...loose);
+  else if (loose.length) groups.push({ sec: { uid: "", name: "Other", position: 999 }, items: loose });
+  for (const g of groups) g.items.sort((a, b) => a.addedAt - b.addedAt);
+  // On All stores, the list can be grouped by store instead, each item under the store it would be bought at, else Any
+  // store. Inside a store, items keep the section order.
+  const byStore = !store && S.groupBy() === "store" && stores.length > 0;
+  const shownGroups = !byStore
+    ? groups.map(g => ({ id: g.sec.uid || "other", name: g.sec.name, items: g.items }))
+    : (() => {
+        const sectioned = groups.flatMap(g => g.items);
+        // The item's own stores ("Buy at") come first: the best offer among them, else the first of them. With none
+        // chosen, the best offer anywhere.
+        const home = (x: Item) => {
+          const mine = (ix.options.get(x.key) ?? []).map(o => o.storeUid);
+          const pick = pickOffer(
+            (ix.offers.get(x.key) ?? []).filter(p => !mine.length || mine.includes(p.storeUid)),
+            S.priceMode(),
+            S.currencyAt,
+            S.currencyAt(),
+          );
+          if (pick) return pick.offer.storeUid;
+          return stores.find(st => mine.includes(st.uid))?.uid ?? "";
+        };
+        const out = [
+          ...stores.map(st => ({ id: st.uid, name: st.name, items: [] as Item[] })),
+          { id: "any", name: "Any store", items: [] as Item[] },
+        ];
+        for (const x of sectioned) (out.find(g => g.id === home(x)) ?? out[out.length - 1]).items.push(x);
+        return out;
+      })();
+  // An item's store links: with exactly one, the row names that store; with a store picked, it shows the product there.
+  const storeInfo = ({ key, unit }: Item) => {
+    const mine = ix.options.get(key) ?? [];
+    const only = mine.length === 1 ? stores.find(s => s.uid === mine[0].storeUid) : undefined;
+    const option = (store && mine.find(o => o.storeUid === store.uid)) || (only ? mine[0] : undefined);
+    // The offer to show: at the picked store, else across all stores; the lowest price or the best value, as chosen.
+    const offers = (ix.offers.get(key) ?? []).filter(p => !store || p.storeUid === store.uid);
+    const best = pickOffer(offers, mode, S.currencyAt, S.currencyAt());
+    // A price of no known weight says little about 24 oz: what it was by the pound the last time does.
+    const by =
+      best &&
+      lastMeasured(
+        best.offer,
+        (ix.offers.get(key) ?? []).filter(p => S.currencyAt(p.storeUid) === S.currencyAt(best.offer.storeUid)),
+        unit,
+      );
+    const pick = by ? { offer: by, per: unitPrice(by.price, { qty: by.sizeQty, unit: by.sizeUnit }) } : best;
+    // A product to name when no priced offer is chosen: one at the picked store, or at the item's only store.
+    const at = store?.uid ?? only?.uid;
+    const named = at ? (ix.offers.get(key) ?? []).find(p => p.storeUid === at && p.product) : undefined;
+    return {
+      option,
+      only,
+      named,
+      pick: pick && {
+        ...pick,
+        last: !!by,
+        pound: (ix.offers.get(key) ?? []).some(p => p.sizeUnit === "lb"),
+        store: store?.uid === pick.offer.storeUid ? "" : (stores.find(s => s.uid === pick.offer.storeUid)?.name ?? ""),
+      },
+    };
+  };
+  const mode = S.priceMode();
+  const paid = useMemo(() => new Map((d.paid ?? []).map(p => [p.itemUid, p])), [d.paid]);
+  /**
+   * What a line comes to. For one checked off before its size was kept, the store's offer with that price says what it
+   * is for.
+   */
+  const comesTo = (x: Item) => {
+    const o = x.checked
+      ? (ix.offers.get(x.key) ?? []).find(p => p.storeUid === x.boughtAt && p.price === x.price)
+      : undefined;
+    return estimate(x, o ?? storeInfo(x).pick?.offer, paid.get(x.uid));
+  };
+  // The dot by the list names: green when connected with everything saved, blue while connecting or saving, grey
+  // offline. The status, on a tap of the dot: a short popup that goes by itself.
+  const [scanId, setScanId] = useState(""); // the receipt whose sheet is open, "" for a new one
+  const scanNotes = (
+    <ScanNotes
+      onOpen={id => {
+        setScanId(id);
+        setSheet("receipt");
+      }}
+    />
+  );
+  const [showConn, setShowConn] = useState(false);
+  useEffect(() => {
+    if (!showConn) return;
+    const t = setTimeout(() => setShowConn(false), 4000);
+    return () => clearTimeout(t);
+  }, [showConn]);
+  const waiting = d.waiting ? `${d.waiting} ${d.waiting === 1 ? "change" : "changes"} waiting to sync` : "";
+  // Says what is confirmed, not just whether a socket is open (release roadmap 1): when the server last proved the list
+  // current.
+  const checked = `Last synced ${S.ago(d.confirmedAt)}.`;
+  const stale = d.confirmedAt ? ` Last synced ${S.ago(d.confirmedAt)}.` : "";
+  const kept = waiting ? ` ${waiting}.` : "";
+  const conn =
+    d.state === "online" && !d.synced
+      ? { cls: "busy", text: d.trouble || "Syncing…" }
+      : d.state === "online"
+        ? d.waiting
+          ? { cls: "busy", text: `Saving ${d.waiting} ${d.waiting === 1 ? "change" : "changes"}…` }
+          : { cls: "ok", text: `Up to date. ${checked}` }
+        : // Offline only once an attempt has failed (attemptFailed in store.ts); until then the dot alone shows it.
+          d.state === "connecting"
+          ? { cls: "busy", text: `Connecting…${stale}${kept}` }
+          : { cls: "off", text: `Offline.${stale}${kept}` };
+  const anyOffers = d.storePrices.some(p => p.price >= 0 && p.sizeQty > 0);
+  const lastPrice = (key: string) => {
+    if (!store) return -1;
+    const p = ix.lastPaid.get(`${key}|${store.uid}`);
+    return p ? p.price : -1;
+  };
+  // One notice at a time says what it has to say above the list (up to four of them pushed it off the screen). What is
+  // wrong with the household or a change comes first, then who came in, then the rest. A recovery code that is missing
+  // is told in full once, and from the next start on in one line.
+  const wrong = !!d.home?.deleteAt || !!d.trouble || !!d.notice,
+    came = d.arrivals.length > 0 && !shopping,
+    noCode = d.sealed && !!d.account && !d.account.recoveryAt && !d.codeComing && !shopping && !d.trouble;
+  const codeInFull = noCode && !codeTold.current && !wrong && !came,
+    mayAsk = !wrong && !came && !codeInFull;
+  useEffect(() => {
+    if (codeInFull) S.noteHint("code-told");
+  }, [codeInFull]);
+  // A tab's page comes in from the side its button lies on. What is fixed to the screen stays where it is.
+  const page = useRef<HTMLElement>(null),
+    tabWas = useRef(tab);
+  useLayoutEffect(() => {
+    const was = tabWas.current;
+    tabWas.current = tab;
+    if (was === tab || !page.current?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const order = ["list", "shop", "meals", "recipes"],
+      from = order.indexOf(tab) > order.indexOf(was) ? 24 : -24;
+    for (const el of page.current.children)
+      if (getComputedStyle(el).position !== "fixed")
+        el.animate([{ opacity: 0, transform: `translateX(${from}px)` }, {}], {
+          duration: 200,
+          easing: "cubic-bezier(0.2, 0.7, 0.3, 1)",
+        });
+  }, [tab]);
+  return (
+    <main className="list" ref={page}>
+      {onList && (
+        <>
+          <header>
+            <nav className="chips fade" aria-label="Lists">
+              {d.lists.map(l => (
+                <button
+                  key={l.uid}
+                  className={l.uid === current?.uid ? "chip on" : "chip"}
+                  aria-pressed={l.uid === current?.uid}
+                  onClick={() => S.setCurrentList(l.uid)}
+                >
+                  {l.name}
+                </button>
+              ))}
+              {/* Labeled, so it isn't read as adding an item. */}
+              <button className="chip outline new-list" aria-label="New list" onClick={() => setSheet("newlist")}>
+                <PlusIcon size={14} /> New list
+              </button>
+            </nav>
+            <button
+              className={`conn ${conn.cls}`}
+              aria-label={conn.text}
+              title={conn.text}
+              aria-expanded={showConn}
+              onClick={() => setShowConn(!showConn)}
+            />
+            {showConn && (
+              <p className="conn-pop" role="status">
+                {conn.text}
+              </p>
+            )}
+          </header>
+          {onList && current && (
+            <h1 className="visually-hidden">
+              {one ? "Lists" : tab === "shop" ? "Shop" : "Plan"}: {current.name}
+            </h1>
+          )}
+          {current && (
+            <div className="storebar">
+              <nav className="chips stores fade" aria-label="Store">
+                {stores.length > 0 && (
+                  <button
+                    className={!store ? "chip small on" : "chip small"}
+                    aria-pressed={!store}
+                    onClick={() => S.pickStore(current.uid, "")}
+                  >
+                    All stores
+                  </button>
+                )}
+                {stores.map(st => (
+                  <button
+                    key={st.uid}
+                    className={st.uid === store?.uid ? "chip small on" : "chip small"}
+                    aria-pressed={st.uid === store?.uid}
+                    onClick={() => S.pickStore(current.uid, st.uid)}
+                  >
+                    {st.name}
+                  </button>
+                ))}
+                <button
+                  className={stores.length ? "chip small add" : "chip small outline"}
+                  aria-label="Add a store"
+                  title="Add a store"
+                  onClick={() => setSheet("store")}
+                >
+                  <PlusIcon size={14} />
+                  {!stores.length && " Store"}
+                </button>
+              </nav>
+              <button
+                className="icon small-icon"
+                aria-label="View options"
+                title="View options"
+                onClick={() => setSheet("view")}
+              >
+                <ViewIcon size={20} />
+              </button>
+            </div>
+          )}
+          {/* A moment's "Saving…" while online stays on the dot: a line here would push every row down under the finger. */}
+          {d.state === "offline" && (
+            <p className={`state${shopping ? " shop " + conn.cls : ""}`} role="status">
+              {conn.text}
+            </p>
+          )}
+          {scanNotes}
+          {incoming.length > 0 && onList && (
+            <div className="incoming" role="status">
+              <span>
+                <b>
+                  {incoming.length} {incoming.length === 1 ? "item" : "items"} added while shopping
+                </b>
+                <span className="incoming-names">
+                  {incoming
+                    .slice(0, 4)
+                    .map(x => x.name)
+                    .join(" · ")}
+                  {incoming.length > 4 ? " …" : ""}
+                </span>
+              </span>
+              <button className="plain small" onClick={() => setSheet("incoming")}>
+                Review
+              </button>
+            </div>
+          )}
+          {!!d.home?.deleteAt && (
+            <div className="notice" role="alert">
+              <span>
+                This household will be deleted on {shortDay(d.home.deleteAt)}. {d.home.deleteBy} asked for it.
+              </span>
+              {d.iOwn && (
+                <button className="plain small" onClick={() => void S.keepHousehold()} aria-label="Keep it">
+                  Keep
+                </button>
+              )}
+            </div>
+          )}
+          <LeftBehind online={d.state === "online"} inside />
+          {came && (
+            <div className="hint arrivals" role="status">
+              <span>
+                {d.arrivals.map(a => a.text).join(" ")}{" "}
+                {d.iOwn || d.arrivals.some(a => a.text.startsWith("New sign-in"))
+                  ? "Don't recognize this? Remove it under More, Household."
+                  : ""}
+              </span>
+              <button className="plain small" onClick={S.seeArrivals}>
+                OK
+              </button>
+            </div>
+          )}
+          {d.trouble && (
+            <div className="notice" role="alert">
+              <span>{d.trouble}</span>
+            </div>
+          )}
+          {noCode && (
+            <div className={codeInFull ? "notice warn" : "notice warn slim"} role="note">
+              <span>
+                {!codeInFull
+                  ? "No recovery code"
+                  : (d.people?.length ?? 0) < 2 && d.account!.phones.length < 2
+                    ? "No recovery code. Household can't be recovered if this device is lost."
+                    : "No recovery code. Without one, you could lose access to your household."}
+              </span>
+              <button className="plain small" onClick={() => setSheet("recovery")} aria-label="Create a recovery code">
+                Create
+              </button>
+            </div>
+          )}
+          {!d.sealed &&
+            d.iOwn &&
+            !d.account?.recoveryAt &&
+            d.items.length > 0 &&
+            !shopping &&
+            !hint.seen("recovery") &&
+            hint.seen("swipe") && (
+              <div className="hint" role="note">
+                <span>Create a recovery code to sign in if you lose access to this device.</span>
+                <button
+                  className="plain small"
+                  onClick={() => {
+                    hint.see("recovery");
+                    setSheet("recovery");
+                  }}
+                  aria-label="Create one"
+                >
+                  Create
+                </button>
+                <button className="plain small" onClick={() => hint.see("recovery")}>
+                  Not now
+                </button>
+              </div>
+            )}
+          {mayAsk &&
+            !DEMO &&
+            d.items.length > 0 &&
+            !shopping &&
+            mayReport() === "" &&
+            !hint.seen("reports") &&
+            hint.seen("swipe") &&
+            (hint.seen("recovery") || !d.iOwn || !!d.account?.recoveryAt) && (
+              <div className="hint" role="note">
+                <span>Send error reports? No personal information is shared.</span>
+                <button
+                  className="plain small"
+                  onClick={() => {
+                    setMayReport(true);
+                    hint.see("reports");
+                  }}
+                >
+                  Allow
+                </button>
+                <button
+                  className="plain small"
+                  onClick={() => {
+                    setMayReport(false);
+                    hint.see("reports");
+                  }}
+                >
+                  No
+                </button>
+              </div>
+            )}
+          {/* The last of the questions, one at a time: after the recovery code and the reports. */}
+          {mayAsk &&
+            offersBeta &&
+            !noCode &&
+            d.items.length > 0 &&
+            !shopping &&
+            !hint.seen("beta") &&
+            hint.seen("swipe") &&
+            mayReport() !== "" && (
+              <div className="hint" role="note">
+                <span>Help test the Android app.</span>
+                <a
+                  className="plain small"
+                  href={BETA_GROUP}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => {
+                    S.noteHint("beta-group");
+                    hint.see("beta");
+                  }}
+                >
+                  Join group
+                </a>
+                <button className="plain small" onClick={() => hint.see("beta")}>
+                  Not now
+                </button>
+              </div>
+            )}
+          {mayAsk && offersBeta && !shopping && hint.seen("beta-group") && !hint.seen("beta-app") && (
+            <div className="hint" role="note">
+              <span>Joined the group? Get the Android app.</span>
+              <a
+                className="plain small"
+                href={BETA_JOIN}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => hint.see("beta-app")}
+              >
+                Get app
+              </a>
+              <button className="plain small" onClick={() => hint.see("beta-app")}>
+                Not now
+              </button>
+            </div>
+          )}
+          {d.notice && (
+            <div className="notice" role="alert">
+              <span>{d.notice}</span>
+              <button className="icon small-icon" aria-label="Dismiss" onClick={S.clearNotice}>
+                <CloseIcon size={18} />
+              </button>
+            </div>
+          )}
+          {current && planning && (
+            <AddBox listUid={current.uid} onList={items.filter(x => !x.checked)} known={d.known} />
+          )}
+          {d.asking && !d.sheets.length && <AskPrice key={d.asking.at} ask={d.asking} />}
+          {mayAsk && shown.length > 0 && !shopping && !hint.seen("swipe") && (
+            <div className="hint swipe-hint" role="note">
+              <span>
+                {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to take it
+                off the list.
+              </span>
+              <button className="plain small" onClick={() => hint.see("swipe")}>
+                Got it
+              </button>
+            </div>
+          )}
+          {current && planning && !selecting && (
+            <div className="list-tools">
+              <button className="plain small" onClick={() => setSheet("past")}>
+                History
+              </button>
+              {shown.length + bought.length > 0 && (
+                <button className="plain small" onClick={() => setSel(new Set())}>
+                  Select
+                </button>
+              )}
+            </div>
+          )}
+          {selecting && (
+            <div className="list-tools">
+              {/* What's on screen: items the store filter hides are never picked unseen. */}
+              {(() => {
+                const onScreen = [...shown, ...cart, ...(planning ? bought : [])].map(x => x.uid),
+                  all = onScreen.length > 0 && onScreen.every(u => sel!.has(u));
+                return (
+                  <button className="plain small" onClick={() => setSel(new Set(all ? [] : onScreen))}>
+                    {all ? "Select none" : "Select all"}
+                  </button>
+                );
+              })()}
+            </div>
+          )}
+          {shownGroups
+            .filter(g => g.items.length)
+            .map(g => (
+              <section key={g.id} className="group" data-part={g.id}>
+                <h3 aria-level={2}>{g.name}</h3>
+                <ul className="items">
+                  {g.items.map(x => (
+                    <Row
+                      key={x.uid}
+                      item={x}
+                      store={store}
+                      {...storeInfo(x)}
+                      plan={!canBuy}
+                      onChecked={uid => {
+                        S.startTrip(!!trip);
+                        lingerAdd(uid);
+                      }}
+                      fresh={fresh(x)}
+                      selecting={selecting}
+                      selected={!!sel?.has(x.uid)}
+                      onSelect={() => pick(x.uid)}
+                      onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
+                      lastPrice={lastPrice(x.key)}
+                      total={comesTo(x)}
+                      onEdit={() => setSheet({ item: x })}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          {shown.length === 0 && (
+            <div className="empty">
+              <p>Nothing to buy{store ? ` at ${store.name}` : ""}.</p>
+              {!store && items.length === 0 && <p className="muted">Type an item in the box above.</p>}
+            </div>
+          )}
+          {hidden > 0 && current && (
+            <button
+              className="plain small hidden-note"
+              aria-label={`${hidden} not shown, for other stores. Show all stores`}
+              onClick={() => S.pickStore(current.uid, "")}
+            >
+              {hidden} not shown
+            </button>
+          )}
+          {cart.length > 0 && (
+            <section className="bought cart" data-part="cart" data-rows="compact">
+              <h2>In the cart ({cart.length})</h2>
+              <ul className="items">
+                {cart.map(x => (
+                  <Row
+                    key={x.uid}
+                    item={x}
+                    store={store}
+                    {...storeInfo(x)}
+                    lastPrice={-1}
+                    total={comesTo(x)}
+                    boughtAt={stores.find(s => s.uid === x.boughtAt)}
+                    onEdit={() => setSheet({ item: x })}
+                    selecting={selecting}
+                    selected={!!sel?.has(x.uid)}
+                    onSelect={() => pick(x.uid)}
+                    onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
+          {bought.length > 0 && planning && (
+            <section className="bought" data-part="bought">
+              <h2>
+                Recently bought{" "}
+                <span>
+                  {S.readsReceipts() && (
+                    <button
+                      className="plain small with-icon"
+                      onClick={() => {
+                        setScanId("");
+                        setSheet("receipt");
+                      }}
+                    >
+                      <CameraIcon size={16} /> Scan receipt
+                    </button>
+                  )}
+                  <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
+                    Clear
+                  </button>
+                </span>
+              </h2>
+              <ul className="items">
+                {bought.map(x => (
+                  <Row
+                    key={x.uid}
+                    item={x}
+                    store={store}
+                    {...storeInfo(x)}
+                    lastPrice={-1}
+                    total={comesTo(x)}
+                    boughtAt={stores.find(s => s.uid === x.boughtAt)}
+                    onEdit={() => setSheet({ item: x })}
+                    selecting={selecting}
+                    selected={!!sel?.has(x.uid)}
+                    onSelect={() => pick(x.uid)}
+                    onLongPress={() => setSel(new Set([x.uid]))}
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
+          {selecting && <div className="select-space" aria-hidden />}
+          {bought.length === 0 && planning && current && S.readsReceipts() && (
+            <button
+              className="plain small receipt-cta with-icon"
+              onClick={() => {
+                setScanId("");
+                setSheet("receipt");
+              }}
+            >
+              <CameraIcon size={16} /> Scan receipt
+            </button>
+          )}
+        </>
+      )}
+      {!onList && scanNotes}
+      {tab === "recipes" && current && <RecipeBox listUid={current.uid} onImport={() => setSheet("importrecipes")} />}
+      {tab === "meals" && current && <MealPlan listUid={current.uid} />}
+      {sheet === "receipt" && current && (
+        <ReceiptSheet listUid={current.uid} scanId={scanId} onScan={setScanId} onClose={() => setSheet(null)} />
+      )}
+      {sheet === "menu" && <MenuSheet onPick={setSheet} onClose={() => setSheet(null)} />}
+      {sheet === "phone" && <PhoneSheet onClose={() => setSheet(null)} />}
+      {sheet === "help" && <HelpSheet onClose={() => setSheet(null)} />}
+      {sheet === "feedback" && <FeedbackSheet onClose={() => setSheet(null)} />}
+      {sheet === "about" && <AboutSheet onClose={() => setSheet(null)} />}
+      {sheet === "view" && <ViewSheet anyOffers={anyOffers} allStores={!store} onClose={() => setSheet(null)} />}
+      {sheet === "newlist" && <NewListSheet onClose={() => setSheet(null)} />}
+      {sheet === "add" && current && (
+        <AddSheet
+          list={current}
+          items={items.filter(x => !x.checked)}
+          known={d.known}
+          onClose={() => setSheet(null)}
+          onPast={() => setSheet("past")}
+        />
+      )}
+      {sheet === "past" && current && <PastSheet list={current} onClose={() => setSheet(null)} />}
+      {selecting && current && (
+        <SelectBar
+          items={picked}
+          list={current}
+          lists={d.lists}
+          sections={walkingOrder(d.sections, undefined)}
+          store={store}
+          canBuy={canBuy}
+          going={!!trip}
+          onEdit={x => setSheet({ item: x })}
+          onDone={() => setSel(null)}
+        />
+      )}
+      {current && !sheet && onList && !selecting && (
+        <AddButton
+          listName={current.name}
+          onTap={() => setSheet("add")}
+          lift={!!d.undo}
+          above={barOn ? ".tripbar" : ""}
+          inBar={barOn && !one}
+        />
+      )}
+      {barOn && current && !selecting && (
+        <TripBar
+          thin={one}
+          items={items}
+          shownUids={new Set(shown.map(x => x.uid))}
+          storeName={store?.name ?? ""}
+          trip={trip}
+          estimate={x => {
+            const o = storeInfo(x).pick?.offer,
+              n = comesTo(x);
+            return n === null ? null : { n, currency: S.currencyAt(x.price >= 0 ? x.boughtAt : o?.storeUid) };
+          }}
+          onDone={() => setSheet("checkout")}
+        />
+      )}
+      {sheet === "incoming" && (
+        <Sheet
+          title="Added while shopping"
+          onClose={() => {
+            S.seeIncoming();
+            setSheet(null);
+          }}
+        >
+          <ul className="plainlist checkout-left">
+            {incoming.map(x => (
+              <li key={x.uid}>
+                <b>{x.name}</b>
+                {amount(x.qty, x.unit) && <span className="qty"> {amount(x.qty, x.unit)}</span>}
+                <span className="muted">
+                  {" "}
+                  · {x.askedBy || "someone"}, {S.ago(x.askedAt)}
+                  {d.sections.find(s => s.uid === x.sectionUid)
+                    ? ` · ${d.sections.find(s => s.uid === x.sectionUid)!.name}`
+                    : ""}
+                  {store && !shown.some(y => y.uid === x.uid) ? " · for another store" : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button
+            className="primary"
+            onClick={() => {
+              S.seeIncoming();
+              setSheet(null);
+            }}
+          >
+            Got it
+          </button>
+        </Sheet>
+      )}
+      {sheet === "checkout" && trip && (
+        <CheckoutSheet
+          items={items}
+          trip={trip}
+          me={d.me?.name ?? ""}
+          onBack={() => setSheet(null)}
+          onEnd={() => {
+            setSheet(null);
+            S.endTrip();
+          }}
+        />
+      )}
+      <BottomBar tab={tab} sheet={typeof sheet === "string" ? sheet : null} onSheet={setSheet} />
+      {(sheet === "import" || sheet === "importrecipes") && current && (
+        <ImportAndSort
+          key={sheet}
+          start={sheet === "importrecipes" ? "recipes" : ""}
+          listUid={current.uid}
+          onClose={() => setSheet(null)}
+          onRecipes={() => {
+            setSheet(null);
+            S.setTab("recipes");
+          }}
+        />
+      )}
+      {(sheet === "household" || sheet === "recovery") && (
+        <HouseholdSheet start={sheet === "recovery" ? "recovery" : undefined} onClose={() => setSheet(null)} />
+      )}
+      {sheet === "settings" && <SettingsSheet onClose={() => setSheet(null)} />}
+      {sheet === "lists" && <ListsSheet onClose={() => setSheet(null)} />}
+      {sheet === "store" && <AddStoreSheet onClose={() => setSheet(null)} />}
+      {sheet && typeof sheet === "object" && "item" in sheet && (
+        <EditSheet item={sheet.item} store={store} onClose={() => setSheet(null)} />
+      )}
+      {d.undo && (
+        <div
+          className={barOn && !selecting ? "undo above-trip" : selecting ? "undo above-select" : "undo"}
+          role="status"
+        >
+          {d.undo}
+          <button className="plain small" onClick={S.undoRemove}>
+            Undo
+          </button>
+        </div>
+      )}
+    </main>
+  );
+}

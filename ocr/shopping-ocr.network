@@ -1,0 +1,4 @@
+# The receipt OCR service's own network: the gateway reaches it on this computer, and it reaches nothing outside.
+[Network]
+NetworkName=shopping-ocr
+Internal=true

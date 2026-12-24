@@ -1,0 +1,6 @@
+[Unit]
+Description=Shopping list database backup (scripts/backup.sh)
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/shopping-list/scripts/backup.sh

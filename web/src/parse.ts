@@ -1,0 +1,179 @@
+import { MAX_QTY } from "../../shared/totals.ts";
+// Units and forms the add box understands, by every way of writing them, to the one the list shows.
+const UNIT_WORDS: Record<string, string> = {
+  lb: "lb",
+  lbs: "lb",
+  pound: "lb",
+  pounds: "lb",
+  oz: "oz",
+  ounce: "oz",
+  ounces: "oz",
+  kg: "kg",
+  g: "g",
+  gram: "g",
+  grams: "g",
+  gal: "gal",
+  gallon: "gal",
+  gallons: "gal",
+  qt: "qt",
+  quart: "qt",
+  quarts: "qt",
+  pt: "pt",
+  pint: "pt",
+  pints: "pt",
+  l: "L",
+  liter: "L",
+  liters: "L",
+  litre: "L",
+  litres: "L",
+  ml: "mL",
+  dozen: "dozen",
+  doz: "dozen",
+  ct: "ct",
+  count: "ct",
+  pack: "pack",
+  packs: "pack",
+  pk: "pack",
+  bag: "bag",
+  bags: "bag",
+  box: "box",
+  boxes: "box",
+  can: "can",
+  cans: "can",
+  bottle: "bottle",
+  bottles: "bottle",
+  jar: "jar",
+  jars: "jar",
+  bunch: "bunch",
+  bunches: "bunch",
+  loaf: "loaf",
+  loaves: "loaf",
+  carton: "carton",
+  cartons: "carton",
+  head: "head",
+  heads: "head",
+  case: "case",
+  cases: "case",
+  roll: "roll",
+  rolls: "roll",
+};
+/** The usual units, for the item sheet's choices. */
+export const commonUnits = (measures: "us" | "metric") => [
+  ...(measures === "metric" ? ["kg", "g", "L", "mL"] : ["lb", "oz", "gal"]),
+  "dozen",
+  "pack",
+  "bag",
+  "box",
+  "can",
+  "bottle",
+  "jar",
+  "bunch",
+  "loaf",
+  "carton",
+  "case",
+];
+/** A part of a unit, as whole ones of a smaller: 1.5 kg is 1500 g. The list counts in whole numbers. */
+const SMALLER: Record<string, [times: number, unit: string]> = {
+  kg: [1000, "g"],
+  L: [1000, "mL"],
+  lb: [16, "oz"],
+  gal: [4, "qt"],
+  dozen: [12, "ct"],
+};
+export const MAX_AMOUNT = MAX_QTY;
+const PLURAL: Record<string, string> = { box: "boxes", bunch: "bunches", loaf: "loaves", dozen: "dozen" };
+const MEASURES = new Set(["lb", "oz", "kg", "g", "gal", "qt", "pt", "L", "mL", "ct"]);
+/** A unit as the list keeps it: "lbs" and "pounds" are "lb", "Cans" is "can". Unknown units stay as typed. */
+export function normalUnit(unit: string): string {
+  const u = String(unit ?? "")
+    .trim()
+    .replace(/\s+/g, " ");
+  return UNIT_WORDS[u.toLowerCase().replace(/\.$/, "")] ?? u;
+}
+/** How a quantity and unit read on the list: "×2", "2 lb", "3 cans", "1 bag". */
+export function amount(qty: number, raw: string): string {
+  const unit = normalUnit(raw);
+  if (!unit) return qty > 1 ? `×${qty}` : "";
+  if (/s$/i.test(unit)) return `${qty} ${unit}`; // already plural, or a word like "glass"
+  if (qty === 1 || MEASURES.has(unit) || !/^[a-z]+$/.test(unit)) return `${qty} ${unit}`;
+  return `${qty} ${PLURAL[unit] ?? unit + "s"}`;
+}
+
+/**
+ * What was typed into the add box, as a name, a quantity, a unit and a note.
+ *   "2 milk" and "milk x2" are two milk. "2 lb chicken", "chicken 2 lb" and "3 cans beans" carry a unit.
+ *   "eggs (large)" has the note "large". A bare number name ("7up") stays a name, and so does "7 Up" (numberName).
+ */
+export function parseEntry(text: string): { name: string; qty: number; unit: string; note: string } {
+  let s = String(text ?? "")
+    .normalize("NFC")
+    .replace(/\s+/g, " ")
+    .trim();
+  let note = "",
+    unit = "";
+  const paren = s.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  if (paren) {
+    s = paren[1].trim();
+    note = paren[2].trim();
+  }
+  // "1 1/2 lb", "1½ lb" and "½ lb" are 1.5 lb and 0.5 lb. Without a unit a part of something is a note: half a
+  // watermelon is one to buy.
+  const VULGAR: Record<string, string> = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8" };
+  s = s.replace(/(\d?)\s*([½⅓⅔¼¾⅛])/g, (_, d: string, c: string) => `${d ? `${d} ` : " "}${VULGAR[c]}`).trim();
+  const part = s.match(/^(?:(\d{1,3})\s+)?([1-9])\/([2-8])(?!\d)\s*(.*)$/),
+    back = part ? null : s.match(/^(.*\D)\s+(?:(\d{1,3})\s+)?([1-9])\/([2-8])\s*(\p{L}+\.?)$/u);
+  if (part?.[4] && !/^(?:inch|in\b|")/i.test(part[4])) {
+    const word = part[4].match(/^(\p{L}+\.?)\s+(?:of\s+)?(\S.*)$/u),
+      n = Number(part[1] ?? 0) + Number(part[2]) / Number(part[3]);
+    if (word && UNIT_WORDS[word[1]!.toLowerCase().replace(/\.$/, "")]) s = `${Math.round(n * 1000) / 1000} ${part[4]}`;
+    else {
+      note = [`${part[1] ? `${part[1]} ` : ""}${part[2]}/${part[3]}`, note].filter(Boolean).join(", ");
+      s = part[4];
+    }
+  } else if (back && UNIT_WORDS[back[5]!.toLowerCase().replace(/\.$/, "")])
+    s = `${back[1]!.trim()} ${Math.round((Number(back[2] ?? 0) + Number(back[3]) / Number(back[4])) * 1000) / 1000} ${back[5]}`;
+  let qty = 1;
+  const unitOf = (w: string) => UNIT_WORDS[w.toLowerCase().replace(/\.$/, "")] ?? "";
+  const leadUnit = s.match(/^(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}+\.?)\s+(?:of\s+)?(.+)$/u);
+  const trailUnit = s.match(/^(.+?)\s+(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}+\.?)$/u);
+  const measured = (n: string, u: string) => {
+    const x = Number(n.replace(",", ".")),
+      [times, small] = SMALLER[u] ?? [1, u];
+    if (Number.isInteger(x)) {
+      qty = x;
+      unit = u;
+    } else {
+      qty = Math.round(x * times);
+      unit = small;
+    }
+  };
+  // A number that begins a product's own name is no count: "7 Up", "3 Musketeers", "9 grain bread", "5 spice powder".
+  // "2 7 Up" is still two. These words read wrong after a count, so they mark the number as part of the name.
+  const numberName = (t: string) =>
+    /^\d{1,3}\s+(up|musketeers|grain|spice|bean|hour|layer|minute|in\s+1|grand|alarm|way)\b/i.test(t);
+  const lead = numberName(s) ? null : s.match(/^(\d{1,3})\s*[x×]?\s+(.+)$/i);
+  const trail = s.match(/^(.+?)\s+[x×]\s*(\d{1,3})$/i);
+  if (leadUnit && unitOf(leadUnit[2]) && !numberName(s)) {
+    measured(leadUnit[1], unitOf(leadUnit[2]));
+    s = leadUnit[3];
+  } else if (trailUnit && unitOf(trailUnit[3])) {
+    measured(trailUnit[2], unitOf(trailUnit[3]));
+    s = trailUnit[1];
+  } else if (lead) {
+    qty = Number(lead[1]);
+    s = lead[2];
+  } else if (trail) {
+    qty = Number(trail[2]);
+    s = trail[1];
+  }
+  qty = Math.min(MAX_AMOUNT, Math.max(1, qty || 1));
+  const name = s ? s[0].toUpperCase() + s.slice(1) : "";
+  return { name, qty, unit, note };
+}
+
+/** The match key: lower case with single spaces, as the server makes it. */
+export const keyOf = (s: string) =>
+  String(s ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();

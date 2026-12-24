@@ -1,0 +1,7 @@
+[Unit]
+Description=Shopping list restore test (scripts/restore-test.sh)
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/shopping-list/scripts/restore-test.sh

@@ -1,0 +1,867 @@
+// Scanning a receipt, and checking what was read before it is saved.
+import { useState, useMemo, useEffect, useLayoutEffect } from "react";
+import { countedIn, receiptPrint } from "../../../shared/receipt-names.ts";
+import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
+import { parseSize, readSize } from "../../../shared/sizes.ts";
+import { priceFits } from "../../../shared/totals.ts";
+import { has } from "../extras.ts";
+import { money, plain, readPrice, shortDay } from "../format.ts";
+import { type Op, called, receiptOffer, sameSize } from "../overlay.ts";
+import { keyOf, MAX_AMOUNT } from "../parse.ts";
+import * as S from "../store.ts";
+import type { Item } from "../store.ts";
+import { CameraIcon, DownIcon, PlusIcon } from "./icons.tsx";
+import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
+import { sortedStores } from "./Stores.tsx";
+
+/**
+ * Scan a paper receipt: take or pick a photo, wait a few seconds while the server reads it, then check each line's
+ * match. Applying marks the matched items bought at the store with the price paid, adds the rest as bought (or skips
+ * them), and records each price and package size at the store, so the next trip knows them.
+ */
+type Draft = S.Draft;
+
+type Scan = S.Scan;
+
+const receiptName = (r: S.Receipt) =>
+  r.store ? `${r.store.length > 24 ? `${r.store.slice(0, 23)}…` : r.store} receipt` : "Receipt";
+
+/** Receipts being read, or read and waiting, at the top of every tab. One line each, the same height
+ *  throughout, so nothing moves when one is ready. */
+/** What a refused change was about, in a few words. */
+const refusedName = (op: Op, d: ReturnType<typeof S.useList>) =>
+  String(
+    op.args.name ||
+      d.items.find(x => x.uid === op.args.itemUid)?.name ||
+      (op.reducer === "learnReceipt" ? "Names for next time" : "A change"),
+  );
+
+export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
+  const d = S.useList();
+  return (
+    <>
+      {d.scans
+        .filter(s => !s.applied || s.refused?.length)
+        .map(s => {
+          const paid =
+            s.receipt && s.receipt.total > 0
+              ? `, ${money(s.receipt.total, d.stores.find(x => x.name === s.receipt!.store)?.uid ?? "")}`
+              : "";
+          const [what, more, button] = s.refused?.length
+            ? ["Receipt partly saved", `${s.refused.length} ${s.refused.length === 1 ? "change" : "changes"}`, "Show"]
+            : s.error
+              ? ["Receipt not read", "", "Show"]
+              : s.receipt
+                ? [`${receiptName(s.receipt)} ready`, `${s.receipt.lines.length} lines${paid}`, "Review"]
+                : s.asks
+                  ? ["Couldn't read the receipt on this device", "", "Show"]
+                  : [
+                      s.waits === "signal"
+                        ? "Receipt waiting for a connection"
+                        : s.waits === "reader"
+                          ? "Downloading the receipt reader…"
+                          : s.waits === "turn" || s.ahead
+                            ? "Receipt in queue"
+                            : "Reading receipt…",
+                      "",
+                      "Show",
+                    ];
+          return (
+            <div
+              key={s.id}
+              className={`incoming scan-note${s.refused?.length || s.error || (!s.receipt && s.asks) ? " bad" : s.receipt ? "" : " busy"}`}
+              role="status"
+            >
+              <span className="scan-what">
+                <b>{what}</b>
+                {more && <span className="muted">{more}</span>}
+              </span>
+              <button className="plain small" aria-label={`${button} the receipt`} onClick={() => onOpen(s.id)}>
+                {button}
+              </button>
+            </div>
+          );
+        })}
+    </>
+  );
+}
+
+/**
+ * A paper receipt. The lines show as soon as they are read, a second or two after the photo arrives; matches to the
+ * household's items and plain names fill in behind them, never over a line the person has changed. Every line's item,
+ * name, quantity and price can be put right, and the sums follow. Nothing is saved before Confirm.
+ *
+ * The scan is not this sheet's (scans.ts): Hide, Back or closing the app leave it going, with what was changed, and
+ * ScanNotes leads back here. Only Cancel ends it.
+ */
+/** Why the photo is still not read, when the person is asked what to do with it. */
+const ASKS: Record<string, string> = {
+  nothing: "No text was found in the photo.",
+  slow: "Reading the photo on this device took too long.",
+  paused: "The reader on this device had trouble with the last receipts, so it didn't try this one.",
+};
+
+const BY_SERVER: Record<string, string> = {
+  paused: "Read by the server: the reader on this device had trouble with the receipts before.",
+  fetching: "Read by the server: the reader on this device was still downloading.",
+  slow: "Read by the server: this device took too long.",
+  failed: "Read by the server: the reader on this device didn't work.",
+  nothing: "Read by the server: this device found no text in the photo.",
+};
+
+/** Who read a receipt, on a device that reads them itself. */
+function HereNote({ scan }: { scan: Scan }) {
+  const said = !S.phoneReads()
+    ? ""
+    : scan.ms
+      ? `Read on this device in ${(scan.ms / 1000).toFixed(1)} s. The photo stayed here.`
+      : BY_SERVER[scan.byServer ?? ""];
+  return said ? (
+    <p className="muted small-note" role="status">
+      {said}
+    </p>
+  ) : null;
+}
+
+export function ReceiptSheet({
+  listUid: onList,
+  scanId,
+  onScan,
+  onClose,
+}: {
+  listUid: string;
+  scanId: string;
+  onScan: (id: string) => void;
+  onClose: () => void;
+}) {
+  const d = S.useList();
+  const scan = d.scans.find(x => x.id === scanId),
+    listUid = d.lists.some(l => l.uid === scan?.listUid) ? scan!.listUid : onList;
+  const [storeUid, setStoreUid] = useState(scan?.review?.storeUid ?? "");
+  // Its amounts in the coins of the store's currency, whichever store is picked: the printed numbers stay.
+  const asRead = scan?.receipt,
+    storeCurrency = S.currencyAt(storeUid),
+    receipt = useMemo(
+      () => (asRead ? countedIn(asRead, asRead.currency ?? S.region().currency, storeCurrency) : null),
+      [asRead, storeCurrency],
+    );
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [error, setError] = useState(""),
+    [opening, setOpening] = useState(false);
+  const [summary, setSummary] = useState(""),
+    [ask, setAsk] = useState<Ask>(null);
+  const step = summary
+      ? "done"
+      : scan?.refused?.length
+        ? "refused"
+        : opening
+          ? "reading"
+          : !scan || scan.error
+            ? "pick"
+            : receipt
+              ? "review"
+              : "reading",
+    naming = !!scan && !scan.whole;
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (step !== "reading") return;
+    const t = setInterval(() => tick(n => n + 1), 500);
+    return () => clearInterval(t);
+  }, [step]); // the bar
+  const seconds = scan?.began ? (Date.now() - scan.began) / 1000 : 0;
+  const stores = sortedStores(d);
+  const items = d.items.filter(x => d.lists.some(l => l.uid === x.listUid));
+
+  /**
+   * What each line is at first: the server's match, on this list and not yet bought first, else from History; no match
+   * is a new product. Which line gets an item two could be is the server's to say (oneEach in receipt-ocr.ts).
+   */
+  const draft = (rc: S.Receipt, old: Draft[], store: string): Draft[] => {
+    const rank = (a: Item, b: Item) =>
+      Number(b.listUid === listUid) - Number(a.listUid === listUid) || Number(a.checked) - Number(b.checked);
+    old = old.map(o =>
+      o.touched && !SPECIAL.has(o.choice) && !o.choice.startsWith("line:") && !items.some(x => x.uid === o.choice)
+        ? { ...o, choice: "new" }
+        : o,
+    ); // taken off the list meanwhile
+    const read = rc.lines.map((l, i): Draft => {
+      if (old[i]?.touched) return { ...old[i], l: { ...old[i].l, total: l.total, each: l.each, discount: l.discount } };
+      const fields = {
+        l,
+        name: l.match || l.name,
+        qty: String(l.qty),
+        price: l.total > 0 ? plain(l.total, store) : "",
+        touched: false,
+      };
+      if (l.fee) return { ...fields, choice: "skip" };
+      const k = called(d.also, d.known, l.match || l.name).key,
+        on = items.filter(x => x.key === k).sort(rank)[0],
+        past = d.known.find(x => keyOf(x.name) === k);
+      return on
+        ? { ...fields, choice: on.uid }
+        : past
+          ? { ...fields, choice: "past", name: past.name }
+          : { ...fields, choice: "new" };
+    });
+    return [...read, ...old.slice(rc.lines.length)];
+  };
+  // What is read arrives in steps, and may have arrived while this was closed.
+  useLayoutEffect(() => {
+    if (!receipt) return;
+    // The store: one whose name the receipt's store name contains (or the other way round), else the list's store.
+    const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const guess =
+      stores.find(
+        s =>
+          flat(receipt.store) &&
+          (flat(receipt.store).includes(flat(s.name)) || flat(s.name).includes(flat(receipt.store))),
+      )?.uid ??
+      d.lists.find(l => l.uid === listUid)?.storeUid ??
+      stores[0]?.uid ??
+      "";
+    setStoreUid(was => was || guess);
+    setDrafts(old => draft(receipt, old.length ? old : (scan?.review?.drafts ?? []), storeUid || guess));
+  }, [scan?.id, receipt]);
+  useEffect(() => {
+    if (scan && drafts.length) S.keepReview(scan.id, { storeUid, drafts });
+  }, [drafts, storeUid]);
+  const read = async (file: File) => {
+    if (scan?.error) S.dropScan(scan.id);
+    setError("");
+    setOpening(true);
+    setDrafts([]);
+    setStoreUid("");
+    const r = await S.scanReceipt(file, onList);
+    setOpening(false);
+    if (r.id) onScan(r.id);
+    else setError(r.error ?? "");
+  };
+
+  const change = (i: number, c: Partial<Draft>) =>
+    setDrafts(drafts.map((x, j) => (j === i ? { ...x, ...c, touched: true } : x)));
+  const addLine = () =>
+    setDrafts([
+      ...drafts,
+      {
+        l: { text: "", name: "", match: "", qty: 1, total: 0, each: 0, size: "", weight: "", code: "" },
+        choice: "new",
+        name: "",
+        qty: "1",
+        price: "",
+        touched: true,
+      },
+    ]);
+  const priceOf = (x: Draft) => (x.price.trim() ? (readPrice(x.price, storeUid) ?? -1) : -1),
+    qtyOf = (x: Draft) => Math.min(MAX_AMOUNT, Math.max(1, Math.round(Number(x.qty)) || 1));
+  // Tax: on top of the lines, or in them already (Receipt.taxed). The lines are checked against the receipt's sum of
+  // the same kind.
+  const sum = drafts.reduce((a, x) => a + Math.max(0, priceOf(x)), 0),
+    tax = receipt?.tax ?? 0,
+    rounding = receipt?.rounding ?? 0,
+    added = receipt?.taxed === "added";
+  const goals = !receipt
+    ? []
+    : added
+      ? [receipt.subtotal > 0 ? receipt.subtotal : receipt.total > 0 ? receipt.total - rounding - tax : -1]
+      : [receipt.total > 0 ? receipt.total - rounding : -1, receipt.subtotal];
+  const goal = goals.find(g => g > 0) ?? -1,
+    agree = goal < 0 || goals.some(g => g > 0 && Math.abs(sum - g) <= 2);
+  const inStore = (n: number) => money(n, storeUid);
+
+  const print = useMemo(() => (asRead ? receiptPrint(asRead) : ""), [asRead]),
+    again = print ? d.receipts?.find(x => x.print === print) : undefined;
+  const apply = () => {
+    if (receipt && scan && storeUid) S.confirmScan(scan.id, print, record);
+  };
+  const record = () => {
+    let matched = 0,
+      fresh = 0;
+    const learned: { text: string; name: string }[] = []; // the receipt dictionary: these words are this item
+    const made = new Map<string, string>(); // new products of this receipt, for a second line of the same
+    // Several lines may be one item: three cheeses under Shredded cheese. Each is a product of its own at the store,
+    // with its price; the item's price paid is its first line's.
+    const shared = (x: Draft) =>
+      drafts.some(
+        y => y !== x && y.choice !== "skip" && keyOfLine(y) === keyOfLine(x) && textKey(y.l.text) !== textKey(x.l.text),
+      );
+    const known = [...d.storePrices],
+      sums = new Map<string, { total: number; discount: number; qty: number; unit: string }>(),
+      priced = new Set<string>(),
+      written = new Map<string, string>(); // written: an offer's uid to the words of the line it is from
+    const printed = (t: string) => (/\p{Ll}/u.test(t) ? t : plainName(t));
+    for (const x of drafts) {
+      const { l } = x,
+        y = settled(x),
+        choice = y.choice,
+        total = priceOf(x),
+        qty = qtyOf(x);
+      if (choice === "skip") continue;
+      let uid = choice,
+        key: string,
+        name: string;
+      if (choice === "new" || choice === "past") {
+        const typed = y.name.trim() || y.l.name;
+        if (!typed) continue;
+        ({ name, key } = called(d.also, d.known, typed));
+        const before = made.get(key);
+        uid = before ?? S.addItem(listUid, typed, qty, "", "");
+        if (!before) {
+          made.set(key, uid);
+          if (choice === "new") fresh++;
+          else matched++;
+        }
+      } else {
+        const it = items.find(y => y.uid === choice);
+        if (!it) continue;
+        key = it.key;
+        name = it.name;
+        matched++;
+      }
+      if (x.also) S.setAlso(name, plainOf(x), true);
+      S.checkItem(uid, true, storeUid);
+      const words = textKey(l.text);
+      if (words) learned.push({ text: words, name });
+      if (total < 0) continue; // no price on it: bought, and nothing to record
+      // The price paid: one package (or the line, for weighed food). The store's price: per package, or per pound when
+      // weighed.
+      const weight = l.weight ? parseSize(l.weight) : null,
+        untouched = total === l.total && qty === l.qty;
+      const each = untouched ? l.each : weight ? Math.round(total / weight.qty) : Math.round(total / qty);
+      if (!priced.has(uid)) {
+        S.setPrice(uid, weight ? total : each);
+        priced.add(uid);
+      }
+      // What the line came to, and lines of one item together: three cheeses are one sum.
+      const amountOf = weight ? { qty: weight.qty, unit: weight.unit } : { qty, unit: "" },
+        so = sums.get(uid);
+      sums.set(uid, {
+        total: (so?.total ?? 0) + total,
+        discount: (so?.discount ?? 0) + (untouched ? (l.discount ?? 0) : 0),
+        ...(!so
+          ? amountOf
+          : so.unit === amountOf.unit
+            ? { qty: so.qty + amountOf.qty, unit: so.unit }
+            : { qty: 0, unit: "" }),
+      });
+      const line = weight ? null : readSize(l.text),
+        size = weight ? { qty: 1, unit: weight.unit } : line?.pack ? line.size : parseSize(l.size);
+      const offers = known.filter(p => p.key === key && p.storeUid === storeUid);
+      // The offer this line is: the same barcode, else the same size, else the store's only offer when nothing tells
+      // them apart. A different size or barcode is a different product: a new offer, never written over the old one's
+      // product and link. A product saved under the line's own printed words is that product; one another line of this
+      // receipt just wrote is not.
+      const free = offers.filter(o => (written.get(o.uid) ?? words) === words),
+        byName = free.find(o => o.product && textKey(o.product) === words && !(l.code && o.code && o.code !== l.code));
+      const found = byName ?? receiptOffer(free, size, l.code ?? ""),
+        several = shared(x);
+      const proven =
+        !!found &&
+        found !== "unsure" &&
+        (found === byName || (!!l.code && found.code === l.code) || (!!size && sameSize(found, size)));
+      const m = several && !proven ? null : found;
+      // several there and nothing to tell which: the price paid is recorded, not guessed into one
+      if (m === "unsure") continue;
+      // a package of unknown weight says nothing about the price of a pound
+      if (m && !size && !priceFits(m, each)) continue;
+      const target = m ?? undefined;
+      // One of several products is known by what the receipt prints for it.
+      const product = target?.product || (several || (offers.length && !target) ? printed(l.text || name) : "");
+      const offer = {
+        name,
+        storeUid,
+        product,
+        url: target?.url ?? "",
+        cents: each,
+        ...(target && (!size || sameSize(target, size))
+          ? { sizeQty: target.sizeQty, sizeUnit: target.sizeUnit }
+          : { sizeQty: size?.qty ?? 0, sizeUnit: size?.unit ?? "", ...(line?.pack ? { pack: line.pack } : {}) }),
+        source: "receipt" as const,
+      };
+      const offerUid = S.putOffer({ uid: target?.uid ?? (offers.length ? undefined : `${storeUid}|${key}`), ...offer });
+      if (target) known.splice(known.indexOf(target), 1);
+      written.set(offerUid, words);
+      known.push({
+        ...(target ?? {}),
+        uid: offerUid,
+        key,
+        storeUid,
+        product,
+        url: offer.url,
+        price: each,
+        sizeQty: offer.sizeQty,
+        sizeUnit: offer.sizeUnit,
+        code: l.code || target?.code || "",
+      } as S.StorePrice);
+      // The barcode number, by which the next receipt's line is known, at any store
+      if (l.code && l.code !== target?.code) S.setOfferCode(offerUid, l.code);
+    }
+    for (const [uid, p] of sums)
+      S.setPaid(uid, {
+        ...p,
+        qty: Math.min(MAX_AMOUNT, Math.round(p.qty * 1000) / 1000),
+        currency: S.currencyAt(storeUid),
+      });
+    S.learnReceipt(learned.slice(0, 120));
+    const st = stores.find(s => s.uid === storeUid)?.name ?? "the store";
+    setSummary(
+      `${matched} ${matched === 1 ? "item" : "items"} marked bought at ${st}${fresh ? `, ${fresh} added` : ""}, with prices${drafts.some(x => x.choice !== "skip" && (x.l.size || x.l.weight)) ? " and sizes" : ""}.`,
+    );
+  };
+  // A new product someone meant, by picking it or by writing its name, can be the item of other lines too:
+  // "line:3" is whatever line 3 is, also when that changes. A name that was only suggested is not offered.
+  const settled = (x: Draft): Draft => {
+    let y = x;
+    for (let n = 0; n < 5 && y.choice.startsWith("line:"); n++)
+      y = drafts[Number(y.choice.slice(5))] ?? { ...y, choice: "new" };
+    return y.choice === "skip" && y !== x ? { ...x, choice: "new" } : y;
+  };
+  const isMeant = (x: Draft) => x.choice === "new" && !!x.meant && !!x.name.trim();
+  const keyOfLine = (x: Draft) => {
+    const y = settled(x);
+    return SPECIAL.has(y.choice)
+      ? called(d.also, d.known, y.name.trim() || y.l.name).key
+      : (items.find(z => z.uid === y.choice)?.key ?? "");
+  };
+  /** Other lines that look like the same thing and have not been settled by hand. */
+  const alike = (i: number) =>
+    !isMeant(drafts[i])
+      ? []
+      : drafts.flatMap((y, j) =>
+          j !== i &&
+          !y.touched &&
+          y.choice === "new" &&
+          (textKey(y.l.text) === textKey(drafts[i].l.text) ||
+            likeness(y.l.text, drafts[i].l.text) > 0 ||
+            likeness(y.l.text, drafts[i].name) > 0)
+            ? [j]
+            : [],
+        );
+  /** What the line itself is called, and whether it may become another name for the item it was put under. */
+  const plainOf = (x: Draft) => (x.l.match || !x.l.name ? plainName(x.l.text) : x.l.name);
+  const mayAlso = (x: Draft) => {
+    if (!x.touched || x.choice === "new" || x.choice === "skip" || x.choice.startsWith("line:")) return false;
+    const k = keyOf(plainOf(x));
+    return (
+      !!k && k !== keyOfLine(x) && !(d.also ?? []).some(a => a.key === k) && !d.known.some(y => keyOf(y.name) === k)
+    );
+  };
+  const [picking, setPicking] = useState(-1); // the line whose item is being picked
+  const shownAs = (x: Draft): string =>
+    x.choice.startsWith("line:")
+      ? settled(x) === x
+        ? "New product"
+        : settled(x).choice === "new"
+          ? settled(x).name.trim()
+          : shownAs(settled(x))
+      : x.choice === "new"
+        ? "New product"
+        : x.choice === "skip"
+          ? "Ignore"
+          : x.choice === "past"
+            ? x.name
+            : (items.find(y => y.uid === x.choice)?.name ?? "New product");
+  const from = (x: Draft) =>
+    x.choice.startsWith("line:")
+      ? " · as another line"
+      : x.choice === "past"
+        ? " · in History"
+        : SPECIAL.has(x.choice)
+          ? ""
+          : items.find(y => y.uid === x.choice)?.checked
+            ? " · recently bought"
+            : " · on the list";
+  const end = () => {
+    if (scan) S.dropScan(scan.id);
+    onClose();
+  };
+  /** Only changes made by hand are worth a question. */
+  const cancel = () => {
+    if (drafts.some(x => x.touched)) setAsk({ text: "Discard this receipt?", yes: "Discard", onYes: end });
+    else end();
+  };
+  return (
+    <Sheet
+      title="Scan a receipt"
+      onClose={scan?.error ? end : onClose}
+      close={step === "done" || step === "refused" ? "Done" : step === "pick" ? "Cancel" : "Hide"}
+    >
+      {step === "pick" && (
+        <>
+          <p className="muted">
+            Take a photo of the whole receipt, flat and in good light. It is read on{" "}
+            {d.sealed && has("reader") ? "this device" : "the server"}, then deleted.
+          </p>
+          <label className="primary file-button with-icon">
+            <CameraIcon size={18} /> {error || scan?.error ? "Retake" : "Add photo"}
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              aria-label="Receipt photo"
+              onChange={e => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (f) void read(f);
+              }}
+            />
+          </label>
+          {(error || scan?.error) && <p className="error">{error || scan?.error}</p>}
+        </>
+      )}
+      {step === "reading" && scan?.asks && (
+        <div className="reading" role="alert">
+          <p>
+            {ASKS[scan.byServer ?? ""] ?? "This device couldn't read the photo."}
+            {has("receipts") && " Send it to the server? The photo will be sent unencrypted and not saved."}
+          </p>
+          <div className="inline wrap">
+            {has("receipts") && (
+              <button className="primary" onClick={() => S.sendScan(scan.id)}>
+                Send
+              </button>
+            )}
+            {has("reader") && (
+              <button className="plain" onClick={() => S.readScanAgain(scan.id)} aria-label="Try again on this device">
+                Try again
+              </button>
+            )}
+            <button className="plain" onClick={end} aria-label="Cancel the scan">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      {step === "reading" && !scan?.asks && (
+        <div className="reading" role="status">
+          <p>
+            {scan?.waits === "reader"
+              ? "Downloading the receipt reader (45 MB). This only happens once."
+              : scan?.waits === "signal"
+                ? "Waiting for a connection. The receipt will be read automatically."
+                : scan?.waits === "turn" || scan?.ahead
+                  ? "Waiting in queue…"
+                  : "Reading the receipt…"}
+          </p>
+          <div className="progress">
+            <span style={{ width: `${scan?.waits ? 0 : Math.round(95 * (1 - Math.exp(-seconds / 6)))}%` }} />
+          </div>
+          <p className="muted">You can hide this or close the app. It will continue.</p>
+          <button className="plain" onClick={cancel} aria-label="Cancel the scan">
+            Cancel
+          </button>
+        </div>
+      )}
+      {step === "review" && receipt && (
+        <>
+          <label>
+            Store
+            <select value={storeUid} onChange={e => setStoreUid(e.target.value)} aria-label="Receipt store">
+              {stores.map(s => (
+                <option key={s.uid} value={s.uid}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="muted small-note" role="status">
+            Read as {receipt.store || "an unnamed store"}
+            {receipt.date ? `, ${receipt.date}` : ""}. {receipt.lines.length} lines.
+            {naming && (scan!.waits === "signal" ? " New names will load when you're online." : " Matching names…")}
+          </p>
+          <HereNote scan={scan!} />
+          {again && (
+            <p className="error" role="status">
+              This receipt was confirmed on {shortDay(again.at)}
+              {again.by ? ` by ${again.by}` : ""}. Confirming it again records it twice.
+            </p>
+          )}
+          {!agree && (
+            <p className="error" role="status">
+              Lines add up to {inStore(sum)}. The receipt's {added && receipt.subtotal > 0 ? "subtotal" : "total"} is{" "}
+              {inStore(goal)}
+              {added && receipt.subtotal <= 0 && tax > 0 ? " before tax" : ""}. Check for missing or misread lines.
+            </p>
+          )}
+          <div className="receipt-row receipt-head" aria-hidden>
+            <span>Item</span>
+            <span>Qty</span>
+            <span>Price</span>
+          </div>
+          <ul className="plainlist receipt-lines">
+            {drafts.map((x, i) => {
+              const label = x.l.text ? plainName(x.l.text) : x.l.name || `line ${i + 1}`,
+                byHand = i >= receipt.lines.length;
+              return (
+                <li key={i} className={x.choice === "skip" ? "receipt-line ignored" : "receipt-line"}>
+                  <div className="receipt-as muted">
+                    {byHand ? "Added by hand" : x.l.text}
+                    {x.l.code ? <span className="mono"> {x.l.code}</span> : null}
+                    {x.l.weight
+                      ? ` · ${x.l.weight} at ${inStore(x.l.each)}/${parseSize(x.l.weight)?.unit ?? (S.region().measures === "metric" ? "kg" : "lb")}`
+                      : qtyOf(x) > 1 && priceOf(x) > 0
+                        ? ` · ${inStore(Math.round(priceOf(x) / qtyOf(x)))} each`
+                        : ""}
+                    {x.l.size ? ` · ${x.l.size}` : ""}
+                    {from(x)}
+                  </div>
+                  <div className="receipt-row">
+                    <button
+                      className="receipt-pick"
+                      aria-label={`Item for ${label}: ${shownAs(x)}`}
+                      aria-haspopup="dialog"
+                      onClick={() => setPicking(i)}
+                    >
+                      <span>{shownAs(x)}</span>
+                      <DownIcon size={16} />
+                    </button>
+                    <input
+                      aria-label={`Quantity of ${label}`}
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={x.qty}
+                      onFocus={e => e.target.select()}
+                      onChange={e => change(i, { qty: e.target.value })}
+                    />
+                    <input
+                      className="store-price"
+                      aria-label={`Price of ${label}`}
+                      inputMode="decimal"
+                      maxLength={12}
+                      value={x.price}
+                      onFocus={e => e.target.select()}
+                      onChange={e => change(i, { price: e.target.value })}
+                    />
+                  </div>
+                  {x.choice === "new" && (
+                    <input
+                      autoFocus={byHand}
+                      aria-label={`Name of ${label}`}
+                      placeholder="Product name"
+                      maxLength={80}
+                      value={x.name}
+                      onChange={e => change(i, { name: e.target.value, meant: true })}
+                    />
+                  )}
+                  {alike(i).length > 0 && (
+                    <div className="receipt-same">
+                      <button
+                        className="chip small"
+                        onClick={() => {
+                          const js = alike(i);
+                          setDrafts(
+                            drafts.map((y, j) => (js.includes(j) ? { ...y, choice: `line:${i}`, touched: true } : y)),
+                          );
+                        }}
+                      >
+                        Same for {alike(i).length} more
+                      </button>
+                      <span className="muted">
+                        {alike(i)
+                          .map(j => plainName(drafts[j].l.text))
+                          .join(", ")}
+                      </span>
+                    </div>
+                  )}
+                  {mayAlso(x) && (
+                    <label className="tick receipt-also">
+                      <input type="checkbox" checked={!!x.also} onChange={e => change(i, { also: e.target.checked })} />
+                      <span>
+                        {plainOf(x)} always means {shownAs(x)}
+                      </span>
+                    </label>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <button className="plain small with-icon add-line" onClick={addLine} aria-label="Add a line">
+            <PlusIcon size={14} /> Line
+          </button>
+          <div className="foot">
+            <div className="receipt-total" role="status">
+              <b>Total {inStore(sum + (added ? tax : 0) + rounding)}</b>
+              {tax > 0 && (
+                <span className="muted">
+                  {added ? `Items ${inStore(sum)} + tax ${inStore(tax)}` : `Includes ${inStore(tax)} tax`}
+                </span>
+              )}
+            </div>
+            <button className="plain small" onClick={cancel} aria-label="Cancel the receipt">
+              Cancel
+            </button>
+            <button className="primary" onClick={apply} disabled={!storeUid} aria-label="Confirm receipt">
+              Confirm
+            </button>
+          </div>
+        </>
+      )}
+      {step === "done" && <p role="status">{summary}</p>}
+      {step === "refused" && scan && (
+        <>
+          <p className="error" role="alert">
+            {scan.refused!.length === 1 ? "One change" : `${scan.refused!.length} changes`} from this receipt couldn't
+            be saved.
+          </p>
+          <ul className="plainlist">
+            {scan.refused!.map(({ op, why }, i) => (
+              <li key={i} className="muted">
+                {refusedName(op, d)}: {why}
+              </li>
+            ))}
+          </ul>
+          <div className="inline">
+            <button
+              className="primary"
+              onClick={() => {
+                S.retryScan(scan.id);
+                onClose();
+              }}
+            >
+              Retry
+            </button>
+            <button className="plain" onClick={end}>
+              Dismiss
+            </button>
+          </div>
+        </>
+      )}
+      {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
+      {drafts[picking] && (
+        <ItemPicker
+          printed={drafts[picking].l.text || drafts[picking].name}
+          price={priceOf(drafts[picking]) > 0 ? inStore(priceOf(drafts[picking])) : ""}
+          items={items}
+          known={d.known}
+          also={d.also ?? []}
+          fresh={[
+            ...new Map(
+              [...drafts]
+                .map((x, j) => [x, j] as const)
+                .reverse()
+                .flatMap(([x, j]) =>
+                  j !== picking && isMeant(x)
+                    ? [[keyOf(x.name), { name: x.name.trim(), choice: `line:${j}` }] as const]
+                    : [],
+                ),
+            ).values(),
+          ].reverse()}
+          onPick={c => {
+            change(picking, { also: false, meant: false, ...c });
+            setPicking(-1);
+          }}
+          onClose={() => setPicking(-1)}
+        />
+      )}
+    </Sheet>
+  );
+}
+
+const SPECIAL = new Set(["new", "skip", "past"]);
+
+/**
+ * What a receipt line is: something on the list, recently bought, or anything in History; a new product, or
+ * nothing to keep. The likest come first, and typing searches all of them.
+ */
+function ItemPicker({
+  printed,
+  price,
+  items,
+  known,
+  also,
+  fresh,
+  onPick,
+  onClose,
+}: {
+  printed: string;
+  price: string;
+  items: Item[];
+  known: S.Known[];
+  also: S.Also[];
+  /** New products of this receipt someone meant. */ fresh: { name: string; choice: string }[];
+  onPick: (c: { choice: string; name?: string; meant?: boolean }) => void;
+  onClose: () => void;
+}) {
+  const [q, setQ] = useState(""),
+    typed = keyOf(q);
+  type Hit = { key: string; name: string; choice: string; where: string };
+  const on = (checked: boolean, where: string): Hit[] =>
+    items.filter(x => x.checked === checked).map(x => ({ key: x.key, name: x.name, choice: x.uid, where }));
+  const made: Hit[] = fresh.map(f => ({
+      key: keyOf(f.name),
+      name: f.name,
+      choice: f.choice,
+      where: "New on this receipt",
+    })),
+    here = new Set([...items.map(x => x.key), ...made.map(h => h.key)]);
+  const past: Hit[] = known
+    .map(k => ({ key: keyOf(k.name), name: k.name, choice: "past", where: "History", at: k.lastAt }))
+    .filter(k => !here.has(k.key))
+    .sort((a, b) => b.at - a.at);
+  const all = [...made, ...on(false, "On the list"), ...on(true, "Recently bought"), ...past],
+    others = (h: Hit) => also.filter(a => a.target === h.key),
+    fit = all.filter(h => !typed || h.key.includes(typed) || others(h).some(a => a.key.includes(typed)));
+  const best = typed
+    ? []
+    : all
+        .map(h => ({ h, n: Math.max(likeness(printed, h.name), ...others(h).map(a => likeness(printed, a.name))) }))
+        .filter(x => x.n > 0)
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 4)
+        .map(x => x.h);
+  const groups: [string, Hit[]][] = [
+    ["Like it", best],
+    ...["New on this receipt", "On the list", "Recently bought", "History"].map((w): [string, Hit[]] => [
+      w,
+      fit.filter(h => h.where === w && !best.includes(h)),
+    ]),
+  ];
+  const PAGE = 60;
+  return (
+    <Sheet title="Pick an item" onClose={onClose} close="Cancel">
+      <p className="muted small-note">
+        {printed}
+        {price && ` · ${price}`}
+      </p>
+      <input
+        value={q}
+        onChange={e => setQ(e.target.value)}
+        placeholder="Search"
+        aria-label="Search your items"
+        autoComplete="off"
+      />
+      <div className="pick-do">
+        <button
+          onClick={() =>
+            onPick(q.trim() ? { choice: "new", name: q.trim(), meant: true } : { choice: "new", meant: true })
+          }
+        >
+          New product{q.trim() && `: ${q.trim()}`}
+        </button>
+        {!typed && <button onClick={() => onPick({ choice: "skip" })}>Ignore</button>}
+      </div>
+      <div className="past-list pick-list">
+        {groups.map(
+          ([where, hits]) =>
+            hits.length > 0 && (
+              <section key={where} aria-label={where}>
+                <h3>{where}</h3>
+                <ul className="plainlist past">
+                  {hits.slice(0, PAGE).map(h => (
+                    <li key={h.choice + h.key}>
+                      <button className="past-name" onClick={() => onPick({ choice: h.choice, name: h.name })}>
+                        <b>{h.name}</b>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {hits.length > PAGE && (
+                  <p className="muted small-note">{hits.length - PAGE} more. Type to find them.</p>
+                )}
+              </section>
+            ),
+        )}
+      </div>
+      {typed && fit.length === 0 && <p className="muted">Nothing like that in your items.</p>}
+    </Sheet>
+  );
+}

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="What 7day Pantry stores, what it can't read, and how to delete it." />
+    <title>Privacy policy - 7day Pantry</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/privacy.css" />
+  </head>
+  <body>
+    <main>
+      <p class="top"><a href="/">Back to 7day Pantry</a></p>
+      <h1>Privacy policy</h1>
+      <p class="date">7day Pantry. In effect from December 24, 2026.</p>
+
+      <p>
+        7day Pantry is a grocery list and meal planner for households. One independent developer in the United States
+        makes it and runs it on their own server. On this page, "we" means the developer. This policy covers the website
+        7daypantry.com and the app on Google Play, which shows the same website.
+      </p>
+      <p>Questions and requests: <a href="mailto:dev@viiono.me">dev@viiono.me</a></p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#encrypted">What we can't read</a></li>
+          <li><a href="#stored">What the server knows</a></li>
+          <li><a href="#features">What some features send</a></li>
+          <li><a href="#others">Other companies</a></li>
+          <li><a href="#device">What stays on your device</a></li>
+          <li><a href="#kept">How long data is kept</a></li>
+          <li><a href="#delete">Delete your account and data</a></li>
+          <li><a href="#rights">Your rights</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#more">Children, tracking and changes</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="summary">Summary</h2>
+      <ul>
+        <li>
+          Your lists, recipes, meals, prices and names are end-to-end encrypted. Only your household's devices can read
+          them.
+        </li>
+        <li>You don't give us an email address, a phone number or a password.</li>
+        <li>There are no ads, and we don't sell data. We don't use advertising or analytics companies.</li>
+        <li>
+          A few features send something the server can read, such as a product search. They run only when someone in
+          your household uses them or turns them on.
+        </li>
+        <li>You can delete your data in the app at any time.</li>
+      </ul>
+
+      <h2 id="encrypted">What we can't read</h2>
+      <p>Your device encrypts this before sending it. The server stores the encrypted copy and doesn't have the key.</p>
+      <ul>
+        <li>The first names of the people in your household, the household's name and the names of your devices</li>
+        <li>Your lists, items, notes and stores, and who added or bought what</li>
+        <li>Prices, purchase history and receipts</li>
+        <li>Your recipes and meal plan</li>
+      </ul>
+      <p>
+        Everyone in your household can see all of this. The section
+        <a href="#features">What some features send</a> lists the exceptions.
+      </p>
+
+      <h2 id="stored">What the server knows</h2>
+      <p>The server needs some information to sync your devices and to let the right people in. It stores:</p>
+      <ul>
+        <li>
+          ID numbers for your household, your account and each of your devices, which of them belong together, and who
+          is an admin
+        </li>
+        <li>
+          When your household was started, when each person joined, when each device signed in, and the last day each
+          person used the app
+        </li>
+        <li>For each change you make: which device sent it, when, and roughly how large it is</li>
+        <li>When each device connects, and how much data your household sends in a day</li>
+        <li>
+          Whether you have an open invite, a recovery code or a code for another device, and when it was made or
+          expires. The server can check a code, but it never gets the code itself.
+        </li>
+        <li>How well syncing worked each day, added up for everyone, and when each device last sent its numbers</li>
+      </ul>
+      <p>We use this to run the app, to fix problems and to prevent misuse.</p>
+      <p>
+        The server also uses your IP address to limit misuse. It keeps the address in memory while you're connected and
+        for about an hour after. It doesn't save it.
+      </p>
+
+      <h2 id="features">What some features send</h2>
+      <p>
+        The server has to read something to do these jobs. They run only when someone in your household uses them or
+        turns them on.
+      </p>
+      <h3>Product search</h3>
+      <p>
+        When you search for a product at a store, the server gets the item's name and the store. It passes them to
+        search engines such as Google and DuckDuckGo, and shows you the results. The search engines don't get your name
+        or IP address. Results stay in the server's memory for reuse, without a record of who searched.
+      </p>
+      <h3>Product and recipe links</h3>
+      <p>
+        When you add a product or import a recipe from a link, the server opens that page to read it. The website
+        doesn't get your name or IP address.
+      </p>
+      <h3>Receipt photos</h3>
+      <p>
+        Your device reads the photo itself. If it can't, the app asks whether to send the photo to the server. The
+        server keeps the photo in memory while it reads it and never saves it to disk. The text it reads stays in memory
+        until your device collects it, for about a day at most.
+      </p>
+      <h3>Pictures of lists and recipes</h3>
+      <p>
+        The app asks each time before it sends a picture you import. An AI program on our own server reads it. No AI
+        company gets it. The picture isn't saved to disk, and the server drops the result after about 10 minutes. The AI
+        program can hold both in memory until later requests replace them.
+      </p>
+      <h3>Names for new receipt items</h3>
+      <p>
+        This is off unless you turn on <b>Suggest product names from receipts</b> in Settings. The server then gets the
+        printed text and product numbers of items you haven't bought before, and up to 150 of your item names. The same
+        AI program suggests names for them.
+      </p>
+      <h3>Calendar link</h3>
+      <p>
+        This is off unless an admin turns it on for the household. While it's on, the server can read the dates and
+        names of everyone's planned meals. Anyone who has the link can see them too, including the calendar service you
+        add it to.
+      </p>
+      <h3>Feedback</h3>
+      <p>
+        When you send feedback, we get your message, your first name, the app version, your type of device, and your
+        household's and account's ID numbers. If you add your email, we get that too. We use feedback to fix and improve
+        the app, and to reply to you.
+      </p>
+      <h3>Email</h3>
+      <p>
+        If you email us, we get your address and what you write. We use them to answer you, and delete them when we no
+        longer need them.
+      </p>
+      <h3>Error reports</h3>
+      <p>
+        These are off unless you allow them. A report has the error, where in the app's code it happened, the app
+        version, your type of device and browser, the screen you were on, whether you were online, and the last few
+        actions in the app, such as "add item". It has no name and no ID. The app removes quoted text, links and long
+        numbers from it before sending.
+      </p>
+
+      <h2 id="others">Other companies</h2>
+      <ul>
+        <li>
+          <b>Cloudflare</b> carries the traffic between your device and our server. It can see your IP address, your
+          browser and what your device asks for, including anything the features above send. It can't read your
+          encrypted data.
+        </li>
+        <li>
+          <b>Search engines and websites</b> get what is described under Product search and Product and recipe links.
+        </li>
+        <li>
+          <b>Proton</b> stores a copy of our backups in Europe. The backups are encrypted before they get there, and
+          Proton doesn't have the key. Proton also handles our email.
+        </li>
+        <li>
+          <b>Google</b> handles the installation if you get the app from Google Play. Google's own privacy policy covers
+          that. If you join our group for testers of the Android app, Google runs the group. We can see your email
+          address there, and use it only for the test.
+        </li>
+      </ul>
+      <p>
+        If you tap a store's Search button, or a link to a product or recipe, your browser opens that website directly.
+        The website, or DuckDuckGo for some stores, then sees your IP address and what you searched for.
+      </p>
+      <p>
+        We don't sell your data or share it with anyone else, unless the law requires it. In that case we can only hand
+        over what the server has. We can't decrypt your lists.
+      </p>
+
+      <h2 id="device">What stays on your device</h2>
+      <p>
+        The app keeps your household's data, its keys, your sign-in and your settings in your browser's storage, so it
+        works without a connection. Anyone who can unlock your device can open the app and read your lists.
+      </p>
+      <p>
+        The app uses one cookie, <code>list-test</code>. It lets the app read receipts faster. It has no ID in it and
+        isn't used to track you.
+      </p>
+      <p>
+        Signing out or leaving the household deletes your household's data from that device. Your settings and a random
+        device ID stay until you clear the website's data in your browser. Uninstalling the Android app deletes its data
+        from the device. Versions before 1.0.2 kept it in your browser. To remove that, clear the data for
+        7daypantry.com in your browser's settings. If you want to come back, save a recovery code first.
+      </p>
+      <p>
+        If you're the only member of your household and leave it to join another one, a copy stays on your device until
+        the other household lets you in. If that doesn't happen, the app asks if you want to restore or delete it. The
+        copy stays until you choose.
+      </p>
+
+      <h2 id="kept">How long data is kept</h2>
+      <ul>
+        <li>Your household's data is kept until the household is deleted. It isn't deleted for being unused.</li>
+        <li>
+          When a household or an account is deleted, its data is removed from the server's database. The database's old
+          files can hold it for up to 31 more days. If a clean-up fails, it takes longer: we then check the files and
+          delete them by hand.
+        </li>
+        <li>
+          When you delete an item or a recipe, it disappears from the app. The server can keep an old encrypted copy
+          until your household has made several hundred more changes.
+        </li>
+        <li>
+          Backups can hold deleted data for up to 8 months. Small leftovers can stay longer, until that storage is
+          cleared.
+        </li>
+        <li>Feedback is kept until you leave the household, the household is deleted, or you ask us to delete it.</li>
+        <li>Error reports are deleted 90 days after the same error was last reported.</li>
+        <li>
+          The server's logs have connection times and random device IDs. They're deleted within about a month, and
+          backups can hold them for up to 8 months.
+        </li>
+        <li>
+          The server keeps a list of the websites it looks up, such as recipe sites, for 90 days. The list doesn't say
+          who asked.
+        </li>
+        <li>
+          When a device signs out, leaves or is removed, or its household is deleted, the server keeps the device's
+          random ID, the household's random ID and a short status message. The app uses them to tell the device what
+          happened. They have no end date and don't contain your name.
+        </li>
+      </ul>
+
+      <section id="delete" class="box">
+        <h2>Delete your account and data</h2>
+        <p>
+          Your 7day Pantry account is your place in a household. You can delete it in the app, or on any device with a
+          browser.
+        </p>
+        <h3>In the app</h3>
+        <ol>
+          <li>Open <b>More</b>, then <b>Household</b>.</li>
+          <li>
+            To delete everything for everyone, tap <b>Delete household</b>. This takes effect after 7 days, and any
+            admin can cancel it until then. Only an admin can do this.
+          </li>
+          <li>
+            To delete only your own account, tap <b>Leave household</b>. This takes effect right away. If you're the
+            only admin, make someone else an admin first: tap <b>Manage</b>, then <b>Promote to Admin</b>. If you're the
+            only member, delete the household instead.
+          </li>
+        </ol>
+        <h3>Without the app</h3>
+        <ol>
+          <li>
+            Open <a href="/">7daypantry.com</a> in any browser. You don't need to install anything. On an iPhone, tap
+            <b>Use Safari</b>.
+          </li>
+          <li>
+            If you aren't signed in already, tap <b>Recovery code</b> and enter yours, or enter a code from another of
+            your devices.
+          </li>
+          <li>Follow the steps above.</li>
+        </ol>
+        <h3>If you can't sign in</h3>
+        <p>
+          Email <a href="mailto:dev@viiono.me?subject=Delete%20my%207day%20Pantry%20account">dev@viiono.me</a>. An admin
+          in your household can also remove you. We don't sign you in by name or email address, so we'll ask for other
+          details, such as when your household was started. If we can't tell which household is yours, we can't delete
+          it. Never send us your recovery code.
+        </p>
+        <h3>What is deleted</h3>
+        <p>
+          Deleting the household removes its encrypted lists, recipes, meals, prices and names, its accounts, devices,
+          invites and codes, its calendar link and its feedback. Leaving removes your account, your devices' sign-ins,
+          your recovery code and the feedback you sent. The lists stay with the rest of the household, with your first
+          name on what you added or bought. Only they can see it. <a href="#kept">How long data is kept</a> says what
+          remains and for how long.
+        </p>
+        <p>
+          Each device also has its own copy. When you sign out or leave, the device you use deletes its copy right away.
+          If that's interrupted, the app finishes it the next time you open it. In all other cases, including after a
+          household is deleted, a device deletes its copy when someone opens the app on it with a connection and taps
+          <b>Continue</b>.
+        </p>
+      </section>
+
+      <h2 id="rights">Your rights</h2>
+      <p>
+        You can see and change what you've entered in the app, and export your recipes. You can also ask us for a copy
+        of what the server has about you, or ask us to correct it, delete it or stop using it. Email
+        <a href="mailto:dev@viiono.me">dev@viiono.me</a>. We'll answer within 30 days. We may need details from you to
+        find your account.
+      </p>
+      <p>
+        If you're in the European Union or the United Kingdom: we use your data to run the app you asked for (contract),
+        and to keep it safe and fix problems (legitimate interest). We need your consent for error reports, and you can
+        turn them off in Settings at any time. The developer is responsible for your data. It's stored in the United
+        States, and Proton stores the encrypted backup copy in Europe. You can complain to your local data protection
+        authority.
+      </p>
+
+      <h2 id="security">Security</h2>
+      <p>
+        Connections to the server are encrypted, on top of the end-to-end encryption of your household's data. Access to
+        the server and its backups is limited to the developer.
+      </p>
+      <p>
+        The app loads from our server, so you're trusting us to send you the real one. No outside security firm has
+        reviewed the encryption yet. If your household loses all its devices and recovery codes, nobody can recover its
+        data, including us.
+      </p>
+
+      <h2 id="more">Children, tracking and changes</h2>
+      <p>
+        7day Pantry isn't made for children under 13, and we don't knowingly collect their personal information. If you
+        think a child under 13 has sent us any, email us and we'll delete it.
+      </p>
+      <p>
+        We don't track you across other websites or apps, and no other company does so through this app. Some browsers
+        can send a "Do Not Track" signal. The app works the same with or without it.
+      </p>
+      <p>
+        If we change this policy, we'll update this page and its date. If a change affects how your data is used, we'll
+        also tell you in the app before it takes effect.
+      </p>
+    </main>
+  </body>
+</html>

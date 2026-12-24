@@ -1,0 +1,13 @@
+# Receipt OCR for 7day Pantry: scripts/deploy.sh builds it (localhost/shopping-ocr:current) and runs it with shopping-ocr.container.
+# The models are fetched once, at build time, so the running service makes no outside requests.
+FROM docker.io/library/python:3.13-slim
+RUN pip install --no-cache-dir rapidocr==3.10.1 onnxruntime==1.32.0 \
+ && pip uninstall -y opencv-python \
+ && pip install --no-cache-dir opencv-python-headless==5.1.0.95
+COPY server.py /app/server.py
+# Load the engine once so its models are downloaded into the image.
+RUN python -c "from rapidocr import RapidOCR; RapidOCR()"
+RUN useradd -r -u 10001 ocr
+USER ocr
+EXPOSE 8897
+CMD ["python", "/app/server.py"]

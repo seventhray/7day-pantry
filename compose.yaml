@@ -1,0 +1,19 @@
+# The whole server: docker compose up -d, then http://localhost:4290. Settings go in .env (.env.example).
+services:
+  pantry:
+    build:
+      context: .
+      dockerfile: Containerfile
+    restart: unless-stopped
+    # On this computer only: a proxy with https takes it to the internet (README.md).
+    ports: ["127.0.0.1:${LIST_PORT:-4290}:4290"]
+    env_file:
+      - path: .env
+        required: false
+    environment: { LIST_FOLDER: /data, LIST_HOST: 0.0.0.0, LIST_PORT: "4290" }
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["data:/data"]
+    # Time for the database to write what it holds.
+    stop_grace_period: 30s
+volumes:
+  data:

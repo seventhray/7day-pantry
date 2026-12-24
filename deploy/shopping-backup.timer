@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly shopping list database backup, before the backup of the whole server
+
+[Timer]
+OnCalendar=*-*-* 03:05
+Persistent=true
+
+[Install]
+WantedBy=timers.target

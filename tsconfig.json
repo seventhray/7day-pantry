@@ -1,0 +1,18 @@
+{
+  // The gateway and its helpers (scripts/), shared code and the tests. Node runs scripts/*.ts as they are (type stripping),
+  // so only erasable TypeScript is used: no enums, namespaces or parameter properties. Run: npm run typecheck
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["gateway", "scripts", "shared", "tests"]
+}

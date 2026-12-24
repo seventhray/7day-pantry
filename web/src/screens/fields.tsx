@@ -1,0 +1,197 @@
+// Small inputs that several screens use.
+import { useState, useEffect, useRef } from "react";
+import * as S from "../store.ts";
+import { GripIcon } from "./icons.tsx";
+
+/**
+ * A list put in order by dragging each row's handle. The row follows the finger; letting go saves the new order.
+ * Without dragging: a tap on the handle shows Move up and Move down, and the handle takes the arrow keys, one place a
+ * press. Where the row went is said aloud.
+ */
+export function Reorder<T extends { uid: string; name: string }>({
+  rows,
+  onOrder,
+  children,
+}: {
+  rows: T[];
+  onOrder: (uids: string[]) => void;
+  children: (row: T) => React.ReactNode;
+}) {
+  const [drag, setDrag] = useState<{ i: number; dy: number; h: number } | null>(null);
+  const [open, setOpen] = useState(""); // the row whose Move buttons show
+  const [said, setSaid] = useState("");
+  useEffect(() => {
+    if (!said) return;
+    const t = setTimeout(() => setSaid(""), 3000);
+    return () => clearTimeout(t);
+  }, [said]);
+  const start = useRef(0),
+    dragged = useRef(false);
+  const to = (i: number, j: number) => {
+    j = Math.max(0, Math.min(rows.length - 1, j));
+    if (i === j) return;
+    const uids = rows.map(r => r.uid);
+    const [u] = uids.splice(i, 1);
+    uids.splice(j, 0, u);
+    setSaid(`${rows[i].name}, ${j + 1} of ${rows.length}`);
+    onOrder(uids);
+  };
+  const target = drag ? Math.max(0, Math.min(rows.length - 1, drag.i + Math.round(drag.dy / drag.h))) : -1;
+  return (
+    <>
+      <p className="visually-hidden" role="status">
+        {said}
+      </p>
+      <ul className="plainlist reorder">
+        {rows.map((r, i) => {
+          // While dragging, the dragged row follows the finger and the rows it passes step aside by one row.
+          let y = 0;
+          if (drag && i === drag.i) y = drag.dy;
+          else if (drag && i > drag.i && i <= target) y = -drag.h;
+          else if (drag && i < drag.i && i >= target) y = drag.h;
+          return (
+            <li
+              key={r.uid}
+              className={drag?.i === i ? "listrow dragging" : "listrow"}
+              style={y ? { transform: `translateY(${y}px)` } : undefined}
+            >
+              <button
+                className="handle"
+                aria-label={`Move ${r.name}`}
+                title="Drag to reorder, or tap for Move up and Move down"
+                aria-expanded={open === r.uid}
+                onClick={() => {
+                  if (!dragged.current) setOpen(open === r.uid ? "" : r.uid);
+                  dragged.current = false;
+                }}
+                onPointerDown={e => {
+                  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                  start.current = e.clientY;
+                  dragged.current = false;
+                  setDrag({ i, dy: 0, h: (e.currentTarget.closest("li") as HTMLElement).offsetHeight || 48 });
+                }}
+                onPointerMove={e => {
+                  if (drag?.i === i) {
+                    if (Math.abs(e.clientY - start.current) > 6) dragged.current = true;
+                    setDrag({ ...drag, dy: e.clientY - start.current });
+                  }
+                }}
+                onPointerUp={() => {
+                  if (drag?.i === i) {
+                    to(i, target);
+                    setDrag(null);
+                  }
+                }}
+                onPointerCancel={() => setDrag(null)}
+                onKeyDown={e => {
+                  if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    to(i, i - 1);
+                  }
+                  if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    to(i, i + 1);
+                  }
+                }}
+              >
+                <GripIcon size={22} />
+              </button>
+              {children(r)}
+              {open === r.uid && (
+                <div className="inline move-buttons">
+                  <button className="plain small" disabled={i === 0} onClick={() => to(i, i - 1)}>
+                    Move up
+                  </button>
+                  <button className="plain small" disabled={i === rows.length - 1} onClick={() => to(i, i + 1)}>
+                    Move down
+                  </button>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+export function RenameField({
+  value,
+  label,
+  onSave,
+  most = 40,
+}: {
+  value: string;
+  /** When no label element is around it. */ label?: string;
+  onSave: (v: string) => void;
+  most?: number;
+}) {
+  const [v, setV] = useState(value);
+  useEffect(() => setV(value), [value]);
+  return (
+    <input
+      value={v}
+      aria-label={label}
+      onChange={e => setV(e.target.value)}
+      onBlur={() => {
+        if (v.trim() && v.trim() !== value) onSave(v.trim());
+      }}
+      maxLength={most}
+    />
+  );
+}
+
+/** Two or three choices of one kind, as a labeled row of chips. */
+export function Choice<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  note,
+}: {
+  label: string;
+  value: T;
+  options: [T, string][];
+  onChange: (v: T) => void;
+  note?: string;
+}) {
+  return (
+    <div className="choice">
+      <h3>{label}</h3>
+      <div className="chipwrap" role="group" aria-label={label}>
+        {options.map(([v, text]) => (
+          <button
+            key={v}
+            className={value === v ? "chip small on" : "chip small"}
+            aria-pressed={value === v}
+            onClick={() => onChange(v)}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+      {note && <p className="muted small-note">{note}</p>}
+    </div>
+  );
+}
+
+export const listName = (d: ReturnType<typeof S.useList>, uid: string) =>
+  d.lists.find(l => l.uid === uid)?.name ?? "the list";
+
+export function TickAll({ count, picked, onAll }: { count: number; picked: number; onAll: (on: boolean) => void }) {
+  return (
+    <div className="spread">
+      <span className="muted small-note">
+        {picked} of {count} ticked
+      </span>
+      <span>
+        <button className="plain small" onClick={() => onAll(true)} aria-label="Tick all">
+          All
+        </button>
+        <button className="plain small" onClick={() => onAll(false)}>
+          None
+        </button>
+      </span>
+    </div>
+  );
+}

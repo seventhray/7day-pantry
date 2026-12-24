@@ -1,0 +1,9 @@
+[Unit]
+Description=Shopping list: an alert when someone sends feedback, or a phone an error report
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/Projects/shopping-list/deploy/live.env
+ExecStart=%h/Projects/shopping-list/scripts/feedback.sh --notify
+ExecStart=/usr/bin/node %h/Projects/shopping-list/scripts/errors.ts --notify

@@ -1,0 +1,5 @@
+#!/bin/bash
+# The SpacetimeDB CLI: the project's own (.tools, put there by npm run setup), or the one installed for this user, as on the live server.
+root="${LIST_STDB_ROOT:-$(dirname "$(readlink -f "$0")")/../.tools/spacetimedb}"
+[ -e "$root/bin/current" ] || root="$HOME/.local/share/spacetimedb"
+exec "$root/bin/current/spacetimedb-cli" --root-dir="$root" "$@"

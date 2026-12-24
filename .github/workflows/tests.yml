@@ -1,0 +1,68 @@
+# Every test, on each change: the suites scripts/test-lanes.sh runs, spread over several machines.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run setup
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  suites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each quoted group runs one after another, and the groups of a line at the same time.
+        lanes:
+          - '"unit home server rollback" own'
+          - "ui sealed"
+          - "stores offline"
+          - 'recipes "products region"'
+          - 'a11y "connection beta"'
+          - '"leak crash" "left full late box"'
+          - '"textsize:usual:1/3 textsize:usual:2/3" "textsize:usual:3/3 textsize:small:1/3"'
+          - "textsize:small:2/3 textsize:small:3/3"
+          - '"clean fresh"'
+          - "keeper"
+          - "demo"
+    env:
+      CHROMIUM: /usr/bin/google-chrome
+      LANES: ${{ matrix.lanes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run setup
+      - name: Start the development server
+        run: |
+          nohup npm run dev > dev.log 2>&1 &
+          timeout 120 sh -c 'until curl -sf -o /dev/null http://127.0.0.1:4280/; do sleep 1; done' || { cat dev.log; exit 1; }
+      - name: Run the suites
+        run: eval "LOGS=$PWD/logs scripts/test-lanes.sh $LANES"
+      - name: What failed
+        if: failure()
+        run: |
+          [ ! -s logs/failed ] || while read -r suite; do echo "== $suite"; tail -60 "logs/$(tr ':/' '--' <<< "$suite").log"; done < logs/failed
+          echo "== development server"; tail -40 dev.log

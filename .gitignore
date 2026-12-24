@@ -1,0 +1,17 @@
+node_modules
+dist
+.data
+.tools
+.env
+tests/screens
+web/dist-test
+web/dist-next
+web/dist-before
+web/dist-undone
+web/dist-crash
+web/dist-phone
+web/dist-*
+android/app/build
+android/.gradle
+android/local.properties
+android/out
