@@ -2,6 +2,7 @@
 // 5): phones go on with it as if nothing had happened, nobody else can put rows in it, and none of the old one's words
 // are in its files. Two servers of its own.
 //   npm run test:fresh
+import { fileURLToPath } from "node:url";
 import { TOOLS } from "../gateway/settings.ts";
 import { execFileSync, spawn, spawnSync, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
@@ -13,7 +14,7 @@ import { Keeper, wireOf, type Events } from "../shared/keeper.ts";
 import { newKeys } from "../shared/seal.ts";
 import { openDisk0 } from "./memory-disk.ts";
 
-const root = new URL("..", import.meta.url).pathname,
+const root = fileURLToPath(new URL("..", import.meta.url)),
   S = TOOLS,
   keys = path.join(S, "config"),
   OLD = "http://127.0.0.1:3045",

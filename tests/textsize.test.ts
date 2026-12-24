@@ -2,13 +2,14 @@
 // off the side, be cut, or get too small to read or tap; what floats stays clear of the bars. Then the setting itself.
 //   npm run test:textsize      (needs npm run dev)
 //   npm run test:textsize-usual and test:textsize-small are its two halves, which can run side by side
+import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
-  SHOTS = new URL("./screens/", import.meta.url).pathname;
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,
   failed = 0;
@@ -420,7 +421,7 @@ for (const [width, height] of [
         await p.waitForSelector("input[aria-label='Receipt photo']");
         await look("scanning");
         await (await p.$("input[aria-label='Receipt photo']"))!.uploadFile(
-          new URL("./fixtures/receipt.jpg", import.meta.url).pathname,
+          fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
         );
         check0(await until(s => s.includes("Send it to the server?"), 20000), "Send it to the server?");
         await look("asking to send a photo");

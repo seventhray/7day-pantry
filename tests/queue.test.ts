@@ -1,6 +1,7 @@
 // The reading queues and their reader process (gateway/queue.ts, reader.ts), with a stand-in for the model that answers
 // when told.
 //   npx tsx tests/queue.test.ts
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 
 let passed = 0,
@@ -170,7 +171,7 @@ const { fork } = await import("node:child_process"),
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "list-reader-")),
   secret = path.join(dir, "secret.txt");
 fs.writeFileSync(secret, "x");
-const root = new URL("..", import.meta.url).pathname,
+const root = fileURLToPath(new URL("..", import.meta.url)),
   probe = path.join(root, "tests", "fixtures", "reader-probe.ts");
 const seen = await new Promise<any>(res =>
   fork(probe, [secret], { env: {}, execArgv: ["--permission", `--allow-fs-read=${root}`] }).on("message", res),

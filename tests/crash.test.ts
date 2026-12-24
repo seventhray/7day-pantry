@@ -1,5 +1,6 @@
 // Error reports (shared/errors.ts, scripts/errors.ts, web/src/crash.ts): what they leave out, how they are kept, and
 // the built app breaking for real behind the gateway (port 4296). Needs the development database.
+import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
 import fs from "node:fs";
 import os from "node:os";
@@ -99,7 +100,7 @@ check("at most 300 are kept", readFaults(file).length === 300);
 writeFaults([], file);
 
 // The built app
-const web = new URL("../web/", import.meta.url).pathname,
+const web = fileURLToPath(new URL("../web/", import.meta.url)),
   dist = path.join(web, "dist-crash");
 execFileSync("npx", ["vite", "build", "--outDir", "dist-crash", "--emptyOutDir"], {
   cwd: web,
@@ -226,7 +227,7 @@ try {
     "…with nothing sent before it is allowed",
     (await sleep(800), readFaults(file).length === 0) && (await text()).includes("Send error reports?"),
   );
-  await p.screenshot({ path: new URL("./screens/35-crash.png", import.meta.url).pathname as `${string}.png` });
+  await p.screenshot({ path: fileURLToPath(new URL("./screens/35-crash.png", import.meta.url)) as `${string}.png` });
   await press("Allow");
   f = await kept(1);
   check(

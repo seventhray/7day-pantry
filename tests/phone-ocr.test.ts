@@ -1,6 +1,7 @@
 // A receipt read on the phone the steps around the models (shared/ocr-steps.ts), and the built app reading
 // tests/fixtures/receipt.jpg with the real models behind the gateway (port 4295), beside a stand-in for the server's
 // reader. Needs the development database, and the models where deploy.sh puts them (skipped without).
+import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
 import fs from "node:fs";
 import http from "node:http";
@@ -105,7 +106,7 @@ const stand = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ choices: [{ message: { content: said } }] }));
 });
 await new Promise<void>(r => stand.listen(8894, "127.0.0.1", () => r()));
-const web = new URL("../web/", import.meta.url).pathname,
+const web = fileURLToPath(new URL("../web/", import.meta.url)),
   APP = "http://127.0.0.1:4295",
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "list-phone-ocr-"));
 execFileSync("npx", ["vite", "build", "--outDir", "dist-phone", "--emptyOutDir"], {
@@ -217,7 +218,7 @@ try {
     await press("Scan receipt");
     await q.waitForSelector("input[aria-label='Receipt photo']");
     await ((await q.$("input[aria-label='Receipt photo']")) as any).uploadFile(
-      new URL("./fixtures/receipt.jpg", import.meta.url).pathname,
+      fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
     );
     if (ms) await until(s => s.includes("7 lines"), ms);
   };
@@ -288,7 +289,9 @@ try {
       !/3\.48|11\.97|44\.99|SUBTOTAL/.test(posts[0]!),
     JSON.stringify([photos, posts]),
   );
-  await q.screenshot({ path: new URL("./screens/36-phone-ocr.png", import.meta.url).pathname as `${string}.png` });
+  await q.screenshot({
+    path: fileURLToPath(new URL("./screens/36-phone-ocr.png", import.meta.url)) as `${string}.png`,
+  });
   await press("Confirm receipt");
   await until(s => s.includes("marked bought"));
   await press("Done");
@@ -323,7 +326,9 @@ try {
       !posts.length,
     (await text()).slice(-300),
   );
-  await q.screenshot({ path: new URL("./screens/36b-ask-photo.png", import.meta.url).pathname as `${string}.png` });
+  await q.screenshot({
+    path: fileURLToPath(new URL("./screens/36b-ask-photo.png", import.meta.url)) as `${string}.png`,
+  });
   await press("Send");
   check(
     "…and after a yes it does",

@@ -10,6 +10,18 @@ list.
 
 ## The parts
 
+```mermaid
+flowchart TD
+    A[Browser or Android app] --> B[Screens: web]
+    B --> C[The household on this device: shared/home.ts]
+    C --> D[Locked changes: shared/keeper.ts]
+    D --> E[Gateway: gateway]
+    E --> F[SpacetimeDB: server]
+    E -. optional .-> G[Receipt reader: ocr]
+    E -. optional .-> H[Product search: SearXNG]
+    E -. optional .-> I[Language model]
+```
+
 - **The app** (`web`): React and Vite, installed from the browser or run in the Android app's WebView (`android`).
 - **The rules** (`server/src/index.ts`): what adding, merging, checking off, pricing and renaming do. They are the reducers of a
   SpacetimeDB module. For an encrypted household they run on every device, over a small database in memory (`shared/local-db.ts`), so
@@ -143,7 +155,7 @@ rows it has, checks it, and deletes the old files. 7daypantry.com does that ever
 
 ## Looking after a server
 
-`npm start` and the container need nothing of this. The scripts are how 7daypantry.com is run (`deploy`), with its settings in
+docs/SELF-HOSTING.md is for a server of your own, and needs nothing of this. The scripts are how 7daypantry.com is run (`deploy`), with its settings in
 `deploy/live.env`.
 
 - **`scripts/deploy.sh`** builds everything first. The database, the app and the gateway then change within a second or two. Files of the

@@ -5,11 +5,41 @@ import path from "node:path";
 import { ROOT, TOOLS } from "../gateway/settings.ts";
 
 export const hasTools = () => fs.existsSync(path.join(TOOLS, "bin/current/spacetimedb-standalone"));
-/** Ends a script with a word on what to do, instead of a stack. */
-export const stop = (why: string): never => {
-  console.error(why);
-  process.exit(1);
+
+/** What was started here. It is stopped with this program, the last one first, however this one ends. */
+const started: ChildProcess[] = [];
+const runs = (c: ChildProcess) => c.exitCode === null && c.signalCode === null;
+export function keep(child: ChildProcess): ChildProcess {
+  if (!started.length) {
+    for (const s of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(s, () => void end(0));
+    process.on("exit", () => started.filter(runs).forEach(c => c.kill()));
+  }
+  started.push(child);
+  return child;
+}
+let ending = false;
+async function end(code: number): Promise<never> {
+  if (ending) return new Promise<never>(() => {});
+  ending = true;
+  for (const c of [...started].reverse())
+    if (runs(c)) {
+      const gone = new Promise(done => c.once("exit", done));
+      c.kill("SIGTERM");
+      await Promise.race([gone, sleep(10_000)]);
+    }
+  process.exit(code);
+}
+/** Ends with a word on what to do, instead of a stack. */
+export const stop = (why: string): Promise<never> => {
+  if (!ending) console.error(why);
+  return end(1);
 };
+/** Runs until one of them ends or this is told to stop. */
+export function together(): void {
+  for (const c of started)
+    if (!runs(c)) void end(1);
+    else c.once("exit", code => void end(code || 1));
+}
 
 const answers = (url: string) =>
   fetch(`${url}/v1/ping`).then(
@@ -30,24 +60,25 @@ export async function startDatabase({
   port: number;
   data: string;
   keys: string;
-}): Promise<{ url: string; child: ChildProcess }> {
+}): Promise<string> {
   const url = `http://127.0.0.1:${port}`;
-  if (await answers(url)) stop(`Something is running on port ${port} already. Stop it first.`);
+  if (await answers(url)) await stop(`Something is running on port ${port} already. Stop it first.`);
   fs.mkdirSync(data, { recursive: true, mode: 0o700 });
   fs.mkdirSync(keys, { recursive: true, mode: 0o700 });
   const log = `${data}.log`,
     said = fs.openSync(log, "w", 0o600);
   // In a group of its own: Ctrl-C reaches this program, which stops it once the gateway is gone.
-  const child = spawn(
-    path.join(TOOLS, "bin/current/spacetimedb-standalone"),
-    ["start", "--listen-addr", `127.0.0.1:${port}`, "--data-dir", data, "--jwt-key-dir", keys],
-    { stdio: ["ignore", said, said], detached: true },
+  const child = keep(
+    spawn(
+      path.join(TOOLS, "bin/current/spacetimedb-standalone"),
+      ["start", "--listen-addr", `127.0.0.1:${port}`, "--data-dir", data, "--jwt-key-dir", keys],
+      { stdio: ["ignore", said, said], detached: true },
+    ),
   );
-  for (let i = 0; i < 300 && child.exitCode === null; i++) {
-    if (await answers(url)) return { url, child };
+  for (let i = 0; i < 300 && runs(child); i++) {
+    if (await answers(url)) return url;
     await sleep(100);
   }
-  child.kill();
   return stop(`The database didn't start.\n${fs.readFileSync(log, "utf8").trim().split("\n").slice(-5).join("\n")}`);
 }
 
@@ -79,28 +110,8 @@ export async function publish({
   try {
     cli(keys, ["publish", "-s", url, ...module, "-y", db]);
   } catch (e) {
-    stop(`The database refused this version of the app.\n${(e as { stderr?: string }).stderr ?? e}`);
+    await stop(`The database refused this version of the app.\n${(e as { stderr?: string }).stderr ?? e}`);
   }
 }
 export const ownerSql = (keys: string, url: string, db: string, query: string) =>
   cli(keys, ["sql", "-s", url, db, query]);
-
-/** Runs until one of them ends or this is told to stop; then the rest are stopped, the last one first. */
-export function together(children: ChildProcess[]): void {
-  let ending = false;
-  const end = async (code: number) => {
-    if (ending) return;
-    ending = true;
-    for (const c of [...children].reverse())
-      if (c.exitCode === null && c.signalCode === null) {
-        const gone = new Promise(done => c.once("exit", done));
-        c.kill("SIGTERM");
-        await Promise.race([gone, sleep(10_000)]);
-      }
-    process.exit(code);
-  };
-  for (const c of children)
-    if (c.exitCode !== null) void end(1);
-    else c.once("exit", code => void end(code || 1));
-  for (const s of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(s, () => void end(0));
-}

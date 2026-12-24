@@ -1,10 +1,11 @@
 // Shared by the browser suites about encrypted households: a phone of its own, and what a person does on it.
+import { fileURLToPath } from "node:url";
 import puppeteer, { type Page } from "puppeteer-core";
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 export type { Page };
 export const APP = process.env.LIST_APP ?? "http://127.0.0.1:4280",
-  root = new URL("..", import.meta.url).pathname;
+  root = fileURLToPath(new URL("..", import.meta.url));
 export const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
   failed = 0;

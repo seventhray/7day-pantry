@@ -3,6 +3,8 @@ dist
 .data
 .tools
 .env
+.env.*
+!.env.example
 tests/screens
 web/dist-test
 web/dist-next
@@ -15,3 +17,14 @@ android/app/build
 android/.gradle
 android/local.properties
 android/out
+
+# Backups and keys, wherever somebody puts them
+*.tar
+*.tar.*
+*.tgz
+*.zip
+backups
+*.jks
+*.keystore
+*.pem
+*.key

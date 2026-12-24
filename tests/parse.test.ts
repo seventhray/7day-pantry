@@ -1,3 +1,4 @@
+// The add box: what is typed, taken apart into a name, an amount and a note.
 import { parseEntry } from "../web/src/parse.ts";
 let failed = 0;
 const eq = (text: string, want: object) => {

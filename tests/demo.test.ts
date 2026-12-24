@@ -2,14 +2,15 @@
 // household on the same device does not notice it. The built app through the real gateway (port 4297), with its
 // security policy.
 //   npm run test:demo       (builds web/dist-demo; needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { later as past } from "./phones.ts";
 import fs from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4297",
-  SHOTS = new URL("./screens/", import.meta.url).pathname,
-  root = new URL("..", import.meta.url).pathname;
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url)),
+  root = fileURLToPath(new URL("..", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,
   failed = 0;

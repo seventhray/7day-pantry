@@ -1,13 +1,14 @@
 // Encrypted households on the screen (docs/ENCRYPTION.md): starting, the recovery code, inviting by link, joining,
 // taking someone out, signing in on a new phone, leaving, and moving a readable household over. Needs npm run dev.
 //   npm run test:sealed
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
 import { execFileSync } from "node:child_process";
 
 const APP = process.env.LIST_APP ?? "http://127.0.0.1:4280",
-  SHOTS = new URL("./screens/", import.meta.url).pathname,
-  root = new URL("..", import.meta.url).pathname;
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url)),
+  root = fileURLToPath(new URL("..", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,
   failed = 0;

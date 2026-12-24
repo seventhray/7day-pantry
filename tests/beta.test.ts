@@ -1,11 +1,12 @@
 // The way to the Android app's test group: offered on Android in the browser, and to nobody else.
 //   npm run test:beta       (needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { later as past } from "./phones.ts";
 import fs from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
-  SHOTS = new URL("./screens/", import.meta.url).pathname,
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url)),
   GROUP = "https://groups.google.com/g/7day-pantry-closed-testing/about";
 const ANDROID =
     "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",

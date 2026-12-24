@@ -1,5 +1,6 @@
 // Every setting of the server, read in one place. .env.example explains the ones meant for whoever runs a server; the
 // others are for tests. The extras (product search, reading pictures and receipts) are off unless they are set.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -10,7 +11,7 @@ const names = (name: string) =>
     .toLowerCase()
     .split(/[\s,]+/)
     .filter(Boolean);
-export const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
+export const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 /** SpacetimeDB's programs: the project's own (setup.ts), or those installed for this user, as on the live server. */
 const OWN = path.join(ROOT, ".tools/spacetimedb");
 export const TOOLS = fs.existsSync(path.join(OWN, "bin/current"))

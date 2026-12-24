@@ -19,9 +19,10 @@ execFileSync("npx", ["vite", "build", "--outDir", "../" + DIST, "--emptyOutDir"]
   stdio: "ignore",
 });
 
+const kept = path.join(dir, "kept here"); // with a space, as people have
 const env: NodeJS.ProcessEnv = {
   ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("LIST_"))),
-  LIST_FOLDER: path.join(dir, "kept"),
+  LIST_FOLDER: kept,
   LIST_PORT: String(PORT),
   LIST_DB_PORT: "3044",
   LIST_DIST: DIST,
@@ -32,9 +33,9 @@ process.on("exit", () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 /** Started: true. Ended by itself instead: what it said. */
-async function start(): Promise<true | string> {
+async function start(more: NodeJS.ProcessEnv = {}): Promise<true | string> {
   let said = "";
-  const s = (server = spawn(process.execPath, ["scripts/start.ts"], { cwd: root, env }));
+  const s = (server = spawn(process.execPath, ["scripts/start.ts"], { cwd: root, env: { ...env, ...more } }));
   s.stdout!.on("data", d => {
     said += d;
   });
@@ -171,16 +172,57 @@ check(
   await text(ann),
 );
 await stop();
-fs.renameSync(path.join(dir, "kept/db"), path.join(dir, "away"));
-{
+const part = (name: string) => path.join(kept, name),
+  away = (name: string) => path.join(dir, `away-${name}`),
+  nothingRuns = async () => (await gone(PORT)) && (await gone(3044));
+/** It doesn't start, says why, and leaves nothing running. */
+async function refused(name: string, says: string, also = () => true) {
   const up = await start();
-  check(
-    "with its database gone it doesn't start with an empty one",
-    typeof up === "string" && up.startsWith("1: The database is missing") && !fs.existsSync(path.join(dir, "kept/db")),
-    up,
-  );
+  check(name, typeof up === "string" && up.startsWith(`1: ${says}`) && also() && (await nothingRuns()), up);
 }
-fs.renameSync(path.join(dir, "away"), path.join(dir, "kept/db"));
+fs.renameSync(part("db"), away("db"));
+await refused(
+  "with its database gone it doesn't start with an empty one",
+  "The database is missing",
+  () => !fs.existsSync(part("db")),
+);
+fs.mkdirSync(part("db"));
+await refused(
+  "…nor with an empty folder in its place",
+  "The database is missing",
+  () => !fs.readdirSync(part("db")).length,
+);
+fs.mkdirSync(part("db/replicas/1"), { recursive: true });
+await refused("…nor with what is left of one", "The database in ");
+fs.rmSync(part("db"), { recursive: true });
+fs.renameSync(away("db"), part("db"));
+
+fs.renameSync(part("keys"), away("keys"));
+await refused(
+  "without its keys it doesn't make new ones",
+  "The server's keys are missing",
+  () => !fs.existsSync(part("keys")),
+);
+fs.renameSync(away("keys"), part("keys"));
+{
+  const owner = part("keys/cli.toml"),
+    was = fs.readFileSync(owner, "utf8");
+  fs.writeFileSync(owner, 'spacetimedb_token = "not this one"\n');
+  await refused("when the database turns the app down, nothing is left running", "The database refused");
+  fs.writeFileSync(owner, was);
+}
+{
+  // Stopped in the middle of the very first start, and started again
+  const more = { LIST_FOLDER: path.join(dir, "another") },
+    first = start(more);
+  while (await gone(3044)) await sleep(20);
+  await stop();
+  await first;
+  check("stopped while it starts, nothing is left running", await nothingRuns());
+  const up = await start(more);
+  check("…and the next start goes through", up === true, up);
+  await stop();
+}
 {
   const up = await start();
   check("…and with the database back it does", up === true, up);

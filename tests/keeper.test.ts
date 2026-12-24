@@ -1,5 +1,6 @@
 // Encrypted households between phones (shared/keeper.ts) over the real development server: joining, syncing, snapshots,
 // new keys, recovery, a server put back from an old copy, and one that lies. npm run test:keeper
+import { fileURLToPath } from "node:url";
 import { HOME_MAX, NO_ROOM, SMALL_BOX, SMALL_MAX } from "../shared/room.ts";
 import { execFileSync } from "node:child_process";
 import { DbConnection } from "../web/src/module_bindings/index.ts";
@@ -36,7 +37,7 @@ import { openDisk0 } from "./memory-disk.ts";
 
 const URI = "ws://127.0.0.1:3011",
   DB = "shopping-dev",
-  root = new URL("..", import.meta.url).pathname;
+  root = fileURLToPath(new URL("..", import.meta.url));
 let passed = 0,
   failed = 0;
 const check = (name: string, ok: boolean, extra = "") => {

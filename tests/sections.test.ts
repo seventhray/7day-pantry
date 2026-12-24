@@ -1,3 +1,4 @@
+// The section an item goes to by its name.
 import { guessSection } from "../shared/sections.ts";
 let failed = 0;
 for (const [name, want] of [

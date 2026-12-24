@@ -2,10 +2,11 @@
 // graphic made with two of them. Five in the light look the app starts with, one in dark and compact, one of
 // Appearance.
 //   npm run play:shots      (needs npm run dev)
+import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
-  OUT = new URL("../docs/play/", import.meta.url).pathname,
+  OUT = fileURLToPath(new URL("../docs/play/", import.meta.url)),
   sleep = (n: number) => new Promise(r => setTimeout(r, n));
 const b = await puppeteer.launch({
   executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",

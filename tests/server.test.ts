@@ -1,6 +1,7 @@
 // Integration test: several phones against the development database (npm run dev).
 //   npm run build:server && npm run publish:dev && npm run generate && npm run test:server
 // Each run makes a fresh household, so it can run again without a reset.
+import { fileURLToPath } from "node:url";
 import { addFive } from "./five-stores.ts";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -589,7 +590,7 @@ check(
           "shopping-dev",
           `SELECT name, at FROM receipt_name WHERE text = 'OREO ORIG'`,
         ],
-        { cwd: new URL("..", import.meta.url).pathname, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+        { cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
       ),
     ),
   );
@@ -1431,7 +1432,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
         "shopping-dev",
         `UPDATE code_made SET at = ${Date.now() - hours * 3600_000} WHERE household_id = ${rows(oma, "myHousehold")[0].id}`,
       ],
-      { cwd: new URL("..", import.meta.url).pathname, stdio: "ignore" },
+      { cwd: fileURLToPath(new URL("..", import.meta.url)), stdio: "ignore" },
     );
   age(24.1);
   const lateP = await P();
@@ -1578,7 +1579,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
 
   // The end of the seven days, brought forward by hand as the database's owner
   const { execFileSync } = await import("node:child_process");
-  const root = new URL("..", import.meta.url).pathname,
+  const root = fileURLToPath(new URL("..", import.meta.url)),
     sqlOwner = (q: string) =>
       execFileSync("bin/stdb", ["sql", "-s", "http://127.0.0.1:3011", "shopping-dev", q], {
         cwd: root,
@@ -1673,7 +1674,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
           "shopping-dev",
           `SELECT n FROM sync_stat WHERE key = '${new Date().toISOString().slice(0, 10)}|saves|1'`,
         ],
-        { cwd: new URL("..", import.meta.url).pathname, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+        { cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
       ).match(/^ *(\d+)/m)?.[1] ?? 0,
     );
   const counts = {
@@ -1717,7 +1718,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
         "shopping-dev",
         `UPDATE item SET check_at = ${Date.now() - hours * 3600_000} WHERE uid = '${u}'`,
       ],
-      { cwd: new URL("..", import.meta.url).pathname, stdio: "ignore" },
+      { cwd: fileURLToPath(new URL("..", import.meta.url)), stdio: "ignore" },
     );
   const [a, b, c] = [uid(), uid(), uid()];
   for (const [u, name] of [
@@ -1852,7 +1853,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
   const { execFileSync } = await import("node:child_process");
   const q = (x: string) =>
     execFileSync("bin/stdb", ["sql", "-s", "http://127.0.0.1:3011", "shopping-dev", x], {
-      cwd: new URL("..", import.meta.url).pathname,
+      cwd: fileURLToPath(new URL("..", import.meta.url)),
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });

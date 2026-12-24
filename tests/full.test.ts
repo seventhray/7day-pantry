@@ -1,6 +1,7 @@
 // A household whose room on the server is used up: it says so once, everything small goes on, deleting
 // makes room, and then what waited goes. Needs npm run dev.
 //   npm run test:full
+import { fileURLToPath } from "node:url";
 import { HOME_MAX } from "../shared/room.ts";
 import {
   APP,
@@ -77,7 +78,7 @@ check(
   await until(pam, s => s.includes("Your household has no storage left."), 10_000),
   await text(pam),
 );
-await pam.screenshot({ path: new URL("./screens/full-1.png", import.meta.url).pathname });
+await pam.screenshot({ path: fileURLToPath(new URL("./screens/full-1.png", import.meta.url)) });
 await sleep(700);
 check(
   "…saving recipes comes to an end, and they are kept to be sent",

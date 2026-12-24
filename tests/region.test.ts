@@ -1,10 +1,11 @@
 // Another country's household: its own stores, euros, metric measures. The phone is set to German.
 //   npm run test:region      (needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
-  SHOTS = new URL("./screens/", import.meta.url).pathname;
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 let passed = 0,
   failed = 0;
 const check = (name: string, ok: boolean, extra = "") => {

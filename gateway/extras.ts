@@ -9,7 +9,9 @@ export const has = {
   names: !!LLM,
   receipts: !!(OCR || LLM),
   android: ANDROID_TEST,
-  reader: fs.existsSync(path.join(MODELS, "v6s/chars.json")),
+  reader:
+    ["v6s/find.onnx", "v6s/read.onnx", "v6s/chars.json"].every(f => fs.existsSync(path.join(MODELS, f))) &&
+    fs.readdirSync(MODELS).some(f => /^ort-.*\.wasm$/.test(f)),
 };
 
 /** Those this server doesn't have. The app's page names them, and the app doesn't show them (web/src/extras.ts). */

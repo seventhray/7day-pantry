@@ -1,6 +1,7 @@
 // What a phone keeps after signing out, where its storage fails or the app is closed in the middle of it:
 // nothing of the household is ever shown again. Needs npm run dev.
 //   npm run test:left
+import { fileURLToPath } from "node:url";
 import { APP, add, begin, check, done, heldBy, menu, phone, sleep, tap, text, until, type Page } from "./household.ts";
 
 /** No connection from the next page on. */
@@ -75,7 +76,7 @@ await Promise.all([
       await text(p),
     );
     check("(and it is there)", (await heldBy(p, /Olives/)).length > 0);
-    await p.screenshot({ path: new URL("./screens/left-1.png", import.meta.url).pathname });
+    await p.screenshot({ path: fileURLToPath(new URL("./screens/left-1.png", import.meta.url)) });
     await noSignal(p);
     await p.reload();
     check(

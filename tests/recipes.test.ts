@@ -1,6 +1,7 @@
 // Browser test for the recipe box and imports: two phones, the built app through the real gateway (port 4294), a
 // stand-in model and a stand-in recipe site. Screenshots go to tests/screens/.
 //   npm run test:recipes       (builds web/dist-test-recipes for shopping-dev; needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { inviteOn, later as past } from "./phones.ts";
 import fs from "node:fs";
 import os from "node:os";
@@ -12,7 +13,7 @@ import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4294";
-const SHOTS = new URL("./screens/", import.meta.url).pathname;
+const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
@@ -70,7 +71,7 @@ const stand = http.createServer(async (req, res) => {
 await new Promise<void>(r => stand.listen(8896, "127.0.0.1", () => r()));
 
 execFileSync("npx", ["vite", "build", "--outDir", "dist-test-recipes", "--emptyOutDir"], {
-  cwd: new URL("../web/", import.meta.url).pathname,
+  cwd: fileURLToPath(new URL("../web/", import.meta.url)),
   env: { ...process.env, VITE_DB: "shopping-dev" },
   stdio: "ignore",
 });
@@ -243,7 +244,7 @@ fs.writeFileSync(
   ]),
 );
 const shotFile = path.join(dir, "screenshot.jpg");
-fs.copyFileSync(new URL("./fixtures/receipt.jpg", import.meta.url).pathname, shotFile);
+fs.copyFileSync(fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)), shotFile);
 
 const cspErrors: string[] = [];
 const browser = await puppeteer.launch({

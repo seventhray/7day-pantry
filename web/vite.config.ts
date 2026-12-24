@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
@@ -49,7 +50,7 @@ function manifest(): Plugin {
 // The service worker (src/sw.ts) is written to /sw.js: one plain script under a name that never changes, outside the
 // bundle.
 function serviceWorker(): Plugin {
-  const src = new URL("./src/sw.ts", import.meta.url).pathname;
+  const src = fileURLToPath(new URL("./src/sw.ts", import.meta.url));
   return {
     name: "service-worker",
     apply: "build",
@@ -89,7 +90,7 @@ function appFiles(): Plugin {
 
 export default defineConfig({
   // The household's rules are the server module's own file, over a database in memory (docs/ENCRYPTION.md).
-  resolve: { alias: { "spacetimedb/server": new URL("../shared/local-db.ts", import.meta.url).pathname } },
+  resolve: { alias: { "spacetimedb/server": fileURLToPath(new URL("../shared/local-db.ts", import.meta.url)) } },
   worker: { format: "es" },
   optimizeDeps: { exclude: ["onnxruntime-web"] },
   plugins: [react(), manifest(), serviceWorker(), appFiles()],

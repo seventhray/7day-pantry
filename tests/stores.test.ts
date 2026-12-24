@@ -1,6 +1,7 @@
 // Browser test for stores, sections, products and prices: two phones, the built app through the real gateway (port
 // 4293), and a stand-in SearXNG. Screenshots go to tests/screens/.
 //   npm run test:stores        (builds web/dist-test-stores for shopping-dev; needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
 import http from "node:http";
@@ -11,7 +12,7 @@ import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4293";
-const SHOTS = new URL("./screens/", import.meta.url).pathname;
+const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
@@ -22,7 +23,7 @@ const check = (name: string, ok: boolean, extra = "") => {
 };
 
 execFileSync("npx", ["vite", "build", "--outDir", "dist-test-stores", "--emptyOutDir"], {
-  cwd: new URL("../web/", import.meta.url).pathname,
+  cwd: fileURLToPath(new URL("../web/", import.meta.url)),
   env: { ...process.env, VITE_DB: "shopping-dev" },
   stdio: "ignore",
 });
@@ -176,7 +177,8 @@ await new Promise<void>(r => llm.listen(8899, "127.0.0.1", () => r()));
 // A reader for devices that is said to be there and can't be fetched whole: the device waits for it, then asks.
 const models = fs.mkdtempSync(path.join(os.tmpdir(), "list-models-"));
 fs.mkdirSync(path.join(models, "v6s"));
-fs.writeFileSync(path.join(models, "v6s/chars.json"), "[]");
+for (const f of ["v6s/find.onnx", "v6s/read.onnx", "v6s/chars.json", "ort-0.wasm"])
+  fs.writeFileSync(path.join(models, f), "[]");
 process.on("exit", () => fs.rmSync(models, { recursive: true, force: true }));
 const startGateway = () =>
   spawn("node", ["gateway/main.ts"], {
@@ -801,7 +803,7 @@ try {
   );
   await ann.waitForSelector("input[aria-label='Receipt photo']");
   await (await ann.$("input[aria-label='Receipt photo']"))!.uploadFile(
-    new URL("./fixtures/receipt.jpg", import.meta.url).pathname,
+    fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
   );
   const seen0 = photosSeen;
   await sleep(500);
@@ -912,7 +914,7 @@ try {
     );
     await ann.waitForSelector("input[aria-label='Receipt photo']");
     await (await ann.$("input[aria-label='Receipt photo']"))!.uploadFile(
-      new URL("./fixtures/receipt.jpg", import.meta.url).pathname,
+      fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
     );
     if (await until(ann, s => /Send it to the server\?/.test(s), 15000)) await click(ann, "Send");
   };

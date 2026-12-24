@@ -1,6 +1,7 @@
 // The recipe box with what an import can bring: what was left out or cut short is said, a link that can't
 // be opened doesn't stop the recipe, and Export takes what is on the screen. Needs npm run dev.
 //   npm run test:box
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -90,7 +91,7 @@ const picked = () => p.$eval("label.kind.on", e => e.querySelector("b")!.textCon
 await p.focus("label.kind input:checked");
 await p.keyboard.press("ArrowDown");
 check("the arrow keys choose the format", (await picked()) === "Recipe JSON", await picked());
-await p.screenshot({ path: new URL("./screens/box-export.png", import.meta.url).pathname });
+await p.screenshot({ path: fileURLToPath(new URL("./screens/box-export.png", import.meta.url)) });
 await p.evaluate(() => (document.querySelectorAll("label.kind")[2] as HTMLElement).click());
 check("…and so does a tap", (await picked()) === "Text");
 // A list longer than an import holds

@@ -1,6 +1,7 @@
 // What people delete leaves the database's files too, once a month (scripts/clean-history.sh): on a scratch server with
 // made-up households.
 //   npm run test:clean
+import { fileURLToPath } from "node:url";
 import { TOOLS } from "../gateway/settings.ts";
 import { execFileSync, spawn, spawnSync, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
@@ -10,7 +11,7 @@ import { DbConnection } from "../web/src/module_bindings/index.ts";
 import { VIEWS } from "../shared/views.ts";
 import { Keeper, wireOf, type Events } from "../shared/keeper.ts";
 import { openDisk0 } from "./memory-disk.ts";
-const root = new URL("..", import.meta.url).pathname,
+const root = fileURLToPath(new URL("..", import.meta.url)),
   S = TOOLS,
   keys = path.join(S, "config"),
   URL0 = "http://127.0.0.1:3047",

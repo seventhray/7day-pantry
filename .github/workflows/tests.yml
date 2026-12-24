@@ -24,6 +24,64 @@ jobs:
       - run: npm run setup
       - run: npm run format:check
       - run: npm run typecheck
+      - name: The generated bindings are up to date
+        run: npm run generate && git diff --exit-code web/src/module_bindings
+
+  # A server from a fresh copy, without a container, in a folder with spaces
+  install:
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    defaults:
+      run:
+        working-directory: my projects/7day pantry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: my projects/7day pantry
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run setup
+      - name: It starts, serves the app, stops, and starts again
+        run: |
+          for turn in first second; do
+            node scripts/start.ts > server.log 2>&1 & server=$!
+            ok=""; for _ in $(seq 60); do curl -sf http://localhost:4290/ | grep -q "7day Pantry" && ok=1 && break; sleep 1; done
+            [ -n "$ok" ] || { cat server.log; exit 1; }
+            kill $server; wait $server || true
+            ! curl -s -o /dev/null http://127.0.0.1:3031/v1/ping || { echo "the database is still running"; exit 1; }
+            echo "$turn start: ok"
+          done
+
+  # The container as docs/SELF-HOSTING.md has it: built, used, backed up, and put back into an empty volume
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHROMIUM: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run setup
+      - run: npm run test:container
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cd android && JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew -q assembleDebug
 
   suites:
     runs-on: ubuntu-24.04

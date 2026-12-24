@@ -1,4 +1,6 @@
 # The whole server: docker compose up -d, then http://localhost:4290. Settings go in .env (.env.example).
+# The name is said here so that the data stays with the server when this folder is renamed or moved.
+name: 7day-pantry
 services:
   pantry:
     build:

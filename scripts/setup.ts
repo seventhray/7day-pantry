@@ -1,12 +1,13 @@
 // Everything a fresh copy needs, in one go: npm run setup. Run it again after an update.
 //   the packages of the three parts, the pinned SpacetimeDB (.tools, checked against its SHA-256), the database module and the app
+import { fileURLToPath } from "node:url";
 import { execFile, execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 
-const ROOT = path.resolve(new URL("..", import.meta.url).pathname),
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url))),
   run = promisify(execFile);
 const [major = 0, minor = 0] = process.versions.node.split(".").map(Number);
 if (major < 22 || (major === 22 && minor < 18)) {

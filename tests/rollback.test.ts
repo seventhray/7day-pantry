@@ -1,11 +1,12 @@
 // Going back to the version before (scripts/rollback.sh), and the nightly word about folders that wait to be deleted
 // (scripts/backup.sh), in a folder of their own with stand-ins for the database's program, npm and systemd.
 //   npm run test:rollback
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-const root = new URL("..", import.meta.url).pathname,
+const root = fileURLToPath(new URL("..", import.meta.url)),
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "rollback-"));
 let passed = 0,
   failed = 0;

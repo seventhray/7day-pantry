@@ -1,10 +1,11 @@
 // The licenses page (/licenses): what the app is made of, and the terms it comes under. Written at each build from what
 // is really in it: the source maps name every library of the app and its workers. A library without a license to show
 // stops the build.
+import { fileURLToPath } from "node:url";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-const here = new URL(".", import.meta.url).pathname,
+const here = fileURLToPath(new URL(".", import.meta.url)),
   root = path.join(here, "../.."),
   file = (f: string) => readFileSync(path.join(here, f), "utf8").trim();
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -92,14 +93,10 @@ export function licensesPage(assets: string, source: string): string {
 <main>
   <p class="top"><a href="/">Back to 7day Pantry</a></p>
   <h1>Licenses</h1>
-${
-  source
-    ? `  <p>7day Pantry is free software under the GNU Affero General Public License, version 3. You may use, change and share it on
-    its terms. <a href="${esc(source)}">Source code</a>. Its name and logo are not part of that.</p>
+  <p>7day Pantry is free software under the GNU Affero General Public License, version 3. You may use, change and share it on
+    its terms.${source ? ` <a href="${esc(source)}">Source code</a>.` : ""} Its name and logo are not part of that.</p>
   <details><summary>License</summary><pre tabindex="0">${esc(readFileSync(path.join(root, "LICENSE"), "utf8").trim())}</pre></details>
-`
-    : ""
-}  <p>It is built with SpacetimeDB by Clockwork Labs, and with the software, fonts and models below.</p>
+  <p>It is built with SpacetimeDB by Clockwork Labs, and with the software, fonts and models below.</p>
 ${entries
   .map(
     e => `  <h2>${esc(e.name)}</h2>

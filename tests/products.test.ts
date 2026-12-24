@@ -1,5 +1,6 @@
 // Product lookups through the gateway: only a household member gets them, only product pages come back.
 //   npm run test:products     (needs npm run dev; starts its own gateway and stand-in SearXNG)
+import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import { readProductPage } from "../gateway/pages.ts";
 import { addFive } from "./five-stores.ts";
@@ -65,7 +66,7 @@ import { parseEnv } from "node:util";
 /** Where searches were kept until 2026-12-23. Nothing may be written there now. */
 const CACHE = `${os.tmpdir()}/list-products-${process.pid}.json`;
 execFileSync("npx", ["vite", "build", "--outDir", "dist-test-products", "--emptyOutDir"], {
-  cwd: new URL("../web/", import.meta.url).pathname,
+  cwd: fileURLToPath(new URL("../web/", import.meta.url)),
   env: { ...process.env, VITE_DB: "shopping-dev" },
   stdio: "ignore",
 });

@@ -31,6 +31,7 @@
     "test:full": "tsx tests/full.test.ts",
     "test:fresh": "tsx --import ./tests/with-rules.mjs tests/fresh-db.test.ts",
     "test:own": "tsx --import ./tests/with-rules.mjs tests/own.test.ts",
+    "test:container": "tsx --import ./tests/with-rules.mjs tests/container.test.ts",
     "test:clean": "tsx --import ./tests/with-rules.mjs tests/clean-history.test.ts",
     "test:leak": "tsx tests/leak.test.ts",
     "test:sealed": "tsx tests/sealed.test.ts",

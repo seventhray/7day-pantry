@@ -1,6 +1,7 @@
 // Accessibility (release roadmap 7): axe on every main screen, light and dark; then what a checker can't judge, by
 // keyboard.
 //   npm run test:a11y      (needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -8,7 +9,7 @@ import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
-  SHOTS = new URL("./screens/", import.meta.url).pathname;
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,

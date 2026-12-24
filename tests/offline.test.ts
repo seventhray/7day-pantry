@@ -2,6 +2,7 @@
 // entirely and reopens the app, as a phone in a store with no signal would. Then it brings the server back and checks
 // the waiting change reaches the database.
 //   npm run test:offline        (builds web/dist-test-offline for shopping-dev; needs npm run dev)
+import { fileURLToPath } from "node:url";
 import http from "node:http";
 import path from "node:path";
 import os from "node:os";
@@ -11,7 +12,7 @@ import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import puppeteer from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4281";
-const web = new URL("../web/", import.meta.url).pathname;
+const web = fileURLToPath(new URL("../web/", import.meta.url));
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
   failed = 0;

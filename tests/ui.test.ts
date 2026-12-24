@@ -1,13 +1,14 @@
 // Browser test: two phones in Chromium against the development server (npm run dev).
 // Screenshots go to tests/screens/.
 //   npm run test:ui
+import { fileURLToPath } from "node:url";
 import { inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = process.env.LIST_APP ?? "http://127.0.0.1:4280";
-const SHOTS = new URL("./screens/", import.meta.url).pathname;
+const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
 fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,

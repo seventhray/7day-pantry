@@ -5,11 +5,12 @@
 // shape). docs/play/icon-512.png is the full square for Google Play, which rounds it. docs/logo has the sources.
 // android/: the launcher icon as a drawing, and icon-192.png for Android 7. In every icon the fruit's center is the
 // icon's center.
+import { fileURLToPath } from "node:url";
 import { copyFileSync, writeFileSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 import { BESIDE, CENTER, NAME, PLAIN, REACH, SHAPES, VIOLET, WHITE } from "../web/src/logo.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname,
+const ROOT = fileURLToPath(new URL("..", import.meta.url)),
   SIZE = 1280;
 const draw = (shapes: typeof SHAPES) =>
     shapes

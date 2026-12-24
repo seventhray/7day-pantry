@@ -3,6 +3,7 @@
 // readable household first, where they have to be found, so the search is known to work. A server, gateway and build of
 // its own.
 //   npm run test:leak
+import { fileURLToPath } from "node:url";
 import { TOOLS } from "../gateway/settings.ts";
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
@@ -11,7 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import puppeteer, { type Page } from "puppeteer-core";
 
-const root = new URL("..", import.meta.url).pathname,
+const root = fileURLToPath(new URL("..", import.meta.url)),
   web = path.join(root, "web"),
   S = TOOLS,
   keys = path.join(S, "config");
@@ -396,7 +397,7 @@ async function use(readable: boolean) {
       await tap(a, "Scan receipt");
       await a.waitForSelector("input[aria-label='Receipt photo']");
       await ((await a.$("input[aria-label='Receipt photo']")) as any).uploadFile(
-        new URL("./fixtures/receipt.jpg", import.meta.url).pathname,
+        fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
       );
       receipt = await until(a, s => s.includes("Send it to the server?"), 20_000);
       await tap(a, "Send");

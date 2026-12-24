@@ -1,13 +1,14 @@
 // The queues for reading what people send. Each has one reader process (reader.ts) that does one job at a time; the
 // rest wait in order. A job can be cancelled while it waits or while it is read: reading stops by ending the process,
 // and the next job gets a new one. Limits are per household, so one household can't fill a queue others are waiting in.
+import { fileURLToPath } from "node:url";
 import { fork, type ChildProcess } from "node:child_process";
 import crypto from "node:crypto";
 import type { Answer, Task } from "./reader.ts";
 import { FOR_READER } from "./settings.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
-const READER = new URL("./reader.ts", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const READER = fileURLToPath(new URL("./reader.ts", import.meta.url));
 const KEEP_MS = 600_000,
   GONE_MS = 180_000,
   DAY_MS = 86_400_000,
