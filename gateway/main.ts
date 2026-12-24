@@ -15,7 +15,7 @@
 //   POST /api/error                           an error report (reports.ts)
 // The settings: settings.ts, explained in .env.example.
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
-import { manifestFor } from "../web/src/manifest.ts";
+import { manifestFor } from "../shared/manifest.ts";
 import { calendar } from "./calendar.ts";
 import { allow, connect, forwardHeaders } from "./connections.ts";
 import { TOKEN_PATH } from "./database.ts";

@@ -16,7 +16,7 @@ After a change in `server/`, run `npm run publish:dev`, and `npm run generate` i
     web/src/store.ts    what the screens show, and every change they make; its parts are in web/src/store, each with a line on what it does
     web/src/style.css   how it looks: the parts in web/src/style, in the order that counts
     shared              the rules both sides use: home.ts is the household as a device keeps it
-    server/src          the database's module
+    server/src          the database's module: its tables, the rules by what they are about, and what devices see
     gateway             the web server in front of the database: files, limits, product search, reading pictures and receipts
     scripts             setting up, starting, testing, and looking after a server
     ocr, android        the receipt reader for a server, and the Android app

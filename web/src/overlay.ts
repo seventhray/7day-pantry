@@ -1,4 +1,4 @@
-// The outbox's changes applied on top of the server's rows, the way the server will apply them (server/src/index.ts),
+// The outbox's changes applied on top of the server's rows, the way the server will apply them (server/src),
 // so a change shows at once. Pure, for the unit test.
 import { kindOfSite, siteOf } from "../../shared/stores.ts";
 import { keyOf } from "./parse.ts";

@@ -9,5 +9,34 @@ ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config %h/Projects/shoppi
 Restart=always
 RestartSec=5
 
+# Like the gateway (shopping-gateway.service), it gets what it works with and nothing else: its settings and its own key.
+# 7day-pantry.json is a link to that key, whose own name is the tunnel's number. The account's certificate and the other
+# tunnels' keys, in the same folder, are not among them.
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/Projects/shopping-list/deploy/shopping.yml %h/.cloudflared/7day-pantry.json
+ProtectSystem=strict
+TemporaryFileSystem=/mnt:ro /media:ro /srv:ro
+PrivateTmp=yes
+PrivateDevices=yes
+PrivatePIDs=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+UMask=0077
+TasksMax=200
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
 [Install]
 WantedBy=default.target

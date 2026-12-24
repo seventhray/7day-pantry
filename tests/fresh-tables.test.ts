@@ -1,7 +1,11 @@
 // Every table of the module has its place when the database is made anew (scripts/fresh-tables.ts)
 import fs from "node:fs";
 import { LEFT, TABLES, WORDS } from "../scripts/fresh-tables.ts";
-const src = fs.readFileSync(new URL("../server/src/index.ts", import.meta.url), "utf8"),
+const at = new URL("../server/src/", import.meta.url),
+  src = fs
+    .readdirSync(at)
+    .map(f => fs.readFileSync(new URL(f, at), "utf8"))
+    .join("\n"),
   there = [...src.matchAll(/= table\(\s*\{\s*name: "([a-z_]+)"/g)].map(m => m[1]!),
   lists = [TABLES, WORDS, Object.keys(LEFT)],
   all = lists.flat();

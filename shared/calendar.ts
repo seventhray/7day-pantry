@@ -13,7 +13,7 @@ const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").re
 const text = (s: string) =>
   s
     .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\;")
+    .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
     .replace(/\r\n?|\n/g, "\\n")
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "");
@@ -45,7 +45,6 @@ export function mealsCalendar(meals: CalendarMeal[], name = "Meals"): string {
     "VERSION:2.0",
     "PRODID:-//7day Pantry//Meals//EN",
     "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
     `X-WR-CALNAME:${text(name)}`,
     // How often to look again: a wish, which each calendar app follows or not.
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H",

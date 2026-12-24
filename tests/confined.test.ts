@@ -1,5 +1,6 @@
-// The live gateway's confinement (deploy/shopping-gateway.service), tried with the gateway itself: started under that
-// file's own rules against the development database, it does its work, and a program in its place finds nothing else.
+// The confinement of the live services (deploy/shopping-gateway.service, shopping-stdb.service, shopping-tunnel.service).
+// The gateway and a database are started under those files' own rules and do their work, and a program in the place of any
+// of the three finds nothing else. The tunnel's own program is not needed: only what one in its place sees is tried.
 //   npm run test:confined      needs npm run dev, and systemd 257 or newer
 import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -13,7 +14,9 @@ const root = path.resolve(fileURLToPath(new URL("..", import.meta.url))),
   dir = fs.mkdtempSync(path.join(home, ".cache/list-confined-")), // under the home folder, which the gateway doesn't see
   PORT = 4286,
   APP = `http://127.0.0.1:${PORT}`,
-  UNIT = `list-confined-${process.pid}`;
+  UNIT = `list-confined-${process.pid}`,
+  DB = `list-confined-db-${process.pid}`,
+  DB_PORT = 3018;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
   failed = 0;
@@ -36,30 +39,34 @@ const reports = path.join(dir, "reports"),
 for (const d of [reports, models]) fs.mkdirSync(d);
 fs.copyFileSync(path.join(root, ".tools/spacetimedb/config/cli.toml"), token); // the development database's owner
 fs.writeFileSync(path.join(dir, "secret"), "not for the gateway");
-const text = fs.readFileSync(path.join(root, "deploy/shopping-gateway.service"), "utf8"),
-  service = text.slice(text.indexOf("[Service]"), text.indexOf("[Install]")).split("\n");
-const rules = service
-  .filter(
-    l => /^[A-Z]\w*=/.test(l) && !/^(Type|WorkingDirectory|EnvironmentFile|ExecStart|Restart|RestartSec)=/.test(l),
-  )
-  .map(l =>
-    l
-      .replaceAll("%h/Projects/shopping-list", root)
-      .replaceAll("%h/.local/share/spacetimedb/config/cli.toml", token)
-      .replaceAll("%h/.local/state/shopping-list", dir),
+function rulesOf(unit: string, folders: [string, string][]) {
+  const text = fs.readFileSync(path.join(root, "deploy", unit), "utf8"),
+    service = text.slice(text.indexOf("[Service]"), text.indexOf("[Install]")).split("\n");
+  const rules = service
+    .filter(
+      l =>
+        /^[A-Z]\w*=/.test(l) &&
+        !/^(Type|WorkingDirectory|EnvironmentFile|ExecStart|ExecStartPre|Restart|RestartSec)=/.test(l),
+    )
+    .map(l => folders.reduce((s, [there, here]) => s.replaceAll(there, here), l));
+  check(
+    `every folder in ${unit} is known here`,
+    !rules.some(r => r.includes("%")),
+    rules.filter(r => r.includes("%")).join(),
   );
-check(
-  "every folder in the file is known here",
-  !rules.some(r => r.includes("%")),
-  rules.filter(r => r.includes("%")).join(),
-);
-const confined = rules.flatMap(r => ["-p", r]);
+  return rules.flatMap(r => ["-p", r]);
+}
+const confined = rulesOf("shopping-gateway.service", [
+  ["%h/Projects/shopping-list", root],
+  ["%h/.local/share/spacetimedb/config/cli.toml", token],
+  ["%h/.local/state/shopping-list", dir],
+]);
 
 const letters = (n: number) =>
   Array.from(crypto.randomBytes(n), b => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
 
 /** What a program sees that runs where the gateway does. */
-function inside(code: string): any {
+function inside(code: string, rules = confined, at = root): any {
   const r = spawnSync(
     "systemd-run",
     [
@@ -68,8 +75,8 @@ function inside(code: string): any {
       "--pipe",
       "--wait",
       "--collect",
-      ...confined,
-      `--working-directory=${root}`,
+      ...rules,
+      `--working-directory=${at}`,
       process.execPath,
       "-e",
       code,
@@ -91,7 +98,7 @@ const env = {
   LIST_MODELS: models,
 };
 process.on("exit", () => {
-  spawnSync("systemctl", ["--user", "stop", UNIT], { stdio: "ignore" });
+  spawnSync("systemctl", ["--user", "stop", UNIT, DB], { stdio: "ignore" });
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -185,6 +192,146 @@ check(
   const at = Date.now();
   spawnSync("systemctl", ["--user", "stop", UNIT], { stdio: "ignore" });
   check("it stops at once when told to", Date.now() - at < 5000, `${Date.now() - at} ms`);
+}
+
+// What a program sees of the folders the other two have: names it finds, and what it may write.
+const look = (folders: string[], write: string[]) => `
+  const fs = require("fs"), os = require("os");
+  const ls = d => { try { return fs.readdirSync(d).sort().join() } catch (e) { return e.code } };
+  const can = d => { try { fs.writeFileSync(d + "/try", ""); fs.rmSync(d + "/try"); return true } catch (e) { return e.code } };
+  console.log(JSON.stringify({
+    seen: ${JSON.stringify(folders)}.map(ls), write: ${JSON.stringify(write)}.map(can), git: ls(${JSON.stringify(path.join(root, ".git"))}),
+    session: ls("/run/user/${process.getuid!()}"), processes: ls("/proc").split(",").filter(n => /^[0-9]+$/.test(n)).length,
+  }))`;
+
+{
+  const keys = path.join(dir, "keys"),
+    data = path.join(dir, "data"),
+    LIVE = "/mnt/fast/shopping-list/stdb", // where the file has the data, on this computer too
+    bin = path.join(root, ".tools/spacetimedb/bin"),
+    from = path.join(root, ".tools/spacetimedb/config");
+  for (const d of [keys, data]) fs.mkdirSync(d);
+  for (const f of ["id_ecdsa", "id_ecdsa.pub", "cli.toml"]) fs.copyFileSync(path.join(from, f), path.join(keys, f));
+  const rules = rulesOf("shopping-stdb.service", [
+    ["%h/.local/share/spacetimedb/bin", bin],
+    ["%h/.local/share/spacetimedb/config", keys],
+    [`BindPaths=${LIVE}`, `BindPaths=${data}:${LIVE}`],
+  ]);
+  const seen = inside(look([keys, dir, "/mnt", "/mnt/fast"], [LIVE, keys, bin]), rules, "/"),
+    say = JSON.stringify(seen);
+  check("the database sees its keys, without the owner's sign-in", seen.seen?.[0] === "id_ecdsa,id_ecdsa.pub", say);
+  check(
+    "…its data, and nothing beside either",
+    seen.seen?.slice(1).join(" ") === "keys fast shopping-list" && seen.git === "ENOENT",
+    say,
+  );
+  check("…and writes its data alone", seen.write?.join() === "true,EROFS,EROFS", say);
+  check("…no session and no other programs", seen.session === "ENOENT" && seen.processes < 8, say);
+
+  const url = `http://127.0.0.1:${DB_PORT}`,
+    owner = /spacetimedb_token = "([^"]+)"/.exec(fs.readFileSync(path.join(keys, "cli.toml"), "utf8"))![1]!,
+    headers = { authorization: `Bearer ${owner}`, connection: "close" };
+  const start = async () => {
+    execFileSync("systemd-run", [
+      "--user",
+      "--quiet",
+      "--collect",
+      `--unit=${DB}`,
+      ...rules,
+      path.join(fs.realpathSync(path.join(bin, "current")), "spacetimedb-standalone"),
+      ...["start", "--listen-addr", `127.0.0.1:${DB_PORT}`, "--data-dir", LIVE, "--jwt-key-dir", keys],
+    ]);
+    for (let i = 0; i < 100; i++) {
+      if (
+        await fetch(`${url}/v1/ping`, { headers }).then(
+          r => r.ok,
+          () => false,
+        )
+      )
+        return true;
+      await sleep(50);
+    }
+    return false;
+  };
+  const stop = () => {
+      const at = Date.now();
+      spawnSync("systemctl", ["--user", "stop", DB], { stdio: "ignore" });
+      return Date.now() - at;
+    },
+    dbLog = () =>
+      spawnSync("journalctl", ["--user", "-u", DB, "-n", "20", "--no-pager", "-o", "cat"], { encoding: "utf8" }).stdout,
+    sql = (q: string) =>
+      fetch(`${url}/v1/database/confined/sql`, { method: "POST", headers, body: q }).then(async r => {
+        if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+        return (await r.json()) as { rows: unknown[][] }[];
+      });
+  check("a database starts under the same rules", await start(), dbLog());
+  const put = await fetch(`${url}/v1/database/confined?host_type=Js`, {
+    method: "PUT",
+    headers: { ...headers, "content-type": "application/javascript" },
+    body: fs.readFileSync(path.join(root, "server/dist/bundle.js")),
+  });
+  check("…and takes the app's module", put.ok, `${put.status} ${await put.text()} ${dbLog()}`);
+  // Devices hold a connection open, and changes come in until the last moment: the nightly copy stops it amid those.
+  const socket = new WebSocket(`${url.replace("http", "ws")}/v1/database/confined/subscribe`, "v1.json.spacetimedb"),
+    open = await new Promise<boolean>(r => {
+      socket.onopen = () => r(true);
+      socket.onerror = () => r(false);
+    });
+  let day = 0,
+    on = true;
+  const confirmed: number[] = [];
+  const writers = Array.from({ length: 4 }, async () => {
+    while (on) {
+      const d = ++day;
+      try {
+        await sql(`INSERT INTO home_day (day, homes) VALUES (${d}, 1)`);
+        confirmed.push(d);
+      } catch {
+        return;
+      }
+    }
+  });
+  await sleep(600);
+  const ms = stop();
+  on = false;
+  await Promise.all(writers);
+  check("it stops at once, with a device connected", open && ms < 5000, `connected: ${open}, ${ms} ms`);
+  const again = await start(),
+    there = new Set(
+      (await sql("SELECT day FROM home_day").catch(() => [{ rows: [] }]))[0]!.rows.map(r => Number(r[0])),
+    );
+  check(
+    "after a stop amid changes, all it had confirmed is there",
+    again && confirmed.length > 20 && confirmed.every(d => there.has(d)),
+    `${confirmed.length} confirmed, ${there.size} there ${dbLog()}`,
+  );
+  stop();
+}
+
+{
+  const cloud = path.join(dir, "cloudflared"),
+    set = path.join(dir, "deploy");
+  for (const d of [cloud, set]) fs.mkdirSync(d);
+  for (const f of ["cert.pem", "0-1-2.json", "3-4-5.json"]) fs.writeFileSync(path.join(cloud, f), f, { mode: 0o400 });
+  fs.symlinkSync("0-1-2.json", path.join(cloud, "7day-pantry.json"));
+  for (const f of ["shopping.yml", "live.env"]) fs.writeFileSync(path.join(set, f), "");
+  const rules = rulesOf("shopping-tunnel.service", [
+    ["%h/Projects/shopping-list/deploy", set],
+    ["%h/.cloudflared", cloud],
+  ]);
+  const seen = inside(look([cloud, set, dir], [cloud, set, "/etc"]), rules, "/"),
+    say = JSON.stringify(seen);
+  check(
+    "the tunnel sees its settings and its own key alone",
+    seen.seen?.join(" ") === "7day-pantry.json shopping.yml cloudflared,deploy",
+    say,
+  );
+  check(
+    "…writes nothing, and sees no session and no other programs",
+    seen.write?.every((w: unknown) => w !== true) && seen.session === "ENOENT" && seen.processes < 8,
+    say,
+  );
 }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

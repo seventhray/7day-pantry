@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 - **The app** (`web`): React and Vite, installed from the browser or run in the Android app's WebView (`android`).
-- **The rules** (`server/src/index.ts`): what adding, merging, checking off, pricing and renaming do. They are the reducers of a
+- **The rules** (`server/src`): what adding, merging, checking off, pricing and renaming do. They are the reducers of a
   SpacetimeDB module. For an encrypted household they run on every device, over a small database in memory (`shared/local-db.ts`), so
   there is one set of rules.
 - **The database**: SpacetimeDB. It keeps each household's log of locked changes, who may read which household, and roles.
@@ -31,6 +31,9 @@ flowchart TD
   through. SpacetimeDB by itself lets anyone who reaches it create databases. The gateway also does what a browser may not: product
   searches, fetching a recipe's page, and reading pictures with a language model.
 - **The receipt reader for a server** (`ocr`), for devices that can't read a receipt themselves.
+
+The app, the rules and the gateway each import from `shared` and never from each other. `shared` imports from none of them, except for
+`shared/rules.mjs`, by which devices get the rules. No files import each other in a circle. `tests/structure.test.ts` holds this.
 
 ## A change, from tap to everyone
 

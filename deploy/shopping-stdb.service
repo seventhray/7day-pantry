@@ -6,11 +6,43 @@ After=network-online.target
 # The machine has other services: at this much something is wrong, and systemd starts it again.
 MemoryMax=6G
 Type=simple
-# Never an empty database in the place of one that is not there.
-ExecStartPre=%h/Projects/shopping-list/scripts/db-folders.sh settle
+# Never an empty database in the place of one that is not there. With the +, outside of the rules below: it may have to
+# rename the folder.
+ExecStartPre=+%h/Projects/shopping-list/scripts/db-folders.sh settle
 ExecStart=%h/.local/share/spacetimedb/bin/current/spacetimedb-standalone start --listen-addr 127.0.0.1:3030 --data-dir /mnt/fast/shopping-list/stdb --jwt-key-dir %h/.local/share/spacetimedb/config
 Restart=always
 RestartSec=5
+# As the first process of its own list it doesn't hear the ordinary signal, and each stop would take 90 seconds.
+KillSignal=SIGINT
+
+# Like the gateway (shopping-gateway.service), it gets what it works with and nothing else: its programs and its two keys,
+# to read, and its data, to write. The owner's sign-in, in the same folder as the keys, is not among them. @pkey is for
+# the JavaScript engine, which guards its own code with it.
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/.local/share/spacetimedb/bin %h/.local/share/spacetimedb/config/id_ecdsa %h/.local/share/spacetimedb/config/id_ecdsa.pub
+BindPaths=/mnt/fast/shopping-list/stdb
+ProtectSystem=strict
+TemporaryFileSystem=/mnt:ro /media:ro /srv:ro
+PrivateTmp=yes
+PrivateDevices=yes
+PrivatePIDs=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+UMask=0077
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @pkey
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=default.target

@@ -1,6 +1,7 @@
 // Browser test for stores, sections, products and prices: two phones, the built app through the real gateway (port
 // 4293), and a stand-in SearXNG. Screenshots go to tests/screens/.
 //   npm run test:stores        (builds web/dist-test-stores for shopping-dev; needs npm run dev)
+import { still } from "./still.ts";
 import { fileURLToPath } from "node:url";
 import { inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
@@ -1616,7 +1617,7 @@ try {
   const last = before[before.length - 1]!;
   const h = await bob.$(`button[aria-label='Move ${last}']`);
   await h!.scrollIntoView();
-  const box = (await h!.boundingBox())!;
+  const box = await still(h);
   const firstBox = (await (await bob.$(`button[aria-label='Move ${before[0]}']`))!.boundingBox())!;
   await bob.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await bob.mouse.down();

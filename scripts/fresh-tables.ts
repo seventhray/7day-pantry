@@ -1,6 +1,6 @@
 // What becomes of each of the server's tables when the database is made anew (scripts/fresh-db.ts).
 // tests/fresh-tables.test.ts holds these lists against the module, and the copy itself against the database it copies.
-/** Carried over, by their names in the database and in the module (server/src/index.ts, CARRIED). */
+/** Carried over, by their names in the database and in the module (server/src/reload.ts, CARRIED). */
 export const TABLES = [
   "household",
   "member",

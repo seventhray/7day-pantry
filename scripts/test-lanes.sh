@@ -8,6 +8,8 @@
 # bash reads it whole before it starts, so it can be changed while it runs.)
 {
 cd "$(dirname "$0")/.." || exit 1
+# A file of shared/ that changed under a running dev server is there twice, once for the app and once for the tests.
+! curl -s http://127.0.0.1:4280/src/sealed.ts | grep -q '[.]ts?t=' || { echo "shared/ has changed since npm run dev began: start that again first" >&2; exit 2; }
 LOGS=${LOGS:-$(mktemp -d)}; mkdir -p "$LOGS"; bad="$LOGS/failed"; rm -f "$bad"
 suite() {
   local spec=$1 name log s=$SECONDS code; name=${spec%%:*}; log="$LOGS/$(tr ':/' '--' <<< "$spec").log"; local args=(); [[ $spec == *:* ]] && IFS=: read -ra args <<< "${spec#*:}"

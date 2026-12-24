@@ -1,5 +1,5 @@
 /**
- * A small in-memory database with the part of SpacetimeDB's module interface that server/src/index.ts uses, so a phone
+ * A small in-memory database with the part of SpacetimeDB's module interface that server/src uses, so a phone
  * runs the very rules the server runs (docs/ENCRYPTION.md, "The rules run on the phones"). The app's build and the
  * tests put this file in the place of 'spacetimedb/server'.
  *

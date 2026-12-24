@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { manifestFor } from "./src/manifest.ts";
+import { manifestFor } from "../shared/manifest.ts";
 import { licensesPage } from "./licenses/page.ts";
 import { execSync } from "node:child_process";
 

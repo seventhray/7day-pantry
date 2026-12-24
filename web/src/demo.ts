@@ -51,7 +51,7 @@ type Change = {
   out: string;
 };
 /**
- * The server's part for one household with one device (server/src/index.ts, startSealed, sealChange, commitSnapshot).
+ * The server's part for one household with one device (server/src/sealed.ts, startSealed, sealChange, commitSnapshot).
  * Whatever else it is asked, it says no.
  */
 export function demoServer(changed: () => void) {

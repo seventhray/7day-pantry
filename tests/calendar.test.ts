@@ -39,7 +39,7 @@ check(
 );
 check(
   "a name can't add lines of its own",
-  whole.includes("SUMMARY:Soup\; bread\\, and butter \\\\ jam\\nEVIL:x") && !whole.some(l => l.startsWith("EVIL")),
+  whole.includes("SUMMARY:Soup\\; bread\\, and butter \\\\ jam\\nEVIL:x") && !whole.some(l => l.startsWith("EVIL")),
   whole.find(l => l.includes("Soup")),
 );
 check(
@@ -49,6 +49,10 @@ check(
       l =>
         l === "SUMMARY:Käsespätzle mit Röstzwiebeln und einem großen grünen Salat für die ganze Familie 🥗 am Sonntag",
     ),
+);
+check(
+  "it is a plain calendar: METHOD is for invitations, and asks for an organizer",
+  !whole.some(l => l.startsWith("METHOD")),
 );
 check("a meal without a day is left out", !cal.includes("Never") && (cal.match(/BEGIN:VEVENT/g) ?? []).length === 3);
 check(

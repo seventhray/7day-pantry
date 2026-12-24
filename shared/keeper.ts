@@ -197,7 +197,7 @@ type Listed = Manifest & {
 };
 type SignedList = { m: string; by: string; sig: string };
 
-/** The module's tables with a household's words, by their names there (server/src/index.ts, MOVES). */
+/** The module's tables with a household's words, by their names there (server/src/move.ts, MOVES). */
 export const MOVED = [
   "list",
   "item",

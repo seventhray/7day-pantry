@@ -21,7 +21,7 @@ A household that loses every phone and every recovery code has lost its data. No
 
 ## The shape
 
-1. **The rules run on the phones.** The household's rules (what adding, merging, checking off, pricing, renaming do) are the server module's reducers, `server/src/index.ts`. A phone runs that very file over a small in-memory database (`shared/local-db.ts`), so there is one set of rules. The screens keep reading what they read today: the module's views, computed on the phone.
+1. **The rules run on the phones.** The household's rules (what adding, merging, checking off, pricing, renaming do) are the server module's reducers, `server/src`. A phone runs those very files over a small in-memory database (`shared/local-db.ts`), so there is one set of rules. The screens keep reading what they read today: the module's views, computed on the phone.
 2. **The server keeps an ordered log it can't read.** A change is `{ reducer, args }`, as it waits in the outbox. The phone signs it, locks it and sends it. The server gives it the household's next number and its own time, and passes it on. Every phone applies the same changes in the same order with the same rules, so all come to the same state.
 3. **Snapshots keep the log short.** Now and then a phone locks its whole state, in pieces, and hands in the pieces that changed. Changes up to the snapshot before it are then dropped. A new phone, or one long away, takes the snapshot and the changes after it.
 4. **The outbox holds a change until this phone has applied it** from the log, not until the server took it. Only then is it known whether the rules refused it.

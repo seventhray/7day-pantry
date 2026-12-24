@@ -1,6 +1,7 @@
 // Browser test: two phones in Chromium against the development server (npm run dev).
 // Screenshots go to tests/screens/.
 //   npm run test:ui
+import { still } from "./still.ts";
 import { fileURLToPath } from "node:url";
 import { inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
@@ -486,7 +487,7 @@ check(
 // The picker: a square of shades over a slider of hues
 await bob.$eval(".picker", e => e.scrollIntoView({ block: "center" }));
 await sleep(150);
-const sq = (await (await bob.$(".picker-square"))!.boundingBox())!,
+const sq = await still(await bob.$(".picker-square")),
   scrolled = () => bob.$eval(".sheet", e => e.scrollTop),
   sat = await scrolled();
 await bob.mouse.move(sq.x + sq.width / 2, sq.y + sq.height / 2);
@@ -507,7 +508,7 @@ check(
   (await inField("Hex")) === "#ffc800" && (await scrolled()) === sat,
   await inField("Hex"),
 );
-const bar0 = (await (await bob.$(".picker-hue"))!.boundingBox())!;
+const bar0 = await still(await bob.$(".picker-hue"));
 await bob.mouse.click(bar0.x + bar0.width / 2, bar0.y + bar0.height / 2);
 await sleep(150);
 check(
