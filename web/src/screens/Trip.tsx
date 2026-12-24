@@ -146,18 +146,20 @@ export function CheckoutSheet({
         </p>
       )}
       {check && (
-        <ul className="plainlist checkout-checks" role="status">
-          <li className={check.reached ? "ok" : "warn"}>
-            {check.reached
-              ? "List is up to date."
-              : state === "online"
-                ? trouble || "This device doesn't have the latest changes yet."
-                : "No connection."}
-          </li>
-          <li className={check.saved ? "ok" : "warn"}>
-            {check.saved ? "All changes saved." : "Some changes haven't synced yet."}
-          </li>
-        </ul>
+        <div role="status">
+          <ul className="plainlist checkout-checks">
+            <li className={check.reached ? "ok" : "warn"}>
+              {check.reached
+                ? "List is up to date."
+                : state === "online"
+                  ? trouble || "This device doesn't have the latest changes yet."
+                  : "No connection."}
+            </li>
+            <li className={check.saved ? "ok" : "warn"}>
+              {check.saved ? "All changes saved." : "Some changes haven't synced yet."}
+            </li>
+          </ul>
+        </div>
       )}
       {check && !check.reached && (
         <button className="plain small" onClick={() => run(true)}>

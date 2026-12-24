@@ -62,7 +62,7 @@ The app starts encrypted households. A readable one, as they were before, for te
 It is one window that opens 7daypantry.com (`android`). To try a change in it, with Java 17 and Google's command line tools
 (`ANDROID_HOME`):
 
-    cd android && ./gradlew assembleDebug
+    android/gradle.sh assembleDebug
 
 That one is a separate app on the device and opens `PANTRY_SITE`, or else http://localhost:4281. `scripts/android.sh` makes the one for
 Google Play, and needs its key.

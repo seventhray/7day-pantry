@@ -1,6 +1,6 @@
 #!/bin/bash
 # The database's folders, and how one takes the place of the other. Sourced by fresh-db.sh, clean-history.sh and
-# backup.sh. Run by itself before the server starts (deploy/shopping-stdb.service):
+# backup.sh. Run by itself before the server starts (deploy/shopping-folders.service):
 #   scripts/db-folders.sh settle            put back what belongs there; fails when there is no database at all, so that the server never
 #                                           begins an empty one in its place, because a disk is not there, say
 # A swap notes the folder the database went to in $DATA.swapping before its first rename, and takes the note away after

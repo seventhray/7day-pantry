@@ -203,7 +203,11 @@ export function StoreOption({
             inputMode="url"
             autoFocus
           />
-          {pasted.trim() && !link && <p className="error">That isn't an https link.</p>}
+          {pasted.trim() && !link && (
+            <p className="error" role="alert">
+              That isn't an https link.
+            </p>
+          )}
           {link && (
             <input
               value={pastedName}
@@ -226,7 +230,11 @@ export function StoreOption({
           Reading the price from {store.name}'s page…
         </p>
       )}
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
       {hits && hits.length === 0 && !error && (
         <p className="muted">No products found. Try Search, then paste the product's link.</p>
       )}

@@ -1,6 +1,7 @@
 // Encrypted households on the screen (docs/ENCRYPTION.md): starting, the recovery code, inviting by link, joining,
 // taking someone out, signing in on a new phone, leaving, and moving a readable household over. Needs npm run dev.
 //   npm run test:sealed
+import { audit } from "./audit.ts";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
@@ -258,6 +259,7 @@ check(
   await text(bob),
 );
 await bob.screenshot({ path: SHOTS + "sealed-6-removed.png" });
+await audit(bob, "accessibility of that message", check);
 const heldBy = (p: Page, words: RegExp) =>
   p.evaluate(async src => {
     const re = new RegExp(src),

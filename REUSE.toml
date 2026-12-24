@@ -1,0 +1,46 @@
+# Who wrote what here, and the license it is under, for the REUSE specification 3.3 (https://reuse.software). The texts are
+# in LICENSES. Of two entries for a file the later one counts. `reuse lint` checks it, on GitHub with every push.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 seventhray"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# The logo and every picture with it: docs/NAME-AND-LOGO.md.
+[[annotations]]
+path = [
+  "web/public/icon*",
+  "docs/logo/**",
+  "docs/play/**",
+  "android/app/src/main/res/mipmap*/**",
+  "android/app/src/main/res/drawable/ic_front.xml",
+]
+SPDX-FileCopyrightText = "2026 seventhray"
+SPDX-License-Identifier = "LicenseRef-7day-Pantry-Logo"
+
+# Code with the drawing in it.
+[[annotations]]
+path = ["web/src/logo.ts", "web/src/screens/Wordmark.tsx"]
+SPDX-FileCopyrightText = "2026 seventhray"
+SPDX-License-Identifier = "AGPL-3.0-only AND LicenseRef-7day-Pantry-Logo"
+
+# Other people's.
+[[annotations]]
+path = "web/licenses/apache-2.0.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2004 The Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "web/licenses/mit.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Massachusetts Institute of Technology"
+SPDX-License-Identifier = "MIT"
+
+# Ours, with other people's copyright lines in the text.
+[[annotations]]
+path = ["web/licenses/page.ts", "tests/products.test.ts"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 seventhray"
+SPDX-License-Identifier = "AGPL-3.0-only"

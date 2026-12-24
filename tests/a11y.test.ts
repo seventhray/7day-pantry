@@ -1,16 +1,15 @@
-// Accessibility (release roadmap 7): axe on every main screen, light and dark; then what a checker can't judge, by
-// keyboard.
+// Accessibility (release roadmap 7): every main screen (audit.ts), then what a checker can't judge, by keyboard. The other
+// screens are in a11y-more.test.ts, and docs/ACCESSIBILITY.md has the whole of WCAG 2.2 AA.
 //   npm run test:a11y      (needs npm run dev)
 import { fileURLToPath } from "node:url";
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import { addFiveFor } from "./five-stores.ts";
+import { audit as auditIn } from "./audit.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
   SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
-const AXE = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,
   failed = 0;
@@ -67,30 +66,7 @@ const active = (p: Page) =>
     };
   });
 
-async function audit(p: Page, where: string) {
-  for (const mode of ["light", "dark"]) {
-    await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: mode }]);
-    await sleep(250);
-    await p.evaluate(AXE);
-    const found = await p.evaluate(async () =>
-      (
-        await (window as any).axe.run(document, {
-          runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
-        })
-      ).violations.map(
-        (v: any) =>
-          `      ${v.impact} ${v.id}: ${v.help}\n${v.nodes
-            .slice(0, 4)
-            .map(
-              (n: any) =>
-                `        ${n.target.join(" ")}  ${(n.any[0]?.message ?? n.failureSummary ?? "").slice(0, 170)}`,
-            )
-            .join("\n")}${v.nodes.length > 4 ? `\n        and ${v.nodes.length - 4} more` : ""}`,
-      ),
-    );
-    check(`${where}, ${mode}`, found.length === 0, found.join("\n"));
-  }
-}
+const audit = (p: Page, where: string) => auditIn(p, where, check);
 
 const p = await phone();
 await p.goto(APP);
@@ -108,7 +84,7 @@ check(
   (await p.$eval(".welcome a[href='/privacy']", e => e.textContent)) === "Privacy policy",
 );
 await p.type("input[autocomplete=given-name]", "Ann");
-await sleep(200);
+await canStart(p);
 await press(p, "Start a new household");
 await until(p, s => s.includes("last four characters"));
 await audit(p, "the recovery code");

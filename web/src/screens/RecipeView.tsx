@@ -307,7 +307,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
         />
       )}
       <div className="ing-head-row">
-        <h3>Ingredients</h3>
+        <h3 aria-level={2}>Ingredients</h3>
         {lines.length > 0 && (
           <div className="stepper scale" role="group" aria-label={base ? "Servings" : "Amount"}>
             <span>{base ? "Servings" : "Amount"}</span>
@@ -388,7 +388,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       )}
       {steps.length > 0 && (
         <>
-          <h3>Directions</h3>
+          <h3 aria-level={2}>Directions</h3>
           <ol className="steps-list">
             {steps.map((s, i) =>
               /:$/.test(s) ? (
@@ -396,20 +396,18 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                   {s}
                 </li>
               ) : (
-                <li
-                  key={i}
-                  value={++stepNo}
-                  className={done.has(i) ? "step done" : "step"}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={done.has(i)}
-                  onClick={() => {
-                    const n = new Set(done);
-                    n.has(i) ? n.delete(i) : n.add(i);
-                    setDone(n);
-                  }}
-                >
-                  {s}
+                <li key={i} value={++stepNo} className={done.has(i) ? "done" : undefined}>
+                  <button
+                    className={done.has(i) ? "step done" : "step"}
+                    aria-pressed={done.has(i)}
+                    onClick={() => {
+                      const n = new Set(done);
+                      n.has(i) ? n.delete(i) : n.add(i);
+                      setDone(n);
+                    }}
+                  >
+                    {s}
+                  </button>
                 </li>
               ),
             )}
@@ -418,7 +416,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       )}
       {recipe.notes && (
         <>
-          <h3>Notes</h3>
+          <h3 aria-level={2}>Notes</h3>
           {recipe.notes.split("\n").map((n, i) => (
             <p key={i} className="recipe-note">
               {n}

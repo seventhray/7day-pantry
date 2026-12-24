@@ -108,7 +108,11 @@ export function ImportSheet({
       ) : (
         <>
           <p className="muted">Nothing is added until you choose what to keep.</p>
-          {error && <p className="error">{error}</p>}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
           {recipes && (
             <>
               <h3>Recipe link</h3>

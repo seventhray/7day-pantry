@@ -79,7 +79,11 @@ export function Welcome({
         <button className="plain" onClick={() => setRecovering(false)}>
           Back
         </button>
-        {(error || status) && <p className="error">{error || status}</p>}
+        {(error || status) && (
+          <p className="error" role="alert">
+            {error || status}
+          </p>
+        )}
         {!online && (
           <p className="muted" role="status">
             {failed ? "No connection." : "Connecting…"}
@@ -181,7 +185,11 @@ export function Welcome({
       <p className="muted small-note about-links">
         {!code && <a href="/demo">Try the demo</a>} <a href="/privacy">Privacy policy</a>
       </p>
-      {(error || status) && <p className="error">{error || status}</p>}
+      {(error || status) && (
+        <p className="error" role="alert">
+          {error || status}
+        </p>
+      )}
       {!online && (
         <p className="muted" role="status">
           {failed ? "No connection." : "Connecting…"}

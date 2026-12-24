@@ -3,13 +3,14 @@
 //   npm run test:stores        (builds web/dist-test-stores for shopping-dev; needs npm run dev)
 import { still } from "./still.ts";
 import { fileURLToPath } from "node:url";
-import { inviteOn, later } from "./phones.ts";
+import { canStart, inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { addFiveFor } from "./five-stores.ts";
+import { audit } from "./audit.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4293";
@@ -318,7 +319,7 @@ try {
   await ann.goto(APP);
   await until(ann, s => s.includes("New household"));
   await ann.type("input[autocomplete=given-name]", "Ann");
-  await sleep(200);
+  await canStart(ann);
   await click(ann, "Start a new household");
   await later(ann);
   await ann.evaluate(() => localStorage.setItem("list.mayName", "true"));
@@ -987,6 +988,8 @@ try {
     await until(ann, s => s.includes("$1.99 each") && s.includes("Total $21.24") && !s.includes("Lines add up to")),
   );
   await ann.screenshot({ path: SHOTS + "m5-2-review.png" });
+  await audit(ann, "accessibility of a receipt's review", check);
+  await ann.emulateMediaFeatures([]);
   await click(ann, "Cancel");
   check(
     "Cancel asks before it throws away changes made by hand",

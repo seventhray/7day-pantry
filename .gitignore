@@ -14,6 +14,7 @@ web/dist-crash
 web/dist-phone
 web/dist-*
 android/app/build
+android/build
 android/.gradle
 android/local.properties
 android/out

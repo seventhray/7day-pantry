@@ -44,9 +44,7 @@ function rulesOf(unit: string, folders: [string, string][]) {
     service = text.slice(text.indexOf("[Service]"), text.indexOf("[Install]")).split("\n");
   const rules = service
     .filter(
-      l =>
-        /^[A-Z]\w*=/.test(l) &&
-        !/^(Type|WorkingDirectory|EnvironmentFile|ExecStart|ExecStartPre|Restart|RestartSec)=/.test(l),
+      l => /^[A-Z]\w*=/.test(l) && !/^(Type|WorkingDirectory|EnvironmentFile|ExecStart|Restart|RestartSec)=/.test(l),
     )
     .map(l => folders.reduce((s, [there, here]) => s.replaceAll(there, here), l));
   check(

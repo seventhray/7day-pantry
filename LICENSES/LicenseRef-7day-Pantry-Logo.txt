@@ -1,0 +1,13 @@
+The 7day Pantry logo
+Copyright 2026 seventhray
+
+You may:
+
+- run the app as it is, under its name and with its logo, for yourself or for others
+- pass on unchanged copies of it
+- write about it, and show its name and logo when you do
+
+If you change the app and offer it to others, give it a name and a logo of your own. You may say that it is based on
+7day Pantry.
+
+docs/NAME-AND-LOGO.md says which files this is about.

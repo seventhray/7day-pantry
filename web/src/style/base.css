@@ -6,6 +6,14 @@ body {
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
+/* What gets the focus is scrolled clear of the header and of the bars at the bottom, a page's own button row included. */
+html {
+  scroll-padding: calc(var(--head, 0px) + var(--u) * 8) 0
+    calc(var(--bar, 64px) + var(--trip, 0px) + var(--select, 0px) + var(--u) * 8);
+}
+html:has(#root main .foot) {
+  scroll-padding-bottom: calc(var(--bar, 64px) + var(--u) * 80);
+}
 body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }

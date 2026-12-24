@@ -48,6 +48,7 @@
     "test:textsize-usual": "npm run -s test:textsize -- usual",
     "test:textsize-small": "npm run -s test:textsize -- small",
     "test:a11y": "tsx --import ./tests/with-rules.mjs tests/a11y.test.ts",
+    "test:a11y-more": "tsx --import ./tests/with-rules.mjs tests/a11y-more.test.ts",
     "test:phone-ocr": "tsx --import ./tests/with-rules.mjs tests/phone-ocr.test.ts",
     "test:crash": "tsx --import ./tests/with-rules.mjs tests/crash.test.ts",
     "test:recipes": "tsx --import ./tests/with-rules.mjs tests/recipes.test.ts",

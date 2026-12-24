@@ -66,7 +66,11 @@ export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
               aria-label="Store website"
             />
           </label>
-          {bad && <p className="error">That isn't a website address.</p>}
+          {bad && (
+            <p className="error" role="alert">
+              That isn't a website address.
+            </p>
+          )}
           <button className="primary small" disabled={bad}>
             Add
           </button>
@@ -117,7 +121,11 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
           autoComplete="off"
         />
       </label>
-      {bad && <p className="error">That isn't a website address.</p>}
+      {bad && (
+        <p className="error" role="alert">
+          That isn't a website address.
+        </p>
+      )}
       {site && !builtIn && (
         <>
           <label>
@@ -135,7 +143,7 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
             Search for <b>milk</b> on {site}, then paste that page's address here.
           </p>
           {!good && (
-            <p className="error">
+            <p className="error" role="alert">
               {learned ? `That page isn't on ${site}.` : "That address doesn't have the word milk in it."}
             </p>
           )}

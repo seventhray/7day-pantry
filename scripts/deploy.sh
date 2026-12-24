@@ -40,7 +40,7 @@ if [ ! -f "$models/v6s/chars.json" ]; then
   mv "$models/v6s/chars.tmp" "$models/v6s/chars.json"
 fi
 systemctl --user restart shopping-ocr
-for u in shopping-restore-test.service shopping-restore-test.timer shopping-feedback.service shopping-feedback.timer shopping-clean-history.service shopping-clean-history.timer; do ln -sfn "$PWD/deploy/$u" ~/.config/systemd/user/$u; done
+for u in shopping-stdb.service shopping-folders.service shopping-restore-test.service shopping-restore-test.timer shopping-feedback.service shopping-feedback.timer shopping-clean-history.service shopping-clean-history.timer; do ln -sfn "$PWD/deploy/$u" ~/.config/systemd/user/$u; done
 # The tunnel's key under a name its unit can give (deploy/shopping-tunnel.service).
 key="$HOME/.cloudflared/7day-pantry.json"; [ -e "$key" ] || ln -s "$(sed -n 's/^tunnel: *//p' deploy/shopping.yml).json" "$key"
 systemctl --user daemon-reload   # the units are links to deploy/. The database and the tunnel take up a change when they start next.

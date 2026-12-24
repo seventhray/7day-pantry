@@ -120,11 +120,13 @@ export function RenameField({
   label,
   onSave,
   most = 40,
+  own = false,
 }: {
   value: string;
   /** When no label element is around it. */ label?: string;
   onSave: (v: string) => void;
   most?: number;
+  /** The first name of who is typing: the device can fill it in. */ own?: boolean;
 }) {
   const [v, setV] = useState(value);
   useEffect(() => setV(value), [value]);
@@ -137,6 +139,7 @@ export function RenameField({
         if (v.trim() && v.trim() !== value) onSave(v.trim());
       }}
       maxLength={most}
+      autoComplete={own ? "given-name" : "off"}
     />
   );
 }

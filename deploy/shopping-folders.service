@@ -1,0 +1,8 @@
+[Unit]
+Description=Shopping list database folder check (before each start of the database)
+
+# Never an empty database in the place of one that is not there. It may have to rename the database's folder, so it runs
+# by itself and not under the database's own rules (shopping-stdb.service). It ends, and so runs again at the next start.
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/shopping-list/scripts/db-folders.sh settle

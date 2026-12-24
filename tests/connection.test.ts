@@ -1,7 +1,7 @@
 // When the app says it has no connection: only once an attempt to connect has failed, never while the first
 // tries are under way. The page's WebSockets are dropped, refused or left without an answer, as phones and stores do.
 //   npm run test:connection      (needs npm run dev)
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import net from "node:net";
 import puppeteer from "puppeteer-core";
 
@@ -77,7 +77,7 @@ const online = async (ms = 15000) => {
 await p.goto(APP);
 await until(s => s.includes("New household"));
 await p.type("input[autocomplete=given-name]", "Ann");
-await sleep(300);
+await canStart(p);
 await press("Start a new household");
 await later(p);
 await until(s => s.includes("Groceries"));

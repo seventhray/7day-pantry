@@ -2,6 +2,7 @@
 // the built app breaking for real behind the gateway (port 4296). Needs the development database.
 import { fileURLToPath } from "node:url";
 import { later } from "./phones.ts";
+import { audit } from "./audit.ts";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -228,6 +229,7 @@ try {
     (await sleep(800), readFaults(file).length === 0) && (await text()).includes("Send error reports?"),
   );
   await p.screenshot({ path: fileURLToPath(new URL("./screens/35-crash.png", import.meta.url)) as `${string}.png` });
+  await audit(p, "accessibility of that screen", check);
   await press("Allow");
   f = await kept(1);
   check(
@@ -337,6 +339,9 @@ try {
     "turned off in Settings, nothing more is sent or kept",
     readFaults(file).length === 3 && (await p.evaluate(() => localStorage.getItem("list.reports.waiting"))) === null,
   );
+  const q = await browser.newPage();
+  await q.goto(new URL("/licenses", p.url()).href);
+  await audit(q, "accessibility of the licenses", check);
 } finally {
   await browser.close();
   gw.kill();

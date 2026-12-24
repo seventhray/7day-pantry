@@ -3,7 +3,7 @@
 //   npm run test:textsize      (needs npm run dev)
 //   npm run test:textsize-usual and test:textsize-small are its two halves, which can run side by side
 import { fileURLToPath } from "node:url";
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
@@ -62,7 +62,7 @@ await p.evaluateOnNewDocument(
 await p.goto(APP);
 await until(s => s.includes("New household"));
 await p.type("input[autocomplete=given-name]", "Ann");
-await sleep(200);
+await canStart(p);
 await press("Start a new household");
 await later(p);
 await until(s => s.includes("Groceries"));

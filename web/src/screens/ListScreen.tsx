@@ -188,8 +188,12 @@ export function ListScreen() {
   const [showConn, setShowConn] = useState(false);
   useEffect(() => {
     if (!showConn) return;
-    const t = setTimeout(() => setShowConn(false), 4000);
-    return () => clearTimeout(t);
+    // Until the next tap, not for a set time: some people need longer to read it.
+    const away = (e: MouseEvent) => {
+      if (!(e.target as Element | null)?.closest?.(".conn")) setShowConn(false);
+    };
+    document.addEventListener("click", away);
+    return () => document.removeEventListener("click", away);
   }, [showConn]);
   const waiting = d.waiting ? `${d.waiting} ${d.waiting === 1 ? "change" : "changes"} waiting to sync` : "";
   // Says what is confirmed, not just whether a socket is open (release roadmap 1): when the server last proved the list

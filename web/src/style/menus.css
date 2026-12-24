@@ -158,13 +158,16 @@ a.menu-item {
   height: 10px;
   border-radius: 50%;
   vertical-align: 0;
-  background: var(--muted);
+  outline: 2px solid var(--muted);
+  outline-offset: -1px;
 }
 .dot.ok {
   background: var(--fresh);
+  outline: none;
 }
 .dot.busy {
-  background: var(--live);
+  background: linear-gradient(90deg, var(--live) 50%, transparent 50%);
+  outline-color: var(--live);
 }
 .backdrop.top {
   z-index: 20;
@@ -270,6 +273,8 @@ progress {
 }
 .plain-link {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .receipt-cta.with-icon {
   display: flex;

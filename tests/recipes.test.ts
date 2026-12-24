@@ -2,7 +2,7 @@
 // stand-in model and a stand-in recipe site. Screenshots go to tests/screens/.
 //   npm run test:recipes       (builds web/dist-test-recipes for shopping-dev; needs npm run dev)
 import { fileURLToPath } from "node:url";
-import { inviteOn, later as past } from "./phones.ts";
+import { canStart, inviteOn, later as past } from "./phones.ts";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -321,7 +321,7 @@ try {
   await ann.goto(APP);
   await until(ann, s => s.includes("New household"));
   await ann.type("input[autocomplete=given-name]", "Ann");
-  await sleep(200);
+  await canStart(ann);
   await click(ann, "Start a new household");
   await past(ann);
   await until(ann, s => s.includes("Groceries"));
@@ -813,8 +813,9 @@ try {
   check("a recipe can be changed", await until(ann, s => s.includes("Lemon Spaghetti")));
   await click(ann, "Delete recipe");
   check("deleting a recipe offers Undo", await until(ann, s => s.includes("Deleted Lemon Spaghetti")));
-  await click(ann, "Undo");
   await tab(bob, "Recipes");
+  check("…and it goes for everyone", await until(bob, s => !s.includes("Lemon Spaghetti")));
+  await click(ann, "Undo");
   check("…and Undo brings it back for everyone", await until(bob, s => s.includes("Lemon Spaghetti")));
 
   // Export: the file saves, and Import reads it back

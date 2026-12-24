@@ -11,5 +11,7 @@ You may:
 
 If you change the app and offer it to others, give it a name and a logo of your own. You may say that it is based on 7day Pantry.
 
+The same is in `LICENSES/LicenseRef-7day-Pantry-Logo.txt`, and `REUSE.toml` says for every file which license it is under.
+
 `npx tsx scripts/icons.ts` makes every icon from the drawing. The name is in `web/index.html`, `shared/manifest.ts` and
 `web/src/screens/Wordmark.tsx`.

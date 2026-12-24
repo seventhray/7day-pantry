@@ -1,7 +1,7 @@
 // Another country's household: its own stores, euros, metric measures. The phone is set to German.
 //   npm run test:region      (needs npm run dev)
 import { fileURLToPath } from "node:url";
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4280",
@@ -63,7 +63,7 @@ const menu = async (l: string) => {
 await p.goto(APP);
 await until(s => s.includes("New household"));
 await p.type("input[autocomplete=given-name]", "Jürgen");
-await sleep(200);
+await canStart(p);
 await press("Start a new household");
 await later(p);
 await until(s => s.includes("Groceries"));

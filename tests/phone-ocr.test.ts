@@ -2,7 +2,7 @@
 // tests/fixtures/receipt.jpg with the real models behind the gateway (port 4295), beside a stand-in for the server's
 // reader. Needs the development database, and the models where deploy.sh puts them (skipped without).
 import { fileURLToPath } from "node:url";
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -198,7 +198,7 @@ try {
   await q.goto(APP);
   await until(s => s.includes("New household"));
   await q.type("input[autocomplete=given-name]", "Ann");
-  await sleep(300);
+  await canStart(q);
   await press("Start a new household");
   await later(q);
   await until(s => s.includes("Groceries"));

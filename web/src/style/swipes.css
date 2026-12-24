@@ -75,7 +75,7 @@
 }
 .undo .plain {
   color: var(--focus-undo);
-} /* there for a few seconds only */
+}
 .suggest {
   display: block;
   margin: calc(var(--u) * -4) 0 calc(var(--u) * 6);

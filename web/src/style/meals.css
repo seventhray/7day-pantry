@@ -287,7 +287,16 @@
   list-style: none;
   margin-left: -1.2em;
 }
+.steps-list li.done::marker {
+  color: var(--muted);
+}
 .steps-list .step {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  text-align: left;
   padding: calc(var(--u) * 6) calc(var(--u) * 4);
   line-height: 1.5;
   cursor: pointer;

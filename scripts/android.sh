@@ -10,7 +10,7 @@ cd "$(dirname "$(readlink -f "$0")")/../android"
 export PANTRY_KEY="$HOME/.secrets/pantry-upload.jks" JAVA_HOME="$HOME/.bubblewrap/jdk"; set -a; . "$HOME/.secrets/pantry-upload.env"; set +a
 [ -f "$PANTRY_KEY" ] || { echo "no upload key at $PANTRY_KEY" >&2; exit 1; }
 echo "sdk.dir=$HOME/.bubblewrap/android_sdk" > local.properties
-./gradlew -q bundleRelease assembleRelease
+./gradle.sh -q bundleRelease assembleRelease
 v="$(sed -nE "s/^ *versionName '([^']+)'.*/\1/p" app/build.gradle)"; mkdir -p out
 cp app/build/outputs/bundle/release/app-release.aab "out/7day-pantry-$v.aab"; cp app/build/outputs/apk/release/app-release.apk "out/7day-pantry-$v.apk"
 ls -la out | awk 'NR>1 && $9 ~ /pantry/ {print $5, $9}'

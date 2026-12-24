@@ -3,7 +3,7 @@
 //   npm run test:ui
 import { still } from "./still.ts";
 import { fileURLToPath } from "node:url";
-import { inviteOn, later } from "./phones.ts";
+import { canStart, inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
 import puppeteer, { type Page } from "puppeteer-core";
@@ -109,7 +109,7 @@ const ann = await phone(),
 await ann.goto(APP);
 await until(ann, s => s.includes("New household"));
 await type(ann, "input[autocomplete=given-name]", "Ann");
-await sleep(300);
+await canStart(ann);
 await clickText(ann, "Start a new household");
 await later(ann);
 await until(ann, s => s.includes("Groceries"));
@@ -637,6 +637,13 @@ await clickText(ann, "Clear");
 check("clear empties recently bought on both phones", await until(bob, s => !s.includes("Recently bought")));
 await ann.screenshot({ path: SHOTS + "6-list.png" });
 
+/** Undo goes with the first tap after its six seconds. */
+const undoGone = async () => {
+  for (let i = 0; i < 45 && (await ann.$(".undo")); i++) {
+    await ann.evaluate(() => document.body.click());
+    await sleep(200);
+  }
+};
 // The floating add button
 const fab = () =>
   ann.$eval("button.fab", e => {
@@ -644,7 +651,7 @@ const fab = () =>
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, spot: (e as HTMLElement).dataset.spot };
   });
 const [vw, vh] = await ann.evaluate(() => [innerWidth, innerHeight]);
-await until(ann, s => !/\bUndo\b/.test(s), 9000);
+await undoGone();
 await sleep(300);
 let f = await fab();
 check(
@@ -684,7 +691,7 @@ await ann.evaluate(() => (document.querySelector("button.danger") as HTMLButtonE
 await until(ann, s => s.includes("Removed Jam"));
 await sleep(300);
 check("it rises above the Undo bar while one shows", resting - (await fab()).y === 64, `${resting} ${(await fab()).y}`);
-await until(ann, s => !/\bUndo\b/.test(s), 9000);
+await undoGone();
 await sleep(300);
 // Drag it up and to the left; it snaps to the top left.
 f = await fab();
@@ -1241,7 +1248,8 @@ await bob.click("button.conn");
 check("a tap on the dot shows the status", await until(bob, s => s.includes("Up to date.")));
 await sleep(300);
 await bob.screenshot({ path: SHOTS + "19-status.png" });
-check("…which goes by itself", await until(bob, s => !s.includes("Up to date."), 6000));
+await bob.evaluate(() => document.body.click());
+check("…which goes with the next tap", await until(bob, s => !s.includes("Up to date."), 2000));
 const heights = () => bob.$$eval("section.group li.row", els => els.map(e => (e as HTMLElement).offsetHeight));
 const tall = await heights();
 await menu(bob, "Appearance");

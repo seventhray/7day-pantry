@@ -30,9 +30,11 @@ function Broke() {
     location.reload();
   };
   return (
-    <main className="list broke" role="alert">
-      <h1 className="page-title">Something went wrong</h1>
-      <p>Changes made on this device are saved.</p>
+    <main className="list broke">
+      <div role="alert">
+        <h1 className="page-title">Something went wrong</h1>
+        <p>Changes made on this device are saved.</p>
+      </div>
       <button className="primary" onClick={again}>
         Reload
       </button>

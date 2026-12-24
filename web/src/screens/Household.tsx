@@ -59,7 +59,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
       )}
       <label>
         Your name
-        <RenameField value={d.me?.name ?? ""} onSave={v => void act(S.renameMe(v))} />
+        <RenameField own value={d.me?.name ?? ""} onSave={v => void act(S.renameMe(v))} />
       </label>
       <h3>People</h3>
       <ul className="plainlist people">

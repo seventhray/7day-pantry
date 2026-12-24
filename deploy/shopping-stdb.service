@@ -1,14 +1,13 @@
 [Unit]
 Description=Shopping list SpacetimeDB (its own server, 127.0.0.1:3030)
-After=network-online.target
+# The folder check comes first, each time. When it fails, the database does not start.
+Requires=shopping-folders.service
+After=network-online.target shopping-folders.service
 
 [Service]
 # The machine has other services: at this much something is wrong, and systemd starts it again.
 MemoryMax=6G
 Type=simple
-# Never an empty database in the place of one that is not there. With the +, outside of the rules below: it may have to
-# rename the folder.
-ExecStartPre=+%h/Projects/shopping-list/scripts/db-folders.sh settle
 ExecStart=%h/.local/share/spacetimedb/bin/current/spacetimedb-standalone start --listen-addr 127.0.0.1:3030 --data-dir /mnt/fast/shopping-list/stdb --jwt-key-dir %h/.local/share/spacetimedb/config
 Restart=always
 RestartSec=5

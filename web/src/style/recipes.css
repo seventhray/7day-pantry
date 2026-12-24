@@ -54,9 +54,6 @@ textarea {
 .recipe-meta {
   margin: 0 0 calc(var(--u) * 8);
 }
-.recipe-meta a {
-  text-decoration: none;
-}
 .tick {
   display: flex;
   gap: calc(var(--u) * 10);

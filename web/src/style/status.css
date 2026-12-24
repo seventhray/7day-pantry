@@ -16,15 +16,17 @@
 .conn.ok::before {
   background: var(--fresh);
 } /* no glow: when all is well it is not the thing to look at */
+/* Each state has its own shape beside its own color: full, half and hollow. Help shows the same ones (menus.css, .dot). */
 .conn.busy::before {
-  background: var(--live);
-  box-shadow: 0 0 6px var(--live);
+  background: linear-gradient(90deg, var(--live) 50%, transparent 50%);
+  outline: 2px solid var(--live);
+  outline-offset: -1px;
   animation: pulse 1.2s ease-in-out infinite;
 }
 .conn.off::before {
-  background: var(--muted);
-  box-shadow: inset 0 0 0 2px var(--bg);
+  background: none;
   outline: 2px solid var(--muted);
+  outline-offset: -1px;
 }
 @keyframes pulse {
   50% {

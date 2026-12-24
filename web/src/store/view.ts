@@ -22,7 +22,7 @@ function compute() {
     me = meIn(data);
   return {
     ...data,
-    undo: undo && undo.until > Date.now() ? undo.text : null,
+    undo: undo ? undo.text : null,
     asking,
     sheets,
     me,

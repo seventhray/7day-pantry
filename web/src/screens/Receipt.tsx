@@ -505,7 +505,11 @@ export function ReceiptSheet({
               }}
             />
           </label>
-          {(error || scan?.error) && <p className="error">{error || scan?.error}</p>}
+          {(error || scan?.error) && (
+            <p className="error" role="alert">
+              {error || scan?.error}
+            </p>
+          )}
         </>
       )}
       {step === "reading" && scan?.asks && (

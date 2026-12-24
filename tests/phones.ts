@@ -9,6 +9,13 @@ import { openDisk0 } from "./memory-disk.ts";
 // Where the suites save pictures of what they see. A fresh copy doesn't have it.
 mkdirSync(new URL("./screens/", import.meta.url), { recursive: true });
 
+/** Start is gray until there is a name and a connection. A click before that does nothing. */
+export const canStart = (p: Page) =>
+  p.waitForFunction(
+    () => [...document.querySelectorAll("button")].some(b => b.ariaLabel === "Start a new household" && !b.disabled),
+    { timeout: 20_000 },
+  );
+
 /** After starting or joining: past the recovery code, to the list. */
 export async function later(p: Page) {
   const end = Date.now() + 12_000;
