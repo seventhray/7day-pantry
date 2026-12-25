@@ -2,9 +2,10 @@
 // connection answers, and the end of a household.
 import { ScheduleAt, SenderError, t } from "spacetimedb/server";
 import { COUNTS, STEPS } from "../../shared/sync-stats.ts";
-import { DELETED } from "../../shared/out.ts";
+import { DELETED, unopened } from "../../shared/out.ts";
 import { RECENT_MS } from "../../shared/recent.ts";
-import { householdEnd, spacetimedb } from "./tables.ts";
+import { DAY_MS, daysFor } from "../../shared/unopened.ts";
+import { householdEnd, spacetimedb, unopenedCheck } from "./tables.ts";
 import { countUses, hereOf, isMoving, nowMs, recordPurchase, tidy } from "./common.ts";
 import { beHere, dropPerson, meOf, membersOf, ownerOf, putState, stateOf } from "./people.ts";
 import { dropSealed } from "./sealed.ts";
@@ -89,9 +90,9 @@ export const keepHousehold = spacetimedb.reducer({}, ctx => {
   putState(ctx, { ...stateOf(ctx, me.householdId), deleteAt: 0n, deleteBy: "" });
 });
 
-export function endNow(ctx: any, id: bigint) {
+export function endNow(ctx: any, id: bigint, why = DELETED) {
   const db: any = ctx.db;
-  for (const x of membersOf(ctx, id)) dropPerson(ctx, id, x.accountId, DELETED);
+  for (const x of membersOf(ctx, id)) dropPerson(ctx, id, x.accountId, why);
   for (const x of [...ctx.db.member.householdId.filter(id)]) ctx.db.member.identity.delete(x.identity);
   for (const tb of ["list", "item", "store", "section", "itemOption", "storePrice", "recipe", "meal"])
     for (const x of [...db[tb].householdId.filter(id)]) db[tb].uid.delete(x.uid);
@@ -121,7 +122,45 @@ export const endHousehold = spacetimedb.reducer(
     const id = timer.householdId,
       st = ctx.db.householdState.householdId.find(id);
     if (!st || st.deleteAt === 0n || st.deleteAt > BigInt(nowMs(ctx))) return;
-    endNow(ctx, id);
+    if (st.deleteBy) return endNow(ctx, id);
+    const days = unopenedFor(ctx, id);
+    if (days) endNow(ctx, id, unopened(days));
+    else putState(ctx, { ...st, deleteAt: 0n });
+  },
+);
+
+/** For how many days nobody has opened this household, when that is long enough for it to go (shared/unopened.ts). */
+function unopenedFor(ctx: any, id: bigint): number {
+  const today = Math.floor(nowMs(ctx) / DAY_MS),
+    people = membersOf(ctx, id),
+    s = ctx.db.sealedHome.householdId.find(id);
+  if (!s || !people.length) return 0;
+  let last = ctx.db.unopenedSince.id.find(0)?.day ?? today;
+  for (const x of people) {
+    const seen = ctx.db.lastDay.accountId.find(x.accountId);
+    // Not here since these days are kept: counted from today.
+    if (!seen) ctx.db.lastDay.insert({ accountId: x.accountId, day: today });
+    last = Math.max(last, seen?.day ?? today);
+  }
+  const days = daysFor(people.length, Number(s.seq), Number(s.bytes));
+  return today - last >= days ? days : 0;
+}
+
+/**
+ * Once a day: the seven days begin by themselves for a household nobody opens. Anyone of it who opens the app stops
+ * them (beHere). They also give everyone time after the server itself was away for long.
+ */
+export const checkUnopened = spacetimedb.reducer(
+  { onSchedule: unopenedCheck },
+  { timer: unopenedCheck.rowType },
+  ctx => {
+    const at = BigInt(nowMs(ctx) + DELETE_AFTER_MS);
+    for (const h of [...ctx.db.household.iter()]) {
+      const st = stateOf(ctx, h.id);
+      if (st.deleteAt > 0n || !unopenedFor(ctx, h.id)) continue;
+      putState(ctx, { ...st, deleteAt: at, deleteBy: "" });
+      ctx.db.householdEnd.insert({ id: 0n, at: ScheduleAt.time(at * 1000n), householdId: h.id });
+    }
   },
 );
 

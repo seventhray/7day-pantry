@@ -4,13 +4,20 @@ import type { DbConnection } from "../module_bindings/index.ts";
 import type { ForRecipe, Recipe, Snapshot } from "../overlay.ts";
 import { packFrom, type Pack } from "../../../shared/sizes.ts";
 import type { Keeper } from "../../../shared/keeper.ts";
+import { daysFor } from "../../../shared/unopened.ts";
 import { HOME_REGION, app, bump, n, parseOrder } from "./base.ts";
 import { withText } from "./recipe-texts.ts";
-import { sealedOn } from "./household.ts";
+import { sealedOn, sealedRow } from "./household.ts";
 
 function siteRow(db: Rows, uid: string) {
   const w = [...db.myStoreSites.iter()].find((w: any) => w.storeUid === uid);
   return { site: String(w?.site ?? ""), search: String(w?.search ?? ""), currency: String(w?.currency ?? "") };
+}
+
+/** After how many days without anyone opening the app this household goes, as the server counts (shared/unopened.ts). */
+function goesAfter(c: DbConnection, people: number) {
+  const s = sealedOn(c) && sealedRow(c);
+  return s ? daysFor(people, n(s.seq), n(s.bytes)) : undefined;
 }
 
 function accountOf(db: Rows) {
@@ -180,6 +187,7 @@ export function fromServer(c: DbConnection): Snapshot {
         .map((h: any) => ({ joinOff: h.joinOff, deleteAt: n(h.deleteAt), deleteBy: h.deleteBy }))
         .at(0),
       codeUntil: [...db.myCodeMade.iter()].map((c: any) => n(c.at) && n(c.at) + 24 * 3600_000)[0] ?? 0,
+      goesAfter: goesAfter(c, [...db.myPeople.iter()].length),
     },
     recipes: sealedOn(c)
       ? recipesOf(app.keeper!)

@@ -34,6 +34,9 @@ A household belongs to the address it was started at. Pick one before others joi
 Anyone who can open the address can start a household of their own on the server. They can't see yours. To keep strangers out, let the
 proxy ask for a password, or put the server in a private network such as a VPN.
 
+A household that nobody opens is deleted, on your server too: after 12 months, or after 30 days with one member and 5 or fewer changes.
+The privacy page says it in full.
+
 ## Settings
 
 Copy `.env.example` to `.env` and change what you need. The file says what each one is. All of them are optional.

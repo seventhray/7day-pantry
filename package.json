@@ -44,6 +44,7 @@
     "test:demo": "tsx --import ./tests/with-rules.mjs tests/demo.test.ts",
     "test:region": "tsx --import ./tests/with-rules.mjs tests/region.test.ts",
     "test:beta": "tsx --import ./tests/with-rules.mjs tests/beta.test.ts",
+    "test:unopened": "tsx --import ./tests/with-rules.mjs tests/unopened.test.ts",
     "test:connection": "tsx --import ./tests/with-rules.mjs tests/connection.test.ts",
     "test:textsize": "tsx --import ./tests/with-rules.mjs tests/textsize.test.ts",
     "test:textsize-usual": "npm run -s test:textsize -- usual",

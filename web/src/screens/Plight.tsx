@@ -1,6 +1,7 @@
 // When this device can't go on by itself: signed out, removed, a household deleted or left behind, an invite for
 // someone who has one.
 import { useState, useEffect } from "react";
+import { isUnopened } from "../../../shared/out.ts";
 import * as S from "../store.ts";
 import { ConfirmSheet, type Ask } from "./Sheet.tsx";
 import { Wordmark } from "./Wordmark.tsx";
@@ -135,7 +136,11 @@ export function Plight({
       )}
       {what === "gone" && (
         <>
-          <p role="alert">Your household is no longer on the server. Everything in it is still on this device.</p>
+          <p role="alert">
+            {isUnopened(status)
+              ? `${status} Your lists, recipes and meals are still on this device.`
+              : "Your household is no longer on the server. Everything in it is still on this device."}
+          </p>
           <p className="muted">
             One person restores it, then invites the others again. Check first that nobody else has restored it.
           </p>

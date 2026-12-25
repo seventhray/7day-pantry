@@ -1,6 +1,7 @@
 // The household: its people, devices, invites and codes.
 import QRCode from "qrcode";
 import { useState, useEffect, useRef } from "react";
+import { inWords } from "../../../shared/unopened.ts";
 import { shortDay } from "../format.ts";
 import * as S from "../store.ts";
 import { RecoveryCode, AddDevice } from "./Codes.tsx";
@@ -388,6 +389,11 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
         {!d.iOwn && (
           <p id="cant-delete" className="muted small-note">
             Only an admin can delete the household.
+          </p>
+        )}
+        {!!d.home?.goesAfter && !d.home.deleteAt && (
+          <p className="muted small-note">
+            If no one in this household opens the app for {inWords(d.home.goesAfter)}, the household will be deleted.
           </p>
         )}
       </div>

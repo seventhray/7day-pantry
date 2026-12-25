@@ -1,7 +1,7 @@
 // Households in words, their people and devices: starting one, joining it, admins, codes and recovery.
 import { DEFAULT_SECTIONS } from "../../shared/sections.ts";
-import { SenderError, t } from "spacetimedb/server";
-import { TAKEN_OUT } from "../../shared/out.ts";
+import { ScheduleAt, SenderError, t } from "spacetimedb/server";
+import { TAKEN_OUT, isUnopened } from "../../shared/out.ts";
 import { LINK_RE } from "../../shared/calendar.ts";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -91,11 +91,12 @@ export function putState(ctx: any, row: any) {
 
 /**
  * Say to a phone why it is out: without a word from here it takes it that the server lost something, and keeps what it
- * has.
+ * has. When nobody opened its household, it is to keep it: then this names no household.
  */
 function tellOut(ctx: any, identity: any, status: string, householdId: bigint) {
   ctx.db.takenOut.identity.delete(identity);
-  ctx.db.takenOut.insert({ identity, pub: ctx.db.sealedHome.householdId.find(householdId)?.pub ?? "" });
+  const pub = isUnopened(status) ? "" : (ctx.db.sealedHome.householdId.find(householdId)?.pub ?? "");
+  ctx.db.takenOut.insert({ identity, pub });
   const s = ctx.db.deviceStatus.identity.find(identity),
     row = { identity, failures: 0, lockedUntil: 0n, ...s, status };
   if (s) ctx.db.deviceStatus.identity.update(row);
@@ -164,7 +165,16 @@ export function beHere(ctx: any) {
   const m = ctx.db.member.identity.find(ctx.sender);
   for (const x of m ? membersOf(ctx, m.householdId) : [])
     if (!ctx.db.lastDay.accountId.find(x.accountId)) ctx.db.lastDay.insert({ accountId: x.accountId, day });
+  // Someone is back: a household that was to go because nobody opened it stays.
+  const st = m && ctx.db.householdState.householdId.find(m.householdId);
+  if (st && st.deleteAt > 0n && !st.deleteBy) putState(ctx, { ...st, deleteAt: 0n });
+  // The first device of a day also sees to it that the daily look for such households is on.
+  if (!ctx.db.unopenedSince.id.find(0)) ctx.db.unopenedSince.insert({ id: 0, day });
+  if (![...ctx.db.unopenedCheck.iter()].length)
+    ctx.db.unopenedCheck.insert({ id: 0n, at: ScheduleAt.interval(86_400_000_000n) });
 }
+/** Opening the app counts, with nothing changed. */
+export const onConnect = spacetimedb.clientConnected(ctx => beHere(ctx));
 
 /** Start a household from this phone, with a Groceries list. */
 export const createHousehold = spacetimedb.reducer(

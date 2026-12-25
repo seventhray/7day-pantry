@@ -776,3 +776,15 @@ export const TakenOut = __t.object("TakenOut", {
 });
 export type TakenOut = __Infer<typeof TakenOut>;
 
+export const UnopenedCheck = __t.object("UnopenedCheck", {
+  id: __t.u64(),
+  at: __t.scheduleAt(),
+});
+export type UnopenedCheck = __Infer<typeof UnopenedCheck>;
+
+export const UnopenedSince = __t.object("UnopenedSince", {
+  id: __t.u32(),
+  day: __t.u32(),
+});
+export type UnopenedSince = __Infer<typeof UnopenedSince>;
+

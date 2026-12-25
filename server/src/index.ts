@@ -18,6 +18,7 @@ export {
   leaveHousehold,
   nameDevice,
   newCode,
+  onConnect,
   recover,
   recoverBy,
   removeMember,
@@ -108,7 +109,15 @@ export {
   recipeTexts,
 } from "./views.ts";
 export { commitSnapshot, putPart, putPlan, sealChange, startSealed } from "./sealed.ts";
-export { deleteHousehold, endHousehold, keepHousehold, ping, reportSync, sendFeedback } from "./upkeep.ts";
+export {
+  checkUnopened,
+  deleteHousehold,
+  endHousehold,
+  keepHousehold,
+  ping,
+  reportSync,
+  sendFeedback,
+} from "./upkeep.ts";
 export {
   claimAdmin,
   findCode,

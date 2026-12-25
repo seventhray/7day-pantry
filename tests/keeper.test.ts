@@ -33,6 +33,7 @@ import {
 } from "../shared/seal.ts";
 import { Home, RULES } from "../shared/home.ts";
 import { chainOf } from "../shared/chain.ts";
+import { unopened } from "../shared/out.ts";
 import { openDisk0 } from "./memory-disk.ts";
 
 const URI = "ws://127.0.0.1:3011",
@@ -2087,6 +2088,120 @@ for (const by of ["recovery", "invite", "device"] as const) {
   );
   for (const p of [mo, nat, pia]) {
     p.k.end();
+    p.c.disconnect();
+  }
+}
+
+// Households nobody opens (the user, 2026-12-23): 12 months, or 30 days with one member, 5 changes and 8 KB, and 7 days
+{
+  const today = Math.floor(Date.now() / 86_400_000),
+    run = (name: string, args: object) =>
+      execFileSync("bin/stdb", ["call", "-s", "http://127.0.0.1:3011", DB, name, JSON.stringify(args)], {
+        cwd: root,
+        stdio: "ignore",
+      });
+  const look = () => run("check_unopened", { id: 0, at: { Interval: { __time_duration_micros__: 1 } } }),
+    hid = (p: Phone) => Number(p.c.db.mySealed.iter().next().value.householdId),
+    away = (p: Phone, days: number) =>
+      void sql(`UPDATE last_day SET day = ${today - days} WHERE account_id = ${p.wire.account()}`),
+    due = (h: number) =>
+      Number(sql(`SELECT delete_at FROM household_state WHERE household_id = ${h}`)[0]?.rows?.[0]?.[0] ?? 0),
+    here = (h: number) => sql(`SELECT id FROM household WHERE id = ${h}`)[0].rows.length === 1,
+    changes = (p: Phone) => Number(p.c.db.mySealed.iter().next().value.seq),
+    end = (h: number) => {
+      sql(`UPDATE household_state SET delete_at = 1 WHERE household_id = ${h}`);
+      run("end_household", { id: 0, at: { Time: { __timestamp_micros_since_unix_epoch__: 1 } }, household_id: h });
+    };
+  const [uma, val, wyn, xia, yan] = [await phone(), await phone(), await phone(), await phone(), await phone()];
+  await start(uma, "Uma");
+  await start(val, "Val");
+  await start(wyn, "Wyn");
+  await start(yan, "Yan");
+  await join(xia, await wyn.k.invite(), "Xia");
+  await even(wyn, xia);
+  check("starting a household is its first change", changes(uma) === 1, String(changes(uma)));
+  for (let i = 0; i < 5; i++) await add(uma, `Thing ${i}`);
+  for (let i = 0; i < 6; i++) await add(val, `Thing ${i}`);
+  await add(yan, "Much", { note: "x".repeat(100) });
+  const [u, v, w, y] = [hid(uma), hid(val), hid(wyn), hid(yan)];
+  sql(`UPDATE sealed_home SET bytes = 8193 WHERE household_id = ${y}`);
+  check("Uma made 5 changes and Val 6", changes(uma) === 6 && changes(val) === 7, `${changes(uma)} ${changes(val)}`);
+  check(
+    "the first device starts the daily look, once, and its day is noted",
+    sql("SELECT id FROM unopened_check")[0].rows.length === 1 &&
+      Number(sql("SELECT day FROM unopened_since")[0].rows[0][0]) === today,
+  );
+  for (const p of [uma, val, wyn, xia, yan]) away(p, 400);
+  look();
+  check("nothing from before the server began to look counts", ![u, v, w, y].some(due));
+  sql(`UPDATE unopened_since SET day = ${today - 1000}`);
+  for (const p of [uma, val, wyn, xia, yan]) away(p, 29);
+  look();
+  check("29 days are not enough for any", ![u, v, w, y].some(due));
+  for (const p of [uma, val, wyn, xia, yan]) away(p, 30);
+  look();
+  const left = due(u) - Date.now();
+  check("30 days are, with one member and 5 changes: 7 days on", left > 6.9 * 86_400_000 && left <= 7 * 86_400_000);
+  check("…not with 6 changes, two members, or over 8 KB", ![v, w, y].some(due), `${due(v)} ${due(w)} ${due(y)}`);
+  uma.k.end();
+  uma.c.disconnect();
+  const back = await phone(uma.token);
+  check(
+    "opening the app alone stops it, before the device sees any of it",
+    !due(u) && [...back.c.db.myHouseholdState.iter()].every((x: any) => x.deleteAt === 0n),
+  );
+  for (const p of [val, wyn, yan]) away(p, 364);
+  away(xia, 364);
+  look();
+  check("364 days are not enough for the others", ![v, w, y].some(due));
+  for (const p of [val, wyn, yan]) away(p, 365);
+  look();
+  check("365 days are", due(v) > Date.now() && due(y) > Date.now());
+  check("…but one member of two is enough to keep a household", !due(w));
+  away(xia, 365);
+  look();
+  look();
+  check(
+    "looking again starts nothing twice",
+    due(w) > Date.now() && sql(`SELECT id FROM household_end WHERE household_id = ${v}`)[0].rows.length === 1,
+  );
+  away(xia, 3);
+  end(w);
+  check("someone was there after all: it stays, and is not set to go any more", here(w) && !due(w));
+  end(v);
+  await sleep(400);
+  check(
+    "nobody was: it is gone, with its member",
+    !here(v) &&
+      sql(`SELECT key FROM sealed_change WHERE key = '${v}:1'`)[0].rows.length === 0 &&
+      Number(val.c.db.myHousehold.count()) === 0 &&
+      Number(val.c.db.myAccount.count()) === 0,
+  );
+  const told = ([...val.c.db.myStatus.iter()][0] as any)?.status;
+  check(
+    "…its device is told for how long nobody opened the app",
+    told === unopened(365) && /12 months\.$/.test(told),
+    told,
+  );
+  check("…and not that it is out, so it keeps its data", ([...val.c.db.myTakenOut.iter()][0] as any)?.pub === "");
+  val.k = await Keeper.again(val.wire, val.store, val.on, val.k, { name: "Val", label: "Test" });
+  val.k.attach(val.wire);
+  check(
+    "…which brings all of it back",
+    await until(() => val.k.standing === "current" && val.k.home.view("my_items").length === 6),
+    `${val.k.standing} ${val.k.home.view("my_items").length}`,
+  );
+  check("…and the device is told nothing any more", ([...val.c.db.myStatus.iter()][0] as any)?.status === "");
+  await wyn.c.reducers.deleteHousehold({});
+  await sleep(200);
+  away(wyn, 1);
+  wyn.k.end();
+  wyn.c.disconnect();
+  const wyn2 = await phone(wyn.token);
+  check("a deletion an admin asked for is not stopped by opening the app", due(w) > Date.now());
+  sql(`UPDATE unopened_since SET day = ${today}`); // or the daily look takes this database's old households for unopened
+  for (const p of [val, xia, yan, wyn2, back]) {
+    p.k?.end();
     p.c.disconnect();
   }
 }

@@ -163,6 +163,7 @@ export type HouseholdState = {
   /** The join code works until then; 0: there is none. */ codeUntil: number;
   deleteAt: number;
   deleteBy: string;
+  /** After how many days without anyone opening the app the server deletes it. Unknown: not said. */ goesAfter?: number;
 };
 export type Snapshot = {
   household: Household | null;

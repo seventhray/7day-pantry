@@ -18,7 +18,7 @@ suite() {
 }
 lanes() { local l t; for l in "$@"; do ( for t in $l; do suite "$t"; done ) & done; wait; }
 if [ $# -gt 0 ]; then lanes "$@"; else
-  lanes ui sealed stores offline recipes products a11y a11y-more connection region "leak crash beta" "left full late box" "unit home server rollback confined" textsize:{usual,small}:{1,2,3}/3
+  lanes ui sealed stores offline recipes products a11y a11y-more connection region "leak crash beta unopened" "left full late box" "unit home server rollback confined" textsize:{usual,small}:{1,2,3}/3
   lanes "clean fresh" own; lanes keeper; lanes demo
 fi
 echo "$SECONDS s, logs in $LOGS"

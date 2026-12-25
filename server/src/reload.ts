@@ -30,6 +30,7 @@ const CARRIED = [
   "sealedRecovery",
   "sealedPlan",
   "lastDay",
+  "unopenedSince",
   "adminClaim",
   "adminBefore",
   "oldApp",

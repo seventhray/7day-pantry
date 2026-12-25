@@ -3,6 +3,7 @@ import { useRef, useState, useMemo, useEffect, useLayoutEffect } from "react";
 import { RECENT_MS } from "../../../shared/recent.ts";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { lastMeasured } from "../../../shared/totals.ts";
+import { DAY_MS, inWords } from "../../../shared/unopened.ts";
 import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
@@ -225,7 +226,17 @@ export function ListScreen() {
     came = d.arrivals.length > 0 && !shopping,
     noCode = d.sealed && !!d.account && !d.account.recoveryAt && !d.codeComing && !shopping && !d.trouble;
   const codeInFull = noCode && !codeTold.current && !wrong && !came,
-    mayAsk = !wrong && !came && !codeInFull;
+    since = d.people?.find(p => p.accountId === d.account?.accountId)?.joinedAt ?? 0,
+    tellUnopened =
+      !wrong &&
+      !came &&
+      !codeInFull &&
+      !shopping &&
+      !!d.home?.goesAfter &&
+      !hint.seen("unopened") &&
+      since > 0 &&
+      Date.now() - since > DAY_MS,
+    mayAsk = !wrong && !came && !codeInFull && !tellUnopened;
   useEffect(() => {
     if (codeInFull) S.noteHint("code-told");
   }, [codeInFull]);
@@ -355,7 +366,8 @@ export function ListScreen() {
           {!!d.home?.deleteAt && (
             <div className="notice" role="alert">
               <span>
-                This household will be deleted on {shortDay(d.home.deleteAt)}. {d.home.deleteBy} asked for it.
+                This household will be deleted on {shortDay(d.home.deleteAt)}.
+                {d.home.deleteBy && ` ${d.home.deleteBy} asked for it.`}
               </span>
               {d.iOwn && (
                 <button className="plain small" onClick={() => void S.keepHousehold()} aria-label="Keep it">
@@ -421,6 +433,18 @@ export function ListScreen() {
                 </button>
               </div>
             )}
+          {/* Said once to everyone, but not on their first day (deploy/privacy.html promises to say it in the app). */}
+          {tellUnopened && (
+            <div className="hint" role="note">
+              <span>
+                If no one in this household opens the app for {inWords(d.home!.goesAfter!)}, the household will be
+                deleted.
+              </span>
+              <button className="plain small" onClick={() => hint.see("unopened")}>
+                Got it
+              </button>
+            </div>
+          )}
           {mayAsk &&
             !DEMO &&
             d.items.length > 0 &&

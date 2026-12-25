@@ -415,7 +415,7 @@ export const householdState = table(
     householdId: t.u64().primaryKey(),
     joinOff: t.bool(),
     deleteAt: t.u64(), // 0: not being deleted
-    deleteBy: t.string(),
+    deleteBy: t.string(), // "": nobody asked for it, nobody opens it
   },
 );
 
@@ -478,6 +478,14 @@ export const householdEnd = table(
     householdId: t.u64(),
   },
 );
+
+/** One row: the daily look for households that nobody opens. */
+export const unopenedCheck = table(
+  { name: "unopened_check" },
+  { id: t.u64().primaryKey().autoInc(), at: t.scheduleAt() },
+);
+/** One row: the day this server began to look. Nothing from before it counts, so that the app can tell people first. */
+export const unopenedSince = table({ name: "unopened_since" }, { id: t.u32().primaryKey(), day: t.u32() });
 
 // ---- encrypted households (docs/ENCRYPTION.md)
 // The server numbers and passes on what it can't read. For these households every table above with words in it stays
@@ -695,6 +703,8 @@ export const spacetimedb = schema({
   feedback,
   calendarLink,
   householdEnd,
+  unopenedCheck,
+  unopenedSince,
   sealedHome,
   sealedChange,
   sealedPart,

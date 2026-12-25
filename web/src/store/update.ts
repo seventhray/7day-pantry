@@ -1,7 +1,7 @@
 // What an update from the server means for this device: which household it is in, and what the screens show.
 import { Keeper } from "../../../shared/keeper.ts";
 import { hasPhoneKeys, rowsOf, type Rows } from "../sealed.ts";
-import { DELETED, TAKEN_OUT } from "../../../shared/out.ts";
+import { DELETED, TAKEN_OUT, isUnopened } from "../../../shared/out.ts";
 import { DEMO } from "../demo-apart.ts";
 import { DB, LEAVING_KEY, app, bump, idOf, load, onServerChange, save } from "./base.ts";
 import { containAnswered, finished, saveCopy, saveSoon, unsaved, writeNotes } from "./storage.ts";
@@ -146,7 +146,7 @@ function applyServer() {
       }
       const out = [...(app.conn.db as any).myTakenOut.iter()][0]?.pub === app.keeper.me.home;
       status = [...(app.conn.db as any).myStatus.iter()][0]?.status ?? "";
-      if (![TAKEN_OUT, DELETED].includes(status)) status = "";
+      if (![TAKEN_OUT, DELETED].includes(status) && !isUnopened(status)) status = "";
       if (load(LEAVING_KEY, "") === app.keeper.me.home) {
         void clearHousehold();
         return;

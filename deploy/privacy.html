@@ -13,7 +13,7 @@
     <main>
       <p class="top"><a href="/">Back to 7day Pantry</a></p>
       <h1>Privacy policy</h1>
-      <p class="date">7day Pantry. In effect from December 24, 2026.</p>
+      <p class="date">7day Pantry. In effect from December 25, 2026.</p>
 
       <p>
         7day Pantry is a grocery list and meal planner for households. One independent developer in the United States
@@ -202,7 +202,7 @@
 
       <h2 id="kept">How long data is kept</h2>
       <ul>
-        <li>Your household's data is kept until the household is deleted. It isn't deleted for being unused.</li>
+        <li>Your household's data is kept until the household is deleted.</li>
         <li>
           When a household or an account is deleted, its data is removed from the server's database. The database's old
           files can hold it for up to 31 more days. If a clean-up fails, it takes longer: we then check the files and
@@ -281,11 +281,34 @@
         </p>
         <p>
           Each device also has its own copy. When you sign out or leave, the device you use deletes its copy right away.
-          If that's interrupted, the app finishes it the next time you open it. In all other cases, including after a
-          household is deleted, a device deletes its copy when someone opens the app on it with a connection and taps
+          If that's interrupted, the app finishes it the next time you open it. If an admin removes you or deletes the
+          household, a device deletes its copy when someone opens the app on it with a connection and taps
           <b>Continue</b>.
         </p>
       </section>
+
+      <h2 id="unopened">If nobody opens the app</h2>
+      <ul>
+        <li>We delete a household when none of its members has opened the app for 12 months.</li>
+        <li>
+          We delete a household after 30 days instead of 12 months if all three are true: it has one member, that member
+          has made 5 or fewer changes, and the household takes up 8 KB or less on our server. Adding, editing or
+          deleting an item is one change.
+        </li>
+        <li>
+          We delete the household 7 days after the 12 months or 30 days are over. If a member opens the app during those
+          7 days, we don't delete it.
+        </li>
+        <li>The device has to be online when the app is opened. Otherwise our server can't tell that it was opened.</li>
+        <li>
+          You sign up without an email address or phone number, so we can't warn you before we delete the household.
+        </li>
+        <li>
+          If a member's device still has the household's data, that member can open the app and tap
+          <b>Restore household</b>. To delete the data from that device instead, tap <b>Start over</b>.
+        </li>
+        <li>The days before December 25, 2026 don't count.</li>
+      </ul>
 
       <h2 id="rights">Your rights</h2>
       <p>
