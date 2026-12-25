@@ -1,7 +1,6 @@
 #!/bin/bash
-# Runs test suites side by side ("Can your tests be optimized"). Each argument is a lane: the suites in it run one after
-# another, and the lanes at the same time. A suite with arguments is written with colons: textsize:usual:1/3. With no
-# arguments, everything.
+# Runs test suites side by side. Each argument is a lane: the suites in it run one after another, and the lanes at the
+# same time. A suite with arguments is written with colons: textsize:usual:1/3. With no arguments, everything.
 #   scripts/test-lanes.sh ui "leak crash" textsize:small:1/3
 # Needs npm run dev. Don't edit web/ while it runs. Logs: $LOGS, or a new folder. These can't run at the same time:
 # leak, crash (port 4296); demo with any suite that starts households, as it counts them; keeper likewise. (In braces:
@@ -19,7 +18,7 @@ suite() {
 lanes() { local l t; for l in "$@"; do ( for t in $l; do suite "$t"; done ) & done; wait; }
 if [ $# -gt 0 ]; then lanes "$@"; else
   lanes ui sealed stores offline recipes products a11y a11y-more connection region "leak crash beta unopened" "left full late box" "unit home server rollback confined" textsize:{usual,small}:{1,2,3}/3
-  lanes "clean fresh" own; lanes keeper; lanes demo
+  lanes "clean fresh restore" own phone-ocr; lanes keeper; lanes demo
 fi
 echo "$SECONDS s, logs in $LOGS"
 [ ! -s "$bad" ] || { echo "failed: $(tr '\n' ' ' < "$bad")"; exit 1; }

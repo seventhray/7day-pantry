@@ -167,7 +167,8 @@ docs/SELF-HOSTING.md is for a server of your own, and needs nothing of this. The
   household.
 - **`scripts/backup.sh`** copies the database and the keys that sign people's sign-ins. Without the keys a restored server knows nobody.
   The database stops for the second the copy takes.
-- **`scripts/restore-test.sh`** starts a server from the newest copy, signs in and makes a change, every week.
+- **`scripts/restore-test.sh`** starts a server from the newest copy every week. It signs in as the owner, starts an encrypted household and
+  reads a change of it back from a second device.
 
 ### Restoring
 

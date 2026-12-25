@@ -417,6 +417,8 @@ for (const [width, height] of [
         await p.evaluate(() => {
           sessionStorage.receipt = '{"state":"reading"}';
         });
+        // A device that had trouble with its own reader asks at once
+        await p.evaluate(() => localStorage.setItem("list.reader", JSON.stringify({ at: Date.now(), n: 3 })));
         check0(await press("Scan receipt"), "Scan receipt");
         await p.waitForSelector("input[aria-label='Receipt photo']");
         await look("scanning");

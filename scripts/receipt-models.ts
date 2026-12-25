@@ -6,9 +6,10 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { MODELS, ROOT } from "../gateway/settings.ts";
+import { READER } from "../shared/reader-files.ts";
 
 // PP-OCRv6 small, as RapidOCR gives them out: the ones ocr/ reads with. A device keeps them by name, so another model
-// gets another folder than v6s (web/src/phone-ocr.ts).
+// gets another folder (shared/reader-files.ts).
 const FROM = "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6";
 const FILES: Record<string, [file: string, sha256: string]> = {
   "find.onnx": ["det/PP-OCRv6_det_small.onnx", "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f"],
@@ -75,7 +76,7 @@ export function noteOf(onnx: Buffer, name: string): string | undefined {
 }
 
 export async function receiptModels(to = MODELS) {
-  const dir = path.join(to, "v6s"),
+  const dir = path.join(to, READER),
     [, read] = await Promise.all([model("find.onnx", dir), model("read.onnx", dir)]);
   const chars = noteOf(read, "character")?.split("\n");
   if (!chars || chars.length < 1000) throw new Error("The receipt model doesn't say which characters it knows.");

@@ -251,6 +251,16 @@ try {
     r.status === 0 && /every row is the same/.test(r.stdout),
     `${r.stdout.slice(-300)} ${r.stderr.slice(-400)}`,
   );
+  const looks = execFileSync("bin/stdb", ["sql", "-s", NEW, DB, "SELECT at FROM unopened_check"], {
+    cwd: root,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  check(
+    "…and before any device connects, one look for households nobody opens is set, at a time",
+    looks.split("\n").filter(l => /Time =/.test(l)).length === 1 && !looks.includes("Interval"),
+    looks,
+  );
   check(
     "…boxes too long for one call among it",
     /sealed_part: \d+, [1-9]\d* of them in pieces/.test(r.stdout),

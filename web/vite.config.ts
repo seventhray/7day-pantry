@@ -4,20 +4,28 @@ import path from "node:path";
 import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { manifestFor } from "../shared/manifest.ts";
+import { readerFiles } from "../shared/reader-files.ts";
 import { licensesPage } from "./licenses/page.ts";
 import { execSync } from "node:child_process";
 
-// Where the code of this app is, for About and /licenses: "repository" in package.json. The license asks a server to offer
-// it to the people using it, so whoever changes the app puts their own there.
-const source = (() => {
-  const p = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { repository?: string };
-  return /^https:\/\//.test(p.repository ?? "") ? p.repository! : "";
-})();
+// The version (CHANGELOG.md), and where the code of this app is, for About and /licenses. The license asks a server to
+// offer the code to the people using it, so whoever changes the app puts their own address under "repository".
+const { version, repository = "" } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+    version: string;
+    repository?: string;
+  },
+  source = /^https:\/\//.test(repository) ? repository : "";
 
-// The version shown in About: the commit the app was built from and the day it was built.
+// The commit it was built from, which About shows beside the version, and the day. The public copy has the commit of the
+// original in the file COMMIT, so a container and a downloaded archive say the same as the server it was made for.
 const commit =
   process.env.LIST_VERSION ||
   (() => {
+    try {
+      return readFileSync(new URL("../COMMIT", import.meta.url), "utf8").trim();
+    } catch {
+      /* not the public copy */
+    }
     try {
       return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
     } catch {
@@ -25,6 +33,10 @@ const commit =
     }
   })();
 const built = new Date().toLocaleDateString("en-CA"); // the day here, not in Greenwich: an evening build said tomorrow
+
+// The version of the program that runs the receipt models
+const ort = JSON.parse(readFileSync(new URL("./node_modules/onnxruntime-web/package.json", import.meta.url), "utf8"))
+  .version as string;
 
 // The web app manifest is made per join code: an app installed from /join/<code> starts at /?join=<code>, so its first
 // launch joins (DESIGN.md, Joining). In development this middleware serves it; on the server the gateway does.
@@ -66,7 +78,8 @@ function serviceWorker(): Plugin {
 }
 
 // The page names every file of its version, for the service worker (src/sw.ts): what the app loads later, workers too,
-// is in no tag of it. The receipt reader's own program is not among them: it comes with its models (src/phone-ocr.ts).
+// is in no tag of it. The receipt reader's own files are named apart: they come from another folder (src/phone-ocr.ts),
+// and a server without them doesn't offer the reader (gateway/extras.ts).
 function appFiles(): Plugin {
   return {
     name: "app-files",
@@ -80,7 +93,7 @@ function appFiles(): Plugin {
         page,
         readFileSync(page, "utf8").replace(
           "</title>",
-          `</title>\n  <meta name="app-files" content="${files.join(" ")}">`,
+          `</title>\n  <meta name="app-files" content="${files.join(" ")}">\n  <meta name="reader-files" content="${readerFiles(ort).join(" ")}">`,
         ),
       );
       writeFileSync(path.join(o.dir!, "licenses.html"), licensesPage(path.join(o.dir!, "assets"), source));
@@ -95,9 +108,8 @@ export default defineConfig({
   optimizeDeps: { exclude: ["onnxruntime-web"] },
   plugins: [react(), manifest(), serviceWorker(), appFiles()],
   define: {
-    __ORT_VERSION__: JSON.stringify(
-      JSON.parse(readFileSync(new URL("./node_modules/onnxruntime-web/package.json", import.meta.url), "utf8")).version,
-    ),
+    __ORT_VERSION__: JSON.stringify(ort),
+    __APP_VERSION__: JSON.stringify(version),
     __APP_COMMIT__: JSON.stringify(commit),
     __APP_BUILT__: JSON.stringify(built),
     __APP_SOURCE__: JSON.stringify(source),

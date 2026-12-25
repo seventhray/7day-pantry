@@ -2,10 +2,12 @@
 // household. The photo leaves the phone only when this can't read it, and only after a yes.
 import { readRows } from "../../shared/receipt-names.ts";
 import type { Ask, Read, Told, Why } from "../../shared/ocr-steps.ts";
+import { READER, readerFiles } from "../../shared/reader-files.ts";
+import { bring } from "./bring.ts";
 import { report } from "./crash.ts";
 
-const BASE = "/ocr-models/v6s",
-  FILES = [`/ocr-models/ort-${__ORT_VERSION__}.wasm`, `${BASE}/find.onnx`, `${BASE}/read.onnx`, `${BASE}/chars.json`],
+const BASE = `/ocr-models/${READER}`,
+  FILES = readerFiles(__ORT_VERSION__).map(f => `/ocr-models/${f}`),
   STORE = "ocr-models";
 /** Longest side the first model gets; how long reading may take; how long its memory is kept for another receipt. */
 const SIDE = 1600,
@@ -39,26 +41,17 @@ export const rest = (wrong: boolean, now = Date.now()) => {
   }
 };
 
-const here = async () => {
-  const c = await caches.open(STORE);
-  return (await Promise.all(FILES.map(f => c.match(f)))).every(Boolean);
-};
-let coming: Promise<void> | null = null,
-  missed = 0; // missed: how often it could not be had, though there was a connection
-/** Get the reader onto the phone, once: about 45 MB. */
-function prepare(): Promise<void> {
-  return (coming ??= (async () => {
-    const c = await caches.open(STORE);
-    for (const f of FILES) if (!(await c.match(f))) await c.add(f);
-    missed = 0;
-  })()
-    .catch(() => {
-      if (navigator.onLine !== false) missed++;
-    })
-    .finally(() => {
-      coming = null;
-    }));
-}
+/** The reader's files on their way to the device, once: about 45 MB. */
+const reader = bring(FILES, {
+  store: () => caches.open(STORE),
+  get: f => fetch(f),
+  online: () => navigator.onLine !== false,
+  now: Date.now,
+  failed(why, gaveUp) {
+    console.warn(`receipt: the reader is not here yet. ${why}`);
+    if (gaveUp) report("error", new Error(`receipt reader not downloaded. ${why}`));
+  },
+});
 
 let worker: Worker | null = null,
   idle: ReturnType<typeof setTimeout> | undefined,
@@ -78,14 +71,8 @@ export function readOnPhone(
     .then(async (): Promise<Read | Why> => {
       if (!now && resting()) return "paused";
       if (!globalThis.caches || !globalThis.Worker || !globalThis.OffscreenCanvas) return "failed";
-      if (!(await here().catch(() => false))) {
-        if (missed >= 2) {
-          missed = 0;
-          return "failed";
-        }
-        void prepare();
-        return "fetching";
-      }
+      const brought = await reader();
+      if (brought !== "here") return brought;
       if (signal.aborted) return "failed";
       clearTimeout(idle);
       const w = (worker ??= new Worker(new URL("./ocr.worker.ts", import.meta.url), { type: "module" })),

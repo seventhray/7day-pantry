@@ -2,6 +2,7 @@
 // (scripts/fresh-db.sh). Only for the database's owner, and only until it is done.
 import { ScheduleAt, SenderError, t } from "spacetimedb/server";
 import { spacetimedb } from "./tables.ts";
+import { watchUnopened } from "./people.ts";
 
 export const init = spacetimedb.init(ctx => {
   ctx.db.owner.insert({ id: 0, identity: ctx.sender, open: true });
@@ -102,10 +103,14 @@ export const loadBox = spacetimedb.reducer(
   },
 );
 
-/** All of it is here: the database is closed to this for good, and households being deleted are again. */
+/**
+ * All of it is here: the database is closed to this for good, households being deleted are again, and the daily look for
+ * those nobody opens is set.
+ */
 export const loadDone = spacetimedb.reducer({}, ctx => {
   ctx.db.owner.id.update({ ...opened(ctx), open: false });
   for (const st of [...ctx.db.householdState.iter()])
     if (st.deleteAt > 0n)
       ctx.db.householdEnd.insert({ id: 0n, at: ScheduleAt.time(st.deleteAt * 1000n), householdId: st.householdId });
+  watchUnopened(ctx);
 });

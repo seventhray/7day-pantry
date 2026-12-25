@@ -1,7 +1,15 @@
 // The extras: what a server has only when it is set up for it (settings.ts).
 import fs from "node:fs";
 import path from "node:path";
-import { ANDROID_TEST, SEARXNG, LLM, OCR, MODELS } from "./settings.ts";
+import { ANDROID_TEST, DIST, SEARXNG, LLM, OCR, MODELS } from "./settings.ts";
+
+/** The files the app reads receipts with, as its page names them (shared/reader-files.ts): these versions and no other. */
+export function hasReader(dist = DIST, models = MODELS) {
+  const page = path.join(dist, "index.html"),
+    named =
+      fs.existsSync(page) && /<meta name="reader-files" content="([^"]+)"/.exec(fs.readFileSync(page, "utf8"))?.[1];
+  return !!named && named.split(" ").every(f => fs.existsSync(path.join(models, f)));
+}
 
 export const has = {
   search: !!SEARXNG,
@@ -9,9 +17,7 @@ export const has = {
   names: !!LLM,
   receipts: !!(OCR || LLM),
   android: ANDROID_TEST,
-  reader:
-    ["v6s/find.onnx", "v6s/read.onnx", "v6s/chars.json"].every(f => fs.existsSync(path.join(MODELS, f))) &&
-    fs.readdirSync(MODELS).some(f => /^ort-.*\.wasm$/.test(f)),
+  reader: hasReader(),
 };
 
 /** Those this server doesn't have. The app's page names them, and the app doesn't show them (web/src/extras.ts). */

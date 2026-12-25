@@ -250,11 +250,55 @@ try {
     await press("Done");
     await sleep(300);
   };
-  await scan(60000);
+  // Without room for the reader, and then without a signal
+  const net = await q.createCDPSession(),
+    drop = async () => {
+      await press("Cancel");
+      await until(s => !s.includes("Scan a receipt") && !/receipt on this device|Receipt waiting/.test(s));
+    };
+  await net.send("Storage.overrideQuotaForOrigin", { origin: APP, quotaSize: 1_000_000 });
+  await scan(0);
   check(
-    "the first receipt brings the reader to the phone, and is read there",
+    "with too little storage for the reader it says so, and asks before the photo goes",
+    (await until(
+      s => /Not enough storage on this device for the receipt reader \(45 MB\)\. Send it to the server\?/.test(s),
+      20_000,
+    )) &&
+      photos === 0 &&
+      !posts.length,
+    (await text()).slice(-300),
+  );
+  await drop();
+  await net.send("Storage.overrideQuotaForOrigin", { origin: APP });
+  await q.setOfflineMode(true);
+  await scan(0);
+  check(
+    "with no signal and no reader yet it waits, and says for what",
+    await until(s => s.includes("Waiting for a connection. The receipt will be read automatically.")),
+    (await text()).slice(-300),
+  );
+  await drop();
+  await q.setOfflineMode(false);
+  await q.evaluate(() => caches.delete("ocr-models"));
+  await q.setCacheEnabled(false);
+  got.length = 0;
+  // The first three tries for its program break off, a few seconds apart: it used to give up after two.
+  let cut = 0;
+  net.on("Fetch.requestPaused", e => {
+    if (cut < 3) {
+      cut++;
+      void net.send("Fetch.failRequest", { requestId: e.requestId, errorReason: "ConnectionReset" });
+    } else void net.send("Fetch.continueRequest", { requestId: e.requestId });
+  });
+  await net.send("Fetch.enable", { patterns: [{ urlPattern: "*/ocr-models/ort-*.wasm" }] });
+  await scan(60000);
+  await net.send("Fetch.disable");
+  await q.setCacheEnabled(true);
+  check(
+    "the first receipt brings the reader to the phone, with a download that breaks off three times, and is read there",
     (await until(s => /Read on this device in [\d.]+ s\. The photo stayed here\./.test(s), 60000)) &&
-      got.length === 4 &&
+      cut === 3 &&
+      got.length === 7 &&
       (await text()).includes("Total $45.83"),
     (await text()).slice(0, 400),
   );

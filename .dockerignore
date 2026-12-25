@@ -4,6 +4,7 @@
 !package-lock.json
 !tsconfig.json
 !LICENSE
+!COMMIT
 !bin
 !gateway
 !scripts

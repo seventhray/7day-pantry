@@ -1,7 +1,7 @@
 #!/bin/bash
 # Proves a backup restores: the newest copy (or the one named) is unpacked to a scratch folder, and a server is started
 # from it alone, on its own port, with the keys from the copy. It must accept the owner's saved sign-in, hold the
-# household's rows, and take a change. The live server is only read, to compare row counts. Weekly by
+# households' rows, and take a new encrypted household with a change that a second device can read. The live server is only read, to compare row counts. Weekly by
 # shopping-restore-test.timer; a failure sends an alert. Prints counts, never contents.
 #   scripts/restore-test.sh [copy.tar.zst]
 set -euo pipefail
@@ -59,9 +59,8 @@ if [ "${n[sealed_home]}" -gt 0 ]; then
     }' "$dir" 2>/dev/null || fail "an encrypted household is not whole"
   echo "  ${n[sealed_home]} encrypted: every log runs on from its snapshot"
 fi
-# It takes a change, too: a household of nobody's, in the scratch copy only.
-code="$(tr -dc 'ABCDEFGHJKLMNPQRSTUVWXYZ' </dev/urandom | head -c 12 || true)"
-before="$(count "$URL" "$keys" household)"
-bin/stdb call --anonymous -s "$URL" shopping create_household '"Restore"' '"Test"' "\"restoretest$RANDOM\"" "\"$code\"" >/dev/null 2>&1 || fail "it refuses a change"
-[ "$(count "$URL" "$keys" household)" = $((before + 1)) ] || fail "a change did not stick"
+# It takes changes, too, and gives them back: a household of nobody's, in the scratch copy only.
+before="$(count "$URL" "$keys" sealed_home)"
+timeout 90 node --import tsx --import ./tests/with-rules.mjs scripts/restore-try.ts "$URL" || fail "it refuses a change"
+[ "$(count "$URL" "$keys" sealed_home)" = $((before + 1)) ] || fail "a change did not stick"
 echo "restore test passed"

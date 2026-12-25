@@ -34,8 +34,8 @@ A household belongs to the address it was started at. Pick one before others joi
 Anyone who can open the address can start a household of their own on the server. They can't see yours. To keep strangers out, let the
 proxy ask for a password, or put the server in a private network such as a VPN.
 
-A household that nobody opens is deleted, on your server too: after 12 months, or after 30 days with one member and 5 or fewer changes.
-The privacy page says it in full.
+A household that nobody opens is deleted, on your server too: after 12 months, or after 30 days if it has one member, 5 or fewer changes
+and 8 KB or less of data. It goes 7 days after that, unless a member opens the app in those days. The privacy page says it in full.
 
 ## Settings
 
@@ -92,12 +92,21 @@ People's devices send what the backup lacks as they connect. Whoever joined a ho
 
 ## Updates
 
-Make a backup first. Then:
+`CHANGELOG.md` says what is new in each version, and what to do before the update. Make a backup first. Then:
 
     git pull
     docker compose up -d --build    # or: npm run setup && npm start
 
 The data stays. A device that is still on the version before may ask to be restarted.
+
+**Containers set up before December 25, 2026, in a folder that isn't called `7day-pantry`.** The data volume had the folder's name in its
+own, such as `pantry_data`. It is now called `7day-pantry_data`, so after the update the server would start with nothing in it. Before you
+update, put the folder's name in `.env`, in lowercase, and it goes on with the volume it had:
+
+    COMPOSE_PROJECT_NAME=pantry
+
+`docker volume ls` shows the names. If you have updated already, the old volume is still there: add that line, then run
+`docker compose up -d`.
 
 There is no way back to an older version with the newer version's data. For that, put back the backup from before the update.
 

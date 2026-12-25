@@ -52,6 +52,7 @@ await sleep(500);
 check("…and not again", !says(await text(ann), "opens the app"), await text(ann));
 
 // Nobody opens it for a year, and the seven days are over
+const over = Date.now() - 1000;
 await ann.goto("about:blank");
 await sleep(500);
 const today = Math.floor(Date.now() / 86_400_000),
@@ -60,8 +61,8 @@ db(`UPDATE unopened_since SET day = ${today - 1000}`);
 for (const id of numbers(`SELECT account_id FROM membership WHERE household_id = ${h}`))
   db(`UPDATE last_day SET day = ${today - 372} WHERE account_id = ${id}`);
 if (numbers(`SELECT household_id FROM household_state WHERE household_id = ${h}`).length)
-  db(`UPDATE household_state SET delete_at = 1, delete_by = '' WHERE household_id = ${h}`);
-else db(`INSERT INTO household_state (household_id, join_off, delete_at, delete_by) VALUES (${h}, false, 1, '')`);
+  db(`UPDATE household_state SET delete_at = ${over}, delete_by = '' WHERE household_id = ${h}`);
+else db(`INSERT INTO household_state (household_id, join_off, delete_at, delete_by) VALUES (${h}, false, ${over}, '')`);
 const timer = { id: 0, at: { Time: { __timestamp_micros_since_unix_epoch__: 1 } }, household_id: Number(h) };
 execFileSync(
   "bin/stdb",

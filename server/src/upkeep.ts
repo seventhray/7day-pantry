@@ -7,7 +7,7 @@ import { RECENT_MS } from "../../shared/recent.ts";
 import { DAY_MS, daysFor } from "../../shared/unopened.ts";
 import { householdEnd, spacetimedb, unopenedCheck } from "./tables.ts";
 import { countUses, hereOf, isMoving, nowMs, recordPurchase, tidy } from "./common.ts";
-import { beHere, dropPerson, meOf, membersOf, ownerOf, putState, stateOf } from "./people.ts";
+import { beHere, dropPerson, meOf, membersOf, nextLook, ownerOf, putState, stateOf } from "./people.ts";
 import { dropSealed } from "./sealed.ts";
 
 /** A phone's counts since its last report. At most one every nine minutes counts, and no number over 5000. */
@@ -124,10 +124,20 @@ export const endHousehold = spacetimedb.reducer(
     if (!st || st.deleteAt === 0n || st.deleteAt > BigInt(nowMs(ctx))) return;
     if (st.deleteBy) return endNow(ctx, id);
     const days = unopenedFor(ctx, id);
-    if (days) endNow(ctx, id, unopened(days));
-    else putState(ctx, { ...st, deleteAt: 0n });
+    if (!days) return void putState(ctx, { ...st, deleteAt: 0n });
+    // Over a day late: the server was away, or this is a backup put back, from before somebody opened the app again.
+    // They get the seven days anew.
+    if (BigInt(nowMs(ctx)) - st.deleteAt > BigInt(DAY_MS)) return goesUnopened(ctx, id);
+    endNow(ctx, id, unopened(days));
   },
 );
+
+/** Nobody opens this household: it goes in seven days. */
+function goesUnopened(ctx: any, id: bigint) {
+  const at = BigInt(nowMs(ctx) + DELETE_AFTER_MS);
+  putState(ctx, { ...stateOf(ctx, id), deleteAt: at, deleteBy: "" });
+  ctx.db.householdEnd.insert({ id: 0n, at: ScheduleAt.time(at * 1000n), householdId: id });
+}
 
 /** For how many days nobody has opened this household, when that is long enough for it to go (shared/unopened.ts). */
 function unopenedFor(ctx: any, id: bigint): number {
@@ -154,13 +164,9 @@ export const checkUnopened = spacetimedb.reducer(
   { onSchedule: unopenedCheck },
   { timer: unopenedCheck.rowType },
   ctx => {
-    const at = BigInt(nowMs(ctx) + DELETE_AFTER_MS);
-    for (const h of [...ctx.db.household.iter()]) {
-      const st = stateOf(ctx, h.id);
-      if (st.deleteAt > 0n || !unopenedFor(ctx, h.id)) continue;
-      putState(ctx, { ...st, deleteAt: at, deleteBy: "" });
-      ctx.db.householdEnd.insert({ id: 0n, at: ScheduleAt.time(at * 1000n), householdId: h.id });
-    }
+    nextLook(ctx);
+    for (const h of [...ctx.db.household.iter()])
+      if (stateOf(ctx, h.id).deleteAt === 0n && unopenedFor(ctx, h.id)) goesUnopened(ctx, h.id);
   },
 );
 

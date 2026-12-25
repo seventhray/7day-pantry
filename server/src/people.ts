@@ -153,12 +153,33 @@ function inWords(ctx: any) {
     throw new SenderError("this version of the app is no longer supported. Close and reopen the app to update");
 }
 
+/**
+ * Sees to it that a next look for households nobody opens is set (checkUnopened), and that the day they count from is
+ * noted. The look has a time, and no interval: an interval starts over whenever the database does, so on a server that
+ * stops for its backup every night it would never be over. One that is overdue comes as the database starts.
+ */
+export function watchUnopened(ctx: any) {
+  const now = nowMs(ctx);
+  if (!ctx.db.unopenedSince.id.find(0)) ctx.db.unopenedSince.insert({ id: 0, day: Math.floor(now / 86_400_000) });
+  const looks = [...ctx.db.unopenedCheck.iter()];
+  if (looks.some(x => x.at.tag === "Time" && x.at.value.microsSinceUnixEpoch > BigInt(now - 86_400_000) * 1000n))
+    return;
+  nextLook(ctx);
+}
+/** The next look is a day from now, whatever was set before. */
+export function nextLook(ctx: any) {
+  for (const x of [...ctx.db.unopenedCheck.iter()]) ctx.db.unopenedCheck.id.delete(x.id);
+  ctx.db.unopenedCheck.insert({ id: 0n, at: ScheduleAt.time(BigInt(nowMs(ctx) + 86_400_000) * 1000n) });
+}
+
 /** Remember the day a person's phone was last here, and no more than the day. */
 export function beHere(ctx: any) {
   const d = ctx.db.device.identity.find(ctx.sender),
     day = Math.floor(nowMs(ctx) / 86_400_000),
     old = d && ctx.db.lastDay.accountId.find(d.accountId);
-  if (!d || old?.day === day) return;
+  if (!d) return;
+  watchUnopened(ctx);
+  if (old?.day === day) return;
   if (old) ctx.db.lastDay.accountId.update({ ...old, day });
   else ctx.db.lastDay.insert({ accountId: d.accountId, day });
   // Someone who has not been here since this is kept counts from today: else their 30 days would never begin.
@@ -168,10 +189,6 @@ export function beHere(ctx: any) {
   // Someone is back: a household that was to go because nobody opened it stays.
   const st = m && ctx.db.householdState.householdId.find(m.householdId);
   if (st && st.deleteAt > 0n && !st.deleteBy) putState(ctx, { ...st, deleteAt: 0n });
-  // The first device of a day also sees to it that the daily look for such households is on.
-  if (!ctx.db.unopenedSince.id.find(0)) ctx.db.unopenedSince.insert({ id: 0, day });
-  if (![...ctx.db.unopenedCheck.iter()].length)
-    ctx.db.unopenedCheck.insert({ id: 0n, at: ScheduleAt.interval(86_400_000_000n) });
 }
 /** Opening the app counts, with nothing changed. */
 export const onConnect = spacetimedb.clientConnected(ctx => beHere(ctx));

@@ -96,6 +96,9 @@ export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
  */
 /** Why the photo is still not read, when the person is asked what to do with it. */
 const ASKS: Record<string, string> = {
+  fetching: "The receipt reader (45 MB) is still downloading.",
+  absent: "Couldn't download the receipt reader (45 MB).",
+  full: "Not enough storage on this device for the receipt reader (45 MB).",
   nothing: "No text was found in the photo.",
   slow: "Reading the photo on this device took too long.",
   paused: "The reader on this device had trouble with the last receipts, so it didn't try this one.",
@@ -104,6 +107,8 @@ const ASKS: Record<string, string> = {
 const BY_SERVER: Record<string, string> = {
   paused: "Read by the server: the reader on this device had trouble with the receipts before.",
   fetching: "Read by the server: the reader on this device was still downloading.",
+  absent: "Read by the server: the receipt reader couldn't be downloaded.",
+  full: "Read by the server: this device doesn't have enough storage for the receipt reader.",
   slow: "Read by the server: this device took too long.",
   failed: "Read by the server: the reader on this device didn't work.",
   nothing: "Read by the server: this device found no text in the photo.",

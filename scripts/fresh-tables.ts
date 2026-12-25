@@ -34,7 +34,7 @@ export const TABLES = [
 export const LEFT: Record<string, string> = {
   owner: "every database has its own",
   household_end: "made anew from household_state at the end",
-  unopened_check: "made anew by the first device of a day",
+  unopened_check: "made anew at the end",
   sync_reported: "when a device last sent its counts: matters for ten minutes",
   moving: "a household on its way to encryption",
   phone_key: "a device's keys while its household is readable",

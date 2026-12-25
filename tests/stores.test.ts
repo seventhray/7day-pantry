@@ -176,11 +176,8 @@ const llm = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(out) } }] }));
 });
 await new Promise<void>(r => llm.listen(8899, "127.0.0.1", () => r()));
-// A reader for devices that is said to be there and can't be fetched whole: the device waits for it, then asks.
+// This server has no reader for devices, so the app asks before each photo goes to it (phone-ocr.test.ts has one).
 const models = fs.mkdtempSync(path.join(os.tmpdir(), "list-models-"));
-fs.mkdirSync(path.join(models, "v6s"));
-for (const f of ["v6s/find.onnx", "v6s/read.onnx", "v6s/chars.json", "ort-0.wasm"])
-  fs.writeFileSync(path.join(models, f), "[]");
 process.on("exit", () => fs.rmSync(models, { recursive: true, force: true }));
 const startGateway = () =>
   spawn("node", ["gateway/main.ts"], {
@@ -1157,15 +1154,7 @@ try {
   check("…at the top of the list too", await noteSays(/^Receipt waiting for a connection Show$/), await note());
   await ann.setOfflineMode(false);
   await ann.evaluate(() => window.dispatchEvent(new Event("online")));
-  check(
-    "…with signal, it asks before the photo goes",
-    await noteSays(/^Couldn't read the receipt on this device Show$/, 25000),
-    await note(),
-  );
-  await review();
-  await click(ann, "Send");
-  await click(ann, "Hide");
-  check("…and is sent then", await noteSays(/^Walmart receipt ready/i, 25000), await note());
+  check("…and is sent with signal", await noteSays(/^Walmart receipt ready/i, 25000), await note());
   await review();
   await click(ann, "Cancel");
   await sleep(300);

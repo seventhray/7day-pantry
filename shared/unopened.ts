@@ -1,5 +1,5 @@
-// A household that nobody opens is deleted (the user, 2026-12-23). The server does it (server/src/upkeep.ts), and the
-// app says when it would.
+// A household that nobody opens is deleted, so that people who only had a look leave nothing behind. The server does it
+// (server/src/upkeep.ts), and the app says when it would.
 export const DAY_MS = 86_400_000;
 const YEAR = 365,
   MONTH = 30;

@@ -2092,7 +2092,7 @@ for (const by of ["recovery", "invite", "device"] as const) {
   }
 }
 
-// Households nobody opens (the user, 2026-12-23): 12 months, or 30 days with one member, 5 changes and 8 KB, and 7 days
+// Households nobody opens: 12 months, or 30 days with one member, 5 changes and 8 KB, and 7 days
 {
   const today = Math.floor(Date.now() / 86_400_000),
     run = (name: string, args: object) =>
@@ -2100,7 +2100,7 @@ for (const by of ["recovery", "invite", "device"] as const) {
         cwd: root,
         stdio: "ignore",
       });
-  const look = () => run("check_unopened", { id: 0, at: { Interval: { __time_duration_micros__: 1 } } }),
+  const look = () => run("check_unopened", { id: 0, at: { Time: { __timestamp_micros_since_unix_epoch__: 1 } } }),
     hid = (p: Phone) => Number(p.c.db.mySealed.iter().next().value.householdId),
     away = (p: Phone, days: number) =>
       void sql(`UPDATE last_day SET day = ${today - days} WHERE account_id = ${p.wire.account()}`),
@@ -2108,8 +2108,13 @@ for (const by of ["recovery", "invite", "device"] as const) {
       Number(sql(`SELECT delete_at FROM household_state WHERE household_id = ${h}`)[0]?.rows?.[0]?.[0] ?? 0),
     here = (h: number) => sql(`SELECT id FROM household WHERE id = ${h}`)[0].rows.length === 1,
     changes = (p: Phone) => Number(p.c.db.mySealed.iter().next().value.seq),
-    end = (h: number) => {
-      sql(`UPDATE household_state SET delete_at = 1 WHERE household_id = ${h}`);
+    /** The look that is set: how many there are, and in how many hours the first comes. */
+    next = () => {
+      const at = sql("SELECT at FROM unopened_check")[0].rows.map((r: any) => JSON.stringify(r[0]));
+      return [at.length, (Number(/\d{12,}/.exec(at[0] ?? "")?.[0] ?? 0) / 1000 - Date.now()) / 3600_000] as const;
+    },
+    end = (h: number, late = 1000) => {
+      sql(`UPDATE household_state SET delete_at = ${Date.now() - late} WHERE household_id = ${h}`);
       run("end_household", { id: 0, at: { Time: { __timestamp_micros_since_unix_epoch__: 1 } }, household_id: h });
     };
   const [uma, val, wyn, xia, yan] = [await phone(), await phone(), await phone(), await phone(), await phone()];
@@ -2126,14 +2131,15 @@ for (const by of ["recovery", "invite", "device"] as const) {
   const [u, v, w, y] = [hid(uma), hid(val), hid(wyn), hid(yan)];
   sql(`UPDATE sealed_home SET bytes = 8193 WHERE household_id = ${y}`);
   check("Uma made 5 changes and Val 6", changes(uma) === 6 && changes(val) === 7, `${changes(uma)} ${changes(val)}`);
+  const [looks, hours] = next();
   check(
-    "the first device starts the daily look, once, and its day is noted",
-    sql("SELECT id FROM unopened_check")[0].rows.length === 1 &&
-      Number(sql("SELECT day FROM unopened_since")[0].rows[0][0]) === today,
+    "a device sees to it that a look is set, once and at a time, and the day it began is noted",
+    looks === 1 && hours > 0 && hours <= 24 && Number(sql("SELECT day FROM unopened_since")[0].rows[0][0]) === today,
   );
   for (const p of [uma, val, wyn, xia, yan]) away(p, 400);
   look();
   check("nothing from before the server began to look counts", ![u, v, w, y].some(due));
+  check("a look sets the next one, a day on", next()[0] === 1 && next()[1] > 23.9, String(next()));
   sql(`UPDATE unopened_since SET day = ${today - 1000}`);
   for (const p of [uma, val, wyn, xia, yan]) away(p, 29);
   look();
@@ -2168,6 +2174,11 @@ for (const by of ["recovery", "invite", "device"] as const) {
   away(xia, 3);
   end(w);
   check("someone was there after all: it stays, and is not set to go any more", here(w) && !due(w));
+  end(v, 2 * 86_400_000);
+  check(
+    "a deletion that is two days late, as in a backup put back, waits seven days more",
+    here(v) && due(v) > Date.now() + 6.9 * 86_400_000,
+  );
   end(v);
   await sleep(400);
   check(

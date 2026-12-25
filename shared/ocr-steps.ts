@@ -18,7 +18,8 @@ export type Read = { raw: RawReceipt; currency: string; ms: number };
  * Why a phone did not read it: its reader is still coming, it took too long, it broke, it found nothing, or it was not
  * tried after going wrong more than once.
  */
-export type Why = "fetching" | "slow" | "failed" | "nothing" | "paused";
+/** Why a device did not read a photo itself. absent, full: its reader could not be downloaded, or there is no room for it. */
+export type Why = "fetching" | "absent" | "full" | "slow" | "failed" | "nothing" | "paused";
 export type Point = [number, number];
 /** top left, top right, bottom right, bottom left */
 export type Quad = [Point, Point, Point, Point];

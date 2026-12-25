@@ -3,8 +3,8 @@ FROM docker.io/library/node:24-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . .
-# Shown in About
-ARG LIST_VERSION=container
+# Shown in About beside the version, in the place of the commit
+ARG LIST_VERSION=
 RUN LIST_VERSION="$LIST_VERSION" npm run setup && npm ci --omit=dev --no-audit --no-fund && rm -rf server/node_modules web/node_modules
 
 FROM docker.io/library/node:24-slim

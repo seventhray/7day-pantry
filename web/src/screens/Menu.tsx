@@ -325,7 +325,7 @@ export function AboutSheet({ onClose }: { onClose: () => void }) {
         <Logo />
       </div>
       <p className="muted">
-        Version {__APP_COMMIT__}, updated{" "}
+        Version {__APP_VERSION__} ({__APP_COMMIT__}), updated{" "}
         {new Date(__APP_BUILT__ + "T12:00:00").toLocaleDateString(undefined, {
           year: "numeric",
           month: "long",
