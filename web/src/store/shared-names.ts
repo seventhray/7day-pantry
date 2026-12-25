@@ -14,14 +14,12 @@ import {
   type SharedRow,
 } from "../../../shared/shared-names.ts";
 import { bump, load, myToken, save } from "./base.ts";
+import { dailyList, secretOf } from "./daily-list.ts";
 
 const MAY = "list.names",
   SECRET = "list.names.secret",
   WAITING = "list.names.waiting",
-  FETCHED = "list.names.fetched",
-  STORE = "receipt-names",
-  ADDRESS = "/api/names",
-  DAY = 86_400_000;
+  ADDRESS = "/api/names";
 
 /** "": not told yet. */
 export const sharesNames = (): "" | "yes" | "no" => {
@@ -35,20 +33,12 @@ export function setSharesNames(on: boolean) {
   bump();
 }
 
-const secret = () => {
-  let s = load<string>(SECRET, "");
-  if (!s) {
-    s = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
-    save(SECRET, s);
-  }
-  return s;
-};
 export type Corrected = Omit<Correction, "mark">;
 /** What would go out of these: a line with a prescription or a long number on it doesn't. */
 export const shareable = (all: Corrected[]): Correction[] =>
   all.flatMap(c => {
     const ok = asCorrection({ ...c, mark: "0".repeat(32) });
-    return ok ? [{ ...ok, mark: markFor(secret(), ok) }] : [];
+    return ok ? [{ ...ok, mark: markFor(secretOf(SECRET), ok) }] : [];
   });
 export function shareNames(all: Corrected[]) {
   if (DEMO || sharesNames() !== "yes") return;
@@ -148,28 +138,11 @@ export const othersCall: Meanings = {
   names: (l, store) => meanings?.names(l, store) ?? [],
   word: (short, store) => meanings?.word(short, store) ?? "",
 };
-const take = async (r: Response) => {
-  const rows = ((await r.json()) as { names?: SharedRow[] }).names;
-  if (Array.isArray(rows)) meanings = meaningsOf(rows);
-};
-/** The list from this device's storage, and a new one if that is a day old. */
+const fetchNames = dailyList<{ names?: SharedRow[] }>(ADDRESS, "receipt-names", "list.names.fetched", ({ names }) => {
+  if (Array.isArray(names)) meanings = meaningsOf(names);
+});
 export async function loadNames() {
   if (DEMO) return;
   void sendNames();
-  const store = await globalThis.caches?.open(STORE).catch(() => null),
-    here = await store?.match(ADDRESS).catch(() => undefined);
-  if (here && !meanings) await take(here.clone()).catch(() => {});
-  if (here && Date.now() - load<number>(FETCHED, 0) < DAY) return;
-  try {
-    const tag = here?.headers.get("etag"),
-      r = await fetch(ADDRESS, { credentials: "omit", headers: tag ? { "if-none-match": tag } : {} });
-    if (r.status !== 304) {
-      if (!r.ok) return;
-      await store?.put(ADDRESS, r.clone()).catch(() => {});
-      await take(r);
-    }
-    save(FETCHED, Date.now());
-  } catch {
-    /* no connection: the one from before does */
-  }
+  await fetchNames();
 }

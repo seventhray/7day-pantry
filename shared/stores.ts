@@ -200,26 +200,18 @@ export const KNOWN_STORES: [name: string, site: string, search?: string][] = [
   ["Tesco", "tesco.com"],
   ["Sainsbury's", "sainsburys.co.uk"],
   ["Asda", "asda.com"],
+  ["Marks & Spencer", "marksandspencer.com"],
   ["Loblaws", "loblaws.ca"],
   ["Real Canadian Superstore", "realcanadiansuperstore.ca"],
   ["Sobeys", "sobeys.com"],
 ];
-/** Known stores whose name, or a word in it, starts with what was typed. */
-export function suggestStores(typed: string, max = 6) {
-  const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, ""),
-    q = flat(typed).trim();
-  if (!q) return [];
-  return KNOWN_STORES.filter(
-    ([n]) =>
-      flat(n).startsWith(q) ||
-      flat(n)
-        .split(" ")
-        .some(w => w.startsWith(q)) ||
-      flat(n).replace(/ /g, "").startsWith(q.replace(/ /g, "")),
-  )
-    .sort((a, b) => Number(flat(b[0]).startsWith(q)) - Number(flat(a[0]).startsWith(q)))
-    .slice(0, max);
-}
+/** Only letters and numbers, with no accents, no "the" and no "and": "M&S" and "M and S" are one. */
+export const plainStore = (s: string): string =>
+  s
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/^\s*the\s+|\band\b/g, "")
+    .replace(/[^\p{L}\p{N}]/gu, "");
 
 /**
  * A pasted product link, as a link and a product name. The paste may carry text around the link (share sheets add the

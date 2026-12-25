@@ -11,7 +11,7 @@ const WAIT_MS = 3000;
 
 /**
  * The files a page names itself (its program and style), which it needs to open; with its workers (reading an import, a
- * receipt), which it needs with no signal; and all it may load later (vite.config.ts writes the list).
+ * receipt) and the words of products, which it needs with no signal; and all it may load later (vite.config.ts writes the list).
  */
 function filesOf(html: string) {
   const first = [...new Set([...html.matchAll(/(?:src|href)="(\/(?:assets\/[^"]+|icon[^"]*))"/g)].map(m => m[1]!))],
@@ -20,7 +20,7 @@ function filesOf(html: string) {
       .filter(f => f.startsWith("/assets/"));
   return {
     first,
-    needed: [...new Set([...first, ...all.filter(f => /(?:\.worker-[\w-]+\.js|\.mjs)$/.test(f))])],
+    needed: [...new Set([...first, ...all.filter(f => /(?:\.worker-[\w-]+\.js|\.mjs|\.bin)$/.test(f))])],
     all: new Set([...first, ...all]),
   };
 }

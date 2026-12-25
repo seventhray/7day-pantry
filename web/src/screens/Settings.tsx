@@ -163,7 +163,33 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
           </p>
         </>
       )}
-      {S.readsReceipts() && has("names") && (
+      {S.readsReceipts() && (
+        <>
+          <h3>Share receipt prices</h3>
+          <div className="chipwrap" role="group" aria-label="Share receipt prices">
+            {(
+              [
+                [true, "On"],
+                [false, "Off"],
+              ] as const
+            ).map(([v, label]) => (
+              <button
+                key={label}
+                className={S.sharesPrices() === v ? "chip small on" : "chip small"}
+                aria-pressed={S.sharesPrices() === v}
+                onClick={() => S.setSharesPrices(v)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="muted small-note">
+            Product names and prices from receipts may be used to improve accuracy for all users, and may be published.
+            No personal information is shared.
+          </p>
+        </>
+      )}
+      {S.readsReceipts() && (has("names") || has("numbers")) && (
         <>
           <h3>Suggest product names from receipts</h3>
           <div className="chipwrap" role="group" aria-label="Suggest product names from receipts">

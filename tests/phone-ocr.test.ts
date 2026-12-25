@@ -8,8 +8,10 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
-import puppeteer from "puppeteer-core";
-import { boxesOf, smallestRect, wordsOf, flatWidth, type Point } from "../shared/ocr-steps.ts";
+import puppeteer, { type HTTPRequest } from "puppeteer-core";
+import { boxesOf, smallestRect, wordsOf, flatWidth, largerSide, type Point } from "../shared/ocr-steps.ts";
+import { holds, readRows } from "../shared/receipt-names.ts";
+import { MODEL } from "../shared/reader-files.ts";
 
 let passed = 0,
   failed = 0;
@@ -47,6 +49,31 @@ check(
     Math.abs(slant.h - 10) < 0.5,
   JSON.stringify([level, slant]),
 );
+// Small print is read again, larger, and the reading that holds together better counts
+{
+  const small = (by: number) => ({
+      ...ocr,
+      width: ocr.width * by,
+      height: ocr.height * by,
+      lines: ocr.lines.map((l: any) => ({ ...l, box: l.box.map((v: number) => v * by), high: 33 * by })),
+    }),
+    missed = { ...ocr, lines: ocr.lines.filter((l: any) => !l.text.startsWith("12.98")) },
+    of = (o: any) => holds(readRows(o, { stores: ["Walmart"] }));
+  check(
+    "only small print is read again: as large as it takes, within limits",
+    largerSide(small(1), 1600) === 0 &&
+      largerSide(small(0.5), 1600) === Math.round(450 * (40 / 16.5)) &&
+      largerSide(small(0.2), 1600) === 450 &&
+      largerSide({ ...small(0.5), width: 1500, height: 2000 }, 1600) === 2400 &&
+      largerSide({ ...ocr, lines: [] }, 1600) === 0,
+    JSON.stringify([1, 0.5, 0.2].map(n => largerSide(small(n), 1600))),
+  );
+  check(
+    "a reading whose sums agree is worth more than one with a price missing",
+    of(ocr).adds && !of(missed).adds && of(ocr).worth > of(missed).worth,
+    JSON.stringify([of(ocr), of(missed)]),
+  );
+}
 const map = new Float32Array(100 * 60);
 for (let y = 20; y < 26; y++) for (let x = 10; x < 60; x++) map[y * 100 + x] = 0.9;
 for (let y = 40; y < 46; y++) for (let x = 10; x < 60; x++) map[y * 100 + x] = 0.35;
@@ -83,7 +110,7 @@ check(
 );
 
 const models = process.env.LIST_MODELS ?? fileURLToPath(new URL("../.tools/ocr-models", import.meta.url));
-if (!fs.existsSync(path.join(models, "v6s/chars.json"))) {
+if (!Object.values(MODEL).every(f => fs.existsSync(path.join(models, f)))) {
   console.log(`\nno models in ${models}: the browser part is skipped\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 }
@@ -157,7 +184,12 @@ try {
     blocked: string[] = [],
     got: string[] = [],
     posts: string[] = [],
-    names: { headers: Record<string, string>; body: string }[] = [];
+    names: { headers: Record<string, string>; body: string }[] = [],
+    prices: { headers: Record<string, string>; body: string }[] = [],
+    watch = (r: HTTPRequest) => {
+      if (/api\/prices/.test(r.url()) && r.method() === "POST")
+        prices.push({ headers: r.headers(), body: r.postData() ?? "" });
+    };
   await q.setViewport({ width: 384, height: 795, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   q.on("console", m => {
     if (/receipt:|error/i.test(m.text())) console.log("console:", m.text().slice(0, 400));
@@ -167,12 +199,14 @@ try {
     if (/ocr-models/.test(r.url())) got.push(r.url());
     if (/api\/names/.test(r.url()) && r.method() === "POST")
       names.push({ headers: r.headers(), body: r.postData() ?? "" });
+    watch(r);
     if (/api\/receipt/.test(r.url()) && r.method() === "POST")
       posts.push(
         `${r.headers()["content-type"]} ${/json/.test(r.headers()["content-type"] ?? "") ? r.postData() : ""}`,
       );
   });
-  const text = () => q.evaluate(() => document.body.innerText),
+  let on = q; // the device in hand
+  const text = () => on.evaluate(() => document.body.innerText),
     until = async (g: (s: string) => boolean, ms = 8000) => {
       const end = Date.now() + ms;
       while (Date.now() < end) {
@@ -182,7 +216,7 @@ try {
       return false;
     };
   const press = (l: string, sel = "button") =>
-    q.evaluate(
+    on.evaluate(
       (l, sel) => {
         const b = [...document.querySelectorAll<HTMLElement>(sel)]
           .filter(
@@ -215,12 +249,10 @@ try {
   await sleep(400);
   await press("Done");
   await sleep(300);
-  const scan = async (ms = 20000) => {
+  const scan = async (ms = 20000, file = fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url))) => {
     await press("Scan receipt");
-    await q.waitForSelector("input[aria-label='Receipt photo']");
-    await ((await q.$("input[aria-label='Receipt photo']")) as any).uploadFile(
-      fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
-    );
+    await on.waitForSelector("input[aria-label='Receipt photo']");
+    await ((await on.$("input[aria-label='Receipt photo']")) as any).uploadFile(file);
     if (ms) await until(s => s.includes("7 lines"), ms);
   };
   // The household is encrypted: the phone reads its receipts, and nothing of them is sent unasked (docs/ENCRYPTION.md)
@@ -236,10 +268,10 @@ try {
     };
   const setting = async (group: string, v: string) => {
     await press("More", ".bottombar button");
-    await q.waitForSelector(".menu-item");
+    await on.waitForSelector(".menu-item");
     await press("Settings", ".menu-item");
     await until(s => s.includes("Share corrected receipt names"));
-    await q.evaluate(
+    await on.evaluate(
       (g, v) =>
         (
           [...document.querySelectorAll(`[aria-label='${g}'] button`)].find(b => b.textContent === v) as HTMLElement
@@ -280,7 +312,13 @@ try {
   );
   await drop();
   await q.setOfflineMode(false);
-  await q.evaluate(() => caches.delete("ocr-models"));
+  // A download that was under way when the signal went still goes on; it isn't the one looked at next.
+  for (let n = -1; n !== got.length; await sleep(3000)) n = got.length;
+  await q.evaluate(async () => {
+    await caches.delete("ocr-models");
+    // What the version before had
+    await (await caches.open("ocr-models")).put("/ocr-models/v6s/read.onnx", new Response("old"));
+  });
   await q.setCacheEnabled(false);
   got.length = 0;
   // The first three tries for its program break off, a few seconds apart: it used to give up after two.
@@ -301,9 +339,19 @@ try {
       cut === 3 &&
       got.length === 7 &&
       (await text()).includes("Total $45.83"),
-    (await text()).slice(0, 400),
+    JSON.stringify([cut, got, (await text()).slice(0, 400)]),
   );
   await sleep(500);
+  {
+    const kept = (await q.evaluate(async () =>
+      (await (await caches.open("ocr-models")).keys()).map(r => new URL(r.url).pathname),
+    )) as string[];
+    check(
+      "…and the file it takes the place of is thrown away",
+      !kept.includes("/ocr-models/v6s/read.onnx") && Object.values(MODEL).every(f => kept.includes(`/ocr-models/${f}`)),
+      JSON.stringify(kept),
+    );
+  }
   check(
     "…and nothing of it is sent, not even the words of lines nobody knows",
     photos === 0 && !posts.length && !asked.length,
@@ -324,6 +372,16 @@ try {
   await q.screenshot({
     path: fileURLToPath(new URL("./screens/36-phone-ocr.png", import.meta.url)) as `${string}.png`,
   });
+  const pick = async (line: string, choice: string) => {
+    await q.evaluate(
+      n => (document.querySelector(`.receipt-pick[aria-label^='Item for ${n}']`) as HTMLElement | null)?.click(),
+      line,
+    );
+    await until(s => s.includes("Pick an item"));
+    await press(choice);
+    await until(s => !s.includes("Pick an item"));
+  };
+  await pick("Gv blk beans", "Ignore");
   await press("Confirm receipt");
   await until(s => s.includes("marked bought"));
   await press("Done");
@@ -340,8 +398,43 @@ try {
       (await labels()).includes("Item for Bounty 6 dbl rl: Paper towels"),
     JSON.stringify(posts) + (await text()).slice(0, 500),
   );
+  check(
+    "…and a line that was ignored is ignored from the start",
+    (await labels()).includes("Item for Gv blk beans: Ignore"),
+    await labels(),
+  );
   check("…and that it was confirmed before", (await text()).includes("This receipt was confirmed on"), await labels());
   await q.setOfflineMode(false);
+  await away();
+  // The same photo made small, with a price painted out, so its sums can't agree
+  const little = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "receipt-")), "small.jpg"),
+    drawn = await q.evaluate(
+      async b64 => {
+        const send = Worker.prototype.postMessage as (this: Worker, m: any, ...rest: any[]) => void;
+        Worker.prototype.postMessage = function (m: any, ...rest: any[]) {
+          if (m?.side) ((window as any).asks ??= []).push([m.side, m.turn]);
+          return send.call(this, m, ...rest);
+        };
+        const img = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])),
+          c = Object.assign(document.createElement("canvas"), { width: 450, height: 406 }),
+          g = c.getContext("2d")!;
+        g.drawImage(img, 0, 0, 450, 406);
+        g.fillStyle = "#eee";
+        g.fillRect(248, 145, 70, 20);
+        return c.toDataURL("image/jpeg", 0.8).split(",")[1]!;
+      },
+      fs.readFileSync(new URL("./fixtures/receipt.jpg", import.meta.url), "base64"),
+    );
+  fs.writeFileSync(little, Buffer.from(drawn, "base64"));
+  await scan(0, little);
+  const both = await until(s => /\d+ lines/.test(s) && /Read on this device/.test(s), 40000),
+    asks = await q.evaluate(() => (window as any).asks);
+  check(
+    "small print whose sums don't agree is read again on the device, larger, and sent nowhere",
+    both && asks?.length === 2 && asks[0][0] === 1600 && asks[1][0] > 450 && asks[1][1] === 0 && !posts.length,
+    JSON.stringify([both, asks, posts]),
+  );
+  fs.rmSync(path.dirname(little), { recursive: true });
   await away();
   // A phone too slow for it
   await q.evaluate(() => localStorage.setItem("list.reader", JSON.stringify({ at: Date.now(), n: 2 })));
@@ -432,9 +525,24 @@ try {
     JSON.stringify(names),
   );
   await press("Done");
+  const waits = () =>
+    on.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("list.prices.waiting") ?? "[]") as {
+          at: number;
+          line: Record<string, unknown>;
+        }[],
+    );
+  check(
+    "prices aren't shared unless somebody turns it on: two receipts confirmed, and none waits or went",
+    !(await waits()).length && !prices.length && !(await on.evaluate(() => localStorage.getItem("list.prices"))),
+    JSON.stringify([await waits(), prices]),
+  );
   // Another household, on another device
   const other = await browser.createBrowserContext(),
     o = await other.newPage();
+  await o.setViewport({ width: 384, height: 795, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  o.on("request", r => watch(r));
   await o.goto(APP);
   await o.waitForFunction(() => document.body.innerText.includes("New household"));
   const theirs = async () =>
@@ -449,6 +557,75 @@ try {
     await sleep(100);
   }
   check("another household's device has the name, and not whose it is", /"Brown eggs",1\]/.test(list), list);
+  // Its prices, once it has turned that on (shared/shared-prices.ts)
+  on = o;
+  await o.type("input[autocomplete=given-name]", "Bob");
+  await canStart(o);
+  await press("Start a new household");
+  await later(o);
+  await until(s => s.includes("Groceries"));
+  await press("Add a store");
+  await sleep(300);
+  await o.type("input[aria-label='Store name']", "Walmart");
+  await press("Add");
+  await sleep(400);
+  await press("Done");
+  await sleep(300);
+  await setting("Share receipt prices", "On");
+  await scan(60000);
+  await until(s => /Read on this device/.test(s), 40000);
+  await press("Confirm receipt");
+  await until(s => s.includes("marked bought"));
+  await press("Done");
+  const queue = await waits(),
+    hours = queue.map(w => (w.at - Date.now()) / 3600_000);
+  check(
+    "turned on, a confirmed receipt's lines wait for a time of their own within two days",
+    queue.length >= 4 &&
+      hours.every(h => h > -0.1 && h < 48) &&
+      Math.max(...hours) - Math.min(...hours) > 1 &&
+      !prices.length,
+    JSON.stringify([hours, prices]),
+  );
+  await o.evaluate(() => {
+    const all = JSON.parse(localStorage.getItem("list.prices.waiting")!) as { at: number }[];
+    localStorage.setItem("list.prices.waiting", JSON.stringify(all.map((w, i) => (i ? { ...w, at: i } : w))));
+    dispatchEvent(new Event("online"));
+  });
+  for (let i = 0; i < 80 && prices.length < queue.length - 1; i++) await sleep(100);
+  await sleep(500);
+  const sent = prices.map(p => JSON.parse(p.body) as { price: Record<string, unknown> });
+  check(
+    "each goes out by itself when its time has come: what it says, what it is and cost, chain and month, a mark, and no sign-in or cookie",
+    prices.length === queue.length - 1 &&
+      sent.every(
+        s =>
+          Object.keys(s).join() === "price" &&
+          Object.keys(s.price).sort().join() === "cents,code,currency,mark,month,name,per,store,text" &&
+          s.price["store"] === "Walmart" &&
+          /^\d{4}-\d\d$/.test(String(s.price["month"])),
+      ) &&
+      new Set(sent.map(s => s.price["mark"])).size === sent.length &&
+      !prices.some(p => p.headers["referer"] || /authorization|cookie/.test(Object.keys(p.headers).join())),
+    JSON.stringify(prices),
+  );
+  check("the one whose time hasn't come stays", (await waits()).length === 1, JSON.stringify(await waits()));
+  let paid = "";
+  for (let i = 0; i < 60 && !paid.includes("USD"); i++) {
+    paid = await (await fetch(`${APP}/api/prices`)).text();
+    await sleep(100);
+  }
+  check(
+    "the server has them for everyone, with no mark and no day",
+    paid.includes('"Walmart"') && !/[0-9a-f]{32}/.test(paid) && !/\d{4}-\d\d/.test(paid),
+    paid,
+  );
+  await setting("Share receipt prices", "Off");
+  check("turned off, what still waits is dropped", !(await waits()).length, JSON.stringify(await waits()));
+  await o.screenshot({
+    path: fileURLToPath(new URL("./screens/36d-shared-prices.png", import.meta.url)) as `${string}.png`,
+  });
+  on = q;
   await other.close();
   await setting("Share corrected receipt names", "Off");
   names.length = 0;

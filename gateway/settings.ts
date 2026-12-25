@@ -57,6 +57,11 @@ export const SEARXNG = said("LIST_SEARXNG", beside.includes("search") ? "http://
 export const FOR_READER = ["LIST_LLM", "LIST_LLM_MODEL", "LIST_OCR", "LIST_BESIDE", "LIST_IMPORT_BASE"];
 /** The models a device reads receipts with (scripts/receipt-models.ts). Their names change when they do. */
 export const MODELS = file("LIST_MODELS", ".tools/ocr-models");
+/** Product numbers from public libraries, in packs (scripts/product-numbers.ts). */
+export const PRODUCTS = file("LIST_PRODUCTS", ".tools/products");
+/** Where numbers are looked up that those don't have (numbers.ts): "1" for UPCitemdb, or a stand-in's address, for tests. */
+const upc = said("LIST_UPCITEMDB");
+export const UPCITEMDB = upc === "1" ? "https://api.upcitemdb.com/prod/trial/lookup" : upc;
 
 /** New connections from one address a minute, and pictures from one person an hour. */
 export const LIMIT = Number(said("LIST_LIMIT", "60")),

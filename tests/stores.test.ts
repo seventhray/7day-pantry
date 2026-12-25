@@ -11,6 +11,9 @@ import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { addFiveFor } from "./five-stores.ts";
 import { audit } from "./audit.ts";
+import { keysOf, LIBRARIES, packOf, WORDS_FILE } from "../shared/product-numbers.ts";
+import { listOf } from "../shared/product-match.ts";
+import { deflateSync } from "fflate";
 import puppeteer, { type Page } from "puppeteer-core";
 
 const APP = "http://127.0.0.1:4293";
@@ -121,7 +124,7 @@ const llm = http.createServer(async (req, res) => {
     // The text model, asked about the lines no device could name
     const lines = [...String(messages[1].content).matchAll(/^\d+\. (.*)$/gm)].map(m => m[1]!);
     linesAsked.push(...lines);
-    const said = lines.map(l => (/SDNLY/.test(l) ? "Pasta salad" : /OSCAR/.test(l) ? "Lunch meat" : ""));
+    const said = lines.map(l => (/SDNLY/.test(l) ? "Suddenly salad" : /ZWQK/.test(l) ? "Lunch meat" : ""));
     res.setHeader("content-type", "application/json");
     return void res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(said) } }] }));
   }
@@ -166,8 +169,31 @@ const llm = http.createServer(async (req, res) => {
 await new Promise<void>(r => llm.listen(8899, "127.0.0.1", () => r()));
 // This server has no reader for devices, so the app asks before each photo goes to it (phone-ocr.test.ts has one).
 const models = fs.mkdtempSync(path.join(os.tmpdir(), "list-models-")),
+  products = fs.mkdtempSync(path.join(os.tmpdir(), "list-products-")),
   kept = fs.mkdtempSync(path.join(os.tmpdir(), "list-kept-"));
-process.on("exit", () => [models, kept].forEach(d => fs.rmSync(d, { recursive: true, force: true })));
+process.on("exit", () => [models, kept, products].forEach(d => fs.rmSync(d, { recursive: true, force: true })));
+// One product in a library, by its number
+fs.mkdirSync(path.join(products, "usda"));
+fs.writeFileSync(
+  path.join(products, "usda", `${packOf("7874222682")}.json`),
+  JSON.stringify([["7874222682", "Lemon lime soda", "Twist Up"]]),
+);
+// And the words of a few, which are on the device after the first receipt
+fs.mkdirSync(path.join(products, "all"));
+fs.writeFileSync(
+  path.join(products, WORDS_FILE),
+  deflateSync(
+    listOf(
+      [
+        "Traditional Medicinals Roasted Dandelion Root Tea",
+        "Buddha Dandelion Root Tea",
+        "Black Tea",
+        "Whole Milk",
+        "Paper Towels",
+      ].flatMap(n => Array.from({ length: 20 }, (_, i) => `${n} ${"abcdefghijklmnopqrstuvwxyz".slice(i, i + 4)}`)),
+    ),
+  ),
+);
 const startGateway = () =>
   spawn("node", ["gateway/main.ts"], {
     env: {
@@ -175,6 +201,7 @@ const startGateway = () =>
       LIST_CACHE: `${process.env.TMPDIR ?? "/tmp"}/list-stores-${process.pid}.json`,
       LIST_ERRORS: path.join(kept, "errors.json"),
       LIST_MODELS: models,
+      LIST_PRODUCTS: products,
       LIST_LLM: "http://127.0.0.1:8899/v1/chat/completions",
       LIST_OCR: "http://127.0.0.1:8892/ocr",
       LIST_PORT: "4293",
@@ -1198,22 +1225,28 @@ try {
   paper = [
     ["WALMART"],
     ["BC SDNLY SL", "1.92 N"],
-    ["OSCAR MAYER", "4.10 N"],
+    ["ZWQK VRX", "4.10 N"],
     ["BANANAS", "1.10 N"],
-    ["SUBTOTAL", "7.12"],
-    ["TOTAL", "7.12"],
+    ["TEA DAND RT", "2.00 N"],
+    ["SC TWIST UP 007874222682", "0.88 N"],
+    ["SUBTOTAL", "10.00"],
+    ["TOTAL", "10.00"],
     ["12/20/26"],
   ];
-  const reads: { headers: Record<string, string>; body: string }[] = [];
+  const reads: { headers: Record<string, string>; body: string }[] = [],
+    packs: { url: string; headers: Record<string, string> }[] = [],
+    lists: { method: string; headers: Record<string, string> }[] = [];
   ann.on("request", r => {
+    if (r.url().endsWith(WORDS_FILE)) lists.push({ method: r.method(), headers: r.headers() });
+    else if (r.url().includes("/api/products/")) packs.push({ url: r.url(), headers: r.headers() });
     if (r.url().endsWith("/api/names/read")) reads.push({ headers: r.headers(), body: r.postData() ?? "" });
   });
   await scan();
   check(
-    "lines nothing on the device can name are named by the server's model, without a question",
+    "a line nothing on the device can name is named by the server's model, without a question; a guess of its isn't taken",
     await waitFor(
       async () =>
-        (await val("Name of Bc sdnly sl")) === "Pasta salad" && (await val("Name of Oscar mayer")) === "Lunch meat",
+        (await val("Name of Bc sdnly sl")) === "Suddenly salad" && (await val("Name of Zwqk vrx")) === "Zwqk vrx",
     ),
     JSON.stringify([await val("Name of Bc sdnly sl"), linesAsked, reads]),
   );
@@ -1221,9 +1254,30 @@ try {
     "…with the printed text of those two, no sign-in, no price and no line it knew",
     reads.length === 1 &&
       !/authorization|cookie/.test(Object.keys(reads[0]!.headers).join()) &&
-      !/BANANAS|1\.92|7\.12/.test(reads[0]!.body) &&
-      linesAsked.join() === "BC SDNLY SL,OSCAR MAYER",
+      !/BANANAS|TWIST|DAND|1\.92|10\.00/.test(reads[0]!.body) &&
+      linesAsked.join() === "BC SDNLY SL,ZWQK VRX",
     JSON.stringify([reads, linesAsked]),
+  );
+  check(
+    "a line that isn't in plain words is named by its number, from a pack of many: the number itself isn't sent",
+    (await val("Name of Sc twist up")) === "Twist Up lemon lime soda" &&
+      packs
+        .map(p => new URL(p.url).pathname)
+        .sort()
+        .join() ===
+        LIBRARIES.flatMap(l => keysOf("007874222682").map(k => `/api/products/${l}/${packOf(k)}.json`))
+          .sort()
+          .join() &&
+      !/authorization|cookie/.test(packs.flatMap(p => Object.keys(p.headers)).join()),
+    JSON.stringify([await val("Name of Sc twist up"), packs.map(p => p.url), (await text(ann)).slice(-500)]),
+  );
+  check(
+    "a line that only the products explain is read on the device, by a list that it gets once and asks for with nothing",
+    (await val("Name of Tea dand rt")) === "Tea dandelion root" &&
+      lists.length <= 1 &&
+      lists.every(l => l.method === "GET" && !/authorization|cookie/.test(Object.keys(l.headers).join())) &&
+      (await ann.evaluate(async f => !!(await caches.match(f)), `/api/products/${WORDS_FILE}`)),
+    JSON.stringify([await val("Name of Tea dand rt"), lists]),
   );
   await click(ann, "Cancel");
   await sleep(300);
@@ -1231,7 +1285,7 @@ try {
   await scan();
   check(
     "the next time the server has the names without its model",
-    (await waitFor(async () => (await val("Name of Bc sdnly sl")) === "Pasta salad")) &&
+    (await waitFor(async () => (await val("Name of Bc sdnly sl")) === "Suddenly salad")) &&
       reads.length === 2 &&
       !linesAsked.length,
     JSON.stringify([reads.length, linesAsked]),
@@ -1242,11 +1296,12 @@ try {
   await ann.evaluate(() => localStorage.removeItem("list.mayName"));
   await ann.reload();
   await until(ann, s => s.includes("Groceries"));
+  packs.length = 0;
   await scan();
   check(
-    "a device that had it off before this version stays off: the printed words stay, and nothing is sent",
+    "a device that had it off before this version stays off: the printed words stay, and nothing is sent or looked up",
     (await waitFor(async () => (await val("Name of Bc sdnly sl")) === "Bc sdnly sl")) &&
-      (await sleep(1000), reads.length === 2) &&
+      (await sleep(1000), reads.length === 2 && !packs.length) &&
       (await ann.evaluate(() => localStorage.getItem("list.mayName"))) === "false",
     JSON.stringify([await val("Name of Bc sdnly sl"), reads.length]),
   );
@@ -1271,11 +1326,17 @@ try {
     ["CHEESE SHREDS", "2.10 N"],
     ["SHARP SLICES", "2.20 N"],
     ["BULK SHREDS", "5.30 N"],
-    ["SUBTOTAL", "9.60"],
-    ["TOTAL", "9.60"],
+    ["VENDOR COUPON", "1.00-"],
+    ["SUBTOTAL", "8.60"],
+    ["TOTAL", "8.60"],
     ["12/22/26"],
   ];
   await scan();
+  check(
+    "a coupon for no line in particular is taken off the whole",
+    await until(ann, s => /Total \$8\.60/.test(s) && s.includes("Items $9.60 - discounts $1.00")),
+    (await text(ann)).slice(-400),
+  );
   await until(ann, s => s.includes("BULK SHREDS"));
   const n1 = (await lineNames())[0]!.slice(9),
     n2 = (await lineNames())[1]!.slice(9),
@@ -1473,13 +1534,13 @@ try {
     ["JUMBO GIFT WRAP", "4.10 N"],
     ["PLAIN GIFT WRAP", "2.20 N"],
     ["RIBBON", "1.30 N"],
-    ["CHZ CRACKERS", "3.40 N"],
+    ["QVZ CRACKERS", "3.40 N"],
     ["SUBTOTAL", "11.00"],
     ["TOTAL", "11.00"],
     ["12/22/26"],
   ];
   await scan();
-  await until(ann, s => s.includes("CHZ CRACKERS"));
+  await until(ann, s => s.includes("QVZ CRACKERS"));
   const pickerText = async (label: string) => {
     await ann.evaluate(l => (document.querySelector(`[aria-label^="Item for ${l}:"]`) as HTMLElement).click(), label);
     await sleep(250);
@@ -1492,6 +1553,12 @@ try {
     "a name that was only suggested is not offered to other lines",
     !/New on this receipt/i.test(await pickerText("Ribbon")) && !(await text(ann)).includes("Same for"),
   );
+  check(
+    "what isn't bought again and again starts as ignored, and a tap makes it a product",
+    (await itemOf("Jumbo gift wrap")) === "Ignore" && (await itemOf("Qvz crackers")) === "New product",
+    String(await itemOf("Jumbo gift wrap")),
+  );
+  await pickItem("Jumbo gift wrap", "New product");
   await put("Name of Jumbo gift wrap", "Wrapping paper");
   check(
     "one written by hand is, and the lines like it can follow at a tap",
@@ -1515,12 +1582,12 @@ try {
   await pickItem("Ribbon", "New product");
   check(
     "a product picked as new counts as meant too",
-    /New on this receipt[\s\S]*Gift paper[\s\S]*Ribbon/i.test(await pickerText("Chz crackers")),
+    /New on this receipt[\s\S]*Gift paper[\s\S]*Ribbon/i.test(await pickerText("Qvz crackers")),
   );
-  await pickItem("Chz crackers", "Pepper jack");
+  await pickItem("Qvz crackers", "Pepper jack");
   check(
     "a line put under an item can lend it its name",
-    (await text(ann)).includes("Chz crackers always means Pepper jack"),
+    (await text(ann)).includes("Qvz crackers always means Pepper jack"),
     (await text(ann)).slice(-500),
   );
   await ann.evaluate(() => (document.querySelector(".receipt-also input") as HTMLElement).click());
@@ -1534,16 +1601,16 @@ try {
     (await text(bob)).slice(-600),
   );
   await click(bob, "All stores");
-  await bob.type("input[aria-label='Add an item']", "CHZ crackers");
+  await bob.type("input[aria-label='Add an item']", "QVZ crackers");
   await bob.keyboard.press("Enter");
   check(
     "…and from then on that name is the item, typed too",
-    await until(ann, s => /Pepper jack\s+CHZ crackers/.test(s.split("Recently")[0])),
+    await until(ann, s => /Pepper jack\s+QVZ crackers/.test(s.split("Recently")[0])),
     (await text(ann)).slice(0, 700),
   );
   await edit(bob, "Pepper jack");
   await until(bob, s => s.includes("Also called"));
-  check("the item's page lists its other names", (await text(bob)).includes("Chz crackers"));
+  check("the item's page lists its other names", (await text(bob)).includes("Qvz crackers"));
   await bob.click("button[aria-label='Add alternate name']");
   await bob.type("input[aria-label='Alternate name']", "Gift paper");
   await bob.keyboard.press("Enter");
@@ -1557,16 +1624,16 @@ try {
     ).click(),
   );
   await sleep(200);
-  await bob.evaluate(() => (document.querySelector("button[aria-label='Remove Chz crackers']") as HTMLElement).click());
+  await bob.evaluate(() => (document.querySelector("button[aria-label='Remove Qvz crackers']") as HTMLElement).click());
   await sleep(300);
-  check("…and a name can be taken back", !(await bob.$("button[aria-label='Remove Chz crackers']")));
+  check("…and a name can be taken back", !(await bob.$("button[aria-label='Remove Qvz crackers']")));
   await click(bob, "Done");
   await sleep(300);
-  await bob.type("input[aria-label='Add an item']", "chz crackers");
+  await bob.type("input[aria-label='Add an item']", "qvz crackers");
   await bob.keyboard.press("Enter");
   check(
     "…to be an item of its own again",
-    await until(ann, s => /chz crackers/i.test(s.split("Recently")[0].replace(/Pepper jack\s+CHZ crackers/, ""))),
+    await until(ann, s => /qvz crackers/i.test(s.split("Recently")[0].replace(/Pepper jack\s+QVZ crackers/, ""))),
     (await text(ann)).slice(0, 700),
   );
   await edit(bob, "Bananas");

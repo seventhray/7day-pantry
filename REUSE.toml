@@ -38,6 +38,20 @@ precedence = "override"
 SPDX-FileCopyrightText = "Massachusetts Institute of Technology"
 SPDX-License-Identifier = "MIT"
 
+# The words of real products, from the USDA's FoodData Central, which is in the public domain (scripts/product-library.ts).
+[[annotations]]
+path = "web/src/library/en.bin"
+precedence = "override"
+SPDX-FileCopyrightText = "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The chains of the English-speaking world, from the Name Suggestion Index (scripts/stores.ts), and its license.
+[[annotations]]
+path = ["shared/store-list.ts", "web/licenses/bsd-3-nsi.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 name-suggestion-index contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
 # Ours, with other people's copyright lines in the text.
 [[annotations]]
 path = ["web/licenses/page.ts", "tests/products.test.ts"]

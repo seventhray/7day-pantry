@@ -7,12 +7,14 @@ import {
   goodSearch,
   kindOfSite,
   learnSearch,
+  plainStore,
   productPage,
   readsPrice,
   searchLink,
   siteOf,
-  suggestStores,
 } from "../shared/stores.ts";
+import { STORE_LIST } from "../shared/store-list.ts";
+import { chainOf, chainOfSite, nearChain, suggestStores } from "../shared/known-stores.ts";
 
 let passed = 0,
   failed = 0;
@@ -115,6 +117,42 @@ is(
     suggestStores("zzz").length,
   ],
   ["Whole Foods", "H-E-B", "Trader Joe's", 0, 0],
+);
+is(
+  "…those where the household is first, each with its website there",
+  [suggestStores("aldi", "GBP")[0], suggestStores("target", "AUD")[0], suggestStores("wool", "NZD")[0]],
+  [
+    ["Aldi", "aldi.co.uk"],
+    ["Target", "target.com.au"],
+    ["Woolworths", "woolworths.co.nz"],
+  ],
+);
+is(
+  "every chain has a name, a country and good websites, and is there once",
+  STORE_LIST.filter(
+    ([name, where]) => !name.trim() || !/^(?:(?:us|ca|gb|ie|au|nz|za)(?::[a-z0-9.-]+\.[a-z]+)?(?: |$))+$/.test(where),
+  )
+    .map(x => x[0])
+    .concat(STORE_LIST.length === new Set(STORE_LIST.map(x => plainStore(x[0]))).size ? [] : ["twice"]),
+  [],
+);
+is(
+  "a chain by its name, however it is printed",
+  [
+    "WALMART SUPERCENTER",
+    "M&S",
+    "TESCO EXPRESS",
+    "THE HOME DEPOT",
+    "Paul's Corner Shop",
+    "Main Street Deli",
+    "Target",
+  ].map(chainOf),
+  ["Walmart", "Marks & Spencer", "Tesco", "Home Depot", "", "", "Target"],
+);
+is(
+  "…or by its website, or a letter or two off, when only one is that near",
+  [chainOfSite(["visit www.tesco.com/feedback"]), nearChain(["OSTCO"]), nearChain(["MILK"]), nearChain(["GROCERY"])],
+  ["Tesco", "Costco", "", ""],
 );
 is(
   "every known store has a proper website and search page",

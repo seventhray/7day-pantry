@@ -1,13 +1,14 @@
 // A receipt's photo read on the phone itself (as much on the device as possible): in every encrypted
 // household. The photo leaves the phone only when this can't read it, and only after a yes.
-import { readRows } from "../../shared/receipt-names.ts";
-import type { Ask, Read, Told, Why } from "../../shared/ocr-steps.ts";
-import { READER, readerFiles } from "../../shared/reader-files.ts";
+import { holds, readRows } from "../../shared/receipt-names.ts";
+import { largerSide, type Ask, type Read, type Told, type Why } from "../../shared/ocr-steps.ts";
+import { MODEL, readerFiles } from "../../shared/reader-files.ts";
 import { bring } from "./bring.ts";
 import { report } from "./crash.ts";
 
-const BASE = `/ocr-models/${READER}`,
-  FILES = readerFiles(__ORT_VERSION__).map(f => `/ocr-models/${f}`),
+const at = (f: string) => `/ocr-models/${f}`,
+  MODELS = { find: at(MODEL.find), read: at(MODEL.read), chars: at(MODEL.chars) },
+  FILES = readerFiles(__ORT_VERSION__).map(at),
   STORE = "ocr-models";
 /** Longest side the first model gets; how long reading may take; how long its memory is kept for another receipt. */
 const SIDE = 1600,
@@ -53,6 +54,18 @@ const reader = bring(FILES, {
   },
 });
 
+/** Files of a reader before this one. */
+let tidied = false;
+async function tidy() {
+  if (tidied) return;
+  tidied = true;
+  const store = await caches.open(STORE);
+  for (const r of await store.keys()) {
+    const { pathname } = new URL(r.url);
+    if (pathname.startsWith("/ocr-models/") && !FILES.includes(pathname)) await store.delete(r);
+  }
+}
+
 let worker: Worker | null = null,
   idle: ReturnType<typeof setTimeout> | undefined,
   line: Promise<unknown> = Promise.resolve();
@@ -73,6 +86,7 @@ export function readOnPhone(
       if (!globalThis.caches || !globalThis.Worker || !globalThis.OffscreenCanvas) return "failed";
       const brought = await reader();
       if (brought !== "here") return brought;
+      void tidy().catch(() => {});
       if (signal.aborted) return "failed";
       clearTimeout(idle);
       const w = (worker ??= new Worker(new URL("./ocr.worker.ts", import.meta.url), { type: "module" })),
@@ -83,27 +97,30 @@ export function readOnPhone(
         if (document.visibilityState === "hidden") away = true;
       };
       document.addEventListener("visibilitychange", seen);
-      let timer: ReturnType<typeof setTimeout>,
-        abort = () => {};
-      const got = await new Promise<Told | "late" | "stopped">(done => {
-        timer = setTimeout(() => done("late"), ALL_MS);
-        abort = () => done("stopped");
-        signal.addEventListener("abort", abort);
-        let reading = false;
-        w.onerror = e => done({ error: e.message || "the reader did not start" });
-        w.onmessage = (e: MessageEvent<Told>) => {
-          if (!("step" in e.data)) return done(e.data);
-          if (e.data.step === "reading" && !reading) {
-            reading = true;
-            clearTimeout(timer);
-            timer = setTimeout(() => done("late"), READ_MS);
-          }
-        };
-        w.postMessage({ photo, models: BASE, side: SIDE } satisfies Ask);
-      });
-      clearTimeout(timer!);
-      signal.removeEventListener("abort", abort);
-      document.removeEventListener("visibilitychange", seen);
+      const ask = async (side: number, turn?: number) => {
+        let timer: ReturnType<typeof setTimeout>,
+          abort = () => {};
+        const told = await new Promise<Told | "late" | "stopped">(done => {
+          timer = setTimeout(() => done("late"), ALL_MS);
+          abort = () => done("stopped");
+          signal.addEventListener("abort", abort);
+          let reading = false;
+          w.onerror = e => done({ error: e.message || "the reader did not start" });
+          w.onmessage = (e: MessageEvent<Told>) => {
+            if (!("step" in e.data)) return done(e.data);
+            if (e.data.step === "reading" && !reading) {
+              reading = true;
+              clearTimeout(timer);
+              timer = setTimeout(() => done("late"), READ_MS);
+            }
+          };
+          w.postMessage({ photo, models: MODELS, side, ...(turn === undefined ? {} : { turn }) } satisfies Ask);
+        });
+        clearTimeout(timer!);
+        signal.removeEventListener("abort", abort);
+        return told;
+      };
+      const got = await ask(SIDE).finally(() => document.removeEventListener("visibilitychange", seen));
       if (got === "stopped") {
         stop();
         return "failed";
@@ -120,9 +137,25 @@ export function readOnPhone(
         report("error", new Error(`receipt reader: ${"error" in got ? got.error : "no answer"}`));
         return "failed";
       }
-      idle = setTimeout(stop, IDLE_MS);
       rest(false);
-      const { raw, currency } = readRows(got.ocr, o);
+      let rows = readRows(got.ocr, o);
+      // Small print whose sums don't agree is read once more, larger. The better of the two counts, and when the second
+      // doesn't come there is the first.
+      const larger = largerSide(got.ocr, SIDE),
+        first = larger ? holds(rows) : null;
+      if (first && !first.adds) {
+        const more = await ask(larger, got.turn);
+        if (more === "stopped") {
+          stop();
+          return "failed";
+        }
+        if (typeof more === "object" && "ocr" in more) {
+          const next = readRows(more.ocr, o);
+          if (holds(next).worth > first.worth) rows = next;
+        } else stop();
+      }
+      idle = setTimeout(stop, IDLE_MS);
+      const { raw, currency } = rows;
       return raw.lines.length ? { raw, currency, ms: Math.round(performance.now() - t0) } : "nothing";
     })
     .catch((): Why => "failed");

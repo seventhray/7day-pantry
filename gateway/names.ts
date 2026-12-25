@@ -1,13 +1,12 @@
 // The shared list of receipt names (shared/shared-names.ts): taking corrections in, and handing the list out. No sign-in is
 // asked, so that the server can't tell whose a correction is. So little is taken, few from one address, and one address
 // counts once a line in an hour. Kept in a file beside the error reports; scripts/names.ts shows it and takes names out.
-import crypto from "node:crypto";
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { add, asCorrection, forget, handedOut, lineKey, type Line } from "../shared/shared-names.ts";
 import { ERRORS_FILE } from "./errors.ts";
-import { dropOldest, json, readBody, visitor, WINDOW_MS } from "./http.ts";
+import { dropOldest, json, listOut, quota, readBody, visitor, WINDOW_MS } from "./http.ts";
 
 export const NAMES_FILE = path.join(path.dirname(ERRORS_FILE), "names.json");
 type Kept = { lines: Line[]; /** Names taken out, in lower case: not taken in again. */ never: string[] };
@@ -37,34 +36,8 @@ let day = "",
   today = 0;
 /** What came from an address in the last hour, only here in memory. */
 const came = new Map<string, { at: number; line: string }[]>();
-let answer: { of: string; text: string; tag: string } | null = null;
-const changedAt = () => {
-  try {
-    const s = fs.statSync(NAMES_FILE);
-    return `${s.mtimeMs}|${s.size}`;
-  } catch {
-    return "";
-  }
-};
-
-/** Lines from one address for the language model (names-model.ts): so many an hour, and so many a day in all. */
-const asked = new Map<string, { at: number; n: number }[]>();
-let askedDay = "",
-  askedToday = 0;
-export function mayAsk(req: IncomingMessage, n: number): boolean {
-  const who = visitor(req) ?? "",
-    now = Date.now(),
-    date = new Date(now).toISOString().slice(0, 10),
-    before = (asked.get(who) ?? []).filter(a => now - a.at < HOUR);
-  if (date !== askedDay) {
-    askedDay = date;
-    askedToday = 0;
-  }
-  if (before.reduce((sum, a) => sum + a.n, 0) + n > EACH || askedToday + n > A_DAY) return false;
-  askedToday += n;
-  asked.set(who, [...before, { at: now, n }]);
-  return true;
-}
+/** Lines from one address for the language model (names-model.ts). */
+export const mayAsk = quota(EACH, A_DAY);
 
 export async function namesIn(req: IncomingMessage, res: ServerResponse) {
   const who = visitor(req) ?? "",
@@ -106,20 +79,7 @@ export async function namesIn(req: IncomingMessage, res: ServerResponse) {
   res.end();
 }
 
-export function namesOut(req: IncomingMessage, res: ServerResponse) {
-  const of = changedAt();
-  if (answer?.of !== of) {
-    const text = JSON.stringify({ names: handedOut(readNames().lines) });
-    answer = { of, text, tag: `"${crypto.createHash("sha256").update(text).digest("hex").slice(0, 16)}"` };
-  }
-  const head = { etag: answer.tag, "cache-control": "no-cache" };
-  if (req.headers["if-none-match"] === answer.tag) {
-    res.writeHead(304, head);
-    return res.end();
-  }
-  res.writeHead(200, { ...head, "content-type": "application/json" });
-  res.end(answer.text);
-}
+export const namesOut = listOut(NAMES_FILE, () => ({ names: handedOut(readNames().lines) }));
 
 /** Once a day too, as the privacy page says when a name goes, whether or not another comes in. */
 setInterval(
@@ -135,5 +95,4 @@ setInterval(
 setInterval(() => {
   const now = Date.now();
   for (const [who, all] of came) if (!all.some(c => now - c.at < HOUR)) came.delete(who);
-  for (const [who, all] of asked) if (!all.some(a => now - a.at < HOUR)) asked.delete(who);
 }, WINDOW_MS).unref();

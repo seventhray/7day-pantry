@@ -8,6 +8,7 @@
  * as printed, since a wrong name is worse than an odd one.
  */
 import { abbreviates } from "./item-words.ts";
+import { oneOf } from "./product-words.ts";
 
 /** Grocery words, the common ones first in each line. */
 const WORDS = `
@@ -17,7 +18,7 @@ romano asiago shredded sliced grated string cubes crumbles yogurt greek vanilla 
 cherry peach mango banana pineapple coconut lemon lime orange apple grape egg eggs large medium jumbo brown white dozen
 chicken breast thigh thighs drumsticks wings tenders tenderloin tenderloins cutlets whole rotisserie boneless skinless
 turkey ground lean beef steak ribeye sirloin chuck roast stew meat brisket ribs pork chops loin shoulder bacon ham
-sausage smoked links patties hot dogs bratwurst salami pepperoni pastrami bologna deli lamb veal fish salmon fillet
+sausage smoked links patties hot dogs bratwurst salami pepperoni pastrami bologna deli lamb veal fish salmon basa fillet
 fillets tilapia cod tuna shrimp crab catfish lobster scallops cooked raw frozen fresh
 lettuce romaine iceberg artisan spinach arugula kale cabbage broccoli cauliflower carrots carrot baby celery cucumber
 cucumbers onion onions red yellow green sweet vidalia garlic ginger potato potatoes russet gold tomato tomatoes roma
@@ -51,19 +52,25 @@ dog food litter treats kibble
 organic natural original classic unsweetened sweetened unsalted salted lightly low sodium gluten dairy sugar zero diet
 crunchy creamy crispy chewy soft thick thin extra virgin seasoned grilled fried baked steamed spicy mild buffalo
 barbecue garden harvest style homestyle traditional premium pillows chunks chunk packets pieces slices wedges strips
-peeled washed shell pastured grass fed cage cable remote universal charger`
+peeled washed bunched wholemeal shell pastured grass fed cage cable remote universal charger`
   .trim()
   .split(/\s+/);
 
 /** Those that follow no rule, or fit more than one word. */
 const SHORT: Record<string, string> = {
   AVO: "avocado",
+  AVOS: "avocados",
+  BATTER: "batter",
+  BATTERED: "battered",
   BBQ: "bbq",
   BF: "beef",
   BLU: "blueberry",
-  BLUE: "blueberry",
   BLUBERRY: "blueberries",
+  BLUE: "blueberry",
+  BLUES: "blueberries",
+  BNL: "boneless",
   BNLS: "boneless",
+  BNSPROUTS: "beansprouts",
   BRD: "bread",
   BRST: "breast",
   BST: "breast",
@@ -75,20 +82,26 @@ const SHORT: Record<string, string> = {
   CHIX: "chicken",
   CHK: "chicken",
   CHKN: "chicken",
+  CHNK: "chunk",
   CHOC: "chocolate",
   CHP: "chips",
   CHPS: "chips",
-  CHNK: "chunk",
   CHS: "cheese",
+  CHZ: "cheese",
   CINN: "cinnamon",
   CKN: "chicken",
+  CLEMENT: "clementines",
+  CLX: "clorox",
   CNJ: "cajun",
+  CNR: "corner",
   CRKRS: "crackers",
   CRM: "cream",
   CRSP: "crisp",
   DF: "dairy free",
-  DRSNG: "dressing",
   DRSG: "dressing",
+  DRSNG: "dressing",
+  DZ: "dozen",
+  ENER: "energy",
   EVOO: "olive oil",
   FF: "fat free",
   FR: "french",
@@ -103,8 +116,12 @@ const SHORT: Record<string, string> = {
   HLF: "half",
   HNY: "honey",
   HZLNUT: "hazelnut",
+  IMPT: "imported",
   JCE: "juice",
+  JR: "junior",
+  JT: "joint",
   JUC: "juice",
+  KLX: "kleenex",
   LF: "low fat",
   LN: "lean",
   LRG: "large",
@@ -129,15 +146,21 @@ const SHORT: Record<string, string> = {
   PCKT: "packets",
   PEP: "pepper",
   PEPPERON: "pepperoni",
+  PKT: "packet",
   PNT: "peanut",
+  POPP: "poppadoms",
   POT: "potato",
   POTAT: "potato",
   PPR: "pepper",
   PRK: "pork",
   PROT: "protein",
+  PTN: "portion",
   PWDR: "powder",
+  QTRS: "quarters",
+  RASPS: "raspberries",
   RF: "reduced fat",
   RNCH: "ranch",
+  RND: "round",
   ROTIS: "rotisserie",
   RST: "roast",
   SAUS: "sausage",
@@ -146,27 +169,38 @@ const SHORT: Record<string, string> = {
   SHRD: "shredded",
   SHRED: "shredded",
   SKLS: "skinless",
+  SKMD: "skimmed",
   SKNLS: "skinless",
   SLCD: "sliced",
   SLD: "salad",
   SLT: "salt",
+  SMKD: "smoked",
+  SML: "small",
   SND: "sandwich",
   SPAG: "spaghetti",
   SPCY: "spicy",
+  SPK: "sparkling",
+  SPKLG: "sparkling",
   STM: "steamed",
   STR: "strawberry",
-  STRW: "strawberry",
   STRAW: "strawberry",
-  STRWBRY: "strawberry",
+  STRAWBS: "strawberries",
+  STRW: "strawberry",
   STRWB: "strawberry",
+  STRWBRY: "strawberry",
   STWBY: "strawberry",
   SWT: "sweet",
+  TABS: "tablets",
   TKY: "turkey",
+  TNDR: "tender",
+  TNDRS: "tenders",
   TOM: "tomato",
   TORT: "tortilla",
   TRKY: "turkey",
   TURK: "turkey",
   TWL: "towels",
+  TWN: "twin",
+  UNSL: "unsalted",
   UNSLT: "unsalted",
   UNSWT: "unsweetened",
   UNV: "universal",
@@ -177,21 +211,31 @@ const SHORT: Record<string, string> = {
   WHL: "whole",
   WHP: "whipped",
   WHT: "white",
-  WW: "whole wheat",
   WTR: "water",
+  WW: "whole wheat",
   YEL: "yellow",
+  YGRT: "yogurt",
+  YGT: "yogurt",
   YLW: "yellow",
   YOG: "yogurt",
   YOGRT: "yogurt",
-  YGRT: "yogurt",
-  ZUCHINNI: "zucchini",
+  YORKS: "Yorkshire puddings",
   ZUCCH: "zucchini",
+  ZUCHINNI: "zucchini",
 };
 
 /** Words that mean something else beside each other. Before anything else, the first that fits. */
 const PHRASES: [from: RegExp, to: string][] = [
   [/\bCR(?:EA)?M CHE?E?SE?\b/, "cream cheese"],
+  [/\bCR(?:EA)?M (?:OF )?CH?I?C?KE?N\b/, "cream of chicken soup"],
+  [/\bCR(?:EA)?M (?:OF )?MUSH(?:R\w*)?\b/, "cream of mushroom soup"],
   [/\bCRM OF\b/, "cream of"],
+  [/\bICE ?CR(?:EA)?M\b/, "ice cream"],
+  [/\bCHI?C?KE?N STR\b/, "chicken strips"],
+  [/\bCINN?(?:AMON)? STK\b/, "cinnamon sticks"],
+  [/\bCHP(?=(?: SALAD| SLD)? KIT\b)/, "chopped"],
+  [/\bFR (?=(?:(?:BRN|BROWN|LG|LRG) )?EGGS?\b)/, "free range "],
+  [/\bHD (?=(?:AL\w* )?FOIL\b)/, "heavy duty "],
   [/\bCOF+(?:EE)? CRM\w*\b/, "coffee creamer"],
   [/\bH ?(?:AND|&|N) ?H\b/, "half and half"],
   [/\bB(?:EE)?F CH(?:U?C)?K\b/, "beef chuck"],
@@ -204,8 +248,20 @@ const PHRASES: [from: RegExp, to: string][] = [
   [/\bP(?:A?PE?R)? TO?WE?LS?\b/, "paper towels"],
   [/\bDBL R(?:O)?L+S?\b/, ""],
   [/\bGREEN ONION\b/, "green onions"],
+  [/\bPO?RK CHO?PS?\b/, "pork chops"],
   [/\bLEAN (?:BF|BEEF)\b/, "lean ground beef"],
   [/\bSWEET PO\b/, "sweet potato"],
+  [/\b(NEW|BABY|SALAD|SWEET|BAKING|ROASTING) POTS\b/, "$1 potatoes"],
+  [/\bPOT PIES?\b/, "pot pie"],
+  [/\bPEPPERS BELL (GREEN|RED|YELLOW|ORANGE)\b/, "$1 bell peppers"],
+  [/\bCUE\b(?= PO?R?TI?O?N)/, "cucumber"],
+  [/\bB\/S\b/, "boneless skinless"],
+  [/\bHALF ?(?:&|N|AND)? ?HAL?F?\b(?! \p{L}{3})/u, "half and half"],
+  [/\bFT(?=(?: \p{L}+)* BANANA)|(?<=\bBANANAS?(?: \p{L}+)*) FT\b/u, " fairtrade"],
+  [/\b(E?XTRA|X) SHA?RP\b/, "extra sharp"],
+  [/\bSHRP(?= (?:WHT |WHITE |YEL |YELLOW )?CHE?D)/, "sharp"],
+  [/\bNTR BTR\b/, "nutter butter"],
+  [/\bMIR(?:ACLE)? W(?:H)?I?P\b/, "miracle whip"],
   [/\bNO PULP\b/, "juice no pulp"],
   [/\bPASTA SC\b/, "pasta sauce"],
   [/\bTORT(?:ILLA)? CH(?:I)?PS?\b/, "tortilla chips"],
@@ -213,7 +269,7 @@ const PHRASES: [from: RegExp, to: string][] = [
 
 /** Stores' own brands, by the letters their receipts have. They say nothing about the product. */
 const OWN =
-  /^(?:365 ?WFM|WFM|365|GV|GREAT VALUE|MM|MEMBERS MARK|KS|KIRKLAND(?: SIGNATURE)?|WF|WELLSLEY(?: FARMS)?|BERKLEY JENSEN|BJ|MP|MARKET PANT(?:RY)?|GG|UP ?& ?UP|UPUP|EQ|EQUATE|SIG(?:NATURE)?(?: SELECT)?|O ORG(?:ANICS)?|SC|SE GROCERS|KRO|KROGER|STO|PSST|TJ|TRADER JOES?)\s+(?=\S)/;
+  /^(?:365 ?WFM|WFM|365|GV|GR(?:EA)?T VALUE|MM|MEMBERS MARK|KS|KIRKLAND(?: SIGNATURE)?|WF|WELLSLEY(?: FARMS)?|BERKLEY JENSEN|BJ|MP|MARKET PANT(?:RY)?|GG|UP ?& ?UP|UPUP|EQ|EQUATE|SIG(?:NATURE)?(?: SEL(?:ECT)?)?|S SEL|LUC(?:ERNE)?|SHV|EST?NT?L|PUBLIX|PBL?X|MEIJER|MJR?|HYV|HY-?VEE|O ORG(?:ANICS)?|SC|SE GROCERS|(?:JS )?TTD|JS|KRO|KROGER|STO|PSST|TJ|TRADER JOES?|SR[BP]B)\s+(?=\S)/;
 
 /** What a brand is when the line says no more than that: brands with one main product. */
 const BRANDS: Record<string, string> = Object.fromEntries(
@@ -287,22 +343,75 @@ const KINDS = new Set(
   `red yellow green white gold sweet grape cherry roma plum baby large medium jumbo organic seedless navel russet fresh
 mini whole sliced`.split(/\s+/),
 );
+/** The kinds of what is bought by the piece, the pound or the bottle. Not what makes another product: MILK CHOCOLATE. */
+const KINDS_OF = new Map(
+  `cheese: cheddar mozzarella parmesan provolone swiss american colby jack monterey gouda brie romano asiago feta goat
+  italian mexican sharp mild extra white yellow smoked shredded sliced grated
+bread: brown white wheat whole potato rye sourdough grain multigrain italian french cinnamon raisin garlic oat wholemeal
+sugar: brown white dark light powdered granulated cane
+oil: olive avocado canola vegetable coconut sesame extra virgin
+pasta: penne rigatoni farfalle spaghetti linguine fettuccine whole wheat
+rice: white brown jasmine basmati long grain
+milk: whole skim nonfat lactose free organic
+eggs: large medium jumbo brown white cage free range organic
+beans: black pinto kidney green garbanzo refried
+juice: orange apple grape cranberry pineapple tomato
+lettuce: romaine iceberg green red leaf
+peppers: red green yellow bell`
+    .split(/\n(?=\w)/)
+    .map(l => [l.split(": ")[0]!, new Set(l.split(": ")[1]!.split(/\s+/))] as const),
+);
 const many = (w: string) =>
   !MANY.has(w) ? w : w.endsWith("y") ? `${w.slice(0, -1)}ies` : /(?:ch|to|go)$/.test(w) ? `${w}es` : `${w}s`;
 
+/**
+ * Words of a house, a wardrobe and a drugstore: said as they are. The product library has only food, and to it PANTS were
+ * peanuts and a HAIR DRYER one of Dreyer's.
+ */
+const HOUSE = new Set(
+  `adapter air appliance art baby backpack bag ball balloon band bar basket bath bathtub battery bed bedding belt bench bib
+bike bin blanket bleach blender blouse blush board body book boot bottle bow bowl box bra bracelet broom brush bucket bulb
+bundle bunny cable calculator camera candle candy card carpet cart case cat chair charcoal charger charm chew christmas clean
+cleaner clip clock cloth clothes clothing coat coffee collar comb compact container cord cotton coupon cover crayon crib cup
+curtain cushion decor desk detergent dish dispenser dog doll door drawer dress dresser drill drive dryer dust duvet easter
+electric engine envelope eraser eye face fan faucet figure file filter fire fitted floor floss flower fluid foil folder food
+fork frame fresh game garden gift glass glasses gloves glue gown grill hair halloween hammer hand handle hanger hat headband
+heater heavy helmet hoodie hook hose house household ink iron jacket jar jean jeans jersey jewelry kettle key kit kitchen
+kitty knife ladder lamp lantern lawn leash legging leggings lid light lighter linen lip liner lipstick litter loafer lock
+lotion magazine magnet makeup mask mat matches mattress measure metal mirror mitten mix monitor mop mouse mug nail napkin
+necklace needle net nightgown notebook oil outdoor outlet oven oxford pad pail paint pajama pan pans panties pants paper
+party patio peeler pen pencil perfume pet phone photo pillow pillowcase pin pipe pitcher plant plastic plate play pliers plug
+polish polo pool poster pot powder printer pull pullover pump pumps purse puzzle rack rag rake razor remote ribbon ring robe
+rope rubber rug ruler sandal sandals scale scarf scissors screen screw seat set shade shampoo shave shaver sheet shelf shirt
+shoe shoes short shorts shovel shower sink skirt sleeper sleeve slipper slippers soap sock socks sofa solar speaker spoon
+spray stand staple stapler sticker stool strap string stroller suit sun sunglasses sweater sweatshirt swim switch table tablet
+tank tape tea tee thermometer tie tile tire tissue toast toaster toilet tool toothbrush toothpaste top towel toy trap trash
+tray tree trick trimmer truck tub tube tumbler umbrella underwear utility vacuum vase vest vitamin wagon wall wallet wash
+washer watch wax wet wig window wipe wipes wire women wood wool wrap wreath wrench yarn yoga zipper`.split(/\s+/),
+);
 const known = new Set(WORDS),
   /** Sizes, counts and a cut's grade. */
   SIZE =
-    /^(?:[\d.,/]+(?:X[\d.]+)?|[\d./]*\d ?(?:OZ|FLOZ|Z|LBS?|CT|PK|PC|GAL|QT|PT|L|ML|G|KG|K|IN|FT|EA)|S\d|OZ|LBS?|CT|PK|PCS?|GAL|QT|EA|EACH|BAG|BOX|LG|MED|SM)$/;
+    /^(?:[\d.,/]+(?:X[\d.]+)?|[\d./]*\d ?(?:OZ|FLOZ|Z|LBS?|CT|PK|PC|GAL|QT|PT|L|ML|G|KG|K|IN|FT|EA)|[SX]\d+|OZ|LBS?|CT|PK|PCS?|GAL|QT|EA|EACH|BAG|BOX|LG|MED|SM)\.?$/;
 
+/** What a word is among the words beside it, "" when that isn't sure; and what it may be then. */
+type Beside = (short: string) => { word: string; maybe?: string };
 /** A word written out: one that is known, one that follows no rule, or the only one it can be short for. */
 const kept = new Map<string, string | null>();
-function wordOf(t: string, learned?: (short: string) => string): string | null {
+function wordOf(t: string, learned?: (short: string) => string, beside?: Beside): string | null {
   const low = t.toLowerCase();
-  if (Object.hasOwn(SHORT, t)) return SHORT[t]!;
+  if (Object.hasOwn(SHORT, t)) {
+    // GRN is green, but grain beside ANCIENT, and BLUE is blue before CORN.
+    const usual = SHORT[t]!,
+      here = t.length > 2 && usual && !usual.includes(" ") ? beside?.(t).word : "";
+    return here && oneOf(here) !== oneOf(usual) ? here : usual;
+  }
+  if (HOUSE.has(low) || low === "on" || low === "dry") return low;
   if (known.has(low) || (low.endsWith("s") && known.has(low.slice(0, -1)))) return low;
-  if (t.length < 3 || /\d/.test(t)) return null;
+  if (/\d/.test(t)) return null;
   const said = learned?.(t);
+  // Two letters by themselves are no word, whatever the library has: mostly a store's or a brand's.
+  if (t.length < 3) return said && said !== low ? said : null;
   if (said) return said;
   if (!kept.has(t)) {
     const all = [...known].filter(w => shortFor(low, w)),
@@ -310,8 +419,12 @@ function wordOf(t: string, learned?: (short: string) => string): string | null {
       first = all.reduce((a, b) => (b.length < a.length ? b : a), all[0] ?? "");
     kept.set(t, first && all.every(w => w.startsWith(first)) ? first : null);
   }
-  return kept.get(t)!;
+  const only = kept.get(t)!,
+    maybe = beside?.(t).maybe;
+  return only && maybe && !alike(maybe, only) ? null : only;
 }
+/** One word, or two of one kind: squeeze and squeezable. */
+const alike = (a: string, b: string) => oneOf(a) === oneOf(b) || (a.length > 4 && b.startsWith(a.slice(0, 5)));
 /** The letters of t are in the word, in that order. */
 const inOrder = (t: string, word: string) => {
   let i = 0;
@@ -346,12 +459,17 @@ function split(t: string): string[] | null {
   return at[t.length] ?? null;
 }
 
-/** The line's name in words, or "" when too little of it could be read. learned: from the shared list. */
-export function readableName(text: string, learned?: (short: string) => string): string {
+/**
+ * The line's name in words, or "" when too little of it could be read. learned: from the shared list. part: also when
+ * most of it stays as printed, if one of its words could be written out.
+ */
+export function readableName(text: string, learned?: (short: string) => string, beside?: Beside, part = false): string {
   let t = text
+    .replace(/^[^\p{L}\p{N}]+/u, "") // Sainsbury's and Tesco mark what is taxed with a star
     .replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2")
     .toUpperCase()
-    .replace(/(\p{L}{3,})(\d+(?:CT|LB|OZ|Z|PK|PC)?)\b/gu, "$1 $2")
+    .replace(/(\p{L}{3,})(\d+(?:CT|LB|OZ|Z|PK|PC|G|KG|ML|CL|L)?)\b/gu, "$1 $2")
+    .replace(/,(?=\p{L})/gu, " ")
     .replace(/[^\p{L}\p{N}%&/. -]/gu, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -367,22 +485,37 @@ export function readableName(text: string, learned?: (short: string) => string):
   if (sold) return sold;
   t = own;
   for (const [from, to] of PHRASES) t = t.replace(from, to);
+  // POTATO&CHS, GOOD.CULTURE.COTTA, 4CHS
+  t = t
+    .replace(/(\p{L}{3})&(?=\p{L}{3})/gu, "$1 & ")
+    .replace(/(\p{L}{2})\.(?=\p{L}{2})/gu, "$1 ")
+    .replace(/(?<![\p{L}\d.])(\d{1,2})(?=\p{L}{3})(?!\d+(?:PK|CT|PC|ROLL|PACK|COUNT)S?\b)/gu, "$1 ");
   const out: string[] = [];
-  let odd = 0;
+  let odd = 0,
+    made = false, // a word that is not on the paper as it is here
+    unread = false; // the last one
   for (const w of t.split(/[ /]+/)) {
     if (!w || SIZE.test(w)) continue;
+    unread = false;
     if (/\p{Ll}/u.test(w)) out.push(w);
     else {
-      const says = wordOf(w, learned) ?? split(w.replace(/^D&W/, ""))?.join(" ");
-      if (says === undefined || says === null) odd++;
+      const says = wordOf(w, learned, beside) ?? split(w.replace(/^D&W/, ""))?.join(" ");
+      unread = says === undefined || says === null;
+      if (unread) odd++;
+      else if (says && says !== w.toLowerCase()) made = true;
       if (says !== "") out.push(says ?? w.toLowerCase());
     }
   }
+  // The first letters of a word that the paper had no room for: POTATO MEDLEY PETITE O
+  if (unread && out.length > 2 && text.length > 17 && /^(?!xl)[a-z]{1,2}$/.test(out.at(-1)!)) {
+    out.pop();
+    odd--;
+  }
   const words = out.join(" ").split(" ").filter(Boolean);
-  if (!words.length || odd * 2 > words.length) return "";
-  // TOMATOES GRAPE, PEACHES YELLOW LRG: the product first, then its kind.
-  if (words.length > 1 && [...MANY].some(m => many(m) === words[0]) && words.slice(1).every(w => KINDS.has(w)))
-    words.push(words.shift()!);
+  if (!words.length || (odd * 2 > words.length && !(part && made))) return "";
+  // TOMATOES GRAPE, PEACHES YELLOW LRG, CHEESE ITALIAN: the product first, then its kind.
+  const kinds = [...MANY].some(m => many(m) === words[0]) ? KINDS : KINDS_OF.get(words[0]!);
+  if (kinds && words.length > 1 && words.slice(1).every(w => kinds.has(w))) words.push(words.shift()!);
   words.push(many(words.pop()!));
   const name = words.filter((w, i) => w !== words[i - 1]).join(" ");
   return name[0]!.toUpperCase() + name.slice(1);
@@ -390,6 +523,7 @@ export function readableName(text: string, learned?: (short: string) => string):
 
 const COMMON = new Set([
   ...known,
+  ...HOUSE,
   ...[...Object.values(SHORT), ...Object.keys(BRANDS), ...Object.values(BRANDS)].flatMap(w =>
     w.toLowerCase().split(" "),
   ),

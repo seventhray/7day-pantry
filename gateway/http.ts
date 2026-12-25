@@ -1,4 +1,6 @@
 // What every part of the gateway uses: reading a request, answering it, who is asking.
+import crypto from "node:crypto";
+import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { isPrivate } from "./imports.ts";
 import { IP_HEADER, SITE, SITE_REDIRECT, SITE_ALSO } from "./settings.ts";
@@ -41,6 +43,32 @@ export function dropOldest(m: Map<string, unknown>, max: number) {
     if (m.size <= max) break;
     m.delete(k);
   }
+}
+
+const HOUR = 3600_000;
+/** A limit without a sign-in: so many from one address an hour, and so many a day in all. Only in memory. */
+export function quota(each: number, aDay: number): (req: IncomingMessage, n?: number) => boolean {
+  const by = new Map<string, { at: number; n: number }[]>();
+  let day = "",
+    today = 0;
+  setInterval(() => {
+    const now = Date.now();
+    for (const [who, all] of by) if (!all.some(a => now - a.at < HOUR)) by.delete(who);
+  }, WINDOW_MS).unref();
+  return (req, n = 1) => {
+    const who = visitor(req) ?? "",
+      now = Date.now(),
+      date = new Date(now).toISOString().slice(0, 10),
+      before = (by.get(who) ?? []).filter(a => now - a.at < HOUR);
+    if (date !== day) {
+      day = date;
+      today = 0;
+    }
+    if (before.reduce((sum, a) => sum + a.n, 0) + n > each || today + n > aDay) return false;
+    today += n;
+    by.set(who, [...before, { at: now, n }]);
+    return true;
+  };
 }
 
 // The app's address, and the names that lead there (LIST_SITE, LIST_SITE_REDIRECT). A phone's household key belongs to
@@ -88,6 +116,26 @@ export const json = (res: ServerResponse, code: number, body: unknown) => {
   res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" });
   res.end(JSON.stringify(body));
 };
+
+/** Hands out what is made from a file, the same for everyone, and only when it has changed since they had it. */
+export function listOut(file: string, make: () => object) {
+  let answer: { of: string; text: string; tag: string } | null = null;
+  return (req: IncomingMessage, res: ServerResponse) => {
+    const s = fs.statSync(file, { throwIfNoEntry: false }),
+      of = s ? `${s.mtimeMs}|${s.size}` : "";
+    if (answer?.of !== of) {
+      const text = JSON.stringify(make());
+      answer = { of, text, tag: `"${crypto.createHash("sha256").update(text).digest("hex").slice(0, 16)}"` };
+    }
+    const head = { etag: answer.tag, "cache-control": "no-cache" };
+    if (req.headers["if-none-match"] === answer.tag) {
+      res.writeHead(304, head);
+      return void res.end();
+    }
+    res.writeHead(200, { ...head, "content-type": "application/json" });
+    res.end(answer.text);
+  };
+}
 
 const UPLOAD_MS = 90_000;
 

@@ -6,6 +6,7 @@
 // read, and what the person has changed on it, stays on the phone until they confirm or cancel.
 import type { RawReceipt, Receipt, ReceiptLine } from "../../shared/receipt-ocr.ts";
 import type { Read, Why } from "../../shared/ocr-steps.ts";
+import type { Meant } from "../../shared/product-words.ts";
 import type { Op } from "./overlay.ts";
 
 /**
@@ -22,6 +23,14 @@ export type Draft = {
   /** Keep the line's own name as another name for the item. */ also?: boolean;
   /** Picked as a new product, or named, by the person: other lines can be the same. */ meant?: boolean;
 };
+/** What the server had for a receipt's lines. */
+export type Asked = {
+  /** What the words of the lines stand for, by the products they may be (shared/product-match.ts). Found on the device. */
+  meant?: Record<string, Meant[]> | undefined;
+  /** Products by their numbers, as printed. */ numbers?: Record<string, string>;
+  /** What its language model read of the lines that this device couldn't, by their words. */
+  said?: Record<string, string>;
+};
 export type Scan = {
   id: string;
   at: number;
@@ -37,8 +46,7 @@ export type Scan = {
   raw?: RawReceipt;
   currency?: string;
   ms?: number;
-  /** What the server's language model read of the lines that this device couldn't, by their words. */
-  said?: Record<string, string>;
+  asked?: Asked;
   /** The server reads it, because the phone did not. */ byServer?: Why | "off";
   /** The phone can't read it, and the photo goes nowhere until the person says so (encrypted households). */
   asks?: boolean;
@@ -91,14 +99,10 @@ export function keepScans({
   /** A receipt from its rows and what is known of its lines. */ compose: (
     raw: RawReceipt,
     currency: string,
-    said?: Record<string, string>,
+    asked?: Asked,
   ) => Receipt;
-  /** Ask the server what the lines are that nothing here can name. null: there are none, or it may not be asked. */
-  readLines: (
-    raw: RawReceipt,
-    currency: string,
-    signal: AbortSignal,
-  ) => Promise<Record<string, string> | "signal" | "turn" | null>;
+  /** Ask the server for products by number, and what the lines are that nothing here can name. null: it may not be. */
+  readLines: (raw: RawReceipt, currency: string, signal: AbortSignal) => Promise<Asked | "signal" | "turn" | null>;
   /** Whether a change has yet to reach the server. */ waiting: (changeId: string) => boolean;
   name: string;
   token: () => string;
@@ -228,17 +232,17 @@ export function keepScans({
   }
   /** Its rows are read: what is left are the lines nothing here can name, if any. */
   async function nameLines(s: Scan, signal: AbortSignal) {
-    const said = await readLines(s.raw!, s.currency!, signal);
+    const asked = await readLines(s.raw!, s.currency!, signal);
     if (signal.aborted) return;
-    if (said === "signal") {
+    if (asked === "signal") {
       state(s, "signal");
       return pause(15_000, signal);
     }
-    if (said === "turn" && ++s.tries < MAX_TRIES) {
+    if (asked === "turn" && ++s.tries < MAX_TRIES) {
       state(s, "turn");
       return pause(20_000, signal);
     }
-    if (said && typeof said === "object") Object.assign(s, { said, receipt: compose(s.raw!, s.currency!, said) });
+    if (asked && typeof asked === "object") Object.assign(s, { asked, receipt: compose(s.raw!, s.currency!, asked) });
     Object.assign(s, { whole: true, job: "", waits: "" });
     changed();
     await save(s, null);

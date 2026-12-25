@@ -121,15 +121,34 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 
 ## Receipts
 
-The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). `shared/receipt-ocr.ts` puts the words
+The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). The one that reads the letters was trained
+further on made-up receipt lines, faint and badly printed ones among them. `shared/receipt-ocr.ts` puts the words
 back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in order. The
-receipt's own sums confirm the result.
+receipt's own sums confirm the result. Chains print a sale, a deal ("1 @ 2 FOR 6.00") or a coupon in ways of their own. Where the same
+words mean "taken off" at one store and "off already" at another, both are tried and the sums decide. A discount on the whole receipt is
+kept apart from its lines.
+
+Small print is read twice when the sums don't agree, the second time larger. The reading that holds together better is the one that counts.
 
 `shared/receipt-names.ts` names each line by the first of these that knows it:
 
-1. **What is on record,** by product number, then by the words printed: what the household has taught, then the shared list, below.
-2. **The words themselves:** the household's item they are short for, or the words written out (`shared/receipt-words.ts`, English only).
-3. **The server's language model,** where the server has one and the setting is on. It is on from the start; a device from before 1.2.0 keeps it as it was, off unless turned on. It gets the printed text, the product number and
+1. **What the household has taught,** by product number, then by the words printed.
+2. **The household's products by price** (`shared/receipt-prices.ts`): one that costs exactly this at this store, and whose name the printed
+   letters fit. Neither the price nor the letters are enough alone.
+3. **The shared list of names,** below, by product number, then by the words printed.
+4. **The words themselves,** where they are common grocery words: the household's item they are short for, or the words written out
+   (`shared/receipt-words.ts`, English only).
+5. **Public product data,** by product number (`shared/product-numbers.ts`). A server can look up the numbers that aren't in it at
+   UPCitemdb, a few an hour (`gateway/numbers.ts`). It takes them from the lines that devices send for the lists below or for the model, and
+   sends nothing but the number.
+6. **The shared list of prices,** below, in the same way as the household's own.
+7. **The words written out.** The whole line is held against the words of 1.2 million real products (`shared/product-match.ts`), and a
+   short form becomes the word that the likeliest products have there: `SPRG TR MPL SY` is Spring Tree maple syrup. A word that isn't sure
+   stays as printed. One with a letter misread or badly printed becomes the common word it nearly is (`CHEESO` is cheese). The list has only
+   English words, brands and words that many products have (`scripts/real-words.ts`), so no line is read as somebody's typing mistake. The list of products, about 5 MB, comes to the device once and is read there in a worker, so nothing about the receipt
+   is sent for this. Until it is there, or on a server without it, a smaller list of words that is part of the app does
+   (`shared/product-words.ts`).
+8. **The server's language model,** where the server has one and the setting is on. It is on from the start; a device from before 1.2.0 keeps it as it was, off unless turned on. It gets the printed text, the product number and
    the store if it is a known chain, with no account, device or household (`gateway/names-model.ts`). The server keeps its answer, so a line
    is asked about once for everyone.
 
@@ -150,6 +169,17 @@ shows the list and takes names out.
 each with all of its names and with what the model itself read it as. A name that fits the printed text is given out from the first device on,
 and takes the place of the model's own reading. A name that doesn't fit waits for three devices. A name that looks private or rude is deleted.
 What the model reads by itself is given only to a device that asks about that line, and isn't on the list.
+
+**Things bought once,** such as a bowl or a gift card, start as ignored (`shared/receipt-goods.ts`). A line that someone ignores by hand stays
+ignored on later receipts.
+
+**The shared list of prices** (`shared/shared-prices.ts`, `gateway/prices.ts`) comes from people who turned on "Share receipt prices". It is off
+from the start. When a receipt is confirmed, each product line goes by itself, at a random time within two days: the printed text, the product
+number, the name, the price, the currency, the chain and the month. A shop that is no known chain sends nothing. The server keeps no address and
+writes the lines in the order of their words, so the file doesn't show which came together. Someone who watches the connection could still see
+that one address sent several, above all when the app was closed for days. A line's mark here differs from its mark on the list of names. The
+rule for names holds here too: common grocery words, or three devices. A price is deleted within 12 months. `node scripts/prices.ts` shows the
+list, and `node scripts/names.ts --remove` takes a name out of both.
 
 ## Limits on strangers
 

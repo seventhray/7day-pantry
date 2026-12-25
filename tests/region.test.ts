@@ -90,20 +90,18 @@ await type("Store name", "Bioladen Müller");
 await type("Store website", "https://www.bioladen-mueller.example.de/shop");
 await press("Add");
 await until(s => s.includes("Added Bioladen Müller."));
-await type("Store name", "tesc");
+await type("Store name", "asd");
 await sleep(150);
 check(
   "known stores are suggested as you type",
-  await p.evaluate(() =>
-    [...document.querySelectorAll(".add-store .chip")].some(b => b.textContent?.includes("Tesco")),
-  ),
+  await p.evaluate(() => [...document.querySelectorAll(".add-store .chip")].some(b => b.textContent?.includes("Asda"))),
 );
 await p.evaluate(() =>
   (
-    [...document.querySelectorAll(".add-store .chip")].find(b => b.textContent?.includes("Tesco")) as HTMLElement
+    [...document.querySelectorAll(".add-store .chip")].find(b => b.textContent?.includes("Asda")) as HTMLElement
   ).click(),
 );
-check("several stores can be added in a row", await until(s => s.includes("Added Bioladen Müller, Tesco.")));
+check("several stores can be added in a row", await until(s => s.includes("Added Bioladen Müller, Asda.")));
 await press("Done");
 await sleep(200);
 
@@ -145,12 +143,12 @@ check(
   await until(s => s.includes("3,49 € at Bioladen Müller · 500 g · 6,98 €/kg")),
   (await text()).slice(0, 700),
 );
-await priced("Tee", "Tesco", "80 ct", "2,10");
+await priced("Tee", "Asda", "80 ct", "2,10");
 await press("Done");
 await sleep(250);
 check(
   "a store in Britain is in pounds, by its website",
-  await until(s => s.includes("2,10 £ at Tesco")),
+  await until(s => s.includes("2,10 £ at Asda")),
   (await text()).slice(0, 700),
 );
 await press("Shop", ".bottombar button");

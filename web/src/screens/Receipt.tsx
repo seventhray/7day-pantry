@@ -1,7 +1,8 @@
 // Scanning a receipt, and checking what was read before it is saved.
 import { useState, useMemo, useEffect, useLayoutEffect } from "react";
-import { countedIn, receiptPrint } from "../../../shared/receipt-names.ts";
+import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
+import { plainWords } from "../../../shared/receipt-words.ts";
 import { parseSize, readSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
 import { DEMO } from "../demo-apart.ts";
@@ -209,7 +210,7 @@ export function ReceiptSheet({
         ? { ...fields, choice: on.uid }
         : past
           ? { ...fields, choice: "past", name: past.name }
-          : { ...fields, choice: "new" };
+          : { ...fields, choice: l.aside ? "skip" : "new" };
     });
     return [...read, ...old.slice(rc.lines.length)];
   };
@@ -273,7 +274,9 @@ export function ReceiptSheet({
       ? [receipt.subtotal > 0 ? receipt.subtotal : receipt.total > 0 ? receipt.total - rounding - tax : -1]
       : [receipt.total > 0 ? receipt.total - rounding : -1, receipt.subtotal];
   const goal = goals.find(g => g > 0) ?? -1,
-    agree = goal < 0 || goals.some(g => g > 0 && Math.abs(sum - g) <= 2);
+    // Coupons at the end and "$4 off" are off the whole receipt, unless its lines say so themselves.
+    off = receipt?.off && !goals.some(g => g > 0 && Math.abs(sum - g) <= 2) ? receipt.off : 0,
+    agree = goal < 0 || goals.some(g => g > 0 && Math.abs(sum - off - g) <= 2);
   const inStore = (n: number) => money(n, storeUid);
 
   const print = useMemo(() => (asRead ? receiptPrint(asRead) : ""), [asRead]),
@@ -284,7 +287,8 @@ export function ReceiptSheet({
   const record = () => {
     let matched = 0,
       fresh = 0;
-    const learned: { text: string; name: string }[] = []; // the receipt dictionary: these words are this item
+    const paid: S.Paid[] = [], // for the shared list, where that is on
+      learned: { text: string; name: string }[] = []; // the receipt dictionary: these words are this item
     const made = new Map<string, string>(); // new products of this receipt, for a second line of the same
     // Several lines may be one item: three cheeses under Shredded cheese. Each is a product of its own at the store,
     // with its price; the item's price paid is its first line's.
@@ -303,7 +307,12 @@ export function ReceiptSheet({
         choice = y.choice,
         total = priceOf(x),
         qty = qtyOf(x);
-      if (choice === "skip") continue;
+      if (choice === "skip") {
+        // Ignored by the person, and not one of their items: ignored from now on, until they pick it.
+        const words = textKey(l.text);
+        if (words && x.touched && !l.fee && !l.match) learned.push({ text: words, name: IGNORED });
+        continue;
+      }
       let uid = choice,
         key: string,
         name: string;
@@ -335,6 +344,19 @@ export function ReceiptSheet({
       const weight = l.weight ? parseSize(l.weight) : null,
         untouched = total === l.total && qty === l.qty;
       const each = untouched ? l.each : weight ? Math.round(total / weight.qty) : Math.round(total / qty);
+      // The printed words themselves say nothing to others, unless they are plain.
+      const unread = choice === "new" && !x.touched && keyOf(name) === keyOf(plainName(l.text)) && !plainWords(name);
+      if (l.text && !unread)
+        paid.push({
+          store: receipt?.store || storeName,
+          text: l.text,
+          code: l.code,
+          name,
+          cents: each,
+          per: weight ? (weight.unit as S.Paid["per"]) : "",
+          currency: S.currencyAt(storeUid),
+          month: (receipt?.date || new Date().toISOString()).slice(0, 7),
+        });
       if (!priced.has(uid)) {
         S.setPrice(uid, weight ? total : each);
         priced.add(uid);
@@ -412,6 +434,8 @@ export function ReceiptSheet({
     S.learnReceipt(learned.slice(0, 120));
     if (told && !S.sharesNames()) S.setSharesNames(true);
     S.shareNames(corrected);
+    // One receipt counts once, however often it is scanned.
+    if (!again) S.sharePrices(paid);
     const st = storeName || "the store";
     setSummary(
       `${matched} ${matched === 1 ? "item" : "items"} marked bought at ${st}${fresh ? `, ${fresh} added` : ""}, with prices${drafts.some(x => x.choice !== "skip" && (x.l.size || x.l.weight)) ? " and sizes" : ""}.`,
@@ -453,7 +477,7 @@ export function ReceiptSheet({
       : drafts.flatMap((y, j) =>
           j !== i &&
           !y.touched &&
-          y.choice === "new" &&
+          (y.choice === "new" || (y.choice === "skip" && y.l.aside)) &&
           (textKey(y.l.text) === textKey(drafts[i].l.text) ||
             likeness(y.l.text, drafts[i].l.text) > 0 ||
             likeness(y.l.text, drafts[i].name) > 0)
@@ -712,10 +736,17 @@ export function ReceiptSheet({
               </p>
             )}
             <div className="receipt-total" role="status">
-              <b>Total {inStore(sum + (added ? tax : 0) + rounding)}</b>
-              {tax > 0 && (
+              <b>Total {inStore(sum - off + (added ? tax : 0) + rounding)}</b>
+              {(tax > 0 || off > 0) && (
                 <span className="muted">
-                  {added ? `Items ${inStore(sum)} + tax ${inStore(tax)}` : `Includes ${inStore(tax)} tax`}
+                  {[
+                    (off > 0 || added) && `Items ${inStore(sum)}`,
+                    off > 0 && ` - discounts ${inStore(off)}`,
+                    tax > 0 && added && ` + tax ${inStore(tax)}`,
+                    tax > 0 && !added && `${off > 0 ? ", includes" : "Includes"} ${inStore(tax)} tax`,
+                  ]
+                    .filter(Boolean)
+                    .join("")}
                 </span>
               )}
             </div>

@@ -1,7 +1,8 @@
 // The extras: what a server has only when it is set up for it (settings.ts).
 import fs from "node:fs";
 import path from "node:path";
-import { ANDROID_TEST, DIST, SEARXNG, LLM, OCR, MODELS } from "./settings.ts";
+import { LIBRARIES } from "../shared/product-numbers.ts";
+import { ANDROID_TEST, DIST, SEARXNG, LLM, OCR, MODELS, PRODUCTS, UPCITEMDB } from "./settings.ts";
 
 /** The files the app reads receipts with, as its page names them (shared/reader-files.ts): these versions and no other. */
 export function hasReader(dist = DIST, models = MODELS) {
@@ -15,6 +16,8 @@ export const has = {
   search: !!SEARXNG,
   pictures: !!LLM,
   names: !!LLM,
+  numbers: LIBRARIES.some(l => fs.existsSync(path.join(PRODUCTS, l))),
+  looked: !!UPCITEMDB,
   receipts: !!(OCR || LLM),
   android: ANDROID_TEST,
   reader: hasReader(),

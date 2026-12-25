@@ -5,6 +5,38 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.3.0, December 25, 2026
+
+New:
+
+- Receipts are read with a model trained on faint and badly printed lines. On 209 receipts it had never seen, 79 add up to their total, 4 more
+  than before.
+- Names of receipt lines come from the words of 1.2 million products. The device finds them, and nothing is sent for it. "WARB CRUMPETS X6"
+  comes out as Warburtons crumpets.
+- Product numbers on a receipt are looked up in lists from the USDA and Open Food Facts on the server. With `LIST_UPCITEMDB=1` the server
+  asks UPCitemdb for numbers that aren't in them. It sends only the number.
+- Share receipt prices, a setting that is off until you turn it on. The product lines of receipts you confirm are then sent without your
+  account, the store's address or the exact date, and may be published. The privacy policy says what is sent.
+- Add store suggests over 800 chains in the English-speaking world, with their websites.
+- Things bought once, such as clothes and tools, and gift cards start as ignored on a receipt. A line you ignore stays ignored on the next
+  receipt.
+- For servers of your own: `node scripts/product-numbers.ts` makes the product lists, and `node scripts/prices.ts` shows the shared prices.
+  docs/SELF-HOSTING.md has more.
+
+Changed:
+
+- A line that costs what an item of yours costs at that store, and fits its letters, is taken for that item.
+- When only some words of a line can be read, the name shows them and keeps the others as printed.
+- "Suggest product names from receipts" also covers looking up product numbers on the server.
+
+Fixed:
+
+- Discounts printed as -0.79 or 0.79- were missed or counted as products at some stores.
+- More receipts are read to their total, among them those of ShopRite, Trader Joe's, Whole Foods, Publix, Meijer, Kroger, Aldi, Lidl, Tesco
+  and Sainsbury's.
+- A store is recognized when its logo is read one or two letters wrong, and an address is no longer taken for the store.
+- A real word stays as printed: "COKE CLASSIC" no longer becomes another word that has its letters.
+
 ## 1.2.0, December 25, 2026
 
 New:

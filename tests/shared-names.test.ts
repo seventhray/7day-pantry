@@ -12,7 +12,6 @@ import { readableName } from "../shared/receipt-words.ts";
 import {
   add,
   asCorrection,
-  chainOf,
   forget,
   handedOut,
   markFor,
@@ -20,6 +19,7 @@ import {
   type Correction,
   type Line,
 } from "../shared/shared-names.ts";
+import { chainOf } from "../shared/known-stores.ts";
 
 let passed = 0,
   failed = 0;
@@ -239,7 +239,17 @@ const llm = http.createServer(async (req, res) => {
   }
   const said = text.includes("Printed:")
     ? { reads: "", names: lines.map(l => ({ fits: !/bread/i.test(l), personal: /sarah/i.test(l) })) }
-    : lines.map(l => (/HOVEN/.test(l) ? "Bread" : /NAKED/.test(l) ? "Juice" : /ECHO/.test(l) ? "Echo zz" : ""));
+    : lines.map(l =>
+        /HOVEN/.test(l)
+          ? "Hoven crackers"
+          : /NAKED/.test(l)
+            ? "Naked"
+            : /JCE/.test(l)
+              ? "Apple juice"
+              : /ECHO/.test(l)
+                ? "Echo farm milk"
+                : "",
+      );
   res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(said) } }] }));
 });
 await new Promise<void>(r => llm.listen(8891, "127.0.0.1", () => r()));
@@ -355,11 +365,17 @@ try {
     return r.ok ? ((await r.json()) as { names: string[] }).names.join() : r.status;
   };
   asked.length = 0;
-  const open = [{ text: "NAKED" }, { text: "HOVEN WHT CRKR" }, { text: "ECHO ZZ" }, { text: "RX 7712" }];
+  const open = [
+    { text: "APL JCE" },
+    { text: "HOVEN WHT CRKR" },
+    { text: "NAKED" },
+    { text: "ECHO ZZ" },
+    { text: "RX 7712" },
+  ];
   const first = await read(open);
   check(
-    "lines are read by the model, the printed words repeated are no answer, and a prescription isn't asked about",
-    first === "Juice,Bread,," && asked.length === 1 && !/RX/.test(asked[0]!),
+    "lines are read by the model; the printed words again, and words that nothing printed is short for, are no answer",
+    first === "Apple juice,Hoven crackers,,," && asked.length === 1 && !/RX/.test(asked[0]!),
     [first, asked],
   );
   check(
@@ -367,28 +383,28 @@ try {
     (await read(open, "9.9.9.8")) === first && asked.length === 1,
     asked,
   );
-  check("what the model read isn't on the list others get", !(await list()).some(r => r[1] === "NAKED"));
+  check("what the model read isn't on the list others get", !(await list()).some(r => r[1] === "APL JCE"));
   await post([says("k", "HOVEN WHT CRKR", "Woven crackers", "Aldi")], "8.8.8.7");
   await script("--review");
   check(
     "a corrected guess is reviewed with the guess, and the person's name takes its place",
-    asked.at(-1)!.endsWith("Printed: HOVEN WHT CRKR\nNames:\n1. Woven crackers\n2. Bread") &&
+    asked.at(-1)!.endsWith("Printed: HOVEN WHT CRKR\nNames:\n1. Woven crackers\n2. Hoven crackers") &&
       (await read([{ text: "HOVEN WHT CRKR" }])) === "Woven crackers" &&
-      !/Bread/.test(await script("hoven wht crkr")),
+      !/Hoven crackers/.test(await script("hoven wht crkr")),
     [asked.at(-1), await script("hoven wht crkr")],
   );
   modelUp = false;
   check(
     "with the model down it says later, and what it read before is still there",
-    (await read([{ text: "NEW THING" }])) === 503 && (await read([{ text: "NAKED" }])) === "Juice",
+    (await read([{ text: "NEW THING" }])) === 503 && (await read([{ text: "APL JCE" }])) === "Apple juice",
   );
   modelUp = true;
   check(
     "too many lines at once are refused",
     (await read(Array.from({ length: 13 }, () => ({ text: "NAKED" })))) === 400,
   );
-  await script("--remove", "Juice");
-  check("a guess can be taken out too", (await read([{ text: "NAKED" }])) === "");
+  await script("--remove", "Apple juice");
+  check("a guess can be taken out too", (await read([{ text: "APL JCE" }])) === "");
 } finally {
   gw.kill();
   llm.close();

@@ -49,7 +49,8 @@
         <li>
           A few features send something the server can read, such as a product search. They run only when someone in
           your household uses them or turns them on. Product names your device can't read on a receipt, and names you
-          correct there, are sent without your name, unless that's off in Settings.
+          correct there, are sent without your name, unless that's off in Settings. Receipt prices are sent only if you
+          turn that on.
         </li>
         <li>You can delete your data in the app at any time.</li>
       </ul>
@@ -95,7 +96,7 @@
       <h2 id="features">What some features send</h2>
       <p>
         The server has to read something to do these jobs. They run only when someone in your household uses them or
-        turns them on. The two below about receipt names have settings of their own.
+        turns them on. The three below about receipt lines, names and prices have settings of their own.
       </p>
       <h3>Product search</h3>
       <p>
@@ -157,6 +158,33 @@
         A name that other households don't get is deleted within 12 months after a device last sent it. We can't tell
         which names you sent, so we can't delete yours alone. If a name should be removed, email us.
       </p>
+      <h3>Receipt prices</h3>
+      <p>
+        This is off until you turn on <b>Share receipt prices</b> in Settings. When you confirm a receipt, your device
+        sends each product's printed text, product number, name, price, store chain and month.
+      </p>
+      <p>
+        The photo, your account, your household, the store's address and the exact date aren't sent. Neither are lines
+        you ignore, lines from stores that aren't well-known chains, or lines with a long number or a word such as
+        prescription, card or member.
+      </p>
+      <p>
+        Each line is sent separately within 2 days, or the next time you open the app after that. Turning the setting
+        off deletes lines that haven't been sent.
+      </p>
+      <p>
+        Every household on our server downloads the list of prices, and we may publish it. Published prices can't be
+        taken back. Names that aren't common grocery words are shared only after 3 devices have sent them.
+      </p>
+      <p>
+        We delete prices from our list within 12 months. We can't tell which ones you sent. To have one removed, email
+        us.
+      </p>
+      <h3>Product numbers</h3>
+      <p>
+        When our product lists don't have a product number from a receipt, our server looks it up at UPCitemdb, an
+        online product database. It sends only the product number. UPCitemdb isn't told who bought the product or where.
+      </p>
       <h3>Calendar link</h3>
       <p>
         This is off unless an admin turns it on for the household. While it's on, the server can read the dates and
@@ -192,6 +220,7 @@
         <li>
           <b>Search engines and websites</b> get what is described under Product search and Product and recipe links.
         </li>
+        <li><b>UPCitemdb</b> gets what is described under Product numbers.</li>
         <li>
           <b>Proton</b> stores a copy of our backups in Europe. The backups are encrypted before they get there, and
           Proton doesn't have the key. Proton also handles our email.
@@ -352,9 +381,9 @@
       <p>
         If you're in the European Union or the United Kingdom: we use your data to run the app you asked for (contract),
         and to keep it safe, fix problems and improve the names on receipts (legitimate interest). We need your consent
-        for error reports, and you can turn them off in Settings at any time. The developer is responsible for your
-        data. It's stored in the United States, and Proton stores the encrypted backup copy in Europe. You can complain
-        to your local data protection authority.
+        for error reports and for sharing receipt prices, and you can turn them off in Settings at any time. The
+        developer is responsible for your data. It's stored in the United States, and Proton stores the encrypted backup
+        copy in Europe. You can complain to your local data protection authority.
       </p>
 
       <h2 id="security">Security</h2>

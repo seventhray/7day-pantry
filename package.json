@@ -1,6 +1,6 @@
 {
   "name": "7day-pantry",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "A shared grocery list, recipe box and meal planner: live, offline, end-to-end encrypted",
@@ -20,7 +20,7 @@
     "format:check": "prettier --check . --log-level warn",
     "typecheck": "tsc -p . && tsc --noEmit -p server && tsc --noEmit -p web && tsc --noEmit -p web/tsconfig.sw.json",
     "play:shots": "tsx scripts/play-shots.ts",
-    "test:unit": "tsx tests/parse.test.ts && tsx tests/structure.test.ts && tsx tests/fresh-tables.test.ts && tsx --import ./tests/with-rules.mjs tests/ocr-rest.test.ts && tsx tests/overlay.test.ts && tsx tests/recipe-match.test.ts && tsx tests/item-match.test.ts && tsx tests/colors.test.ts && tsx tests/scans.test.ts && tsx tests/sections.test.ts && tsx tests/paste.test.ts && tsx tests/sizes.test.ts && tsx tests/receipts.test.ts && tsx tests/receipt-ocr.test.ts && tsx tests/shared-names.test.ts && tsx tests/queue.test.ts && tsx tests/anystore.test.ts && tsx tests/money.test.ts && tsx tests/calendar.test.ts && tsx tests/pages.test.ts && tsx tests/imports.test.ts && tsx tests/recipe-files.test.ts && tsx tests/exports.test.ts && tsx tests/categories.test.ts && tsx tests/purchase.test.ts && tsx tests/ingredients.test.ts",
+    "test:unit": "tsx tests/parse.test.ts && tsx tests/structure.test.ts && tsx tests/fresh-tables.test.ts && tsx --import ./tests/with-rules.mjs tests/ocr-rest.test.ts && tsx tests/overlay.test.ts && tsx tests/recipe-match.test.ts && tsx tests/item-match.test.ts && tsx tests/colors.test.ts && tsx tests/scans.test.ts && tsx tests/sections.test.ts && tsx tests/paste.test.ts && tsx tests/sizes.test.ts && tsx tests/receipts.test.ts && tsx tests/receipt-ocr.test.ts && tsx tests/shared-names.test.ts && tsx tests/shared-prices.test.ts && tsx tests/numbers.test.ts && tsx tests/product-words.test.ts && tsx tests/queue.test.ts && tsx tests/anystore.test.ts && tsx tests/money.test.ts && tsx tests/calendar.test.ts && tsx tests/pages.test.ts && tsx tests/imports.test.ts && tsx tests/recipe-files.test.ts && tsx tests/exports.test.ts && tsx tests/categories.test.ts && tsx tests/purchase.test.ts && tsx tests/ingredients.test.ts",
     "test:server": "tsx --import ./tests/with-rules.mjs tests/server.test.ts",
     "test:home": "tsx --import ./tests/with-rules.mjs tests/home.test.ts",
     "test:keeper": "tsx --import ./tests/with-rules.mjs tests/keeper.test.ts",
@@ -53,6 +53,9 @@
     "test:a11y": "tsx --import ./tests/with-rules.mjs tests/a11y.test.ts",
     "test:a11y-more": "tsx --import ./tests/with-rules.mjs tests/a11y-more.test.ts",
     "test:shared-names": "tsx tests/shared-names.test.ts",
+    "test:shared-prices": "tsx tests/shared-prices.test.ts",
+    "test:numbers": "tsx tests/numbers.test.ts",
+    "test:product-words": "tsx tests/product-words.test.ts",
     "test:phone-ocr": "tsx --import ./tests/with-rules.mjs tests/phone-ocr.test.ts",
     "test:crash": "tsx --import ./tests/with-rules.mjs tests/crash.test.ts",
     "test:recipes": "tsx --import ./tests/with-rules.mjs tests/recipes.test.ts",
@@ -72,6 +75,7 @@
     "@noble/ciphers": "2.5.0",
     "@noble/curves": "2.5.2",
     "@noble/hashes": "2.5.1",
-    "fflate": "0.8.4"
+    "fflate": "0.8.4",
+    "wordlist-english": "1.2.1"
   }
 }

@@ -23,6 +23,7 @@ const kept = path.join(dir, "kept here"); // with a space, as people have
 const env: NodeJS.ProcessEnv = {
   ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("LIST_"))),
   LIST_FOLDER: kept,
+  LIST_PRODUCTS: path.join(kept, "products"), // none, also on a computer that has them
   LIST_PORT: String(PORT),
   LIST_DB_PORT: "3044",
   LIST_DIST: DIST,
@@ -74,7 +75,7 @@ const page = await fetch(URL0).then(r => r.text()),
   privacy = await fetch(`${URL0}/privacy`).then(r => r.text());
 check(
   "its page names what it doesn't have",
-  page.includes('<meta name="without" content="search pictures names receipts android">'),
+  page.includes('<meta name="without" content="search pictures names numbers looked receipts android">'),
   page.slice(0, 300),
 );
 check(

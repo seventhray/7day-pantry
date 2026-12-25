@@ -97,8 +97,12 @@ for (let i = 0; i < 50; i++) {
 {
   const page = await fetch("http://127.0.0.1:4292/").then(r => r.text()),
     without = /<meta name="without" content="([^"]*)">/.exec(page)?.[1] ?? "";
-  // The models are only on a computer that deploy.sh ran on.
-  check("with the live server's settings no extra is missing", ["", "reader"].includes(without), without);
+  // The models and the product lists are only on a computer where scripts put them.
+  check(
+    "with the live server's settings no extra is missing",
+    !without.split(" ").some(w => w && w !== "reader" && w !== "numbers"),
+    without,
+  );
 }
 const phone = () =>
   new Promise<{ conn: DbConnection; token: string }>((resolve, reject) =>

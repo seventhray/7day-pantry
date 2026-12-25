@@ -11,7 +11,7 @@ import { abbreviates } from "./item-words.ts";
 import { codeKeys } from "./receipt-names.ts";
 import { textKey } from "./receipt-ocr.ts";
 import { plainWords, readableName } from "./receipt-words.ts";
-import { KNOWN_STORES, STORE_KINDS } from "./stores.ts";
+import { chainOf } from "./known-stores.ts";
 
 /** A line of a receipt, as sent: the chain or "", the printed words, the product number or "". */
 export type Printed = { store: string; text: string; code: string };
@@ -21,15 +21,6 @@ export type SharedRow = [store: string, text: string, code: string, name: string
 
 /** A name in words that are not on the list of grocery words is given to others once this many devices have sent it. */
 export const ENOUGH = 3;
-
-const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-const CHAINS = [
-  ...Object.values(STORE_KINDS).flatMap(k => (k.domain ? [k.label] : [])),
-  ...KNOWN_STORES.map(s => s[0]),
-];
-/** The chain a store is of, "" for any other: a small shop's name could tell where someone lives. */
-export const chainOf = (store: string): string =>
-  CHAINS.find(c => flat(c).length > 2 && flat(store).startsWith(flat(c))) ?? "";
 
 // What could tell who someone is, or what is nobody's business: prescriptions, cards, people, long numbers, addresses.
 const PRIVATE =
@@ -93,7 +84,7 @@ export function add(lines: Map<string, Line>, c: Correction, month: string) {
   const same = line.names.find(n => n.name.toLowerCase() === c.name.toLowerCase());
   if (same) {
     same.marks = [...same.marks, c.mark].slice(-MAX_MARKS);
-    same.month = month;
+    if (month > same.month) same.month = month;
   } else line.names.push({ name: c.name, marks: [c.mark], month });
   line.names = line.names
     .filter(n => n.marks.length)

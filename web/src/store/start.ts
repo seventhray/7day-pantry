@@ -23,6 +23,7 @@ import { connect, forgetFailures, ping, reached, retryIfDown } from "./connectio
 import { direct } from "./calls.ts";
 import { readsReceipts, scans } from "./scans.ts";
 import { beginAsking, loadNames } from "./shared-names.ts";
+import { loadPrices, sendPrices } from "./shared-prices.ts";
 import { mergeOps, send } from "./outbox.ts";
 import { clearHousehold, tidyUp } from "./clear.ts";
 import { addItem, addList } from "./lists.ts";
@@ -221,8 +222,13 @@ export function start() {
     /* not offered */
   }
   scans.start();
-  const names = () => (readsReceipts() ? void loadNames() : undefined);
+  const names = () => {
+    if (!readsReceipts()) return;
+    void loadNames();
+    void loadPrices();
+  };
   setTimeout(names, 3000);
+  setInterval(() => void sendPrices(), jitter(600_000));
   setInterval(() => retryIfDown(10000, "watchdog"), 5000);
   // Signal back, or the app brought to the front: try at once.
   addEventListener("online", () => {

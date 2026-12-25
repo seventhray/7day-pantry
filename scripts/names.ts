@@ -1,9 +1,10 @@
 // The shared list of receipt names (gateway/names.ts):
 //   node scripts/names.ts [words]              every line, or those with these words, and how many devices gave each name
-//   node scripts/names.ts --remove <name>      take a name out, and don't take it in again
+//   node scripts/names.ts --remove <name>      take a name out, here and of the prices, and don't take it in again
 //   node scripts/names.ts --review             let the language model look at the new ones now, not within the hour
 import { reviewNames } from "../gateway/names-model.ts";
 import { readNames, writeNames } from "../gateway/names.ts";
+import { readPrices, writePrices } from "../gateway/prices.ts";
 import { LLM } from "../gateway/settings.ts";
 import { handedOut } from "../shared/shared-names.ts";
 
@@ -23,6 +24,9 @@ if (arg === "--remove") {
     }
   }
   writeNames({ lines: kept.lines.filter(l => l.names.length || l.guess), never: [...new Set([...kept.never, name])] });
+  const prices = readPrices(),
+    left = prices.map(l => ({ ...l, names: l.names.filter(x => x.name.toLowerCase() !== name) }));
+  if (prices.length) writePrices(left.filter(l => l.names.length));
   console.log(`Taken out of ${n} ${n === 1 ? "line" : "lines"}.`);
 } else if (arg === "--review") {
   if (!LLM) throw new Error("LIST_LLM isn't set");

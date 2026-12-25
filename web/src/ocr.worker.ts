@@ -53,14 +53,14 @@ async function kept(url: string, progress: (part: number) => void): Promise<Arra
   return all;
 }
 let ready: Promise<{ find: ort.InferenceSession; read: ort.InferenceSession; chars: string[] }> | null = null;
-const load = (base: string) =>
+const load = (from: Ask["models"]) =>
   (ready ??= (async () => {
-    const chars = JSON.parse(new TextDecoder().decode(await kept(`${base}/chars.json`, () => {}))) as string[];
+    const chars = JSON.parse(new TextDecoder().decode(await kept(from.chars, () => {}))) as string[];
     // The program that runs the models, then the two models: about 15, 10 and 21 MB.
-    const step = (from: number, size: number) => (p: number) => tell({ step: "models", part: from + p * size });
+    const step = (at: number, size: number) => (p: number) => tell({ step: "models", part: at + p * size });
     ort.env.wasm.wasmBinary = await kept(`/ocr-models/ort-${ort.env.versions.web}.wasm`, step(0, 0.32));
-    const find = await kept(`${base}/find.onnx`, step(0.32, 0.22)),
-      read = await kept(`${base}/read.onnx`, step(0.54, 0.46));
+    const find = await kept(from.find, step(0.32, 0.22)),
+      read = await kept(from.read, step(0.54, 0.46));
     const o: ort.InferenceSession.SessionOptions = { executionProviders: ["wasm"], graphOptimizationLevel: "all" };
     return {
       find: await ort.InferenceSession.create(find, o),
@@ -174,20 +174,28 @@ self.onmessage = async (e: MessageEvent<Ask>) => {
       s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height)),
       w = Math.round(bmp.width * s),
       h = Math.round(bmp.height * s);
-    const at = (turn: number) => look(m, bmp, w, h, turn, e.data.side, part => tell({ step: "reading", part }));
+    // Small print is read again larger than the photo is.
+    const { side, turn: again } = e.data,
+      up = again === undefined ? 1 : Math.max(1, side / Math.max(w, h)),
+      at = (turn: number) =>
+        look(m, bmp, Math.round(w * up), Math.round(h * up), turn, side, part => tell({ step: "reading", part }));
     // As the server does: a photo on its side or upside down is read again, turned.
-    let best = await at(0);
+    let turned = again ?? 0,
+      best = await at(turned);
     let findMs = best.findMs,
       readMs = best.readMs;
-    if (best.onEnd || best.sure < 0.8)
+    if (again === undefined && (best.onEnd || best.sure < 0.8))
       for (const turn of best.onEnd ? [1, 3] : [2]) {
         const next = await at(turn);
         findMs += next.findMs;
         readMs += next.readMs;
-        if (!next.onEnd && (best.onEnd || next.sure > best.sure)) best = next;
+        if (!next.onEnd && (best.onEnd || next.sure > best.sure)) {
+          best = next;
+          turned = turn;
+        }
         if (next.sure >= 0.9 && !next.onEnd) break;
       }
-    tell({ ocr: best.ocr, loadMs, findMs, readMs, threads: ort.env.wasm.numThreads ?? 1 });
+    tell({ ocr: best.ocr, turn: turned, loadMs, findMs, readMs, threads: ort.env.wasm.numThreads ?? 1 });
   } catch (err) {
     ready = null;
     tell({ error: err instanceof Error ? `${err.name}: ${err.message}` : String(err) });

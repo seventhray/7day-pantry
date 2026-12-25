@@ -20,11 +20,13 @@ import { calendar } from "./calendar.ts";
 import { allow, connect, forwardHeaders } from "./connections.ts";
 import { TOKEN_PATH } from "./database.ts";
 import { WITHOUT } from "./extras.ts";
-import { TYPES, modelFile, staticFile } from "./files.ts";
+import { TYPES, modelFile, productPack, staticFile } from "./files.ts";
 import { why, deny, pathOf, sentTo, urlOf, json } from "./http.ts";
 import { importStart, jobRequest, receiptStart } from "./jobs.ts";
 import { namesRead, startReviews } from "./names-model.ts";
+import { startLooking } from "./numbers.ts";
 import { namesIn, namesOut } from "./names.ts";
+import { priceIn, pricesList } from "./prices.ts";
 import { productPage, products } from "./products.ts";
 import { ownError, errorReport } from "./reports.ts";
 import { STDB, SITE, IP_HEADER, PORT, HOST, DB, DIST } from "./settings.ts";
@@ -71,6 +73,7 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
     });
   }
   if (pathname.startsWith("/ocr-models/")) return modelFile(req, res, pathname.slice("/ocr-models/".length));
+  if (pathname.startsWith("/api/products/")) return productPack(req, res, pathname.slice("/api/products/".length));
   if (pathname === "/api/error" && req.method === "POST")
     return void errorReport(req, res).catch(e => {
       console.error("error report:", why(e));
@@ -85,6 +88,12 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
   if (pathname === "/api/names" && req.method === "POST")
     return void namesIn(req, res).catch(e => {
       console.error("names:", why(e));
+      if (!res.headersSent) json(res, 502, { error: "later" });
+    });
+  if (pathname === "/api/prices" && req.method === "GET") return pricesList(req, res);
+  if (pathname === "/api/prices" && req.method === "POST")
+    return void priceIn(req, res).catch(e => {
+      console.error("prices:", why(e));
       if (!res.headersSent) json(res, 502, { error: "later" });
     });
   if (pathname === "/api/import" && req.method === "POST")
@@ -139,6 +148,7 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
 
 server.on("upgrade", connect);
 startReviews();
+startLooking();
 
 if (SITE && !IP_HEADER)
   console.warn("LIST_IP_HEADER isn't set, so visitors that come through a proxy have no limits (.env.example).");

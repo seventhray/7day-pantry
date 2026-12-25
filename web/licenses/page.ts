@@ -69,8 +69,26 @@ export function licensesPage(assets: string, source: string): string {
     {
       name: "PP-OCR models, by way of RapidOCR",
       kind: "Apache-2.0",
-      note: "They read receipts on your device. Copyright Baidu and the PaddlePaddle Authors, and the RapidOCR Authors.",
+      note: "They read receipts on your device. Copyright Baidu and the PaddlePaddle Authors, and the RapidOCR Authors. 7day Pantry trained the one that reads the letters further, on made-up receipt lines.",
       texts: [["License", apache]],
+    },
+    {
+      name: "FoodData Central, U.S. Department of Agriculture",
+      kind: "Public domain",
+      note: "Product names, for reading the short forms on receipts. fdc.nal.usda.gov",
+      texts: [],
+    },
+    {
+      name: "Name Suggestion Index",
+      kind: "BSD-3-Clause",
+      note: "The list of store chains, with their websites from Wikidata. nsi.guide",
+      texts: [["License", file("bsd-3-nsi.txt")]],
+    },
+    {
+      name: "Open Food Facts, Open Products Facts, Open Beauty Facts and Open Pet Food Facts",
+      kind: "Open Database License 1.0",
+      note: "Product names and barcodes, for receipts. The server hands out lists made from these databases, and the lists are under the same license: /api/products/all/LICENSE.txt. The app also learned from the receipts of Open Prices how stores shorten words. opendatacommons.org/licenses/odbl/1-0",
+      texts: [],
     },
     {
       name: "AndroidX Core and WebKit",

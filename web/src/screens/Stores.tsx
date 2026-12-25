@@ -1,7 +1,8 @@
 // Adding a store, and its details.
 import { useState } from "react";
 import { storeCurrency, CURRENCIES } from "../../../shared/money.ts";
-import { siteOf, suggestStores, domainOf, learnSearch, goodSearch, searchLink } from "../../../shared/stores.ts";
+import { siteOf, domainOf, learnSearch, goodSearch, searchLink } from "../../../shared/stores.ts";
+import { suggestStores } from "../../../shared/known-stores.ts";
 import { currencyName } from "../format.ts";
 import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
@@ -23,7 +24,7 @@ export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
     setWeb("");
     onAdded?.(uid);
   };
-  const hits = suggestStores(name).filter(([n]) => !have.has(keyOf(n)));
+  const hits = suggestStores(name, S.currencyAt()).filter(([n]) => !have.has(keyOf(n)));
   return (
     <form
       className="add-store"

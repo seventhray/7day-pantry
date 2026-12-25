@@ -6,6 +6,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MODEL } from "../shared/reader-files.ts";
 
 const PORT = 4286,
   APP = `http://localhost:${PORT}`,
@@ -65,8 +66,8 @@ check(
 check("…and hides what needs a language model", !!lacks?.includes("pictures"), lacks);
 {
   const sizes = await Promise.all(
-    ["find.onnx", "read.onnx", "chars.json"].map(f =>
-      fetch(`${APP}/ocr-models/v6s/${f}`).then(async r => (r.ok ? (await r.arrayBuffer()).byteLength : 0)),
+    Object.values(MODEL).map(f =>
+      fetch(`${APP}/ocr-models/${f}`).then(async r => (r.ok ? (await r.arrayBuffer()).byteLength : 0)),
     ),
   );
   check(

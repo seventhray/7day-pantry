@@ -1,5 +1,6 @@
 // A confirmed receipt stays on the phone until the server has all it made (web/src/scans.ts).
 import type { ScanDisk } from "../web/src/scans.ts";
+import type { Asked } from "../web/src/scans.ts";
 let passed = 0,
   failed = 0;
 const check = (name: string, ok: boolean, detail = "") => {
@@ -19,7 +20,7 @@ const kept = new Map<string, any>(),
 let outboxRead = true,
   reads: () => any = () => "off";
 let locked = false,
-  names: () => Record<string, string> | "signal" | "turn" | null = () => null;
+  names: () => Asked | "signal" | "turn" | null = () => null;
 const sent: { type: string; body: any; url: string }[] = [];
 let answer: () => any = () => new Response("{}", { status: 503 });
 globalThis.fetch = (async (u: any, o: any = {}) => {
@@ -49,7 +50,8 @@ const open = () =>
       asked.push(!!now);
       return reads();
     },
-    compose: (raw, _c, said) => ({ lines: raw.lines.map(l => ({ ...l, name: said?.[l.text] ?? l.text })) }) as any,
+    compose: (raw, _c, asked) =>
+      ({ lines: raw.lines.map(l => ({ ...l, name: asked?.said?.[l.text] ?? l.text })) }) as any,
     readLines: async () => names(),
     waiting: id => !outboxRead || waiting.has(id),
     changed() {},
@@ -146,7 +148,7 @@ check(
   JSON.stringify(n()),
 );
 s = open();
-names = () => ({ "NEW ONE": "Plums" });
+names = () => ({ said: { "NEW ONE": "Plums" } });
 s.start();
 check(
   "…also after the app was closed, and then the names go to their lines",

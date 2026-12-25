@@ -4,6 +4,7 @@
 // words, and a name that isn't common grocery words waits until three devices sent it.
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { asName, asPrinted, handedOut, lineKey, type Line, type Printed } from "../shared/shared-names.ts";
+import { saidBy } from "../shared/product-words.ts";
 import { textKey } from "../shared/receipt-ocr.ts";
 import { NOT_HERE } from "./extras.ts";
 import { json, readBody } from "./http.ts";
@@ -125,8 +126,9 @@ export async function namesRead(req: IncomingMessage, res: ServerResponse) {
       const month = new Date().toISOString().slice(0, 7);
       changeNames((all, never) => {
         open.forEach((p, i) => {
-          // The printed words once more are no answer.
-          const name = never.has(said[i]!.toLowerCase()) || textKey(said[i]!) === p.text ? "" : said[i]!;
+          // The printed words once more are no answer, and a word that nothing printed can be short for is a guess.
+          const ok = !never.has(said[i]!.toLowerCase()) && textKey(said[i]!) !== p.text && saidBy(p.text, said[i]!),
+            name = ok ? said[i]! : "";
           all.set(lineKey(p), { names: [], ...all.get(lineKey(p)), ...p, guess: { name, month } });
         });
         return true;

@@ -19,6 +19,7 @@ import {
   codesOf,
   composeReceipt,
   countedIn,
+  IGNORED,
   receiptPrint,
   toldOf,
   unreadLines,
@@ -52,7 +53,7 @@ check(
 );
 check(
   "the store, date, subtotal and total",
-  r.store === "WALMART" && r.date === "2026-12-18" && r.subtotal === 44.99 && r.total === 45.83,
+  r.store === "Walmart" && r.date === "2026-12-18" && r.subtotal === 44.99 && r.total === 45.83,
 );
 check("a barcode is kept apart from the words", by("GV WHL MLK GAL")?.code === "007874235186");
 check(
@@ -163,6 +164,62 @@ check(
 );
 check("a coupon lowers its line's total", line("CHKN BRST 2.5LB")?.total === 847);
 // Currency: a receipt is read in its store's, and its amounts say what they are in
+{
+  const wide = parseOcr(
+    rowsOnly([
+      "ALDI",
+      "ICE CREAM 3.99 1",
+      "RAISIN BRAN 4.00",
+      "Sub t o t a 1 7.99",
+      "To t a 1 7.99",
+      "C as h 20.00",
+      "C h an ge 12.01",
+    ]),
+  );
+  check(
+    "words printed wide are read as one, and a stray mark after a price doesn't cost the price",
+    wide.lines.map(l => `${l.text} ${l.price}`).join() === "ICE CREAM 3.99,RAISIN BRAN 4" &&
+      wide.subtotal === 7.99 &&
+      wide.total === 7.99,
+    JSON.stringify([wide.lines, wide.subtotal, wide.total]),
+  );
+  const named = (rows: string[], stores: string[]) =>
+    parseOcr(rowsOnly([...rows, "MILK 3.48", "TOTAL 3.48"]), stores).store;
+  check(
+    "a logo read a letter or two wrong is still the household's store",
+    [
+      named(["OSTCO", "4365 Richmond Road"], ["Costco", "Aldi"]),
+      named(["publ X"], ["Publix"]),
+      named(["I\u00d6LE FOODS"], ["Whole Foods"]),
+      named(["WH\u00d6LE FOODS"], ["Whole Foods"]),
+    ].join() === "Costco,Publix,Whole Foods,Whole Foods",
+  );
+  check(
+    "…and a shop with a name of its own, a short one or one between two of them isn't",
+    [named(["MARIGOLD FOODS"], ["Target"]), named(["ALDO"], ["Aldi"]), named(["MARTS"], ["Marks", "Marty"])].join() ===
+      "MARIGOLD FOODS,ALDO,MARTS",
+  );
+  check(
+    "an address or a greeting is no store",
+    named(["THANK YOU FOR SHOPPING", "4365 Richmond Road", "Warrensville Heights, OH"], []) === "" &&
+      named(["WELCOME", "Corner Grocer"], []) === "Corner Grocer",
+  );
+  const near = parseOcr(
+    rowsOnly(["WHOLE FOODS", "V8 FC $4.19 4", "OG STRAWBERRIES", "2 $6.99 ea 13.98", "Tota1 18.17", "Cas 20.00"]),
+  );
+  check(
+    "a stray digit after a price, a quantity without its @, and Tota1",
+    near.lines.map(l => `${l.text} ${l.qty} ${l.price}`).join() === "V8 FC 1 4.19,OG STRAWBERRIES 2 13.98" &&
+      near.total === 18.17,
+    JSON.stringify([near.lines, near.total]),
+  );
+  const pounds = parseOcr(rowsOnly(["WHOLE FOODS", "BF CHK STEW MEAT", "1.99 ]b @ $7.99 /]b 15.90", "TOTAL 15.90"]));
+  check(
+    "pounds are pounds when the l is read as a bracket",
+    pounds.lines.length === 1 && pounds.lines[0]!.weight === "1.99 lb" && pounds.lines[0]!.price === 15.9,
+    JSON.stringify(pounds.lines),
+  );
+}
 const yen = rowsOnly(["TOKYO MART", "MILK 398", "RICE 1,280", "TOTAL 1,678", "2026-12-20"]),
   money = new Map([["Tokyo Mart", "JPY"]]);
 const inYen = readReceiptOcr(yen, [], { stores: ["Tokyo Mart"], money });
@@ -354,6 +411,7 @@ const numbers = codesOf([
     { code: "4129", store: "Aldi", item: "Apples" },
     { code: "037000907015", store: "Walmart", item: "Paper towels" },
     { code: "20296000000", store: "BJ's", item: "Ground beef" },
+    { code: "028400694353", store: "Kroger", item: "Chips" },
   ]),
   at = (code: string, store: string) => toldOf({ text: "", code }, { codes: numbers }, store) ?? "";
 check(
@@ -366,6 +424,14 @@ check("…and as BJ's prints it, without the zeros in front", at("3700090701", "
 check(
   "a barcode the store printed itself counts there, whatever the price in it, and nowhere else",
   at("202960012345", "BJ's") === "Ground beef" && at("20296000000", "Target") === "",
+);
+check(
+  "a maker's barcode that starts with 02 is no store's: known everywhere, and not mixed up with the maker's others",
+  at("028400694353", "Target") === "Chips" &&
+    at("002840069435", "Walmart") === "Chips" &&
+    at("28400694353", "BJ's") === "Chips" &&
+    at("028400694360", "Kroger") === "",
+  JSON.stringify([at("028400694353", "Target"), at("002840069435", "Walmart"), at("028400694360", "Kroger")]),
 );
 check("a store's own number counts there", at("410037", "ALDI") === "Oats");
 check("…and nowhere else", at("410037", "Walmart") === "" && at("410037", "") === "");
@@ -724,6 +790,510 @@ check(
   !tidied(["BIOLADEN", "Vollmilch 1,19 A", "SUMME EUR 5,67"], "EUR").adds &&
     !tidied(["SHOP", "MILK 3.48", "SUBTOTAL 5.00", "TAX 0.30", "TOTAL 5.30"]).adds,
 );
+
+// ---- what stores print beside a product's name
+const texts = (rows: string[], stores: string[] = []) => parseOcr(rowsOnly(rows), stores).lines.map(l => l.text);
+check(
+  "Target's letters for the tax are no part of a name, and its refund values are no products",
+  texts([
+    "TARGET",
+    "003080594 TIDE 2X T $10.99",
+    "Refund Value $8.68",
+    "071180191 MP FRUIT CUP FN $5.02",
+    "271700135 SPARKLNG ICE TF P $0.95",
+    "284101094 CHOBANI FF $1.00",
+    "SUBTOTAL $17.96",
+    "TOTAL $17.96",
+  ]).join() === "TIDE 2X,MP FRUIT CUP,SPARKLNG ICE,CHOBANI",
+  texts(["TARGET", "003080594 TIDE 2X T $10.99", "071180191 MP FRUIT CUP FN $5.02", "TOTAL $16.01"]).join(),
+);
+check(
+  "a warehouse's E before the number and F behind the name are neither",
+  texts([
+    "COSTCO",
+    "E 19813 MUSHROOMS 3.99",
+    "EEE 638854 MINI WONTONS 9.49",
+    "8789 PINEAPPLE 2.99",
+    "TOTAL 16.47",
+  ]).join() === "MUSHROOMS,MINI WONTONS,PINEAPPLE" &&
+    texts([
+      "SAM'S CLUB",
+      "980328212 HADDOCKFILLF 10.98",
+      "980419058 TRIPLE BERRF 9.98",
+      "980041643 CHOC CHIPS F 7.98",
+      "980115942 GREATGRAINSF 6.98",
+      "980031680 PORK LOIN 17.78",
+      "980051758 SPINACH 4.98",
+      "TOTAL 58.68",
+    ]).join() === "HADDOCKFILL,TRIPLE BERR,CHOC CHIPS F,GREATGRAINS,PORK LOIN,SPINACH",
+);
+check(
+  "how many there are, at the start of every line, is the quantity",
+  (() => {
+    const l = parseOcr(rowsOnly(["TESCO", "2 Angel Delight Banana 1.00", "1 Greek Yogurt 0.80", "TOTAL 1.80"])).lines;
+    return (
+      l[0]?.text === "Angel Delight Banana" && l[0].qty === 2 && l[0].each === 0.5 && l[1]?.text === "Greek Yogurt"
+    );
+  })() && texts(["SHOP", "7 UP LIME 1.00", "GREEK YOGURT 0.80", "TOTAL 1.80"])[0] === "7 UP LIME",
+);
+check(
+  "a number with a letter at its end is still the product's; a cancelled item and an original price are no products",
+  (() => {
+    const l = parseOcr(
+      rowsOnly([
+        "WALMART",
+        "FIXODENT 003700071650H 11.98 N",
+        "ORIGINAL PRICE 4.97",
+        "JS PORK SHOULDER 3.29",
+        "ITEM CANCELLED 1.25",
+        "TOTAL 15.27",
+      ]),
+    ).lines;
+    return l.map(x => x.text).join() === "FIXODENT,JS PORK SHOULDER" && l[0]?.code === "003700071650";
+  })(),
+);
+check(
+  "Aldi's sum of its goods is no product",
+  texts(["ALDI", "SQUASH 0.89 B", "PASTA PENNE 0.42 A", "Goods: 1.31", "Total: 1.31"]).join() === "SQUASH,PASTA PENNE",
+);
+check(
+  "words of a house stay as they are",
+  readableName("HAIR DRYER", () => "dreyers") === "Hair dryer" &&
+    readableName("WET DOG FOOD", w => (w === "WET" ? "wheat" : "")) === "Wet dog food" &&
+    readableName("HD FOIL") === "Heavy duty foil" &&
+    readableName("*JS DIET LEMONADE 2L") === "Diet lemonade" &&
+    readableName("GV CRM CHKN") === "Cream of chicken soup",
+);
+
+// ---- things bought once, gift cards, and lines ignored before
+const asides = (rows: string[], t: Partial<Taught> = {}) =>
+  composeReceipt(parseOcr(rowsOnly(rows)), { known: [], ...t })
+    .lines.filter(l => l.aside)
+    .map(l => l.text)
+    .join();
+check(
+  "clothes, tools and toys start as ignored; soap, food and what is named after them don't",
+  asides([
+    "WALMART",
+    "WRG JEAN 19.97",
+    "HAIR DRYER 14.88",
+    "SOLAR LIGHT 3.97",
+    "TAPE MEASURE 5.00",
+    "PAPER TOWELS 11.97",
+    "DL HAND SOAP 3.12",
+    "TOASTER PASTRY 2.50",
+    "SKIRT STEAK 12.10",
+    "LIGHT BULBS 6.00",
+    "CAT TOYS 4.00",
+    "ARM&HAMMER 8.99",
+    "TOTAL 92.50",
+  ]) === "WRG JEAN,HAIR DRYER,SOLAR LIGHT,TAPE MEASURE",
+);
+check(
+  "Target's headings say it too, but for the paper goods under HOME",
+  asides([
+    "TARGET",
+    "GROCERY",
+    "055020208 SKITTLES FN 4.00",
+    "HOME",
+    "050070119 F O THRSH T 53.99",
+    "253020295 GLAD T 9.49",
+    "CLEANING SUPPLIES",
+    "003080594 TIDE 2X T 10.99",
+    "SUBTOTAL 78.47",
+    "TOTAL 78.47",
+  ]) === "F O THRSH",
+);
+check(
+  "one that is on the household's list is matched all the same",
+  asides(["WALMART", "HAIR DRYER 14.88", "TOTAL 14.88"], { known: ["Hair dryer"] }) === "",
+);
+check(
+  "a gift card is part of the sum and no product",
+  parseOcr(rowsOnly(["TARGET", "GIFT CARD 25.00", "BIRTHDAY CARD 4.99", "SUBTOTAL 29.99", "TOTAL 29.99"]))
+    .lines.map(l => `${l.text} ${!!l.fee}`)
+    .join() === "GIFT CARD true,BIRTHDAY CARD false",
+);
+{
+  const names = new Map([["GV BLK BEANS", IGNORED]]),
+    raw = parseOcr(rowsOnly(["WALMART", "GV BLK BEANS 2.48", "BC SDNLY SL 1.72", "TOTAL 4.20"])),
+    l = composeReceipt(raw, { known: [], names }).lines[0]!;
+  check(
+    "a line ignored before is ignored again, with its name in case it is wanted",
+    l.aside === true && l.name === "Black beans" && l.match === "",
+    JSON.stringify(l),
+  );
+  const asked = (t: Partial<Taught>) =>
+    unreadLines(raw, { known: [], ...t })
+      .map(l => l.text)
+      .join();
+  check(
+    "…and the server is not asked what it is",
+    asked({ names: new Map([["BC SDNLY SL", IGNORED]]) }) === "" && asked({}) === "BC SDNLY SL",
+  );
+}
+check(
+  "a coupon whose amount wasn't read is no product, and neither is what comes after a subtotal without one",
+  texts([
+    "TARGET",
+    "055020208 SKITTLES 4.00",
+    "522000000762 MFR COUPON 00-",
+    "049000476 DOVE 3.00",
+    "SUBTOTAL",
+    "VISA CHARGE 7.00",
+    "SUBTOTAL 4.54-",
+  ]).join() === "SKITTLES,DOVE",
+);
+
+// ---- from receipts of Open Prices
+const bought = (rows: string[]) =>
+  parseOcr(rowsOnly(rows)).lines.map(l =>
+    [l.text, l.price, l.qty, l.each, l.discount, l.weight, l.perWeight].join("|"),
+  );
+const lidl = bought([
+  "LIDL",
+  "Toffee Yum Yum 3 x £0.79 2.37 A",
+  "Coupon Plus bakery reward -0.79",
+  "15% off Coupon -0.24",
+  "Panini Roll 2 x £0.35 0.70 A",
+  "Pepsi Max 2 x £0.35 1.99 A",
+  "TOTAL 4.03",
+]);
+check(
+  "a discount printed as -0.79 is taken off, also one that says how many percent",
+  lidl[0] === "Toffee Yum Yum|2.37|3|0.79|1.03||0",
+  lidl.join(),
+);
+check(
+  "how many and at how much, behind the name, is no part of it, where that comes to the price",
+  lidl[1] === "Panini Roll|0.7|2|0.35|0||0" && lidl[2] === "Pepsi Max 2 x £0.35|1.99|1|0|0||0",
+  lidl.join(),
+);
+const ordered = bought([
+  "SHOPRITE",
+  "Order #2026-07-10_1300_740019_813 34 items 69.47",
+  "PLUM TREE RIPE $2.79 Qty: 1.47 Ib $4.10",
+  "Cotton Candy, $1.49 Qty: 2 oz $2.98",
+  "SKU: 00014200003259",
+]);
+check(
+  "a list of what was ordered: weight or number, and no row that is about the order",
+  ordered.join() === "PLUM TREE RIPE|4.1|1|0|0|1.47 lb|2.79,Cotton Candy,|2.98|2|1.49|0||0",
+  ordered.join(),
+);
+const shoprite = bought([
+  "SHOPRITE",
+  "LNF EGG NDL HOMESTPC 1.99",
+  "SRBB BLCK BEAN PC 0.79",
+  "LEMONS 115 PC 0.50",
+  "SPONGE 6PC 2.00",
+  "BANANAS 1.10",
+  "TOTAL 6.38",
+]).map(l => l.split("|")[0]);
+check(
+  "ShopRite's mark for a price with its card is no part of a name, and six pieces are",
+  shoprite.join() === "LNF EGG NDL HOMEST,SRBB BLCK BEAN,LEMONS 115,SPONGE 6PC,BANANAS",
+  shoprite.join(),
+);
+check(
+  "a word cut off at the edge of the paper is left out, and ounces with a point are a size",
+  readableName("MUSHROOMS WHITE BROWN OR") === "Mushrooms white brown" &&
+    readableName("PITTED BLACK OLIVES XL").endsWith("xl") &&
+    readableName("38 oz. Ketchup") === "Ketchup" &&
+    readableName("SRBB NAVY BEANS") === "Navy beans" &&
+    readableName("APPLE,GALA ORG") === "Apple gala organic" &&
+    readableName("Crispy Chicken Str") === "Crispy chicken strips" &&
+    readableName("ORG LG FR EGG") === "Organic free range eggs",
+  [
+    readableName("MUSHROOMS WHITE BROWN OR"),
+    readableName("PITTED BLACK OLIVES XL"),
+    readableName("38 oz. Ketchup"),
+  ].join(),
+);
+
+/** The same rows, with each price in a box of its own at the right. */
+const priced = (texts: string[]): Ocr => ({
+  width: 600,
+  height: 40 * texts.length,
+  lines: texts.flatMap((t, i) => {
+    const [, words = "", price = ""] = /^(.*?)(?: (\S*\d[.,]\d\d))?$/.exec(t)!,
+      box = (from: number, to: number): Ocr["lines"][number]["box"] => [from, i * 40, to, i * 40 + 30];
+    return [
+      { text: words, box: box(10, 340), conf: 1 },
+      ...(price ? [{ text: price, box: box(480, 590), conf: 1 }] : []),
+    ];
+  }),
+});
+const trader = (paid: string, price: string) =>
+  parseOcr(
+    priced([
+      "TRADER JOE'S",
+      "FRENCH GREEN BEANS $2.49",
+      "CHICKEN GYOZA $3.99",
+      `VINEGAR BALSAMIC ORGANIC ${price}`,
+      "SPARKLING WATERMELON JUI $3.98",
+      "2 @ $1.99",
+      "Bottle Deposit $0.10",
+      "2 @ $0.05",
+      "Total Bottle Deposit $0.10",
+      "Items in Transaction:6",
+      `Balance to pay $${paid}`,
+      `VISA $${paid}`,
+    ]),
+  );
+const summed = (r: ReturnType<typeof parseOcr>) => `${r.total}|${r.lines.map(l => l.price).join()}`;
+check(
+  "Trader Joe's: the balance to pay is the total, and the sum of the deposits is no product and no total",
+  summed(trader("16.55", "$5.99")) === "16.55|2.49,3.99,5.99,3.98,0.1",
+  summed(trader("16.55", "$5.99")),
+);
+check(
+  "a dollar sign read as a digit is put right where the receipt adds up for it, and a price that is right stays",
+  summed(trader("16.55", "85.99")) === "16.55|2.49,3.99,5.99,3.98,0.1" &&
+    summed(trader("96.55", "85.99")) === "96.55|2.49,3.99,85.99,3.98,0.1",
+  `${summed(trader("16.55", "85.99"))} ${summed(trader("96.55", "85.99"))}`,
+);
+const wholeFoods = bought([
+  "WHOLE FOODS",
+  "FRTST JUMBO BLUEBERRY $11.98 F",
+  "Qty 2 $5.99 ea",
+  "7SUN OG FRMR MRKT MUSLI $7.00 F",
+  "Reg $8.99",
+  "Savings with Prime ($1.99)",
+  "MRNKMB GNGR LMN KMBCH $9.42 F",
+  "Qty 3 Reg $4.29 ea",
+  "Savings with Prime ($3.45)",
+  "Subtotal: $33.84",
+  "Total Savings: -$5.44",
+  "Net Sales: $28.40",
+  "Total: $28.40",
+]);
+check(
+  "Whole Foods: how many and the price before a sale are no products, and the sale is taken off once",
+  wholeFoods.map(l => l.split("|").slice(0, 5).join("|")).join() ===
+    "FRTST JUMBO BLUEBERRY|11.98|2|5.99|0,7SUN OG FRMR MRKT MUSLI|7|1|0|0,MRNKMB GNGR LMN KMBCH|9.42|3|3.14|0",
+  wholeFoods.join(),
+);
+
+const drugs = parseOcr(
+  rowsOnly([
+    "LONDON DRUGS",
+    "PACIFIC FOODS SOUP 5.99",
+    "DEPOSIT .10",
+    "ORGANIC RUBY 6.39",
+    "NAIRNS COOKIES 4.49",
+    "**** TAX .40 BAL 17.37",
+  ]),
+);
+check(
+  "London Drugs: the tax and the balance on one row, and a price without a zero",
+  `${drugs.tax}|${summed(drugs)}` === "0.4|17.37|5.99,0.1,6.39,4.49",
+  `${drugs.tax}|${summed(drugs)}`,
+);
+
+// ---- the ways of other chains, rows as they print them
+const listed = (r: ReturnType<typeof parseOcr>) =>
+    r.lines
+      .map(
+        l =>
+          `${l.text} ${l.price}${l.qty > 1 ? ` x${l.qty}` : ""}${l.discount ? ` -${l.discount}` : ""}${l.weight ? ` ${l.weight}` : ""}`,
+      )
+      .join("; "),
+  asRows = (rows: string[]) => parseOcr(rowsOnly(rows));
+const publix = asRows([
+  "Publix",
+  "N/O LF WHEAT BREAD 3.99 F",
+  "COCA-COLA CLASSIC 5.29 T F",
+  "SPRITE 12 PK 12 OZ 5.29 t F",
+  "Promotion -5.29 T F",
+  "TOP SIRLOIN STEAK 11.74 F",
+  "You Saved 3.92",
+  "BRC FLRT EAT SMART",
+  "1 @ 3 FOR 10.00 3.34 F",
+  "AVOCADOS HASS",
+  "4 @2 FOR 4.00 8.00 F",
+  "POTATOES RUSSET",
+  "0.65 lb @ 1.29/lb 0.84 F",
+  "PERFECT BAR MINI 2.59 F",
+  "Vendor Coupon -3.00 F",
+  "Order Total 32.79",
+  "Regular Tax 0.40",
+  "Local Tax 0.13",
+  "Grand Total 33.32",
+  "Credit Payment 33.32",
+  "Change 0.00",
+]);
+check(
+  "Publix: two tax letters, so many for so much, savings that are off already, a coupon off the whole, its own totals",
+  listed(publix) ===
+    "N/O LF WHEAT BREAD 3.99; COCA-COLA CLASSIC 5.29; SPRITE 12 PK 12 OZ 5.29 -5.29; TOP SIRLOIN STEAK 11.74; BRC FLRT EAT SMART 3.34; AVOCADOS HASS 8 x4; POTATOES RUSSET 0.84 0.65 lb; PERFECT BAR MINI 2.59" &&
+    [publix.subtotal, publix.tax, publix.total, publix.off].join() === "32.79,0.53,33.32,3",
+  `${listed(publix)} | ${[publix.subtotal, publix.tax, publix.total, publix.off]}`,
+);
+const albertsons = [
+  asRows([
+    "Albertsons",
+    "MEAT",
+    "BF RIBEYE STK BI C 23.60 B",
+    "Resular Price 44.95",
+    "Sale Savings 21.35-",
+    "PRODUCE",
+    "0.59 lb @ $0.99 /lb",
+    "WT BROCCOLI CROWNS 0.58 B",
+    "2 QTY BLUEBERRIE 3.99 B",
+    "Regular Price 7.98",
+    "Sale Savings 3.99-",
+    "ADDITIONAL DISCOUNTS",
+    "BASKET $4 OFF 4.00-S",
+    "TAX 0.79",
+    "**** BALANCE 24.96",
+  ]),
+  asRows([
+    "Albertsons",
+    "GROCERY Price You Pay",
+    "2113050633 SIG PASTA FARFALLE 1.39 0.64 S",
+    "forU Store Coupon -0.75",
+    "2113004872 2@ LUC CHESE SRP CHED 5.58 3.58 S",
+    "forU Store Coupon -2.00",
+    "4087 RED ROMA TOMATOES 2.25 2.25 S",
+    "WT 1.51 lb @ $1.49 /lb",
+    "ADDITIONAL DISCOUNTS",
+    "Basket Savings -1.00",
+    "TAX 0.00",
+    "**** BALANCE 5.47",
+  ]),
+];
+check(
+  "Albertsons: what was saved is off the price already, in one column and in two; what is off the basket is off no line",
+  albertsons.map(r => `${listed(r)} | off ${r.off}`).join(" || ") ===
+    "BF RIBEYE STK BI C 23.6; BROCCOLI CROWNS 0.58 0.59 lb; BLUEBERRIE 3.99 x2 | off 4 || " +
+      "SIG PASTA FARFALLE 0.64; LUC CHESE SRP CHED 3.58 x2; RED ROMA TOMATOES 2.25 1.51 lb | off 1",
+  albertsons.map(r => `${listed(r)} | off ${r.off}`).join(" || "),
+);
+const meijer = asRows([
+  "meijer",
+  "MEIJER SAVINGS",
+  "SPECIALS 4.76",
+  "SAVINGS TOTAL 4.76",
+  "GROCERY",
+  "4011 BANANAS 1.12 F",
+  "2.08 lb @ 1 lb / .54",
+  "*81204900510 STRAWBERRIES",
+  "2 @ 2/ 5.00",
+  "was 7.98 now 5.00 F",
+  "1254667304 GUM 1.99R FT",
+  "2270010065 LIP COLOR 7.97 CT",
+  "=> FREE item -7.97 CT",
+  "COUPONS",
+  "54610012050 Vendor Coupon -.50 F",
+  "TOTAL",
+  "MI 6% Sales Tax .06",
+  "TOTAL TAX .06",
+  "TOTAL 7.67",
+]);
+check(
+  "Meijer: was and now, pounds, a free one, coupons at the end, and a tax that is said twice",
+  listed(meijer) === "BANANAS 1.12 2.08 lb; STRAWBERRIES 5 x2; GUM 1.99; LIP COLOR 7.97 -7.97" &&
+    [meijer.tax, meijer.total, meijer.off].join() === "0.06,7.67,0.5",
+  `${listed(meijer)} | ${[meijer.tax, meijer.total, meijer.off]}`,
+);
+const kroger = asRows([
+    "Kroger",
+    "2 @ 10/10.00",
+    "JR MINTS 2.00 B",
+    "2 @ 0.25",
+    "SC STOR CLOSE 25% OFF 0.50-B",
+    "1 @ 10/3.80",
+    "KRO YOGURT 0.38 B",
+    "SC KROGER SAVINGS 0.40",
+    "TAX 0.12",
+    "**** BALANCE 2.00",
+  ]),
+  sprouts = asRows([
+    "SPROUTS",
+    "Total: USD$ 11.15",
+    "PRODUCE",
+    "LEMONS 1.00 T F",
+    "3 @ 3 FOR 1.00",
+    "BANANAS YELLOW",
+    "3.33 lb 0 $0.69/lb $2.30 N F",
+    "ORG WALNUT BUTTER $6.69 N F",
+    "TOTAL SALES $9.99",
+    "TAX $1.16",
+    "BALANCE DUE $11.15",
+  ]);
+check(
+  "Kroger: how many stands above the line, and a saving without a minus is off already",
+  listed(kroger) === "JR MINTS 2 x2 -0.5; KRO YOGURT 0.38" && kroger.total === 2,
+  listed(kroger),
+);
+check(
+  "Sprouts: a total above the products doesn't end them",
+  listed(sprouts) === "LEMONS 1 x3; BANANAS YELLOW 2.3 3.33 lb; ORG WALNUT BUTTER 6.69" && sprouts.subtotal === 9.99,
+  `${listed(sprouts)} | ${sprouts.subtotal}`,
+);
+const beside = parseOcr({
+  width: 600,
+  height: 200,
+  lines: [
+    ...["Hy-Vee", "HYV CHILI BEANS", "CHEEZ-IT SNAPD", "TOTAL"].map((text, i) => ({
+      text,
+      box: [10, i * 40, 200, i * 40 + 30] as [number, number, number, number],
+      conf: 1,
+    })),
+    ...["", "0.69 F", "3.28 F", "3.97"].flatMap((text, i) =>
+      text ? [{ text, box: [320, i * 40, 380, i * 40 + 30] as [number, number, number, number], conf: 1 }] : [],
+    ),
+    { text: "Total number of items", box: [440, 40, 590, 70], conf: 1 },
+  ],
+});
+check(
+  "words beside the paper are no part of its rows",
+  listed(beside) === "HYV CHILI BEANS 0.69; CHEEZ-IT SNAPD 3.28",
+  listed(beside),
+);
+{
+  const named = {
+      name: "Bread",
+      text: "BREAD",
+      match: "",
+      price: 5,
+      qty: 1,
+      each: 0,
+      size: "",
+      weight: "",
+      perWeight: 0,
+    },
+    r = (off: number) => tidy({ total: 4, off, lines: [{ ...named, discount: 0, code: "" }] }, [], "USD").adds;
+  check("what is off the whole receipt counts when its lines are added up", r(1) && !r(0));
+}
+{
+  // Target's tax letters stand between the name and the price
+  const piece = (text: string, x: number, y: number, conf = 0.98) => ({
+      text,
+      conf,
+      box: [x, y, x + 14 * text.length, y + 30] as [number, number, number, number],
+    }),
+    r = parseOcr({
+      width: 600,
+      height: 300,
+      lines: [
+        piece("267060222 LETTUCE", 40, 40),
+        piece("Fč", 320, 40),
+        piece("$2.99", 420, 40),
+        piece("271080063 AQUAF 2PK", 40, 80),
+        piece("i", 340, 80, 0.64),
+        piece("$4.00", 420, 80),
+        piece("SUBTOTAL", 200, 120),
+        piece("$6.99", 420, 120),
+      ],
+    });
+  check(
+    "a speck over a tax letter and a faint stroke are no part of a name",
+    listed(r) === "LETTUCE 2.99; AQUAF 2PK 4",
+    listed(r),
+  );
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

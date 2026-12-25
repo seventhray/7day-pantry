@@ -6,15 +6,20 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { MODELS, ROOT } from "../gateway/settings.ts";
-import { READER } from "../shared/reader-files.ts";
+import { MODEL } from "../shared/reader-files.ts";
 
-// PP-OCRv6 small, as RapidOCR gives them out: the ones ocr/ reads with. A device keeps them by name, so another model
-// gets another folder (shared/reader-files.ts).
-const FROM = "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6";
-const FILES: Record<string, [file: string, sha256: string]> = {
-  "find.onnx": ["det/PP-OCRv6_det_small.onnx", "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f"],
-  "read.onnx": ["rec/PP-OCRv6_rec_small.onnx", "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"],
-};
+// PP-OCRv6 small, as RapidOCR gives them out: the ones ocr/ reads with. "read" is trained further by 7day Pantry on
+// made-up receipt lines, faint ones among them, and is under the same license (Apache-2.0).
+const FILES = {
+  find: [
+    "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6/det/PP-OCRv6_det_small.onnx",
+    "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+  ],
+  read: [
+    `https://7daypantry.com/ocr-models/${MODEL.read}`,
+    "8ba0b7e27cae553f57ae015c21e47a953295896a1ee2ed8767b98f1ca7e87775",
+  ],
+} as const;
 const sumOf = (b: Buffer) => crypto.createHash("sha256").update(b).digest("hex");
 /** Whole or not at all: a file is under its name only once it is complete. */
 function put(file: string, bytes: Buffer | string) {
@@ -23,14 +28,14 @@ function put(file: string, bytes: Buffer | string) {
   fs.renameSync(`${file}.half`, file);
 }
 
-async function model(name: string, dir: string): Promise<Buffer> {
-  const [from, sum] = FILES[name]!,
-    file = path.join(dir, name);
+async function model(name: keyof typeof FILES, to: string): Promise<Buffer> {
+  const [from, sum] = FILES[name],
+    file = path.join(to, MODEL[name]);
   if (fs.existsSync(file)) {
     const there = fs.readFileSync(file);
     if (sumOf(there) === sum) return there;
   }
-  const r = await fetch(`${FROM}/${from}`, { signal: AbortSignal.timeout(300_000) });
+  const r = await fetch(from, { signal: AbortSignal.timeout(300_000) });
   if (!r.ok) throw new Error(`Couldn't download a receipt model: ${r.status}`);
   const bytes = Buffer.from(await r.arrayBuffer());
   if (sumOf(bytes) !== sum) throw new Error("A receipt model isn't the expected file. Try again.");
@@ -76,11 +81,11 @@ export function noteOf(onnx: Buffer, name: string): string | undefined {
 }
 
 export async function receiptModels(to = MODELS) {
-  const dir = path.join(to, READER),
-    [, read] = await Promise.all([model("find.onnx", dir), model("read.onnx", dir)]);
+  const [, read] = await Promise.all([model("find", to), model("read", to)]),
+    list = path.join(to, MODEL.chars);
   const chars = noteOf(read, "character")?.split("\n");
   if (!chars || chars.length < 1000) throw new Error("The receipt model doesn't say which characters it knows.");
-  if (!fs.existsSync(path.join(dir, "chars.json"))) put(path.join(dir, "chars.json"), JSON.stringify(chars));
+  if (!fs.existsSync(list)) put(list, JSON.stringify(chars));
   const ort = path.dirname(createRequire(path.join(ROOT, "web/package.json")).resolve("onnxruntime-web")),
     { version } = JSON.parse(fs.readFileSync(path.join(ort, "../package.json"), "utf8")) as { version: string },
     program = path.join(to, `ort-${version}.wasm`);

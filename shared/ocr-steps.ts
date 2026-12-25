@@ -7,10 +7,15 @@
 import type { Ocr, RawReceipt } from "./receipt-ocr.ts";
 
 /** What the phone's reader (web/src/ocr.worker.ts) is asked, and what it answers. */
-export type Ask = { photo: Blob; models: string; /** Longest side the first model gets. */ side: number };
+export type Ask = {
+  photo: Blob;
+  /** Where each file is. */ models: { find: string; read: string; chars: string };
+  /** Longest side the first model gets. */ side: number;
+  /** Reading it again, larger: how far it was turned the first time. */ turn?: number;
+};
 export type Told =
   | { step: "models" | "reading"; part: number }
-  | { ocr: Ocr; loadMs: number; findMs: number; readMs: number; threads: number }
+  | { ocr: Ocr; /** Quarter turns. */ turn: number; loadMs: number; findMs: number; readMs: number; threads: number }
   | { error: string };
 /** A receipt a phone read, and how long it took. */
 export type Read = { raw: RawReceipt; currency: string; ms: number };
@@ -197,6 +202,20 @@ export function slantOf(q: Quad): { tilt?: number; high?: number } {
     high = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
   if (dx < high * 1.2) return {};
   return { tilt: Math.round(((q[1][1] - q[0][1]) / dx) * 10000) / 10000, high: Math.round(high * 10) / 10 };
+}
+// A line's box under 24 high, as the first model saw it, is small print: some of its lines are missed and letters are
+// mistaken for others. At 40 they are not. More than two and a half times larger adds nothing.
+const SMALL = 24,
+  GOOD = 40,
+  MOST = 2.5,
+  LONGEST = 2400;
+/** The longest side to read a photo with small print again at, or 0 when it isn't small. */
+export function largerSide(ocr: Ocr, side: number): number {
+  const high = ocr.lines.flatMap(l => (l.high ? [l.high] : [])).sort((a, b) => a - b),
+    long = Math.max(ocr.width, ocr.height),
+    seen = (high[high.length >> 1] ?? 0) * Math.min(1, side / long);
+  if (!seen || seen >= SMALL) return 0;
+  return Math.round(Math.min(LONGEST, Math.min(long, side) * Math.min(MOST, GOOD / seen)));
 }
 /** One box laid flat into its place in a batch (blue, green, red; -1 to 1; the rest of its row stays 0). */
 export function cutOut(

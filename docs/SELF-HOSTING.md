@@ -60,6 +60,15 @@ the services yourself and set `LIST_SEARXNG` and `LIST_OCR`.
 
 To turn one off, take it out of that line. Then run `docker compose --profile "*" down` and `docker compose up -d`. The data stays.
 
+Product names for receipts are better with a list of products. Run `node scripts/product-numbers.ts` in a copy of this repository, with
+Node 24 and `unzip`. It downloads about 2 GB from the USDA and Open Food Facts and puts about 110 MB in `.tools/products`. For containers, let
+that folder in as for the privacy page and name it in `LIST_PRODUCTS`. Without the list the app uses the smaller list of words that comes with
+it.
+
+With `LIST_UPCITEMDB=1` the server also looks up product numbers that aren't in that list, at upcitemdb.com. It asks about two numbers every
+15 minutes, which stays below the 100 free requests a day, and keeps the answers in `numbers.json` beside `names.json`. It sends the product
+number and nothing about a household. Read their terms first: https://www.upcitemdb.com/terms. Say on your privacy page that you use it.
+
 Importing a picture of a list or a recipe needs a language model that sees pictures, which takes a graphics card. Run one with an
 OpenAI-style API, such as llama.cpp or Ollama, and set `LIST_LLM` and `LIST_LLM_MODEL`. The model then also checks the names people correct
 on receipts, before other households get them.

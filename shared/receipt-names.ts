@@ -17,19 +17,32 @@ import {
   type Receipt,
   type Ocr,
 } from "./receipt-ocr.ts";
+import { elsewhere } from "./known-stores.ts";
 import { digitsOf, minorOf, usualTax } from "./money.ts";
-import { readableName } from "./receipt-words.ts";
+import type { Meant, Reader } from "./product-words.ts";
+import { boughtOnce } from "./receipt-goods.ts";
+import { byPrice, type Priced } from "./receipt-prices.ts";
+import { plainWords, readableName } from "./receipt-words.ts";
+
+/** What a line that was ignored is learned as, in place of an item: it starts as ignored the next time. */
+export const IGNORED = "-";
 
 export type Taught = {
   known: string[];
   /** Printed words to items. */ names?: Map<string, string>;
   /** Product numbers to items (codesOf). */ codes?: Map<string, string>;
   /** Other names, in lower case, to the item each is for. */ also?: Map<string, string>;
+  /** What its items cost at its stores. */ offers?: Priced[];
   /** What other households call a line, and what a shortened word stands for (shared-names.ts). */
   shared?: {
     names: (l: { text: string; code: string }, store: string) => string[];
     word: (short: string, store: string) => string;
   };
+  /** What products cost at a chain, from other households' receipts (shared-prices.ts). */
+  paid?: (store: string, currency: string, weighed: boolean) => Priced[];
+  /** The words of real products a line is short for (product-words.ts). */ library?: Reader;
+  /** Products of the public libraries, by the number as printed (product-numbers.ts). */
+  numbers?: Record<string, string>;
   /** What the server's language model said, by the printed words (textKey). */ said?: Record<string, string>;
   currency?: string;
 };
@@ -75,6 +88,7 @@ export function tidy(out: ReadReceipt, items: string[], currency = "USD", { unpr
       // Only digits, as printed: 4 or 5 for produce codes, up to 14 for barcodes.
       code: codeOf(l.code),
       fee: !!l.fee,
+      aside: !!l.aside,
     }))
     .filter(l => l.name && (l.price > 0 || unpriced)); // unpriced: kept, for the person to fill in
   // A quantity line explains a line price: qty × each = price. One that explains another line instead goes there.
@@ -106,6 +120,7 @@ export function tidy(out: ReadReceipt, items: string[], currency = "USD", { unpr
       code: l.code,
       ...(l.discount > 0 ? { discount: Math.min(l.discount, l.price) } : {}),
       ...(l.fee ? { fee: true } : {}),
+      ...(l.aside ? { aside: true } : {}),
     };
   });
   // The lines should add up to the subtotal, or, where there is none, to what was paid less a tax added on top; when
@@ -113,6 +128,7 @@ export function tidy(out: ReadReceipt, items: string[], currency = "USD", { unpr
   const sum = lines.reduce((a, l) => a + l.total, 0),
     subtotal = cents(out.subtotal),
     rounding = Math.sign(out.rounding ?? 0) * cents(Math.abs(out.rounding ?? 0)),
+    off = cents(out.off),
     total = cents(out.total);
   const due = total - rounding; // before cash was rounded
   const taxed = out.taxed ?? (subtotal && due > subtotal + 2 ? "added" : usualTax(currency));
@@ -135,8 +151,9 @@ export function tidy(out: ReadReceipt, items: string[], currency = "USD", { unpr
     tax,
     taxed,
     rounding,
+    ...(off ? { off } : {}),
     sum,
-    adds: !goal || Math.abs(sum - goal) <= 2,
+    adds: !goal || Math.abs(sum - goal) <= 2 || (off > 0 && Math.abs(sum - off - goal) <= 2),
     lines,
   };
 }
@@ -148,12 +165,14 @@ const checks = (d: string) => [...d].reverse().reduce((sum, c, i) => sum + Numbe
  * produce code, or a barcode, however it is printed: Walmart puts a zero more in front and leaves out the check digit, so
  * 078742351865 is 007874235186 there, and BJ's leaves out the zeros too. Whether a check digit is there can't be told
  * for sure, so both are looked up. Any other number is the store's own, and another product's at the next store; so are
- * barcodes that start with a 2, which a store prints itself, with the price of what it weighed in the last digits.
+ * barcodes that start with a 2, which a store prints itself, with the price of what it weighed in the last digits. A
+ * maker's that starts with 02 (028400694353) looks like one when its zero is gone, but its check digit is right.
  */
 export const codeKeys = (code: string, store: string): string[] => {
   const own = code.replace(/^0+/, ""),
     here = (n: string) => (store ? [`${store.toLowerCase()} ${n}`] : []);
   if (code.length < 10) return [...here(own), ...(/^(?:[34]\d{3}|[89]\d{4})$/.test(own) ? [own] : [])];
+  if (own.length === 11 && own.startsWith("2") && checks(own) && !own.endsWith("00000")) return [own.slice(0, -1)];
   if (own.length > 10 && own.startsWith("2")) return here(own.slice(0, own.length > 12 ? 7 : 6));
   return checks(code) ? [own.slice(0, -1), own] : [own];
 };
@@ -218,26 +237,50 @@ export function readRows(
   return other && other !== currency ? { raw: read(other), currency: other } : { raw, currency };
 }
 
+/** How well a reading of a receipt holds together: whether its sums agree, then how many lines have a price. */
+export function holds({ raw, currency }: { raw: RawReceipt; currency: string }): { adds: boolean; worth: number } {
+  const r = composeReceipt(raw, { known: [], currency }),
+    priced = r.lines.filter(l => l.total > 0).length,
+    adds = r.adds && (r.total > 0 || r.subtotal > 0);
+  return { adds, worth: (adds ? 1000 : 0) + (r.total > 0 ? 1 : 0) + priced - (r.lines.length - priced) / 2 };
+}
+
+/** Who says what a line is. aside: nobody has to, for it starts as ignored. */
+type Way = "taught" | "item" | "price" | "list" | "number" | "words" | "model" | "";
 const ENGLISH = new Set(["USD", "CAD", "GBP", "AUD", "NZD"]);
 /**
- * What a line is, by the first that knows: the household, by number or words; its item of just that name; the shared list,
- * by number or words; the item the words are short for; the words written out; the server's language model. By "" when
- * none does, and then the name is the words as printed.
+ * What a line is, by the first that knows: the household, by number or words; its item of just that name; its item at
+ * just this price here, if the letters fit; the shared list, by number or words; the public libraries, by number, and
+ * what others paid just this for, if the letters fit, both unless the words written out are all grocery words; the
+ * words written out; the server's language model. By "" when none does, and then the name is the words as printed.
  */
 function naming(store: string, t: Taught) {
-  const { known, names = new Map(), codes = new Map(), also = new Map(), shared, said, currency = "USD" } = t,
+  const {
+      known,
+      names = new Map(),
+      codes = new Map(),
+      also = new Map(),
+      shared,
+      library,
+      numbers,
+      said,
+      currency = "USD",
+      paid = () => [],
+    } = t,
+    here = (t.offers ?? []).filter(o => o.store.toLowerCase() === store.toLowerCase()),
+    minor = centsIn(currency),
     // As the household writes them: capitals never tell two items apart.
     written = new Map(known.map(n => [n.toLowerCase(), n])),
     asKnown = (n: string) => written.get(n.toLowerCase()) ?? "",
     printed = new Map(known.map(n => [textKey(n), n]));
   /** A name, and the household's item it says and nothing more ("ALMOND MLK" may be another than Milk). */
-  const as = (name: string, by: "list" | "words" | "model" | "") => {
+  const as = (name: string, by: "list" | "number" | "words" | "model" | "") => {
     const like = matchKnown(name.toUpperCase(), known);
     return { name, item: asKnown(name) || (like && saysOnly(name.toUpperCase(), like) ? like : ""), by };
   };
-  return (l: RawLine): { name: string; item: string; by: "taught" | "item" | "list" | "words" | "model" | "" } => {
+  const named = (l: RawLine): { name: string; item: string; by: Way } => {
     const told = toldOf(l, { names, codes }, store);
-    if (told) {
+    if (told && told !== IGNORED) {
       const name = also.get(told.toLowerCase()) ?? told,
         item = asKnown(name);
       return { name: item || name, item, by: "taught" };
@@ -249,18 +292,94 @@ function naming(store: string, t: Taught) {
     if (mine) return mine;
     const own = matchKnown(l.text, known);
     if (own && saysOnly(l.text, own)) return { name: own, item: own, by: "item" };
+    const cost = (l.weight ? [l.perWeight] : [l.each, (l.price - l.discount) / l.qty, l.price / l.qty]).map(minor),
+      same = byPrice(l.text, cost, here, library);
+    if (same) return { name: asKnown(same) || same, item: asKnown(same), by: "price" };
     if (theirs[0]) return as(theirs[0], "list");
     // The words are English, so only where receipts mostly are.
-    const words = ENGLISH.has(currency) && readableName(l.text, w => shared?.word(w, store) ?? "");
+    const english = (part = false) =>
+        ENGLISH.has(currency) && writtenOut(l.text, store, w => shared?.word(w, store) ?? "", library, part),
+      words = english(),
+      product = l.code && numbers?.[l.code];
+    if (product && !(words && plainWords(words))) return as(product, "number");
+    const others = words && plainWords(words) ? "" : byPrice(l.text, cost, paid(store, currency, !!l.weight), library);
+    if (others) return as(others, "list");
     if (words) return as(words, "words");
     const model = said?.[textKey(l.text)];
-    return model ? as(model, "model") : as(plainName(l.text), "");
+    // The words that could be read, and the others as printed: still a line to ask about.
+    return model ? as(model, "model") : as(english(true) || plainName(l.text), "");
+  };
+  return (l: RawLine): { name: string; item: string; by: Way; aside: boolean } => {
+    const n = named(l);
+    return {
+      ...n,
+      aside:
+        !n.item &&
+        n.by !== "taught" &&
+        (toldOf(l, { names, codes }, store) === IGNORED ||
+          boughtOnce(l.text, n.by ? n.name : plainName(l.text), l.heading)),
+    };
   };
 }
+function writtenOut(
+  text: string,
+  store: string,
+  taught: (short: string) => string,
+  library: Taught["library"],
+  part = false,
+): string {
+  if (!library) return readableName(text, taught, undefined, part);
+  const line = asPrinted(unlettered(text), library);
+  let real: Map<string, Meant> | undefined;
+  // No store sells another's own brand: at Sainsbury's, PUB is not Publix.
+  const meant = () =>
+    new Map(library.read(line).flatMap(m => (elsewhere(m.word, store) ? [] : [[m.token, m] as const])));
+  const here = (w: string) => (real ??= meant()).get(w.toLowerCase());
+  return readableName(
+    line,
+    w => taught(w) || (here(w)?.word ?? ""),
+    w => {
+      const m = here(w);
+      return { word: m && m.sure >= 0.8 ? m.word : "", maybe: m?.maybe };
+    },
+    part,
+  );
+}
+/**
+ * Trader Joe's marks its fruit and vegetables: R-GRAPES, A-APPLES. Others mark food and taxes at the end: PANKOCOD F at
+ * Sam's Club, GRAPES FW at H-E-B, TOFU MRJ at Canadian stores.
+ */
+const unlettered = (text: string) =>
+  text.replace(/^[AR]-(?=\p{L}{3})|(?<=\p{L}{3}) (?:[FNT]|FW|[GH]?P?(?:MRJ|RQ))$/gu, "");
+/** A line with its letters and spaces as they were meant. A word that is known here is never taken apart: COTTONELLE. */
+const asPrinted = (text: string, { spelled, parted }: Reader): string =>
+  spelled(text)
+    // Sizes and counts that touch the word: CREAM1L, BANANASX5
+    .replace(/(?<=\p{L}{3})(?=\d+(?:G|KG|ML|CL|L)\b)|(?<=\p{L}{3})(?=X\d{1,2}\b)/giu, " ")
+    .replace(/(?<![\p{L}\d])[A-Za-z]{7,}(?![\p{L}\d])/gu, w => (plainWords(w) ? w : parted(w)));
+/** The lines of a receipt as a library is asked about them. */
+export const asRead = (raw: RawReceipt, library: Reader): string[] => [
+  ...new Set(
+    raw.lines.filter(l => !l.fee).flatMap(l => [l.text, unlettered(l.text)].map(text => asPrinted(text, library))),
+  ),
+];
+/** Lines whose number may say more than is known here: nobody has named them, and not all their words are plain. */
+export const numberedLines = (raw: RawReceipt, taught: Taught): RawLine[] => {
+  const name = naming(raw.store, { ...taught, numbers: undefined });
+  return raw.lines.filter(l => {
+    if (l.fee || !l.code) return false;
+    const { by, name: is, aside } = name(l);
+    return !aside && (!by || (by === "words" && !plainWords(is)));
+  });
+};
 /** The lines nothing here can name: what the server's language model may be asked about. */
 export const unreadLines = (raw: RawReceipt, taught: Taught): RawLine[] => {
   const name = naming(raw.store, taught);
-  return raw.lines.filter(l => !l.fee && !name(l).by);
+  return raw.lines.filter(l => {
+    if (l.fee) return false;
+    const { by, aside } = name(l);
+    return !by && !aside;
+  });
 };
 /** A receipt with a name on every line, and the household's item where that is known. */
 export function composeReceipt(raw: RawReceipt, t: Taught): Receipt {
@@ -273,6 +392,7 @@ export function composeReceipt(raw: RawReceipt, t: Taught): Receipt {
     const n = name(l),
       line = { ...l, name: n.name, match: "" };
     if (l.fee) return line;
+    if (n.aside) line.aside = true;
     if (n.by === "taught") {
       line.match = n.item;
       taught.add(line);
@@ -314,6 +434,7 @@ export function countedIn(r: Receipt, from: string, to: string): Receipt {
     subtotal: c(r.subtotal),
     tax: c(r.tax),
     rounding: Math.round(r.rounding * by),
+    ...(r.off ? { off: c(r.off) } : {}),
     total: c(r.total),
     sum: c(r.sum),
     lines: r.lines.map(l => ({

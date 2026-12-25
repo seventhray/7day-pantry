@@ -3,9 +3,11 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
+import { LOOKED, WORDS_FILE } from "../shared/product-numbers.ts";
+import { lookedPack } from "./numbers.ts";
 import { WITHOUT } from "./extras.ts";
 import { deny } from "./http.ts";
-import { DIST, SITE, PRIVACY, MODELS } from "./settings.ts";
+import { DIST, SITE, PRIVACY, MODELS, PRODUCTS } from "./settings.ts";
 
 export const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -125,6 +127,32 @@ export function modelFile(req: IncomingMessage, res: ServerResponse, name: strin
     "cache-control": "public, max-age=31536000, immutable",
     "x-content-type-options": "nosniff",
   });
+  fs.createReadStream(file)
+    .on("error", () => res.destroy())
+    .pipe(res);
+}
+
+/**
+ * Products by number, a pack at a time, the words of all of them, and their license (scripts/product-numbers.ts). A pack that isn't
+ * there has no products.
+ */
+export function productPack(req: IncomingMessage, res: ServerResponse, name: string) {
+  const whole =
+    name === WORDS_FILE ? "application/octet-stream" : /^[a-z]+\/LICENSE\.txt$/.test(name) ? "text/plain" : "";
+  if (req.method !== "GET" || (!whole && !/^[a-z]+\/[0-9a-f]{3}\.json$/.test(name))) return deny(res);
+  if (!whole && name.startsWith(`${LOOKED}/`)) {
+    res.writeHead(200, { "content-type": "application/json", "cache-control": "public, max-age=86400" });
+    return res.end(JSON.stringify(lookedPack(name.slice(LOOKED.length + 1, -5))));
+  }
+  const file = path.join(PRODUCTS, name),
+    there = fs.existsSync(file);
+  if (whole && !there) return deny(res);
+  res.writeHead(200, {
+    "content-type": whole || "application/json",
+    "cache-control": "public, max-age=604800",
+    "x-content-type-options": "nosniff",
+  });
+  if (!there) return res.end("[]");
   fs.createReadStream(file)
     .on("error", () => res.destroy())
     .pipe(res);

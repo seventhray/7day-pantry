@@ -21,6 +21,7 @@ export {
   sharesNames,
   type Corrected,
 } from "./store/shared-names.ts";
+export { setSharesPrices, sharePrices, sharesPrices, type Paid } from "./store/shared-prices.ts";
 export { phoneReads, readsReceipts } from "./store/scans.ts";
 export { together } from "./store/outbox.ts";
 export { undoRemove } from "./store/undo.ts";

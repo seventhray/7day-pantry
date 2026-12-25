@@ -4,6 +4,7 @@ import { disk, forgetCopy, notesHere, tabs, unsaved, writeNotes } from "./storag
 import { drafts, texts } from "./recipe-texts.ts";
 import { behindHome, dropBehind, homeStore, tooBig, troubleNow } from "./household.ts";
 import { scans } from "./scans.ts";
+import { WAITING } from "./shared-prices.ts";
 
 /**
  * Nothing of the household stays on this phone. told: another tab of the app did it, and this one follows. keepWaiting:
@@ -56,7 +57,7 @@ export async function clearHousehold(told = false, keepWaiting = false, keepHome
       BEFORE_KEY,
       DRAFT_KEY,
       `list.keys:list:${DB}`,
-      ...(keepWaiting ? [] : notesHere()),
+      ...(keepWaiting ? [] : [WAITING, ...notesHere()]),
     ])
       try {
         localStorage.removeItem(k);
