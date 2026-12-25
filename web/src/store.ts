@@ -10,7 +10,18 @@ export { wantRecipeText } from "./store/recipe-texts.ts";
 export { showMeals } from "./store/connection.ts";
 export { currencyAt, region, setRegion } from "./store/region.ts";
 export { calendarAddress, setCalendarLink } from "./store/calendar.ts";
-export { mayName, phoneReads, readsReceipts, setMayName } from "./store/scans.ts";
+export {
+  loadNames,
+  othersCall,
+  setSharesNames,
+  shareNames,
+  asksNames,
+  setAsksNames,
+  shareable,
+  sharesNames,
+  type Corrected,
+} from "./store/shared-names.ts";
+export { phoneReads, readsReceipts } from "./store/scans.ts";
 export { together } from "./store/outbox.ts";
 export { undoRemove } from "./store/undo.ts";
 export {

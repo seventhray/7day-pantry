@@ -24,6 +24,23 @@ const write = (k: string, v: unknown) => {
   }
 };
 
+type Mark = { at: number; doing: string; version: string };
+const readMark = (): Mark | null => {
+  try {
+    return JSON.parse(sessionStorage.getItem(ALIVE) ?? "null") as Mark | null;
+  } catch {
+    return null;
+  }
+};
+const writeMark = (m: Mark | null) => {
+  try {
+    if (m) sessionStorage.setItem(ALIVE, JSON.stringify(m));
+    else sessionStorage.removeItem(ALIVE);
+  } catch {
+    /* no storage */
+  }
+};
+
 /** "": not asked yet. */
 export const mayReport = (): "" | "yes" | "no" => {
   const v = read<string>(MAY, "");
@@ -57,8 +74,15 @@ const doing = () => {
 };
 const phone = () => {
   const u = navigator.userAgent,
-    kind = /iPhone|iPad/.test(u) ? "iPhone or iPad" : /Android/.test(u) ? "Android" : "Computer";
-  return `${kind} ${/(?:Chrome|Firefox|Version)\/(\d+)/.exec(u)?.[0].replace("/", " ") ?? ""}`.trim();
+    kind = /iPhone|iPad/.test(u)
+      ? "iPhone or iPad"
+      : /; wv\)/.test(u)
+        ? "Android app"
+        : /Android/.test(u)
+          ? "Android"
+          : "Computer";
+  // Safari's number is its "Version". The page in the Android app has a "Version" too, and it is always 4.
+  return `${kind} ${(/(?:Chrome|Firefox)\/\d+/.exec(u) ?? /Version\/\d+/.exec(u))?.[0].replace("/", " ") ?? ""}`.trim();
 };
 
 /** Not the app's fault: no signal, a request given up, a browser's own notice, an extension's code. */
@@ -118,6 +142,7 @@ async function send() {
 
 /** From the first line of the app on (main.tsx). */
 export function watchErrors() {
+  write(ALIVE, null); // it was in localStorage up to version 1.1.0
   const ours = (s: unknown) => String(s ?? "").includes(location.origin);
   addEventListener("error", e => {
     if (e.error ? ours((e.error as Error).stack) || ours(e.filename) : ours(e.filename))
@@ -128,15 +153,16 @@ export function watchErrors() {
   });
   addEventListener("online", () => void send());
   // The app marks itself alive while it is on the screen and takes the mark away when it leaves it. A mark still there
-  // at the next start means it was gone in between with no goodbye: the browser or the phone killed it, or it hung.
-  const left = read<{ at: number; doing: string; version: string } | null>(ALIVE, null);
+  // when the same tab loads the app again means that the page crashed or was ended. The mark is in the tab's own storage,
+  // which is new in a second tab and after the app was closed: Android ends an app that is swiped away in the list of open
+  // apps while its page still counts as visible, and tells the page nothing.
+  const left = readMark();
   if (left && Date.now() - left.at < 86_400_000) {
     did(`before ${left.doing}`.replace(/[^\w ,.:>-]/g, "").slice(0, 200));
     report("died", "The app was gone while it was on the screen");
   }
   const mark = () =>
-    write(
-      ALIVE,
+    writeMark(
       document.visibilityState === "visible" ? { at: Date.now(), doing: doing(), version: __APP_COMMIT__ } : null,
     );
   mark();
@@ -144,7 +170,7 @@ export function watchErrors() {
     if (document.visibilityState === "visible") mark();
   }, 10_000);
   document.addEventListener("visibilitychange", mark);
-  addEventListener("pagehide", () => write(ALIVE, null));
+  addEventListener("pagehide", () => writeMark(null));
   addEventListener("pageshow", mark);
   void send();
 }

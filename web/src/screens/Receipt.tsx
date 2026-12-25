@@ -4,8 +4,10 @@ import { countedIn, receiptPrint } from "../../../shared/receipt-names.ts";
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
 import { parseSize, readSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
+import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
 import { money, plain, readPrice, shortDay } from "../format.ts";
+import { useFoot } from "../hooks.ts";
 import { type Op, called, receiptOffer, sameSize } from "../overlay.ts";
 import { keyOf, MAX_AMOUNT } from "../parse.ts";
 import * as S from "../store.ts";
@@ -175,7 +177,8 @@ export function ReceiptSheet({
   }, [step]); // the bar
   const seconds = scan?.began ? (Date.now() - scan.began) / 1000 : 0;
   const stores = sortedStores(d);
-  const items = d.items.filter(x => d.lists.some(l => l.uid === x.listUid));
+  const items = d.items.filter(x => d.lists.some(l => l.uid === x.listUid)),
+    storeName = stores.find(s => s.uid === storeUid)?.name ?? "";
 
   /**
    * What each line is at first: the server's match, on this list and not yet bought first, else from History; no match
@@ -407,7 +410,9 @@ export function ReceiptSheet({
         currency: S.currencyAt(storeUid),
       });
     S.learnReceipt(learned.slice(0, 120));
-    const st = stores.find(s => s.uid === storeUid)?.name ?? "the store";
+    if (told && !S.sharesNames()) S.setSharesNames(true);
+    S.shareNames(corrected);
+    const st = storeName || "the store";
     setSummary(
       `${matched} ${matched === 1 ? "item" : "items"} marked bought at ${st}${fresh ? `, ${fresh} added` : ""}, with prices${drafts.some(x => x.choice !== "skip" && (x.l.size || x.l.weight)) ? " and sizes" : ""}.`,
     );
@@ -427,6 +432,20 @@ export function ReceiptSheet({
       ? called(d.also, d.known, y.name.trim() || y.l.name).key
       : (items.find(z => z.uid === y.choice)?.key ?? "");
   };
+  /** Lines whose name the person changed from what was read, with the new name. */
+  const corrected = drafts.flatMap((x): S.Corrected[] => {
+    const y = settled(x);
+    if (!x.touched || !x.l.text || y.choice === "skip") return [];
+    const name = SPECIAL.has(y.choice)
+      ? called(d.also, d.known, y.name.trim() || y.l.name).name
+      : (items.find(z => z.uid === y.choice)?.name ?? "");
+    return name && keyOf(name) !== keyOf(x.l.match || x.l.name)
+      ? [{ store: receipt?.store || storeName, text: x.l.text, code: x.l.code, name }]
+      : [];
+  });
+  /** Said once, before the first of them goes out (shared-names.ts). */
+  const told = !DEMO && !S.sharesNames() && corrected.length > 0 && S.shareable(corrected).length > 0;
+  useFoot(step);
   /** Other lines that look like the same thing and have not been settled by hand. */
   const alike = (i: number) =>
     !isMeant(drafts[i])
@@ -687,6 +706,11 @@ export function ReceiptSheet({
             <PlusIcon size={14} /> Line
           </button>
           <div className="foot">
+            {told && (
+              <p className="muted small-note foot-note">
+                Corrections to receipt suggestions may be used to improve accuracy for all users.
+              </p>
+            )}
             <div className="receipt-total" role="status">
               <b>Total {inStore(sum + (added ? tax : 0) + rounding)}</b>
               {tax > 0 && (
@@ -739,6 +763,7 @@ export function ReceiptSheet({
         <ItemPicker
           printed={drafts[picking].l.text || drafts[picking].name}
           price={priceOf(drafts[picking]) > 0 ? inStore(priceOf(drafts[picking])) : ""}
+          called={S.othersCall.names(drafts[picking].l, receipt?.store || storeName).slice(0, 4)}
           items={items}
           known={d.known}
           also={d.also ?? []}
@@ -774,6 +799,7 @@ const SPECIAL = new Set(["new", "skip", "past"]);
 function ItemPicker({
   printed,
   price,
+  called,
   items,
   known,
   also,
@@ -783,6 +809,7 @@ function ItemPicker({
 }: {
   printed: string;
   price: string;
+  /** What other households call this line. */ called: string[];
   items: Item[];
   known: S.Known[];
   also: S.Also[];
@@ -817,8 +844,12 @@ function ItemPicker({
         .sort((a, b) => b.n - a.n)
         .slice(0, 4)
         .map(x => x.h);
+  const theirs = called
+    .filter(n => !typed && !all.some(h => h.key === keyOf(n)))
+    .map((name): Hit => ({ key: keyOf(name), name, choice: "new", where: "" }));
   const groups: [string, Hit[]][] = [
     ["Like it", best],
+    ["Other households' names", theirs],
     ...["New on this receipt", "On the list", "Recently bought", "History"].map((w): [string, Hit[]] => [
       w,
       fit.filter(h => h.where === w && !best.includes(h)),
@@ -857,7 +888,10 @@ function ItemPicker({
                 <ul className="plainlist past">
                   {hits.slice(0, PAGE).map(h => (
                     <li key={h.choice + h.key}>
-                      <button className="past-name" onClick={() => onPick({ choice: h.choice, name: h.name })}>
+                      <button
+                        className="past-name"
+                        onClick={() => onPick({ choice: h.choice, name: h.name, meant: h.choice === "new" })}
+                      >
                         <b>{h.name}</b>
                       </button>
                     </li>

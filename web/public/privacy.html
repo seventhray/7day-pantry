@@ -75,7 +75,8 @@
       <h2 id="features">What some features send</h2>
       <p>
         The server has to read something to do these jobs. They run only when someone in your household uses them or
-        turns them on. The app hides the ones this server doesn't have.
+        turns them on. The two below about receipt names have settings of their own. The app hides the ones this server
+        doesn't have.
       </p>
       <h3>Product search</h3>
       <p>The server gets the item's name and the store, and passes them to the search service its operator chose.</p>
@@ -94,11 +95,43 @@
         The app asks each time before it sends a picture you import. The AI service that this server's operator chose
         reads it.
       </p>
-      <h3>Names for new receipt items</h3>
+      <h3>Receipt lines your device can't read</h3>
       <p>
-        This is off unless you turn on <b>Suggest product names from receipts</b> in Settings. The server's AI service
-        then gets the printed text and product numbers of items you haven't bought before, and up to 150 of your item
-        names.
+        When your device can't work out a product's name on a receipt, it sends the text printed on that line, its
+        product number, and the store if it's a well-known chain. The server's AI service suggests a name. Your account
+        and household aren't sent, and neither are prices or the photo. This happens only while
+        <b>Suggest product names from receipts</b> is on in Settings.
+      </p>
+      <p>
+        The server keeps the printed text and the suggested name for up to 12 months, so the same line isn't asked about
+        again. The setting is on for devices that first opened the app in version 1.2.0 or later. On older ones it's off
+        until you turn it on. Lines with a long number, or with a word such as prescription, card or member, aren't
+        sent.
+      </p>
+      <h3>Corrected receipt names</h3>
+      <p>
+        When you correct an item's name on a receipt, your device sends the text printed on that line, its product
+        number, the new name, and the store if it's a well-known chain. The server adds them to a list that every
+        household on it downloads, so the same line gets the right name next time. The list doesn't say who added a
+        name.
+      </p>
+      <p>
+        The app tells you before the first one is sent. You can turn this off with
+        <b>Share corrected receipt names</b> in Settings. Lines with a long number, or with a word such as prescription,
+        card or member, aren't sent.
+      </p>
+      <p>
+        A new name made of common grocery words goes to other households right away. Any other name goes to them after 3
+        devices have sent it.
+      </p>
+      <p>
+        If this server has an AI service, it checks new names once an hour. It gets the printed text, the store and the
+        names. If a name fits the printed text, it goes to other households. If it doesn't fit, it goes to them only
+        after 3 devices have sent it. If it looks private or rude, it's deleted.
+      </p>
+      <p>
+        A name that other households don't get is deleted within 12 months after a device last sent it. The server
+        doesn't keep who sent a name.
       </p>
       <h3>Calendar link</h3>
       <p>

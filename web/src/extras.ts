@@ -4,7 +4,7 @@
 export type Extra =
   | /** Find a product at a store. */ "search"
   | /** Import a picture of a list or a recipe. */ "pictures"
-  | /** Suggest names for a receipt's lines. */ "names"
+  | /** Read the lines of a receipt that the device can't. */ "names"
   | /** Read a receipt's photo on the server. */ "receipts"
   | /** The models a device needs to read one itself. */ "reader"
   | /** The Android app's closed test. */ "android";

@@ -2,14 +2,17 @@
 // with them on the screen is in receipts.ts.
 import { keyOf } from "../parse.ts";
 import { keepScans } from "../scans.ts";
-import { composeReceipt, shortList } from "../../../shared/receipt-names.ts";
+import { codesOf, composeReceipt, unreadLines } from "../../../shared/receipt-names.ts";
+import type { RawReceipt } from "../../../shared/receipt-ocr.ts";
 import { report as reportError } from "../crash.ts";
+import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
 import { readOnPhone } from "../phone-ocr.ts";
 import { DB, app, bump, idOf, load, myToken, save } from "./base.ts";
 import { disk } from "./storage.ts";
 import { knownReadable } from "./household.ts";
 import { currencyAt } from "./region.ts";
+import { askable, askNames, asksNames, othersCall } from "./shared-names.ts";
 import { shown } from "./shown.ts";
 
 /** Receipts are read on this device: in an encrypted household, always. */
@@ -18,29 +21,17 @@ export const phoneReads = () => !knownReadable();
 /** A receipt can be read: here, or on the server. */
 export const readsReceipts = () => has("receipts") || (phoneReads() && has("reader"));
 
-/**
- * Whether the server may be asked what a receipt's new lines are, in an encrypted household: it sees their words, and
- * item names they may be.
- */
-export const mayName = () => has("names") && (knownReadable() || load<boolean>("list.mayName", false) === true);
-
-export function setMayName(on: boolean) {
-  save("list.mayName", on);
-  bump();
-}
-
 /** All the household has taught that names a receipt's lines, as the server would use it (gateway/jobs.ts, namesOf). */
 function taught() {
   const d = shown(),
     name = new Map(d.known.map(k => [keyOf(k.name), k.name])),
-    codes = new Map<string, string>();
-  for (const p of d.storePrices) {
-    const n = name.get(p.key);
-    if (p.code && n) {
-      codes.set(p.code, n);
-      codes.set(p.code.replace(/^0+/, ""), n);
-    }
-  }
+    store = new Map(d.stores.map(s => [s.uid, s.name])),
+    codes = codesOf(
+      d.storePrices.flatMap(p => {
+        const item = name.get(p.key);
+        return item && p.code ? [{ code: p.code, store: store.get(p.storeUid) ?? "", item }] : [];
+      }),
+    );
   const also = new Map(
     (d.also ?? []).flatMap(a => {
       const n = name.get(a.target);
@@ -61,6 +52,9 @@ function taught() {
   };
 }
 
+/** The lines of a receipt nothing here can name, for the server's language model. */
+const unread = (raw: RawReceipt, currency: string) =>
+  has("names") && !DEMO ? askable(unreadLines(raw, { currency, ...taught(), shared: othersCall }), raw.store) : [];
 /** Receipts being read or reviewed (scans.ts). Reading goes on while the app is used for something else, or closed. */
 export const scans = keepScans({
   disk,
@@ -69,7 +63,6 @@ export const scans = keepScans({
   household: () => app.cache.household?.id ?? "",
   sealed: () => !knownReadable(),
   currency: () => currencyAt(),
-  namesFor: lines => (mayName() ? shortList(lines, taught().known) : null),
   broke: e => {
     console.warn("[list] receipt:", e);
     reportError("error", e);
@@ -91,7 +84,11 @@ export const scans = keepScans({
             now,
           )
       : "off",
-  compose: (raw, currency, said) => composeReceipt(raw, { currency, ...taught() }, new Map(Object.entries(said))),
+  compose: (raw, currency, said) => composeReceipt(raw, { currency, ...taught(), shared: othersCall, said }),
+  readLines: async (raw, currency, signal) => {
+    const lines = asksNames() ? unread(raw, currency) : [];
+    return lines.length ? askNames(lines, signal) : null;
+  },
   waiting: id => !app.outboxRead || app.outbox.some(o => idOf(o) === id),
   changed: () => bump(),
 });

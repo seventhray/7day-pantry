@@ -21,7 +21,8 @@ import { fillRecipes } from "./rows.ts";
 import { keepStats, startStatsOver, stats } from "./stats.ts";
 import { connect, forgetFailures, ping, reached, retryIfDown } from "./connection.ts";
 import { direct } from "./calls.ts";
-import { scans } from "./scans.ts";
+import { readsReceipts, scans } from "./scans.ts";
+import { beginAsking, loadNames } from "./shared-names.ts";
 import { mergeOps, send } from "./outbox.ts";
 import { clearHousehold, tidyUp } from "./clear.ts";
 import { addItem, addList } from "./lists.ts";
@@ -208,6 +209,7 @@ export function start() {
   startBack();
   readBehind();
   if (app.conn) return;
+  beginAsking();
   connect();
   setInterval(() => {
     if (document.visibilityState === "visible") void ping("every minute");
@@ -219,11 +221,14 @@ export function start() {
     /* not offered */
   }
   scans.start();
+  const names = () => (readsReceipts() ? void loadNames() : undefined);
+  setTimeout(names, 3000);
   setInterval(() => retryIfDown(10000, "watchdog"), 5000);
   // Signal back, or the app brought to the front: try at once.
   addEventListener("online", () => {
     retryIfDown(0, "online event");
     void send();
+    names();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
@@ -236,5 +241,6 @@ export function start() {
     retryIfDown(1000, "visible");
     askPrice();
     if (hiddenAt && Date.now() - hiddenAt > 15000) void ping("back in front");
+    names();
   });
 }

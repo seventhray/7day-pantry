@@ -8,17 +8,8 @@
 // explain and moved to the product it does explain.
 
 // The OCR path (below) comes first; readReceipt is its fallback.
-import { textKey, oneEach, type Ocr, type RawReceipt, type Receipt } from "../shared/receipt-ocr.ts";
-import {
-  clean,
-  shortList,
-  composeReceipt,
-  currencyOf,
-  readRows,
-  tidy,
-  toldOf,
-  type Said,
-} from "../shared/receipt-names.ts";
+import { oneEach, type Ocr, type RawReceipt, type Receipt } from "../shared/receipt-ocr.ts";
+import { composeReceipt, currencyOf, readRows, tidy, type Taught } from "../shared/receipt-names.ts";
 import { LLM, LLM_MODEL, OCR } from "./settings.ts";
 export { tidy };
 
@@ -134,59 +125,8 @@ export async function readReceipt(
 // ---- reading from OCR text (DESIGN.md, Receipts)
 // The OCR service (ocr/server.py) finds the text in a second or two. The rows are read by their shape in
 // shared/receipt-ocr.ts, and each line is named from what the household already knows: its receipt dictionary, the
-// barcode numbers its receipts saved on store offers, its item names. Only lines still unnamed go to the text model,
-// with a few likely item names each, so its prompt stays short. The vision model is the fallback (readReceipt above).
+// barcode numbers its receipts saved on store offers, its item names. The vision model is the fallback (readReceipt above).
 
-/**
- * What a receipt line is: the product in plain words, and which of the household's items it is, "" for none. null when
- * the model can't answer.
- *
- * One line is asked at a time, and the product named before its item. Asked for many at once, in numbers or yes and no,
- * the model lost its place or fell into a rut: zucchini came back as carrots, and a run of right matches as all no.
- * This way it had no wrong match in 44 lines made of near misses. The list goes first and is the same each time, so the
- * model keeps it loaded, and a line takes it under a second.
- */
-export type Identify = (text: string, known: string[]) => Promise<{ name: string; item: string } | null>;
-export const identify: Identify = async (text, known) => {
-  if (!LLM) return null;
-  const r = await fetch(LLM, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    signal: AbortSignal.timeout(30000),
-    body: JSON.stringify({
-      model: LLM_MODEL,
-      temperature: 0,
-      max_tokens: 40,
-      stop: ["\n"],
-      cache_prompt: true,
-      chat_template_kwargs: { enable_thinking: false },
-      messages: [
-        {
-          role: "system",
-          content: `A family's shopping list items:
-${known.map(k => `- ${k}`).join("\n")}
-
-You get one line from a store receipt, abbreviated as printed. Say in full what product it is, then which item on the list is that very product. Brand, size, variety and cut may differ. A different vegetable, fruit, meat, cheese, drink or household product is not it: zucchini is not cucumbers, turkey is not beef, almond milk is not milk. Most lines are none.
-Answer with one line and nothing else: the product written out in full, in the receipt's language, then " = ", then the list item copied exactly, or none.
-Example: CRM CHS 8OZ gives Cream cheese = none`,
-        },
-        { role: "user", content: text },
-      ],
-    }),
-  }).catch(() => null);
-  if (!r?.ok) return null;
-  const said = String((await r.json().catch(() => null))?.choices?.[0]?.message?.content ?? ""),
-    at = said.lastIndexOf(" = ");
-  if (!said.trim()) return null;
-  const item =
-    at < 0
-      ? ""
-      : said
-          .slice(at + 3)
-          .trim()
-          .toLowerCase();
-  return { name: clean(at < 0 ? said : said.slice(0, at), 60), item: known.find(k => k.toLowerCase() === item) ?? "" };
-};
 /** The OCR service's text boxes for a photo, or null when it is not running or can't read it. */
 export async function ocrPhoto(image: Uint8Array, { timeoutMs = 30000 } = {}): Promise<Ocr | null> {
   if (!OCR) return null;
@@ -203,47 +143,28 @@ export async function ocrPhoto(image: Uint8Array, { timeoutMs = 30000 } = {}): P
 
 /**
  * A receipt from OCR text (shared/receipt-names.ts puts it together, here and on the phone). known: the household's
- * item names; names: its receipt dictionary (textKey to item); codes: barcode number to item name. onPart gets the
- * receipt as soon as its lines are read, named by what the household has taught and else by their own words, and again
- * after each line the text model has identified. null when the photo gave no products. sure is false when the sums do
- * not agree; named counts the lines the model identified.
+ * item names; names: its receipt dictionary (textKey to item); codes: product number to item name (codesOf). null when
+ * the photo gave no products. sure is false when the sums do not agree.
  */
-type OcrOptions = {
-  currency?: string;
-  /** Stores whose prices are in another. */ money?: Map<string, string>;
-  stores?: string[];
-  names?: Map<string, string>;
-  codes?: Map<string, string>;
-  also?: Map<string, string>;
-  what?: Identify;
-  onPart?: (r: Receipt) => void;
-};
-export async function readReceiptOcr(
+export function readReceiptOcr(
   ocr: Ocr,
   known: string[],
   {
-    names = new Map(),
-    codes = new Map(),
-    also = new Map(),
     stores = [],
-    what = identify,
     currency: home = "USD",
     money,
-    onPart,
-  }: OcrOptions = {},
-): Promise<{ receipt: Receipt; sure: boolean; named: number } | null> {
+    ...taught
+  }: Omit<Taught, "known"> & {
+    /** Stores whose prices are in another. */ money?: Map<string, string>;
+    stores?: string[];
+  } = {},
+): { receipt: Receipt; sure: boolean } | null {
   const { raw, currency } = readRows(ocr, { stores, currency: home, money });
   if (!raw.lines.length) return null;
-  const said = new Map<string, Said>(),
-    now = () => composeReceipt(raw, { known, names, codes, also, currency }, said),
-    first = now();
-  onPart?.(first.receipt);
-  const named = await nameLines(first.open, known, said, { what, onPart: () => onPart?.(now().receipt) });
-  const { receipt } = now();
+  const receipt = composeReceipt(raw, { ...taught, known, currency });
   return {
     receipt,
     sure: receipt.lines.length > 0 && receipt.adds && (receipt.subtotal > 0 || receipt.total > 0),
-    named,
   };
 }
 /** A photo's rows, for a phone that puts the receipt together itself. */
@@ -259,65 +180,8 @@ export async function readPhotoRows(
     how: `receipt rows by ocr in ${Date.now() - t0} ms, ${read?.raw.lines.length ?? 0} lines`,
   };
 }
-/** Ask the text model what lines are, one at a time, into said. How many it answered. */
-async function nameLines(
-  open: { text: string }[],
-  known: string[],
-  said: Map<string, Said>,
-  { what, onPart }: { what: Identify; onPart: () => void },
-): Promise<number> {
-  let named = 0,
-    silent = 0;
-  const list = shortList(
-    open.map(l => l.text),
-    known,
-  );
-  for (const l of open) {
-    const k = textKey(l.text);
-    if (said.has(k)) {
-      named++;
-      continue;
-    }
-    const got = await what(l.text, list);
-    if (!got) {
-      if (++silent >= 2) break;
-      continue;
-    } // the model is down: the lines keep their own words
-    said.set(k, got);
-    named++;
-    onPart();
-  }
-  return named;
-}
 /**
- * What lines a phone read by itself are: its words and barcode numbers come, never the photo or a price. What the
- * household has taught first.
- */
-export async function readNames(
-  lines: { text: string; code: string }[],
-  { names: known, codes, printed }: HouseholdNames,
-  onPart?: (names: Record<string, Said>) => void,
-  what: Identify = identify,
-): Promise<{ names: Record<string, Said>; how: string }> {
-  const t0 = Date.now(),
-    said = new Map<string, Said>(),
-    open: { text: string }[] = [],
-    now = () => Object.fromEntries(said);
-  for (const l of lines) {
-    const told = toldOf(l, { names: printed, codes });
-    if (told) said.set(textKey(l.text), { name: told, item: told, taught: true });
-    else open.push(l);
-  }
-  if (said.size) onPart?.(now());
-  const named = await nameLines(open, known, said, { what, onPart: () => onPart?.(now()) });
-  return {
-    names: now(),
-    how: `names for a receipt read on a phone in ${Date.now() - t0} ms, ${lines.length} lines asked, ${lines.length - open.length} known here, ${named} identified by the text model`,
-  };
-}
-
-/**
- * What a household calls things: its item names, its stores, barcode numbers to items, and its receipts' printed words
+ * What a household calls things: its item names, its stores, product numbers to items (codesOf), and its receipts' printed words
  * to items.
  */
 export type HouseholdNames = {
@@ -331,39 +195,23 @@ export type HouseholdNames = {
 };
 
 /**
- * A receipt photo, read. OCR first: the lines are there in a second or two (onPart), and the text model says what each
- * is. The picture model only when OCR is down or found no products: it takes minutes, and on lines OCR had read it did
- * no better. Sums that do not agree are said on the phone, where every line can be put right. how is for the log: times
- * and counts, nothing a receipt says.
+ * A receipt photo, read: by OCR in a second or two, or by the picture model when OCR is down or found no products. That
+ * takes minutes, and on lines OCR had read it did no better. Sums that do not agree are said on the phone, where every
+ * line can be put right. how is for the log: times and counts, nothing a receipt says.
  */
 export async function readReceiptPhoto(
   image: Uint8Array,
-  { names, stores, codes, printed, also, currency, money }: HouseholdNames,
-  onPart?: (r: Receipt) => void,
+  { names, printed, ...household }: HouseholdNames,
 ): Promise<{ receipt: Receipt; how: string }> {
-  const t0 = Date.now();
-  let first = 0;
-  const ocr = await ocrPhoto(image);
-  const read =
-    ocr &&
-    (await readReceiptOcr(ocr, names, {
-      names: printed,
-      codes,
-      also,
-      stores,
-      currency,
-      money,
-      onPart: r => {
-        first ||= Date.now() - t0;
-        onPart?.(r);
-      },
-    }));
+  const t0 = Date.now(),
+    ocr = await ocrPhoto(image),
+    read = ocr && readReceiptOcr(ocr, names, { ...household, names: printed });
   if (read)
     return {
       receipt: read.receipt,
-      how: `receipt by ocr in ${Date.now() - t0} ms${first ? ` (lines in ${first} ms)` : ""}, ${read.receipt.lines.length} lines, ${read.named} identified by the text model, sums ${read.sure ? "agree" : "differ"}`,
+      how: `receipt by ocr in ${Date.now() - t0} ms, ${read.receipt.lines.length} lines, sums ${read.sure ? "agree" : "differ"}`,
     };
-  const receipt = await readReceipt(image, names, stores, { currency, money });
+  const receipt = await readReceipt(image, names, household.stores, household);
   oneEach(receipt.lines);
   return {
     receipt,

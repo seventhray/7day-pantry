@@ -19,7 +19,7 @@ const kept = new Map<string, any>(),
 let outboxRead = true,
   reads: () => any = () => "off";
 let locked = false,
-  names: string[] | null = null;
+  names: () => Record<string, string> | "signal" | "turn" | null = () => null;
 const sent: { type: string; body: any; url: string }[] = [];
 let answer: () => any = () => new Response("{}", { status: 503 });
 globalThis.fetch = (async (u: any, o: any = {}) => {
@@ -44,16 +44,13 @@ const open = () =>
     household: () => "1",
     sealed: () => locked,
     currency: () => "USD",
-    namesFor: () => names,
     broke: e => console.log("broke", e),
     phone: async (_p, _s, now) => {
       asked.push(!!now);
       return reads();
     },
-    compose: (raw, _c, said) => ({
-      receipt: { lines: raw.lines.map(l => ({ ...l, name: said[l.text]?.name ?? l.text })) } as any,
-      open: raw.lines.filter(l => !said[l.text] && l.text !== "KNOWN"),
-    }),
+    compose: (raw, _c, said) => ({ lines: raw.lines.map(l => ({ ...l, name: said?.[l.text] ?? l.text })) }) as any,
+    readLines: async () => names(),
     waiting: id => !outboxRead || waiting.has(id),
     changed() {},
   });
@@ -132,44 +129,47 @@ s.start();
 await s.add("b", "l", new ArrayBuffer(8));
 const b = () => s.all().find(x => x.id === "b");
 check(
-  "the phone's own reading is there with no signal, waiting only for names",
-  (await until(() => b()?.waits === "signal")) && b()!.receipt!.lines.length === 2 && !b()!.whole && b()!.ms === 1200,
+  "a receipt this device reads is done with no signal",
+  (await until(() => !!b()?.whole)) && b()!.receipt!.lines.length === 2 && !b()!.waits && b()!.ms === 1200,
+  JSON.stringify(b()),
 );
-check(
-  "…the server was sent the unknown line's words and number, and nothing else",
-  sent.length > 0 &&
-    sent.every(
-      x => x.type === "application/json" && x.body === JSON.stringify({ lines: [{ text: "NEW ONE", code: "4011" }] }),
-    ),
-  JSON.stringify(sent),
-);
+check("…and nothing of it is sent", !sent.length, JSON.stringify(sent));
 s.drop("b");
 await tick();
+// Lines nothing here can name, for the server's language model
+names = () => "signal";
+await s.add("n", "l", new ArrayBuffer(8));
+const n = () => s.all().find(x => x.id === "n");
+check(
+  "lines the server is asked about don't hold up the receipt: its lines are there, waiting for names",
+  (await until(() => n()?.waits === "signal")) && n()!.receipt!.lines.length === 2 && !n()!.whole,
+  JSON.stringify(n()),
+);
+s = open();
+names = () => ({ "NEW ONE": "Plums" });
+s.start();
+check(
+  "…also after the app was closed, and then the names go to their lines",
+  (await until(() => !!n()?.whole)) &&
+    n()!
+      .receipt!.lines.map((l: any) => l.name)
+      .join() === "KNOWN,Plums",
+  JSON.stringify(n()),
+);
+names = () => null;
+check("…and none of it goes with a photo or a sign-in", !sent.length, JSON.stringify(sent));
+s.drop("n");
+await tick();
+// Before 1.2.0 a receipt read here waited for names from the server; one kept from then opens as read.
 let step = 0;
-sent.length = 0;
-answer = () =>
-  step++ === 0
-    ? new Response(JSON.stringify({ job: "j" }), { status: 202 })
-    : new Response(
-        JSON.stringify({ state: "done", receipt: { names: { "NEW ONE": { name: "Bananas", item: "Bananas" } } } }),
-      );
-await s.add("c", "l", new ArrayBuffer(8));
+kept.set("c", { ...row("c"), whole: false, job: "j", raw: { lines: [] }, receipt: { lines: [{ text: "KNOWN" }] } });
+s = open();
+s.start();
 const c = () => s.all().find(x => x.id === "c");
 check(
-  "the names it answers go to their lines",
-  (await until(() => !!c()?.whole)) &&
-    c()!
-      .receipt!.lines.map((l: any) => l.name)
-      .join() === "KNOWN,Bananas",
-  JSON.stringify(c()?.receipt),
-);
-reads = () => ({ raw: { lines: [{ text: "KNOWN", code: "" }] }, currency: "USD", ms: 900 });
-sent.length = 0;
-await s.add("d", "l", new ArrayBuffer(8));
-check(
-  "a receipt of known lines asks the server nothing",
-  (await until(() => !!s.all().find(x => x.id === "d")?.whole)) && !sent.length,
-  JSON.stringify(sent),
+  "a receipt an older version kept, waiting for names, is done",
+  (await until(() => !!c()?.whole)) && !c()!.job && c()!.receipt!.lines.length === 1 && !sent.length,
+  JSON.stringify([c(), sent]),
 );
 reads = () => "slow";
 answer = () => new Response(JSON.stringify({ job: "k" }), { status: 202 });
@@ -184,7 +184,6 @@ check(
 s.drop("e");
 // An encrypted household (docs/ENCRYPTION.md): nothing of a receipt is sent unasked
 locked = true;
-names = null;
 sent.length = 0;
 const of = (id: string) => s.all().find(x => x.id === id);
 reads = () => ({
@@ -199,28 +198,12 @@ reads = () => ({
 });
 await s.add("f", "l", new ArrayBuffer(8));
 check(
-  "encrypted: with naming off, unknown lines keep their words and nothing is sent",
+  "encrypted: a receipt read here is done, and nothing is sent",
   (await until(() => !!of("f")?.whole)) &&
     !sent.length &&
     of("f")!
       .receipt!.lines.map((l: any) => l.name)
       .join() === "KNOWN,NEW ONE",
-  JSON.stringify(sent),
-);
-names = ["Bananas"];
-step = 0;
-answer = () =>
-  step++ === 0
-    ? new Response(JSON.stringify({ job: "j2" }), { status: 202 })
-    : new Response(
-        JSON.stringify({ state: "done", receipt: { names: { "NEW ONE": { name: "Bananas", item: "Bananas" } } } }),
-      );
-await s.add("g", "l", new ArrayBuffer(8));
-check(
-  "…with it on, the line's words and the items it may be are",
-  (await until(() => !!of("g")?.whole)) &&
-    sent.length === 1 &&
-    sent[0]!.body === JSON.stringify({ lines: [{ text: "NEW ONE", code: "4011" }], names: ["Bananas"] }),
   JSON.stringify(sent),
 );
 for (const why of ["slow", "failed", "nothing"]) {

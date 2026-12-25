@@ -7,6 +7,7 @@ import {
   boxesOf,
   cutOut,
   flatWidth,
+  slantOf,
   wordsOf,
   type Ask,
   type Picture,
@@ -145,6 +146,7 @@ async function look(
       .map(({ q, text, conf }) => ({
         text,
         conf: Math.round(conf * 1000) / 1000,
+        ...slantOf(q),
         box: [
           Math.min(...q.map(p => p[0])),
           Math.min(...q.map(p => p[1])),

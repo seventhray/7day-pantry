@@ -48,7 +48,8 @@
         <li>There are no ads, and we don't sell data. We don't use advertising or analytics companies.</li>
         <li>
           A few features send something the server can read, such as a product search. They run only when someone in
-          your household uses them or turns them on.
+          your household uses them or turns them on. Product names your device can't read on a receipt, and names you
+          correct there, are sent without your name, unless that's off in Settings.
         </li>
         <li>You can delete your data in the app at any time.</li>
       </ul>
@@ -94,7 +95,7 @@
       <h2 id="features">What some features send</h2>
       <p>
         The server has to read something to do these jobs. They run only when someone in your household uses them or
-        turns them on.
+        turns them on. The two below about receipt names have settings of their own.
       </p>
       <h3>Product search</h3>
       <p>
@@ -119,11 +120,42 @@
         company gets it. The picture isn't saved to disk, and the server drops the result after about 10 minutes. The AI
         program can hold both in memory until later requests replace them.
       </p>
-      <h3>Names for new receipt items</h3>
+      <h3>Receipt lines your device can't read</h3>
       <p>
-        This is off unless you turn on <b>Suggest product names from receipts</b> in Settings. The server then gets the
-        printed text and product numbers of items you haven't bought before, and up to 150 of your item names. The same
-        AI program suggests names for them.
+        When your device can't work out a product's name on a receipt, it sends the text printed on that line, its
+        product number, and the store if it's a well-known chain. The same AI program that reads imported pictures
+        suggests a name. Your account and household aren't sent, and neither are prices or the photo. This happens only
+        while <b>Suggest product names from receipts</b> is on in Settings.
+      </p>
+      <p>
+        The server keeps the printed text and the suggested name for up to 12 months, so the same line isn't asked about
+        again. The setting is on if you started using the app on December 25, 2026 or later. If you started before, it's
+        off until you turn it on. Lines with a long number, or with a word such as prescription, card or member, aren't
+        sent.
+      </p>
+      <h3>Corrected receipt names</h3>
+      <p>
+        When you correct an item's name on a receipt, your device sends the text printed on that line, its product
+        number, the new name, and the store if it's a well-known chain. We add them to a list that every household on
+        our server downloads, so the same line gets the right name next time. The list doesn't say who added a name.
+      </p>
+      <p>
+        The app tells you before the first one is sent. You can turn this off with
+        <b>Share corrected receipt names</b> in Settings. Lines with a long number, or with a word such as prescription,
+        card or member, aren't sent.
+      </p>
+      <p>
+        A new name made of common grocery words goes to other households right away. Any other name goes to them after 3
+        devices have sent it.
+      </p>
+      <p>
+        Once an hour, the same AI program that reads imported pictures checks new names. It gets the printed text, the
+        store and the names. If a name fits the printed text, it goes to other households. If it doesn't fit, it goes to
+        them only after 3 devices have sent it. If it looks private or rude, it's deleted.
+      </p>
+      <p>
+        A name that other households don't get is deleted within 12 months after a device last sent it. We can't tell
+        which names you sent, so we can't delete yours alone. If a name should be removed, email us.
       </p>
       <h3>Calendar link</h3>
       <p>
@@ -319,10 +351,10 @@
       </p>
       <p>
         If you're in the European Union or the United Kingdom: we use your data to run the app you asked for (contract),
-        and to keep it safe and fix problems (legitimate interest). We need your consent for error reports, and you can
-        turn them off in Settings at any time. The developer is responsible for your data. It's stored in the United
-        States, and Proton stores the encrypted backup copy in Europe. You can complain to your local data protection
-        authority.
+        and to keep it safe, fix problems and improve the names on receipts (legitimate interest). We need your consent
+        for error reports, and you can turn them off in Settings at any time. The developer is responsible for your
+        data. It's stored in the United States, and Proton stores the encrypted backup copy in Europe. You can complain
+        to your local data protection authority.
       </p>
 
       <h2 id="security">Security</h2>

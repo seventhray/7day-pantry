@@ -1,5 +1,5 @@
 #!/bin/bash
-# A copy of the list's database, and the server's signing keys, in LIST_BACKUP_DIR. A
+# A copy of the list's database, the server's signing keys and the shared list of receipt names, in LIST_BACKUP_DIR. A
 # nightly restic backup takes it from there. The keys matter as much as the data: every phone's sign-in is signed with
 # them, so without them a restored server knows nobody (before, they were in no backup). The server writes as it runs,
 # so shopping-stdb stops for the second the copy takes; phones reconnect and their outboxes catch up. Kept: the newest
@@ -14,13 +14,15 @@ cd "$(dirname "$(readlink -f "$0")")/.."
 KEYS="${LIST_KEYS:-$HOME/.local/share/spacetimedb/config}"
 DEST="$LIST_BACKUP_DIR"
 KEEP="${LIST_BACKUP_KEEP:-14}"
+NAMES="${LIST_NAMES:-$HOME/.local/state/shopping-list/reports/names.json}"      # gateway/names.ts; none yet on a new server
+[ -f "$NAMES" ] || NAMES=""
 mkdir -p "$DEST"; chmod 700 "$DEST"
 out="$DEST/shopping-$(date +%Y-%m-%d-%H%M%S).tar.zst"
 settle
 rm -f -- "$DEST"/shopping-*.tar.zst.part      # from a copy that was cut off: on a full disk the server can't start
 systemctl --user stop shopping-stdb
 trap 'rm -f -- "$out.part"; systemctl --user start shopping-stdb' EXIT
-tar -C / --zstd -cf "$out.part" "${DATA#/}" "${KEYS#/}"
+tar -C / --zstd -cf "$out.part" "${DATA#/}" "${KEYS#/}" ${NAMES:+"${NAMES#/}"}
 mv "$out.part" "$out"
 systemctl --user start shopping-stdb
 trap - EXIT

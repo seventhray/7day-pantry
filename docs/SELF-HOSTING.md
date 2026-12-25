@@ -61,7 +61,8 @@ the services yourself and set `LIST_SEARXNG` and `LIST_OCR`.
 To turn one off, take it out of that line. Then run `docker compose --profile "*" down` and `docker compose up -d`. The data stays.
 
 Importing a picture of a list or a recipe needs a language model that sees pictures, which takes a graphics card. Run one with an
-OpenAI-style API, such as llama.cpp or Ollama, and set `LIST_LLM` and `LIST_LLM_MODEL`.
+OpenAI-style API, such as llama.cpp or Ollama, and set `LIST_LLM` and `LIST_LLM_MODEL`. The model then also checks the names people correct
+on receipts, before other households get them.
 
 ## Backups
 

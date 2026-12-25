@@ -4,8 +4,10 @@
  * The OCR service gives text boxes with positions. This file puts them back into printed rows (a photo is often a
  * little tilted), reads each row by its shape (a product with its price, a quantity line, a weight line, a coupon, the
  * subtotal), and returns the same shape the vision model answers with, so gateway/receipts.ts does the same arithmetic
- * on both. Names come later: from the household's own receipt dictionary, barcodes, its item names, then a text model.
+ * on both. Names come later (receipt-names.ts).
  */
+
+import { abbreviates } from "./item-words.ts";
 
 /**
  * A receipt as the gateway answers the phone: money in cents (-1 unknown), lines as tidy() leaves them
@@ -48,7 +50,14 @@ export type Receipt = {
   lines: ReceiptLine[];
 };
 
-export type OcrLine = { text: string; box: [number, number, number, number]; conf: number };
+export type OcrLine = {
+  text: string;
+  box: [number, number, number, number];
+  conf: number;
+  /** How far its line falls for each pixel to the right, and how high its letters stand: from the slanted box. */
+  tilt?: number;
+  high?: number;
+};
 export type Ocr = { width: number; height: number; lines: OcrLine[] };
 /** One product as read: numbers in dollars as printed, the model's shape (gateway/receipts.ts, SCHEMA). */
 export type RawLine = {
@@ -88,48 +97,158 @@ export type ReadReceipt = {
   lines?: Partial<RawLine>[];
 };
 
-type Box = OcrLine & { cx: number; cy: number; h: number; money: boolean };
+type Box = OcrLine & { cx: number; cy: number; /** Laid flat. */ y: number; h: number; money: boolean };
 
 /**
- * One way to put the boxes back into printed rows. Paper tilts, curls and is photographed at an angle, so how far a
- * price sits above or below its product varies across a photo and down it: slope is the tilt, twist how much the tilt
- * changes from top to bottom, and shift moves the prices' column alone (in heights of a line), as a curl does.
+ * The height of each box where its printed line crosses the middle of the text: along the slants of the words around it.
+ * Every word shows which way the paper runs there, so a price is followed back to its own product across a tilt, a
+ * perspective and a curl alike.
  */
-type Lie = { slope: number; twist: number; shift: number };
-function rowsAs(boxes: Box[], h: number, height: number, { slope, twist, shift }: Lie): string[] {
-  const y = (b: Box) => b.cy - (slope + twist * (b.cy / height - 0.5)) * b.cx - (b.money ? shift * h : 0);
-  const sorted = boxes.map(b => ({ b, y: y(b) })).sort((a, b) => a.y - b.y);
-  const rows: { b: Box; y: number }[][] = [];
-  for (const x of sorted) {
-    const row = rows[rows.length - 1];
-    // Same height, and beside what is there: two boxes one over the other are two rows, however close.
-    const beside = row?.every(
-      o =>
-        Math.min(o.b.box[2], x.b.box[2]) - Math.max(o.b.box[0], x.b.box[0]) <
-        0.3 * Math.min(o.b.box[2] - o.b.box[0], x.b.box[2] - x.b.box[0]),
-    );
-    if (row && beside && Math.abs(x.y - median(row.map(o => o.y))) < h * 0.5) row.push(x);
-    else rows.push([x]);
-  }
-  return rows.map(row =>
-    row
-      .sort((a, b) => a.b.cx - b.b.cx)
-      .map(o => o.b.text.trim())
-      .join(" ")
-      .replace(/\s+/g, " ")
-      .replace(/(\d)\s?1b\b/g, "$1 lb")
-      .replace(/\/\s?1b\b/g, "/lb") // "lb" read as "1b"
-      .replace(/\b(\d{5,14})(?=\p{Lu}\p{Ll})/gu, "$1 "),
-  ); // "410037Oat"
+export function laidFlat(boxes: Box[], h: number): number[] {
+  const known = boxes
+    .filter(b => b.tilt !== undefined && Math.abs(b.tilt) < 0.5 && b.text.length >= 3)
+    .map(b => ({ from: b.box[0], to: b.box[2], y: b.cy, tilt: b.tilt!, w: Math.min(b.box[2] - b.box[0], 6 * h) }));
+  if (!known.length) return boxes.map(b => b.cy);
+  const left = Math.min(...boxes.map(b => b.box[0])),
+    right = Math.max(...boxes.map(b => b.box[2])),
+    wide = Math.max(1, right - left),
+    middle = left + wide / 2,
+    most = weighed(known.map(k => [k.tilt, k.w])),
+    near = known.filter(k => Math.abs(k.tilt - most) < 0.12);
+  const slope = (x: number, y: number) => {
+    let sum = most * h,
+      all = h; // a little of the whole, for a place with no words near it
+    for (const k of near) {
+      const beside = Math.max(0, k.from - x, x - k.to) / (0.1 * wide),
+        w = k.w * Math.exp(-(((y - k.y) / (2.5 * h)) ** 2) / 2 - beside ** 2 / 2);
+      sum += w * k.tilt;
+      all += w;
+    }
+    return sum / all;
+  };
+  return boxes.map(b => {
+    let y = b.cy;
+    const steps = 8,
+      dx = (middle - b.cx) / steps;
+    for (let i = 0; i < steps; i++) y += slope(b.cx + dx * (i + 0.5), y) * dx;
+    return y;
+  });
 }
-const LIES: Lie[] = [
-  0, 0.01, -0.01, 0.02, -0.02, 0.03, -0.03, 0.04, -0.04, 0.05, -0.05, 0.06, -0.06, 0.07, -0.07, 0.08, -0.08, 0.1, -0.1,
-  0.12, -0.12,
-].flatMap(slope =>
-  [0, 0.02, -0.02, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.16, -0.16, 0.2, -0.2, 0.24, -0.24].flatMap(twist =>
-    [0, 0.25, -0.25, 0.5, -0.5].map(shift => ({ slope, twist, shift })),
-  ),
-);
+/** How far apart the lines are: mostly, from a word to the next one below it. 0 with too little to tell. */
+function apartBy(boxes: Box[], y: number[]): number {
+  const gaps = boxes.flatMap((a, i) => {
+    const below = boxes.flatMap((b, j) => {
+      const over = Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]);
+      return y[j]! - y[i]! > a.h * 0.3 && over > 0.5 * Math.min(a.box[2] - a.box[0], b.box[2] - b.box[0])
+        ? [y[j]! - y[i]!]
+        : [];
+    });
+    return below.length ? [Math.min(...below)] : [];
+  });
+  return gaps.length >= 5 ? median(gaps) : 0;
+}
+/** The middle one of numbers that count for more or less. */
+const weighed = (a: [n: number, w: number][]) => {
+  const s = [...a].sort((x, y) => x[0] - y[0]),
+    half = s.reduce((n, x) => n + x[1], 0) / 2;
+  let n = 0;
+  return s.find(x => (n += x[1]) >= half)?.[0] ?? 0;
+};
+/** Boxes side by side at one height, from the top down. */
+type Row = { y: number; boxes: Box[] };
+function rowsOf(boxes: Box[], h: number): Row[] {
+  // Two boxes one over the other are two rows, however close. At the same height they may overlap: the reader's boxes
+  // are wider than the words.
+  const beside = (a: Box, b: Box) =>
+    Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) <
+    (Math.abs(a.y - b.y) < h * 0.2 ? 0.7 : 0.3) * Math.min(a.box[2] - a.box[0], b.box[2] - b.box[0]);
+  // The two that are nearest in height are joined first, so a row is never made of halves of two.
+  const sorted = [...boxes].sort((a, b) => a.y - b.y),
+    row = new Map(sorted.map(b => [b, [b]])),
+    pairs: [far: number, a: Box, b: Box][] = [];
+  sorted.forEach((a, i) => {
+    for (let j = i + 1; j < sorted.length && sorted[j]!.y - a.y < h * 0.5; j++)
+      if (beside(a, sorted[j]!)) pairs.push([sorted[j]!.y - a.y, a, sorted[j]!]);
+  });
+  for (const [, a, b] of pairs.sort((x, y) => x[0] - y[0])) {
+    const one = row.get(a)!,
+      two = row.get(b)!;
+    if (one === two || !one.every(x => two.every(y => beside(x, y) && Math.abs(x.y - y.y) < h * 0.8))) continue;
+    one.push(...two);
+    for (const x of two) row.set(x, one);
+  }
+  return [...new Set(row.values())].map(boxes => ({ y: median(boxes.map(b => b.y)), boxes })).sort((a, b) => a.y - b.y);
+}
+/**
+ * Which row of words each row of amounts is for (-1: none), all at once. Both run down the paper in the same order, and
+ * how far the amounts stand above or below their words changes little from one to the next, whatever the paper does. One
+ * placed by itself goes to the next row as soon as the paper curls half a line. off: how far above or below they are
+ * expected. Distances are in heights of a line.
+ */
+function paired(words: number[], amounts: number[], off: number): { row: number[]; cost: number } {
+  const ALONE = 3,
+    none = { cost: Infinity, from: -1, at: -1 };
+  // best[j][i]: the cheapest way in which amount j is on row i, and where the amount before it was.
+  const best = amounts.map(() => new Map<number, { cost: number; from: number; at: number }>());
+  let end = { cost: ALONE * amounts.length, from: -1, at: -1 };
+  amounts.forEach((y, j) => {
+    words.forEach((w, i) => {
+      const d = y - w;
+      if (Math.abs(d - off) > 1.3) return;
+      let b = { ...none, cost: ALONE * j };
+      for (let from = j - 1; from >= Math.max(0, j - 4); from--)
+        for (const [at, had] of best[from]!) {
+          if (at >= i) continue;
+          const turn = d - (amounts[from]! - words[at]!),
+            cost = had.cost + ALONE * (j - from - 1) + (4 * turn * turn) / Math.max(1, (y - amounts[from]!) / 1.5);
+          if (cost < b.cost) b = { cost, from, at };
+        }
+      const cost = b.cost + 0.6 * (d - off) ** 2;
+      best[j]!.set(i, { ...b, cost });
+      if (cost + ALONE * (amounts.length - 1 - j) < end.cost)
+        end = { cost: cost + ALONE * (amounts.length - 1 - j), from: j, at: i };
+    });
+  });
+  const row = amounts.map(() => -1);
+  for (let { from, at } = end; from >= 0;) {
+    row[from] = at;
+    ({ from, at } = best[from]!.get(at)!);
+  }
+  return { row, cost: end.cost };
+}
+/** The rows as printed, with the amounts expected so far above or below their words. */
+function printed(words: Row[], amounts: Row[], h: number, off: number): { rows: string[]; cost: number } {
+  const { row, cost } = paired(
+      words.map(r => r.y / h),
+      amounts.map(r => r.y / h),
+      off,
+    ),
+    all = words.map(r => ({ y: r.y, boxes: [...r.boxes] }));
+  amounts.forEach((a, j) => {
+    if (row[j]! >= 0) all[row[j]!]!.boxes.push(...a.boxes);
+    else all.push({ y: a.y - off * h, boxes: a.boxes });
+  });
+  return {
+    cost,
+    rows: all
+      .sort((a, b) => a.y - b.y)
+      .map(
+        r =>
+          r.boxes
+            .sort((a, b) => a.cx - b.cx)
+            .map(b => b.text)
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .replace(/(\d)\s?1b\b/g, "$1 lb")
+            .replace(/\/\s?1b\b/g, "/lb") // "lb" read as "1b"
+            .replace(/\b(\d{5,14})(?=\p{Lu}\p{Ll})/gu, "$1 "), // "410037Oat"
+      ),
+  };
+}
+/** How far above or below its words an amount may be expected. */
+const OFFS = [0, 0.25, -0.25, 0.5, -0.5, 0.8, -0.8];
+/** How the whole paper may lean where the reader gave no slants (ocr/server.py before 1.1.1). */
+const LEANS = [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.1, 0.12].flatMap(n => (n ? [n, -n] : [n]));
 
 const median = (a: number[]) => {
   const s = [...a].sort((x, y) => x - y);
@@ -141,8 +260,9 @@ const said = (words: string) => new RegExp(`(?<![\\p{L}\\p{M}])(?:${words})(?![\
 /** A price in a currency with this many digits after its point: 3.48, 3,48, 1.234,56, or 398 where there are none. */
 const amountOf = (digits: number) =>
   digits ? `(?:\\d{1,3}(?:[.,' ]\\d{3})+|\\d{1,6})[.,]\\d{${digits}}` : "(?:\\d{1,3}(?:[.,]\\d{3})+|\\d{1,7})";
-const SIGN = "(?:US|CA|AU|C|A|R)?[$€£¥￥₩₹₺₫₱฿₪]|EUR|CHF|kr|zł|Kč|Ft|lei|Rp|RM",
-  FLAG = "[A-Z*#※軽%]{0,2}";
+const SIGN = "(?:US|CA|AU|C|A|R)?[$€£¥￥₩₹₺₫₱฿₪]|EUR|GBP|USD|CAD|AUD|NZD|CHF|kr|zł|Kč|Ft|lei|Rp|RM",
+  // What some stores print after a price, for its tax: "N", "FT", "F1", or an O that was read as a zero.
+  FLAG = "(?:\\s?(?:[A-Z*#※軽%]{1,2}|[A-Z]\\d)|\\s0)?";
 type Marks = { end: RegExp; all: RegExp; qty: RegExp; weight: RegExp };
 const marks = new Map<number, Marks>();
 /**
@@ -154,14 +274,14 @@ function marksOf(digits: number): Marks {
   if (!m) {
     const a = amountOf(digits);
     m = {
-      end: new RegExp(`(?<![\\d.,])(-?)(?:${SIGN})?\\s?(-?${a})\\s?(-?)\\s?(?:${SIGN})?\\s?${FLAG}\\*?$`, "u"),
+      end: new RegExp(`(?<![\\d.,])(-?)(?:${SIGN})?\\s?(-?${a})\\s?(-?)\\s?(?:${SIGN})?${FLAG}\\*?$`, "u"),
       all: new RegExp(`(?<![\\d.,])${a}(?![\\d.,]*\\d|\\s?%)`, "gu"),
       qty: new RegExp(
-        `^(\\d{1,3})\\s*(?:@|x|X|×|✕|\\*|AT|St(?:k|ück)?\\.?\\s*[x×]?)\\s*(?:${SIGN})?\\s?(${a})(?![\\d])`,
+        `^(\\d{1,3})\\s*(?:@|x|X|×|✕|\\*|AT|[©®回]|(?<=\\s)[aeQ8](?=\\s)|St(?:k|ück)?\\.?\\s*[x×]?)\\s*(?:${SIGN})?\\s?(${a})(?![\\d])`,
         "u",
       ),
       weight: new RegExp(
-        `(\\d+(?:[.,]\\d+)?)\\s*(lb|lbs|kg|g|oz)(?![a-z])\\s*(?:@|at|x|×|\\*)\\s*(?:${SIGN})?\\s?(${a})\\s*(?:${SIGN})?\\s*(?:\\/|per)\\s*(?:lb|kg|oz)`,
+        `(\\d+(?:[.,]\\d+)?)\\s*(lb|lbs|kg|g|oz)(?![a-z])\\s*(?:@|at?|e|x|×|\\*|[©®回])?\\s*(?:${SIGN})?\\s?(${a})\\s*(?:${SIGN})?\\s*(?:\\/|per)\\s*(?:lb|kg|oz)`,
         "iu",
       ),
     };
@@ -188,10 +308,19 @@ const TAX = said(
 const ROUNDING = said(
   "ROUND(?:ING|ED)?|RUNDUNG|ARRONDI|AFRONDING|[OÖ]RESAVRUNDNING|AVRUNDNING|REDONDEO|ARROTONDAMENTO|ZAOKR\\p{L}*",
 );
+// The price before a sale, or how much a sale takes off, beside a price that has it off already.
+const INFO = /\bRE.ULAR PRICE\b|\bREG\.? PRICE\b|\d ?% ?OFF\b/i,
+  WAS = /\bSAVED? .*\bOFF\b/i,
+  SAVED = /\bYOU SAVED?\b/i;
+/** Below it is what was paid without the tax, after all that is taken off. */
+const NET = /^\W*NET SALES\b/i;
 const NOT_PRODUCT =
   /\b(TEND|TENDER|CHANGE|CASH|VISA|MASTERCARD|MC|AMEX|DEBIT|CREDIT|EBT|BALANCE|ITEMS SOLD|SAVINGS|YOU SAVED|TOTAL SAVINGS|REWARDS?|POINTS|APPROVED|AUTH|REF|TERMINAL|CHIP|CARD|BAR|R[UÜ]CKGELD|KARTE|CARTE|TARJETA|EFECTIVO|CONTANT)\b/i;
 // Above the subtotal only these: "Choc chip cookies" and "Birthday card" are products there.
-const NOT_PRODUCT_ABOVE = /\b(ITEMS SOLD|YOU SAVED|TOTAL SAVINGS|APPROVED|BALANCE DUE)\b/i;
+const NOT_PRODUCT_ABOVE =
+  /\b(ITEMS SOLD|YOU SAVED|TOTAL SAVINGS|APPROVED|BALANCE DUE)\b|^\W*PURCHASE\W*(?:\d|$)|^\W*\d+ ITEMS?\b/i;
+/** A row at the top with a number that is no product's. */
+const AT_TOP = /\b(CASHIER|MEMBERSHIP|MEMBER|CLUB|TRANS|REGISTER|TERMINAL|OPERATOR|PHONE|TEL)\b/i;
 // On the receipt and in its sum, and nothing anyone puts on a shopping list.
 const FEE = /\b(DEPOSIT|BTL DEP|BOTTLE DEP|CRV|BAG (?:FEE|CHARGE|TAX)|(?:CARRY ?OUT|CHECKOUT) BAGS?|PFAND|CONSIGNE)\b/i;
 const DISCOUNT = /\b(COUPON|CPN|DISCOUNT|DISC|SAVINGS|PROMO|MARKDOWN|INSTANT SAVINGS|MFR|MEMBER PRICE|SALE)\b/i;
@@ -226,7 +355,13 @@ const cents = (n: number) => Math.round(n * 100);
  * Rows read into products, quantity and weight lines attached, coupons as discounts, and the totals. stores: the
  * household's.
  */
-function parseRows(rows: string[], stores: string[], digits: number, usual: Taxed): RawReceipt & { proof: Proof } {
+function parseRows(
+  rows: string[],
+  stores: string[],
+  digits: number,
+  usual: Taxed,
+  /** "You save 0.49-" is taken off, or is off already. */ takesOff: boolean,
+): RawReceipt & { proof: Proof } {
   const { end: MONEY_END, all: AMOUNTS, qty: QTY, weight: WEIGHT } = marksOf(digits),
     num = (s: string) => numOf(s, digits);
   let lines: RawLine[] = [];
@@ -236,6 +371,9 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
     tax = 0,
     date = "";
   let pendingText = ""; // a product's name printed on its own row, its price on the next
+  let wordsBefore = ""; // the row above, when it has words and no amount
+  type Weighed = { weight: string; per: number; price: number };
+  let ahead: Weighed | null = null; // a weight printed above its product
   let seenProduct = false,
     after: RawLine[] | null = null; // lines below the subtotal: taxes and payments, or a second part
   const hasSubtotal = rows.some(r => SUBTOTAL.test(r) && MONEY_END.test(r));
@@ -245,7 +383,51 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
       else proof.differ++;
     }
   };
-  for (const row of rows) {
+  const weigh = (l: RawLine, w: Weighed) => {
+    l.weight = w.weight;
+    l.perWeight = w.per;
+    if (!after) says(l, w.price);
+  };
+  const add = (from: string, price: number) => {
+    const code = from.match(CODE)?.[1] ?? "",
+      many = from.match(/^(\d{1,2})\s?QTY\s+(?=\p{L})/iu),
+      words = from
+        .slice(many?.[0].length ?? 0)
+        .replace(/(\d{8,14})\s+[A-Z]{1,2}$/, "$1") // "BREAD 007225003712 F"
+        .replace(CODE, " ")
+        .replace(/^\s*[A-Z\d]*\d{4}[A-Z\d]*\s+(?=\S)/, " ") // a number read with a letter in it goes too
+        .replace(/^\s*WT\s+(?=\p{L}{2})/u, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+      l: RawLine = {
+        text: words.slice(0, 80),
+        name: "",
+        match: "",
+        price,
+        qty: Number(many?.[1] ?? 1),
+        each: many ? price / Number(many[1]) : 0,
+        discount: 0,
+        size: sizeOf(words),
+        weight: "",
+        perWeight: 0,
+        code,
+        fee: FEE.test(words),
+      },
+      list = after ?? lines,
+      last = list[list.length - 1];
+    list.push(l);
+    if (ahead) {
+      if (Math.abs(price - ahead.price) < 0.03 * Math.max(1, ahead.price)) weigh(l, ahead);
+      else if (last && !last.weight) weigh(last, ahead);
+      ahead = null;
+    }
+    seenProduct = true;
+    pendingText = "";
+  };
+  for (const line of rows) {
+    const row = whole(line),
+      above = wordsBefore;
+    wordsBefore = "";
     if (!date) {
       const iso = row.match(ISO),
         d = row.match(DATE);
@@ -263,6 +445,13 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
     const before = money ? row.slice(0, money.index).trim() : row;
     const list = after ?? lines,
       last = list[list.length - 1];
+    if (!negative && (WAS.test(row) || (INFO.test(row) && !CODE.test(row)))) continue;
+    if (SAVED.test(row) && money && !after && !takesOff) continue;
+    if (NET.test(row) && amount) {
+      subtotal = amount;
+      after ??= [];
+      continue;
+    }
     if (SUBTOTAL.test(row)) {
       // A second, larger subtotal: what came between was more products.
       if (amount && after && amount > subtotal) {
@@ -281,10 +470,10 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
     }
     // A tax row, below the products: its tax is its one amount, or, in a table of net, tax and gross, the one its rate
     // explains.
-    const rate = row.match(/(\d{1,2}(?:[.,]\d{1,3})?)\s?%/),
+    const rate = row.match(/(\d{1,2}(?:[.,]\d{1,4})?)\s?%/),
       named = TAX.test(row);
     if ((named || (rate && after)) && !(TOTAL.test(row) && INCLUDING.test(row)) && (after || !/\d{4,}/.test(row))) {
-      const all = (row.replace(/\d{1,2}(?:[.,]\d{1,3})?\s?%/g, " ").match(AMOUNTS) ?? []).map(num),
+      const all = (row.replace(/\d{1,2}(?:[.,]\d{1,4})?\s?%/g, " ").match(AMOUNTS) ?? []).map(num),
         pct = rate ? numOf(rate[1], 2) / 100 : 0;
       const its =
         all.length === 1
@@ -305,30 +494,40 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
         continue;
       }
     }
-    if (TOTAL.test(row) && !NOT_PRODUCT.test(row.replace(TOTAL, ""))) {
+    if (/^\W*BALANCE\W*$/i.test(before) || (TOTAL.test(row) && !NOT_PRODUCT.test(row.replace(TOTAL, "")))) {
       if (amount && !total) total = amount;
       if (!hasSubtotal && amount) after = [];
       pendingText = "";
       continue;
     }
     const weight = row.match(WEIGHT);
-    if (weight && last) {
-      last.weight = `${num(weight[1])} ${weight[2].toLowerCase().replace(/^lbs$/, "lb")}`;
-      last.perWeight = num(weight[3]);
-      if (amount && !last.price && !/\/|per/i.test(row.slice(weight.index! + weight[0].length - 4)))
-        last.price = amount;
-      if (!after) says(last, num(weight[1]) * num(weight[3]));
+    if (weight) {
+      const w = {
+          weight: `${num(weight[1])} ${weight[2].toLowerCase().replace(/^lbs$/, "lb")}`,
+          per: num(weight[3]),
+          price: num(weight[1]) * num(weight[3]),
+        },
+        behind = row.slice(weight.index! + weight[0].length).match(MONEY_END),
+        paid = behind ? num(behind[2]) : 0;
+      if (paid && above && !after) add(above, paid);
+      const its = list[list.length - 1];
+      if (its && !its.price && paid) its.price = paid;
+      // One whose price it doesn't explain: some stores print the weight above the product.
+      if (its && (!its.price || Math.abs(its.price - w.price) < 0.03 * Math.max(1, w.price))) weigh(its, w);
+      else ahead = w;
       continue;
     }
     const qty = row.match(QTY);
     if (qty && !/\p{L}{3}/u.test(row.replace(QTY, ""))) {
       // A quantity line belongs to a product near it; tidy() moves it to the one whose price it explains.
-      if (last) {
-        last.qty = Number(qty[1]);
-        last.each = num(qty[2]);
-        const rest = row.slice(qty[0].length).match(MONEY_END);
-        if (rest && !last.price) last.price = num(rest[2]);
-        if (!after) says(last, last.qty * last.each);
+      const rest = row.slice(qty[0].length).match(MONEY_END);
+      if (rest && above && !after) add(above, num(rest[2]));
+      const its = list[list.length - 1];
+      if (its) {
+        its.qty = Number(qty[1]);
+        its.each = num(qty[2]);
+        if (rest && !its.price) its.price = num(rest[2]);
+        if (!after) says(its, its.qty * its.each);
       }
       continue;
     }
@@ -362,30 +561,6 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
         continue;
       }
     }
-    const add = (from: string, price: number) => {
-      const code = from.match(CODE)?.[1] ?? "",
-        words = from
-          .replace(CODE, " ")
-          .replace(/^\s*[A-Z\d]*\d{4}[A-Z\d]*\s+(?=\S)/, " ")
-          .replace(/\s+/g, " ")
-          .trim(); // a number read with a letter in it goes too
-      list.push({
-        text: words.slice(0, 80),
-        name: "",
-        match: "",
-        price,
-        qty: 1,
-        each: 0,
-        discount: 0,
-        size: sizeOf(words),
-        weight: "",
-        perWeight: 0,
-        code,
-        fee: FEE.test(words),
-      });
-      seenProduct = true;
-      pendingText = "";
-    };
     if (money) {
       let text = before;
       if (!/\p{L}{2}/u.test(text) && pendingText) text = `${pendingText} ${text}`.trim();
@@ -401,15 +576,17 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
     if (
       /\p{L}{2}/u.test(row) &&
       (row.match(CODE)?.[1] ?? "").length >= 6 &&
-      (seenProduct || !/https?:|www\.|\bST(?:ORE)?\b|#/i.test(row)) &&
+      (seenProduct || (!/https?:|www\.|\bST(?:ORE)?\b|#/i.test(row) && !AT_TOP.test(row) && !DATE.test(row))) &&
       !after
     ) {
       add(row, 0);
       continue;
     }
     // A row with words and no price: a name whose price is on the next row, or a header.
-    pendingText = /\p{L}{2}/u.test(row) && seenProduct ? row : "";
+    wordsBefore = /\p{L}{2}/u.test(row) ? row : "";
+    pendingText = seenProduct ? wordsBefore : "";
   }
+  unmarked(lines);
   proof.unpriced = lines.filter(l => !l.price).length;
   return {
     store: storeOf(rows, stores),
@@ -423,6 +600,23 @@ function parseRows(rows: string[], stores: string[], digits: number, usual: Taxe
     rows,
     proof,
   };
+}
+
+/** A row as it was meant: "T O T A L", an arrow after the price, "1 .98" and "3:56N" for prices. */
+const whole = (row: string) =>
+  row
+    .replace(/[\s↓↑]+$/u, "")
+    .replace(/^(\W*)((?:S ?U ?B ?)?T ?O ?T ?A ?L)(?=\s|$)/i, (_, at: string, w: string) => at + w.replace(/ /g, ""))
+    .replace(/(\d) ?\. (?=\d\d(?:\s?[A-Z]{1,2})?$)|(\d) \.(?=\d\d(?:\s?[A-Z]{1,2})?$)/, "$1$2.")
+    .replace(/(\d):(?=\d\d\s?(?![AP]M)[A-Z]{1,2}$)/, "$1.");
+/** A mark most lines end in ("OREO COOKIE FC") is the store's, for its tax, and no part of a name; T, F and N beside it. */
+function unmarked(lines: RawLine[]) {
+  const ends = lines.map(l => /\s([A-Z]{1,2})$/.exec(l.text)?.[1] ?? ""),
+    most = [...new Set(ends)].find(e => e && ends.filter(x => x === e).length > lines.length / 2);
+  if (!most || lines.length < 4) return;
+  lines.forEach((l, i) => {
+    if (ends[i] === most || /^[A-Z]$|^F[A-Z]$/.test(ends[i]!)) l.text = l.text.slice(0, -ends[i]!.length - 1);
+  });
 }
 
 const sumOf = (lines: { price: number; discount: number }[]) =>
@@ -468,45 +662,79 @@ function storeOf(rows: string[], stores: string[]): string {
 export function parseOcr(ocr: Ocr, stores: string[] = [], { digits = 2, usual = "added" as Taxed } = {}): RawReceipt {
   const MONEY_END = marksOf(digits).end;
   const boxes: Box[] = ocr.lines
-    .filter(l => l.text.trim())
+    .map(l => ({ ...l, text: digits === 2 ? whole(l.text.trim()) : l.text.trim() }))
+    .filter(l => l.text)
     .map(l => ({
       ...l,
       cx: (l.box[0] + l.box[2]) / 2,
       cy: (l.box[1] + l.box[3]) / 2,
-      h: Math.max(1, l.box[3] - l.box[1]),
-      money: MONEY_END.test(l.text.trim()) && !/\p{L}{3}/u.test(l.text) && (l.box[0] + l.box[2]) / 2 > ocr.width * 0.5,
+      y: 0,
+      h: Math.max(1, l.high ?? l.box[3] - l.box[1]),
+      money: MONEY_END.test(l.text) && !/\p{L}{3}/u.test(l.text) && (l.box[0] + l.box[2]) / 2 > ocr.width * 0.5,
     }));
   if (!boxes.length)
     return { store: "", date: "", subtotal: 0, tax: 0, taxed: usual, rounding: 0, total: 0, lines: [], rows: [] };
-  const h = median(boxes.map(b => b.h)),
+  // The height of a line: of its letters, or less where the lines stand closer than the reader's boxes are high.
+  const high = median(boxes.map(b => b.h)),
+    first = laidFlat(boxes, high),
+    h = Math.min(high, 0.8 * (apartBy(boxes, first) || high)),
+    flat = laidFlat(boxes, h),
     seen = new Set<string>();
+  boxes.forEach((b, i) => (b.y = flat[i]!));
+  // A mark beside an amount ("F1", "N") goes with it.
+  const isMark = (b: Box) => /^(?:[A-Z]{1,2}|[A-Z]\d|0)$/.test(b.text),
+    marks = new Set<Box>();
+  for (const m of boxes.filter(isMark)) {
+    const far = (b: Box) => Math.abs(b.y - m.y),
+      its = boxes
+        .filter(b => b.money && far(b) < h * 0.6 && m.box[0] > b.cx && m.box[0] - b.box[2] < h * 3)
+        .sort((a, b) => far(a) - far(b))[0];
+    if (!its) continue;
+    marks.add(m);
+    if (MONEY_END.test(`${its.text} ${m.text}`)) its.text += ` ${m.text}`;
+  }
   let best: (RawReceipt & { proof: Proof }) | null = null,
     bestScore = -Infinity;
-  for (const lie of LIES) {
-    const rows = rowsAs(boxes, h, Math.max(1, ocr.height), lie),
-      key = rows.join("\n");
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const r = parseRows(rows, stores, digits, usual),
-      p = r.proof,
-      sum = sumOf(r.lines),
-      paid = cents(r.total) - cents(p.rounding),
-      added = r.taxed === "added" ? cents(r.tax) : 0;
-    const score =
-      (r.lines.length && r.subtotal && Math.abs(sum - cents(r.subtotal)) <= 2 ? 20 : 0) +
-      (r.lines.length && !r.subtotal && r.total && near(sum + added, paid) ? 12 : 0) +
-      (r.subtotal && r.total && near(cents(r.subtotal) + added, paid) ? 5 : 0) +
-      (r.subtotal ? 2 : 0) +
-      3 * p.agree -
-      3 * p.differ -
-      2 * p.lone -
-      2 * p.unpriced -
-      8 * Math.abs(lie.slope) -
-      8 * Math.abs(lie.twist) -
-      Math.abs(lie.shift);
-    if (score > bestScore) {
-      best = r;
-      bestScore = score;
+  for (const lean of boxes.some(b => b.tilt !== undefined) ? [0] : LEANS) {
+    boxes.forEach((b, i) => (b.y = flat[i]! - lean * b.cx));
+    const words = rowsOf(
+        boxes.filter(b => !b.money && !marks.has(b)),
+        h,
+      ),
+      amounts = rowsOf(
+        boxes.filter(b => b.money),
+        h,
+      );
+    for (const off of OFFS) {
+      const { rows, cost } = printed(words, amounts, h, off),
+        key = rows.join("\n");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      for (const takesOff of rows.some(r => SAVED.test(r)) ? [false, true] : [false]) {
+        const r = parseRows(rows, stores, digits, usual, takesOff),
+          p = r.proof,
+          sum = sumOf(r.lines),
+          paid = cents(r.total) - cents(p.rounding),
+          added = r.taxed === "added" ? cents(r.tax) : 0;
+        // One or two lines agree with a sum by chance, a whole receipt doesn't.
+        const many = Math.min(1, r.lines.length / 3),
+          score =
+            (r.subtotal && Math.abs(sum - cents(r.subtotal)) <= 2 ? 20 * many : 0) +
+            (!r.subtotal && r.total && near(sum + added, paid) ? 12 * many : 0) +
+            (r.subtotal && r.total && near(cents(r.subtotal) + added, paid) ? 5 : 0) +
+            (r.subtotal ? 2 : 0) +
+            3 * p.agree -
+            3 * p.differ -
+            2 * p.lone -
+            2 * p.unpriced -
+            cost -
+            4 * off * off -
+            8 * Math.abs(lean);
+        if (score > bestScore) {
+          best = r;
+          bestScore = score;
+        }
+      }
     }
   }
   const { proof: _, ...read } = best!;
@@ -526,28 +754,15 @@ export function textKey(text: string): string {
     .slice(0, 60);
 }
 
+/** Two letters that stand for whole words, on a receipt and in an item's name. */
+const SHORT: Record<string, string> = { GF: "GLUTEN FREE", DF: "DAIRY FREE", PB: "PEANUT BUTTER", BF: "BEEF" };
 const words = (s: string) =>
   s
     .toUpperCase()
     .replace(/[^\p{L}\p{M}\p{N} ]/gu, " ")
     .split(/\s+/)
-    .filter(Boolean);
-/** A receipt token is a word or its abbreviation: the same first letter, its letters in order, and long enough. */
-function abbreviates(token: string, word: string): boolean {
-  if (token === word) return true;
-  if (word.endsWith("S") && token === word.slice(0, -1)) return true;
-  if (token.endsWith("S") && token.slice(0, -1) === word) return true;
-  if (token.length < 3 || token[0] !== word[0] || token.length < word.length * 0.4 || token.length > word.length)
-    return false;
-  // Abbreviations drop vowels ("MLK", "CHKN"). One that keeps a vowel is the word's own beginning up to there: "CARS"
-  // is no "crackers".
-  const v = token.slice(1).search(/[AEIOU]/) + 1;
-  if (v && token.slice(0, v + 1) !== word.slice(0, v + 1)) return false;
-  let i = 0;
-  for (const c of word) if (c === token[i]) i++;
-  return i === token.length;
-}
-
+    .filter(Boolean)
+    .flatMap(w => (Object.hasOwn(SHORT, w) ? SHORT[w]!.split(" ") : w));
 /**
  * The household item a receipt line names, when every word of the item is on the line (spelled out or abbreviated):
  * "GV WHL MLK GAL" names "Whole milk" (and "Milk"); the item with the most words wins. "" when none does.
@@ -579,7 +794,11 @@ export function matchKnown(text: string, known: string[]): string {
   return best;
 }
 
-const NOISE = /^(?:\d+\p{L}{0,3}|\p{L}{1,2}|GAL|PCS?|PKG?|EACH|LBS?|OZ|DOZ|LRG|SML|MED|REG|ORG(?:ANIC)?)$/u;
+// What says nothing about which product it is: numbers, sizes, and one or two letters, mostly a store's own brand ("GV").
+// Not the pairs that make it another product: sugar free, low or reduced fat, low sodium, whole wheat, dark, turkey. Some
+// have two meanings (FF is fat free, or French fries), so they are kept as they are and a person says.
+const NOISE =
+  /^(?!(?:SF|FF|LF|NF|RF|LS|NS|CF|WW|WG|DT|DK|VG|TK|CK)$)(?:\d+\p{L}{0,3}|\p{L}{1,2}|GAL|PCS?|PKG?|EACH|LBS?|OZ|DOZ|LRG|SML|MED|REG|ORG(?:ANIC)?)$/u;
 /**
  * How much a line and an item's name say the same: words in common, spelled out, abbreviated or from the same stem
  * ("SHREDS", "Shredded"), less those of the line the name does not have.
@@ -637,20 +856,6 @@ export function oneEach<T extends { text: string; match: string }>(
       }
   }
   return dropped;
-}
-
-/** Household items most like a line, for the text model to pick from: any word in common or abbreviated. */
-export function candidates(text: string, known: string[], n = 6): string[] {
-  const toks = words(text);
-  const scored = known
-    .map(name => {
-      const ws = words(name);
-      const hit = ws.filter(w => toks.some(t => abbreviates(t, w) || (t.length >= 3 && w.startsWith(t)))).length;
-      return { name, s: ws.length ? hit / ws.length : 0 };
-    })
-    .filter(x => x.s > 0)
-    .sort((a, b) => b.s - a.s);
-  return scored.slice(0, n).map(x => x.name);
 }
 
 /**

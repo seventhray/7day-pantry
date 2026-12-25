@@ -154,7 +154,11 @@ A phone that has once held a household's key never again sends that household's 
 
 ## What still reaches the server in words, only when asked for
 
-- **Naming new receipt lines:** the printed words, with up to 150 item names to choose from. Off until turned on.
+- **A receipt line the device can't name:** the printed words, the product number, and the store if it is a known chain. No account, device,
+  household or sign-in goes along. Only while the setting is on: from
+  the start on devices new since 1.2.0, and off on older ones until turned on. The server's language model suggests a name, and the server keeps the
+  line and the name for up to 12 months.
+- **A receipt line whose name someone corrects:** the printed words, the product number, the new name, and the store if it is a known chain. No account, device or household goes along, and no sign-in. On after the app has said so, until turned off. The server sees the address it comes from, as with everything, and keeps none. DESIGN.md, Receipts, has the rest.
 - **A photo or picture the phone can't read:** asked each time. The household's currency goes along, and nothing else.
 - **Product search:** the item's name, never its note, and the store's website. **Recipe and product links:** the address, whose page the server opens for its recipe or its price. The server fetches because phones may not. Lookups are kept in memory, not on disk.
 - **Calendar link:** a calendar needs a readable file. Off until turned on, and the switch is in the encrypted state; then the phone that changes the plan hands in its days and names.

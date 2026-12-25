@@ -87,8 +87,15 @@ for (let i = 0; i < 40 && !read.startsWith("200"); i++) {
   );
   if (!read.startsWith("200")) await sleep(500);
 }
-const lines = read.startsWith("200") ? (JSON.parse(read.slice(4)).lines as { text: string }[]) : [];
+const lines = read.startsWith("200")
+  ? (JSON.parse(read.slice(4)).lines as { text: string; tilt?: number; high?: number }[])
+  : [];
 check("the server reads a receipt", lines.length > 10 && lines.some(l => /\d+\.\d\d/.test(l.text)), read);
+check(
+  "…and says which way each line runs",
+  lines.filter(l => Math.abs(l.tilt ?? 1) < 0.5 && (l.high ?? 0) > 5).length > lines.length / 2,
+  read,
+);
 let found = "";
 for (let i = 0; i < 40 && !found.startsWith("200"); i++) {
   found = inside("pantry", "node -e", asking("http://search:8080/search?format=json&q=milk"));

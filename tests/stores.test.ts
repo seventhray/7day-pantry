@@ -88,9 +88,8 @@ await new Promise<void>(r => searx.listen(8898, "127.0.0.1", () => r()));
 // A stand-in for the server's model: it answers a receipt photo with what the real one read from
 // tests/fixtures/receipt.jpg (numbers copied as printed; the gateway's arithmetic does the rest). It also records what
 // it was told.
-const namesAsked: string[] = [];
-let llmPrompt = "",
-  modelMay: Promise<void> = Promise.resolve();
+let llmPrompt = "";
+const linesAsked: string[] = [];
 // A stand-in for the text finder (ocr/server.py): off at first, so the picture model reads; then it answers with paper.
 let paper: string[][] | null = null,
   ocrMay: Promise<void> = Promise.resolve(),
@@ -119,23 +118,12 @@ const llm = http.createServer(async (req, res) => {
   const messages = JSON.parse(body).messages,
     content = messages[0].content;
   if (typeof content === "string") {
-    // The text model, asked what one line is: held until the test lets it answer.
-    await modelMay;
-    const l = messages[1].content;
-    namesAsked.push(l);
-    const said = /WHL MLK/.test(l)
-      ? `Whole milk = ${content.includes("- Milk") ? "Milk" : "none"}`
-      : /BOUNTY/.test(l)
-        ? "Paper towels = none"
-        : /BLK BEANS/.test(l)
-          ? "Black beans = none"
-          : /CREMINI/.test(l)
-            ? `Cremini mushrooms = ${content.includes("- Mushrooms") ? "Mushrooms" : "none"}`
-            : /SPRKL/.test(l)
-              ? "Sparkling water = none"
-              : `${l[0]}${l.slice(1).toLowerCase()} = none`;
+    // The text model, asked about the lines no device could name
+    const lines = [...String(messages[1].content).matchAll(/^\d+\. (.*)$/gm)].map(m => m[1]!);
+    linesAsked.push(...lines);
+    const said = lines.map(l => (/SDNLY/.test(l) ? "Pasta salad" : /OSCAR/.test(l) ? "Lunch meat" : ""));
     res.setHeader("content-type", "application/json");
-    return void res.end(JSON.stringify({ choices: [{ message: { content: said } }] }));
+    return void res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(said) } }] }));
   }
   llmPrompt = content.find((x: any) => x.type === "text")?.text ?? "";
   const line = (x: object) => ({
@@ -177,13 +165,15 @@ const llm = http.createServer(async (req, res) => {
 });
 await new Promise<void>(r => llm.listen(8899, "127.0.0.1", () => r()));
 // This server has no reader for devices, so the app asks before each photo goes to it (phone-ocr.test.ts has one).
-const models = fs.mkdtempSync(path.join(os.tmpdir(), "list-models-"));
-process.on("exit", () => fs.rmSync(models, { recursive: true, force: true }));
+const models = fs.mkdtempSync(path.join(os.tmpdir(), "list-models-")),
+  kept = fs.mkdtempSync(path.join(os.tmpdir(), "list-kept-"));
+process.on("exit", () => [models, kept].forEach(d => fs.rmSync(d, { recursive: true, force: true })));
 const startGateway = () =>
   spawn("node", ["gateway/main.ts"], {
     env: {
       ...process.env,
       LIST_CACHE: `${process.env.TMPDIR ?? "/tmp"}/list-stores-${process.pid}.json`,
+      LIST_ERRORS: path.join(kept, "errors.json"),
       LIST_MODELS: models,
       LIST_LLM: "http://127.0.0.1:8899/v1/chat/completions",
       LIST_OCR: "http://127.0.0.1:8892/ocr",
@@ -319,7 +309,6 @@ try {
   await canStart(ann);
   await click(ann, "Start a new household");
   await later(ann);
-  await ann.evaluate(() => localStorage.setItem("list.mayName", "true"));
   await until(ann, s => s.includes("Groceries"));
   check(
     "a new household has no stores, and a place to add one",
@@ -772,10 +761,10 @@ try {
   );
   await bob.screenshot({ path: SHOTS + "m4-5-order.png" });
   // A paper receipt. The household is encrypted: the photo goes to the server only after a yes, which gives its rows
-  // back; here there is no reader for the phone, and asking for names is switched on.
+  // back; here there is no reader for the phone.
   paper = [
     ["WALMART"],
-    ["GV WHL MLK 1GAL 007874235186", "3.48 F"],
+    ["GV MLK 1GAL 007874235186", "3.48 F"],
     ["BANANAS", "1.34 F"],
     ["2.31 lb @ 0.58/lb"],
     ["BOUNTY 6 DBL RL", "11.97 X"],
@@ -834,7 +823,7 @@ try {
       )),
     (await text(ann)).slice(-600),
   );
-  check("the model saw no photo, only words", !llmPrompt && namesAsked.some(l => /BOUNTY/.test(l)));
+  check("no language model was asked", !llmPrompt && !linesAsked.length);
   check(
     "the store is guessed from the receipt",
     (await ann.$eval(
@@ -846,10 +835,7 @@ try {
     "lines that add up to the subtotal show no warning",
     !(await text(ann)).includes("Check for missing or misread lines"),
   );
-  check(
-    "a matched line picks the list's item",
-    await waitFor(async () => (await itemOf("Gv whl mlk 1gal")) === "Milk"),
-  );
+  check("a matched line picks the list's item", await waitFor(async () => (await itemOf("Gv mlk 1gal")) === "Milk"));
   check("an unmatched line is added as bought", (await itemOf("Bounty 6 dbl rl")) === "New product");
   await pickItem("Gv blk beans", "Ignore");
   await ann.screenshot({ path: SHOTS + "m5-1-receipt.png" });
@@ -883,13 +869,13 @@ try {
   );
   check("a skipped line adds nothing", !(await text(bob)).includes("Black beans"));
 
-  // The usual way: the lines at once, matches and names after, and everything can be put right
+  // The usual way: everything can be put right
   await ann.type("input[aria-label='Add an item']", "Mushrooms");
   await ann.keyboard.press("Enter");
   await sleep(300);
   paper = [
     ["WALMART"],
-    ["5100 CREMINI 8OZ", "2.48 N"],
+    ["5100 MUSHRMS 8OZ", "2.48 N"],
     ["5200 SPRKL WTR LIME", "7.96 N"],
     ["2 x 3.98"],
     ["9000 BOTTLE DEPOSIT", "0.20 N"],
@@ -899,12 +885,6 @@ try {
     ["TOTAL", "21.24"],
     ["12/21/26"],
   ];
-  let letModel = () => {};
-  const hold = () => {
-    modelMay = new Promise<void>(r => {
-      letModel = r;
-    });
-  };
   const scan = async () => {
     await ann.evaluate(() =>
       (
@@ -928,14 +908,9 @@ try {
     await ann.keyboard.type(v);
   };
   const lineNames = () => ann.$$eval(".receipt-pick", els => els.map(e => e.getAttribute("aria-label")!.split(":")[0]));
-  hold();
   let t = Date.now();
   await scan();
-  check(
-    "the lines show before any name is asked for",
-    await until(ann, s => s.includes("Matching names…") && s.includes("SPRKL WTR LIME"), 8000),
-    `${Date.now() - t} ms`,
-  );
+  check("the lines are read", await until(ann, s => s.includes("SPRKL WTR LIME"), 8000), `${Date.now() - t} ms`);
   check(
     "…with what was paid: the items, the tax, and the total",
     (await text(ann)).includes("Total $21.24") && (await text(ann)).includes("Items $20.61 + tax $0.63"),
@@ -955,20 +930,16 @@ try {
     await inSheet(),
   );
   await put("Name of Ktchn timer", "Egg timer");
-  letModel();
   check(
-    "the matches and names arrive behind it",
+    "lines have the item or the name their words say",
     await waitFor(
       async () =>
-        (await val("Item for Cremini 8oz")) === "Mushrooms" &&
-        (await val("Name of Sprkl wtr lime")) === "Sparkling water",
+        (await val("Item for Mushrms 8oz")) === "Mushrooms" &&
+        (await val("Name of Sprkl wtr lime")) === "Sparkling water limes",
     ),
     JSON.stringify(await lineNames()),
   );
-  check(
-    "…and leave what was changed by hand alone",
-    (await val("Name of Ktchn timer")) === "Egg timer" && !(await text(ann)).includes("Matching names"),
-  );
+  check("…and a name written by hand stays", (await val("Name of Ktchn timer")) === "Egg timer");
   await put("Price of Sprkl wtr lime", "9.96");
   check(
     "a changed price changes the sums, which then say what is off",
@@ -1027,7 +998,6 @@ try {
     await sleep(300);
   };
   holdOcr();
-  hold();
   await scan();
   await until(ann, s => s.includes("Reading the receipt…"));
   check(
@@ -1071,16 +1041,15 @@ try {
   await ann.reload();
   await until(ann, s => s.includes("ready"), 10000);
   check("after closing the app it is still there", /Walmart receipt ready/i.test(await note()), await note());
-  letModel();
   await goTo("Plan");
   await review();
   check(
-    "…with what was changed, and the names that came meanwhile",
+    "…with what was changed",
     await waitFor(
       async () =>
         (await val("Name of Ktchn timer")) === "Egg timer" &&
         (await val("Quantity of Sprkl wtr lime")) === "4" &&
-        (await val("Item for Cremini 8oz")) === "Mushrooms",
+        (await val("Item for Mushrms 8oz")) === "Mushrooms",
     ),
     JSON.stringify([await val("Name of Ktchn timer"), await val("Quantity of Sprkl wtr lime"), await lineNames()]),
   );
@@ -1099,14 +1068,12 @@ try {
 
   // Closed while it reads: the server finishes with nobody watching
   holdOcr();
-  hold();
   await scan();
   await until(ann, s => s.includes("Reading the receipt…"));
   await sleep(500);
   const before1 = photosSeen;
   await ann.goto("about:blank");
   letOcr();
-  letModel();
   await sleep(2500);
   await ann.goto(APP);
   check(
@@ -1114,7 +1081,7 @@ try {
     (await noteSays(/^Walmart receipt ready/i, 6000)) &&
       (await (async () => {
         await review();
-        return waitFor(async () => (await val("Name of Sprkl wtr lime")) === "Sparkling water");
+        return waitFor(async () => (await val("Name of Sprkl wtr lime")) === "Sparkling water limes");
       })()),
     await note(),
   );
@@ -1125,7 +1092,6 @@ try {
 
   // The server restarts in the middle: the phone still has the photo
   holdOcr();
-  hold();
   await scan();
   await until(ann, s => s.includes("Reading the receipt…"));
   await sleep(700);
@@ -1133,7 +1099,6 @@ try {
   gw.kill();
   await sleep(500);
   letOcr();
-  letModel();
   ocrMay = Promise.resolve();
   gw = startGateway();
   await served();
@@ -1181,9 +1146,8 @@ try {
   check("…and it is gone there when it is ended here", await waitFor(async () => !(await twin.$(".scan-note"))));
   await twin.close();
 
-  hold();
   await scan();
-  await until(ann, s => s.includes("Matching names…"));
+  await until(ann, s => s.includes("SPRKL WTR LIME"));
   await put("Name of Ktchn timer", "Egg timer");
   await ann.evaluate(() => (document.querySelector("button[aria-label='Add a line']") as HTMLElement).click());
   await sleep(200);
@@ -1210,11 +1174,10 @@ try {
   await put("Name of Sprkl wtr lime", "Seltzer");
   await click(ann, "Confirm");
   check(
-    "Confirm works before the names are in",
+    "Confirm says what it did",
     await until(ann, s => s.includes("marked bought at Walmart")),
     (await text(ann)).slice(0, 300),
   );
-  letModel();
   await click(ann, "Done");
   await sleep(300);
   check("a confirmed one is gone from the top", !(await note()));
@@ -1230,6 +1193,65 @@ try {
     (await text(bob)).slice(-700),
   );
   check("…and no deposit", !/deposit/i.test(await text(bob)));
+
+  // Lines nothing on the device can name: the server's language model, once the person says so
+  paper = [
+    ["WALMART"],
+    ["BC SDNLY SL", "1.92 N"],
+    ["OSCAR MAYER", "4.10 N"],
+    ["BANANAS", "1.10 N"],
+    ["SUBTOTAL", "7.12"],
+    ["TOTAL", "7.12"],
+    ["12/20/26"],
+  ];
+  const reads: { headers: Record<string, string>; body: string }[] = [];
+  ann.on("request", r => {
+    if (r.url().endsWith("/api/names/read")) reads.push({ headers: r.headers(), body: r.postData() ?? "" });
+  });
+  await scan();
+  check(
+    "lines nothing on the device can name are named by the server's model, without a question",
+    await waitFor(
+      async () =>
+        (await val("Name of Bc sdnly sl")) === "Pasta salad" && (await val("Name of Oscar mayer")) === "Lunch meat",
+    ),
+    JSON.stringify([await val("Name of Bc sdnly sl"), linesAsked, reads]),
+  );
+  check(
+    "…with the printed text of those two, no sign-in, no price and no line it knew",
+    reads.length === 1 &&
+      !/authorization|cookie/.test(Object.keys(reads[0]!.headers).join()) &&
+      !/BANANAS|1\.92|7\.12/.test(reads[0]!.body) &&
+      linesAsked.join() === "BC SDNLY SL,OSCAR MAYER",
+    JSON.stringify([reads, linesAsked]),
+  );
+  await click(ann, "Cancel");
+  await sleep(300);
+  linesAsked.length = 0;
+  await scan();
+  check(
+    "the next time the server has the names without its model",
+    (await waitFor(async () => (await val("Name of Bc sdnly sl")) === "Pasta salad")) &&
+      reads.length === 2 &&
+      !linesAsked.length,
+    JSON.stringify([reads.length, linesAsked]),
+  );
+  await click(ann, "Cancel");
+  await sleep(300);
+  // A device from before 1.2.0 that never touched the setting had it off
+  await ann.evaluate(() => localStorage.removeItem("list.mayName"));
+  await ann.reload();
+  await until(ann, s => s.includes("Groceries"));
+  await scan();
+  check(
+    "a device that had it off before this version stays off: the printed words stay, and nothing is sent",
+    (await waitFor(async () => (await val("Name of Bc sdnly sl")) === "Bc sdnly sl")) &&
+      (await sleep(1000), reads.length === 2) &&
+      (await ann.evaluate(() => localStorage.getItem("list.mayName"))) === "false",
+    JSON.stringify([await val("Name of Bc sdnly sl"), reads.length]),
+  );
+  await click(ann, "Cancel");
+  await sleep(300);
 
   // Any item from History, and several lines for one item
   await ann.type("input[aria-label='Add an item']", "Pepper jack");
@@ -1253,9 +1275,8 @@ try {
     ["TOTAL", "9.60"],
     ["12/22/26"],
   ];
-  modelMay = Promise.resolve();
   await scan();
-  await until(ann, s => s.includes("BULK SHREDS") && !s.includes("Matching names…"));
+  await until(ann, s => s.includes("BULK SHREDS"));
   const n1 = (await lineNames())[0]!.slice(9),
     n2 = (await lineNames())[1]!.slice(9),
     n3 = (await lineNames())[2]!.slice(9);
@@ -1304,7 +1325,7 @@ try {
   await click(bob, "Done");
   paper = [["WALMART"], ["SHARP SLICES", "2.40 N"], ["SUBTOTAL", "2.40"], ["TOTAL", "2.40"], ["12/22/26"]];
   await scan();
-  await until(ann, s => s.includes("SHARP SLICES") && !s.includes("Matching names…"));
+  await until(ann, s => s.includes("SHARP SLICES"));
   check(
     "the next receipt knows the line",
     (await itemOf("Sharp slices")) === "Pepper jack",
@@ -1316,7 +1337,7 @@ try {
   await sleep(400);
   check("a receipt not seen before says nothing", !(await text(ann)).includes("This receipt was confirmed"));
   await scan();
-  await until(ann, s => s.includes("SHARP SLICES") && !s.includes("Matching names…"));
+  await until(ann, s => s.includes("SHARP SLICES"));
   check(
     "a receipt confirmed before says so, with when and by whom",
     await until(ann, s => /This receipt was confirmed on .* by Ann\. Confirming it again records it twice\./.test(s)),
@@ -1426,7 +1447,7 @@ try {
   );
   paper = [["WALMART"], ["CHICKEN", "15.14 N"], ["SUBTOTAL", "15.14"], ["TOTAL", "15.14"], ["12/23/26"]];
   await scan();
-  await until(ann, s => s.includes("CHICKEN") && !s.includes("Matching names…"));
+  await until(ann, s => s.includes("CHICKEN"));
   if ((await itemOf("Chicken")) !== "Chicken") await pickItem("Chicken", "Chicken");
   await click(ann, "Confirm");
   await until(ann, s => s.includes("marked bought"));
@@ -1458,7 +1479,7 @@ try {
     ["12/22/26"],
   ];
   await scan();
-  await until(ann, s => s.includes("CHZ CRACKERS") && !s.includes("Matching names…"));
+  await until(ann, s => s.includes("CHZ CRACKERS"));
   const pickerText = async (label: string) => {
     await ann.evaluate(l => (document.querySelector(`[aria-label^="Item for ${l}:"]`) as HTMLElement).click(), label);
     await sleep(250);

@@ -5,7 +5,6 @@
 // the answer a day; the phone takes it when it is next open, tells the server to drop it, and drops the photo. What was
 // read, and what the person has changed on it, stays on the phone until they confirm or cancel.
 import type { RawReceipt, Receipt, ReceiptLine } from "../../shared/receipt-ocr.ts";
-import type { Said } from "../../shared/receipt-names.ts";
 import type { Read, Why } from "../../shared/ocr-steps.ts";
 import type { Op } from "./overlay.ts";
 
@@ -34,14 +33,12 @@ export type Scan = {
   whole: boolean; // all of it is read
   error: string; // it can't be read, and why
   review: { storeUid: string; drafts: Draft[] } | null;
-  /**
-   * Read on the phone: its rows, what their amounts are in, how long it took, and what the server has said its lines
-   * are.
-   */
+  /** Read on the phone: its rows, what their amounts are in, and how long it took. */
   raw?: RawReceipt;
   currency?: string;
   ms?: number;
-  said?: Record<string, Said>;
+  /** What the server's language model read of the lines that this device couldn't, by their words. */
+  said?: Record<string, string>;
   /** The server reads it, because the phone did not. */ byServer?: Why | "off";
   /** The phone can't read it, and the photo goes nowhere until the person says so (encrypted households). */
   asks?: boolean;
@@ -75,18 +72,15 @@ export function keepScans({
   household,
   sealed,
   currency,
-  namesFor,
   phone,
   compose,
+  readLines,
   broke,
   waiting,
   changed,
 }: {
   /** The household is encrypted: nothing of a receipt is sent unasked. */ sealed: () => boolean;
   /** All that goes with a photo then: what the household counts in. */ currency: () => string;
-  /** The item names to send with lines nobody knows; null: the person has not allowed asking. */ namesFor: (
-    lines: string[],
-  ) => string[] | null;
   /** Something here failed that should not. */ broke: (e: unknown) => void;
   disk: ScanDisk;
   /** Read a photo on the phone, or say why not. */ phone: (
@@ -94,11 +88,17 @@ export function keepScans({
     signal: AbortSignal,
     now?: boolean,
   ) => Promise<Read | Why | "off">;
-  /** A receipt from its rows and what is known of its lines, and the lines nobody knows. */ compose: (
+  /** A receipt from its rows and what is known of its lines. */ compose: (
     raw: RawReceipt,
     currency: string,
-    said: Record<string, Said>,
-  ) => { receipt: Receipt; open: { text: string; code: string }[] };
+    said?: Record<string, string>,
+  ) => Receipt;
+  /** Ask the server what the lines are that nothing here can name. null: there are none, or it may not be asked. */
+  readLines: (
+    raw: RawReceipt,
+    currency: string,
+    signal: AbortSignal,
+  ) => Promise<Record<string, string> | "signal" | "turn" | null>;
   /** Whether a change has yet to reach the server. */ waiting: (changeId: string) => boolean;
   name: string;
   token: () => string;
@@ -181,11 +181,12 @@ export function keepScans({
         raw: got.raw,
         currency: got.currency,
         ms: got.ms,
-        said: {},
-        receipt: compose(got.raw, got.currency, {}).receipt,
+        receipt: compose(got.raw, got.currency),
+        tries: 0,
+        waits: "",
       });
       changed();
-      return save(s, null); // the photo's work is done
+      return save(s, null); // the photo's work is done, and nameLines has the rest
     }
     if (s.tries >= MAX_TRIES) return fail(s, "Couldn't read the receipt.");
     // However it came to this point, one saved by an older version too: without a yes the photo stays here.
@@ -225,45 +226,22 @@ export function keepScans({
     }
     return fail(s, a.error ?? "Couldn't send the receipt.");
   }
-  /** A receipt the phone read: what its unknown lines are, if any. Without an answer it is as good as it is. */
-  async function askNames(s: Scan, signal: AbortSignal) {
-    const lines = compose(s.raw!, s.currency!, s.said ?? {}).open.map(l => ({ text: l.text, code: l.code })),
-      over = () => {
-        s.whole = true;
-        s.waits = "";
-        changed();
-        return save(s);
-      };
-    const names = sealed() ? namesFor(lines.map(l => l.text)) : undefined;
-    if (!lines.length || s.tries >= MAX_TRIES || names === null) return over();
-    let r: Response;
-    try {
-      r = await fetch(POST, {
-        method: "POST",
-        headers: { ...auth(), "content-type": "application/json" },
-        body: JSON.stringify({ lines, ...(names ? { names } : {}) }),
-        signal,
-      });
-    } catch {
-      if (!signal.aborted) {
-        state(s, "signal");
-        await pause(15_000, signal);
-      }
-      return;
+  /** Its rows are read: what is left are the lines nothing here can name, if any. */
+  async function nameLines(s: Scan, signal: AbortSignal) {
+    const said = await readLines(s.raw!, s.currency!, signal);
+    if (signal.aborted) return;
+    if (said === "signal") {
+      state(s, "signal");
+      return pause(15_000, signal);
     }
-    const a = await r.json().catch(() => ({}));
-    if (r.status === 202 && a.job) {
-      s.job = String(a.job);
-      s.tries++;
-      s.began = Date.now();
-      state(s, "");
-      return save(s);
-    }
-    if (r.status === 429 || r.status >= 500) {
+    if (said === "turn" && ++s.tries < MAX_TRIES) {
       state(s, "turn");
       return pause(20_000, signal);
     }
-    return over();
+    if (said && typeof said === "object") Object.assign(s, { said, receipt: compose(s.raw!, s.currency!, said) });
+    Object.assign(s, { whole: true, job: "", waits: "" });
+    changed();
+    await save(s, null);
   }
   async function look(s: Scan, signal: AbortSignal) {
     const waited = Date.now() - (s.began ??= Date.now());
@@ -286,25 +264,18 @@ export function keepScans({
     const a = await r.json().catch(() => null);
     if (!r.ok || !a) return pause(3000, signal);
     if (a.state === "failed") {
-      if (!s.raw) return fail(s, a.error ?? "Couldn't read the receipt.");
-      s.job = "";
-      s.tries = MAX_TRIES;
-      return;
+      return fail(s, a.error ?? "Couldn't read the receipt.");
     }
     // Rows alone: the server read the photo, and this phone knows what its household calls things.
-    if (!s.raw && a.receipt?.raw) {
+    if (a.receipt?.raw) {
       if (a.state !== "done") return;
       const { raw, currency } = a.receipt as { raw: RawReceipt; currency: string },
         job = s.job;
-      Object.assign(s, { raw, currency, said: {}, job: "", tries: 0, receipt: compose(raw, currency, {}).receipt });
+      Object.assign(s, { raw, currency, job: "", tries: 0, receipt: compose(raw, currency), waits: "" });
       changed();
       await save(s, null);
       void fetch(`${POST}/${job}`, { method: "DELETE", headers: auth(), keepalive: true }).catch(() => {});
       return;
-    }
-    if (s.raw && a.receipt) {
-      s.said = { ...s.said, ...a.receipt.names };
-      a.receipt = compose(s.raw, s.currency!, s.said!).receipt;
     }
     if (a.receipt && JSON.stringify(a.receipt) !== JSON.stringify(s.receipt)) {
       s.receipt = a.receipt;
@@ -329,7 +300,7 @@ export function keepScans({
       if (!loose.has(s.id)) await refresh();
       mineToRead.add(s.id);
       while (!stop.signal.aborted && has(s) && !s.whole && !s.error && !s.asks)
-        await (s.job ? look(s, stop.signal) : s.raw ? askNames(s, stop.signal) : send(s, stop.signal));
+        await (s.raw ? nameLines(s, stop.signal) : s.job ? look(s, stop.signal) : send(s, stop.signal));
     };
     // One tab at a time works on a scan; when it closes, the next one takes over.
     const locked = navigator.locks

@@ -5,7 +5,6 @@ import fs from "node:fs";
 import {
   parseOcr,
   matchKnown,
-  candidates,
   textKey,
   plainName,
   likeness,
@@ -13,9 +12,18 @@ import {
   type Ocr,
   type Receipt,
 } from "../shared/receipt-ocr.ts";
-import { readNames, readReceiptOcr, tidy } from "../gateway/receipts.ts";
+import { readReceiptOcr, tidy } from "../gateway/receipts.ts";
 import { digitsOf, usualTax } from "../shared/money.ts";
-import { countedIn, receiptPrint, toldOf } from "../shared/receipt-names.ts";
+import { readableName } from "../shared/receipt-words.ts";
+import {
+  codesOf,
+  composeReceipt,
+  countedIn,
+  receiptPrint,
+  toldOf,
+  unreadLines,
+  type Taught,
+} from "../shared/receipt-names.ts";
 
 let passed = 0,
   failed = 0;
@@ -122,31 +130,16 @@ check(
     matchKnown("CRKRS", ["Crackers"]) === "Crackers" &&
     matchKnown("TOMTO SAUCE", ["Tomato sauce"]) === "Tomato sauce",
 );
-check("likely items for the text model", candidates("MM COFFEE 400Z", known).includes("Coffee"));
 check(
   "dictionary words drop barcodes and marks",
   textKey("GV WHL MLK GAL 007874235186") === "GV WHL MLK GAL" && textKey("Trader Joe's O.J.") === "TRADER JOE S O J",
 );
 check("a plain name from the words", plainName("BOUNTY 6 DBL RL") === "Bounty 6 dbl rl");
 
-// The whole reading: dictionary, barcode, the household's words, then the text model for what is left, a line at a time
-const askedOf: string[] = [],
-  parts: { name: string; match: string }[][] = [];
-const what = async (t: string) => {
-  askedOf.push(t);
-  return t.startsWith("BOUNTY")
-    ? { name: "Paper towels", item: "Paper towels" }
-    : t.startsWith("CHKN")
-      ? { name: "Chicken breast", item: "Chicken breast" }
-      : t.startsWith("GV LG")
-        ? { name: "Large eggs", item: "Eggs" }
-        : { name: "Something else", item: "" };
-};
-const read = await readReceiptOcr(ocr, known, {
+// The whole reading: dictionary, barcode, the household's words, then the line's own, written out
+const read = readReceiptOcr(ocr, known, {
   names: new Map([["MM COFFEE 400Z", "Coffee"]]),
   codes: new Map([["4011", "Bananas"]]),
-  what,
-  onPart: r => parts.push(r.lines.map(l => ({ name: l.name, match: l.match }))),
 });
 const line = (t: string) => read?.receipt.lines.find((l: any) => l.text === t);
 check(
@@ -159,24 +152,11 @@ check(
   line("MM COFFEE 400Z")?.match === "Coffee" && line("BANANAS")?.match === "Bananas",
 );
 check(
-  "the model is asked only of lines the household's words don't settle",
-  askedOf.includes("BOUNTY 6 DBL RL") && !askedOf.some(t => /COFFEE|BANANAS|MLK/.test(t)),
-  askedOf.join("|"),
+  "a line nobody taught is the household's item when its words, written out, say so",
+  line("BOUNTY 6 DBL RL")?.match === "Paper towels" && line("GV BLK BEANS")?.match === "Black beans",
+  JSON.stringify(read?.receipt.lines.map(l => [l.text, l.name, l.match])),
 );
-check("…and names them", line("BOUNTY 6 DBL RL")?.match === "Paper towels" && read?.named === askedOf.length);
-check(
-  "the lines were handed over before it was asked, every one named",
-  parts[0].length === 7 &&
-    parts[0].every(l => l.name) &&
-    parts[0][6].match === "" &&
-    parts[0][6].name === "Bounty 6 dbl rl",
-  JSON.stringify(parts[0]),
-);
-check(
-  "…and again after each line it said",
-  parts.length === askedOf.length + 1,
-  `${parts.length} for ${askedOf.length}`,
-);
+check("every line has a name", read?.receipt.lines.length === 7 && read.receipt.lines.every(l => l.name));
 check(
   "the quantity line ends up on the product it explains",
   line("GV BLK BEANS")?.qty === 2 && line("GV BLK BEANS")?.each === 124 && line("MM COFFEE 400Z")?.qty === 1,
@@ -184,9 +164,8 @@ check(
 check("a coupon lowers its line's total", line("CHKN BRST 2.5LB")?.total === 847);
 // Currency: a receipt is read in its store's, and its amounts say what they are in
 const yen = rowsOnly(["TOKYO MART", "MILK 398", "RICE 1,280", "TOTAL 1,678", "2026-12-20"]),
-  money = new Map([["Tokyo Mart", "JPY"]]),
-  quiet = async () => null;
-const inYen = await readReceiptOcr(yen, [], { stores: ["Tokyo Mart"], money, what: quiet });
+  money = new Map([["Tokyo Mart", "JPY"]]);
+const inYen = readReceiptOcr(yen, [], { stores: ["Tokyo Mart"], money });
 check(
   "a store priced in yen is read in yen, in a dollar household",
   inYen?.receipt.currency === "JPY" &&
@@ -242,42 +221,9 @@ check(
   ["3 LB SHREDS", "OAT", "BONARAS LRW", "SHARP SLICEX"].every(t => told(t) === ""),
   ["3 LB SHREDS", "OAT", "BONARAS LRW", "SHARP SLICEX"].map(told).join("|"),
 );
-const askedNew: string[] = [],
-  named2 = await readNames(
-    [
-      { text: "BANANAS LRW", code: "" },
-      { text: "NEW THING", code: "" },
-      { text: "X", code: "4011" },
-    ],
-    { names: ["Bananas", "Plums"], stores: [], codes: new Map([["4011", "Bananas"]]), printed: learnt1 },
-    undefined,
-    async t => {
-      askedNew.push(t);
-      return { name: "Plums", item: "Plums" };
-    },
-  );
-check(
-  "names for a phone: what is learned needs no asking",
-  askedNew.join() === "NEW THING" &&
-    named2.names["BANANAS LRW"]?.taught === true &&
-    named2.names["X"]?.item === "Bananas" &&
-    named2.names["NEW THING"]?.item === "Plums",
-  JSON.stringify(named2.names),
-);
-let tries = 0;
-const down = await readReceiptOcr(ocr, known, {
-  what: async () => {
-    tries++;
-    return null;
-  },
-});
-check(
-  "with the text model down, a line keeps a plain name to fix in review",
-  down?.receipt.lines.find((l: any) => l.text === "BOUNTY 6 DBL RL")?.name === "Bounty 6 dbl rl" && !!down?.sure,
-);
 check(
   "a photo with no products gives nothing (the vision model reads it instead)",
-  (await readReceiptOcr(rowsOnly(["THANK YOU", "COME AGAIN"]), known, { what })) === null,
+  readReceiptOcr(rowsOnly(["THANK YOU", "COME AGAIN"]), known) === null,
 );
 
 // ---- one line an item, and no near misses (three cheeses came as one, and zucchini as carrots)
@@ -293,48 +239,35 @@ const shop = rowsOnly([
   "TOTAL 18.00",
 ]);
 const have = ["Carrots", "Shredded sharp cheddar cheese", "Milk", "Apples"];
-const asked2: string[] = [],
-  loose = async (t: string) => {
-    asked2.push(t);
-    return /shred/i.test(t)
-      ? { name: "Shredded cheese", item: "Shredded sharp cheddar cheese" }
-      : t === "ALMOND MLK"
-        ? { name: "Almond milk", item: "" }
-        : { name: "Zucchini", item: "Celery" };
-  };
-const cheeses = await readReceiptOcr(shop, have, { what: loose }),
+const cheeses = readReceiptOcr(shop, have),
   is = (t: string) => cheeses?.receipt.lines.find(l => l.text === t);
 check(
-  "of three lines like one item, the likest gets it",
-  is("Sharp Shredded")?.match === "Shredded sharp cheddar cheese" &&
-    !is("Cheese Shreds")?.match &&
-    !is("2 lb Shreds")?.match,
-  JSON.stringify(cheeses?.receipt.lines.map(l => [l.text, l.match, l.name])),
-);
-check(
-  "…and the others get names of their own, no two alike",
+  "no two lines get the same name",
   new Set(cheeses?.receipt.lines.map(l => l.name.toLowerCase())).size === cheeses?.receipt.lines.length,
   cheeses?.receipt.lines.map(l => l.name).join(),
 );
 check(
-  "a line that says more than an item's name is the model's to tell, and an item nobody has is none",
-  asked2.includes("ALMOND MLK") &&
-    !asked2.includes("APPLES") &&
-    is("ALMOND MLK")?.match === "" &&
+  "a line that says more than an item's name is another product",
+  is("ALMOND MLK")?.match === "" &&
     is("ALMOND MLK")?.name === "Almond milk" &&
     is("ZUCCHINI")?.match === "" &&
     is("APPLES")?.match === "Apples",
-  asked2.join(),
+  JSON.stringify(cheeses?.receipt.lines.map(l => [l.text, l.name, l.match])),
 );
-const others = await readReceiptOcr(shop, [...have, "Courgette", "Grated cheese"], {
+const alike = readReceiptOcr(rowsOnly(["CORNER FOODS", "SHRD CHZ 2.10", "SHREDDED CHEESE 2.20", "TOTAL 4.30"]), [
+  "Shredded cheese",
+]);
+check(
+  "of two lines like one item, the likest gets it",
+  alike?.receipt.lines.map(l => l.match).join() === ",Shredded cheese",
+  JSON.stringify(alike?.receipt.lines.map(l => [l.text, l.name, l.match])),
+);
+const others = readReceiptOcr(shop, [...have, "Zucchini", "Cheese shreds", "2 lb shreds"], {
   also: new Map([
-    ["courgette", "Carrots"],
-    ["grated cheese", "Shredded sharp cheddar cheese"],
+    ["zucchini", "Carrots"],
+    ["cheese shreds", "Shredded sharp cheddar cheese"],
+    ["2 lb shreds", "Shredded sharp cheddar cheese"],
   ]),
-  what: async t =>
-    /shred/i.test(t)
-      ? { name: "x", item: t.startsWith("2") ? "Grated cheese" : "Shredded sharp cheddar cheese" }
-      : { name: "Zucchini", item: t === "ZUCCHINI" ? "Courgette" : "" },
 });
 check(
   "a line that is another name for an item is the item",
@@ -343,28 +276,19 @@ check(
 );
 check(
   "…and an item with several names may be several lines",
-  others?.receipt.lines.filter(l => l.match === "Shredded sharp cheddar cheese").length === 3,
+  others?.receipt.lines.filter(l => l.match === "Shredded sharp cheddar cheese").length === 2,
+  JSON.stringify(others?.receipt.lines.map(l => [l.text, l.match])),
 );
-const caps = await readReceiptOcr(shop, ["CARROTS", "shredded cheese", "Apples"], {
+const caps = readReceiptOcr(shop, ["CARROTS", "sharp SHREDDED", "Apples"], {
   names: new Map([["ZUCCHINI", "carrots"]]),
-  what: async t => ({ name: "x", item: t === "Sharp Shredded" ? "SHREDDED Cheese" : "" }),
 });
 check(
   "capitals never matter, and the household's writing is kept",
   caps?.receipt.lines.find(l => l.text === "ZUCCHINI")?.match === "CARROTS" &&
-    caps?.receipt.lines.find(l => l.text === "Sharp Shredded")?.match === "shredded cheese",
+    caps?.receipt.lines.find(l => l.text === "Sharp Shredded")?.match === "sharp SHREDDED",
   JSON.stringify(caps?.receipt.lines.map(l => [l.text, l.match])),
 );
-tries = 0;
-await readReceiptOcr(shop, have, {
-  what: async () => {
-    tries++;
-    return null;
-  },
-});
-check("a model that is down is not asked for every line", tries === 2, String(tries));
-const learnt = await readReceiptOcr(shop, have, {
-  what: loose,
+const learnt = readReceiptOcr(shop, have, {
   names: new Map([
     ["CHEESE SHREDS", "Shredded sharp cheddar cheese"],
     ["2 LB SHREDS", "Shredded sharp cheddar cheese"],
@@ -384,6 +308,71 @@ check(
     (a, b) => likeness("Sharp Shredded", b) - likeness("Sharp Shredded", a),
   )[0] === "Shredded cheese" && likeness("ZUCCHINI", "Carrots") === 0,
 );
+// Two letters can make it another product
+const named = (text: string, known: string[]) => {
+  const line = {
+    text,
+    name: "",
+    match: "",
+    price: 1,
+    qty: 1,
+    each: 0,
+    discount: 0,
+    size: "",
+    weight: "",
+    perWeight: 0,
+  };
+  return composeReceipt({ ...parseOcr(rowsOnly([])), lines: [{ ...line, code: "" }] }, { known }).lines[0]!.match;
+};
+for (const [text, item] of [
+  ["GF BREAD", "Bread"],
+  ["SF SYRUP", "Syrup"],
+  ["LF MILK", "Milk"],
+  ["PB CRKRS", "Crackers"],
+  ["PB CRKRS", "Peanut butter"],
+  ["TK BACON", "Bacon"],
+  ["BF JERKY", "Jerky"],
+  ["DF YOGURT", "Yogurt"],
+])
+  check(`${text} is not taken for ${item}`, named(text!, [item!]) === "", named(text!, [item!]));
+check("…a store's own brand still says nothing", named("GV MILK", ["Milk"]) === "Milk");
+check(
+  "…and written out or not, it is the same item",
+  named("GF BREAD", ["Bread", "Gluten free bread"]) === "Gluten free bread" &&
+    named("GF BREAD", ["Bread", "GF bread"]) === "GF bread" &&
+    named("SF SYRUP", ["Syrup", "SF syrup"]) === "SF syrup" &&
+    named("GRD BF", ["Ground beef"]) === "Ground beef" &&
+    named("PB CRKRS", ["Peanut butter crackers"]) === "Peanut butter crackers",
+);
+
+// Product numbers: a barcode is the same everywhere, a store's own number is not
+const numbers = codesOf([
+    { code: "078742351865", store: "BJ's", item: "Whole milk" },
+    { code: "410037", store: "Aldi", item: "Oats" },
+    { code: "4011", store: "Aldi", item: "Bananas" },
+    { code: "4129", store: "Costco", item: "Batteries" },
+    { code: "4129", store: "Aldi", item: "Apples" },
+    { code: "037000907015", store: "Walmart", item: "Paper towels" },
+    { code: "20296000000", store: "BJ's", item: "Ground beef" },
+  ]),
+  at = (code: string, store: string) => toldOf({ text: "", code }, { codes: numbers }, store) ?? "";
+check(
+  "a barcode is known at every store, also as Walmart prints it, without its check digit",
+  at("078742351865", "Aldi") === "Whole milk" &&
+    at("007874235186", "WALMART") === "Whole milk" &&
+    at("0078742351865", "") === "Whole milk",
+);
+check("…and as BJ's prints it, without the zeros in front", at("3700090701", "BJ's") === "Paper towels");
+check(
+  "a barcode the store printed itself counts there, whatever the price in it, and nowhere else",
+  at("202960012345", "BJ's") === "Ground beef" && at("20296000000", "Target") === "",
+);
+check("a store's own number counts there", at("410037", "ALDI") === "Oats");
+check("…and nowhere else", at("410037", "Walmart") === "" && at("410037", "") === "");
+check(
+  "a produce code counts everywhere, after the store's own numbers",
+  at("4011", "Walmart") === "Bananas" && at("4129", "Costco") === "Batteries" && at("4129", "Aldi") === "Apples",
+);
 check("a line that says only the item", saysOnly("GV WHL MLK GAL", "Whole milk") && !saysOnly("ALMOND MLK", "Milk"));
 
 // ---- paper that is not flat (a curled receipt had every price one row down)
@@ -393,7 +382,7 @@ check("a line that says only the item", saysOnly("GV WHL MLK GAL", "Whole milk")
 type Bend = (x: number, y: number) => number; // how far down a point of the page is moved
 const PITCH = 42,
   W = 1100;
-function paper(rows: [left: string, right?: string, middle?: string][], bend: Bend): Ocr {
+function paper(rows: [left: string, right?: string, middle?: string][], bend: Bend, slants = true): Ocr {
   const lines: Ocr["lines"] = [];
   const put = (t: string, x0: number, row: number) => {
     const x1 = x0 + t.length * 21,
@@ -404,6 +393,7 @@ function paper(rows: [left: string, right?: string, middle?: string][], bend: Be
       text: t,
       box: [x0, Math.round(y + Math.min(a, b)), x1, Math.round(y + 34 + Math.max(a, b))],
       conf: 0.99,
+      ...(slants ? { tilt: (b - a) / (x1 - x0), high: 34 } : {}),
     });
   };
   rows.forEach(([left, right, middle], i) => {
@@ -492,6 +482,150 @@ glare.lines = glare.lines.filter(l => l.text !== "3 ×");
 check(
   "a quantity lost in the glare is worked out from the prices",
   parseOcr(glare).lines.filter(l => l.qty === 3).length === goods.filter(g => g.qty === 3).length,
+);
+
+const right24 = (o: Ocr) => {
+  const got = parseOcr(o, ["Corner Foods"]);
+  return goods.filter(g => got.lines.some(l => l.code === g.code && Math.round(l.price * 100) === g.qty * g.each))
+    .length;
+};
+for (const [how, bend] of bends.filter(([how]) => /flat|3 degrees|5 degrees/.test(how)))
+  check(
+    `paper ${how}, from a reader that gives no slants: every price with its product`,
+    right24(paper(whole, bend, false)) === goods.length,
+    `${right24(paper(whole, bend, false))} of ${goods.length}`,
+  );
+// Lines that stand closer than the reader's boxes are high.
+const tight = paper(whole, x => x * 0.03);
+tight.lines = tight.lines.map(l => {
+  const up = Math.round((l.box[1] - 100) * 0.5);
+  return { ...l, tilt: 0.015, high: 32, box: [l.box[0], 100 + up, l.box[2], 100 + up + 40] };
+});
+check(
+  "tight print: every price with its product",
+  right24(tight) === goods.length,
+  `${right24(tight)} of ${goods.length}`,
+);
+
+// ---- what stores print around their products
+const rowsOf = (rows: string[]) => parseOcr(rowsOnly(rows));
+const said2 = (rows: string[]) =>
+  rowsOf(rows)
+    .lines.map(l => `${l.text} ${l.price.toFixed(2)}${l.weight ? ` ${l.weight}` : ""}`)
+    .join("|");
+const shows2 = (label: string, rows: string[], want: string) => check(label, said2(rows) === want, said2(rows));
+shows2(
+  "the weight under the product, its price behind it, the @ misread",
+  [
+    "MARKET",
+    "SALMON FILLET",
+    "0.85 lb a $11.99 /lb $10.19 F",
+    "ENGLISH CUCUMBER $2.29 F",
+    "Net Sales: $12.48",
+    "Total: $12.48",
+  ],
+  "SALMON FILLET 10.19 0.85 lb|ENGLISH CUCUMBER 2.29",
+);
+shows2(
+  "the weight above the product",
+  ["MARKET", "SODA 1.00", "2.18 lb @ $1.99 /lb", "PEACHES YELLOW LRG 4.34 S", "TOTAL 5.34"],
+  "SODA 1.00|PEACHES YELLOW LRG 4.34 2.18 lb",
+);
+shows2(
+  "what was saved is no product",
+  [
+    "MARKET",
+    "BREYERS $3.49",
+    "Saved $0.60 off $4.09",
+    "Regular Price 4.09",
+    "KETCHUP $4.19",
+    "SUBTOTAL $7.68",
+    "TOTAL $7.68",
+  ],
+  "BREYERS 3.49|KETCHUP 4.19",
+);
+shows2(
+  "a store's mark for its tax is no part of the name",
+  [
+    "MARKET",
+    "OREO COOKIE FC $5.98",
+    "NAKED FC $2.50",
+    "TOMATO FC $0.99",
+    "SONICARE T $21.99",
+    "SUBTOTAL $31.46",
+    "TOTAL $31.46",
+  ],
+  "OREO COOKIE 5.98|NAKED 2.50|TOMATO 0.99|SONICARE 21.99",
+);
+{
+  const r = rowsOf(["CLUB", "WATER 7.99 T", "T O T A L 7.99", "4:47pm"]);
+  check(
+    "a total printed with spaces, and the time is no price",
+    r.total === 7.99 && r.lines.length === 1,
+    JSON.stringify(r),
+  );
+}
+
+// ---- names in words, for what the household has not named
+const inPlain: [string, string][] = [
+  ["GV PNT BUTTR 16OZ", "Peanut butter"],
+  ["365WFM OG WHT SLCD MSHRM", "Organic white sliced mushrooms"],
+  ["CRM CHS", "Cream cheese"],
+  ["CHKN BRST BNLS SKNLS", "Chicken breast boneless skinless"],
+  ["TOMATOES GRAPE", "Grape tomatoes"],
+  ["REDPOTATO", "Red potatoes"],
+  ["CHARMIN 12 MEGA", "Toilet paper"],
+  ["GF BREAD", "Gluten free bread"],
+  ["Romaine Hearts", "Romaine hearts"],
+];
+for (const [text, want] of inPlain) check(`${text} is ${want}`, readableName(text) === want, readableName(text));
+check(
+  "what can't be told stays as printed: MAID is no marinade, PER no pears, and a line mostly unknown has no name",
+  /maid/i.test(readableName("MIN MAID PEACH")) &&
+    !/pears/i.test(readableName("PER CKN CUT")) &&
+    readableName("BC SDNLY SL") === "",
+  [readableName("MIN MAID PEACH"), readableName("PER CKN CUT"), readableName("BC SDNLY SL")].join("|"),
+);
+const pb = composeReceipt(parseOcr(rowsOnly(["SHOP", "GV PNT BUTTR 3.48", "TOTAL 3.48"])), {
+  known: ["PB"],
+  names: new Map([["GV PNT BUTTR", "PB"]]),
+}).lines[0];
+check("what the household named it comes first", pb?.name === "PB" && pb.match === "PB", JSON.stringify(pb));
+
+// ---- the order: the household, the shared list, the words, the model
+const printedAs = (...texts: string[]) => parseOcr(rowsOnly(["TARGET", ...texts.map(t => `${t} 1.00`), "TOTAL 9.00"])),
+  step = (text: string, t: Partial<Taught>) => {
+    const l = composeReceipt(printedAs(text), { known: [], ...t }).lines[0]!;
+    return l.match ? `${l.match}!` : l.name;
+  },
+  list1 = (...names: string[]) => ({ names: () => names, word: () => "" }),
+  said = { "BC SDNLY SL": "Pasta salad", "PNT BUTTR": "Nuts" };
+check(
+  "a line goes by the household's word, then the shared list, then its words, then the model",
+  step("PNT BUTTR", { names: new Map([["PNT BUTTR", "PB"]]), known: ["PB"], shared: list1("Spread"), said }) ===
+    "PB!" &&
+    step("PNT BUTTR", { shared: list1("Spread"), said }) === "Spread" &&
+    step("PNT BUTTR", { said }) === "Peanut butter" &&
+    step("BC SDNLY SL", { said }) === "Pasta salad" &&
+    step("BC SDNLY SL", {}) === "Bc sdnly sl",
+);
+check(
+  "of the list's names, one the household has goes first; and its own item before another name for it",
+  step("WHL MLK", { known: ["Whole milk"], shared: list1("Milk", "Whole milk") }) === "Whole milk!" &&
+    step("WHL MLK", { known: ["Whole milk"], shared: list1("Dairy") }) === "Whole milk!",
+);
+check(
+  "the model may be asked only about lines none of that names",
+  unreadLines(printedAs("PNT BUTTR", "BC SDNLY SL", "OSCAR MAYER"), { known: [], shared: list1() })
+    .map(l => l.text)
+    .join() === "BC SDNLY SL,OSCAR MAYER",
+  JSON.stringify(unreadLines(printedAs("PNT BUTTR", "BC SDNLY SL", "OSCAR MAYER"), { known: [] })),
+);
+const long = ["CNTLOUPE1CT", "STRWBERRY", "BRCCOLI"].map(t => readableName(t)).join();
+check(
+  "a long word with some vowels gone is read, a count stuck to it or not",
+  long === "Cantaloupe,Strawberries,Broccoli",
+  long,
 );
 
 // ---- tax, by region

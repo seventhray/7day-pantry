@@ -138,7 +138,32 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
         ))}
       </div>
       <p className="muted small-note">No personal information is shared with error reports.</p>
-      {d.sealed && has("names") && (
+      {S.readsReceipts() && (
+        <>
+          <h3>Share corrected receipt names</h3>
+          <div className="chipwrap" role="group" aria-label="Share corrected receipt names">
+            {(
+              [
+                [true, "On"],
+                [false, "Off"],
+              ] as const
+            ).map(([v, label]) => (
+              <button
+                key={label}
+                className={(S.sharesNames() !== "no") === v ? "chip small on" : "chip small"}
+                aria-pressed={(S.sharesNames() !== "no") === v}
+                onClick={() => S.setSharesNames(v)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="muted small-note">
+            Corrections to receipt suggestions may be used to improve accuracy for all users.
+          </p>
+        </>
+      )}
+      {S.readsReceipts() && has("names") && (
         <>
           <h3>Suggest product names from receipts</h3>
           <div className="chipwrap" role="group" aria-label="Suggest product names from receipts">
@@ -150,18 +175,18 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ).map(([v, label]) => (
               <button
                 key={label}
-                className={S.mayName() === v ? "chip small on" : "chip small"}
-                aria-pressed={S.mayName() === v}
-                onClick={() => S.setMayName(v)}
+                className={S.asksNames() === v ? "chip small on" : "chip small"}
+                aria-pressed={S.asksNames() === v}
+                onClick={() => S.setAsksNames(v)}
               >
                 {label}
               </button>
             ))}
           </div>
           <p className="muted small-note">
-            On: The application will use remote language models to guess product names from receipt codes.
+            On: The application will use a remote language model to guess product names that this device can't read.
             <br />
-            Off: Product names will remain exactly as printed on receipts.
+            Off: Those names will remain exactly as printed on the receipt.
           </p>
         </>
       )}

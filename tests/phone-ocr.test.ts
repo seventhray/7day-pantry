@@ -99,11 +99,9 @@ const stand = http.createServer(async (req, res) => {
     photos++;
     return void res.end(JSON.stringify(ocr));
   }
-  const m = JSON.parse(Buffer.concat(parts).toString()).messages,
-    text = String(m[1].content);
-  asked.push(text);
-  const said = text.includes("MLK") ? "Whole milk = Milk" : `${text.toLowerCase()} = none`;
-  res.end(JSON.stringify({ choices: [{ message: { content: said } }] }));
+  asked.push(Buffer.concat(parts).toString());
+  res.statusCode = 503;
+  res.end();
 });
 await new Promise<void>(r => stand.listen(8894, "127.0.0.1", () => r()));
 const web = fileURLToPath(new URL("../web/", import.meta.url)),
@@ -158,7 +156,8 @@ try {
   const q = await browser.newPage(),
     blocked: string[] = [],
     got: string[] = [],
-    posts: string[] = [];
+    posts: string[] = [],
+    names: { headers: Record<string, string>; body: string }[] = [];
   await q.setViewport({ width: 384, height: 795, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   q.on("console", m => {
     if (/receipt:|error/i.test(m.text())) console.log("console:", m.text().slice(0, 400));
@@ -166,6 +165,8 @@ try {
   });
   q.on("request", r => {
     if (/ocr-models/.test(r.url())) got.push(r.url());
+    if (/api\/names/.test(r.url()) && r.method() === "POST")
+      names.push({ headers: r.headers(), body: r.postData() ?? "" });
     if (/api\/receipt/.test(r.url()) && r.method() === "POST")
       posts.push(
         `${r.headers()["content-type"]} ${/json/.test(r.headers()["content-type"] ?? "") ? r.postData() : ""}`,
@@ -237,7 +238,7 @@ try {
     await press("More", ".bottombar button");
     await q.waitForSelector(".menu-item");
     await press("Settings", ".menu-item");
-    await until(s => s.includes("Suggest product names from receipts"));
+    await until(s => s.includes("Share corrected receipt names"));
     await q.evaluate(
       (g, v) =>
         (
@@ -302,37 +303,24 @@ try {
       (await text()).includes("Total $45.83"),
     (await text()).slice(0, 400),
   );
-  await until(s => !s.includes("Matching names"));
   await sleep(500);
   check(
     "…and nothing of it is sent, not even the words of lines nobody knows",
     photos === 0 && !posts.length && !asked.length,
     JSON.stringify([photos, posts]),
   );
-  check("…which keep their printed words", (await labels()).includes("Bounty 6 dbl rl: New product"), await labels());
+  check(
+    "…which get a name in plain words",
+    (await labels()).includes("Item for Bounty 6 dbl rl: Paper towels"),
+    await labels(),
+  );
   await away();
   await q.reload();
   await until(s => s.includes("Paper towels"));
   check("from the next start the page may use several cores", await q.evaluate(() => crossOriginIsolated));
-  await setting("Suggest product names from receipts", "On");
   await scan();
-  check("a receipt is read again, with names asked for", await until(s => /Read on this device/.test(s), 60000));
-  await until(s => !s.includes("Matching names"));
+  check("a receipt is read again", await until(s => /Read on this device/.test(s), 60000));
   console.log("      " + ((await text()).match(/Read on this device in [\d.]+ s/)?.[0] ?? ""));
-  const said = JSON.parse(posts[0]?.replace("application/json ", "") ?? "{}") as {
-    lines?: { text: string }[];
-    names?: string[];
-  };
-  check(
-    "asked for names, the server gets the unknown lines' words and item names, and no photo, price or sum",
-    photos === 0 &&
-      posts.length === 1 &&
-      !!said.lines?.some(l => l.text.includes("BOUNTY 6 DBL RL")) &&
-      !!said.names?.includes("Paper towels") &&
-      Object.keys(said).sort().join() === "lines,names" &&
-      !/3\.48|11\.97|44\.99|SUBTOTAL/.test(posts[0]!),
-    JSON.stringify([photos, posts]),
-  );
   await q.screenshot({
     path: fileURLToPath(new URL("./screens/36-phone-ocr.png", import.meta.url)) as `${string}.png`,
   });
@@ -347,10 +335,9 @@ try {
   await scan();
   check(
     "with no signal, a receipt of known lines is read and named whole",
-    (await until(
-      s => /Read on this device in/.test(s) && !s.includes("Matching names") && !s.includes("New names will load"),
-      60000,
-    )) && !posts.length,
+    (await until(s => /Read on this device in/.test(s), 60000)) &&
+      !posts.length &&
+      (await labels()).includes("Item for Bounty 6 dbl rl: Paper towels"),
     JSON.stringify(posts) + (await text()).slice(0, 500),
   );
   check("…and that it was confirmed before", (await text()).includes("This receipt was confirmed on"), await labels());
@@ -400,6 +387,80 @@ try {
     `${photos} ${posts.length} ${(await text()).slice(-300)}`,
   );
   check("the reader is fetched once", got.length === first, `${first} ${got.length}`);
+  // A corrected name goes to the shared list (shared/shared-names.ts), once the person has been told
+  const told = "Corrections to receipt suggestions may be used to improve accuracy for all users.";
+  const none = !(await text()).includes(told);
+  const correct = async (from: string, to: string) => {
+    await q.evaluate(
+      n => (document.querySelector(`.receipt-pick[aria-label^='Item for ${n}']`) as HTMLElement | null)?.click(),
+      from,
+    );
+    await q.waitForSelector("input[aria-label='Search your items']", { timeout: 5000 });
+    await q.type("input[aria-label='Search your items']", to);
+    await press(`New product: ${to}`);
+    await until(s => !s.includes("Pick an item"));
+  };
+  await correct("Gv lg eggs", "Brown eggs");
+  check(
+    "with a name corrected, the review says what is shared, and nothing has gone out before",
+    none && (await until(s => s.includes(told))) && !names.length,
+    JSON.stringify([none, names, (await text()).slice(-500)]),
+  );
+  await q.screenshot({
+    path: fileURLToPath(new URL("./screens/36c-shared-names.png", import.meta.url)) as `${string}.png`,
+  });
+  check(
+    "…where it can't be missed: on the screen with Confirm, without scrolling",
+    await q.evaluate(() => {
+      const r = document.querySelector(".foot-note")!.getBoundingClientRect();
+      return r.top > 0 && r.bottom <= innerHeight && r.right <= innerWidth;
+    }),
+  );
+  await press("Confirm receipt");
+  await until(s => s.includes("marked bought"));
+  for (let i = 0; i < 40 && !names.length; i++) await sleep(100);
+  const went = JSON.parse(names[0]?.body ?? "{}") as { names?: Record<string, string>[] };
+  check(
+    "confirmed, that line goes out alone: its text, number, chain and new name, a mark, and no sign-in or cookie",
+    names.length === 1 &&
+      went.names?.length === 1 &&
+      went.names[0]!.name === "Brown eggs" &&
+      went.names[0]!.text === "GV LG EGGS 18CT" &&
+      went.names[0]!.store === "Walmart" &&
+      Object.keys(went.names[0]!).sort().join() === "code,mark,name,store,text" &&
+      !/authorization|cookie/.test(Object.keys(names[0]!.headers).join()),
+    JSON.stringify(names),
+  );
+  await press("Done");
+  // Another household, on another device
+  const other = await browser.createBrowserContext(),
+    o = await other.newPage();
+  await o.goto(APP);
+  await o.waitForFunction(() => document.body.innerText.includes("New household"));
+  const theirs = async () =>
+    o.evaluate(async () => {
+      const c = await caches.open("receipt-names"),
+        r = await c.match("/api/names");
+      return r ? await r.text() : "";
+    });
+  let list = "";
+  for (let i = 0; i < 80 && !list.includes("Brown eggs"); i++) {
+    list = await theirs();
+    await sleep(100);
+  }
+  check("another household's device has the name, and not whose it is", /"Brown eggs",1\]/.test(list), list);
+  await other.close();
+  await setting("Share corrected receipt names", "Off");
+  names.length = 0;
+  await scan();
+  await until(s => /Read on this device/.test(s), 40000);
+  await correct("Bananas", "Green bananas");
+  const quiet = !(await text()).includes(told);
+  await press("Confirm receipt");
+  await until(s => s.includes("marked bought"));
+  await sleep(1500);
+  check("switched off, nothing goes out", quiet && !names.length, JSON.stringify(names));
+  await press("Done");
   check("nothing was blocked by the page's rules", !blocked.length, blocked.join("\n"));
 } finally {
   await browser.close();

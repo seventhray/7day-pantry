@@ -153,10 +153,6 @@ check(
 );
 await ann.goto(URL0);
 await until(ann, s => s.includes("Milk"));
-await menu(ann, "Settings");
-await until(ann, s => s.includes("Send error reports"));
-check("Settings has no names from receipts", !(await text(ann)).includes("Suggest product names"));
-await tap(ann, "Done");
 
 await stop();
 check("stopped, nothing is left running", (await gone(PORT)) && (await gone(3044)));

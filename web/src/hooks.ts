@@ -84,6 +84,18 @@ export function useBars(key: string) {
   }, [key]);
 }
 
+/** Tells a sheet how tall its bar at the bottom is now, so a field that gets the cursor clears it. */
+export function useFoot(key: unknown) {
+  useLayoutEffect(() => {
+    const foot = [...document.querySelectorAll<HTMLElement>(".sheet .foot")].pop(),
+      sheet = foot?.closest<HTMLElement>(".sheet");
+    if (!foot || !sheet) return;
+    const watch = new ResizeObserver(() => sheet.style.setProperty("--foot", `${foot.offsetHeight}px`));
+    watch.observe(foot);
+    return () => watch.disconnect();
+  }, [key]);
+}
+
 /** Keeps the screen awake while shopping or cooking, where the phone allows it; taken again when the app comes back. */
 export function useWakeLock(on: boolean) {
   useEffect(() => {

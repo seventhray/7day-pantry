@@ -1,6 +1,6 @@
 import type { ServerResponse, IncomingMessage } from "node:http";
 import { storeCurrency, CURRENCIES } from "../shared/money.ts";
-import { clean } from "../shared/receipt-names.ts";
+import { clean, codesOf } from "../shared/receipt-names.ts";
 import { domainOf } from "../shared/stores.ts";
 import { sql, sender, identityOf } from "./database.ts";
 import { has, NOT_HERE } from "./extras.ts";
@@ -76,16 +76,19 @@ async function namesOf(hh: string): Promise<HouseholdNames> {
     if (names.size >= 400) break;
     names.add(String(n));
   }
-  const stores = (await sql(`SELECT name FROM store WHERE household_id = ${hh}`)).map(r => String(r[0]));
+  const storeName = new Map(
+      (await sql(`SELECT uid, name FROM store WHERE household_id = ${hh}`)).map(r => [String(r[0]), String(r[1])]),
+    ),
+    stores = [...storeName.values()];
   const byKey = new Map(known.map(([n, , hk]) => [String(hk).split(":").slice(1).join(":"), String(n)]));
-  const codes = new Map<string, string>();
-  for (const [code, key] of await sql(`SELECT code, key FROM store_price WHERE household_id = ${hh}`)) {
-    const n = byKey.get(String(key));
-    if (code && n) {
-      codes.set(String(code), n);
-      codes.set(String(code).replace(/^0+/, ""), n);
-    }
-  }
+  const codes = codesOf(
+    (await sql(`SELECT code, key, store_uid FROM store_price WHERE household_id = ${hh}`)).flatMap(
+      ([code, key, at]) => {
+        const item = byKey.get(String(key));
+        return item ? [{ code: String(code ?? ""), store: storeName.get(String(at)) ?? "", item }] : [];
+      },
+    ),
+  );
   const [region] = await sql(`SELECT currency FROM household_region WHERE household_id = ${hh}`),
     home = String(region?.[0] ?? "") || "USD",
     money = new Map<string, string>();
@@ -141,38 +144,8 @@ export async function receiptStart(req: IncomingMessage, res: ServerResponse) {
     who,
     res,
     async () => {
-      // A receipt the phone has read itself: only the words and barcode numbers of lines it does not know come here.
-      if (/^application\/json/.test(req.headers["content-type"] ?? "")) {
-        if (!has.names) return [404, NOT_HERE.error];
-        let lines: { text: string; code: string }[] = [],
-          names: string[] | null = null;
-        try {
-          const said = JSON.parse((await readBody(req, 64 * 1024)).toString("utf8")),
-            v = said?.lines;
-          if (Array.isArray(said?.names))
-            names = said.names
-              .slice(0, 150)
-              .map((n: unknown) => clean(n, 80))
-              .filter(Boolean);
-          if (Array.isArray(v))
-            lines = v
-              .slice(0, 150)
-              .map(l => ({
-                text: String(l?.text ?? "")
-                  .replace(/[^\P{C}]/gu, " ")
-                  .trim()
-                  .slice(0, 80),
-                code: /^\d{4,14}$/.test(l?.code) ? String(l.code) : "",
-              }))
-              .filter(l => l.text);
-        } catch {
-          /* none */
-        }
-        // An encrypted household's phone sends the item names a line may be; others are looked up.
-        return lines.length
-          ? { kind: "names", lines, household: names ? { ...withoutNames(req), names } : await namesOf(who.hh) }
-          : [400, "Nothing to name."];
-      }
+      // Versions before 1.2.0 asked here what the lines of a receipt are.
+      if (/^application\/json/.test(req.headers["content-type"] ?? "")) return [404, NOT_HERE.error];
       if (!has.receipts) return [404, NOT_HERE.error];
       let image: Buffer;
       try {
@@ -261,9 +234,7 @@ export async function jobRequest(req: IncomingMessage, res: ServerResponse, what
     q.cancel(id, phone);
     return json(res, 200, { state: "cancelled" });
   }
-  // What was read stands, even if the rest of the work failed.
-  if (j.state === "done" || (j.state === "failed" && j.json))
-    return raw(res, `{"state":"done","${what === "receipt" ? "receipt" : "result"}":${j.json}}`);
+  if (j.state === "done") return raw(res, `{"state":"done","${what === "receipt" ? "receipt" : "result"}":${j.json}}`);
   if (j.state === "failed")
     return json(res, 200, {
       state: "failed",
@@ -272,7 +243,5 @@ export async function jobRequest(req: IncomingMessage, res: ServerResponse, what
           j.why === "slow" ? "slow" : "broken"
         ],
     });
-  if (j.state === "reading" && j.json)
-    return raw(res, `{"state":"reading","${what === "receipt" ? "receipt" : "result"}":${j.json}}`);
   json(res, 200, j.state === "waiting" ? { state: "waiting", ahead: q.ahead(id) } : { state: "reading" });
 }

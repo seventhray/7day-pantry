@@ -122,13 +122,34 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 ## Receipts
 
 The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). `shared/receipt-ocr.ts` puts the words
-back into rows: it tries many tilts and curls, and keeps the one where the receipt's own sums come out right. `shared/receipt-names.ts`
-names the lines from what the household has taught, by barcode, then by the words printed.
+back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in order. The
+receipt's own sums confirm the result.
 
-Lines nobody has taught can go to a language model on the server, as words alone, if the household allows it. The photo itself goes there
-only when the device can't read it, and after a yes.
+`shared/receipt-names.ts` names each line by the first of these that knows it:
+
+1. **What is on record,** by product number, then by the words printed: what the household has taught, then the shared list, below.
+2. **The words themselves:** the household's item they are short for, or the words written out (`shared/receipt-words.ts`, English only).
+3. **The server's language model,** where the server has one and the setting is on. It is on from the start; a device from before 1.2.0 keeps it as it was, off unless turned on. It gets the printed text, the product number and
+   the store if it is a known chain, with no account, device or household (`gateway/names-model.ts`). The server keeps its answer, so a line
+   is asked about once for everyone.
+
+If none does, the line keeps the printed words. The photo goes to a server only when the device can't read it, and after a yes.
 
 A person checks every line before anything is saved. Confirming makes all the changes at once.
+
+**The shared list of names** (`shared/shared-names.ts`, `gateway/names.ts`) grows from corrections. When someone changes a line's name, the
+device sends the printed text, the product number, the store if it is a known chain, and the new name. It sends no account, device or
+household. A mark made from a secret on the device lets one device count once a line; the marks of two lines have nothing in common. A line can
+have several names, each with a count, and the highest count is the likeliest. Two spellings of one name are counted together. A name in
+common grocery words is given to other households right away. Any other name waits until three devices have sent it, so a private name for
+something doesn't get around. Each device downloads the whole list, so the server doesn't learn what is looked up. From the pairs on it, the
+device also learns what shortened words stand for, at each chain, and uses them on lines that nobody has corrected. `node scripts/names.ts`
+shows the list and takes names out.
+
+**The language model reviews every correction**, where the server has one. Once an hour it gets the lines with a new name, up to 50 of them,
+each with all of its names and with what the model itself read it as. A name that fits the printed text is given out from the first device on,
+and takes the place of the model's own reading. A name that doesn't fit waits for three devices. A name that looks private or rude is deleted.
+What the model reads by itself is given only to a device that asks about that line, and isn't on the list.
 
 ## Limits on strangers
 

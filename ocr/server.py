@@ -74,8 +74,13 @@ def read(jpeg: bytes) -> dict:
     for box, text, conf in found:
         xs = [float(p[0]) for p in box]
         ys = [float(p[1]) for p in box]
-        lines.append({"text": str(text), "box": [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))],
-                      "conf": round(float(conf), 3)})
+        line = {"text": str(text), "box": [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))],
+                "conf": round(float(conf), 3)}
+        # Which way its line runs, and how high it is (slantOf in shared/ocr-steps.ts)
+        dx, high = xs[1] - xs[0], ((xs[3] - xs[0]) ** 2 + (ys[3] - ys[0]) ** 2) ** 0.5
+        if dx >= high * 1.2:
+            line |= {"tilt": round((ys[1] - ys[0]) / dx, 4), "high": round(high, 1)}
+        lines.append(line)
     return {"width": w, "height": h, "ms": round((time.time() - t0) * 1000), "lines": lines}
 
 

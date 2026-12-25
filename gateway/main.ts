@@ -23,6 +23,8 @@ import { WITHOUT } from "./extras.ts";
 import { TYPES, modelFile, staticFile } from "./files.ts";
 import { why, deny, pathOf, sentTo, urlOf, json } from "./http.ts";
 import { importStart, jobRequest, receiptStart } from "./jobs.ts";
+import { namesRead, startReviews } from "./names-model.ts";
+import { namesIn, namesOut } from "./names.ts";
 import { productPage, products } from "./products.ts";
 import { ownError, errorReport } from "./reports.ts";
 import { STDB, SITE, IP_HEADER, PORT, HOST, DB, DIST } from "./settings.ts";
@@ -72,6 +74,17 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
   if (pathname === "/api/error" && req.method === "POST")
     return void errorReport(req, res).catch(e => {
       console.error("error report:", why(e));
+      if (!res.headersSent) json(res, 502, { error: "later" });
+    });
+  if (pathname === "/api/names" && req.method === "GET") return namesOut(req, res);
+  if (pathname === "/api/names/read" && req.method === "POST")
+    return void namesRead(req, res).catch(e => {
+      console.error("names:", why(e));
+      if (!res.headersSent) json(res, 503, { error: "later" });
+    });
+  if (pathname === "/api/names" && req.method === "POST")
+    return void namesIn(req, res).catch(e => {
+      console.error("names:", why(e));
       if (!res.headersSent) json(res, 502, { error: "later" });
     });
   if (pathname === "/api/import" && req.method === "POST")
@@ -125,6 +138,7 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
 }
 
 server.on("upgrade", connect);
+startReviews();
 
 if (SITE && !IP_HEADER)
   console.warn("LIST_IP_HEADER isn't set, so visitors that come through a proxy have no limits (.env.example).");

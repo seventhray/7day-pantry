@@ -318,7 +318,7 @@ header {
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 12);
-  scroll-padding: calc(var(--u) * 64) 0 calc(var(--u) * 76);
+  scroll-padding: calc(var(--u) * 64) 0 max(calc(var(--u) * 76), calc(var(--foot, 0px) + var(--u) * 12));
 }
 .sheet > * {
   flex: none;
@@ -396,6 +396,12 @@ header {
 }
 .foot .primary {
   flex: 1;
+}
+.foot:has(.foot-note) {
+  flex-wrap: wrap;
+}
+.foot .foot-note {
+  flex: 1 0 100%;
 }
 .list {
   --pad: 12px;

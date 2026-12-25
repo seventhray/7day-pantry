@@ -169,10 +169,6 @@ export class Queue {
     });
     child.on("message", (a: Answer) => {
       if (child !== this.child || !this.running) return;
-      if ("part" in a) {
-        this.jobs.get(this.running)!.json = a.part;
-        return;
-      }
       if (a.log) (a.ok ? console.log : console.error)(`${this.limits.name}: ${a.log}`);
       this.settle(
         this.running,

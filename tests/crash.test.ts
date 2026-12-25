@@ -108,7 +108,12 @@ execFileSync("npx", ["vite", "build", "--outDir", "dist-crash", "--emptyOutDir"]
   env: { ...process.env, VITE_DB: "shopping-dev" },
   stdio: "ignore",
 });
-const version = execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
+// As web/vite.config.ts has it: the public copy names the commit of the original in the file COMMIT.
+const version = (
+  fs.existsSync("COMMIT")
+    ? fs.readFileSync("COMMIT", "utf8")
+    : execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" })
+).trim();
 fs.mkdirSync(path.join(maps, version), { recursive: true });
 const mapFiles = fs.readdirSync(path.join(dist, "assets")).filter(n => n.endsWith(".map"));
 for (const n of mapFiles) fs.copyFileSync(path.join(dist, "assets", n), path.join(maps, version, n));
@@ -288,19 +293,33 @@ try {
   await until(s => s.includes("Oat milk"));
   await sleep(500);
   check("an ordinary reload is no crash", readFaults(file).length === 2);
-  const gone = await p.evaluateOnNewDocument(() => {
-    localStorage.setItem(
-      "list.alive",
-      JSON.stringify({ at: Date.now() - 9000, doing: "shop online, checkItemAt", version: "x" }),
-    );
-  });
+  const second = await p.browserContext().newPage();
+  await second.goto(APP);
+  await second.waitForFunction(() => document.body.innerText.includes("Oat milk"));
+  await sleep(500);
+  check("a second tab beside it is no crash", readFaults(file).length === 2, JSON.stringify(readFaults(file).at(-1)));
+  await second.close();
+  await p.bringToFront();
+  await p.evaluate(() =>
+    localStorage.setItem("list.alive", JSON.stringify({ at: Date.now(), doing: "", version: "x" })),
+  );
+  await p.reload();
+  await until(s => s.includes("Oat milk"));
+  await sleep(500);
+  check("…nor is a mark that an older version left", readFaults(file).length === 2);
+  await until(s => s.includes("Oat milk"));
+  await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); // or it notes what it does every 10 s
+  const cdp = await p.createCDPSession(),
+    crashed = new Promise(r => cdp.once("Inspector.targetCrashed", r));
+  await cdp.send("Inspector.enable");
+  void cdp.send("Page.crash").catch(() => {});
+  await Promise.race([crashed, sleep(5000)]);
   await p.reload();
   await until(s => s.includes("Oat milk"));
   f = await kept(3);
-  await p.removeScriptToEvaluateOnNewDocument(gone.identifier);
   check(
-    "the app gone while on the screen is noticed at the next start, with what it was doing",
-    f.some(x => x.kind === "died" && x.doing.includes("checkItemAt")),
+    "a page that crashes is noticed when the tab loads it again, with what it was doing",
+    f.some(x => x.kind === "died" && /before list online/.test(x.doing)),
     JSON.stringify(f.at(-1)),
   );
   const told = path.join(dir, "told"),

@@ -191,6 +191,13 @@ export function flatWidth(q: Quad): { width: number; onEnd: boolean } {
     onEnd = h / w >= 1.5;
   return { width: Math.max(1, Math.ceil(LINE_H * (onEnd ? h / w : w / h))), onEnd };
 }
+/** Which way a box's line runs, and how high it is. Nothing for a box on its end, or one too short to tell. */
+export function slantOf(q: Quad): { tilt?: number; high?: number } {
+  const dx = q[1][0] - q[0][0],
+    high = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
+  if (dx < high * 1.2) return {};
+  return { tilt: Math.round(((q[1][1] - q[0][1]) / dx) * 10000) / 10000, high: Math.round(high * 10) / 10 };
+}
 /** One box laid flat into its place in a batch (blue, green, red; -1 to 1; the rest of its row stays 0). */
 export function cutOut(
   pic: Picture,
