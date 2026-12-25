@@ -1,4 +1,5 @@
-# Every test, on each change: the suites scripts/test-lanes.sh runs, spread over several machines.
+# Every test, on each change: the suites scripts/test-lanes.sh runs, spread over several machines. A pull request from
+# this repository is merged as it is and tested then, on main. Tested twice, the machines run short.
 name: Tests
 on:
   push:
@@ -12,6 +13,7 @@ concurrency:
 
 jobs:
   code:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -31,6 +33,7 @@ jobs:
 
   # A server from a fresh copy, without a container, in a folder with spaces
   install:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ${{ matrix.on }}
     timeout-minutes: 15
     strategy:
@@ -62,6 +65,7 @@ jobs:
 
   # The container as docs/SELF-HOSTING.md has it: built, used, backed up, and put back into an empty volume
   container:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -75,8 +79,10 @@ jobs:
           node-version: 24
       - run: npm run setup
       - run: npm run test:container
+      - run: npm run test:container-extras
 
   android:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -86,6 +92,7 @@ jobs:
       - run: JAVA_HOME="$JAVA_HOME_17_X64" android/gradle.sh -q assembleDebug
 
   suites:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:

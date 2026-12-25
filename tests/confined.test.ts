@@ -34,9 +34,8 @@ if (!(version >= 257)) {
 
 // The rules as the file has them. Only the folders are this computer's: the state in a folder of the test's own.
 const reports = path.join(dir, "reports"),
-  token = path.join(dir, "cli.toml"),
-  models = path.join(dir, "ocr-models");
-for (const d of [reports, models]) fs.mkdirSync(d);
+  token = path.join(dir, "cli.toml");
+fs.mkdirSync(reports);
 fs.copyFileSync(path.join(root, ".tools/spacetimedb/config/cli.toml"), token); // the development database's owner
 fs.writeFileSync(path.join(dir, "secret"), "not for the gateway");
 function rulesOf(unit: string, folders: [string, string][]) {
@@ -101,7 +100,6 @@ const env = {
   LIST_STDB: "http://127.0.0.1:3011",
   LIST_ERRORS: path.join(reports, "errors.json"),
   LIST_OWNER_TOKEN_FILE: token,
-  LIST_MODELS: models,
 };
 process.on("exit", () => {
   spawnSync("systemctl", ["--user", "stop", UNIT, DB], { stdio: "ignore" });
@@ -129,7 +127,7 @@ process.on("exit", () => {
     Array.isArray(seen.home) && seen.home.every((n: string) => [top, ".cache"].includes(n)),
     say,
   );
-  check("…and beside those nothing", seen.beside?.sort().join() === "cli.toml,ocr-models,reports", say);
+  check("…and beside those nothing", seen.beside?.sort().join() === "cli.toml,reports", say);
   check("no history, no other disks", ["EACCES", "EPERM"].includes(seen.git) && seen.disks?.length === 0, say);
   check(
     "not the session, so it can start nothing outside",

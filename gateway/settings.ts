@@ -47,16 +47,16 @@ export const NOTIFY = said("LIST_NOTIFY").replace(/^~(?=\/)/, os.homedir());
 export const PRIVACY = file("LIST_PRIVACY");
 if (PRIVACY && !fs.existsSync(PRIVACY)) throw new Error(`LIST_PRIVACY: there is no file ${PRIVACY}`);
 
-export const SEARXNG = said("LIST_SEARXNG"),
+/** The extras that run in containers beside this one, under these names (compose.yaml). */
+const beside = names("LIST_BESIDE");
+export const SEARXNG = said("LIST_SEARXNG", beside.includes("search") ? "http://search:8080/search" : ""),
   LLM = said("LIST_LLM"),
   LLM_MODEL = said("LIST_LLM_MODEL", "qwen3.6-35b-a3b"),
-  OCR = said("LIST_OCR");
+  OCR = said("LIST_OCR", beside.includes("receipts") ? "http://receipts:8897/ocr" : "");
 /** What the reader's process, which gets no other setting, needs of them. */
-export const FOR_READER = ["LIST_LLM", "LIST_LLM_MODEL", "LIST_OCR", "LIST_IMPORT_BASE"];
-/**
- * The models a device reads receipts with, put there by deploy.sh from the OCR image. Their names change when they do.
- */
-export const MODELS = said("LIST_MODELS", path.join(os.homedir(), ".local/state/shopping-list/ocr-models"));
+export const FOR_READER = ["LIST_LLM", "LIST_LLM_MODEL", "LIST_OCR", "LIST_BESIDE", "LIST_IMPORT_BASE"];
+/** The models a device reads receipts with (scripts/receipt-models.ts). Their names change when they do. */
+export const MODELS = file("LIST_MODELS", ".tools/ocr-models");
 
 /** New connections from one address a minute, and pictures from one person an hour. */
 export const LIMIT = Number(said("LIST_LIMIT", "60")),

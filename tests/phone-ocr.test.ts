@@ -1,6 +1,6 @@
 // A receipt read on the phone the steps around the models (shared/ocr-steps.ts), and the built app reading
 // tests/fixtures/receipt.jpg with the real models behind the gateway (port 4295), beside a stand-in for the server's
-// reader. Needs the development database, and the models where deploy.sh puts them (skipped without).
+// reader. Needs the development database, and the models (skipped without).
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
@@ -82,7 +82,7 @@ check(
     ]).width === 480,
 );
 
-const models = process.env.LIST_MODELS ?? path.join(os.homedir(), ".local/state/shopping-list/ocr-models");
+const models = process.env.LIST_MODELS ?? fileURLToPath(new URL("../.tools/ocr-models", import.meta.url));
 if (!fs.existsSync(path.join(models, "v6s/chars.json"))) {
   console.log(`\nno models in ${models}: the browser part is skipped\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

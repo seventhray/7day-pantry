@@ -74,7 +74,7 @@ const page = await fetch(URL0).then(r => r.text()),
   privacy = await fetch(`${URL0}/privacy`).then(r => r.text());
 check(
   "its page names what it doesn't have",
-  page.includes('<meta name="without" content="search pictures names receipts android reader">'),
+  page.includes('<meta name="without" content="search pictures names receipts android">'),
   page.slice(0, 300),
 );
 check(
@@ -104,7 +104,7 @@ check(
   await until(ann, s => s.includes("Milk") && /dairy & eggs/i.test(s)),
   await text(ann),
 );
-check("no receipts are offered", !/Scan receipt/.test(await text(ann)));
+check("receipts are offered: the device reads them", /Scan receipt/.test(await text(ann)));
 await ann.click("button[aria-label='Add a store']");
 await ann.waitForSelector("input[aria-label='Store name']");
 await ann.type("input[aria-label='Store name']", "Walmart");

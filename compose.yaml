@@ -1,4 +1,5 @@
 # The whole server: docker compose up -d, then http://localhost:4290. Settings go in .env (.env.example).
+# COMPOSE_PROFILES=search,receipts in .env starts the extras below as well.
 # The name is said here so that the data stays with the server when this folder is renamed or moved.
 name: 7day-pantry
 services:
@@ -12,7 +13,8 @@ services:
     env_file:
       - path: .env
         required: false
-    environment: { LIST_FOLDER: /data, LIST_HOST: 0.0.0.0, LIST_PORT: "4290" }
+    environment: { LIST_FOLDER: /data, LIST_HOST: 0.0.0.0, LIST_PORT: "4290", LIST_BESIDE: "${COMPOSE_PROFILES:-}" }
+    networks: [default, receipts]
     extra_hosts: ["host.docker.internal:host-gateway"]
     volumes: ["data:/data"]
     # It writes to its volume and to /tmp, and needs no rights beyond that.
@@ -22,5 +24,54 @@ services:
     security_opt: ["no-new-privileges:true"]
     # Time for the database to write what it holds.
     stop_grace_period: 30s
+    # The app and its database both answer.
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          Promise.all(["4290/", (process.env.LIST_DB_PORT || 3031) + "/v1/ping"].map(a =>
+          fetch("http://127.0.0.1:" + a).then(r => r.ok || process.exit(1)))).catch(() => process.exit(1))
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+
+  # Product search. It asks the search engines on the internet.
+  search:
+    profiles: [search]
+    image: docker.io/searxng/searxng:2026.12.23-83df62b08@sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464
+    restart: unless-stopped
+    user: "977:977"
+    # It wants a secret to sign links with. Nothing here uses those, so each start makes a new one.
+    entrypoint:
+      - sh
+      - -c
+      - SEARXNG_SECRET="$$(head -c 32 /dev/urandom | base64)" exec /usr/local/searxng/.venv/bin/granian searx.webapp:app
+    volumes: ["./search/settings.yml:/etc/searxng/settings.yml:ro,Z"]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/searxng]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Reads receipts for devices that can't do it themselves. It has no way to the internet, and keeps nothing.
+  receipts:
+    profiles: [receipts]
+    build:
+      context: ocr
+      dockerfile: Containerfile
+    restart: unless-stopped
+    networks: [receipts]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+
+networks:
+  # podman-compose wants to be told of it
+  default: {}
+  receipts:
+    internal: true
 volumes:
   data:

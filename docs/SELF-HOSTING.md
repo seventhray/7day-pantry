@@ -16,7 +16,7 @@ Without containers, on Linux or a Mac with Node.js 22.18 or newer:
     npm run setup                   # the packages, SpacetimeDB and the build
     npm start                       # runs until you stop it
 
-Setup downloads packages and SpacetimeDB, so it needs the internet. Then open http://localhost:4290 and start a household.
+Setup downloads packages, SpacetimeDB and the models that read receipts, so it needs the internet. Then open http://localhost:4290 and start a household.
 
 ## Let other devices in
 
@@ -47,8 +47,18 @@ A change counts from the next start: `docker compose up -d`, or stop `npm start`
       pantry:
         volumes: ["./privacy.html:/privacy.html:ro,Z"]
 
-**Extras.** Product search needs a SearXNG. Reading pictures, and naming a receipt's lines, needs a language model that sees pictures.
-Reading receipts on the server needs the service in `ocr/`. The app hides what the server doesn't have.
+**Extras.** The app hides what the server doesn't have. Most devices read receipts themselves, and need nothing here for it.
+
+- `search`: finds products at a store, with a SearXNG. It asks search engines on the internet.
+- `receipts`: reads receipts on the server, for older devices. The first start takes some minutes, and it needs up to 2 GB of memory.
+
+With containers, put `COMPOSE_PROFILES=search,receipts` in `.env`, or one of the two, and run `docker compose up -d`. Without containers, run
+the services yourself and set `LIST_SEARXNG` and `LIST_OCR`.
+
+To turn one off, take it out of that line. Then run `docker compose --profile "*" down` and `docker compose up -d`. The data stays.
+
+Importing a picture of a list or a recipe needs a language model that sees pictures, which takes a graphics card. Run one with an
+OpenAI-style API, such as llama.cpp or Ollama, and set `LIST_LLM` and `LIST_LLM_MODEL`.
 
 ## Backups
 

@@ -14,11 +14,11 @@ Restart=always
 RestartSec=5
 
 # It faces the internet, so it gets what it works with and nothing else (npm run test:confined). Of the home folder:
-# this project, the database owner's sign-in and the reader's models, to read, and the error reports, to write. The
-# folder with the session's sockets goes with the home folder: through them it could start programs outside of this.
+# this project and the database owner's sign-in, to read, and the error reports, to write. The folder with the
+# session's sockets goes with the home folder: through them it could start programs outside of this.
 # What stays open to it is the network, this computer's own ports included.
 ProtectHome=tmpfs
-BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml -%h/.local/state/shopping-list/ocr-models
+BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml
 BindPaths=%h/.local/state/shopping-list/reports
 InaccessiblePaths=-%h/Projects/shopping-list/.git
 ProtectSystem=strict

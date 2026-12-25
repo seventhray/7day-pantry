@@ -29,16 +29,8 @@ mkdir -p ~/.config/containers/systemd
 for f in shopping-ocr.container shopping-ocr.network; do
   if ! cmp -s "ocr/$f" ~/.config/containers/systemd/"$f"; then cp "ocr/$f" ~/.config/containers/systemd/; systemctl --user daemon-reload; fi
 done
-# The same models for phones that read receipts themselves (web/src/ocr.worker.ts), and the program that runs them.
-models="$HOME/.local/state/shopping-list/ocr-models"; ort="$models/ort-$(node -p 'require("./web/node_modules/onnxruntime-web/package.json").version').wasm"
-[ -f "$ort" ] || { mkdir -p "$models" && cp web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm "$ort"; }
-if [ ! -f "$models/v6s/chars.json" ]; then
-  mkdir -p "$models/v6s"; at=/usr/local/lib/python3.13/site-packages/rapidocr/models
-  podman run --rm --network none "$ocr_tag" cat $at/PP-OCRv6_det_small.onnx > "$models/v6s/find.onnx"
-  podman run --rm --network none "$ocr_tag" cat $at/PP-OCRv6_rec_small.onnx > "$models/v6s/read.onnx"
-  podman run --rm --network none "$ocr_tag" python3 -c "import json, onnxruntime as o; print(json.dumps(o.InferenceSession('$at/PP-OCRv6_rec_small.onnx', providers=['CPUExecutionProvider']).get_modelmeta().custom_metadata_map['character'].split(chr(10))))" 2>/dev/null > "$models/v6s/chars.tmp"
-  mv "$models/v6s/chars.tmp" "$models/v6s/chars.json"
-fi
+# The same models for devices that read receipts themselves (web/src/ocr.worker.ts).
+node scripts/receipt-models.ts
 systemctl --user restart shopping-ocr
 for u in shopping-stdb.service shopping-folders.service shopping-restore-test.service shopping-restore-test.timer shopping-feedback.service shopping-feedback.timer shopping-clean-history.service shopping-clean-history.timer; do ln -sfn "$PWD/deploy/$u" ~/.config/systemd/user/$u; done
 # The tunnel's key under a name its unit can give (deploy/shopping-tunnel.service).

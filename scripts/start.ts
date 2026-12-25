@@ -58,7 +58,6 @@ try {
         LIST_STDB: url,
         LIST_OWNER_TOKEN_FILE: ownerFile(keys),
         LIST_ERRORS: process.env.LIST_ERRORS || path.join(folder, "errors.json"),
-        LIST_MODELS: process.env.LIST_MODELS || path.join(folder, "ocr-models"),
       },
     }),
   );

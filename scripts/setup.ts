@@ -1,5 +1,6 @@
 // Everything a fresh copy needs, in one go: npm run setup. Run it again after an update.
-//   the packages of the three parts, the pinned SpacetimeDB (.tools, checked against its SHA-256), the database module and the app
+//   the packages of the three parts, the pinned SpacetimeDB and the models that read receipts (.tools, both checked against their
+//   SHA-256), the database module and the app
 import { fileURLToPath } from "node:url";
 import { execFile, execFileSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -67,6 +68,10 @@ const packages = (folder: string) => run("npm", ["ci", "--no-audit", "--no-fund"
 try {
   console.log("Installing packages…");
   await Promise.all([packages("."), packages("server"), packages("web"), database()]);
+  // The app hides what it lacks, so a server without them still starts. They are fetched again at the next setup.
+  await run(process.execPath, ["scripts/receipt-models.ts"], { cwd: ROOT }).catch(e =>
+    console.warn(`${e.stderr || e.message}Run npm run setup again for them.`),
+  );
   console.log("Building…");
   await run(path.join(ROOT, "bin/stdb"), ["build", "--module-path", "server"], { cwd: ROOT });
   await run("npm", ["run", "build"], { cwd: path.join(ROOT, "web"), maxBuffer: 1 << 26 });

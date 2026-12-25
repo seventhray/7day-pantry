@@ -177,7 +177,12 @@ await until(bob, s => s.includes("Recovery code"));
 await tap(bob, "Later");
 check("the other phone has the list", await until(bob, s => s.includes("Milk")), await text(bob));
 await add(bob, "Eggs");
-check("what one adds the other sees", await until(ann, s => s.includes("Eggs")));
+check(
+  "what one adds the other sees",
+  await until(ann, s => s.includes("Eggs")),
+  // Failed once on a busy computer (2026-12-24): where was it then?
+  `${await text(ann)}\n--- there: ${await text(bob)}\n--- in the box: "${await bob.$eval(".addbox input", e => (e as HTMLInputElement).value).catch(() => "no box")}", focus on ${await bob.evaluate(() => document.activeElement?.outerHTML.slice(0, 80))}`,
+);
 check(
   "the first phone hears who joined",
   await until(ann, s => s.includes("Bob joined the household")),

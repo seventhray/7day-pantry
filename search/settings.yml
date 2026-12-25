@@ -1,0 +1,13 @@
+# SearXNG for product search (compose.yaml, the extra "search"). Only the app's server reaches it.
+use_default_settings: true
+general:
+  instance_name: 7day Pantry search
+  enable_metrics: false
+search:
+  formats: [html, json]
+server:
+  limiter: false
+  image_proxy: false
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
