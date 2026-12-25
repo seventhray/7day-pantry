@@ -1,5 +1,6 @@
 // Adding items: the box, and the button that floats over the list.
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from "react";
+import { setSpot, spots, useSpot, type Spot } from "../add-spot.ts";
 import { heightOf } from "../hooks.ts";
 import { called, noting } from "../overlay.ts";
 import { parseEntry, keyOf, amount } from "../parse.ts";
@@ -177,13 +178,6 @@ export function AddBox({
 
 // ---- the floating add button
 
-/** Where the add button can rest: the corners and the middle of each edge. */
-const SPOTS = ["tl", "tc", "tr", "ml", "mr", "bl", "bc", "br"] as const;
-
-type Spot = (typeof SPOTS)[number];
-
-const SPOT_KEY = "list.addButton";
-
 const EDGE = 16;
 
 const fabSize = () => Math.round(56 * unitPx());
@@ -198,7 +192,7 @@ function spotCenter(s: Spot, w: number, h: number, insetTop: number, insetBottom
 
 /**
  * The round + floating over the list: a tap adds an item to the list on screen. Dragged, it follows the finger and on
- * release snaps to the nearest corner or edge middle; this phone keeps the spot. Arrow keys move it too. At the bottom
+ * release snaps to the nearest corner or edge middle; this device keeps the spot. Arrow keys and Settings move it too. At the bottom
  * right in Shop it is in the shopping bar, which keeps room for it: over the list it covered an item's Edit, which is
  * the one way to change an item there. With large text the bar has no such room.
  */
@@ -216,14 +210,7 @@ export function AddButton({
   inBar: boolean;
 }) {
   const FAB = fabSize();
-  const [spot, setSpot] = useState<Spot>(() => {
-    try {
-      const v = localStorage.getItem(SPOT_KEY) as Spot;
-      return SPOTS.includes(v) ? v : "br";
-    } catch {
-      return "br";
-    }
-  });
+  const spot = useSpot();
   const [drag, setDrag] = useState<{ x: number; y: number; moved: boolean } | null>(null);
   const startAt = useRef<[number, number]>([0, 0]);
   const dragged = useRef(false);
@@ -234,14 +221,6 @@ export function AddButton({
     return () => removeEventListener("resize", r);
   }, []);
   useLayoutEffect(() => redraw(n => n + 1), [above]); // the bars are measured once they are drawn
-  const save = (s: Spot) => {
-    setSpot(s);
-    try {
-      localStorage.setItem(SPOT_KEY, s);
-    } catch {
-      /* this visit only */
-    }
-  };
   const insets = () => {
     const cs = getComputedStyle(document.body);
     const bars = heightOf(".bottombar"); // its height has the phone's safe area in it
@@ -254,7 +233,7 @@ export function AddButton({
     const [t, b] = insets();
     let best: Spot = "br",
       d = Infinity;
-    for (const s of SPOTS) {
+    for (const s of spots) {
       const [sx, sy] = spotCenter(s, innerWidth, innerHeight, t, b);
       const dd = (sx - x) ** 2 + (sy - y) ** 2;
       if (dd < d) {
@@ -288,7 +267,7 @@ export function AddButton({
       if (dr) r += dr;
       else c += dc;
     } // the screen's middle is not a spot
-    save(`${"tmb"[r]}${"lcr"[c]}` as Spot);
+    setSpot(`${"tmb"[r]}${"lcr"[c]}` as Spot);
   };
   return (
     <button
@@ -323,7 +302,7 @@ export function AddButton({
           setTimeout(() => {
             dragged.current = false;
           }, 0);
-          save(nearest(e.clientX, e.clientY));
+          setSpot(nearest(e.clientX, e.clientY));
         } // (a click that belongs to it comes at once, or not at all)
         setDrag(null);
       }}

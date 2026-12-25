@@ -718,6 +718,20 @@ check("this phone keeps the spot", (await fab()).spot === "bc");
 await ann.focus("button.fab");
 await ann.keyboard.press("ArrowRight");
 check("arrow keys move it too", (await fab()).spot === "br");
+await menu(ann, "Settings");
+await until(ann, s => s.includes("+ button position"));
+await ann.$eval("select[aria-label='+ button position']", e => e.scrollIntoView({ block: "center" }));
+await ann.screenshot({ path: SHOTS + "11-fab-settings.png" });
+await ann.select("select[aria-label='+ button position']", "tl");
+await clickText(ann, "Done");
+await until(ann, s => !s.includes("+ button position"));
+f = await fab();
+check("…and so does Settings, without dragging", f.spot === "tl" && f.x < 60, JSON.stringify(f));
+await menu(ann, "Settings");
+await until(ann, s => s.includes("+ button position"));
+await ann.select("select[aria-label='+ button position']", "br");
+await clickText(ann, "Done");
+await until(ann, s => !s.includes("+ button position"));
 await ann.screenshot({ path: SHOTS + "11-fab.png" });
 
 // Rows stay put under the finger

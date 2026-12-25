@@ -43,7 +43,7 @@ with axe in light and dark, set the text wider, and go through it by Tab.
 | 2.5.2 Letting go | Things happen when the finger is lifted. A long press selects, which Cancel takes back. Read in the code |
 | 2.5.3 Names of controls | What is read aloud has the words that are on the screen. axe |
 | 2.5.4 Shaking and tilting | Not used. |
-| 2.5.7 Dragging | **Not met yet.** Stores move by Move up and Move down. The + can be moved to another corner only by dragging it or with the arrow keys. A tap has to do it too. |
+| 2.5.7 Dragging | Stores move by Move up and Move down, colors by a tap or by typing, the + by a menu in Settings. test:a11y, tests/ui.test.ts |
 | 2.5.8 Size of controls | 24 px or more. axe |
 | 3.1.1 Language | English, marked. axe |
 | 3.1.2 Parts in other languages | The app has none. What people type can't be marked. |
@@ -61,5 +61,4 @@ with axe in light and dark, set the text wider, and go through it by Tab.
 ## Left to do
 
 - The main tasks with a screen reader, by a person: TalkBack on Android and VoiceOver on an iPhone.
-- A way to move the + with a tap (2.5.7).
 - A look from outside.

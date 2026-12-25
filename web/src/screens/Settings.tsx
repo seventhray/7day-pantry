@@ -1,6 +1,7 @@
 // Settings: lists, tabs, region, error reports.
 import { useState } from "react";
 import { CURRENCIES } from "../../../shared/money.ts";
+import { SPOT_NAMES, setSpot, useSpot, type Spot } from "../add-spot.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { has } from "../extras.ts";
 import { currencyName } from "../format.ts";
@@ -65,7 +66,8 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
   const d = S.useList();
   const [t, set] = useTheme(),
     [reports, setReports] = useState(mayReport() === "yes"),
-    one = S.oneTab();
+    one = S.oneTab(),
+    spot = useSpot();
   return (
     <Sheet title="Settings" onClose={onClose}>
       <ListsSettings onClose={onClose} />
@@ -100,6 +102,19 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
           <p className="muted small-note">Takes effect in Shop and Recipes.</p>
         </>
       )}
+      <h3>+ button position</h3>
+      <select
+        className="whole"
+        value={spot}
+        aria-label="+ button position"
+        onChange={e => setSpot(e.target.value as Spot)}
+      >
+        {Object.entries(SPOT_NAMES).map(([s, name]) => (
+          <option key={s} value={s}>
+            {name}
+          </option>
+        ))}
+      </select>
       <RegionSettings />
       <h3>Send error reports</h3>
       <div className="chipwrap" role="group" aria-label="Send error reports">
