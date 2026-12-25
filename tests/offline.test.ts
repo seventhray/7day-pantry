@@ -7,7 +7,7 @@ import http from "node:http";
 import path from "node:path";
 import os from "node:os";
 import fs from "node:fs";
-import { asPhone, later } from "./phones.ts";
+import { asPhone, canStart, later } from "./phones.ts";
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import puppeteer from "puppeteer-core";
 
@@ -81,12 +81,8 @@ try {
   await p.goto(APP);
   await until(s => s.includes("New household"));
   await p.type("input[autocomplete=given-name]", "Ann");
-  await sleep(200);
-  await p.evaluate(() =>
-    (
-      [...document.querySelectorAll("button")].find(b => b.textContent === "New household") as HTMLButtonElement
-    ).click(),
-  );
+  await canStart(p);
+  await p.click("button[aria-label='Start a new household']");
   await later(p);
   await until(s => s.includes("Nothing to buy"));
   await add("Milk");

@@ -54,6 +54,14 @@ function rulesOf(unit: string, folders: [string, string][]) {
   );
   return rules.flatMap(r => ["-p", r]);
 }
+/** What a unit starts its program through. systemd 257 kills the first process of a PID list of its own at once. */
+function through(unit: string) {
+  const bash = /^ExecStart=(\/bin\/bash) (-c) '([^']+)' \S/m.exec(
+    fs.readFileSync(path.join(root, "deploy", unit), "utf8"),
+  );
+  check(`${unit} starts its program through bash, so that a stop waits for it`, !!bash);
+  return bash ? bash.slice(1) : [];
+}
 const confined = rulesOf("shopping-gateway.service", [
   ["%h/Projects/shopping-list", root],
   ["%h/.local/share/spacetimedb/config/cli.toml", token],
@@ -141,6 +149,7 @@ execFileSync("systemd-run", [
   ...confined,
   `--working-directory=${root}`,
   ...Object.entries(env).map(([k, v]) => `--setenv=${k}=${v}`),
+  ...through("shopping-gateway.service"),
   process.execPath,
   "gateway/main.ts",
 ]);
@@ -229,6 +238,8 @@ const look = (folders: string[], write: string[]) => `
   const url = `http://127.0.0.1:${DB_PORT}`,
     owner = /spacetimedb_token = "([^"]+)"/.exec(fs.readFileSync(path.join(keys, "cli.toml"), "utf8"))![1]!,
     headers = { authorization: `Bearer ${owner}`, connection: "close" };
+  const bash = through("shopping-stdb.service");
+  through("shopping-tunnel.service");
   const start = async () => {
     execFileSync("systemd-run", [
       "--user",
@@ -236,6 +247,7 @@ const look = (folders: string[], write: string[]) => `
       "--collect",
       `--unit=${DB}`,
       ...rules,
+      ...bash,
       path.join(fs.realpathSync(path.join(bin, "current")), "spacetimedb-standalone"),
       ...["start", "--listen-addr", `127.0.0.1:${DB_PORT}`, "--data-dir", LIVE, "--jwt-key-dir", keys],
     ]);
@@ -295,6 +307,7 @@ const look = (folders: string[], write: string[]) => `
   on = false;
   await Promise.all(writers);
   check("it stops at once, with a device connected", open && ms < 5000, `connected: ${open}, ${ms} ms`);
+  check("…by itself, not killed", !/SIGKILL|status=9|Failed with/.test(dbLog()), dbLog());
   const again = await start(),
     there = new Set(
       (await sql("SELECT day FROM home_day").catch(() => [{ rows: [] }]))[0]!.rows.map(r => Number(r[0])),

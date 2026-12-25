@@ -8,10 +8,12 @@ After=network-online.target shopping-folders.service
 # The machine has other services: at this much something is wrong, and systemd starts it again.
 MemoryMax=6G
 Type=simple
-ExecStart=%h/.local/share/spacetimedb/bin/current/spacetimedb-standalone start --listen-addr 127.0.0.1:3030 --data-dir /mnt/fast/shopping-list/stdb --jwt-key-dir %h/.local/share/spacetimedb/config
+# Through bash, because systemd 257 does not wait for the first process of a PID list of its own (PrivatePIDs): it killed the
+# database the moment it was told to stop. For a process inside of the list it waits.
+ExecStart=/bin/bash -c '"$$0" "$$@"; exit $$?' %h/.local/share/spacetimedb/bin/current/spacetimedb-standalone start --listen-addr 127.0.0.1:3030 --data-dir /mnt/fast/shopping-list/stdb --jwt-key-dir %h/.local/share/spacetimedb/config
 Restart=always
 RestartSec=5
-# As the first process of its own list it doesn't hear the ordinary signal, and each stop would take 90 seconds.
+# The signal it ends its work at. At the ordinary one it is gone at once.
 KillSignal=SIGINT
 
 # Like the gateway (shopping-gateway.service), it gets what it works with and nothing else: its programs and its two keys,

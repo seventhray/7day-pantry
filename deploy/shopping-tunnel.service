@@ -5,7 +5,8 @@ Wants=shopping-gateway.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config %h/Projects/shopping-list/deploy/shopping.yml tunnel run
+# Through bash so that a stop waits for it (shopping-stdb.service).
+ExecStart=/bin/bash -c '"$$0" "$$@"; exit $$?' /usr/local/bin/cloudflared --no-autoupdate --config %h/Projects/shopping-list/deploy/shopping.yml tunnel run
 Restart=always
 RestartSec=5
 

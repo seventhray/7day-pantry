@@ -1,7 +1,7 @@
 // Error reports (shared/errors.ts, scripts/errors.ts, web/src/crash.ts): what they leave out, how they are kept, and
 // the built app breaking for real behind the gateway (port 4296). Needs the development database.
 import { fileURLToPath } from "node:url";
-import { later } from "./phones.ts";
+import { canStart, later } from "./phones.ts";
 import { audit } from "./audit.ts";
 import fs from "node:fs";
 import os from "node:os";
@@ -197,14 +197,8 @@ try {
   await p.goto(APP);
   await until(s => s.includes("New household"));
   await p.type("input[autocomplete=given-name]", "Ann");
-  await sleep(300);
-  await p.evaluate(() =>
-    (
-      [...document.querySelectorAll("button")].find(b =>
-        /New household|Start a new household/.test(`${b.textContent} ${b.ariaLabel}`),
-      ) as HTMLElement
-    ).click(),
-  );
+  await canStart(p);
+  await p.click("button[aria-label='Start a new household']");
   await later(p);
   await until(s => s.includes("Groceries"));
   await p.type("input[aria-label='Add an item']", "Oat milk");

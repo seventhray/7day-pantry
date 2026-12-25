@@ -8,7 +8,8 @@ MemoryMax=1500M
 Type=simple
 WorkingDirectory=%h/Projects/shopping-list
 EnvironmentFile=%h/Projects/shopping-list/deploy/live.env
-ExecStart=/usr/bin/node gateway/main.ts
+# Through bash so that a stop waits for it (shopping-stdb.service).
+ExecStart=/bin/bash -c '"$$0" "$$@"; exit $$?' /usr/bin/node gateway/main.ts
 Restart=always
 RestartSec=5
 
