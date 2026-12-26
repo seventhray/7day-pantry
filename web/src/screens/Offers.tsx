@@ -228,9 +228,9 @@ export function StoreOption({
         </p>
       )}
       {sizes && (
-        <div role="group" aria-label="Different sizes">
+        <div role="group" aria-label="Size of the merged product">
           <p className="muted small-note" role="status">
-            Different sizes. Which one is right?
+            These products have different sizes. Which size is right?
           </p>
           <div className="chipwrap">
             {sizes.map(o => (

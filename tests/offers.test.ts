@@ -177,7 +177,7 @@ await paste(`${SOAP}-100-oz/soap`);
 await waitFor(async () => /899 100/.test(await soaps()));
 const both = await soaps();
 await p.click("button[aria-label='Merge products at Walmart']");
-await until(p, s => s.includes("Which one is right?"));
+await until(p, s => s.includes("Which size is right?"));
 await p.screenshot({ path: fileURLToPath(new URL("./screens/73-which-size.png", import.meta.url)) as `${string}.png` });
 check("two sizes aren't merged before one is picked", (await soaps()) === both, await soaps());
 await tap(p, "32 oz, $4.99");

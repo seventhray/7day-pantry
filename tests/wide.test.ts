@@ -123,6 +123,16 @@ await p.waitForSelector(".sheet .recipe-parts");
 await sleep(300);
 [what, how] = await parts();
 check("in a dialog the directions are under the ingredients", what!.x === how!.x && how!.y > what!.y, JSON.stringify([what, how])); // prettier-ignore
+const corners = await p.$eval(".sheet", e => {
+  const c = getComputedStyle(e);
+  return [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius];
+});
+check(
+  "…and its corners are round, the bottom ones too",
+  corners.every(r => r === "16px"),
+  corners.join(),
+);
+await p.screenshot({ path: "tests/screens/wide-7-dialog.png" });
 await tap(p, "Done");
 
 // Large text needs more room for the same words

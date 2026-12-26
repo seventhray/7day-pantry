@@ -47,8 +47,9 @@ let day = "",
   today = 0;
 /** What came from an address in the last hour, only here in memory. */
 const came = new Map<string, { at: number; line: string }[]>();
-/** Lines from one address for the language model (names-model.ts). */
-export const mayAsk = quota(EACH, A_DAY);
+/** Lines from one address that the language model has to read (names-model.ts), and lines asked about, read before or not. */
+export const mayRead = quota(EACH, A_DAY),
+  mayAsk = quota(5 * EACH, 20 * A_DAY);
 
 export async function namesIn(req: IncomingMessage, res: ServerResponse) {
   const who = visitor(req) ?? "",

@@ -226,7 +226,7 @@ header {
   margin: calc(var(--u) * 4) 0 0;
   padding: calc(var(--u) * 4);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   background: var(--bg);
   position: absolute;
   left: 0;
@@ -238,7 +238,7 @@ header {
   width: 100%;
   text-align: left;
   padding: calc(var(--u) * 12);
-  border-radius: 8px;
+  border-radius: var(--small-radius);
 }
 .suggest button:active {
   background: var(--accent-soft);
@@ -326,7 +326,7 @@ header {
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
-  border-radius: 18px 18px 0 0;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   --pad: calc(var(--u) * 16);
   --end: calc(var(--u) * 24 + env(safe-area-inset-bottom));
   padding: var(--pad) var(--pad) var(--end);
@@ -492,7 +492,7 @@ header {
   image-rendering: pixelated;
   background: #fff;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .code {
   text-align: center;

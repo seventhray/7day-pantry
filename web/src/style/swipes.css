@@ -65,7 +65,7 @@
   margin: 0 auto;
   background: var(--ink);
   color: var(--bg);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   padding: calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 16);
   display: flex;
   justify-content: space-between;
@@ -180,7 +180,7 @@ main:has(> .undo.over) .sheet {
   flex: none;
   width: calc(var(--u) * 48);
   height: calc(var(--u) * 48);
-  border-radius: 6px;
+  border-radius: var(--small-radius);
   object-fit: contain;
   background: #fff;
 }

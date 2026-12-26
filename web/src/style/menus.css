@@ -22,7 +22,7 @@
   display: grid;
   place-items: center;
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .small-icon {
   padding: calc(var(--u) * 6);
@@ -79,9 +79,10 @@ a.menu-item {
   gap: calc(var(--u) * 8);
   align-items: center;
   justify-content: space-between;
-  background: var(--accent-soft);
-  border-radius: 12px;
-  padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 14);
+  border: 1px solid var(--line);
+  border-width: 1px 0;
+  color: var(--ink-2);
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 4);
   margin: calc(var(--u) * 6) 0;
   font-size: max(0.85rem, 11px);
 }
@@ -108,8 +109,8 @@ a.menu-item {
   color: var(--danger);
   font-size: max(0.9rem, 11px);
   border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--bg));
-  border-radius: 12px;
-  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 12);
+  border-width: 1px 0;
+  padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 4);
   margin: calc(var(--u) * 6) 0;
 }
 .notice .small-icon {
@@ -119,7 +120,6 @@ a.menu-item {
   align-items: center;
   color: var(--ink);
   border-color: var(--line);
-  background: var(--accent-soft);
 }
 .welcome p a,
 .hint span a,
@@ -244,7 +244,7 @@ progress {
     align-items: center;
   }
   .sheet {
-    border-radius: 18px;
+    border-radius: var(--sheet-radius);
     max-height: 85vh;
     max-height: 85dvh;
     max-width: calc(var(--u) * 560);

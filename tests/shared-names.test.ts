@@ -479,6 +479,16 @@ try {
     "too many lines at once are refused",
     (await read(Array.from({ length: 13 }, () => ({ text: "NAKED" })))) === 400,
   );
+  // New lines are the model's work, and few from one address; what it read before is looked up, and costs next to nothing
+  const letters = "BCDFGHJKLMNP",
+    fresh = (n: number) => Array.from({ length: 12 }, (_, i) => ({ text: `QX${letters[n % 12]}${letters[Math.floor(n / 12)]} ZV${letters[i]}W` })); // prettier-ignore
+  let n = 0;
+  while (n < 30 && Array.isArray(((await read(fresh(n), "9.9.9.7")) as string).split?.(","))) n++;
+  check("an address that has asked about 240 new lines in an hour is told to wait", n === 20, n);
+  check("…and still gets the lines that are known", (await read([{ text: "APL JCE" }], "9.9.9.7")) === "Apple juice" && typeof (await read(fresh(0), "9.9.9.7")) === "string"); // prettier-ignore
+  check("…as others do for new ones", typeof (await read(fresh(40), "9.9.9.6")) === "string");
+  while (n < 200 && typeof (await read(fresh(0), "9.9.9.7")) === "string") n++;
+  check("…up to 1,200 lines", n > 60 && n < 100, n);
   await script("--remove", "Apple juice");
   check("a guess can be taken out too", (await read([{ text: "APL JCE" }])) === "");
 } finally {

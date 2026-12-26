@@ -663,10 +663,10 @@ export function ListScreen() {
             {hidden > 0 && current && (
               <button
                 className="plain small hidden-note"
-                aria-label={`${hidden} not shown. Show all stores`}
+                aria-label={`${hidden} ${hidden === 1 ? "item" : "items"} not shown. Show all stores`}
                 onClick={() => S.pickStore(current.uid, "")}
               >
-                {hidden} not shown
+                {hidden} {hidden === 1 ? "item" : "items"} not shown
               </button>
             )}
             {cart.length > 0 && (

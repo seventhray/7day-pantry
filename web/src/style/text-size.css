@@ -61,11 +61,7 @@
   height: calc(var(--u) * 176);
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--surface);
-}
-.text-sample > div {
-  --side: calc(var(--u) * 12);
+  border-width: 1px 0;
 }
 /* Its rows fit themselves to the size picked (data-as), whatever the page around them does (data-fit). */
 .text-sample [data-as] .check {
@@ -82,12 +78,6 @@
 [data-rows="compact"] .text-sample [data-as="tight"] .check .name {
   flex-wrap: wrap;
   gap: 4px 8px;
-}
-.text-sample > [data-as="tight"] {
-  --side: 8px;
-}
-[data-rows="compact"] .text-sample {
-  background: var(--bg);
 }
 .text-sample .name {
   font-size: 1.05em;

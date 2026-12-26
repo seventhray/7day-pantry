@@ -98,7 +98,7 @@
   font-size: max(0.8rem, 11px);
   background: var(--bg-2);
   padding: calc(var(--u) * 8) calc(var(--u) * 10);
-  border-radius: 8px;
+  border-radius: var(--radius);
   margin: 0;
 }
 

@@ -126,6 +126,21 @@ for (const file of [...uses.keys()].filter(f => /^web\/src\/(?:screens|store)\//
 }
 check("the screens use the app's own words", odd.length === 0, odd.join(" | "));
 
+// The shapes of the app: a corner is one of theme.css's four, or round. Pages have lines and no boxes, so what has an outline
+// is a button, a field, or floats over the page.
+const shapes: string[] = [];
+for (const f of fs.readdirSync(path.join(root, "web/src/style"))) {
+  const css = fs.readFileSync(path.join(root, "web/src/style", f), "utf8");
+  for (const [, name, inside] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    for (const [, r] of inside!.matchAll(/border-radius: ([^;]+);/g))
+      if (
+        !/^(?:var\(--(?:small-|card-|sheet-)?radius\)|50%|999px|inherit|0|\s)+$/.test(r!) &&
+        !/wordmark|picker-hue|bottombar/.test(name!)
+      )
+        shapes.push(`${f}: ${name!.trim().split("\n").at(-1)} ${r}`);
+}
+check("every corner in the app is one of four, or round", shapes.length === 0, shapes.join("; "));
+
 // Suites run side by side, and two that listen at the same port only pass by luck. 4280 and 4291 are npm run dev's.
 const ports = new Map<string, Set<string>>();
 for (const f of fs.readdirSync(path.join(root, "tests")).filter(f => f.endsWith(".test.ts")))

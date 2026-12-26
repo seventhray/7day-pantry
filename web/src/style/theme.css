@@ -1,6 +1,6 @@
 /* Colors, sizes and focus. */
 /* The reader app's interface with the seventhray accents: cool neutral greys, white by day and charcoal
-   at night; Inter for the interface and EB Garamond for titles and item names; bordered cards with 8 to 10 px corners;
+   at night; Inter for the interface and EB Garamond for titles and item names; thin lines between things;
    spaced capitals for section labels. The phone's accent (violet by default) is for actions. Status colors mean one
    thing each: green for new, done and connected, the logo's pomegranate for here and now (the field in use,
    today), Cherenkov blue for saving. Text shades keep 4.5:1. theme.ts sets data-mode
@@ -36,8 +36,12 @@
   --fresh-ink: #4f6c41;
   --focus-ink: #cf176a;
   --focus-undo: #f96195;
-  --radius: 8px;
-  --card-radius: 10px;
+  /* Corners: chips and checkboxes; buttons and fields; what floats over a page; dialogs. What a page itself holds, such as
+    items, days and recipes, stands between lines and has no box. */
+  --small-radius: 4px;
+  --radius: 6px;
+  --card-radius: 8px;
+  --sheet-radius: 16px;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
   color-scheme: only light;
   font-family: var(--ui);

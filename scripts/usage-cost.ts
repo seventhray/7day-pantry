@@ -1,5 +1,6 @@
 // What the server costs, for the usage page: the electricity, worked out from how hard the computer works, and what is
 // paid every month. All of it is an estimate: nothing here measures at the wall.
+import { WAITS } from "../gateway/work.ts";
 import type { Day } from "./usage-count.ts";
 
 /** What whoever runs the server says (.env.example). */
@@ -49,11 +50,15 @@ export type Month = {
     { n: number; failed: number; waited: number; took: number }
   >;
   most: number;
+  /** By the gateway's WAITS. */ waits: number[];
+  lines: { asked: number; known: number };
   received: number;
   sent: number;
   /** Shares of the whole computer, 0 to 1. */ cpu: number | null;
   own: number | null;
   gpu: number | null;
+  /** Bytes, on average. */ memory: number | null;
+  /** Encrypted data of a household at the last count, on average. */ each: number | null;
   /** Bytes at its last count, and how much more than at the last one of the month before, or its own first. */
   stored: { database: number; backups: number; databaseMore: number; backupsMore: number } | null;
   power: Power | null;
@@ -73,6 +78,8 @@ export function months(days: Day[], rates: Rates): Month[] {
         for (const k of ["n", "failed", "waited", "took"] as const) done[kind][k] += w[k];
     const seconds = sum(d => d.computer?.seconds),
       gpuSeconds = sum(d => d.computer?.gpuSeconds),
+      memorySeconds = sum(d => d.computer?.memorySeconds),
+      end = mine.at(-1)!,
       own = mine.some(d => d.computer?.own !== undefined),
       sized = mine.filter(d => d.stored),
       last = sized.at(-1)?.stored,
@@ -90,11 +97,15 @@ export function months(days: Day[], rates: Rates): Month[] {
       worked: mine.some(d => d.work),
       done,
       most: Math.max(0, ...mine.map(d => d.work?.most ?? 0)),
+      waits: [...WAITS, 0].map((_, i) => sum(d => d.work?.waits?.[i])),
+      lines: { asked: sum(d => d.work?.lines?.asked), known: sum(d => d.work?.lines?.known) },
       received: sum(d => d.work?.received),
       sent: sum(d => d.work?.sent),
       cpu: seconds ? sum(d => d.computer?.cpu) / seconds : null,
       own: seconds && own ? sum(d => d.computer?.own) / seconds : null,
       gpu: gpuSeconds ? sum(d => d.computer?.gpu) / gpuSeconds : null,
+      memory: memorySeconds ? sum(d => d.computer?.memory) / memorySeconds : null,
+      each: end.households ? end.bytes / end.households : null,
       stored:
         last && from
           ? {

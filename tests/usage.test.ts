@@ -150,6 +150,9 @@ check(
   added();
   m.did("receipts", 100, 1900, true);
   m.did("receipts", 300, 2100, false);
+  m.asked(12, 9);
+  m.asked(3, 2);
+  m.asked(0, 0);
   const server = http.createServer((_, res) => res.end("x".repeat(5000)));
   m.watch(server);
   await new Promise<void>(r => server.listen(0, "127.0.0.1", r));
@@ -159,6 +162,8 @@ check(
     day = w.days[0]!;
   is("photos, failures, and the time they waited and took", day.done, { receipts: { n: 2, failed: 1, waited: 400, took: 4000 } }); // prettier-ignore
   is("the longest line, and how many wait now", [day.most, w.waiting], [3, 1]);
+  is("how long they waited, in steps", day.waits, [2, 0, 0, 0, 0, 0, 0, 0]);
+  is("receipt lines, and those known before", day.lines, { asked: 15, known: 11 });
   check("the data that went out and came in", day.sent > 5000 && day.sent < 6000 && day.received > 50, day);
   m.save();
   is("nothing is counted twice", readWork(file).days[0]!.sent, day.sent);
@@ -186,19 +191,31 @@ check(
     all: s * 1000,
     own: new Map([["gateway", own]]),
     gpu,
+    memory: 4e8,
   });
   const c = between(at(0, 0, 0), at(60, 15_000, 12e6, { share: 50, watts: 100 }), 10)!;
   is("a quarter of it in use, a fiftieth by the app", [c.cpu, c.own, c.gpu, c.gpuJoules], [15, 1.2, 30, 6000]);
+  is("the memory, over the time it was measured", [c.memorySeconds, c.memory], [60, 24e9]);
   is("a program that started anew counts from nothing", between(at(0, 0, 9e6), at(60, 0, 3e6), 10)!.own, 0.3);
   is("a night asleep is left out", between(at(0, 0, 0), at(7200, 5, 5), 10), null);
   is("two times together", plus(c, { seconds: 60, cpu: 5 }), { ...c, seconds: 120, cpu: 20 });
   const rates = { idle: 40, busy: 140, ai: 90, price: 0.2, monthly: 3, currency: "USD" },
-    full = { seconds: 86_400, cpu: 8640, own: 864, gpuSeconds: 86_400, gpu: 0, gpuJoules: 864_000 },
+    full = {
+      seconds: 86_400,
+      cpu: 8640,
+      own: 864,
+      gpuSeconds: 86_400,
+      gpu: 0,
+      gpuJoules: 864_000,
+      memorySeconds: 100,
+      memory: 41.2e9,
+    },
+    waits = [90, 4, 3, 2, 1, 0, 0, 0],
     done = { names: { n: 40, failed: 0, waited: 0, took: 400_000 } },
     one = {
       ...d,
       computer: full,
-      work: { done, most: 2, received: 5, sent: 7 },
+      work: { done, most: 2, received: 5, sent: 7, waits, lines: { asked: 40, known: 30 } },
       stored: { database: 10, backups: 50 },
     };
   const p = power(one, rates)!;
@@ -210,15 +227,17 @@ check(
   is("one day counted stands for the whole month's costs", [jan!.cost!.whole.toFixed(2), feb!.cost!.whole.toFixed(2)], ["11.93", "11.06"]); // prettier-ignore
   const seen = { days: [one], early, sync: [], waiting: 4 },
     server = page(seen, "2027-01-31", "7", "server", rates);
-  check("the page has them by month", /Active households<\/th><td>3</.test(server) && /names, by AI<\/th><td>40</.test(server)); // prettier-ignore
+  check("the page has them by month", /Active households<\/th><td>3</.test(server) && /AI receipt name requests<\/th><td>40</.test(server)); // prettier-ignore
   check("…with the queue, and the cost of a household", /Queue<\/h2><p class="big">4</.test(server) && /big">\$1\.07</.test(server), /Per active[^]{0,90}/.exec(server)?.[0]); // prettier-ignore
   check("…a period keeps to that page", server.includes('href="?view=server&amp;days=30"'));
+  const row = (name: string) => new RegExp(`${name}</th><td>([^<]*)`).exec(server)?.[1];
+  is("…how long 95 of 100 waited, lines that needed no AI, all of its time, and the memory", ["95% of requests started within", "Receipt lines named without AI", "Total AI time", "Memory use, 7day Pantry"].map(row), ["15 s", "75% of 40", "6.7 min", "412 MB"]); // prettier-ignore
   const none = page({ ...seen, days: [d] }, "2027-01-31", "7", "server", { ...rates, price: 0 });
   const typed = (s: string) => pricesFrom(new URLSearchParams(s));
   is("prices typed on the page", [typed("price=0.30&monthly=0"), typed("price=.2&monthly=12.5")], [{ price: 0.3, monthly: 0 }, { price: 0.2, monthly: 12.5 }]); // prettier-ignore
   is("…and what is no price", ["price=1", "price=-1&monthly=0", "price=a&monthly=0", "price=1e9&monthly=0", "price=&monthly=0"].map(typed), [null, null, null, null, null]); // prettier-ignore
   check("a cost under a cent is no zero", page(seen, "2027-01-31", "7", "server", { ...rates, price: 0.001, monthly: 0 }).includes('big">under $0.01<')); // prettier-ignore
-  check("what wasn't counted is no zero", /Receipt photos<\/th><td>–</.test(none) && none.includes("Costs need"));
+  check("what wasn't counted is no zero", /Receipt photos<\/th><td>–</.test(none) && none.includes("To see costs"));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

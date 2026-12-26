@@ -1,6 +1,7 @@
 // The usage page as HTML (usage.ts). The charts are drawn here, with nothing from elsewhere: columns are boxes, lines an
 // SVG that stretches. Every number is also in a table.
 import { COUNTS, within } from "../shared/sync-stats.ts";
+import { WAITS } from "../gateway/work.ts";
 import { months, type Month, type Rates } from "./usage-cost.ts";
 import type { Day, Early } from "./usage-count.ts";
 
@@ -33,16 +34,16 @@ p { margin: 0; }
 .soft, .note { color: var(--soft); font-size: .875rem; }
 header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 nav { display: flex; gap: .25rem; }
-nav a { color: var(--ink); text-decoration: none; padding: .5rem .75rem; border-radius: .5rem; font-size: .875rem; }
+nav a { color: var(--ink); text-decoration: none; padding: .5rem .75rem; border-radius: 6px; font-size: .875rem; }
 nav a:hover { background: var(--line); }
 nav a[aria-current] { background: var(--here); font-weight: 600; }
 .views { order: -1; flex-basis: 100%; }
 .months th[scope=row] { font-weight: 400; text-align: left; white-space: normal; min-width: 14rem; }
 .months tbody th[colspan] { text-align: left; padding-top: 1rem; }
-.tiles, .charts { display: grid; gap: .75rem; }
+.tiles, .charts { display: grid; gap: .75rem 1.5rem; }
 .tiles { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
 .charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-top: .75rem; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .875rem 1rem; min-width: 0; }
+.card { border-top: 1px solid var(--line); padding: .875rem 0; min-width: 0; }
 .wide { grid-column: 1 / -1; }
 .big { font-size: 2rem; line-height: 1.2; font-weight: 600; }
 .key { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .25rem 0 0; padding: 0; font-size: .875rem; color: var(--soft); }
@@ -63,7 +64,7 @@ nav a[aria-current] { background: var(--here); font-weight: 600; }
 .plot path { fill: none; stroke: var(--s); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .dot { position: absolute; width: 12px; height: 12px; margin: 0 0 -6px -6px; border-radius: 50%; background: var(--s); border: 2px solid var(--card); }
 .end { position: absolute; left: calc(100% + .375rem); margin-bottom: -.6em; font-size: .8125rem; line-height: 1.2; white-space: nowrap; }
-.tip { display: none; position: absolute; top: 0; left: calc(50% + .5rem); padding: .375rem .625rem; border-radius: .5rem; background: var(--card);
+.tip { display: none; position: absolute; top: 0; left: calc(50% + .5rem); padding: .375rem .625rem; border-radius: 6px; background: var(--card);
   border: 1px solid var(--line); box-shadow: 0 2px 10px rgb(0 0 0 / .18); font-size: .8125rem; color: var(--soft); white-space: nowrap; pointer-events: none; }
 .late .tip { left: auto; right: calc(50% + .5rem); }
 .tip b { color: var(--ink); }
@@ -85,7 +86,7 @@ footer { margin-top: 1rem; display: grid; gap: .25rem; }
 a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
 form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-top: 1rem; font-size: .875rem; }
 label { display: grid; gap: .25rem; }
-input, button { font: inherit; color: inherit; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: .5rem; background: var(--card); }
+input, button { font: inherit; color: inherit; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: 6px; background: var(--card); }
 input { width: 12rem; }
 button { border-color: var(--a); background: var(--a); color: var(--card); font-weight: 600; cursor: pointer; }
 @media (forced-colors: active) { .bar, .rows span, .dot, .key i, .tip i { forced-color-adjust: none; } }
@@ -123,7 +124,13 @@ const more = (n: number) => `${n < 0 ? "−" : "+"}${size(Math.abs(n))}`;
 const percent = (n: number) => `${upTo(n * 100, n < 0.1 ? 1 : 0)}%`;
 /** Milliseconds, as a person says them. */
 const time = (ms: number) =>
-  ms < 950 ? `${Math.round(ms / 10) * 10} ms` : ms < 60_000 ? `${upTo(ms / 1000, 1)} s` : `${upTo(ms / 60_000, 1)} min`;
+  ms < 950
+    ? `${Math.round(ms / 10) * 10} ms`
+    : ms < 60_000
+      ? `${upTo(ms / 1000, 1)} s`
+      : ms < 7_200_000
+        ? `${upTo(ms / 60_000, 1)} min`
+        : `${upTo(ms / 3_600_000, 1)} hours`;
 const kwh = (n: number) => `${upTo(n, n < 1 ? 2 : 1)} kWh`;
 
 /** The lines of a scale up to n: whole numbers, five at most. */
@@ -282,37 +289,52 @@ function serverView(seen: Seen, names: string[], days: Map<string, Day>, rates: 
         n = c && f(c);
       return s && n !== undefined ? Math.round((n / s) * 1000) / 10 : undefined;
     },
+    /** The step that 95 of 100 waited no longer than. */
+    most = (m: Month) => {
+      const all = m.waits.reduce((a, b) => a + b, 0);
+      let n = 0;
+      const at = m.waits.findIndex(w => (n += w) >= all * 0.95);
+      return !all ? "–" : at < WAITS.length ? time(WAITS[at]! * 1000) : `over ${time(WAITS.at(-1)! * 1000)}`;
+    },
     mb = (n: number | undefined) => (n === undefined ? undefined : Math.round(n / 1e5) / 10),
     says = (unit: string) => (n: number) => `${upTo(n, 1)}${unit}`;
   const rows: (string | [string, (m: Month) => string])[] = [
     ["Active households", m => count(m.active)],
-    "Read by the server",
+    "Requests",
     ["Receipt photos", did(m => count(m.done.receipts.n))],
-    ["Pictures of lists and recipes, by AI", did(m => count(m.done.pictures.n))],
-    ["Requests for receipt names, by AI", did(m => count(m.done.names.n))],
-    ["Corrected names checked, by AI", did(m => count(m.done.reviews.n))],
-    ["Failed", did(m => count(total(m, "failed")))],
+    ["AI picture imports", did(m => count(m.done.pictures.n))],
+    ["AI receipt name requests", did(m => count(m.done.names.n))],
+    [
+      "Receipt lines named without AI",
+      did(m => (m.lines.asked ? `${percent(m.lines.known / m.lines.asked)} of ${count(m.lines.asked)}` : "–")),
+    ],
+    ["AI checks of corrected names", did(m => count(m.done.reviews.n))],
+    ["Failed requests", did(m => count(total(m, "failed")))],
     "Queue and processing time",
     ["Average wait", m => (total(m, "n") ? time(total(m, "waited") / total(m, "n")) : "–")],
+    ["95% of requests started within", most],
     ["Longest queue", did(m => count(m.most))],
-    ...KINDS.map((k): [string, (m: Month) => string] => [`${DONE[k]}, average time`, m => took(m, k)]),
+    ...KINDS.map((k): [string, (m: Month) => string] => [`Average time, ${DONE[k].toLowerCase()}`, m => took(m, k)]),
+    ["Total AI time", did(m => time(m.done.pictures.took + m.done.names.took + m.done.reviews.took))],
     "Computer",
-    ["Processor in use", m => maybe(m.cpu, percent)],
-    ["…by 7day Pantry's own programs", m => maybe(m.own, percent)],
-    ["Graphics card in use", m => maybe(m.gpu, percent)],
+    ["Processor use, whole computer", m => maybe(m.cpu, percent)],
+    ["Processor use, 7day Pantry", m => maybe(m.own, percent)],
+    ["Graphics card use", m => maybe(m.gpu, percent)],
+    ["Memory use, 7day Pantry", m => maybe(m.memory, size)],
     ["Data received", did(m => size(m.received))],
     ["Data sent", did(m => size(m.sent))],
     "Storage",
+    ["Encrypted data per household", m => maybe(m.each, size)],
     ["Database", m => maybe(m.stored, s => size(s.database))],
-    ["…growth", m => maybe(m.stored, s => more(s.databaseMore))],
+    ["Database growth", m => maybe(m.stored, s => more(s.databaseMore))],
     ["Backups on this computer", m => maybe(m.stored, s => size(s.backups))],
-    ["…growth", m => maybe(m.stored, s => more(s.backupsMore))],
-    "Costs, estimated",
-    ["Electricity, 7day Pantry's share", m => maybe(m.power, p => kwh(p.own))],
+    ["Backup growth", m => maybe(m.stored, s => more(s.backupsMore))],
+    "Estimated costs",
+    ["Electricity, 7day Pantry", m => maybe(m.power, p => kwh(p.own))],
     ["Electricity, whole computer", m => maybe(m.power, p => kwh(p.whole))],
-    ["Cost a month, 7day Pantry's share", m => maybe(m.cost, c => format(c.own))],
-    ["Cost a month, whole computer", m => maybe(m.cost, c => format(c.whole))],
-    ["Cost per active household, 7day Pantry's share", m => (m.cost && m.active ? format(m.cost.own / m.active) : "–")],
+    ["Cost per month, 7day Pantry", m => maybe(m.cost, c => format(c.own))],
+    ["Cost per month, whole computer", m => maybe(m.cost, c => format(c.whole))],
+    ["Cost per active household, 7day Pantry", m => (m.cost && m.active ? format(m.cost.own / m.active) : "–")],
     ["Cost per active household, whole computer", m => (m.cost && m.active ? format(m.cost.whole / m.active) : "–")],
   ];
   const named = (m: string) =>
@@ -321,18 +343,18 @@ function serverView(seen: Seen, names: string[], days: Map<string, Day>, rates: 
     n = total(now, "n");
   return `<div class="tiles">
 ${tile("Queue", count(seen.waiting ?? 0), `Longest today: ${count(last.work?.most ?? 0)}`)}
-${tile("Processing time", n ? time(total(now, "took") / n) : "–", n ? `Average of ${count(n)} this month` : "Nothing read this month")}
+${tile("Processing time", n ? time(total(now, "took") / n) : "–", n ? `Average of ${some(n, "request")} this month` : "No requests this month")}
 ${tile(
   "Processor",
   maybe(today, c => percent(c.cpu / c.seconds)),
-  maybe(today?.own, own => `${percent(own / today!.seconds)} by 7day Pantry today`),
+  maybe(today?.own, own => `Average today. 7day Pantry used ${percent(own / today!.seconds)}.`),
 )}
 ${tile(
   "Graphics card",
   maybe(today?.gpuSeconds, s => percent(today!.gpu! / s)),
   "Average today",
 )}
-${tile("Per active household", now.cost && now.active ? format(now.cost.own / now.active) : "–", now.cost ? "A month, estimated" : "Needs the price of electricity")}
+${tile("Cost per household", now.cost && now.active ? format(now.cost.own / now.active) : "–", now.cost ? "Estimate for each active household per month" : "Not set up")}
 </div>
 <section class="card" style="margin-top:.75rem"><h2>By month</h2><div class="scroll" tabindex="0" role="region" aria-label="By month"><table class="months"><thead><tr><th></th>${all.map(m => `<th scope="col">${named(m.month)}</th>`).join("")}</tr></thead><tbody>${rows
     .map(r =>
@@ -343,14 +365,14 @@ ${tile("Per active household", now.cost && now.active ? format(now.cost.own / no
     .join("")}</tbody></table></div></section>
 <div class="charts">
 ${columns(
-  "Read by the server",
+  "Requests",
   "Receipt photos, pictures, names and name checks",
   each(d => (d.work ? KINDS.reduce((n, k) => n + (d.work!.done[k]?.n ?? 0), 0) : undefined)),
   "request",
 )}
 ${columns(
   "Processor",
-  "Average of the whole computer, in %",
+  "Average use of the whole computer, in percent",
   each(d => part(d, c => c.cpu, "seconds")),
   says("%"),
 )}
@@ -358,7 +380,7 @@ ${
   today?.gpuSeconds
     ? columns(
         "Graphics card",
-        "Average, in %",
+        "Average use, in percent",
         each(d => part(d, c => c.gpu, "gpuSeconds")),
         says("%"),
       )
@@ -366,19 +388,19 @@ ${
 }
 ${columns(
   "Data sent and received",
-  "In MB",
+  "MB per day",
   each(d => mb(d.work && d.work.sent + d.work.received)),
   says(" MB"),
 )}
 ${columns(
   "Database",
-  "In MB, at the last backup of the day",
+  "MB, at the last backup of the day",
   each(d => mb(d.stored?.database)),
   says(" MB"),
 )}
 ${columns(
   "Backups",
-  "All copies on this computer, in MB",
+  "MB, all copies on this computer",
   each(d => mb(d.stored?.backups)),
   says(" MB"),
 )}
@@ -389,8 +411,8 @@ ${columns(
 <button>Save</button></form>
 <p class="note" style="margin-top:.75rem">${
     now.cost
-      ? `Costs are estimates for a whole month: ${format(rates.monthly)} of other costs, and electricity at ${format(rates.price)} per kWh. The computer is taken to use ${count(rates.idle)} W when idle and ${count(rates.busy)} W at full load, and what the graphics card says it uses. 7day Pantry's share is the other costs and the electricity its own work adds.`
-      : "Costs need the price of electricity, and the watts of this computer in the settings (.env.example)."
+      ? `Costs are estimates for a full month. They assume that this computer uses ${count(rates.idle)} W when idle and ${count(rates.busy)} W at full load. The graphics card reports its own use. The costs of 7day Pantry are the electricity that its work adds and the other costs per month.`
+      : "To see costs, enter a price for electricity here and the watts that this computer uses in the .env file. The .env.example file explains the settings."
   }</p>`;
 }
 

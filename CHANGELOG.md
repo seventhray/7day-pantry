@@ -5,22 +5,42 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.14.0, December 26, 2026
+
+New:
+
+- Items, days, recipes, search results and messages are separated by thin lines instead of boxes. More fits on the screen, and a phone of the
+  usual size shows seven days of Meals at once.
+- Buttons, fields, menus and dialogs have the same corners throughout the app.
+- Compact items have the same margins as the rest of the app.
+
+New, for people who run a server:
+
+- The usage page's Server view also shows how quickly 95% of requests start, how many receipt lines are named without AI, the total AI time,
+  memory use, and encrypted data per household. Its labels are clearer.
+
+Fixed:
+
+- On a computer, the bottom corners of dialogs were square.
+- Receipt lines that the server already knew counted toward the hourly limit for the language model. The limit of 240 lines an hour from one
+  address now covers only new lines. Known lines have a separate limit of 1,200 an hour.
+
 ## 1.13.0, December 26, 2026
 
 New:
 
-- On a computer, a tablet or a phone on its side, the app is up to 1,200 pixels wide instead of 640. Plan and Shop have two columns, Meals has
-  up to four days in a row, Recipes has up to three recipes in a row, and a recipe has its directions beside the ingredients.
-- The first page has "Try the demo" as an outlined button, so New household stands out. The invitation to test the Android app is below it.
-- Clearer words about error reports and about adding the app to an iPhone's Home Screen.
+- On computers, tablets and most phones held sideways, the app is up to 1,200 pixels wide instead of 640. Plan and Shop have two columns, Meals
+  shows up to four days in a row, and Recipes shows up to three recipes in a row. A recipe has its directions beside the ingredients.
+- On the first page, "Try the demo" has an outline, so "New household" is the main button. The invitation to test the Android app is below it.
+- The texts about error reports and about adding the app to an iPhone's Home Screen are clearer.
 
 New, for people who run a server:
 
-- The usage page has a second part, Server. By month it shows active households, what the server read (receipt photos, pictures and receipt
-  names), the queue and processing times, how busy the processor and graphics card are, the data sent and received, the size of the database
-  and its backups, and an estimate of the electricity and of the cost per active household.
-- For the costs, set the watts of your computer (`.env.example`). The price of electricity and other monthly costs are changed on the page.
-- The privacy policy says that the server counts its own work. These totals have no names or ID numbers either.
+- The usage page has a Server view. For each month it shows active households, requests, processing times, processor and graphics card use, data
+  sent and received, the size of the database and its backups, and estimated costs.
+- To see costs, set the watts that your computer uses (`.env.example`). You can change the price of electricity and other monthly costs on the
+  page.
+- The privacy policy says that the server counts its own work. These totals have no names or ID numbers.
 
 ## 1.12.1, December 26, 2026
 
@@ -38,7 +58,6 @@ Fixed:
 ## 1.12.0, December 26, 2026
 
 - The first page has "New household" as its main button, right under your name. The box for a code comes after it, and Join appears once you type one.
-  Before, it looked like everyone needed a code.
 - The first page lists the app's main features.
 
 ## 1.11.1, December 26, 2026

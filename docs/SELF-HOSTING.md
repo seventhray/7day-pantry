@@ -70,8 +70,9 @@ With `LIST_UPCITEMDB=1` the server also looks up product numbers that aren't in 
 number and nothing about a household. Read their terms first: https://www.upcitemdb.com/terms. Say on your privacy page that you use it.
 
 **How many use it.** Set `LIST_USAGE_FROM` to a day ahead, such as `2027-01-31`. From that day on, http://127.0.0.1:4295 has a page with how
-many households, members and devices there are and how many were active. Its Server page has what the server read, how long that took, how
-hard the computer works, and what a household costs once `.env` has your price of electricity. It has no names. The app tells everyone who
+many households, members and devices there are and how many were active. Its Server view shows the requests the server
+handled, processing times, the load on the computer, storage and estimated costs. For the costs, set the watts your computer uses in `.env`.
+The page has no names or ID numbers. The app tells everyone who
 was there before. The page has no password, so keep it off the internet.
 
 Importing a picture of a list or a recipe needs a language model that sees pictures, which takes a graphics card. Run one with an

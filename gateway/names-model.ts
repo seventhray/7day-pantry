@@ -8,7 +8,7 @@ import { saidBy } from "../shared/product-words.ts";
 import { textKey } from "../shared/receipt-ocr.ts";
 import { NOT_HERE } from "./extras.ts";
 import { json, readBody } from "./http.ts";
-import { changeNames, mayAsk, readNames } from "./names.ts";
+import { changeNames, mayAsk, mayRead, readNames } from "./names.ts";
 import { LLM, LLM_MODEL } from "./settings.ts";
 import { meter } from "./work.ts";
 
@@ -129,8 +129,10 @@ export async function namesRead(req: IncomingMessage, res: ServerResponse) {
     const known = had();
     return [...new Map(lines.flatMap(p => (p && known(p) === undefined ? [[lineKey(p), p]] : []))).values()];
   };
-  if (news().length) {
+  const unread = news().length;
+  if (unread) {
     if (waiting >= WAITING) return json(res, 503, { error: "later" });
+    if (!mayRead(req, unread)) return json(res, 429, { error: "later" });
     const ok = await inTurn("names", async () => {
       const open = news();
       if (!open.length) return true; // read for someone else meanwhile
@@ -153,7 +155,9 @@ export async function namesRead(req: IncomingMessage, res: ServerResponse) {
     });
     if (!ok) return json(res, 503, { error: "later" });
   }
-  const known = had();
+  const known = had(),
+    all = lines.filter(p => p).length;
+  meter.asked(all, all - unread);
   json(res, 200, { names: lines.map(p => (p && known(p)) || "") });
 }
 

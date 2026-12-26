@@ -14,10 +14,15 @@ export const KINDS = ["receipts", "pictures", "names", "reviews"] as const;
 export type Kind = (typeof KINDS)[number];
 /** Of one kind: how many, how many of them failed, and the milliseconds all of them waited and took together. */
 export type Done = { n: number; failed: number; waited: number; took: number };
+/** Seconds: how many waited up to each, and in the last place how many waited longer. */
+export const WAITS = [1, 5, 15, 30, 60, 120, 300];
 export type WorkDay = {
   day: string;
   done: Partial<Record<Kind, Done>>;
   /** The most that waited or were read at one time. */ most: number;
+  /** By WAITS. */ waits?: number[];
+  /** Receipt lines that devices couldn't name, and how many of them had been answered before. */
+  lines?: { asked: number; known: number };
   /** Bytes. */ received: number;
   sent: number;
 };
@@ -65,6 +70,17 @@ export class Meter {
     if (!ok) sum.failed++;
     sum.waited += Math.round(waited);
     sum.took += Math.round(took);
+    const at = WAITS.findIndex(s => waited <= s * 1000);
+    d.waits ??= Array.from({ length: WAITS.length + 1 }, () => 0);
+    d.waits[at < 0 ? WAITS.length : at]!++;
+  }
+  /** Receipt lines were asked about, some of them known already. */
+  asked(lines: number, known: number) {
+    const d = lines > 0 && this.today();
+    if (!d) return;
+    d.lines ??= { asked: 0, known: 0 };
+    d.lines.asked += lines;
+    d.lines.known += known;
   }
   /** A line that things wait in: length says how many now. Call the answer whenever one is added. */
   line(name: string, length: () => number) {

@@ -217,7 +217,8 @@ const wrong = () =>
     );
     for (const a of boxes)
       for (const b of boxes) {
-        if (a === b || a.contains(b) || b.contains(a)) continue;
+        // A line parts one day from the next
+        if (a === b || a.contains(b) || b.contains(a) || (a.matches(".day") && b.matches(".day"))) continue;
         const x = a.getBoundingClientRect(),
           y = b.getBoundingClientRect(),
           gap = y.top - x.bottom;

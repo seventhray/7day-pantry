@@ -308,6 +308,8 @@ await b.goto(APP);
 await until(b, s => s.includes("Your first name"));
 const size = () => b.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
 check("the app's text follows the phone's text size", Math.round(await size()) === 34, String(await size()));
+// The page keeps a sign-in of its own once it is connected: one put there before that would be written over
+await b.waitForFunction(() => !!localStorage.getItem("list.token:shopping-dev"));
 await b.evaluate(t => localStorage.setItem("list.token:shopping-dev", t), token);
 await b.reload();
 check(
@@ -317,6 +319,7 @@ check(
     s => s.includes("This device doesn't have the household's key") && s.includes("Remove this device"),
     10000,
   ),
+  (await text(b)).slice(0, 300),
 );
 await audit(b, "no key");
 await b.evaluate(h => localStorage.setItem("list.home:list:shopping-dev", h), homeKeys);

@@ -511,7 +511,7 @@ try {
   await click(bob, "Aldi");
   check(
     "…and the compact list leaves it out, and counts it",
-    await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 not shown")),
+    await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 item not shown")),
   );
   await rowsAs("spacious");
   // A store that doesn't have it: hidden there whatever the look, and nowhere else.
@@ -528,7 +528,7 @@ try {
   await click(bob, "Aldi");
   check(
     "an item marked as not sold at Aldi is hidden there, and counted",
-    await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 not shown")),
+    await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 item not shown")),
   );
   await click(bob, "Walmart");
   check(

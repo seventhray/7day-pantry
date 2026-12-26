@@ -16,6 +16,8 @@ export type Computer = {
   /** Seconds the graphics card was measured in. */ gpuSeconds?: number;
   gpu?: number;
   /** What the card drew. */ gpuJoules?: number;
+  /** Seconds the memory was measured in, and the bytes of this app's programs times those. */ memorySeconds?: number;
+  memory?: number;
 };
 export const plus = (a: Computer | undefined, b: Computer): Computer => {
   if (!a) return b;
@@ -30,6 +32,7 @@ export type Reading = {
   all: number;
   /** Microseconds of processor time, by program. */ own: Map<string, number> | null;
   gpu: { share: number; watts: number } | null;
+  /** Bytes. */ memory?: number;
 };
 /** The first line of /proc/stat. */
 export function ticksOf(stat: string): { busy: number; all: number } | null {
@@ -50,6 +53,7 @@ export function between(a: Reading, b: Reading, cores: number): Computer | null 
     for (const [name, n] of b.own) used += n - (a.own?.has(name) && a.own.get(name)! <= n ? a.own.get(name)! : 0);
     if (a.own) c.own = Math.min(seconds, used / 1e6 / cores);
   }
+  if (b.memory) Object.assign(c, { memorySeconds: seconds, memory: b.memory * seconds });
   if (b.gpu)
     Object.assign(c, { gpuSeconds: seconds, gpu: (b.gpu.share / 100) * seconds, gpuJoules: b.gpu.watts * seconds });
   return c;
@@ -72,9 +76,10 @@ function programs(): string[] {
     return [];
   }
 }
-const usedBy = (group: string) => {
+/** A number of a group's: cpu.stat has its microseconds, memory.stat its bytes. */
+const numberOf = (group: string, file: "cpu.stat" | "memory.stat", what: RegExp) => {
   try {
-    return Number(/^usage_usec (\d+)/m.exec(fs.readFileSync(path.join(group, "cpu.stat"), "utf8"))?.[1] ?? NaN);
+    return Number(what.exec(fs.readFileSync(path.join(group, file), "utf8"))?.[1] ?? NaN);
   } catch {
     return NaN; // it has stopped since
   }
@@ -106,10 +111,13 @@ export async function reading(): Promise<Reading | null> {
   }
   const t = ticksOf(stat);
   if (!t) return null;
-  const own = new Map(
-    programs()
-      .map((g): [string, number] => [g, usedBy(g)])
-      .filter(([, n]) => Number.isFinite(n)),
-  );
-  return { at: Date.now(), ...t, own: own.size ? own : null, gpu: await graphics() };
+  const groups = programs(),
+    own = new Map(
+      groups
+        .map((g): [string, number] => [g, numberOf(g, "cpu.stat", /^usage_usec (\d+)/m)])
+        .filter(([, n]) => Number.isFinite(n)),
+    ),
+    // What the programs hold themselves, without the files the system keeps at hand for them
+    memory = groups.reduce((n, g) => n + (numberOf(g, "memory.stat", /^anon (\d+)/m) || 0), 0);
+  return { at: Date.now(), ...t, own: own.size ? own : null, gpu: await graphics(), ...(memory ? { memory } : {}) };
 }

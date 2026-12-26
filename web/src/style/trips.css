@@ -131,7 +131,7 @@
 .new-tag {
   margin-left: calc(var(--u) * 8);
   padding: 1px calc(var(--u) * 6);
-  border-radius: 999px;
+  border-radius: var(--small-radius);
   font-size: max(0.7rem, 11px);
   font-weight: 700;
   vertical-align: middle;

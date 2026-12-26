@@ -1,5 +1,5 @@
-// The look of the app on this phone: the reader app's interface (cool neutral greys, Inter, serif titles, bordered
-// cards) with the seventhray accents. Violet for actions by default; a few status colors that each mean one thing. Kept
+// The look of the app on this phone: the reader app's interface (cool neutral greys, Inter, serif titles, thin
+// lines) with the seventhray accents. Violet for actions by default; a few status colors that each mean one thing. Kept
 // in localStorage and applied to <html> before the first render, so the app never flashes the wrong colors.
 
 import { ACCENTS, shades, type Brightness, type ColorTheme, type Shades } from "./colors.ts";

@@ -161,50 +161,8 @@
 [data-rows="compact"] .row .edit::after {
   inset: calc(var(--u) * -5) -2px;
 }
-/* No boxes: tightly packed rows run from edge to edge, parted by thin lines, under their aisle's name. --side is
-   the page's side margin, which the rows cross and their words keep. */
-[data-rows="compact"] {
-  --side: calc(var(--u) * 12);
-}
-[data-rows="compact"][data-fit="tight"] {
-  --side: 8px;
-}
-[data-rows="compact"] .items {
-  margin: 0 calc(-1 * var(--side));
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-}
-[data-rows="compact"] .items .row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-[data-rows="compact"] .row-inner {
-  background: var(--bg);
-  padding: 0 calc(var(--side) - 6px) 0 var(--side);
-}
 [data-rows="compact"] .row.selected .row-inner {
   background: var(--accent-soft);
-}
-[data-rows="compact"] .check {
-  padding-left: 4px;
-}
-[data-rows="compact"] .check .box {
-  border-radius: 4px;
-}
-/* Where the list has boxes, the cart has one too. */
-:root:not([data-rows="compact"]) .cart .items {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--surface);
-}
-:root:not([data-rows="compact"]) .cart .items .row:last-child {
-  border-bottom: 0;
-}
-:root:not([data-rows="compact"]) .cart .row-inner {
-  background: var(--surface);
-  padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 8);
 }
 /* Less room between aisles */
 [data-rows="compact"] .group {

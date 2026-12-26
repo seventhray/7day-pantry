@@ -18,6 +18,7 @@
 /* The week: as many days beside each other as have room for a meal's name. */
 [data-wide] .days {
   grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 250), 1fr));
+  column-gap: calc(var(--u) * 24);
 }
 [data-wide] .week-shop {
   width: auto;
@@ -28,16 +29,7 @@
 }
 [data-wide] .recipes {
   grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 340), 1fr));
-  gap: calc(var(--u) * 10);
-  border: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-[data-wide] .recipes li {
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--surface);
+  column-gap: calc(var(--u) * 24);
 }
 [data-wide] .recipes li.muted {
   grid-column: 1 / -1;

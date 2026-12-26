@@ -127,7 +127,7 @@
   gap: calc(var(--u) * 8);
   margin: calc(var(--u) * 6) 0;
   padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 12);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   background: color-mix(in srgb, var(--fresh) 14%, var(--bg));
   border: 1px solid color-mix(in srgb, var(--fresh) 40%, var(--bg));
   position: sticky;

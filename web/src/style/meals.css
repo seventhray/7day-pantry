@@ -179,16 +179,13 @@
 }
 .days {
   display: grid;
-  gap: calc(var(--u) * 10);
+  gap: 0;
 }
+/* A line under each day, and one over the first row of them */
 .day {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius, 12px);
-  padding: calc(var(--u) * 8) calc(var(--u) * 12);
-}
-.day.today {
-  box-shadow: inset 3px 0 0 var(--focus);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 -1px 0 var(--line);
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 4);
 }
 /* A recipe is looking for its day: a tap anywhere on one is a tap on its Add. */
 .day.place {
@@ -225,6 +222,9 @@
 .day:not(.past) .day-head h3 {
   color: var(--ink);
 }
+.day.today .day-head h3 {
+  color: var(--focus-ink);
+}
 .day-head h3 .muted {
   font-weight: 400;
   font-size: max(0.85rem, 11px);
@@ -237,8 +237,7 @@
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--u) * 8);
-  min-height: calc(var(--u) * 44);
-  border-top: 1px solid var(--line);
+  min-height: calc(var(--u) * 40);
 }
 .meal-name {
   font-family: var(--serif);
@@ -256,17 +255,6 @@
   display: grid;
   gap: calc(var(--u) * 6);
   padding: calc(var(--u) * 6) 0 calc(var(--u) * 4);
-}
-.meal-add .hits {
-  display: grid;
-  gap: calc(var(--u) * 4);
-}
-.meal-add .hits button {
-  width: 100%;
-  text-align: left;
-  padding: calc(var(--u) * 10) calc(var(--u) * 12);
-  border-radius: var(--radius);
-  background: var(--bg-2);
 }
 .week-shop {
   width: 100%;
@@ -345,7 +333,7 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .steps-list .step.done {
   color: var(--muted);
@@ -356,7 +344,7 @@
 .item-tag {
   margin-left: calc(var(--u) * 8);
   padding: 1px calc(var(--u) * 7);
-  border-radius: 999px;
+  border-radius: var(--small-radius);
   font-size: max(0.72rem, 11px);
   font-weight: 600;
   vertical-align: middle;
@@ -395,9 +383,9 @@
 }
 .goes-on {
   margin: calc(var(--u) * 12) 0;
-  padding: calc(var(--u) * 10) calc(var(--u) * 12);
-  border-radius: var(--radius);
-  background: var(--bg-2);
+  padding: calc(var(--u) * 10) calc(var(--u) * 4);
+  border: 1px solid var(--line);
+  border-width: 1px 0;
 }
 .goes-on h3 {
   margin: 0 0 calc(var(--u) * 6);

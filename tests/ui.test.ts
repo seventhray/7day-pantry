@@ -1302,14 +1302,22 @@ check(
   `${tall} -> ${short}`,
 );
 check(
-  "…with no box around them, edge to edge",
-  (await bob.$eval("section.group .items", e => {
-    const c = getComputedStyle(e),
-      r = e.getBoundingClientRect();
+  "…between lines, with the margins of the field above",
+  await bob.evaluate(() => {
+    const e = document.querySelector("section.group .items")!,
+      c = getComputedStyle(e),
+      r = e.getBoundingClientRect(),
+      f = document
+        .querySelector("input[aria-label='Add an item'], input[placeholder='Add an item']")!
+        .getBoundingClientRect();
     return (
-      c.borderTopLeftRadius === "0px" && c.borderLeftWidth === "0px" && r.left <= 0.5 && r.right >= innerWidth - 0.5
+      c.borderRadius === "0px" &&
+      c.borderLeftWidth === "0px" &&
+      c.borderTopWidth === "1px" &&
+      Math.abs(r.left - f.left) < 1 &&
+      Math.abs(r.right - f.right) < 1
     );
-  })) && (await bob.evaluate(() => document.documentElement.scrollWidth <= innerWidth)),
+  }),
 );
 await bob.screenshot({ path: SHOTS + "20-compact.png" });
 await bob.reload();
@@ -1607,6 +1615,8 @@ await until(bob, s => s.includes("Next week"));
           Math.abs(e.getBoundingClientRect().left - e.parentElement!.getBoundingClientRect().left) < 40,
       )),
   );
+  // A week may fit on the screen
+  await bob.evaluate(() => (document.body.style.minHeight = "200vh"));
   const y0 = await bob.evaluate(() => scrollY);
   await over(-30, -160);
   await sleep(300);
@@ -1616,6 +1626,7 @@ await until(bob, s => s.includes("Next week"));
     `${y0} ${await bob.evaluate(() => scrollY)}`,
   );
   await bob.evaluate(() => scrollTo(0, 0));
+  await bob.evaluate(() => (document.body.style.minHeight = ""));
   await bob.evaluate(() => (document.querySelector(".days .day-head button") as HTMLElement).click());
   await bob.waitForSelector(".meal-add input");
   await bob.type(".meal-add input", "Dumplings");
