@@ -7,7 +7,8 @@ import { DAY_MS, inWords } from "../../../shared/unopened.ts";
 import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
-import { shortDay, hint } from "../format.ts";
+import { USAGE_FROM } from "../extras.ts";
+import { longDate, shortDay, hint } from "../format.ts";
 import { useLinger, useWakeLock, useRowAnchor, useBars } from "../hooks.ts";
 import { lookup, forStore, inSections, walkingOrder, pickOffer, estimate } from "../overlay.ts";
 import { amount } from "../parse.ts";
@@ -260,7 +261,20 @@ export function ListScreen() {
       !hint.seen("unopened") &&
       since > 0 &&
       Date.now() - since > DAY_MS,
-    mayAsk = !wrong && !came && !codeInFull && !tellUnopened,
+    // To those who were here before it began, and for a while after
+    totals = Date.parse(USAGE_FROM),
+    tellTotals =
+      !wrong &&
+      !came &&
+      !codeInFull &&
+      !tellUnopened &&
+      !shopping &&
+      !DEMO &&
+      since > 0 &&
+      since < totals &&
+      Date.now() < totals + 90 * DAY_MS &&
+      !hint.seen("totals"),
+    mayAsk = !wrong && !came && !codeInFull && !tellUnopened && !tellTotals,
     askTesters = DEMO && offersBeta && !shopping && !hint.seen("beta");
   useEffect(() => {
     if (codeInFull) S.noteHint("code-told");
@@ -466,6 +480,18 @@ export function ListScreen() {
                 deleted.
               </span>
               <button className="plain small" onClick={() => hint.see("unopened")}>
+                Got it
+              </button>
+            </div>
+          )}
+          {/* The privacy policy promises to say in the app when data gets a new use. */}
+          {tellTotals && (
+            <div className="hint" role="note">
+              <span>
+                Starting {longDate(USAGE_FROM)}, the server counts households, members and devices each day. The totals
+                have no names or ID numbers. <a href="/privacy#stored">Privacy policy</a>
+              </span>
+              <button className="plain small" onClick={() => hint.see("totals")}>
                 Got it
               </button>
             </div>

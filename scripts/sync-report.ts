@@ -1,6 +1,6 @@
 // Prints the sync counts read by sync-report.sh. A time is the step it falls in: "95% within 250 ms" is what is known.
 import fs from "node:fs";
-import { STEPS } from "../shared/sync-stats.ts";
+import { STEPS, within } from "../shared/sync-stats.ts";
 
 const set = JSON.parse(fs.readFileSync(0, "utf8"))[0] as {
   schema: { elements: { name: { some: string } }[] };
@@ -16,16 +16,6 @@ const total = (d: string[], metric: string) => {
   return n;
 };
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-const within = (n: number[], share: number) => {
-  let c = 0;
-  const all = sum(n);
-  if (!all) return "-";
-  for (let i = 0; i < n.length; i++) {
-    c += n[i];
-    if (c >= all * share) return i < STEPS.length ? `${STEPS[i]} ms` : `over ${STEPS[STEPS.length - 1]} ms`;
-  }
-  return "-";
-};
 const line = (label: string, d: string[]) => {
   const s = total(d, "saves"),
     c = total(d, "catchups"),

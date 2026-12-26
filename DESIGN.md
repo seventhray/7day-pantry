@@ -221,7 +221,12 @@ The gateway knows visitors apart only when `LIST_IP_HEADER` is set (`.env.exampl
 
 `web/public/privacy.html` says it for the people who use a server, and `deploy/privacy.html` for 7daypantry.com. They have to stay true. A change to what leaves a device, what is stored
 or how long it is kept changes both pages. Error reports (`shared/errors.ts`) are asked for once, leave out names and texts, and don't
-say whose device it was. There are no usage statistics.
+say whose device it was.
+
+`scripts/usage.ts` counts the households, members and devices, for whoever runs the server. It is off unless `LIST_USAGE_FROM` has a first day.
+It reads dates and numbers the server needs anyway, and saves one set of totals a day with no names or ID numbers. Nothing on a device
+measures how the app is used. The page has a port of its own, which the app's address doesn't lead to. Everyone who was here before that day
+is told in the app.
 
 SpacetimeDB keeps every change in its files for good, deleted rows included. `scripts/clean-history.sh` makes the database anew from the
 rows it has, checks it, and deletes the old files. 7daypantry.com does that every month.
@@ -236,7 +241,7 @@ docs/SELF-HOSTING.md is for a server of your own, and needs nothing of this. The
 - **`scripts/rollback.sh`** goes back to the version before in seconds. The data stays. It refuses when that version could not read a
   household.
 - **`scripts/backup.sh`** copies the database and the keys that sign people's sign-ins. Without the keys a restored server knows nobody.
-  The database stops for the second the copy takes.
+  The database stops for the second the copy takes. The usage page's totals are in the copy too.
 - **`scripts/restore-test.sh`** starts a server from the newest copy every week. It signs in as the owner, starts an encrypted household and
   reads a change of it back from a second device.
 

@@ -31,6 +31,9 @@ export const day = (at: number) => {
         });
 };
 
+/** A day written as 2027-01-31, in full. */
+export const longDate = (day: string) =>
+  new Date(`${day}T00:00`).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 export const shortDay = (at: number) =>
   new Date(at).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 

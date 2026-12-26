@@ -18,5 +18,6 @@ test:confined` tries all three under the same rules.
     scripts/clean-history.sh        # the database anew, without the history of what was deleted; every month
     scripts/feedback.sh             # what people have sent
     scripts/errors.ts               # the error reports
+    scripts/usage.ts                # today's totals; shopping-usage.service has them as a page
 
 More than one server for the same app needs a license from Clockwork Labs, as SpacetimeDB's own license allows one in production.

@@ -32,7 +32,7 @@ done
 # The same models for devices that read receipts themselves (web/src/ocr.worker.ts).
 node scripts/receipt-models.ts
 systemctl --user restart shopping-ocr
-for u in shopping-stdb.service shopping-folders.service shopping-restore-test.service shopping-restore-test.timer shopping-feedback.service shopping-feedback.timer shopping-clean-history.service shopping-clean-history.timer; do ln -sfn "$PWD/deploy/$u" ~/.config/systemd/user/$u; done
+for u in shopping-stdb.service shopping-folders.service shopping-restore-test.service shopping-restore-test.timer shopping-feedback.service shopping-feedback.timer shopping-clean-history.service shopping-clean-history.timer shopping-usage.service; do ln -sfn "$PWD/deploy/$u" ~/.config/systemd/user/$u; done
 # The tunnel's key under a name its unit can give (deploy/shopping-tunnel.service).
 key="$HOME/.cloudflared/7day-pantry.json"; [ -e "$key" ] || ln -s "$(sed -n 's/^tunnel: *//p' deploy/shopping.yml).json" "$key"
 systemctl --user daemon-reload   # the units are links to deploy/. The database and the tunnel take up a change when they start next.
@@ -51,6 +51,10 @@ mv web/dist-next web/dist
 state="$HOME/.local/state/shopping-list"; mkdir -p "$state/reports"
 [ ! -f "$state/errors.json" ] || [ -f "$state/reports/errors.json" ] || mv "$state/errors.json" "$state/reports/errors.json"
 systemctl --user restart shopping-gateway
+# The usage page, where it is set up (LIST_USAGE_FROM). Its folder is there before its unit asks for it.
+if grep -q '^LIST_USAGE_FROM=.' deploy/live.env; then
+  mkdir -p -m 700 "$state/usage"; systemctl --user enable shopping-usage 2>/dev/null; systemctl --user restart shopping-usage
+else systemctl --user disable --now shopping-usage 2>/dev/null || true; fi
 port="$(sed -n 's/^LIST_PORT=//p' deploy/live.env)"
 for _ in $(seq 40); do up="$(curl -sf -m 2 "http://127.0.0.1:$port/version" || true)"; [ -z "$up" ] || break; sleep 0.5; done
 [ -n "$up" ] || { journalctl --user -u shopping-gateway -n 15 --no-pager >&2; echo "the gateway doesn't answer. Back to the version before: scripts/rollback.sh" >&2; exit 1; }

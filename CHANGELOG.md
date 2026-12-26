@@ -5,6 +5,14 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.11.0, December 26, 2026
+
+New, for people who run a server:
+
+- A page with how many households, members and devices use the server, how many of them were active, and how well changes sync. It is off
+  unless `LIST_USAGE_FROM` has a first day (`.env.example`). The totals have no names or ID numbers.
+- On a server that has it, the app tells everyone who was there before that day, once. The privacy policy says what is counted.
+
 ## 1.10.1, December 26, 2026
 
 - "Try the demo" is below the sign-up part of the first page.

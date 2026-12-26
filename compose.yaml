@@ -9,11 +9,18 @@ services:
       dockerfile: Containerfile
     restart: unless-stopped
     # On this computer only: a proxy with https takes it to the internet (README.md).
-    ports: ["127.0.0.1:${LIST_PORT:-4290}:4290"]
+    # The second is the page with how many use it (LIST_USAGE_FROM): never to the internet.
+    ports: ["127.0.0.1:${LIST_PORT:-4290}:4290", "127.0.0.1:${LIST_USAGE_PORT:-4295}:4295"]
     env_file:
       - path: .env
         required: false
-    environment: { LIST_FOLDER: /data, LIST_HOST: 0.0.0.0, LIST_PORT: "4290", LIST_BESIDE: "${COMPOSE_PROFILES:-}" }
+    environment:
+      LIST_FOLDER: /data
+      LIST_HOST: 0.0.0.0
+      LIST_PORT: "4290"
+      LIST_USAGE_HOST: 0.0.0.0
+      LIST_USAGE_PORT: "4295"
+      LIST_BESIDE: "${COMPOSE_PROFILES:-}"
     networks: [default, receipts]
     extra_hosts: ["host.docker.internal:host-gateway"]
     volumes: ["data:/data"]

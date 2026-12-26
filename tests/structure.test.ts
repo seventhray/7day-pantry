@@ -96,6 +96,13 @@ if (fs.existsSync(hosted)) {
     ours.length > 10 && ours.join() === theirs.join(),
     `${ours.join()} | ${theirs.join()}`,
   );
+  const from = /^LIST_USAGE_FROM=(\S+)/m.exec(fs.readFileSync(path.join(root, "deploy/live.env"), "utf8"))?.[1] ?? "",
+    said = new Date(`${from}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" });
+  check(
+    "the privacy page has the day the usage page counts from",
+    fs.readFileSync(hosted, "utf8").replace(/\s+/g, " ").includes(`Starting ${said}, we also use`),
+    said,
+  );
 }
 
 // Words that docs/WRITING.md has another one for, in what the screens show.

@@ -88,6 +88,12 @@
         </li>
         <li>Daily sync statistics across all users and the last time each device reported them</li>
       </ul>
+      <p>
+        The operator can also turn on daily totals to count how many households, members and devices use the app. The
+        server then saves totals for each day: households, members, devices, how many of them are new or active,
+        household sizes, changes and the size of the encrypted data. The totals have no names or ID numbers. The app
+        tells you the first day.
+      </p>
       <p>The server can verify a code without receiving the code itself.</p>
       <p>
         The app uses your IP address in memory to prevent misuse. The server operator’s network providers and any
@@ -261,7 +267,8 @@
       <h2 id="kept">How long the server keeps data</h2>
       <p>
         The server keeps your household’s records until the household is deleted. After deletion, old database files,
-        logs and backups may still contain copies. Ask the operator how long those copies are kept.
+        logs and backups may still contain copies. Ask the operator how long those copies are kept. Daily totals stay
+        until the operator deletes them.
       </p>
       <p>
         The server retains random device and household IDs and a short status message after sign-out, removal or

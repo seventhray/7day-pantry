@@ -5,6 +5,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,9 +14,11 @@ const root = path.resolve(fileURLToPath(new URL("..", import.meta.url))),
   home = os.homedir(),
   dir = fs.mkdtempSync(path.join(home, ".cache/list-confined-")), // under the home folder, which the gateway doesn't see
   PORT = 4286,
+  USAGE_PORT = 4271,
   APP = `http://127.0.0.1:${PORT}`,
   UNIT = `list-confined-${process.pid}`,
   DB = `list-confined-db-${process.pid}`,
+  USAGE = `list-confined-usage-${process.pid}`,
   DB_PORT = 3018;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let passed = 0,
@@ -102,7 +105,7 @@ const env = {
   LIST_OWNER_TOKEN_FILE: token,
 };
 process.on("exit", () => {
-  spawnSync("systemctl", ["--user", "stop", UNIT, DB], { stdio: "ignore" });
+  spawnSync("systemctl", ["--user", "stop", UNIT, DB, USAGE], { stdio: "ignore" });
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -197,6 +200,51 @@ check(
   const at = Date.now();
   spawnSync("systemctl", ["--user", "stop", UNIT], { stdio: "ignore" });
   check("it stops at once when told to", Date.now() - at < 5000, `${Date.now() - at} ms`);
+}
+
+{
+  // The usage page, under its own file's rules
+  const usage = path.join(dir, "usage"),
+    port = USAGE_PORT,
+    unit = "shopping-usage.service",
+    rules = rulesOf(unit, [
+      ["%h/Projects/shopping-list", root],
+      ["%h/.local/share/spacetimedb/config/cli.toml", token],
+      ["%h/.local/state/shopping-list", dir],
+    ]);
+  fs.mkdirSync(usage, { mode: 0o700 });
+  execFileSync("systemd-run", [
+    "--user",
+    "--quiet",
+    "--collect",
+    `--unit=${USAGE}`,
+    ...rules,
+    `--working-directory=${root}`,
+    ...Object.entries({ ...env, LIST_USAGE_DIR: usage, LIST_USAGE_FROM: "2026-12-01", LIST_USAGE_HOST: "lo" }).map(
+      ([k, v]) => `--setenv=${k}=${v}`,
+    ),
+    `--setenv=LIST_USAGE_PORT=${port}`,
+    ...through(unit),
+    process.execPath,
+    "scripts/usage.ts",
+    "--serve",
+  ]);
+  const ask = (host: string) =>
+    new Promise<string>(done =>
+      http
+        .get({ host: "127.0.0.1", port, headers: { host } }, r => {
+          let s = `${r.statusCode} `;
+          r.on("data", d => (s += d)).on("end", () => done(s));
+        })
+        .on("error", () => done("")),
+    );
+  let said = "";
+  for (let i = 0; i < 50 && !said; i++) if (!(said = await ask(`127.0.0.1:${port}`))) await sleep(100);
+  check("the usage page counts the households", /^200 .*Households<\/h2><p class="big">[1-9]/s.test(said), said);
+  const file = path.join(usage, "days.json");
+  check("…saves the day's totals for its owner alone", (fs.statSync(file).mode & 0o77) === 0 && JSON.parse(fs.readFileSync(file, "utf8")).length === 1); // prettier-ignore
+  check("…and doesn't answer to another site's name", (await ask("example.com")).startsWith("403"));
+  spawnSync("systemctl", ["--user", "stop", USAGE], { stdio: "ignore" });
 }
 
 // What a program sees of the folders the other two have: names it finds, and what it may write.

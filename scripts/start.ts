@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { hasTools, keep, ownerFile, publish, startDatabase, stop, together } from "./own-database.ts";
-import { DIST, ROOT } from "../gateway/settings.ts";
+import { DIST, ROOT, USAGE_FROM } from "../gateway/settings.ts";
 
 const MODULE = "server/dist/bundle.js";
 const folder = path.resolve(ROOT, process.env.LIST_FOLDER || ".data/server"),
@@ -48,19 +48,17 @@ try {
     await stop(`The database in ${data} isn't this app's, or is damaged.\nPut it back from a backup.`);
   await publish({ url, keys, db, module: ["--js-path", MODULE] });
   note("installed");
-  keep(
-    spawn(process.execPath, ["gateway/main.ts"], {
-      cwd: ROOT,
-      stdio: "inherit",
-      env: {
-        ...process.env,
-        LIST_DB: db,
-        LIST_STDB: url,
-        LIST_OWNER_TOKEN_FILE: ownerFile(keys),
-        LIST_ERRORS: process.env.LIST_ERRORS || path.join(folder, "errors.json"),
-      },
-    }),
-  );
+  const env = {
+      ...process.env,
+      LIST_DB: db,
+      LIST_STDB: url,
+      LIST_OWNER_TOKEN_FILE: ownerFile(keys),
+      LIST_ERRORS: process.env.LIST_ERRORS || path.join(folder, "errors.json"),
+      LIST_USAGE_DIR: process.env.LIST_USAGE_DIR || path.join(folder, "usage"),
+    },
+    run = (...what: string[]) => keep(spawn(process.execPath, what, { cwd: ROOT, stdio: "inherit", env }));
+  run("gateway/main.ts");
+  if (USAGE_FROM) run("scripts/usage.ts", "--serve");
   together();
 } catch (e) {
   await stop(`The server didn't start: ${(e as Error)?.stack ?? e}`);

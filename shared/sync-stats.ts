@@ -20,3 +20,13 @@ export const noStats = (): SyncStats => ({
   missing: 0,
   reconnects: 0,
 });
+/** The time in which that share of them was done, by the steps they were counted in: "250 ms" means at most that. */
+export function within(counted: number[], share: number): string {
+  const all = counted.reduce((a, b) => a + b, 0);
+  let n = 0;
+  for (let i = 0; all && i < counted.length; i++) {
+    n += counted[i]!;
+    if (n >= all * share) return i < STEPS.length ? `${STEPS[i]} ms` : `over ${STEPS[STEPS.length - 1]} ms`;
+  }
+  return "-";
+}

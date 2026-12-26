@@ -69,6 +69,10 @@ With `LIST_UPCITEMDB=1` the server also looks up product numbers that aren't in 
 15 minutes, which stays below the 100 free requests a day, and keeps the answers in `numbers.json` beside `names.json`. It sends the product
 number and nothing about a household. Read their terms first: https://www.upcitemdb.com/terms. Say on your privacy page that you use it.
 
+**How many use it.** Set `LIST_USAGE_FROM` to a day ahead, such as `2027-01-31`. From that day on, http://127.0.0.1:4295 has a page with
+how many households, members and devices there are and how many were active. It has no names. The app tells everyone who was there before. The
+page has no password, so keep it off the internet.
+
 Importing a picture of a list or a recipe needs a language model that sees pictures, which takes a graphics card. Run one with an
 OpenAI-style API, such as llama.cpp or Ollama, and set `LIST_LLM` and `LIST_LLM_MODEL`. The model then also checks the names people correct
 on receipts, before other households get them.

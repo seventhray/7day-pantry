@@ -1,0 +1,47 @@
+[Unit]
+Description=Shopping list usage page (totals of households, members and devices, for whoever runs the server)
+After=shopping-stdb.service
+Wants=shopping-stdb.service
+
+[Service]
+MemoryMax=300M
+Type=simple
+WorkingDirectory=%h/Projects/shopping-list
+EnvironmentFile=%h/Projects/shopping-list/deploy/live.env
+# Through bash so that a stop waits for it (shopping-stdb.service).
+ExecStart=/bin/bash -c '"$$0" "$$@"; exit $$?' /usr/bin/node scripts/usage.ts --serve
+Restart=always
+RestartSec=15
+
+# Shut in like the gateway (shopping-gateway.service). It reads this project and the database owner's sign-in, and
+# writes its totals.
+ProtectHome=tmpfs
+BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml
+BindPaths=%h/.local/state/shopping-list/usage
+InaccessiblePaths=-%h/Projects/shopping-list/.git
+ProtectSystem=strict
+TemporaryFileSystem=/mnt:ro /media:ro /srv:ro
+PrivateTmp=yes
+PrivateDevices=yes
+PrivatePIDs=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+UMask=0077
+TasksMax=50
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=default.target

@@ -10,10 +10,11 @@ export type Extra =
   | /** Read a receipt's photo on the server. */ "receipts"
   | /** The models a device needs to read one itself. */ "reader"
   | /** The Android app's closed test. */ "android";
-const missing = new Set(
-  (typeof document === "undefined"
+const says = (name: string) =>
+  typeof document === "undefined"
     ? ""
-    : (document.querySelector<HTMLMetaElement>('meta[name="without"]')?.content ?? "")
-  ).split(" "),
-);
+    : (document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content ?? "");
+const missing = new Set(says("without").split(" "));
+/** The first day the server keeps daily totals of who uses it, as 2027-01-31 (gateway/settings.ts). "": it keeps none. */
+export const USAGE_FROM = says("usage-from");
 export const has = (what: Extra) => !missing.has(what);

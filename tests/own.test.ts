@@ -221,8 +221,21 @@ fs.renameSync(away("keys"), part("keys"));
   await stop();
 }
 {
-  const up = await start();
+  const up = await start({ LIST_USAGE_FROM: "2026-12-01", LIST_USAGE_PORT: "4270" });
   check("…and with the database back it does", up === true, up);
+  let usage = "";
+  for (let i = 0; i < 50 && !usage; i++) {
+    usage = await fetch("http://127.0.0.1:4270").then(
+      r => r.text(),
+      () => "",
+    );
+    if (!usage) await sleep(100);
+  }
+  check("a page with how many use it, where that is set", usage.includes('>Households</h2><p class="big">1<'), usage);
+  check(
+    "…which the app is told of",
+    (await fetch(URL0).then(r => r.text())).includes('<meta name="usage-from" content="2026-12-01">'),
+  );
 }
 await ann.reload();
 check(

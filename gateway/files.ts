@@ -7,7 +7,7 @@ import { LOOKED, WORDS_FILE } from "../shared/product-numbers.ts";
 import { lookedPack } from "./numbers.ts";
 import { WITHOUT } from "./extras.ts";
 import { deny } from "./http.ts";
-import { DIST, SITE, PRIVACY, MODELS, PRODUCTS } from "./settings.ts";
+import { DIST, SITE, PRIVACY, MODELS, PRODUCTS, USAGE_FROM } from "./settings.ts";
 
 export const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -66,14 +66,18 @@ const hostIn = (req: IncomingMessage) => {
   return host && /^[a-z0-9.:-]{1,100}$/i.test(host) ? host : SITE || "localhost";
 };
 
-/** The app's page: a link's preview needs the picture's whole address, and the app the extras this server is without. */
+/** The app's page: a link's preview needs the picture's whole address, and the app what this server says of itself. */
 function page(req: IncomingMessage, file: string) {
   const host = hostIn(req),
     safe = host === SITE || req.headers["x-forwarded-proto"] === "https";
   const html = fs
     .readFileSync(file, "utf8")
     .replace('content="/preview.png"', `content="http${safe ? "s" : ""}://${host}/preview.png"`);
-  return WITHOUT ? html.replace("</title>", `</title>\n  <meta name="without" content="${WITHOUT}">`) : html;
+  const told = [
+    ["without", WITHOUT],
+    ["usage-from", USAGE_FROM],
+  ].map(([name, what]) => (what ? `\n  <meta name="${name}" content="${what}">` : ""));
+  return html.replace("</title>", `</title>${told.join("")}`);
 }
 
 export function staticFile(req: IncomingMessage, res: ServerResponse, pathname: string) {

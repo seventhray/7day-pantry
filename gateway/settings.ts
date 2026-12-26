@@ -47,6 +47,16 @@ export const NOTIFY = said("LIST_NOTIFY").replace(/^~(?=\/)/, os.homedir());
 export const PRIVACY = file("LIST_PRIVACY");
 if (PRIVACY && !fs.existsSync(PRIVACY)) throw new Error(`LIST_PRIVACY: there is no file ${PRIVACY}`);
 
+/**
+ * The usage page for whoever runs the server (scripts/usage.ts): the first day it counts, where it is, and the folder
+ * of its totals. No day, or one that isn't written as 2027-01-31, is no page.
+ */
+const from = said("LIST_USAGE_FROM");
+export const USAGE_FROM = /^\d{4}-\d\d-\d\d$/.test(from) && !Number.isNaN(Date.parse(from)) ? from : "",
+  USAGE_HOST = said("LIST_USAGE_HOST", "127.0.0.1"),
+  USAGE_PORT = Number(said("LIST_USAGE_PORT", "4295")),
+  USAGE_DIR = said("LIST_USAGE_DIR", path.join(os.homedir(), ".local/state/shopping-list/usage"));
+
 /** The extras that run in containers beside this one, under these names (compose.yaml). */
 const beside = names("LIST_BESIDE");
 export const SEARXNG = said("LIST_SEARXNG", beside.includes("search") ? "http://search:8080/search" : ""),
