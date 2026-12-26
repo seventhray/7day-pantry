@@ -1932,6 +1932,12 @@ try {
     "the page is served with a strict Content Security Policy",
     /script-src 'self' 'unsafe-eval' 'sha256-/.test(head.headers.get("content-security-policy") ?? ""),
   );
+  const shown = (page: string) => /<meta property="og:image" content="([^"]*)"/.exec(page)?.[1] ?? "",
+    picture = shown(await head.text());
+  check("a link to the app has a picture, with its whole address", picture === APP + "/preview.png", picture);
+  check("…which is there", (await fetch(picture)).headers.get("content-type") === "image/png");
+  const outside = shown(await (await fetch(APP + "/", { headers: { "x-forwarded-proto": "https" } })).text());
+  check("…and a safe one where the app has one", outside === picture.replace("http:", "https:"), outside);
   check("…and nothing the app does is blocked by it", cspErrors.length === 0, cspErrors.join(" | "));
 } finally {
   await browser.close();

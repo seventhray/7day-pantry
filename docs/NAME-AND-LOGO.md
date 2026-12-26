@@ -1,7 +1,7 @@
 # The name and the logo
 
 The code is under the GNU AGPL 3.0 (LICENSE). The name "7day Pantry" and the logo are not. The logo is the drawing in `web/src/logo.ts`
-and every picture made from it: `web/public/icon*`, the Android app's icons, `docs/logo` and `docs/play`.
+and every picture made from it: `web/public/icon*`, `web/public/preview.png`, the Android app's icons, `docs/logo` and `docs/play`.
 
 You may:
 

@@ -11,6 +11,7 @@ SPDX-License-Identifier = "AGPL-3.0-only"
 [[annotations]]
 path = [
   "web/public/icon*",
+  "web/public/preview.png",
   "docs/logo/**",
   "docs/play/**",
   "android/app/src/main/res/mipmap*/**",

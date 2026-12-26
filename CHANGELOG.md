@@ -5,6 +5,14 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.10.0, December 26, 2026
+
+New:
+
+- A link under your recipes searches for recipes online, by the words you typed. It opens in your browser, on DuckDuckGo.
+- The recipe search box is there from the start. It used to appear at 7 recipes.
+- A link to the app shows a picture and a description in chats and on sites that show previews.
+
 ## 1.9.1, December 26, 2026
 
 - "Try the demo" is a button at the top of the first page. On an iPhone, it is there before the app is on the Home Screen too.

@@ -76,12 +76,32 @@ const exp = () =>
     ) as HTMLButtonElement;
     return `${b.textContent} ${b.disabled ? "off" : "on"}`;
   });
+const online = () =>
+  p.$$eval(".web-search", all => all.map(a => `${a.textContent!.trim()} ${(a as HTMLAnchorElement).href}`).join());
+check(
+  "recipes can be searched for online",
+  (await online()) === "Search for recipes online https://duckduckgo.com/?q=recipes",
+  await online(),
+);
 await put(p, "input[aria-label='Search recipes']", "tart");
 await until(p, s => !s.includes("Bean stew"));
 check("a search narrows Export", (await exp()) === "Export 1 on", await exp());
 await put(p, "input[aria-label='Search recipes']", "zzz");
 await until(p, s => s.includes("No recipe matches"));
 check("…to nothing, where nothing matches", (await exp()) === "Export off", await exp());
+check(
+  "…by the words typed, where nothing matches too",
+  (await online()) === 'Search for "zzz" online https://duckduckgo.com/?q=zzz%20recipe',
+  await online(),
+);
+await p.screenshot({ path: fileURLToPath(new URL("./screens/box-online.png", import.meta.url)) });
+await put(p, "input[aria-label='Search recipes']", "stew & bean recipes ");
+await until(p, s => s.includes("stew & bean recipes"));
+check(
+  "…with every letter as typed, and the word recipe once",
+  (await online()).endsWith("?q=stew%20%26%20bean%20recipes"),
+  await online(),
+);
 await p.click("input[aria-label='Search recipes']", { count: 3 });
 await p.keyboard.press("Backspace");
 await until(p, s => s.includes("Bean stew"));

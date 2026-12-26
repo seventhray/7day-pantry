@@ -122,6 +122,9 @@ textarea {
   font-weight: 600;
   margin: 0;
 }
+.web-search {
+  margin-top: calc(var(--u) * 8);
+}
 .file-button.primary {
   color: var(--on-accent);
 }

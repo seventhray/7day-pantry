@@ -6,7 +6,7 @@ import { has } from "../extras.ts";
 import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
 import { useCategory, CategoryBar, CategorySheet } from "./Categories.tsx";
-import { BackIcon, PlusIcon, ImportIcon } from "./icons.tsx";
+import { BackIcon, PlusIcon, ImportIcon, OpenIcon } from "./icons.tsx";
 import { RecipeEditor } from "./RecipeEditor.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { useBack } from "./Sheet.tsx";
@@ -64,6 +64,10 @@ const wordsOf = (r: Recipe) => {
   if (s === undefined) searched.set(r, (s = `${r.name} ${r.tags} ${r.ingredients}`.toLowerCase()));
   return s;
 };
+
+/** A search for recipes in the device's browser, by the same search engine as for stores (shared/stores.ts). */
+const onTheWeb = (q: string) =>
+  `https://duckduckgo.com/?q=${encodeURIComponent(!q.trim() ? "recipes" : /\brecipes?\b/i.test(q) ? q.trim() : `${q.trim()} recipe`)}`;
 
 /** The Recipes tab: the recipe box to browse and read, one recipe at a time. */
 export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: () => void }) {
@@ -210,16 +214,14 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
             : `${loading} of ${recipes.length} recipes haven't downloaded yet. Connect to the internet to load them.`}
         </p>
       )}
-      {recipes.length > 1 && (
-        <div className="recipe-find">
-          {recipes.length > 6 && (
-            <input
-              value={q}
-              onChange={e => setQ(e.target.value)}
-              placeholder="Search recipes"
-              aria-label="Search recipes"
-            />
-          )}
+      <div className="recipe-find">
+        <input
+          value={q}
+          onChange={e => setQ(e.target.value)}
+          placeholder="Search recipes"
+          aria-label="Search recipes"
+        />
+        {recipes.length > 1 && (
           <select value={order} onChange={e => setSort(e.target.value)} aria-label="Sort recipes">
             {SORTS.map(([v, label]) => (
               <option key={v} value={v}>
@@ -227,8 +229,8 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
               </option>
             ))}
           </select>
-        </div>
-      )}
+        )}
+      </div>
       {cat.all.length > 0 && <CategoryBar of={cat} onEdit={() => setCats(true)} />}
       {recipes.length === 0 ? (
         <p className="muted">
@@ -262,6 +264,9 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
           )}
         </ul>
       )}
+      <a className="plain small with-icon web-search" href={onTheWeb(q)} target="_blank" rel="noreferrer">
+        {q.trim() ? `Search for "${q.trim()}" online` : "Search for recipes online"} <OpenIcon size={14} />
+      </a>
       {cats && <CategorySheet recipes={recipes} onClose={() => setCats(false)} />}
     </Page>
   );

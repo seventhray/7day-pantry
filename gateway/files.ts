@@ -34,7 +34,7 @@ export const TYPES: Record<string, string> = {
  */
 let cspFor: ((host: string) => string) | null = null;
 
-function csp(host: string | undefined) {
+function csp(host: string) {
   if (!cspFor) {
     const html = fs.existsSync(path.join(DIST, "index.html"))
       ? fs.readFileSync(path.join(DIST, "index.html"), "utf8")
@@ -57,7 +57,23 @@ function csp(host: string | undefined) {
         `frame-ancestors 'none'`,
       ].join("; ");
   }
-  return cspFor(host && /^[a-z0-9.:-]{1,100}$/i.test(host) ? host : SITE || "localhost");
+  return cspFor(host);
+}
+
+/** The address in a request, when it looks like one. */
+const hostIn = (req: IncomingMessage) => {
+  const host = req.headers.host;
+  return host && /^[a-z0-9.:-]{1,100}$/i.test(host) ? host : SITE || "localhost";
+};
+
+/** The app's page: a link's preview needs the picture's whole address, and the app the extras this server is without. */
+function page(req: IncomingMessage, file: string) {
+  const host = hostIn(req),
+    safe = host === SITE || req.headers["x-forwarded-proto"] === "https";
+  const html = fs
+    .readFileSync(file, "utf8")
+    .replace('content="/preview.png"', `content="http${safe ? "s" : ""}://${host}/preview.png"`);
+  return WITHOUT ? html.replace("</title>", `</title>\n  <meta name="without" content="${WITHOUT}">`) : html;
 }
 
 export function staticFile(req: IncomingMessage, res: ServerResponse, pathname: string) {
@@ -95,7 +111,7 @@ export function staticFile(req: IncomingMessage, res: ServerResponse, pathname: 
     ...(ext === ".js" || ext === ".mjs" ? { "cross-origin-embedder-policy": "require-corp" } : {}),
     ...(ext === ".html"
       ? {
-          "content-security-policy": csp(req.headers.host),
+          "content-security-policy": csp(hostIn(req)),
           ...(/(?:^|;\s*)list-test=1(?:;|$)/.test(req.headers.cookie ?? "")
             ? { "cross-origin-opener-policy": "same-origin", "cross-origin-embedder-policy": "require-corp" }
             : {}),
@@ -103,10 +119,7 @@ export function staticFile(req: IncomingMessage, res: ServerResponse, pathname: 
       : {}),
   });
   if (req.method === "HEAD") return res.end();
-  if (WITHOUT && file === path.join(DIST, "index.html"))
-    return res.end(
-      fs.readFileSync(file, "utf8").replace("</title>", `</title>\n  <meta name="without" content="${WITHOUT}">`),
-    );
+  if (file === path.join(DIST, "index.html")) return res.end(page(req, file));
   fs.createReadStream(file)
     .on("error", () => res.destroy())
     .pipe(res);
