@@ -4,6 +4,7 @@
 // product's own package size when a store gave one, weights in lb or oz, cans and bunches as they are. A cup of flour
 // or a pinch of spice is one package, or nothing more when the list already has it. List quantities are whole numbers.
 import { MAX_QTY, addLine } from "./totals.ts";
+import { sameKind, singular } from "./foods.ts";
 import { ingredientItem } from "./ingredients.ts";
 
 // ---- amounts
@@ -135,6 +136,20 @@ const PACKAGES: Record<string, string> = {
   carton: "carton",
   cartons: "carton",
   dozen: "dozen",
+  pack: "pack",
+  packs: "pack",
+  tray: "pack",
+  trays: "pack",
+  punnet: "pack",
+  punnets: "pack",
+  sachet: "pack",
+  sachets: "pack",
+  pouch: "bag",
+  pouches: "bag",
+  tin: "can",
+  tins: "can",
+  tub: "container",
+  tubs: "container",
 };
 // Too little to buy by: a package of it, if the list doesn't have one already.
 const TRACE = new Set([
@@ -163,34 +178,40 @@ const TRACE = new Set([
 ]);
 const UNIT_WORD = new RegExp(String.raw`^\s*(fl\.?\s*oz\.?|fluid ounces?|[a-zA-Z]+)\.?(?![a-z])`);
 
-/** A line's amount: how much, in what. "2 1/2 cups flour" is 20 fl oz of volume; "3 large eggs" is 3 of count. */
-export function amountOf(line: string): { n: number; family: Family; unit: string; rest: string } {
+/**
+ * A line's amount: how much, in what. "2 1/2 cups flour" is 20 fl oz of volume; "3 large eggs" is 3 of count. low: the
+ * smaller of a range. inner: what stands in brackets after the number, as in "2 (15 oz) cans".
+ */
+export function amountOf(
+  line: string,
+  low = false,
+): { n: number; family: Family; unit: string; rest: string; inner?: string } {
   const text = String(line ?? "")
     .replace(/\s+/g, " ")
     .trim();
   const m = text.match(AMOUNT);
   if (!m) return { n: 1, family: "count", unit: "", rest: text };
-  const n = num(m[2] ?? m[1]); // a range ("2 to 3") buys for the larger
-  let rest = text
-    .slice(m[0].length)
-    .replace(/^\s*\([^)]*\)\s*/, " ")
-    .trim();
+  const n = num(low ? m[1] : (m[2] ?? m[1])); // a range ("2 to 3") buys for the larger
+  const after = text.slice(m[0].length).replace(/^-(?=[a-z])/i, " "), // "a 14-oz can"
+    inner = after.match(/^\s*\(([^)]*)\)/)?.[1];
+  const rest = after.replace(/^\s*\([^)]*\)\s*/, " ").trim();
   const u = rest.match(UNIT_WORD);
   const word = u ? u[1].replace(/\./g, "").replace(/\s+/g, " ") : "";
   const lower = word.toLowerCase(),
     key = word === "T" ? "T" : lower === "fl oz" || lower === "floz" ? "fl oz" : lower;
   if (word && key in WEIGHT)
-    return { n: n * WEIGHT[key], family: "weight", unit: "oz", rest: rest.slice(u![0].length).trim() };
+    return { n: n * WEIGHT[key], family: "weight", unit: "oz", rest: rest.slice(u![0].length).trim(), inner };
   if (word && key in VOLUME)
-    return { n: n * VOLUME[key], family: "volume", unit: "fl oz", rest: rest.slice(u![0].length).trim() };
+    return { n: n * VOLUME[key], family: "volume", unit: "fl oz", rest: rest.slice(u![0].length).trim(), inner };
   if (word && lower in PACKAGES)
-    return { n, family: "package", unit: PACKAGES[lower], rest: rest.slice(u![0].length).trim() };
+    return { n, family: "package", unit: PACKAGES[lower], rest: rest.slice(u![0].length).trim(), inner };
   if (word && (lower === "clove" || lower === "cloves"))
-    return { n, family: "count", unit: "clove", rest: rest.slice(u![0].length).trim() };
+    return { n, family: "count", unit: "clove", rest: rest.slice(u![0].length).trim(), inner };
   if (word && (lower === "stick" || lower === "sticks"))
-    return { n, family: "count", unit: "stick", rest: rest.slice(u![0].length).trim() };
-  if (word && TRACE.has(lower)) return { n, family: "trace", unit: lower, rest: rest.slice(u![0].length).trim() };
-  return { n, family: "count", unit: "", rest };
+    return { n, family: "count", unit: "stick", rest: rest.slice(u![0].length).trim(), inner };
+  if (word && TRACE.has(lower))
+    return { n, family: "trace", unit: lower, rest: rest.slice(u![0].length).trim(), inner };
+  return { n, family: "count", unit: "", rest, inner };
 }
 
 // ---- scaling the text
@@ -249,14 +270,6 @@ const STOP = new Set([
   "boneless",
   "skinless",
 ]);
-const singular = (w: string) =>
-  w.length > 3 && /ies$/.test(w)
-    ? w.slice(0, -3) + "y"
-    : w.length > 3 && /(oes|ches|shes|sses|xes)$/.test(w)
-      ? w.slice(0, -2)
-      : w.length > 2 && /s$/.test(w) && !/ss$/.test(w)
-        ? w.slice(0, -1)
-        : w;
 const words = (s: string) =>
   String(s ?? "")
     .toLowerCase()
@@ -271,7 +284,8 @@ const words = (s: string) =>
 /**
  * The household item an ingredient is, by name: the known name whose words all appear in the ingredient's ("Flour" for
  * "all-purpose flour"), the longest such name winning; else a more particular item holding all the line's words
- * ("Baby carrots" for "carrots"). Undefined when none fits.
+ * ("Baby carrots" for "carrots"). Not another food whose name begins so ("Flour" for "flour tortillas"). Undefined when
+ * none fits.
  */
 export function matchName(ingredientName: string, names: string[]): string | undefined {
   const mine = words(ingredientName),
@@ -280,7 +294,7 @@ export function matchName(ingredientName: string, names: string[]): string | und
     bestLen = 0;
   for (const n of names) {
     const w = words(n);
-    if (!w.length || !w.every(x => have.has(x))) continue;
+    if (!w.length || !w.every(x => have.has(x)) || !sameKind(ingredientName, n)) continue;
     if (w.length > bestLen || (w.length === bestLen && best && n.length < best.length)) {
       best = n;
       bestLen = w.length;
@@ -292,7 +306,8 @@ export function matchName(ingredientName: string, names: string[]): string | und
   // wins.
   for (const n of names) {
     const w = words(n);
-    if (!mine.every(x => w.includes(x)) || w[w.length - 1] !== mine[mine.length - 1]) continue;
+    if (!mine.every(x => w.includes(x)) || w[w.length - 1] !== mine[mine.length - 1] || !sameKind(ingredientName, n))
+      continue;
     if (!best || n.length < best.length) best = n;
   }
   return best;

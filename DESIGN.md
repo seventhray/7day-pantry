@@ -117,6 +117,9 @@ can stop it. If no admin has been there for 30 days, any member can become one.
   model, after a yes. Nothing is saved before the person has seen it.
 - **From an ingredient to something to buy** (`shared/ingredients.ts`, `shared/purchase.ts`): the household's own item when one fits by
   name, and the amount rounded to what is sold. "3 large eggs" is a dozen eggs, and two recipes with 3 eggs each are still one dozen.
+- **What a recipe costs** (`shared/recipe-cost.ts`): the amount each line uses, at the household's lowest price for that much. An amount
+  in one measure and a price in another meet by what the food weighs (`shared/foods.ts`, from the USDA's tables). With no size, a price
+  is for one of what is sold one by one, else for a package, counted once. What can't be told has no price, and the sum says "at least".
 - **Cooking** (`web/src/cooking.ts`, `web/src/timers.ts`): a tap crosses off an ingredient or a step, for 12 hours. A time in the
   directions or notes (`shared/times.ts`) starts a timer, of "8 to 10 minutes" the 8. Timers float over every tab. Both belong to the
   device and are not sent. A timer keeps the moment it ends, so it is right after the app was closed, but it rings only while the app is

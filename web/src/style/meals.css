@@ -283,6 +283,9 @@
   line-height: 1.4;
 }
 .ingredients.reading li > button {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 12);
   width: 100%;
   padding: calc(var(--u) * 6) 0;
   text-align: left;
@@ -297,8 +300,27 @@
 .ingredients.reading li.done > button {
   color: inherit;
 }
-.ingredients.reading li.done > button > span:first-child {
+.ingredients.reading li.done .ing-what > span:first-child {
   text-decoration: line-through;
+}
+.ing-what {
+  flex: 1;
+  min-width: 0;
+}
+.ing-price {
+  flex: none;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.ingredients.reading li.done .ing-price {
+  color: inherit;
+}
+.recipe-cost {
+  margin: calc(var(--u) * 2) 0 calc(var(--u) * 6);
+}
+.recipe-cost b {
+  color: var(--ink);
 }
 .ingredients.reading li.ing-head {
   list-style: none;

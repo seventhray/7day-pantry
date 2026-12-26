@@ -234,6 +234,10 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
         <h3>Recipes and Meals</h3>
         <ul>
           <li>Tap an ingredient or a step to cross it off. Servings scales the amounts.</li>
+          <li>
+            A recipe's cost is for the amounts it uses, at the lowest prices you have. "At least" means some ingredients
+            have no price yet.
+          </li>
           <li>Tap a time in the directions to start a timer. It rings only while the app is open on the screen.</li>
           <li>Add to list shows the items first. Untick what you already have.</li>
           <li>Swipe left or right in Meals to see other days.</li>

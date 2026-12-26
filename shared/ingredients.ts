@@ -50,6 +50,13 @@ const UNITS = [
   "jars?",
   "bottles?",
   "packages?",
+  "packs?",
+  "trays?",
+  "punnets?",
+  "sachets?",
+  "pouch(?:es)?",
+  "tins?",
+  "tubs?",
   "pkgs?\\.?",
   "packets?",
   "envelopes?",
@@ -71,7 +78,8 @@ const UNITS = [
   "leaf",
 ];
 const UNIT = String.raw`(?:${UNITS.join("|")})(?![a-z])`;
-const SIZE = String.raw`(?:small|medium|large|extra[- ]large|jumbo|heaping|level|scant|rounded|generous|big|whole)`;
+const ONE_SIZE = String.raw`(?:small|medium|large|extra[- ]large|jumbo|heaping|level|scant|rounded|generous|big|whole)`;
+const SIZE = String.raw`${ONE_SIZE}(?:(?:\s+to\s+|\s+or\s+|\s*[-–/]\s*)${ONE_SIZE})?`;
 const PREP = String.raw`(?:chopped|finely|roughly|coarsely|thinly|freshly|diced|minced|sliced|grated|shredded|melted|softened|beaten|cooked|uncooked|peeled|crushed|halved|quartered|cubed|trimmed|rinsed|drained|divided|packed|lightly|firmly|sifted|toasted|room[- ]temperature)`;
 const LEAD = new RegExp(
   String.raw`^(?:about\s+|approx(?:imately|\.)?\s+|~\s*)?(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?\s+)?(?:of\s+)?(?:\(\s*[^)]*\)\s*)?`,

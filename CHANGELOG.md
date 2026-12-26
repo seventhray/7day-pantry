@@ -5,6 +5,20 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.5.0, December 25, 2026
+
+New:
+
+- Recipes show what they cost. Each ingredient has the price of the amount it uses, at the lowest price you have for it, and the recipe
+  has the total and the cost of a serving. "At least" means some ingredients have no price yet.
+- What a cup of flour or an onion weighs comes from the USDA's food tables, so a price by the pound works for both.
+
+Fixed:
+
+- An ingredient is no longer taken for another item whose name it begins with. Flour tortillas are not Flour, and chicken broth is not
+  Chicken.
+- "5-6 medium to large onions" is Onions, and trays, tubs and tins count as packages.
+
 ## 1.4.0, December 25, 2026
 
 New:

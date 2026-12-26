@@ -2,7 +2,10 @@
 import { useState, useMemo, useEffect } from "react";
 import { linkOf } from "../../../shared/links.ts";
 import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "../../../shared/purchase.ts";
+import { formatMoney } from "../../../shared/money.ts";
 import { crossedOff, crossOff } from "../cooking.ts";
+import { recipeCost } from "../costs.ts";
+import { sums } from "../format.ts";
 import { useWakeLock } from "../hooks.ts";
 import { called } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
@@ -225,20 +228,28 @@ export function AddIngredients({
 /** One recipe to read and cook from: servings to scale it, its ingredients, its directions and notes. */
 export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: string }) {
   const d = S.useList();
-  const lines = recipe.ingredients ? recipe.ingredients.split("\n") : [];
+  const lines = useMemo(() => (recipe.ingredients ? recipe.ingredients.split("\n") : []), [recipe.ingredients]);
   const missing = !!recipe.partial && !recipe.ingredients && !recipe.steps; // nothing to read yet
   useEffect(() => {
     if (recipe.partial) S.wantRecipeText(recipe.uid);
   }, [recipe.uid, recipe.partial]);
   const known = useMemo(
-    () => [...new Set([...d.known.map(k => k.name), ...d.items.map(x => x.name)])],
-    [d.known, d.items],
+    () => [...new Set([...d.known.map(k => k.name), ...d.items.map(x => x.name), ...(d.also ?? []).map(a => a.name)])],
+    [d.known, d.items, d.also],
+  );
+  const items = useMemo(
+    () => lines.map(l => itemFor(l, known, n => called(d.also, d.known, n).name)),
+    [lines, known, d.also, d.known],
   );
   // Scaling: by servings when the recipe says how many it serves, else by halves.
   const base = servingsOf(recipe.servings);
   const [serves, setServes] = useState(base || 1);
   const factor = base ? serves / base : serves;
   const step = base ? 1 : 0.5;
+  const cost = useMemo(
+    () => recipeCost(d, lines, items, factor),
+    [d.storePrices, d.lastBought, d.stores, d.region, lines, items, factor],
+  );
   const [planning, setPlanning] = useState(false);
   const [planned, setPlanned] = useState("");
   // Reading first: the ingredients are a plain list until Add to list asks for ticks.
@@ -328,6 +339,12 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           </div>
         )}
       </div>
+      {cost.total.size > 0 && (
+        <p className="muted recipe-cost">
+          {cost.all ? "About" : "At least"} <b>{sums(cost.total)}</b>
+          {base > 0 && ` · ${sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)])))} a serving`}
+        </p>
+      )}
       {needing && lines.length > 0 && (
         <section className="need-check">
           <p className="need-title">Add to the shopping list?</p>
@@ -362,12 +379,20 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       {!picking && !needing && (
         <ul className="ingredients reading">
           {lines.map((l, i) => {
-            const it = itemFor(l, known, n => called(d.also, d.known, n).name);
+            const it = items[i],
+              price = cost.lines[i];
             return it ? (
               <li key={i} className={crossed.ingredients.includes(i) ? "done" : undefined}>
                 <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
-                  <span>{scaleLine(l, factor)}</span>
-                  {it.matched && <span className="item-tag">{it.name}</span>}
+                  <span className="ing-what">
+                    <span>{scaleLine(l, factor)}</span>
+                    {it.matched && !it.same && <span className="item-tag">{it.name}</span>}
+                  </span>
+                  {price && (
+                    <span className="ing-price">
+                      {formatMoney(price.minor, price.currency, price.currency !== S.currencyAt())}
+                    </span>
+                  )}
                 </button>
               </li>
             ) : (

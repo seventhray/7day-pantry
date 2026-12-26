@@ -229,6 +229,82 @@ await p.reload();
 await until(p, s => s.includes("Soup"));
 check("…and half a day later it is gone", (await shown()).length === 0, (await shown()).join("|"));
 
+// ---- what it costs
+await p.evaluate(() =>
+  import("/src/store.ts" as string).then(S => {
+    const at = S.addStore("Aldi"),
+      list = S.addList("Bought before");
+    for (const [name, cents, sizeQty, sizeUnit] of [
+      ["Chicken breast", 299, 1, "lb"],
+      ["Roma tomatoes", 128, 1, "lb"],
+      ["Cilantro", 100, 0, ""],
+      ["Flour", 299, 5, "lb"],
+    ] as const) {
+      S.addItem(list, name, 1, "");
+      S.putOffer({ name, storeUid: at, product: "", url: "", cents, sizeQty, sizeUnit, source: "receipt" });
+    }
+    S.saveRecipes([
+      {
+        name: "Biriyani",
+        source: "",
+        servings: "4",
+        tags: "",
+        ingredients:
+          "2 trays chicken breasts- about 8 chicken breasts\n5 medium roma tomatoes\n1.5 packets cilantro\ncurry leaves\nsalt",
+        steps: "Cook.",
+        notes: "",
+      },
+      {
+        name: "Wraps",
+        source: "",
+        servings: "",
+        tags: "",
+        ingredients: "8 flour tortillas\n1 cup flour\nsalt",
+        steps: "Bake.",
+        notes: "",
+      },
+    ]);
+  }),
+);
+await until(p, s => s.includes("Biriyani"));
+/** The sum, and each ingredient's price. */
+const costs = () =>
+  p.evaluate(() =>
+    [
+      document.querySelector(".recipe-cost")?.textContent ?? "",
+      ...[...document.querySelectorAll(".ingredients.reading li")].map(
+        l => l.querySelector(".ing-price")?.textContent ?? "-",
+      ),
+    ].join(" | "),
+  );
+await open("Biriyani");
+check(
+  "each ingredient has the price of what it uses, and the recipe the sum",
+  (await costs()) === "At least $16.71 · $4.18 a serving | $14.34 | $0.87 | $1.50 | - | -",
+  await costs(),
+);
+await press("More", ".stepper button");
+await sleep(150);
+check(
+  "more servings cost more, each as much",
+  (await costs()) === "At least $20.90 · $4.18 a serving | $17.93 | $1.09 | $1.88 | - | -",
+  await costs(),
+);
+check(
+  "a name beside a line only where the line doesn't say it",
+  (await p.$$eval(".ingredients.reading .item-tag", t => t.map(x => x.textContent).join())) === "Chicken breast",
+);
+await press("All recipes");
+await until(p, s => s.includes("Wraps"));
+await open("Wraps");
+check(
+  "flour tortillas don't cost what flour does",
+  (await costs()) === "At least $0.16 | - | $0.16 | -",
+  await costs(),
+);
+await press("All recipes");
+await until(p, s => s.includes("Soup"));
+
 // ---- nothing stays when the household leaves
 await open("Soup");
 await touch(".time", 0);

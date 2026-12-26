@@ -55,7 +55,7 @@ eq(
   itemFor("2 cans whole tomatoes", ["Cherry tomatoes"])?.same ?? false,
   false,
 );
-eq("chicken broth taken as Chicken doesn't", itemFor("2 cups chicken broth", ["Chicken"])?.same, false);
+eq("chicken broth isn't taken as Chicken", itemFor("2 cups chicken broth", ["Chicken"])?.name, "Chicken broth");
 eq("light brown sugar is Brown sugar, not Sugar", matchName("Light brown sugar", known), "Brown sugar");
 eq("an onion is Onions", matchName("Onion", known), "Onions");
 eq("nothing close is no match", matchName("Saffron", known), undefined);
