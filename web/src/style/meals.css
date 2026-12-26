@@ -280,8 +280,25 @@
   margin: calc(var(--u) * 4) 0 calc(var(--u) * 8);
 }
 .ingredients.reading li {
-  padding: calc(var(--u) * 4) 0;
   line-height: 1.4;
+}
+.ingredients.reading li > button {
+  width: 100%;
+  padding: calc(var(--u) * 6) 0;
+  text-align: left;
+  line-height: inherit;
+}
+.ingredients.reading li.ing-head {
+  padding: calc(var(--u) * 4) 0;
+}
+.ingredients.reading li.done {
+  color: var(--muted);
+}
+.ingredients.reading li.done > button {
+  color: inherit;
+}
+.ingredients.reading li.done > button > span:first-child {
+  text-decoration: line-through;
 }
 .ingredients.reading li.ing-head {
   list-style: none;
@@ -290,16 +307,20 @@
 .steps-list li.done::marker {
   color: var(--muted);
 }
+.steps-list li {
+  position: relative;
+}
+/* The words let a tap through to the button that lies under them. */
 .steps-list .step {
-  display: block;
-  width: 100%;
-  margin: 0;
-  border: 0;
-  background: none;
-  text-align: left;
+  position: relative;
   padding: calc(var(--u) * 6) calc(var(--u) * 4);
   line-height: 1.5;
-  cursor: pointer;
+  pointer-events: none;
+}
+.steps-list .step-done {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   border-radius: 6px;
 }
 .steps-list .step.done {

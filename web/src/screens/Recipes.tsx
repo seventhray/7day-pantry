@@ -1,5 +1,5 @@
 // The recipe box: search, sort, export.
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { dayKey } from "../days.ts";
 import { type ExportKind, exportFile, toText } from "../exports.ts";
 import { has } from "../extras.ts";
@@ -68,7 +68,7 @@ const wordsOf = (r: Recipe) => {
 /** The Recipes tab: the recipe box to browse and read, one recipe at a time. */
 export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: () => void }) {
   const d = S.useList();
-  const [open, setOpenRaw] = useState<string | null>(() => S.takeWantedRecipe() || null); // a recipe's uid, or "new"
+  const [open, setOpenRaw] = useState<string | null>(() => S.wantedRecipe() || null); // a recipe's uid, or "new"
   const setOpen = (v: string | null) => {
     setOpenRaw(v);
     scrollTo(0, 0);
@@ -76,6 +76,14 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
   const [editing, setEditing] = useState(false);
   const [q, setQ] = useState("");
   const [exporting, setExporting] = useState<Recipe[] | null>(null);
+  // Asked for by the tab before, or by a tap on a cooking timer while this one is open.
+  useEffect(() => {
+    const uid = S.takeWantedRecipe();
+    if (!uid) return;
+    setEditing(false);
+    setExporting(null);
+    if (uid !== open) setOpen(uid);
+  });
   const [order, setOrder] = useState(recipeSort),
     [sort, way] = order.split(" ") as [RecipeSort, string],
     down = way === "down";
@@ -176,7 +184,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
             Delete
           </button>
         </div>
-        <RecipeView recipe={current} listUid={listUid} />
+        <RecipeView key={current.uid} recipe={current} listUid={listUid} />
       </Page>
     );
   }

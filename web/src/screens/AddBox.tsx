@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from "react";
 import { setSpot, spots, useSpot, type Spot } from "../add-spot.ts";
 import { heightOf } from "../hooks.ts";
+import { useTimers } from "../timers.ts";
 import { called, noting } from "../overlay.ts";
 import { parseEntry, keyOf, amount } from "../parse.ts";
 import * as S from "../store.ts";
@@ -220,10 +221,11 @@ export function AddButton({
     addEventListener("resize", r);
     return () => removeEventListener("resize", r);
   }, []);
-  useLayoutEffect(() => redraw(n => n + 1), [above]); // the bars are measured once they are drawn
+  const timers = useTimers();
+  useLayoutEffect(() => redraw(n => n + 1), [above, timers]); // the bars are measured once they are drawn
   const insets = () => {
     const cs = getComputedStyle(document.body);
-    const bars = heightOf(".bottombar"); // its height has the phone's safe area in it
+    const bars = heightOf(".bottombar", ".timers"); // the first has the phone's safe area in its height
     return [
       parseFloat(cs.paddingTop) || 0,
       (bars || (parseFloat(cs.paddingBottom) || 0) + 64 * unitPx()) + (above ? heightOf(above) || 60 * unitPx() : 0),

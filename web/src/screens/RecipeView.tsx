@@ -2,6 +2,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { linkOf } from "../../../shared/links.ts";
 import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "../../../shared/purchase.ts";
+import { crossedOff, crossOff } from "../cooking.ts";
 import { useWakeLock } from "../hooks.ts";
 import { called } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
@@ -11,6 +12,7 @@ import { listName, TickAll } from "./fields.tsx";
 import { MinusIcon, PlusIcon, OpenIcon } from "./icons.tsx";
 import { PlanPicker } from "./PlanPicker.tsx";
 import type { Recipe } from "./Recipes.tsx";
+import { WithTimes } from "./Timers.tsx";
 
 /**
  * Adding ingredients to a list: each line is the household's own item when one fits by name (shared/
@@ -242,7 +244,12 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
   // Reading first: the ingredients are a plain list until Add to list asks for ticks.
   const [picking, setPicking] = useState(false);
   const [needing, setNeeding] = useState(false);
-  const [done, setDone] = useState<Set<number>>(new Set()); // steps crossed off while cooking, on this phone
+  const [, redraw] = useState(0),
+    crossed = crossedOff(recipe),
+    cross = (what: "ingredients" | "steps", line: number) => () => {
+      crossOff(recipe, what, line);
+      redraw(n => n + 1);
+    };
   useWakeLock(loadTheme().screen === "yes");
   const steps = recipe.steps ? recipe.steps.split("\n") : [],
     page = linkOf(recipe.source);
@@ -357,9 +364,11 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           {lines.map((l, i) => {
             const it = itemFor(l, known, n => called(d.also, d.known, n).name);
             return it ? (
-              <li key={i}>
-                {scaleLine(l, factor)}
-                {it.matched && <span className="item-tag">{it.name}</span>}
+              <li key={i} className={crossed.ingredients.includes(i) ? "done" : undefined}>
+                <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
+                  <span>{scaleLine(l, factor)}</span>
+                  {it.matched && <span className="item-tag">{it.name}</span>}
+                </button>
               </li>
             ) : (
               <li key={i} className="ing-head">
@@ -396,18 +405,17 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                   {s}
                 </li>
               ) : (
-                <li key={i} value={++stepNo} className={done.has(i) ? "done" : undefined}>
+                <li key={i} value={++stepNo} className={crossed.steps.includes(i) ? "done" : undefined}>
+                  {/* Under the words and as large as they are: a time among them is a button of its own. */}
                   <button
-                    className={done.has(i) ? "step done" : "step"}
-                    aria-pressed={done.has(i)}
-                    onClick={() => {
-                      const n = new Set(done);
-                      n.has(i) ? n.delete(i) : n.add(i);
-                      setDone(n);
-                    }}
-                  >
-                    {s}
-                  </button>
+                    className="step-done"
+                    aria-label={`Step ${stepNo} done`}
+                    aria-pressed={crossed.steps.includes(i)}
+                    onClick={cross("steps", i)}
+                  />
+                  <div className={crossed.steps.includes(i) ? "step done" : "step"}>
+                    <WithTimes text={s} recipe={recipe.uid} place={`step ${i}`} />
+                  </div>
                 </li>
               ),
             )}
@@ -419,7 +427,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           <h3 aria-level={2}>Notes</h3>
           {recipe.notes.split("\n").map((n, i) => (
             <p key={i} className="recipe-note">
-              {n}
+              <WithTimes text={n} recipe={recipe.uid} place={`note ${i}`} />
             </p>
           ))}
         </>

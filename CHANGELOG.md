@@ -5,6 +5,18 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.4.0, December 25, 2026
+
+New:
+
+- Tap an ingredient to cross it off while you cook. What you cross off in a recipe, steps too, stays for 12 hours.
+- Tap a time in a recipe to start a timer. Timers stay on the screen in every tab, and each can be paused or canceled. They ring only
+  while the app is open on the screen.
+
+Changed:
+
+- "Keep the screen on" also works while a timer runs.
+
 ## 1.3.0, December 25, 2026
 
 New:

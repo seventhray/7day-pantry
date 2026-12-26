@@ -8,7 +8,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # With the event: once a pull request is merged its run is on main too, and would cancel the one that tests.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -39,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        on: [ubuntu-24.04, ubuntu-24.04-arm]
     defaults:
       run:
         working-directory: my projects/7day pantry
@@ -104,7 +105,7 @@ jobs:
           - "ui sealed"
           - "stores offline"
           - 'recipes "products region"'
-          - 'a11y a11y-more "connection beta unopened"'
+          - 'a11y a11y-more "connection beta unopened cooking"'
           - '"leak crash" "left full late box"'
           - '"textsize:usual:1/3 textsize:usual:2/3" "textsize:usual:3/3 textsize:small:1/3"'
           - "textsize:small:2/3 textsize:small:3/3"

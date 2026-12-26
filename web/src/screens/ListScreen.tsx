@@ -32,6 +32,7 @@ import { Row, SelectBar } from "./Row.tsx";
 import { SettingsSheet } from "./Settings.tsx";
 import { useBack, Sheet } from "./Sheet.tsx";
 import { sortedStores, AddStoreSheet } from "./Stores.tsx";
+import { Timers } from "./Timers.tsx";
 import { TripBar, CheckoutSheet } from "./Trip.tsx";
 
 export function ListScreen() {
@@ -799,6 +800,12 @@ export function ListScreen() {
           }}
         />
       )}
+      <Timers
+        onOpen={uid => {
+          setSheet(null);
+          S.showRecipe(uid);
+        }}
+      />
       <BottomBar tab={tab} sheet={typeof sheet === "string" ? sheet : null} onSheet={setSheet} />
       {(sheet === "import" || sheet === "importrecipes") && current && (
         <ImportAndSort

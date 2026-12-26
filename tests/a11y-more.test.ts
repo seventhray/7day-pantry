@@ -114,6 +114,20 @@ check(
 );
 await p.screenshot({ path: fileURLToPath(new URL("./screens/a11y-recipe.png", import.meta.url)), fullPage: true });
 await p.keyboard.press("Space");
+await p.focus(".time");
+await p.keyboard.press("Enter");
+await sleep(300);
+await audit("a recipe with a timer");
+await p.evaluate(() => {
+  const t = JSON.parse(localStorage.getItem("list.timers")!);
+  t[0].ends = Date.now() - 1000;
+  localStorage.setItem("list.timers", JSON.stringify(t));
+  dispatchEvent(new StorageEvent("storage", { key: "list.timers" }));
+});
+await sleep(300);
+await audit("a timer that is over");
+await press("Stop");
+await sleep(200);
 for (const [label, where] of [
   ["Add to meal plan", "adding a recipe to the plan"],
   ["Add to list", "adding a recipe to a list"],

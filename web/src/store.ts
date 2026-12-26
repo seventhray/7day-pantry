@@ -172,6 +172,7 @@ export {
   startTrip,
   tab,
   takeWantedRecipe,
+  wantedRecipe,
   trip,
   type Tab,
   type Trip,

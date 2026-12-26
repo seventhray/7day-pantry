@@ -52,13 +52,15 @@ export function tab(): Tab {
   return !TABS.includes(t) || (t === "shop" && !inShop()) ? "list" : t;
 }
 
-/** A recipe to show when the Recipes tab opens (from a planned meal). */
+/** A recipe to show in the Recipes tab (from a planned meal, an item or a cooking timer). */
 let wantRecipe = "";
 
 export function showRecipe(uid: string) {
   wantRecipe = uid;
   setTab("recipes");
 }
+
+export const wantedRecipe = () => wantRecipe;
 
 export function takeWantedRecipe() {
   const u = wantRecipe;

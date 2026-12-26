@@ -99,7 +99,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
               No
             </button>
           </div>
-          <p className="muted small-note">Takes effect in Shop and Recipes.</p>
+          <p className="muted small-note">Takes effect in Shop, in Recipes and while a timer runs.</p>
         </>
       )}
       <h3>+ button position</h3>

@@ -233,7 +233,8 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
         </ul>
         <h3>Recipes and Meals</h3>
         <ul>
-          <li>Tap a step to cross it off. Servings scales the amounts.</li>
+          <li>Tap an ingredient or a step to cross it off. Servings scales the amounts.</li>
+          <li>Tap a time in the directions to start a timer. It rings only while the app is open on the screen.</li>
           <li>Add to list shows the items first. Untick what you already have.</li>
           <li>Swipe left or right in Meals to see other days.</li>
           <li>Add to shopping list puts the planned recipes' ingredients on a list.</li>

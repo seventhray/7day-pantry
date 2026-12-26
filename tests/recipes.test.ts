@@ -764,7 +764,7 @@ try {
     "…its ingredients lined up on the left",
     await ann.$eval(".ingredients.reading li", e => getComputedStyle(e).textAlign === "left"),
   );
-  await ann.evaluate(() => ([...document.querySelectorAll(".steps-list .step")][0] as HTMLElement).click());
+  await ann.evaluate(() => ([...document.querySelectorAll(".steps-list .step-done")][0] as HTMLElement).click());
   check("tapping a step crosses it off while cooking", !!(await ann.$(".steps-list .step.done")));
   // Back: Back from a recipe returns to the recipe box, and Forward is not needed to reopen it
   await ann.evaluate(() => history.back());

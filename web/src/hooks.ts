@@ -56,27 +56,29 @@ export function useRowAnchor() {
 }
 
 /** Tells the stylesheet how tall the bars and the header are now, so what floats above them always clears them. */
-const BAR_PARTS: [name: string, selector: string][] = [
-  ["--bar", ".bottombar"],
+const BAR_PARTS: [name: string, ...selectors: string[]][] = [
+  ["--tabs", ".bottombar"],
+  ["--bar", ".bottombar", ".timers"], // cooking timers float over the tabs, and everything else over them
   ["--trip", ".tripbar"],
   ["--select", ".selectbar"],
   ["--head", ".list > header"],
 ];
 
-export const heightOf = (selector: string) => document.querySelector<HTMLElement>(selector)?.offsetHeight ?? 0;
+export const heightOf = (...selectors: string[]) =>
+  selectors.reduce((n, s) => n + (document.querySelector<HTMLElement>(s)?.offsetHeight ?? 0), 0);
 
 export function useBars(key: string) {
   useLayoutEffect(() => {
     const tell = () => {
-      for (const [name, sel] of BAR_PARTS) {
-        const h = heightOf(sel);
+      for (const [name, ...sel] of BAR_PARTS) {
+        const h = heightOf(...sel);
         if (h) document.documentElement.style.setProperty(name, `${h}px`);
         else document.documentElement.style.removeProperty(name);
       }
     };
     tell();
     const watch = new ResizeObserver(tell);
-    for (const [, sel] of BAR_PARTS) {
+    for (const sel of new Set(BAR_PARTS.flatMap(([, ...sel]) => sel))) {
       const e = document.querySelector(sel);
       if (e) watch.observe(e);
     }
