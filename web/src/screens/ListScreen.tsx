@@ -15,6 +15,7 @@ import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
+import { AndroidTest } from "./AndroidTest.tsx";
 import { PhoneSheet } from "./Appearance.tsx";
 import { type SheetName, BottomBar } from "./BottomBar.tsx";
 import { EditSheet } from "./EditItem.tsx";
@@ -259,7 +260,8 @@ export function ListScreen() {
       !hint.seen("unopened") &&
       since > 0 &&
       Date.now() - since > DAY_MS,
-    mayAsk = !wrong && !came && !codeInFull && !tellUnopened;
+    mayAsk = !wrong && !came && !codeInFull && !tellUnopened,
+    askTesters = DEMO && offersBeta && !shopping && !hint.seen("beta");
   useEffect(() => {
     if (codeInFull) S.noteHint("code-told");
   }, [codeInFull]);
@@ -499,8 +501,10 @@ export function ListScreen() {
               </div>
             )}
           {/* The last of the questions, one at a time: after the recovery code and the reports. */}
+          {askTesters && <AndroidTest onLater={() => hint.see("beta")} />}
           {mayAsk &&
             offersBeta &&
+            !DEMO &&
             !noCode &&
             d.items.length > 0 &&
             !shopping &&
@@ -555,7 +559,7 @@ export function ListScreen() {
             <AddBox listUid={current.uid} onList={items.filter(x => !x.checked)} known={d.known} />
           )}
           {d.asking && !d.sheets.length && <AskPrice key={d.asking.at} ask={d.asking} />}
-          {mayAsk && rows.length > 0 && !shopping && !hint.seen("swipe") && (
+          {mayAsk && rows.length > 0 && !shopping && !askTesters && !hint.seen("swipe") && (
             <div className="hint swipe-hint" role="note">
               <span>
                 {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to remove it

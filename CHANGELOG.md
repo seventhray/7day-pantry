@@ -5,6 +5,15 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.9.1, December 26, 2026
+
+- "Try the demo" is a button at the top of the first page. On an iPhone, it is there before the app is on the Home Screen too.
+- On Android, the first page and the demo ask for testers of the Android app, with links to the group and the app.
+
+Fixed:
+
+- The Android app asked the people who use it to help test it.
+
 ## 1.9.0, December 26, 2026
 
 New:

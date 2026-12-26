@@ -1,8 +1,8 @@
 // Holding a link copies it, in the Android app. Its window (a WebView) has no menu for links, as a browser's has.
 import { offerUndo } from "./store.ts";
 
-/** The app's own window: a browser says nothing of a WebView. */
-export const inAndroidApp = /; wv\)/.test(navigator.userAgent);
+/** The app's own window, a WebView. Other apps that open links in one put their name at the end (Reddit, Facebook). */
+export const inAndroidApp = /; wv\).* Safari\/[\d.]+$/.test(navigator.userAgent);
 
 export function copyLinks() {
   if (!inAndroidApp) return;

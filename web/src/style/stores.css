@@ -47,8 +47,12 @@
   color: var(--ink-2);
 }
 a.edit,
-a.plain {
+a.plain,
+a.primary {
   text-decoration: none;
+}
+a.primary {
+  text-align: center;
 }
 .listrow {
   display: flex;

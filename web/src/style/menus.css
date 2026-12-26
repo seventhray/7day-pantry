@@ -85,6 +85,14 @@ a.menu-item {
   margin: calc(var(--u) * 6) 0;
   font-size: max(0.85rem, 11px);
 }
+.android-test {
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: calc(var(--u) * 12);
+}
+.android-test .inline {
+  margin-left: calc(var(--u) * -12); /* the words of the links under the text */
+}
 .empty {
   text-align: center;
   padding: calc(var(--u) * 28) calc(var(--u) * 12) calc(var(--u) * 8);

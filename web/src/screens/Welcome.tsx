@@ -1,7 +1,9 @@
 // Before there is a household on this device: start one, join one, sign in, or install the app first.
 import { useState, useEffect } from "react";
 import { isIos, installed } from "../device.ts";
+import { offersBeta } from "../beta.ts";
 import * as S from "../store.ts";
+import { AndroidTest } from "./AndroidTest.tsx";
 import { LeftBehind } from "./Plight.tsx";
 import { Wordmark } from "./Wordmark.tsx";
 
@@ -35,6 +37,7 @@ export function Welcome({
     [rec, setRec] = useState("");
   const [from, setFrom] = useState<{ from: string; home: string; use: "invite" | "device" } | null>(null),
     [lost] = useState(S.codeLost);
+  const visitor = !linkCode && !lost; // nobody invited them: they may only want to look
   useEffect(() => {
     let on = true;
     setFrom(null);
@@ -111,6 +114,12 @@ export function Welcome({
           "Grocery List and Meal Planner"
         )}
       </p>
+      {visitor && (
+        <a className="primary" href="/demo">
+          Try the demo
+        </a>
+      )}
+      {visitor && offersBeta && <AndroidTest />}
       {!own && (
         <label>
           Your first name
@@ -183,7 +192,7 @@ export function Welcome({
         </p>
       )}
       <p className="muted small-note about-links">
-        {!code && <a href="/demo">Try the demo</a>} <a href="/privacy">Privacy policy</a>
+        <a href="/privacy">Privacy policy</a>
       </p>
       {(error || status) && (
         <p className="error" role="alert">
@@ -242,6 +251,11 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
         >
           {copied ? "Copied" : "Copy"}
         </button>
+      )}
+      {!code && (
+        <a className="primary" href="/demo">
+          Try the demo
+        </a>
       )}
       <button className="plain" onClick={onSkip}>
         Use Safari

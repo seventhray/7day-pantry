@@ -1,4 +1,5 @@
-// The way to the Android app's test group: offered on Android in the browser, and to nobody else.
+// The way to the Android app's test group: offered on Android in the browser, and to nobody else. And what the first
+// page shows a visitor.
 //   npm run test:beta       (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { later as past } from "./phones.ts";
@@ -10,11 +11,16 @@ const APP = "http://127.0.0.1:4280",
   GROUP = "https://groups.google.com/g/7day-pantry-closed-testing/about";
 const ANDROID =
     "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  WINDOW =
+    "Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36",
+  IPHONE =
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
   ASK = "Help test the Android app.",
   LINE = "Android beta",
   NEXT = "Joined the group?",
   APP_LINE = "Get the Android app",
   OPT_IN = "https://play.google.com/apps/testing/com.sevendaypantry.app";
+const BOTH = [GROUP, OPT_IN].join();
 fs.mkdirSync(SHOTS, { recursive: true });
 let passed = 0,
   failed = 0;
@@ -64,6 +70,19 @@ const inMenu = async (p: Page) => {
   await sleep(200);
   return there;
 };
+/** Someone who only opened the page. */
+async function visitor(agent: string, at = "/") {
+  const p = await (await browser.createBrowserContext()).newPage();
+  await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  if (agent) await p.setUserAgent(agent);
+  await p.goto(APP + at);
+  await until(p, s => s.includes("Privacy policy"));
+  await sleep(500);
+  return p;
+}
+const steps = (p: Page) => p.$$eval(".android-test a", all => all.map(a => a.getAttribute("href")).join()),
+  demoLink = (p: Page) =>
+    p.$$eval("a", all => all.find(a => a.textContent === "Try the demo")?.getAttribute("href") ?? "");
 /** Someone in a new household with one thing on the list. The code is put off, or noted as saved. */
 async function someone(agent: string, before?: (p: Page) => Promise<unknown>) {
   const p = await (await browser.createBrowserContext()).newPage();
@@ -153,9 +172,44 @@ try {
           APP_LINE,
         )) === OPT_IN,
       );
-      await p.goto(APP + "/demo");
+    })(),
+    (async () => {
+      const p = await visitor(ANDROID);
+      check("on Android, the first page asks a visitor", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
+      check("…under the way to the demo", (await demoLink(p)) === "/demo");
+      await p.screenshot({ path: SHOTS + "beta-4-first.png" });
+      await Promise.all([p.waitForNavigation(), tap(p, "Try the demo")]);
       await until(p, s => s.includes("Bananas"));
-      check("the demo has none of it", !(await inMenu(p)));
+      check("…and so does the demo", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
+      check("…before the tip about swiping", !(await text(p)).includes("Swipe left"));
+      await p.screenshot({ path: SHOTS + "beta-5-demo.png" });
+      await tap(p, "Not now");
+      check("…until told to stop", await until(p, s => !s.includes(ASK) && s.includes("Swipe left")));
+      check("…with the way there in More", await inMenu(p));
+    })(),
+    (async () => {
+      const p = await visitor(ANDROID, "/join#ABCD-EFGH-JKLM-NPQR-STUV");
+      check("someone invited isn't asked", !(await text(p)).includes(ASK) && (await demoLink(p)) === "");
+    })(),
+    (async () => {
+      const p = await visitor("");
+      check("a visitor at a computer sees the demo only", (await demoLink(p)) === "/demo" && !(await steps(p)));
+      await p.screenshot({ path: SHOTS + "beta-6-computer.png" });
+    })(),
+    (async () => {
+      const p = await visitor(WINDOW);
+      check("the app's own window doesn't ask", (await demoLink(p)) === "/demo" && !(await steps(p)));
+      const q = await visitor(WINDOW + " Reddit/2026.50.0");
+      check("…and another app's window does", (await steps(q)) === BOTH);
+    })(),
+    (async () => {
+      const p = await visitor(IPHONE);
+      check(
+        "an iPhone has the demo too, before the app is on its Home Screen",
+        (await text(p)).includes("Home Screen") && (await demoLink(p)) === "/demo" && !(await steps(p)),
+        (await text(p)).slice(0, 200),
+      );
+      await p.screenshot({ path: SHOTS + "beta-7-iphone.png" });
     })(),
     (async () => {
       const p = await someone(ANDROID);
