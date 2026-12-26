@@ -68,6 +68,20 @@ export function takeWantedRecipe() {
   return u;
 }
 
+/** The popup of the +, or none, for the app opened by a widget on the home screen; null for as it is. */
+let wantSheet: "add" | "" | null = null;
+
+export function wantAdd(add: boolean) {
+  wantSheet = add ? "add" : "";
+  bump();
+}
+
+export function takeWantedSheet() {
+  const w = wantSheet;
+  wantSheet = null;
+  return w;
+}
+
 /** A recipe to plan, whose day is picked in the Meals tab. times: how much of it, for its ingredients. */
 export type ToPlan = { uid: string; times: number; from: Tab };
 let toPlan: ToPlan | null = null;

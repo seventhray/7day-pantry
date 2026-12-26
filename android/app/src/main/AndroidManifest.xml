@@ -35,6 +35,21 @@
                 <data android:scheme="https" android:host="@string/host" />
             </intent-filter>
         </activity>
+        <!-- The widgets on the home screen, the lines of their lists, and what keeps them in step with the household. -->
+        <receiver android:name=".Widget$Shop" android:label="@string/shop" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_shop" />
+        </receiver>
+        <receiver android:name=".Widget$Meals" android:label="@string/meals" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_meals" />
+        </receiver>
+        <receiver android:name=".Widget$Cook" android:label="@string/cook" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_cook" />
+        </receiver>
+        <service android:name=".Rows" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
+        <service android:name=".Sync" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

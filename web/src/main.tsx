@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { installed, isIos } from "./device.ts";
 import App from "./screens/App.tsx";
-import { openDemo, restore, start, takeInvite } from "./store.ts";
+import { forWidgets, openDemo, restore, start, startWidgets, takeInvite } from "./store.ts";
 // The reader app's faces, served with the app: Inter for the interface, EB Garamond for titles and item names.
 import "@fontsource-variable/inter";
 import "./garamond.css";
@@ -12,7 +12,8 @@ import { applyTheme } from "./theme.ts";
 import { report, watchErrors } from "./crash.ts";
 import { Safe } from "./screens/Crash.tsx";
 
-watchErrors();
+const quiet = forWidgets();
+watchErrors(!quiet);
 
 applyTheme();
 
@@ -28,15 +29,17 @@ if (DEMO) {
   // the saved copy and waiting changes, so the first screen already has the list
   await restore().catch(e => report("error", e));
   takeInvite(isIos && !installed());
-  start();
+  start(quiet);
+  await startWidgets();
 }
-root.render(
-  <StrictMode>
-    <Safe>
-      <App />
-    </Safe>
-  </StrictMode>,
-);
+if (!quiet)
+  root.render(
+    <StrictMode>
+      <Safe>
+        <App />
+      </Safe>
+    </StrictMode>,
+  );
 
 // The app's files are kept on the phone (sw.ts, built to /sw.js). Not in development, where Vite serves changing files.
 if (import.meta.env.PROD && "serviceWorker" in navigator)

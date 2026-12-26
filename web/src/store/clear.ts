@@ -1,6 +1,6 @@
 // Nothing of a household stays on this device.
 import { APART_KEY, BEFORE_KEY, CACHE_KEY, DB, DRAFT_KEY, EMPTY, LEAVING_KEY, SEEN_KEY, app, bump } from "./base.ts";
-import { COOKING_KEY } from "../cooking.ts";
+import { COOKING_KEY, NOW_KEY } from "../cooking.ts";
 import { TIMERS_KEY, dropTimers } from "../timers.ts";
 import { disk, forgetCopy, notesHere, tabs, unsaved, writeNotes } from "./storage.ts";
 import { drafts, texts } from "./recipe-texts.ts";
@@ -60,6 +60,7 @@ export async function clearHousehold(told = false, keepWaiting = false, keepHome
       DRAFT_KEY,
       TIMERS_KEY,
       COOKING_KEY,
+      NOW_KEY,
       `list.keys:list:${DB}`,
       ...(keepWaiting ? [] : [WAITING, ...notesHere()]),
     ])

@@ -1,0 +1,28 @@
+<!-- What the home screen shows when a widget is picked. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/ground" android:tint="@color/page" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1" android:text="@string/p_list" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/add" android:tint="@color/accent" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/p_produce" android:textColor="@color/muted" android:textSize="12sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="10dp" android:src="@drawable/box" android:tint="@color/muted" android:importantForAccessibility="no" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/p_bananas" android:textColor="@color/ink" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="10dp" android:src="@drawable/box_done" android:tint="@color/accent" android:importantForAccessibility="no" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/p_spinach" android:textColor="@color/muted" android:textSize="14sp" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/p_dairy" android:textColor="@color/muted" android:textSize="12sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="10dp" android:src="@drawable/box" android:tint="@color/muted" android:importantForAccessibility="no" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/p_milk" android:textColor="@color/ink" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_marginEnd="10dp" android:src="@drawable/box" android:tint="@color/muted" android:importantForAccessibility="no" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/p_yogurt" android:textColor="@color/ink" android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

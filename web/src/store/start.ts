@@ -206,12 +206,14 @@ export async function verify(again = false): Promise<{ reached: boolean; saved: 
 
 let hiddenAt = 0;
 
-export function start() {
+/** quiet: the page has no window (widgets.ts). What only a person at the screen has a use for waits for the next one. */
+export function start(quiet = false) {
   startBack();
   readBehind();
   if (app.conn) return;
   beginAsking();
   connect();
+  if (quiet) return;
   setInterval(() => {
     if (document.visibilityState === "visible") void ping("every minute");
     void report();

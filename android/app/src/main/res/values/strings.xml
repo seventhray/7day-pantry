@@ -5,4 +5,25 @@
     <string name="no_webview">7day Pantry needs Android System WebView. Turn it on in Settings, under Apps.</string>
     <string name="no_app">No app can open this.</string>
     <string name="not_saved">Couldn\'t save it.</string>
+    <string name="shop">Shop</string>
+    <string name="shop_about">Your shopping list. Tap an item to check it off.</string>
+    <string name="meals">Meals</string>
+    <string name="meals_about">The next 7 days of the meal plan.</string>
+    <string name="cook">Cook</string>
+    <string name="cook_about">The recipe you opened last. Tap ingredients and steps to cross them off.</string>
+    <string name="add">Add an item</string>
+    <string name="refresh">Refresh</string>
+    <string name="start">Tap to open 7day Pantry.</string>
+    <string name="loading">Loading…</string>
+    <string name="nothing">Nothing to buy.</string>
+    <string name="no_recipe">Open a recipe to see it here.</string>
+    <string name="unplanned">Nothing planned</string>
+    <string name="today">Today</string>
+    <string name="ticked">Checked off</string>
+    <string name="unticked">Not checked off</string>
+    <plurals name="left"><item quantity="one">%d item</item><item quantity="other">%d items</item></plurals>
+    <!-- The previews in the widget picker -->
+    <string name="p_list">Groceries</string><string name="p_produce">Produce</string><string name="p_bananas">Bananas ×6</string><string name="p_spinach">Baby spinach</string><string name="p_dairy">Dairy &amp; Eggs</string><string name="p_milk">Whole milk</string><string name="p_yogurt">Greek yogurt</string>
+    <string name="p_chicken">Lemon chicken</string><string name="p_soup">Tomato soup</string><string name="p_tacos">Bean tacos</string><string name="p_pasta">Pasta with peas</string><string name="p_sun">Sun</string><string name="p_mon">Mon</string><string name="p_tue">Tue</string><string name="p_wed">Wed</string><string name="p_thu">Thu</string><string name="p_fri">Fri</string><string name="p_salmon">Baked salmon</string><string name="p_curry">Lentil curry</string><string name="p_pizza">Pizza</string>
+    <string name="p_ingredients">Ingredients</string><string name="p_directions">Directions</string><string name="p_i1">2 lb chicken thighs</string><string name="p_i2">1 lemon, sliced</string><string name="p_i3">1 1/2 lb small potatoes</string><string name="p_s1">1. Heat the oven to 425°F.</string><string name="p_s2">2. Roast for 40 minutes.</string>
 </resources>

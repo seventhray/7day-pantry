@@ -9,7 +9,7 @@ import { mayReport, setMayReport } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
 import { shortDay, hint } from "../format.ts";
 import { useLinger, useWakeLock, useRowAnchor, useBars } from "../hooks.ts";
-import { lookup, forStore, walkingOrder, pickOffer, estimate } from "../overlay.ts";
+import { lookup, forStore, inSections, walkingOrder, pickOffer, estimate } from "../overlay.ts";
 import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
@@ -40,6 +40,11 @@ export function ListScreen() {
     codeTold = useRef(S.hintSeen("code-told"));
   const { linger, add: lingerAdd } = useLinger();
   const [sheet, setSheet] = useState<null | SheetName | { item: Item } | { merge: Item[] }>(null);
+  // A widget on the home screen opened the app: what was open here is in the way.
+  useEffect(() => {
+    const w = S.takeWantedSheet();
+    if (w !== null) setSheet(w || null);
+  });
   const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
   useEffect(() => {
     if (!added) return;
@@ -110,13 +115,7 @@ export function ListScreen() {
   useBack(selecting, () => setSel(null));
   useBars(`${tab}|${barOn}|${one}|${selecting}`);
   // Open items grouped by section, in the picked store's walking order; items with no section go last.
-  const order = walkingOrder(d.sections, store);
-  const groups = order.map(sec => ({ sec, items: rows.filter(x => x.sectionUid === sec.uid) }));
-  const loose = rows.filter(x => !order.some(sec => sec.uid === x.sectionUid));
-  const other = groups.find(g => g.sec.name === "Other");
-  if (other) other.items.push(...loose);
-  else if (loose.length) groups.push({ sec: { uid: "", name: "Other", position: 999 }, items: loose });
-  for (const g of groups) g.items.sort((a, b) => a.addedAt - b.addedAt);
+  const groups = inSections(rows, d.sections, store);
   // On All stores, the list can be grouped by store instead, each item under the store it would be bought at, else Any
   // store. Inside a store, items keep the section order.
   const byStore = !store && S.groupBy() === "store" && stores.length > 0;

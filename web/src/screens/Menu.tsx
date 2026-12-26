@@ -251,6 +251,16 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
           <li>Export saves recipes as a file.</li>
           <li>Import and Sort, in More, imports recipes and lists, and finds duplicates.</li>
         </ul>
+        {S.hasWidgets() && (
+          <>
+            <h3>Widgets</h3>
+            <ul>
+              <li>Touch and hold the home screen, tap Widgets and find 7day Pantry. Pick Shop, Meals or Cook.</li>
+              <li>Tap items, ingredients or steps in a widget to check them off.</li>
+              <li>Touch and hold a widget to resize it.</li>
+            </ul>
+          </>
+        )}
         <h3>Syncing</h3>
         <ul>
           <li>

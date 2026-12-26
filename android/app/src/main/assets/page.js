@@ -8,6 +8,9 @@
   app.onmessage = e => { const a = JSON.parse(e.data), w = waiting.get(a.id); waiting.delete(a.id); if (w) a.error ? w[1](new DOMException(a.error, a.error)) : w[0](a.value); };
   const ask = (act, more) => new Promise((ok, no) => { waiting.set(++last, [ok, no]); app.postMessage(JSON.stringify({ id: last, act, ...more })); });
 
+  // The widgets on the home screen: the page says what they show and hears what was tapped (web/src/store/widgets.ts, Sync.java).
+  window.pantryWidgets = { tell: said => ask("widgets", said) };
+
   // Text and links go to the share sheet. Files are saved, as below.
   navigator.canShare = d => !!d && !d.files && !!(d.text || d.url || d.title);
   navigator.share = d => navigator.canShare(d) ? ask("share", { title: d.title ?? "", text: [d.text, d.url].filter(Boolean).join("\n") }) : Promise.reject(new TypeError("nothing to share"));

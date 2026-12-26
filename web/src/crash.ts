@@ -140,8 +140,8 @@ async function send() {
   sending = false;
 }
 
-/** From the first line of the app on (main.tsx). */
-export function watchErrors() {
+/** From the first line of the app on (main.tsx). seen: the page has a window. */
+export function watchErrors(seen = true) {
   write(ALIVE, null); // it was in localStorage up to version 1.1.0
   const ours = (s: unknown) => String(s ?? "").includes(location.origin);
   addEventListener("error", e => {
@@ -152,6 +152,8 @@ export function watchErrors() {
     if (ours((e.reason as Error | undefined)?.stack)) report("error", e.reason);
   });
   addEventListener("online", () => void send());
+  void send();
+  if (!seen) return;
   // The app marks itself alive while it is on the screen and takes the mark away when it leaves it. A mark still there
   // when the same tab loads the app again means that the page crashed or was ended. The mark is in the tab's own storage,
   // which is new in a second tab and after the app was closed: Android ends an app that is swiped away in the list of open
@@ -172,5 +174,4 @@ export function watchErrors() {
   document.addEventListener("visibilitychange", mark);
   addEventListener("pagehide", () => writeMark(null));
   addEventListener("pageshow", mark);
-  void send();
 }

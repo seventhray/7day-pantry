@@ -70,6 +70,10 @@ What every reducer keeps to, so that sending again is always safe:
   failed. A change with no answer for 8 seconds counts as a lost connection.
 - **The list is current** is what the app has to be right about. Done shopping asks the server, waits for every change to be saved, and
   shows what is still open and what others have just added.
+- **Home screen widgets** (Android only: `web/src/store/widgets.ts`, `android/`). Only the page can read the household's data, so the page
+  makes what they show, and the Android app keeps it and draws it. A tap on a widget shows at once, is kept by the app, and is made by the
+  page as a tap in the app would be. While the app is closed, it opens the page without a window (`/?widgets`) for a few seconds: after a
+  tap, and about once an hour. Taps made offline wait. Signing out empties the widgets, and removing the last one ends the hourly look.
 - **Rows stay under the finger.** An item that was checked off stays in place for 3 seconds. A change from another device keeps the row
   at the top of the screen where it is.
 

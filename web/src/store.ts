@@ -178,6 +178,7 @@ export {
   tab,
   takeRecipeToPlan,
   takeWantedRecipe,
+  takeWantedSheet,
   wantedRecipe,
   trip,
   type Tab,
@@ -196,6 +197,7 @@ export {
   storeSort,
 } from "./store/prefs.ts";
 export { ago, clearNotice, useList } from "./store/view.ts";
+export { forWidgets, hasWidgets, startWidgets } from "./store/widgets.ts";
 export { openDemo, restore, start, verify } from "./store/start.ts";
 export type { Scan, Draft } from "./scans.ts";
 export type {

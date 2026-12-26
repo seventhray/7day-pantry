@@ -5,6 +5,13 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.8.0, December 26, 2026
+
+New:
+
+- Home screen widgets for the Android app, from its version 1.1.0 on. Shop shows your list, Meals the plan for 7 days, and Cook the recipe
+  you opened last. You can resize them, and tap lines to check them off.
+
 ## 1.7.0, December 26, 2026
 
 New:

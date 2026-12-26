@@ -732,6 +732,18 @@ export function walkingOrder(sections: Section[], store: Store | undefined): Sec
   return [...first, ...byPos.filter(s => !first.includes(s))];
 }
 
+/** Items under their sections, in walking order, each section's in the order they were added. */
+export function inSections(items: Item[], sections: Section[], store: Store | undefined) {
+  const order = walkingOrder(sections, store),
+    groups = order.map(sec => ({ sec, items: items.filter(x => x.sectionUid === sec.uid) }));
+  const loose = items.filter(x => !order.some(sec => sec.uid === x.sectionUid));
+  const other = groups.find(g => g.sec.name === "Other");
+  if (other) other.items.push(...loose);
+  else if (loose.length) groups.push({ sec: { uid: "", name: "Other", position: 999 }, items: loose });
+  for (const g of groups) g.items.sort((a, b) => a.addedAt - b.addedAt);
+  return groups;
+}
+
 /**
  * What a store filter makes of the items. here: with a product at that store, or with no product anywhere. others: for
  * other stores. The rest that store is said not to have.

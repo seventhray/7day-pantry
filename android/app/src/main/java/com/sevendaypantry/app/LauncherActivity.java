@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -22,7 +21,6 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
@@ -39,24 +37,18 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.JavaScriptReplyProxy;
-import androidx.webkit.WebViewCompat;
-import androidx.webkit.WebViewFeature;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 /**
  * The app: one window with 7daypantry.com in Android's own WebView. The household's data is kept in this app, and no browser on the device has
@@ -102,35 +94,34 @@ public class LauncherActivity extends Activity {
 
     private void show() { if (!drawn) { drawn = true; root.invalidate(); } }
 
-    private boolean ours(Uri u) { Uri site = Uri.parse(getString(R.string.site)); return u != null && site.getScheme().equals(u.getScheme()) && site.getAuthority().equals(u.getAuthority()); }
+    private boolean ours(Uri u) { return Site.ours(this, u); }
 
     /** The page a link names, such as an invite, or the start page. Any app may send a link here, so another site is never opened. */
     private void open(Intent intent) {
+        widget(intent);
         if (web == null && !build()) return;
         Uri link = intent.getData();
         web.loadUrl(ours(link) ? link.toString() : getString(R.string.site) + "/");
     }
 
+    /** A widget opened the app: the page asks where to go (Sync.heard). Not again when Android brings the app back with the same intent. */
+    private void widget(Intent intent) {
+        String where = intent.getStringExtra("open");
+        if (where == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        intent.removeExtra("open"); Sync.open(where);
+    }
+
     private boolean build() {
         try { web = new WebView(this); } catch (RuntimeException e) { web = null; }      // switched off, missing, or being updated this moment
         if (web == null) { say(R.string.no_webview, this::recreate); return false; }
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
-        WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         textSize();
         web.setBackgroundColor(Color.TRANSPARENT);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setWebViewClient(new Page());
         web.setWebChromeClient(new Chooser());
-        Set<String> site = Collections.singleton(getString(R.string.site));
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            WebViewCompat.addWebMessageListener(web, "pantryApp", site, (view, said, origin, main, reply) -> { if (main) heard(said.getData(), reply); });
-            WebViewCompat.addDocumentStartJavaScript(web, asset("page.js"), site);
-        }
+        Site.wire(this, web, this::heard);
         root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
+        Sync.window(web);
         return true;
     }
 
@@ -169,7 +160,7 @@ public class LauncherActivity extends Activity {
         }
         @Override public void onPageCommitVisible(WebView view, String url) { if (!failed) { clear(); show(); } }
         // Android may end the page's process to free memory, or it may crash. Everything is on the device already.
-        @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) { root.removeView(web); web.destroy(); web = null; recreate(); return true; }
+        @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) { gone(); recreate(); return true; }
     }
 
     /** Another site opens in the browser, or in its own app. */
@@ -208,7 +199,7 @@ public class LauncherActivity extends Activity {
         if (code == SAVE) {
             File made = new File(getCacheDir(), "saving/file");
             if (result == RESULT_OK && data != null && data.getData() != null) {
-                try (InputStream in = new FileInputStream(made); OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) { copy(in, out); }
+                try (InputStream in = new FileInputStream(made); OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) { Site.copy(in, out); }
                 catch (IOException | RuntimeException e) { Toast.makeText(this, R.string.not_saved, Toast.LENGTH_LONG).show(); }
             }
             empty("saving");
@@ -241,6 +232,9 @@ public class LauncherActivity extends Activity {
                     Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type.isEmpty() ? "application/octet-stream" : type).putExtra(Intent.EXTRA_TITLE, ask.getString("name"));
                     if (!start(create, SAVE)) answer.put("error", "AbortError"); break;
                 }
+                case "widgets": {
+                    answer.put("value", Sync.heard(this, ask)); break;
+                }
                 default: return;
             }
         } catch (JSONException | IOException | RuntimeException e) {
@@ -251,20 +245,14 @@ public class LauncherActivity extends Activity {
 
     private void empty(String dir) { File[] old = new File(getCacheDir(), dir).listFiles(); if (old != null) for (File f : old) f.delete(); }
 
-    private static void copy(InputStream in, OutputStream out) throws IOException { byte[] part = new byte[8192]; for (int n; (n = in.read(part)) > 0; ) out.write(part, 0, n); }
-
-    private String asset(String name) {
-        try (InputStream in = getAssets().open(name)) {
-            ByteArrayOutputStream all = new ByteArrayOutputStream(); copy(in, all); return new String(all.toByteArray(), StandardCharsets.UTF_8);
-        } catch (IOException e) { throw new IllegalStateException(e); }
-    }
+    private void gone() { if (web == null) return; Sync.window(null); root.removeView(web); web.destroy(); web = null; }
 
     private void back() { if (web != null && message == null && web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
     @Override @SuppressWarnings("deprecation") public void onBackPressed() { back(); }      // up to Android 12
 
-    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); setIntent(intent); if (ours(intent.getData())) open(intent); }
+    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); setIntent(intent); if (ours(intent.getData())) open(intent); else widget(intent); }
     @Override public void onConfigurationChanged(Configuration now) { setTheme(R.style.App); super.onConfigurationChanged(now); if (web != null) textSize(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
-    @Override protected void onDestroy() { if (web != null) { root.removeView(web); web.destroy(); } super.onDestroy(); }
+    @Override protected void onDestroy() { gone(); super.onDestroy(); }
 }

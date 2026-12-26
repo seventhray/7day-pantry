@@ -1,0 +1,21 @@
+<!-- Every widget: a title, and a list or one line under it (Widget.java). The colors come from the app's page. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/ground" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/ground" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="48dp" android:paddingStart="16dp" android:paddingEnd="4dp">
+            <LinearLayout android:id="@+id/head" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:gravity="center_vertical" android:orientation="vertical">
+                <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textStyle="bold" />
+                <LinearLayout android:id="@+id/low" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <Chronometer android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:textStyle="bold" />
+                    <TextView android:id="@+id/line" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="2" />
+                </LinearLayout>
+            </LinearLayout>
+            <ImageView android:id="@+id/refresh" android:layout_width="44dp" android:layout_height="48dp" android:scaleType="center" android:src="@drawable/refresh" android:contentDescription="@string/refresh" />
+            <ImageView android:id="@+id/add" android:layout_width="44dp" android:layout_height="48dp" android:scaleType="center" android:src="@drawable/add" android:contentDescription="@string/add" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ListView android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:divider="@null" android:paddingBottom="8dp" android:scrollbars="none" />
+            <TextView android:id="@+id/none" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="4dp" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

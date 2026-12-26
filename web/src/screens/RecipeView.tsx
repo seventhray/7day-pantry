@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect, useId, useRef } from "react";
 import { linkOf } from "../../../shared/links.ts";
 import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "../../../shared/purchase.ts";
 import { formatMoney } from "../../../shared/money.ts";
-import { crossedOff, crossOff } from "../cooking.ts";
+import { crossedOff, noteCooking, setCrossed } from "../cooking.ts";
 import { recipeCost } from "../costs.ts";
 import { sums } from "../format.ts";
 import { useWakeLock } from "../hooks.ts";
@@ -251,12 +251,10 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
     const at = under.current;
     if (picking && at && at.getBoundingClientRect().bottom > innerHeight * 0.6) at.scrollIntoView();
   }, [picking]);
-  const [, redraw] = useState(0),
-    crossed = crossedOff(recipe),
-    cross = (what: "ingredients" | "steps", line: number) => () => {
-      crossOff(recipe, what, line);
-      redraw(n => n + 1);
-    };
+  const crossed = crossedOff(recipe),
+    cross = (what: "ingredients" | "steps", line: number) => () =>
+      setCrossed(recipe, what, line, !crossed[what].includes(line));
+  useEffect(() => noteCooking(recipe.uid, factor), [recipe.uid, factor]);
   useWakeLock(loadTheme().screen === "yes");
   const steps = recipe.steps ? recipe.steps.split("\n") : [],
     page = linkOf(recipe.source);

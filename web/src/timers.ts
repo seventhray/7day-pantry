@@ -2,7 +2,7 @@
 // this device's own and go nowhere else. What is kept is when a timer ends, so it is right after the app was closed. It
 // can ring only while the app is open: a phone stops an app that isn't on the screen.
 import { useSyncExternalStore } from "react";
-import { load, save } from "./store/base.ts";
+import { bump, load, save } from "./store/base.ts";
 
 export type Timer = {
   /** The recipe, and the time's place in it: a tap on the same time finds its timer. */ id: string;
@@ -33,6 +33,7 @@ function tell(now: Timer[]) {
 function change(now: Timer[]) {
   save(TIMERS_KEY, now);
   tell(now);
+  bump(); // for the widget on the home screen (store/widgets.ts)
 }
 /** Rings or stops ringing, and looks again when the next timer ends or has rung for long enough. */
 function look() {
