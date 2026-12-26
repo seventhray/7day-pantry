@@ -1175,8 +1175,17 @@ try {
 
   await scan();
   await until(ann, s => s.includes("SPRKL WTR LIME"));
-  await put("Name of Ktchn timer", "Egg timer");
-  await ann.evaluate(() => (document.querySelector("button[aria-label='Add a line']") as HTMLElement).click());
+  // Both at once: the first corrected name puts a note into the bar, which is taller from then on.
+  const [bar, told] = await ann.evaluate(() => {
+    const e = document.querySelector<HTMLInputElement>("[aria-label='Name of Ktchn timer']")!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(e, "Egg timer");
+    e.dispatchEvent(new Event("input", { bubbles: true }));
+    const foot = [...document.querySelectorAll<HTMLElement>(".sheet .foot")].pop()!,
+      now = [`${foot.offsetHeight}px`, foot.closest<HTMLElement>(".sheet")!.style.getPropertyValue("--foot")];
+    (document.querySelector("button[aria-label='Add a line']") as HTMLElement).click();
+    return now;
+  });
+  check("the sheet knows at once how tall its bar has become", bar === told, `${bar} ${told}`);
   await sleep(200);
   check(
     "a new line takes the cursor, clear of the bar at the bottom",

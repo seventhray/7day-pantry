@@ -5,6 +5,13 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.5.1, December 25, 2026
+
+Fixed:
+
+- A line added to a receipt right after the first corrected name could end up under the bar at the bottom.
+- Two tests no longer use the same port at the same time.
+
 ## 1.5.0, December 25, 2026
 
 New:

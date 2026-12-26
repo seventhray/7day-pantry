@@ -469,7 +469,7 @@ export function ReceiptSheet({
   });
   /** Said once, before the first of them goes out (shared-names.ts). */
   const told = !DEMO && !S.sharesNames() && corrected.length > 0 && S.shareable(corrected).length > 0;
-  useFoot(step);
+  useFoot(`${step}|${told}`);
   /** Other lines that look like the same thing and have not been settled by hand. */
   const alike = (i: number) =>
     !isMeant(drafts[i])

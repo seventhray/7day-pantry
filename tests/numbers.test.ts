@@ -1,4 +1,4 @@
-// Product numbers the server looks up itself (gateway/numbers.ts), with a stand-in for UPCitemdb (port 4288): what is
+// Product numbers the server looks up itself (gateway/numbers.ts), with a stand-in for UPCitemdb (port 4285): what is
 // asked, what is kept, and when it waits.
 import fs from "node:fs";
 import http from "node:http";
@@ -9,7 +9,7 @@ import { packOf } from "../shared/product-numbers.ts";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "numbers-"));
 process.env["LIST_ERRORS"] = path.join(dir, "errors.json");
 process.env["LIST_PRODUCTS"] = path.join(dir, "products");
-process.env["LIST_UPCITEMDB"] = "http://127.0.0.1:4288/lookup";
+process.env["LIST_UPCITEMDB"] = "http://127.0.0.1:4285/lookup";
 let passed = 0,
   failed = 0;
 const check = (name: string, ok: boolean, detail: unknown = "") => {
@@ -55,7 +55,7 @@ const stand = http
     res.writeHead(status, { "content-type": "application/json", ...headers });
     res.end(JSON.stringify(body));
   })
-  .listen(4288, "127.0.0.1");
+  .listen(4285, "127.0.0.1");
 await new Promise(r => stand.once("listening", r));
 
 const { barcodeOf, lookedPack, lookUp, NUMBERS_FILE, toLookUp } = await import("../gateway/numbers.ts");

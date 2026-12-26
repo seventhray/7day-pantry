@@ -92,7 +92,9 @@ export function useFoot(key: unknown) {
     const foot = [...document.querySelectorAll<HTMLElement>(".sheet .foot")].pop(),
       sheet = foot?.closest<HTMLElement>(".sheet");
     if (!foot || !sheet) return;
-    const watch = new ResizeObserver(() => sheet.style.setProperty("--foot", `${foot.offsetHeight}px`));
+    const tell = () => sheet.style.setProperty("--foot", `${foot.offsetHeight}px`);
+    tell(); // the watch tells only with the next picture, and a field may get the cursor before that
+    const watch = new ResizeObserver(tell);
     watch.observe(foot);
     return () => watch.disconnect();
   }, [key]);
