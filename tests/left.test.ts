@@ -123,6 +123,7 @@ await Promise.all([
       "list.names.waiting": [{ text: "OLIVES" }],
       "list.prices.waiting": [{ at: Date.now() + 9e7, line: { text: "OLIVES" } }],
       "list.reports.waiting": [{ message: "gone" }],
+      "list.reports.sent": { "0123456789abcdef0123456789abcdef": "2026-12-26" },
       "list.trip": { since: 1 },
       "list.theme": { mode: "dark" },
     };

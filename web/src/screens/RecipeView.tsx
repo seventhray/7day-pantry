@@ -293,118 +293,125 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           </button>
         )}
       </div>
-      <div className="ing-head-row">
-        <h3 aria-level={2} ref={under}>
-          Ingredients
-        </h3>
-        {lines.length > 0 && (
-          <div className="stepper scale" role="group" aria-label={base ? "Servings" : "Amount"}>
-            <span>{base ? "Servings" : "Amount"}</span>
-            <button onClick={() => setServes(Math.max(step, serves - step))} aria-label="Less">
-              <MinusIcon size={16} />
-            </button>
-            <b>{base ? serves : `×${serves}`}</b>
-            <button onClick={() => setServes(Math.min(base ? base * 10 : 10, serves + step))} aria-label="More">
-              <PlusIcon size={16} />
-            </button>
-          </div>
-        )}
-      </div>
-      {cost.total.size > 0 && (
-        <p className="muted recipe-cost">
-          {cost.all ? "About" : "At least"} <b>{sums(cost.total)}</b>
-          {base > 0 && ` · ${sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)])))} a serving`}
-        </p>
-      )}
-      {missing ? (
-        <p className="muted" role="status">
-          {d.state !== "offline"
-            ? "Loading…"
-            : "This recipe hasn't downloaded yet. Connect to the internet to load it."}
-        </p>
-      ) : (
-        lines.length === 0 && <p className="muted">None listed.</p>
-      )}
-      {!picking && (
-        <ul className="ingredients reading">
-          {lines.map((l, i) => {
-            const it = items[i],
-              price = cost.lines[i];
-            return it ? (
-              <li key={i} className={crossed.ingredients.includes(i) ? "done" : undefined}>
-                <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
-                  <span className="ing-what">
-                    <span>{scaleLine(l, factor)}</span>
-                    {it.matched && !it.same && <span className="item-tag">{it.name}</span>}
-                  </span>
-                  {price && (
-                    <span className="ing-price">
-                      {formatMoney(price.minor, price.currency, price.currency !== S.currencyAt())}
-                    </span>
-                  )}
+      <div className="recipe-parts">
+        <div>
+          <div className="ing-head-row">
+            <h3 aria-level={2} ref={under}>
+              Ingredients
+            </h3>
+            {lines.length > 0 && (
+              <div className="stepper scale" role="group" aria-label={base ? "Servings" : "Amount"}>
+                <span>{base ? "Servings" : "Amount"}</span>
+                <button onClick={() => setServes(Math.max(step, serves - step))} aria-label="Less">
+                  <MinusIcon size={16} />
                 </button>
-              </li>
-            ) : (
-              <li key={i} className="ing-head">
-                {l}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {picking && (
-        <AddIngredients
-          listUid={listUid}
-          groups={[
-            {
-              rows: lines.map((line, i) => ({
-                id: String(i),
-                line,
-                factor,
-                recipe: recipe.name,
-                recipeUid: recipe.uid,
-              })),
-            },
-          ]}
-        />
-      )}
-      {steps.length > 0 && (
-        <>
-          <h3 aria-level={2}>Directions</h3>
-          <ol className="steps-list">
-            {steps.map((s, i) =>
-              /:$/.test(s) ? (
-                <li key={i} className="ing-head">
-                  {s}
-                </li>
-              ) : (
-                <li key={i} value={++stepNo} className={crossed.steps.includes(i) ? "done" : undefined}>
-                  {/* Under the words and as large as they are: a time among them is a button of its own. */}
-                  <button
-                    className="step-done"
-                    aria-label={`Step ${stepNo} done`}
-                    aria-pressed={crossed.steps.includes(i)}
-                    onClick={cross("steps", i)}
-                  />
-                  <div className={crossed.steps.includes(i) ? "step done" : "step"}>
-                    <WithTimes text={s} recipe={recipe.uid} place={`step ${i}`} />
-                  </div>
-                </li>
-              ),
+                <b>{base ? serves : `×${serves}`}</b>
+                <button onClick={() => setServes(Math.min(base ? base * 10 : 10, serves + step))} aria-label="More">
+                  <PlusIcon size={16} />
+                </button>
+              </div>
             )}
-          </ol>
-        </>
-      )}
-      {recipe.notes && (
-        <>
-          <h3 aria-level={2}>Notes</h3>
-          {recipe.notes.split("\n").map((n, i) => (
-            <p key={i} className="recipe-note">
-              <WithTimes text={n} recipe={recipe.uid} place={`note ${i}`} />
+          </div>
+          {cost.total.size > 0 && (
+            <p className="muted recipe-cost">
+              {cost.all ? "About" : "At least"} <b>{sums(cost.total)}</b>
+              {base > 0 &&
+                ` · ${sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)])))} a serving`}
             </p>
-          ))}
-        </>
-      )}
+          )}
+          {missing ? (
+            <p className="muted" role="status">
+              {d.state !== "offline"
+                ? "Loading…"
+                : "This recipe hasn't downloaded yet. Connect to the internet to load it."}
+            </p>
+          ) : (
+            lines.length === 0 && <p className="muted">None listed.</p>
+          )}
+          {!picking && (
+            <ul className="ingredients reading">
+              {lines.map((l, i) => {
+                const it = items[i],
+                  price = cost.lines[i];
+                return it ? (
+                  <li key={i} className={crossed.ingredients.includes(i) ? "done" : undefined}>
+                    <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
+                      <span className="ing-what">
+                        <span>{scaleLine(l, factor)}</span>
+                        {it.matched && !it.same && <span className="item-tag">{it.name}</span>}
+                      </span>
+                      {price && (
+                        <span className="ing-price">
+                          {formatMoney(price.minor, price.currency, price.currency !== S.currencyAt())}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ) : (
+                  <li key={i} className="ing-head">
+                    {l}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {picking && (
+            <AddIngredients
+              listUid={listUid}
+              groups={[
+                {
+                  rows: lines.map((line, i) => ({
+                    id: String(i),
+                    line,
+                    factor,
+                    recipe: recipe.name,
+                    recipeUid: recipe.uid,
+                  })),
+                },
+              ]}
+            />
+          )}
+        </div>
+        <div>
+          {steps.length > 0 && (
+            <>
+              <h3 aria-level={2}>Directions</h3>
+              <ol className="steps-list">
+                {steps.map((s, i) =>
+                  /:$/.test(s) ? (
+                    <li key={i} className="ing-head">
+                      {s}
+                    </li>
+                  ) : (
+                    <li key={i} value={++stepNo} className={crossed.steps.includes(i) ? "done" : undefined}>
+                      {/* Under the words and as large as they are: a time among them is a button of its own. */}
+                      <button
+                        className="step-done"
+                        aria-label={`Step ${stepNo} done`}
+                        aria-pressed={crossed.steps.includes(i)}
+                        onClick={cross("steps", i)}
+                      />
+                      <div className={crossed.steps.includes(i) ? "step done" : "step"}>
+                        <WithTimes text={s} recipe={recipe.uid} place={`step ${i}`} />
+                      </div>
+                    </li>
+                  ),
+                )}
+              </ol>
+            </>
+          )}
+          {recipe.notes && (
+            <>
+              <h3 aria-level={2}>Notes</h3>
+              {recipe.notes.split("\n").map((n, i) => (
+                <p key={i} className="recipe-note">
+                  <WithTimes text={n} recipe={recipe.uid} place={`note ${i}`} />
+                </p>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
       <p className="muted small-note">Added by {recipe.addedBy || "someone"}.</p>
     </div>
   );

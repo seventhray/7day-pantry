@@ -57,6 +57,20 @@ export const USAGE_FROM = /^\d{4}-\d\d-\d\d$/.test(from) && !Number.isNaN(Date.p
   USAGE_PORT = Number(said("LIST_USAGE_PORT", "4295")),
   USAGE_DIR = said("LIST_USAGE_DIR", path.join(os.homedir(), ".local/state/shopping-list/usage"));
 
+/**
+ * What the usage page works the costs out from (scripts/usage-cost.ts). 0: not said. The two prices are where its own
+ * fields begin.
+ */
+const rate = (name: string, usual = "0") => Math.max(0, Number(said(name, usual)) || 0);
+export const RATES = {
+  idle: rate("LIST_WATTS_IDLE"),
+  busy: rate("LIST_WATTS_BUSY"),
+  ai: rate("LIST_WATTS_AI"),
+  price: rate("LIST_POWER_PRICE", "0.30"),
+  monthly: rate("LIST_MONTHLY_COSTS"),
+  currency: /^[A-Z]{3}$/.test(said("LIST_CURRENCY")) ? said("LIST_CURRENCY") : "USD",
+};
+
 /** The extras that run in containers beside this one, under these names (compose.yaml). */
 const beside = names("LIST_BESIDE");
 export const SEARXNG = said("LIST_SEARXNG", beside.includes("search") ? "http://search:8080/search" : ""),

@@ -72,6 +72,7 @@ export {
   setStoreOrder,
   setStorePrice,
   setStoreSite,
+  splitOffer,
   unlinkOption,
   type PriceSource,
 } from "./store/stores.ts";

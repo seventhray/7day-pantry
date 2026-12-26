@@ -26,13 +26,23 @@ export type Job = {
   at: number;
   asked: number;
   task: Task | null;
+  kind: Task["kind"];
+  /** When its reading began. */ began?: number;
   /** The answer, or what is read so far. */ json?: string;
   why?: "slow" | "broken" | "cancelled";
   settled: () => void;
   finished: Promise<void>;
 };
 export type Refusal = "busy" | "household" | "hourly";
-type Limits = { name: string; timeoutMs: number; maxWaiting: number; perHour: number };
+type Limits = {
+  name: string;
+  timeoutMs: number;
+  maxWaiting: number;
+  perHour: number;
+  /** One is in line. */ added?: () => void;
+  /** One was read, or wasn't: how long it waited and took. One that was cancelled is no failure. */
+  done?: (kind: Task["kind"], waited: number, took: number, ok: boolean) => void;
+};
 
 export class Queue {
   private jobs = new Map<string, Job>();
@@ -85,8 +95,20 @@ export class Queue {
     const finished = new Promise<void>(r => {
       settled = r;
     });
-    this.jobs.set(id, { lasting, phone, household, state: "waiting", at: now, asked: now, task, settled, finished });
+    this.jobs.set(id, {
+      lasting,
+      phone,
+      household,
+      state: "waiting",
+      at: now,
+      asked: now,
+      task,
+      kind: task.kind,
+      settled,
+      finished,
+    });
     this.line.push(id);
+    this.limits.added?.();
     this.next();
     return id;
   }
@@ -96,6 +118,10 @@ export class Queue {
     if (!j || j.phone !== phone) return null;
     j.asked = Date.now();
     return j;
+  }
+  /** How many wait or are being read. */
+  get length() {
+    return this.line.length + (this.running ? 1 : 0);
   }
   /** How many are read before this one. */
   ahead(id: string) {
@@ -119,6 +145,13 @@ export class Queue {
       clearTimeout(this.timer);
     }
     if (j && (j.state === "waiting" || j.state === "reading")) {
+      if (j.began)
+        this.limits.done?.(
+          j.kind,
+          j.began - j.at,
+          Date.now() - j.began,
+          end.state === "done" || end.why === "cancelled",
+        );
       Object.assign(j, end, { task: null, at: Date.now() });
       j.settled();
     }
@@ -144,6 +177,7 @@ export class Queue {
       reading = id;
     this.running = id;
     j.state = "reading";
+    j.began = Date.now();
     const child = (this.child ??= this.startReader());
     this.timer = setTimeout(() => {
       console.error(`${this.limits.name}: stopped after ${this.limits.timeoutMs / 1000} s`);

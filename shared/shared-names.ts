@@ -10,7 +10,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { abbreviates } from "./item-words.ts";
 import { codeKeys } from "./receipt-names.ts";
 import { textKey } from "./receipt-ocr.ts";
-import { plainPrinted, plainWords, readableName } from "./receipt-words.ts";
+import { STREET, plainPrinted, plainWords, readableName } from "./receipt-words.ts";
 import { chainOf } from "./known-stores.ts";
 
 /** A line of a receipt, as sent: the chain or "", the printed words, the product number or "". */
@@ -30,7 +30,18 @@ const PRIVATE =
   /\b(?:RX|PRESCRIPTION|PHARM\w*|PATIENT|COPAY|DOCTOR|DR(?! PEPPER)|CLINIC|MEMBER\w*|ACCOUNT|ACCT|CARD|CUSTOMER|PHONE|TEL|ORDER|MR(?! CLEAN)|MRS(?! (?:DASH|BUTTER))|MS)\b/i;
 // A street address, an address on the internet, and what is left of a phone number once its last digits are gone
 const PLACE =
-  /\b\d{1,6} (?:[NSEW] )?\p{L}{3,}(?: \p{L}{3,})? (?:ST(?! LOUIS)|STREET|AVE|AVENUE|RD|ROAD|BLVD|BOULEVARD|DRIVE|LANE|HWY|HIGHWAY|PKWY|PARKWAY|SUITE|STE|APT)\b|\b(?:GMAIL|YAHOO|HOTMAIL|ICLOUD|OUTLOOK|COM|WWW)\b|\b\d{3} \d{3}\b/iu;
+  /\b\d{1,6} (?:[NSEW] )?\p{L}{3,}(?: \p{L}{3,})? (?:ST(?! LOUIS)|STREET|AVE|AVENUE|RD|ROAD|BLVD|BOULEVARD|DRIVE|LANE|HWY|HIGHWAY|PKWY|PARKWAY|SUITE|STE|APT|COURT|CIRCLE|TERRACE|PLACE)\b|\bP ?O BOX \d|\b(?:GMAIL|YAHOO|HOTMAIL|ICLOUD|OUTLOOK|COM|WWW)\b|\b\d{3} \d{3}\b/iu;
+// A state and its ZIP code
+const ZIP =
+  /\b(?:A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]) \d{5}\b/;
+/** Before textKey takes the numbers of four digits and more out: a house's, a ZIP code. */
+const placed = (raw: string) => {
+  const s = raw
+    .toUpperCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+  return PLACE.test(s) || ZIP.test(s) || /^\d{4}/.test(STREET.exec(s)?.[0] ?? "");
+};
 const plain = (s: string) =>
   !/[@\\<>{}[\]|~^`"=_]|https?:|www\.|\d[\d\s.-]{5,}\d/i.test(s) && !PRIVATE.test(s) && !PLACE.test(s);
 /** Seen only in a line as it was printed: in good order, the signs that tell are gone. */
@@ -44,7 +55,7 @@ export function asPrinted(v: unknown): Printed | null {
     raw = inOrder(o["text"]),
     text = textKey(raw),
     code = inOrder(o["code"]);
-  if (RAW.test(raw)) return null;
+  if (RAW.test(raw) || placed(raw)) return null;
   if (!/^(?:\d{4,14})?$/.test(code)) return null;
   if (text.length < 3 || text.length > 60 || !/\p{L}{2}/u.test(text) || !plain(text)) return null;
   return { store: chainOf(inOrder(o["store"])), text, code };

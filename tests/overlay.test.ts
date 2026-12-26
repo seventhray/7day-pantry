@@ -729,6 +729,38 @@ check(
   ].filter(([a, b]) => !sameProduct(a!, b!));
   check("short words of its name are", !yes.length, yes.join(" | "));
 }
+// One package, or two sizes of it
+{
+  const { otherBarcode, sizesAgree } = await import("../shared/same-product.ts"),
+    { readSize } = await import("../shared/sizes.ts");
+  const size = (t: string) => {
+    const r = readSize(t);
+    return { sizeQty: r?.size.qty ?? 0, sizeUnit: r?.size.unit ?? "", pack: r?.pack ?? null };
+  };
+  const wrong = [
+    ["32 oz", "2 lb", "yes"],
+    ["1 gal", "128 fl oz", "yes"],
+    ["500 g", "17.6 oz", "yes"],
+    ["12 x 12 fl oz", "12 ct", "yes"],
+    ["12 x 12 fl oz", "144 fl oz", "yes"],
+    ["12 ct, 18 oz", "18 oz", "yes"],
+    ["12 x 12 fl oz", "12 fl oz", "maybe"],
+    ["32 oz", "64 oz", "no"],
+    ["12 ct", "24 ct", "no"],
+    ["12 x 12 fl oz", "24 x 12 fl oz", "no"],
+    ["12 x 12 fl oz", "6 ct", "no"],
+    ["32 oz", "", "unknown"],
+    ["12 ct", "50 oz", "unknown"],
+    ["1 L", "500 g", "unknown"],
+  ].filter(([a, b, is]) => [[a, b], [b, a]].some(([x, y]) => sizesAgree(size(x!), size(y!)) !== is)); // prettier-ignore
+  check("two sizes are one, two, or can't be told", !wrong.length, wrong.join(" | "));
+  check(
+    "two barcodes are two products, and a store's own number says nothing",
+    otherBarcode("088867017714", "011111111117") &&
+      !otherBarcode("088867017714", "0088867017714") &&
+      !otherBarcode("088867017714", "4512"),
+  );
+}
 // Packs: by the ounce and by the piece
 {
   const { pickOffer: best, receiptOffer: line, applyOps: go } = await import("../web/src/overlay.ts");

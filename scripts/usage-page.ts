@@ -1,10 +1,16 @@
 // The usage page as HTML (usage.ts). The charts are drawn here, with nothing from elsewhere: columns are boxes, lines an
 // SVG that stretches. Every number is also in a table.
 import { COUNTS, within } from "../shared/sync-stats.ts";
+import { months, type Month, type Rates } from "./usage-cost.ts";
 import type { Day, Early } from "./usage-count.ts";
 
 export type Sync = { day: string; metric: string; step: number; n: number };
-export type Seen = { days: Day[]; early: Early[]; sync: Sync[] };
+export type Seen = {
+  days: Day[];
+  early: Early[];
+  sync: Sync[];
+  /** Photos and names waiting or being read now. */ waiting?: number;
+};
 
 const RANGES = [7, 30, 90, 365];
 const LINES = [
@@ -30,6 +36,9 @@ nav { display: flex; gap: .25rem; }
 nav a { color: var(--ink); text-decoration: none; padding: .5rem .75rem; border-radius: .5rem; font-size: .875rem; }
 nav a:hover { background: var(--line); }
 nav a[aria-current] { background: var(--here); font-weight: 600; }
+.views { order: -1; flex-basis: 100%; }
+.months th[scope=row] { font-weight: 400; text-align: left; white-space: normal; min-width: 14rem; }
+.months tbody th[colspan] { text-align: left; padding-top: 1rem; }
 .tiles, .charts { display: grid; gap: .75rem; }
 .tiles { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
 .charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-top: .75rem; }
@@ -73,7 +82,12 @@ table { border-collapse: collapse; margin-top: .75rem; font-size: .8125rem; widt
 th, td { padding: .375rem .625rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; } th { font-weight: 600; vertical-align: bottom; }
 footer { margin-top: 1rem; display: grid; gap: .25rem; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-top: 1rem; font-size: .875rem; }
+label { display: grid; gap: .25rem; }
+input, button { font: inherit; color: inherit; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: .5rem; background: var(--card); }
+input { width: 12rem; }
+button { border-color: var(--a); background: var(--a); color: var(--card); font-weight: 600; cursor: pointer; }
 @media (forced-colors: active) { .bar, .rows span, .dot, .key i, .tip i { forced-color-adjust: none; } }
 `;
 /** The left and right arrow keys go from day to day in a chart. */
@@ -102,10 +116,15 @@ const date = (day: string, year = false) =>
     day: "numeric",
     ...(year ? { year: "numeric" } : {}),
   });
+const upTo = (n: number, digits: number) => n.toLocaleString("en-US", { maximumFractionDigits: digits });
 const size = (n: number) =>
-  n < 1e6
-    ? `${count(Math.round(n / 1000))} KB`
-    : `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} MB`;
+  n < 1e6 ? `${count(Math.round(n / 1000))} KB` : n < 1e9 ? `${upTo(n / 1e6, 1)} MB` : `${upTo(n / 1e9, 2)} GB`;
+const more = (n: number) => `${n < 0 ? "−" : "+"}${size(Math.abs(n))}`;
+const percent = (n: number) => `${upTo(n * 100, n < 0.1 ? 1 : 0)}%`;
+/** Milliseconds, as a person says them. */
+const time = (ms: number) =>
+  ms < 950 ? `${Math.round(ms / 10) * 10} ms` : ms < 60_000 ? `${upTo(ms / 1000, 1)} s` : `${upTo(ms / 60_000, 1)} min`;
+const kwh = (n: number) => `${upTo(n, n < 1 ? 2 : 1)} kWh`;
 
 /** The lines of a scale up to n: whole numbers, five at most. */
 export function ticks(n: number): number[] {
@@ -129,10 +148,11 @@ const slot = (i: number, of: number, label: string, tip: string, mark = "") =>
   `<div class="slot${i >= of / 2 ? " late" : ""}" role="img" tabindex="${i === of - 1 ? 0 : -1}" aria-label="${esc(label)}">${mark}<div class="tip">${tip}</div></div>`;
 
 type Cell = { day: string; n: number | undefined };
-function columns(title: string, note: string, cells: Cell[], one: string, more = `${one}s`) {
+/** what: the word for one of them, or how to say a number. */
+function columns(title: string, note: string, cells: Cell[], what: string | ((n: number) => string)) {
   const marks = ticks(Math.max(0, ...cells.map(c => c.n ?? 0))),
     slots = cells.map(({ day, n }, i) => {
-      const says = n === undefined ? "Not counted" : some(n, one, more);
+      const says = n === undefined ? "Not counted" : typeof what === "string" ? some(n, what) : what(n);
       return slot(
         i,
         cells.length,
@@ -237,8 +257,145 @@ function table(names: string[], days: Map<string, Day>, early: Map<string, Early
   return `<details class="card"><summary>All numbers as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="All numbers"><table><thead><tr><th>Day</th>${[...cols, ...more].map(([name]) => `<th>${name}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
 }
 
+const DONE = { receipts: "Receipt photos", pictures: "Pictures", names: "Names", reviews: "Name checks" } as const;
+type Kind = keyof typeof DONE;
+const KINDS = Object.keys(DONE) as Kind[];
+/** What the server did, how hard it worked, and what that costs. */
+function serverView(seen: Seen, names: string[], days: Map<string, Day>, rates: Rates): string {
+  const all = months(seen.days, rates),
+    now = all[0]!,
+    last = seen.days.at(-1)!,
+    money = new Intl.NumberFormat("en-US", { style: "currency", currency: rates.currency }),
+    format = (n: number) => (n > 0 && n < 0.01 ? `under ${money.format(0.01)}` : money.format(n)),
+    each = (f: (d: Day) => number | undefined): Cell[] =>
+      names.map(day => ({ day, n: days.has(day) ? f(days.get(day)!) : undefined })),
+    tile = (name: string, n: string, note: string) =>
+      `<section class="card"><h2 class="soft">${name}</h2><p class="big">${n}</p><p class="note">${note}</p></section>`,
+    total = (m: Month, k: "n" | "failed" | "waited" | "took") => KINDS.reduce((n, kind) => n + m.done[kind][k], 0),
+    // Before the gateway counted, there is nothing to say, not even none
+    did = (f: (m: Month) => string) => (m: Month) => (m.worked ? f(m) : "–"),
+    took = (m: Month, kind: Kind) => (m.done[kind].n ? time(m.done[kind].took / m.done[kind].n) : "–"),
+    maybe = <T>(v: T | null | undefined, f: (v: T) => string) => (v === null || v === undefined ? "–" : f(v)),
+    part = (d: Day, f: (c: NonNullable<Day["computer"]>) => number | undefined, over: "seconds" | "gpuSeconds") => {
+      const c = d.computer,
+        s = c?.[over],
+        n = c && f(c);
+      return s && n !== undefined ? Math.round((n / s) * 1000) / 10 : undefined;
+    },
+    mb = (n: number | undefined) => (n === undefined ? undefined : Math.round(n / 1e5) / 10),
+    says = (unit: string) => (n: number) => `${upTo(n, 1)}${unit}`;
+  const rows: (string | [string, (m: Month) => string])[] = [
+    ["Active households", m => count(m.active)],
+    "Read by the server",
+    ["Receipt photos", did(m => count(m.done.receipts.n))],
+    ["Pictures of lists and recipes, by AI", did(m => count(m.done.pictures.n))],
+    ["Requests for receipt names, by AI", did(m => count(m.done.names.n))],
+    ["Corrected names checked, by AI", did(m => count(m.done.reviews.n))],
+    ["Failed", did(m => count(total(m, "failed")))],
+    "Queue and processing time",
+    ["Average wait", m => (total(m, "n") ? time(total(m, "waited") / total(m, "n")) : "–")],
+    ["Longest queue", did(m => count(m.most))],
+    ...KINDS.map((k): [string, (m: Month) => string] => [`${DONE[k]}, average time`, m => took(m, k)]),
+    "Computer",
+    ["Processor in use", m => maybe(m.cpu, percent)],
+    ["…by 7day Pantry's own programs", m => maybe(m.own, percent)],
+    ["Graphics card in use", m => maybe(m.gpu, percent)],
+    ["Data received", did(m => size(m.received))],
+    ["Data sent", did(m => size(m.sent))],
+    "Storage",
+    ["Database", m => maybe(m.stored, s => size(s.database))],
+    ["…growth", m => maybe(m.stored, s => more(s.databaseMore))],
+    ["Backups on this computer", m => maybe(m.stored, s => size(s.backups))],
+    ["…growth", m => maybe(m.stored, s => more(s.backupsMore))],
+    "Costs, estimated",
+    ["Electricity, 7day Pantry's share", m => maybe(m.power, p => kwh(p.own))],
+    ["Electricity, whole computer", m => maybe(m.power, p => kwh(p.whole))],
+    ["Cost a month, 7day Pantry's share", m => maybe(m.cost, c => format(c.own))],
+    ["Cost a month, whole computer", m => maybe(m.cost, c => format(c.whole))],
+    ["Cost per active household, 7day Pantry's share", m => (m.cost && m.active ? format(m.cost.own / m.active) : "–")],
+    ["Cost per active household, whole computer", m => (m.cost && m.active ? format(m.cost.whole / m.active) : "–")],
+  ];
+  const named = (m: string) =>
+    new Date(`${m}-01T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", year: "numeric" });
+  const today = last.computer,
+    n = total(now, "n");
+  return `<div class="tiles">
+${tile("Queue", count(seen.waiting ?? 0), `Longest today: ${count(last.work?.most ?? 0)}`)}
+${tile("Processing time", n ? time(total(now, "took") / n) : "–", n ? `Average of ${count(n)} this month` : "Nothing read this month")}
+${tile(
+  "Processor",
+  maybe(today, c => percent(c.cpu / c.seconds)),
+  maybe(today?.own, own => `${percent(own / today!.seconds)} by 7day Pantry today`),
+)}
+${tile(
+  "Graphics card",
+  maybe(today?.gpuSeconds, s => percent(today!.gpu! / s)),
+  "Average today",
+)}
+${tile("Per active household", now.cost && now.active ? format(now.cost.own / now.active) : "–", now.cost ? "A month, estimated" : "Needs the price of electricity")}
+</div>
+<section class="card" style="margin-top:.75rem"><h2>By month</h2><div class="scroll" tabindex="0" role="region" aria-label="By month"><table class="months"><thead><tr><th></th>${all.map(m => `<th scope="col">${named(m.month)}</th>`).join("")}</tr></thead><tbody>${rows
+    .map(r =>
+      typeof r === "string"
+        ? `<tr><th colspan="${all.length + 1}" scope="rowgroup">${r}</th></tr>`
+        : `<tr><th scope="row">${r[0]}</th>${all.map(m => `<td>${r[1](m)}</td>`).join("")}</tr>`,
+    )
+    .join("")}</tbody></table></div></section>
+<div class="charts">
+${columns(
+  "Read by the server",
+  "Receipt photos, pictures, names and name checks",
+  each(d => (d.work ? KINDS.reduce((n, k) => n + (d.work!.done[k]?.n ?? 0), 0) : undefined)),
+  "request",
+)}
+${columns(
+  "Processor",
+  "Average of the whole computer, in %",
+  each(d => part(d, c => c.cpu, "seconds")),
+  says("%"),
+)}
+${
+  today?.gpuSeconds
+    ? columns(
+        "Graphics card",
+        "Average, in %",
+        each(d => part(d, c => c.gpu, "gpuSeconds")),
+        says("%"),
+      )
+    : ""
+}
+${columns(
+  "Data sent and received",
+  "In MB",
+  each(d => mb(d.work && d.work.sent + d.work.received)),
+  says(" MB"),
+)}
+${columns(
+  "Database",
+  "In MB, at the last backup of the day",
+  each(d => mb(d.stored?.database)),
+  says(" MB"),
+)}
+${columns(
+  "Backups",
+  "All copies on this computer, in MB",
+  each(d => mb(d.stored?.backups)),
+  says(" MB"),
+)}
+</div>
+<form id="costs" method="post" action="/prices">
+<label>Electricity, ${rates.currency} per kWh <input name="price" type="number" min="0" max="999999" step="0.0001" required value="${rates.price}"></label>
+<label>Other costs, ${rates.currency} per month <input name="monthly" type="number" min="0" max="999999" step="0.0001" required value="${rates.monthly}"></label>
+<button>Save</button></form>
+<p class="note" style="margin-top:.75rem">${
+    now.cost
+      ? `Costs are estimates for a whole month: ${format(rates.monthly)} of other costs, and electricity at ${format(rates.price)} per kWh. The computer is taken to use ${count(rates.idle)} W when idle and ${count(rates.busy)} W at full load, and what the graphics card says it uses. 7day Pantry's share is the other costs and the electricity its own work adds.`
+      : "Costs need the price of electricity, and the watts of this computer in the settings (.env.example)."
+  }</p>`;
+}
+
 const DAY_MS = 86_400_000;
-export function page(seen: Seen | null, from: string, asked: string): string {
+export function page(seen: Seen | null, from: string, asked: string, view = "", rates?: Rates): string {
   const wrap = (body: string) =>
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>7day Pantry usage</title><style>${STYLE}</style></head><body><main>${body}</main><script>${SCRIPT}</script></body></html>`;
   if (!seen) return wrap(`<h1>7day Pantry usage</h1><p>Counting starts on ${date(from, true)}.</p>`);
@@ -253,15 +410,26 @@ export function page(seen: Seen | null, from: string, asked: string): string {
     if (day < first) break;
     names.unshift(day);
   }
+  const server = view === "server" && !!rates,
+    link = (v: string, name: string, on: boolean) =>
+      `<a href="?${v ? `view=${v}&amp;` : ""}days=${range}"${on ? ' aria-current="page"' : ""}>${name}</a>`,
+    top = `<header><h1>7day Pantry usage</h1>${
+      rates
+        ? `<nav class="views" aria-label="Page">${link("", "People", !server)}${link("server", "Server", server)}</nav>`
+        : ""
+    }<nav aria-label="Period">${RANGES.map(
+      r =>
+        `<a href="?${server ? "view=server&amp;" : ""}days=${r}"${r === range ? ' aria-current="page"' : ""}>${r === 365 ? "1 year" : `${r} days`}</a>`,
+    ).join("")}</nav></header>`,
+    bottom = `<footer class="soft"><p>A day begins at midnight UTC. Daily counts started on ${date(seen.days[0]!.day, true)}.</p>`;
+  if (server) return wrap(top + serverView(seen, names, days, rates) + bottom + "</footer>");
   const each = (f: (d: Day) => number): Cell[] =>
       names.map(day => ({ day, n: days.has(day) ? f(days.get(day)!) : undefined })),
     tile = (name: string, n: string, more: string) =>
       `<section class="card"><h2 class="soft">${name}</h2><p class="big">${n}</p><p class="note">${more}</p></section>`,
     opened = (one: string) => `${one} with at least one member who opened the app`;
   const news = names.map(day => ({ day, n: (days.get(day) ?? early.get(day))?.newHouseholds }));
-  return wrap(`<header><h1>7day Pantry usage</h1><nav aria-label="Period">${RANGES.map(
-    r => `<a href="?days=${r}"${r === range ? ' aria-current="page"' : ""}>${r === 365 ? "1 year" : `${r} days`}</a>`,
-  ).join("")}</nav></header>
+  return wrap(`${top}
 <div class="tiles">
 ${tile("Households", count(now.households), now.leaving ? `${count(now.leaving)} set to be deleted` : "None set to be deleted")}
 ${tile("Active households", count(now.activeHouseholds[1]), "In the last 7 days")}
@@ -298,5 +466,5 @@ ${sizes(now)}
 ${synced(seen.sync, names[0]!)}
 </div>
 ${table(names, days, early)}
-<footer class="soft"><p>A day begins at midnight UTC. Daily counts started on ${date(seen.days[0]!.day, true)}.</p></footer>`);
+${bottom}</footer>`);
 }

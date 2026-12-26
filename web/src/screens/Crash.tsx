@@ -40,7 +40,7 @@ function Broke() {
       </button>
       {may === "" && (
         <>
-          <p className="muted">Send error reports? No personal information is shared.</p>
+          <p className="muted">Send error reports? They exclude your account and household IDs.</p>
           <div className="inline">
             <button className="plain" onClick={() => answer(true)}>
               Allow

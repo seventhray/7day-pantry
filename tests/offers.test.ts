@@ -1,5 +1,6 @@
 // The products of an item at a store: two that are one are merged, by hand, by a receipt and by a link.
 //   npm run test:offers      (needs npm run dev)
+import { fileURLToPath } from "node:url";
 import { begin, check, done, phone, sleep, tap, text, until } from "./household.ts";
 
 const p = await phone("Ann");
@@ -105,6 +106,93 @@ await p.keyboard.press("Enter");
 check(
   "a pasted link goes to the product of a receipt whose short words it is, with the price paid",
   await waitFor(async () => /^Berkley \S* 799 100 88867017717 receipt$/i.test(await soaps())),
+  await soaps(),
+);
+
+// Another size is another product: what was paid for one is not the price of the other
+let page: { title: string; price: number; code: string } | null = null;
+await p.setRequestInterception(true);
+p.on("request", r => {
+  if (page && r.url().includes("/api/page"))
+    void r.respond({ contentType: "application/json", body: JSON.stringify({ ...page, currency: "USD" }) });
+  else void r.continue();
+});
+const paste = async (link: string, code = "", size = 32) => {
+  await p.evaluate(
+    `(${async (code: string, size: number) => {
+      const S = await import("/src/store.ts" as string),
+        { shown } = await import("/src/store/shown.ts" as string);
+      for (const o of shown().storePrices) S.removeOffer(o, "Dish soap", "Walmart");
+      const storeUid = shown().stores[0].uid;
+      const uid = S.putOffer({
+        name: "Dish soap",
+        storeUid,
+        product: "Bjliqdish",
+        url: "",
+        cents: 499,
+        sizeQty: size,
+        sizeUnit: size ? "oz" : "",
+        source: "receipt",
+      });
+      if (code) S.setOfferCode(uid, code);
+    }})(${JSON.stringify(code)}, ${size})`,
+  );
+  await waitFor(async () => /^Bjliqdi\s+499 \d+ \d* ?receipt$/.test(await soaps()));
+  await tap(p, "Paste link");
+  await p.type("input[aria-label='Product link at Walmart']", link);
+  await p.keyboard.press("Enter");
+};
+const SOAP = "https://www.example.com/berkley-jensen-ultra-dishwashing-liquid-dish-soap";
+await paste(`${SOAP}-100-oz/soap`);
+check(
+  "a link to 100 oz isn't the 32 oz of the receipt: it is a product of its own, with no price yet",
+  await waitFor(async () => /^Berkley \S* -1 100\s+; Bjliqdi\s+499 32\s+receipt$/i.test(await soaps())),
+  await soaps(),
+);
+page = { title: "Berkley Jensen Ultra Dishwashing Liquid Dish Soap, 100 oz.", price: 899, code: "" };
+await paste(`${SOAP}/soap`);
+check(
+  "…nor when only the store's page tells the size: the receipt's is as it was, and the link has the page's price",
+  await waitFor(async () => /^Berkley \S* 899 100\s+page; Bjliqdi\s+499 32\s+receipt$/i.test(await soaps())),
+  await soaps(),
+);
+page = { title: "Berkley Jensen Ultra Dishwashing Liquid Dish Soap", price: 899, code: "011111111117" };
+await paste(`${SOAP}/soap`, "088867017714", 0);
+check(
+  "…nor when the page has another barcode",
+  await waitFor(async () =>
+    /^Berkley \S* 899 0 011111111117 page; Bjliqdi\s+499 0 088867017714 receipt$/i.test(await soaps()),
+  ),
+  await soaps(),
+);
+page = { title: "Berkley Jensen Ultra Dishwashing Liquid Dish Soap, 32 oz.", price: 599, code: "" };
+await paste(`${SOAP}/soap`);
+check(
+  "the same size is one product, and what was paid stands",
+  await waitFor(async () => /^Berkley \S* 499 32\s+receipt$/i.test(await soaps())),
+  await soaps(),
+);
+page = { title: "", price: 899, code: "" };
+await paste(`${SOAP}-100-oz/soap`);
+await waitFor(async () => /899 100/.test(await soaps()));
+const both = await soaps();
+await p.click("button[aria-label='Merge products at Walmart']");
+await until(p, s => s.includes("Which one is right?"));
+await p.screenshot({ path: fileURLToPath(new URL("./screens/73-which-size.png", import.meta.url)) as `${string}.png` });
+check("two sizes aren't merged before one is picked", (await soaps()) === both, await soaps());
+await tap(p, "32 oz, $4.99");
+check(
+  "the size that is picked keeps its price",
+  await waitFor(async () => /^Berkley \S* 499 32\s+receipt$/i.test(await soaps())),
+  await soaps(),
+);
+await tap(p, "Undo");
+check("…and Undo makes them two again", await waitFor(async () => (await soaps()) === both), await soaps());
+await p.click("button[aria-label='Merge products at Walmart']");
+await tap(p, "100 oz, $8.99");
+check(
+  "…or the other, with the other price",
+  await waitFor(async () => /^Berkley \S* 899 100\s+page$/i.test(await soaps())),
   await soaps(),
 );
 await done();

@@ -3,6 +3,7 @@ import type { Pack } from "../../../shared/sizes.ts";
 import { NOT_SOLD, type StorePrice } from "../overlay.ts";
 import { kindOfSite, siteOf } from "../../../shared/stores.ts";
 import { DB, bump, newId } from "./base.ts";
+import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
 
@@ -76,13 +77,31 @@ export const removeOffer = (o: StorePrice, name: string, storeName: string) => {
   offerUndo(`Removed ${o.product || "the price"} at ${storeName}`, () => putBack(o, name));
 };
 /**
- * Two offers that are one product become one, with Undo: the one with a link stays, with the newer price, and what it
- * lacks comes from the other.
+ * A link took over what a receipt had, and its page then told another size or barcode: the receipt's product is as it was,
+ * and the link's is one of its own. cents: the price it got with the link. Not when someone has changed it since.
  */
-export const mergeOffers = (a: StorePrice, b: StorePrice, name: string) => {
+export const splitOffer = (
+  was: StorePrice,
+  cents: number,
+  name: string,
+  own: Parameters<typeof putOffer>[0] & { code: string },
+) => {
+  const now = shown().storePrices.find(o => o.uid === was.uid);
+  if (!now || now.price !== cents || now.url !== own.url) return;
+  putBack(was, name);
+  const uid = putOffer({ ...own, uid: undefined });
+  if (own.code) setOfferCode(uid, own.code);
+};
+/**
+ * Two offers that are one product become one, with Undo: the one with a link stays, with the newer price, and what it
+ * lacks comes from the other. right: the one whose size is right, where they differ. Its price goes with its size.
+ */
+export const mergeOffers = (a: StorePrice, b: StorePrice, name: string, right?: StorePrice) => {
   const [keep, other] = a.url || (!b.url && a.product.length >= b.product.length) ? [a, b] : [b, a],
-    priced = [keep, other].filter(o => o.price >= 0).sort((x, y) => y.at - x.at)[0] ?? keep,
-    sized = keep.sizeQty > 0 ? keep : other;
+    newest = [keep, other].filter(o => o.price >= 0).sort((x, y) => y.at - x.at)[0] ?? keep,
+    priced = right && right.price >= 0 ? right : newest,
+    sized = right ?? (keep.sizeQty > 0 ? keep : other),
+    code = right?.code || keep.code || other.code;
   putOffer({
     uid: keep.uid,
     name,
@@ -95,7 +114,7 @@ export const mergeOffers = (a: StorePrice, b: StorePrice, name: string) => {
     source: (priced.source ?? "") as PriceSource,
     pack: sized.pack ?? null,
   });
-  if (!keep.code && other.code) setOfferCode(keep.uid, other.code);
+  if (code && code !== keep.code) setOfferCode(keep.uid, code);
   queue("removeOffer", { offerUid: other.uid });
   offerUndo("Products merged", () => {
     putBack(keep, name);

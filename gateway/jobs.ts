@@ -10,6 +10,7 @@ import { Queue, type Refusal } from "./queue.ts";
 import type { Task } from "./reader.ts";
 import type { HouseholdNames } from "./receipts.ts";
 import { PICTURES } from "./settings.ts";
+import { meter } from "./work.ts";
 
 // What people send to be read: receipt photos and screenshots, and files, pasted text and recipe links. The reading
 // happens in other processes (queue.ts, reader.ts), one line for pictures and one for the rest, so a receipt never
@@ -18,7 +19,14 @@ import { PICTURES } from "./settings.ts";
 // quick and answered at once. Everything stays in memory, is dropped once read, and answers are kept ten minutes, for
 // the phone that sent them only. A receipt is read even if its phone has gone away, and its answer kept a day or until
 // the phone has it; the photo never is.
-const pictures = new Queue({ name: "pictures", timeoutMs: 345_000, maxWaiting: 12, perHour: PICTURES });
+const pictures: Queue = new Queue({
+  name: "pictures",
+  timeoutMs: 345_000,
+  maxWaiting: 12,
+  perHour: PICTURES,
+  added: meter.line("pictures", () => pictures.length),
+  done: (kind, waited, took, ok) => meter.did(kind === "picture" ? "pictures" : "receipts", waited, took, ok),
+});
 
 const files = new Queue({ name: "files", timeoutMs: 60_000, maxWaiting: 12, perHour: 90 });
 

@@ -31,7 +31,7 @@
   right: 0;
   bottom: var(--bar, 64px);
   z-index: 6;
-  max-width: calc(var(--u) * 640);
+  max-width: var(--page);
   margin: 0 auto;
   box-sizing: border-box;
   padding: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 10);

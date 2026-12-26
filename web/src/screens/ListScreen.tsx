@@ -17,6 +17,7 @@ import type { Item } from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
 import { AndroidTest } from "./AndroidTest.tsx";
+import { Columns } from "./Columns.tsx";
 import { PhoneSheet } from "./Appearance.tsx";
 import { type SheetName, BottomBar } from "./BottomBar.tsx";
 import { EditSheet } from "./EditItem.tsx";
@@ -505,7 +506,7 @@ export function ListScreen() {
             hint.seen("swipe") &&
             (hint.seen("recovery") || !d.iOwn || !!d.account?.recoveryAt) && (
               <div className="hint" role="note">
-                <span>Send error reports? No personal information is shared.</span>
+                <span>Send error reports? They exclude your account and household IDs.</span>
                 <button
                   className="plain small"
                   onClick={() => {
@@ -628,109 +629,111 @@ export function ListScreen() {
               {!store && items.length === 0 && <p className="muted">Type an item in the box above.</p>}
             </div>
           )}
-          {shownGroups
-            .filter(g => g.items.length)
-            .map(g => (
-              <section key={g.id} className="group" data-part={g.id}>
-                <h3 aria-level={2}>{g.name}</h3>
+          <Columns view={`${tab}|${current?.uid}|${store?.uid}`}>
+            {shownGroups
+              .filter(g => g.items.length)
+              .map(g => (
+                <section key={g.id} className="group" data-part={g.id} data-count={g.items.length}>
+                  <h3 aria-level={2}>{g.name}</h3>
+                  <ul className="items">
+                    {g.items.map(x => (
+                      <Row
+                        key={x.uid}
+                        item={x}
+                        store={store}
+                        {...storeInfo(x)}
+                        plan={!canBuy}
+                        onChecked={uid => {
+                          S.startTrip(!!trip);
+                          lingerAdd(uid);
+                        }}
+                        fresh={fresh(x)}
+                        selecting={selecting}
+                        selected={!!sel?.has(x.uid)}
+                        onSelect={() => pick(x.uid)}
+                        onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
+                        lastPrice={away(x) ? -1 : lastPrice(x.key)}
+                        total={comesTo(x)}
+                        onEdit={() => setSheet({ item: x })}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            {hidden > 0 && current && (
+              <button
+                className="plain small hidden-note"
+                aria-label={`${hidden} not shown. Show all stores`}
+                onClick={() => S.pickStore(current.uid, "")}
+              >
+                {hidden} not shown
+              </button>
+            )}
+            {cart.length > 0 && (
+              <section className="bought cart" data-part="cart" data-rows="compact" data-count={cart.length}>
+                <h2>In the cart ({cart.length})</h2>
                 <ul className="items">
-                  {g.items.map(x => (
+                  {cart.map(x => (
                     <Row
                       key={x.uid}
                       item={x}
                       store={store}
                       {...storeInfo(x)}
-                      plan={!canBuy}
-                      onChecked={uid => {
-                        S.startTrip(!!trip);
-                        lingerAdd(uid);
-                      }}
-                      fresh={fresh(x)}
+                      lastPrice={-1}
+                      total={comesTo(x)}
+                      boughtAt={stores.find(s => s.uid === x.boughtAt)}
+                      onEdit={() => setSheet({ item: x })}
                       selecting={selecting}
                       selected={!!sel?.has(x.uid)}
                       onSelect={() => pick(x.uid)}
                       onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
-                      lastPrice={away(x) ? -1 : lastPrice(x.key)}
-                      total={comesTo(x)}
-                      onEdit={() => setSheet({ item: x })}
                     />
                   ))}
                 </ul>
               </section>
-            ))}
-          {hidden > 0 && current && (
-            <button
-              className="plain small hidden-note"
-              aria-label={`${hidden} not shown. Show all stores`}
-              onClick={() => S.pickStore(current.uid, "")}
-            >
-              {hidden} not shown
-            </button>
-          )}
-          {cart.length > 0 && (
-            <section className="bought cart" data-part="cart" data-rows="compact">
-              <h2>In the cart ({cart.length})</h2>
-              <ul className="items">
-                {cart.map(x => (
-                  <Row
-                    key={x.uid}
-                    item={x}
-                    store={store}
-                    {...storeInfo(x)}
-                    lastPrice={-1}
-                    total={comesTo(x)}
-                    boughtAt={stores.find(s => s.uid === x.boughtAt)}
-                    onEdit={() => setSheet({ item: x })}
-                    selecting={selecting}
-                    selected={!!sel?.has(x.uid)}
-                    onSelect={() => pick(x.uid)}
-                    onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
-                  />
-                ))}
-              </ul>
-            </section>
-          )}
-          {bought.length > 0 && planning && (
-            <section className="bought" data-part="bought">
-              <h2>
-                Recently bought{" "}
-                <span>
-                  {S.readsReceipts() && (
-                    <button
-                      className="plain small with-icon"
-                      onClick={() => {
-                        setScanId("");
-                        setSheet("receipt");
-                      }}
-                    >
-                      <CameraIcon size={16} /> Scan receipt
+            )}
+            {bought.length > 0 && planning && (
+              <section className="bought" data-part="bought" data-count={bought.length}>
+                <h2>
+                  Recently bought{" "}
+                  <span>
+                    {S.readsReceipts() && (
+                      <button
+                        className="plain small with-icon"
+                        onClick={() => {
+                          setScanId("");
+                          setSheet("receipt");
+                        }}
+                      >
+                        <CameraIcon size={16} /> Scan receipt
+                      </button>
+                    )}
+                    <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
+                      Clear
                     </button>
-                  )}
-                  <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
-                    Clear
-                  </button>
-                </span>
-              </h2>
-              <ul className="items">
-                {bought.map(x => (
-                  <Row
-                    key={x.uid}
-                    item={x}
-                    store={store}
-                    {...storeInfo(x)}
-                    lastPrice={-1}
-                    total={comesTo(x)}
-                    boughtAt={stores.find(s => s.uid === x.boughtAt)}
-                    onEdit={() => setSheet({ item: x })}
-                    selecting={selecting}
-                    selected={!!sel?.has(x.uid)}
-                    onSelect={() => pick(x.uid)}
-                    onLongPress={() => setSel(new Set([x.uid]))}
-                  />
-                ))}
-              </ul>
-            </section>
-          )}
+                  </span>
+                </h2>
+                <ul className="items">
+                  {bought.map(x => (
+                    <Row
+                      key={x.uid}
+                      item={x}
+                      store={store}
+                      {...storeInfo(x)}
+                      lastPrice={-1}
+                      total={comesTo(x)}
+                      boughtAt={stores.find(s => s.uid === x.boughtAt)}
+                      onEdit={() => setSheet({ item: x })}
+                      selecting={selecting}
+                      selected={!!sel?.has(x.uid)}
+                      onSelect={() => pick(x.uid)}
+                      onLongPress={() => setSel(new Set([x.uid]))}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
+          </Columns>
           {selecting && <div className="select-space" aria-hidden />}
           {bought.length === 0 && planning && current && S.readsReceipts() && (
             <button

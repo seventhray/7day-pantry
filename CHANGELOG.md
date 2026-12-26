@@ -5,6 +5,36 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.13.0, December 26, 2026
+
+New:
+
+- On a computer, a tablet or a phone on its side, the app is up to 1,200 pixels wide instead of 640. Plan and Shop have two columns, Meals has
+  up to four days in a row, Recipes has up to three recipes in a row, and a recipe has its directions beside the ingredients.
+- The first page has "Try the demo" as an outlined button, so New household stands out. The invitation to test the Android app is below it.
+- Clearer words about error reports and about adding the app to an iPhone's Home Screen.
+
+New, for people who run a server:
+
+- The usage page has a second part, Server. By month it shows active households, what the server read (receipt photos, pictures and receipt
+  names), the queue and processing times, how busy the processor and graphics card are, the data sent and received, the size of the database
+  and its backups, and an estimate of the electricity and of the cost per active household.
+- For the costs, set the watts of your computer (`.env.example`). The price of electricity and other monthly costs are changed on the page.
+- The privacy policy says that the server counts its own work. These totals have no names or ID numbers either.
+
+## 1.12.1, December 26, 2026
+
+Fixed:
+
+- A link you pasted could change the size of a product from a receipt, and leave the price paid for the other size. A product of another size or
+  with another barcode is now added separately.
+- Merging two products of different sizes could put the price of one with the size of the other. The app now asks which one is right.
+- Words on a receipt line that could be a street, such as "123 Park Ct", went to other households with the product's name. They now wait until
+  three devices have sent the same line. A line with a longer house number, a ZIP code or a PO box isn't sent at all.
+- The app kept the text of the error reports it had sent that day, on the device, to send each only once. It now keeps a code instead, and
+  signing out clears it.
+- The number of changes a day on the usage page was too low in busy households.
+
 ## 1.12.0, December 26, 2026
 
 - The first page has "New household" as its main button, right under your name. The box for a code comes after it, and Join appears once you type one.

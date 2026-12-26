@@ -2,10 +2,10 @@
 // so a change shows at once. Pure, for the unit test.
 import { kindOfSite, siteOf } from "../../shared/stores.ts";
 import { keyOf } from "./parse.ts";
-import { isWeight, unitPrice, printedOf, type Pack } from "../../shared/sizes.ts";
+import { isWeight, unitPrice, type Pack } from "../../shared/sizes.ts";
 import { addLine, addQty, lastMeasured, lineTotal, priceFits, sizeOf } from "../../shared/totals.ts";
 import { guessSection } from "../../shared/sections.ts";
-import { sameCode, sameProduct } from "../../shared/same-product.ts";
+import { sameCode, sameProduct, sizesAgree } from "../../shared/same-product.ts";
 
 export type Item = {
   uid: string;
@@ -827,11 +827,7 @@ export function estimate(x: Item, offer?: StorePrice, paid?: Paid): number | nul
  */
 /** Whether a size printed on a receipt can be this offer's: the whole package's, each one's, or how many. */
 export const sameSize = (o: StorePrice, size: { qty: number; unit: string }) =>
-  (o.sizeQty === size.qty && o.sizeUnit === size.unit) ||
-  (!!o.pack &&
-    ((size.unit === o.sizeUnit &&
-      Math.abs(printedOf({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack).qty - size.qty) < 0.01) ||
-      (size.qty === o.pack.count && ["ct", "pack", "each"].includes(size.unit))));
+  ["yes", "maybe"].includes(sizesAgree(o, { sizeQty: size.qty, sizeUnit: size.unit }));
 
 /** Whether these printed words are the offer's product. */
 export const isProduct = (o: StorePrice, text: string) =>

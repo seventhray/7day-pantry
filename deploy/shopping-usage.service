@@ -13,11 +13,11 @@ ExecStart=/bin/bash -c '"$$0" "$$@"; exit $$?' /usr/bin/node scripts/usage.ts --
 Restart=always
 RestartSec=15
 
-# Shut in like the gateway (shopping-gateway.service). It reads this project and the database owner's sign-in, and
-# writes its totals.
+# Shut in like the gateway (shopping-gateway.service). It reads this project, the database owner's sign-in and what the
+# gateway counted, and writes its totals. The graphics card, where there is one, is let in to say how hard it works.
 ProtectHome=tmpfs
-BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml
-BindPaths=%h/.local/state/shopping-list/usage
+BindReadOnlyPaths=%h/Projects/shopping-list %h/.local/share/spacetimedb/config/cli.toml %h/.local/state/shopping-list/reports
+BindPaths=%h/.local/state/shopping-list/usage -/dev/nvidia0 -/dev/nvidiactl
 InaccessiblePaths=-%h/Projects/shopping-list/.git
 ProtectSystem=strict
 TemporaryFileSystem=/mnt:ro /media:ro /srv:ro

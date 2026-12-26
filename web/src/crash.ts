@@ -1,6 +1,8 @@
 // Noticing when the app breaks: code that fails, a screen that can't be drawn, the app gone while it was on the screen.
 // A report goes to the app's own server and only with permission, asked once and kept in Settings; until the answer it
 // waits on the phone. It says what broke and where in the code, never anyone's words (shared/errors.ts takes them out).
+import { sha256 } from "@noble/hashes/sha2.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { asReport, sameFault, type ErrorReport } from "../../shared/errors.ts";
 
 const MAY = "list.reports",
@@ -104,7 +106,8 @@ export function report(kind: ErrorReport["kind"], e: unknown) {
     });
     if (!r) return;
     // One a day for one fault: a loop must not flood anyone.
-    const fault = `${r.version} ${sameFault(r)}`,
+    // Kept as a hash: a message can have words from the page in it.
+    const fault = hashed(`${r.version} ${sameFault(r)}`),
       today = new Date().toISOString().slice(0, 10),
       sent = read<Record<string, string>>(SENT, {});
     if (sent[fault] === today) return;
@@ -118,6 +121,7 @@ export function report(kind: ErrorReport["kind"], e: unknown) {
     /* the reporter never breaks the app */
   }
 }
+const hashed = (s: string) => bytesToHex(sha256(new TextEncoder().encode(s))).slice(0, 32);
 let sending = false;
 async function send() {
   if (sending || mayReport() !== "yes") return;
@@ -143,6 +147,8 @@ async function send() {
 /** From the first line of the app on (main.tsx). seen: the page has a window. */
 export function watchErrors(seen = true) {
   write(ALIVE, null); // it was in localStorage up to version 1.1.0
+  // Up to version 1.12.0 it had the messages themselves
+  if (Object.keys(read<Record<string, string>>(SENT, {})).some(k => !/^[0-9a-f]{32}$/.test(k))) write(SENT, null);
   const ours = (s: unknown) => String(s ?? "").includes(location.origin);
   addEventListener("error", e => {
     if (e.error ? ours((e.error as Error).stack) || ours(e.filename) : ours(e.filename))

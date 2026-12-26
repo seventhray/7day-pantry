@@ -98,6 +98,10 @@ textarea {
   flex-direction: column;
   gap: calc(var(--u) * 10);
 } /* a column: in a grid, Save could not stay at the bottom */
+.recipe-edit .recipe-parts {
+  display: grid;
+  gap: calc(var(--u) * 10);
+}
 .back {
   justify-self: start;
   align-self: flex-start;

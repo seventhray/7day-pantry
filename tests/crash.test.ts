@@ -278,6 +278,12 @@ try {
     f.some(x => x.kind === "error" && x.message === "Uncaught TypeError: … is odd"),
     JSON.stringify(f.map(x => x.message)),
   );
+  const today = await p.evaluate(() => localStorage.getItem("list.reports.sent") ?? "");
+  check(
+    "what was reported today is kept as a code, without the message",
+    Object.keys(JSON.parse(today || "{}")).length === 2 && !/iterable|odd|error/i.test(today),
+    today,
+  );
   await p.evaluate(() => {
     for (const m of ["TypeError: Failed to fetch", "ResizeObserver loop limit exceeded"])
       dispatchEvent(new ErrorEvent("error", { message: m, filename: `${location.origin}/assets/index.js` }));
@@ -289,10 +295,15 @@ try {
     readFaults(file).length === 2,
     JSON.stringify(readFaults(file).map(x => x.message)),
   );
+  await p.evaluate(() => localStorage.setItem("list.reports.sent", '{"abc error|Oat milk is odd|":"2026-12-26"}'));
   await p.reload();
   await until(s => s.includes("Oat milk"));
   await sleep(500);
   check("an ordinary reload is no crash", readFaults(file).length === 2);
+  check(
+    "…and clears the messages an older version kept",
+    (await p.evaluate(() => localStorage.getItem("list.reports.sent"))) === null,
+  );
   const second = await p.browserContext().newPage();
   await second.goto(APP);
   await second.waitForFunction(() => document.body.innerText.includes("Oat milk"));

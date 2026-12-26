@@ -98,6 +98,11 @@ h3 {
 .primary:disabled {
   opacity: 0.4;
 }
+.primary.outline {
+  background: none;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
 .plain {
   color: var(--accent);
   padding: calc(var(--u) * 12);
@@ -159,7 +164,7 @@ h2 > .wordmark {
 }
 
 .list {
-  max-width: calc(var(--u) * 640);
+  max-width: var(--page);
   margin: 0 auto;
   padding: calc(var(--u) * 8) 12px 0;
 }

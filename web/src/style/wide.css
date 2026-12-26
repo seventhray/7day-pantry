@@ -1,0 +1,65 @@
+/* A wide screen (theme.ts, data-wide): a computer, a tablet, many phones on their side. What is one column elsewhere stands
+  side by side. Dialogs stay as they are, also with a recipe in them. */
+[data-wide] {
+  --page: calc(var(--u) * 1200);
+}
+[data-wide] .columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0 calc(var(--u) * 24);
+  align-items: start;
+}
+/* The shopping bar has room for its button on one line. */
+[data-wide][data-add-in-bar] .tripbar .primary.small {
+  width: auto;
+  white-space: nowrap;
+}
+/* The week: as many days beside each other as have room for a meal's name. */
+[data-wide] .days {
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 250), 1fr));
+}
+[data-wide] .week-shop {
+  width: auto;
+  min-width: calc(var(--u) * 320);
+}
+[data-wide] .page > .to-calendar {
+  margin-left: 0;
+}
+[data-wide] .recipes {
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 340), 1fr));
+  gap: calc(var(--u) * 10);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+[data-wide] .recipes li {
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+[data-wide] .recipes li.muted {
+  grid-column: 1 / -1;
+}
+[data-wide] .recipe-row {
+  height: 100%;
+  align-content: start;
+}
+/* A recipe: what goes in on the left, what to do on the right. */
+[data-wide] .page > .recipe .recipe-parts,
+[data-wide] .recipe-edit .recipe-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0 calc(var(--u) * 40);
+  align-items: start;
+}
+[data-wide] .page > .recipe .recipe-do .chip {
+  flex: 0 1 calc(var(--u) * 240);
+}
+[data-wide] .recipe-edit .recipe-parts textarea {
+  min-height: calc(var(--u) * 320);
+}
+[data-wide] .export {
+  max-width: calc(var(--u) * 640);
+}

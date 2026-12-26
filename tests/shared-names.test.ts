@@ -118,16 +118,33 @@ const refused = [
   "MILK 123 MAIN ST",
   "MILK 9 N ELM GROVE ROAD",
   "MILK APT 4 12 LONG LANE",
+  "MILK 123 PARK COURT",
+  "MILK PO BOX 123",
+  "MILK 1234 MAIN ST",
+  "MILK 1234 PARK CT",
+  "MILK CORN OH 45501",
 ].filter(t => someone(t).kept);
 check("an address, a phone number or an email address on a line keeps all of it here", !refused.length, refused);
 check(
   "a price beside an @, and St. Louis ribs, are no address",
-  someone("MILK 2@3.99").kept === 1 && someone("2 LB ST LOUIS RIBS").kept === 1,
+  ["MILK 2@3.99", "2 LB ST LOUIS RIBS", "512345 DIET DR PEPPER", "78742 MILKY WAY"].every(t => someone(t).kept === 1),
 );
 check(
   "a person's name beside the product isn't handed out from one device or two",
   ["MILK JANE EXAMPLE", "MILK JAMES SMITH", "MILK LEE"].every(t => !someone(t, "", 2).out.length),
 );
+const streets = [
+  "MILK 123 FOREST CT",
+  "MILK 123 PARK CT",
+  "MILK 123 PARK PL",
+  "MILK 123 PARK CIR",
+  "MILK 7 N APPLE HILL WAY",
+].filter(t => someone(t, "", 2).out.length);
+check("nor is what can be a street whose words are grocery words too", !streets.length, streets);
+const counts = ["PAPER TOWEL 12 CT", "EGGS LARGE 18 CT", "EGGS 18CT LARGE", "2 LB PASTA SQ"].filter(
+  t => !someone(t).out[0]?.[1],
+);
+check("…while a count still goes out from the first one", !counts.length, counts);
 check(
   "…with a product number the line goes out by that, without the words",
   JSON.stringify(someone("MILK JANE EXAMPLE", "078742351865").out) === '[["Walmart","","078742351865","Milk",1]]',

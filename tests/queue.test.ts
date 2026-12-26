@@ -47,7 +47,16 @@ type Task = import("../gateway/reader.ts").Task;
 
 const picture = (): Task => ({ kind: "picture", image: new Uint8Array([0xff, 0xd8, 1]) });
 const file = (text: string, name = "a.txt"): Task => ({ kind: "file", body: Buffer.from(text), name });
-const q = new Queue({ name: "test pictures", timeoutMs: 3000, maxWaiting: 4, perHour: 7 });
+const counted: string[] = [];
+let added = 0;
+const q = new Queue({
+  name: "test pictures",
+  timeoutMs: 3000,
+  maxWaiting: 4,
+  perHour: 7,
+  added: () => added++,
+  done: (kind, waited, took, ok) => counted.push(`${kind} ${ok} ${waited >= 0 && took >= 0}`),
+});
 const put = (phone: string, hh: string, t: Task) => {
   const no = q.enter(hh);
   return no ?? q.add(phone, hh, t);
@@ -99,6 +108,12 @@ const e = put("eve", "5", picture());
 check("…and the line goes on after it", await until(() => open.length === 1));
 answer();
 check("…with an answer", await until(() => state(e, "eve") === "done"));
+
+check(
+  "what was read is counted, a job that was cancelled as no failure",
+  added >= 4 && counted.length >= 2 && counted.every(c => /^picture (?:true|false) true$/.test(c)) && counted.at(-1) === "picture true true", // prettier-ignore
+  `${added} ${counted.join()}`,
+);
 
 // A receipt is read and kept with nobody asking; a picture whose phone went away is not
 open.length = 0;

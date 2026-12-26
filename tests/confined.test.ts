@@ -102,6 +102,7 @@ const env = {
   LIST_DB: "shopping-dev",
   LIST_STDB: "http://127.0.0.1:3011",
   LIST_ERRORS: path.join(reports, "errors.json"),
+  LIST_USAGE_FROM: "2026-12-01",
   LIST_OWNER_TOKEN_FILE: token,
 };
 process.on("exit", () => {
@@ -243,6 +244,23 @@ check(
   check("the usage page counts the households", /^200 .*Households<\/h2><p class="big">[1-9]/s.test(said), said);
   const file = path.join(usage, "days.json");
   check("…saves the day's totals for its owner alone", (fs.statSync(file).mode & 0o77) === 0 && JSON.parse(fs.readFileSync(file, "utf8")).length === 1); // prettier-ignore
+  // The gateway's count, and the computer's own: the second look at that comes after 4 seconds
+  let kept: any;
+  for (let i = 0; i < 40 && !(kept?.computer && kept.work); i++) {
+    await sleep(250);
+    await ask(`127.0.0.1:${port}`);
+    kept = JSON.parse(fs.readFileSync(file, "utf8"))[0];
+  }
+  check("…has what the gateway did, and how hard the computer works", kept?.work?.sent > 0 && kept.computer?.cpu > 0 && kept.computer.own >= 0, JSON.stringify(kept)); // prettier-ignore
+  const card = spawnSync("nvidia-smi", ["-L"]).status === 0;
+  check("…and the graphics card, where there is one", !card || kept?.computer?.gpuSeconds > 0, JSON.stringify(kept));
+  // The price of electricity, typed on the page
+  const price = async (origin: string) =>
+      (await fetch(`http://127.0.0.1:${port}/prices`, { method: "POST", redirect: "manual", headers: { origin }, body: new URLSearchParams({ price: "0.41", monthly: "3" }) })).status, // prettier-ignore
+    costs = () => fetch(`http://127.0.0.1:${port}/?view=server`).then(r => r.text());
+  check("the page starts with a usual price", (await costs()).includes('value="0.3"'));
+  check("…another site can't change it", (await price("https://example.com")) === 403 && (await costs()).includes('value="0.3"')); // prettier-ignore
+  check("…the page can", (await price(`http://127.0.0.1:${port}`)) === 303 && /value="0.41"[^]*value="3"/.test(await costs())); // prettier-ignore
   check("…and doesn't answer to another site's name", (await ask("example.com")).startsWith("403"));
   spawnSync("systemctl", ["--user", "stop", USAGE], { stdio: "ignore" });
 }

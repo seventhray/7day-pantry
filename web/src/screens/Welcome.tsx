@@ -127,7 +127,6 @@ export function Welcome({
           "Grocery List and Meal Planner"
         )}
       </p>
-      {visitor && offersBeta && <AndroidTest />}
       {!own && (
         <label>
           Your first name
@@ -194,10 +193,11 @@ export function Welcome({
         </p>
       )}
       {visitor && (
-        <a className="primary" href="/demo">
+        <a className="primary outline" href="/demo">
           Try the demo
         </a>
       )}
+      {visitor && offersBeta && <AndroidTest />}
       {visitor && <Features />}
       <p className="muted small-note about-links">
         <a href="/privacy">Privacy policy</a>
@@ -221,9 +221,7 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
   return (
     <main className="welcome">
       <h1>First, add 7day Pantry to your Home Screen</h1>
-      <p className="muted">
-        On iOS, stop now and add this web app to your device home screen before creating or joining a household.
-      </p>
+      <p className="muted">Add 7day Pantry to your Home Screen before creating or joining a household.</p>
       <ol className="steps">
         {code && (
           <li>
@@ -261,10 +259,10 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
         </button>
       )}
       <button className="plain" onClick={onSkip}>
-        Use Safari
+        Continue in Safari
       </button>
       {!code && (
-        <a className="primary" href="/demo">
+        <a className="primary outline" href="/demo">
           Try the demo
         </a>
       )}

@@ -540,6 +540,9 @@ export const plainWords = (name: string) =>
 // On the lists above because of a product (Granny Smith, Jimmy Dean), and people's names beside anything else
 const PEOPLE =
   /\b(?:ANGEL|BEN|BURT|CAMPBELLS?|CANDY|CHERIE?|CLEMENT|COLE(?! ?SLAW)|DAWN|DEAN|DON|JACK(?! (?:CHEESE|CHS|CHZ))|JAMES|JEAN|JIMMY|JO|JOE|LAND|LEE|MARIE|OSCAR|PETER|REED|ROSA|SARA|SCOTT|(?<!GRANNY )SMITH|TOM)\b/;
+// A number, a word or more, and a short form of a street or of a grocery word: 123 PARK CT, and 24 BIG ROLLS CT
+export const STREET =
+  /\b\d{1,6}[A-Z]? (?:[NSEW] )?(?:(?!(?:CT|PK|PACK|LBS?|OZ|COUNT)\b)[A-Z]{3,} ){1,3}(?:CT|CRT|PL|CIR|TER|TERR|(?<!MILKY )WAY|TRL|SQ|LOOP|PLZ|PLAZA|TPKE|PIKE|XING|LN|ALY|ALLEY)\b/;
 /**
  * Whether the printed words of a line are a product's alone, so that nobody can be told by what stands beside it: each is
  * a grocery word, a usual short form of one, short for a word of the line's name, a size, or letters without a vowel. A
@@ -554,6 +557,7 @@ export function plainPrinted(text: string, name: string): boolean {
       .flatMap(w => [w, w.replace(/(?<=..)E?S$/, ""), w.replace(/(?<=..)S$/, "")]);
   return (
     !PEOPLE.test(up) &&
+    !STREET.test(up) &&
     up
       .split(/[^\p{L}\p{N}%]+/u)
       .every(

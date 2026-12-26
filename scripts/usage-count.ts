@@ -1,5 +1,8 @@
 // The totals of the usage page (usage.ts): how many households, members and devices there are, and how many were here.
 // Counted from rows the server needs anyway. What comes out has no name and no ID in it.
+import type { WorkDay } from "../gateway/work.ts";
+import type { Computer } from "./usage-computer.ts";
+
 const DAY_MS = 86_400_000;
 export const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const msOf = (day: string) => Date.parse(`${day}T00:00:00Z`);
@@ -11,9 +14,32 @@ export type Rows = {
   devices: { account: string; at: number }[];
   lastDays: { account: string; day: number }[];
   /** Households with a date for their deletion. */ leaving: number;
-  /** Changes sent since the day began. */ changes: number;
+  /** Changes sent since the day began (daysChanges). */ changes: number;
   bytes: number;
 };
+/** What the changes were at the last look, and each household's last number then. It has IDs, so it is never saved. */
+export type Look = { day: string; changes: number; last: Map<string, number> };
+/**
+ * The changes sent on a day. The server clears those that a snapshot has in it, so the ones still there are only some.
+ * Every change has the household's next number, so each look adds how far the numbers have gone since the one before.
+ * saved: what the day had before this program started.
+ */
+export function daysChanges(
+  before: Look | null,
+  now: { day: string; there: number; last: Map<string, number> },
+  saved = 0,
+): Look {
+  const same = before?.day === now.day ? before : null,
+    last = new Map(now.last);
+  let more = 0;
+  // Two looks at a time can end in the other order: a number never goes back
+  for (const [home, seq] of now.last) {
+    const was = same?.last.get(home) ?? 0;
+    if (seq > was) more += seq - was;
+    else last.set(home, was);
+  }
+  return { day: now.day, last, changes: Math.max(now.there, same ? same.changes + more : saved) };
+}
 /** On the day itself, in the 7 days up to it, and in the 30. */
 export type Active = [number, number, number];
 export type Day = {
@@ -30,6 +56,12 @@ export type Day = {
   activeHouseholds: Active;
   activeMembers: Active;
   /** How many households have 1 member, 2, 3, 4, and 5 or more. */ sizes: number[];
+  /** Households with a member who was here since the month began. Not in days before version 1.13.0, like the rest. */
+  monthHouseholds?: number;
+  /** What the server did (gateway/work.ts). */ work?: Omit<WorkDay, "day">;
+  computer?: Computer;
+  /** Bytes, at the last backup (backup.sh): the database's folder, and all copies kept. */
+  stored?: { database: number; backups: number };
 };
 /** A day from before the counting: what the dates of those still here tell. */
 export type Early = Pick<
@@ -43,6 +75,7 @@ export function countDay(rows: Rows, now: number): Day {
     today = Math.floor(now / DAY_MS),
     since = (list: { at: number }[]) => list.filter(x => x.at >= msOf(day)).length,
     homeOf = new Map(rows.members.map(m => [m.account, m.household])),
+    month = Math.floor(msOf(`${day.slice(0, 7)}-01`) / DAY_MS),
     here = SPANS.map(n => rows.lastDays.filter(x => x.day > today - n && homeOf.has(x.account)).map(x => x.account)),
     sizes = [0, 0, 0, 0, 0];
   for (const h of rows.households) {
@@ -63,16 +96,22 @@ export function countDay(rows: Rows, now: number): Day {
     activeHouseholds: here.map(list => new Set(list.map(a => homeOf.get(a))).size) as Active,
     activeMembers: here.map(list => list.length) as Active,
     sizes,
+    monthHouseholds: new Set(
+      rows.lastDays.flatMap(x => (x.day >= month && homeOf.has(x.account) ? [homeOf.get(x.account)] : [])),
+    ).size,
   };
 }
 
 /** The days with one counted anew. What a day has had, it keeps: someone who came and left was there. */
 export function withDay(days: Day[], d: Day): Day[] {
   const old = days.find(x => x.day === d.day),
-    most = <K extends "newHouseholds" | "newMembers" | "newDevices" | "changes">(k: K) => Math.max(old?.[k] ?? 0, d[k]),
+    most = <K extends "newHouseholds" | "newMembers" | "newDevices" | "changes" | "monthHouseholds">(k: K) =>
+      Math.max(old?.[k] ?? 0, d[k] ?? 0),
     both = (a: Active | undefined, b: Active) => b.map((n, i) => Math.max(a?.[i] ?? 0, n)) as Active;
   const now: Day = {
+    ...old,
     ...d,
+    monthHouseholds: most("monthHouseholds"),
     newHouseholds: most("newHouseholds"),
     newMembers: most("newMembers"),
     newDevices: most("newDevices"),

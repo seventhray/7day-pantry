@@ -41,6 +41,11 @@ for f in $(ls -1 "$DEST"/shopping-*.tar.zst | sort -r); do
   [ "$keep" = 1 ] || rm -- "$f"
 done
 echo "saved $out"
+# How large the database and the copies are, for the usage page.
+stored="${LIST_USAGE_DIR:-$HOME/.local/state/shopping-list/usage}/stored.json"
+if [ -d "$(dirname "$stored")" ]; then
+  printf '{"database":%s,"backups":%s}\n' "$(du -sb "$DATA" | cut -f1)" "$(du -sb "$DEST" | cut -f1)" > "$stored.tmp" && mv "$stored.tmp" "$stored" || true
+fi
 # Folders put aside after a clean-up that went wrong hold what people have deleted, and only a person deletes them. Said
 # again every night after three days: the clean-up itself, which says so too, runs once a month.
 since="$(date -d '3 days ago' +%Y%m%d-%H%M%S)" left=""

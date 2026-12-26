@@ -10,6 +10,7 @@ import { NOT_HERE } from "./extras.ts";
 import { json, readBody } from "./http.ts";
 import { changeNames, mayAsk, readNames } from "./names.ts";
 import { LLM, LLM_MODEL } from "./settings.ts";
+import { meter } from "./work.ts";
 
 /** One question, answered in the shape of schema. null when there is no answer. */
 async function ask(system: string, user: string, schema: object, max: number): Promise<unknown> {
@@ -82,10 +83,25 @@ const AT_ONCE = 12, // lines in one question
   WAITING = 4; // questions
 let turn: Promise<unknown> = Promise.resolve(),
   waiting = 0;
+const added = meter.line("names", () => waiting);
 /** One question at a time: the model is slow, and others use it too. */
-const inTurn = <T>(f: () => Promise<T>): Promise<T> => {
+const inTurn = <T>(kind: "names" | "reviews", f: () => Promise<T>): Promise<T> => {
   waiting++;
-  const mine = turn.then(f).finally(() => waiting--);
+  added();
+  const asked = Date.now(),
+    mine = turn
+      .then(async () => {
+        const began = Date.now();
+        let ok = false;
+        try {
+          const said = await f();
+          ok = !!said;
+          return said;
+        } finally {
+          meter.did(kind, began - asked, Date.now() - began, ok);
+        }
+      })
+      .finally(() => waiting--);
   turn = mine.catch(() => {});
   return mine;
 };
@@ -115,7 +131,7 @@ export async function namesRead(req: IncomingMessage, res: ServerResponse) {
   };
   if (news().length) {
     if (waiting >= WAITING) return json(res, 503, { error: "later" });
-    const ok = await inTurn(async () => {
+    const ok = await inTurn("names", async () => {
       const open = news();
       if (!open.length) return true; // read for someone else meanwhile
       const said = await readLines(
@@ -156,7 +172,7 @@ export async function reviewNames(of = judge, most = 50): Promise<number> {
     for (const l of news.slice(0, most)) {
       const guess = l.guess?.name,
         names = [...l.names.map(n => n.name), ...(guess ? [guess] : [])],
-        said = await inTurn(() => of(l, names));
+        said = await inTurn("reviews", () => of(l, names));
       if (!said) {
         if (++silent < 3) continue;
         break; // it is down, or busy: at the next go

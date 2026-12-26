@@ -179,9 +179,8 @@ try {
       check(
         "…with the way to the demo below signing up",
         (await demoLink(p)) === "/demo" &&
-          (await p.$$eval("button, a", all => all.map(e => e.textContent).join("|"))).endsWith(
-            "|New household|Paste|Recovery code|Try the demo|Privacy policy",
-          ),
+          (await p.$$eval("button, a", all => all.map(e => e.textContent).join("|"))) ===
+            "New household|Paste|Recovery code|Try the demo|1. Join group|2. Get app|Privacy policy",
       );
       const main = () => p.$$eval("main button", all => all.map(b => `${b.textContent}${b.matches(".primary:enabled") ? "!" : ""}`)); // prettier-ignore
       await p.type("input", "Vic");
@@ -191,7 +190,7 @@ try {
         !(await main()).some(b => b.startsWith("Join")),
         (await main()).join(),
       );
-      check("the features are under that", /Try the demo\s+Features\s+Share shopping lists/.test(await text(p)), await text(p)); // prettier-ignore
+      check("the features are under that", /Try the demo\s+Help test the Android app[^]*Get app\s+Features\s+Share shopping lists/.test(await text(p)), await text(p)); // prettier-ignore
       await p.evaluate(() => scrollTo(0, 0));
       await p.screenshot({ path: SHOTS + "beta-4-first.png", fullPage: true });
       const box = "input[placeholder^='From an invite']",

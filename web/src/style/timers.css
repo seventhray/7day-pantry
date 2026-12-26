@@ -40,7 +40,7 @@
   pointer-events: none;
 }
 .timers:not(:empty) {
-  padding: calc(var(--u) * 6) max(calc(var(--u) * 10), calc(50% - var(--u) * 304));
+  padding: calc(var(--u) * 6) max(calc(var(--u) * 10), calc(50% - var(--page) / 2 + var(--u) * 16));
 }
 /* Between two bars the list would show through around them. */
 :root:has(.tripbar, .selectbar) .timers {

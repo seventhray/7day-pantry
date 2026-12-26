@@ -625,8 +625,10 @@ SNAPSHOT_AFTER.changes = 1000;
    */
   const put = (was: HomeRow) => {
     const hid = Number(was.householdId);
-    for (let i = was.seq + 1; i <= ann.wire.home()!.seq; i++)
-      sql(`DELETE FROM sealed_change WHERE key = '${hid}:${i}'`);
+    // As the server has them now: a phone may not have heard of the last one yet, and a change that stays behind would
+    // stand in the way of a later one with its number.
+    for (const [key] of sql(`SELECT key FROM sealed_change WHERE seq > ${was.seq}`)[0].rows as [string][])
+      if (key.startsWith(`${hid}:`)) sql(`DELETE FROM sealed_change WHERE key = '${key}'`);
     sql(
       `UPDATE sealed_home SET seq = ${was.seq}, chain = '${was.chain}', time = ${was.time}, epoch = ${was.epoch} WHERE household_id = ${hid}`,
     );

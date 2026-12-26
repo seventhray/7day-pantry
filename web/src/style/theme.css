@@ -52,6 +52,8 @@
 /* 0.0294118rem is half a pixel at 17px, rounded up: a hair less, and rows land a fraction of a pixel off. */
 :root {
   --u: calc(0.5px + 0.0294118rem);
+  /* How wide the page gets; more on a wide screen (wide.css). */
+  --page: calc(var(--u) * 640);
 }
 :root[data-mode="dark"] {
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);

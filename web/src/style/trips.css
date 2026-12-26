@@ -58,7 +58,7 @@
   justify-content: space-between;
   gap: calc(var(--u) * 12);
   padding: calc(var(--u) * 6) calc(var(--u) * 16);
-  max-width: calc(var(--u) * 640);
+  max-width: var(--page);
   margin: 0 auto;
   background: var(--bg-2);
   border-top: 1px solid var(--line);

@@ -31,6 +31,7 @@ import { productPage, products } from "./products.ts";
 import { ownError, errorReport } from "./reports.ts";
 import { STDB, SITE, IP_HEADER, PORT, HOST, DB, DIST } from "./settings.ts";
 import { thumb } from "./thumbs.ts";
+import { meter, saveWork } from "./work.ts";
 
 process.on("uncaughtExceptionMonitor", ownError); // it still stops, and systemd starts it again
 
@@ -147,6 +148,8 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
 }
 
 server.on("upgrade", connect);
+meter.watch(server);
+setInterval(saveWork, 15_000).unref();
 startReviews();
 startLooking();
 
@@ -155,7 +158,11 @@ if (SITE && !IP_HEADER)
 
 // Said here because the live gateway is the first program in a space of its own (deploy/shopping-gateway.service), and
 // Linux ends that one only if it ends itself.
-for (const s of ["SIGTERM", "SIGINT"] as const) process.once(s, () => process.exit(0));
+for (const s of ["SIGTERM", "SIGINT"] as const)
+  process.once(s, () => {
+    saveWork();
+    process.exit(0);
+  });
 
 server.listen(PORT, HOST, () =>
   console.log(

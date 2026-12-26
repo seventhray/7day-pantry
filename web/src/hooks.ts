@@ -1,6 +1,14 @@
 // Small behaviors the screens share: rows that linger, a list that stays put, bars that move away, a screen that stays
 // on.
-import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore } from "react";
+import { isWide } from "./theme.ts";
+
+const onResize = (f: () => void) => {
+  addEventListener("resize", f);
+  return () => removeEventListener("resize", f);
+};
+/** Whether the screen has room for two columns, now and after it changes. */
+export const useWide = () => useSyncExternalStore(onResize, () => isWide());
 
 /**
  * Rows stay put under the finger. An item checked off here stays in its place, crossed out, until
@@ -23,11 +31,12 @@ export function useLinger() {
 
 /**
  * Keeps the first row below the header at the same height across a render, by its item's uid. One that went to another
- * part of the list (into the cart, or Recently bought) is not followed there: the next row that stayed is held instead.
+ * part of the list (into the cart, Recently bought or the other column) is not followed there: the next row that stayed is held instead.
  */
 export function useRowAnchor() {
   const mark = useRef<{ uid: string; y: number; part: string }[]>([]);
-  const partOf = (row: HTMLElement) => row.closest<HTMLElement>("section")?.dataset.part ?? "";
+  const partOf = (row: HTMLElement) =>
+    `${row.closest<HTMLElement>("section")?.dataset.part} ${row.closest<HTMLElement>(".column")?.dataset.column}`;
   const measure = () => {
     if (window.scrollY <= 0) {
       mark.current = [];

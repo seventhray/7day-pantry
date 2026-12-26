@@ -1,6 +1,6 @@
 // An item at a store: products, prices and sizes.
 import { useState, useRef, useEffect } from "react";
-import { sameProduct } from "../../../shared/same-product.ts";
+import { otherBarcode, sameProduct, sizesAgree, type Sized } from "../../../shared/same-product.ts";
 import { formatSize, readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
 import { searchLink, readPastedLink, domainOf, readsPrice } from "../../../shared/stores.ts";
 import { has } from "../extras.ts";
@@ -9,6 +9,9 @@ import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
 import { CheckIcon, OpenIcon, PlusIcon, CloseIcon } from "./icons.tsx";
+
+/** Nothing says that these are two sizes. */
+const oneSize = (a: Sized, b: Sized) => ["yes", "unknown"].includes(sizesAgree(a, b));
 
 /**
  * One store in an item's sheet: its linked product, or a search link and a product lookup. Both search for the name and
@@ -36,10 +39,12 @@ export function StoreOption({
     .sort((a, b) => Number(b.uid === plainUid) - Number(a.uid === plainUid) || a.at - b.at);
   const [blank, setBlank] = useState<string[]>([]); // new offers being typed, not saved yet
   const [picked, setPicked] = useState<string[] | null>(null); // to merge, while there are more than two to pick from
+  const [sizes, setSizes] = useState<S.StorePrice[] | null>(null); // two to merge that say different sizes
   const merge = (uids: string[]) => {
     const [a, b] = offers.filter(o => uids.includes(o.uid));
-    if (a && b) S.mergeOffers(a, b, name);
     setPicked(null);
+    if (a && b && !oneSize(a, b)) setSizes([a, b]);
+    else if (a && b) S.mergeOffers(a, b, name);
   };
   const pick = (uid: string) => {
     const now = picked!.includes(uid) ? picked!.filter(u => u !== uid) : [...picked!, uid];
@@ -203,13 +208,17 @@ export function StoreOption({
         </button>
         {offers.length > 1 && (
           <button
-            aria-label={picked ? "Cancel merging" : `Merge products at ${store.name}`}
+            aria-label={picked || sizes ? "Cancel merging" : `Merge products at ${store.name}`}
             className="plain small"
-            onClick={() =>
-              picked ? setPicked(null) : offers.length === 2 ? merge(offers.map(o => o.uid)) : setPicked([])
-            }
+            onClick={() => {
+              if (picked || sizes) {
+                setPicked(null);
+                setSizes(null);
+              } else if (offers.length === 2) merge(offers.map(o => o.uid));
+              else setPicked([]);
+            }}
           >
-            {picked ? "Cancel" : "Merge"}
+            {picked || sizes ? "Cancel" : "Merge"}
           </button>
         )}
       </div>
@@ -217,6 +226,29 @@ export function StoreOption({
         <p className="muted small-note" role="status">
           Pick two that are the same product.
         </p>
+      )}
+      {sizes && (
+        <div role="group" aria-label="Different sizes">
+          <p className="muted small-note" role="status">
+            Different sizes. Which one is right?
+          </p>
+          <div className="chipwrap">
+            {sizes.map(o => (
+              <button
+                key={o.uid}
+                className="chip small"
+                onClick={() => {
+                  S.mergeOffers(sizes[0]!, sizes[1]!, name, o);
+                  setSizes(null);
+                }}
+              >
+                {[formatSize({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack), o.price >= 0 && money(o.price, store.uid)]
+                  .filter(Boolean)
+                  .join(", ")}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
       {pasting && d.sealed && <p className="muted small-note">The server opens the page to read its price.</p>}
       {pasting && (
@@ -512,8 +544,8 @@ function OfferRow({
 
 /**
  * A product at a store becomes a price for that product (a SKU): the offer with the same link is updated, one from a
- * receipt whose printed words are this product or a plain price with no product yet takes it, or it is a new offer. The
- * size is read from its name. Where the store's pages answer, the page's own price and barcode number follow
+ * receipt whose printed words are this product or a plain price with no product yet takes it, or it is a new offer. One
+ * of another size doesn't take it: its price is not this product's. The size is read from its name. Where the store's pages answer, the page's own price and barcode number follow
  * (shared/stores.ts, pagePrice). Returns the offer's uid.
  */
 function saveProduct(
@@ -530,10 +562,12 @@ function saveProduct(
   reading?: (busy: boolean) => void,
 ) {
   const same = p.url ? offers.find(o => o.url === p.url) : undefined;
-  const plain = offers.find(o => !o.product && !o.url);
   const got = p.size ? null : readSize(p.product),
-    size = p.size ?? got?.size ?? null;
-  const printed = offers.filter(o => !o.url && o.product && sameProduct(o.product, p.product, size)),
+    size = p.size ?? got?.size ?? null,
+    fits = (o: S.StorePrice) =>
+      !size || oneSize(o, { sizeQty: size.qty, sizeUnit: size.unit, pack: got?.pack ?? null });
+  const plain = offers.find(o => !o.product && !o.url && fits(o));
+  const printed = offers.filter(o => !o.url && o.product && fits(o) && sameProduct(o.product, p.product, size)),
     bought = !same && printed.length === 1 ? printed[0] : undefined;
   const base = same ?? bought ?? plain,
     paid = bought?.source === "receipt" && bought.price > 0; // what was paid stands, whatever the site says
@@ -556,11 +590,29 @@ function saveProduct(
     reading?.(true);
     void S.readPage(p.store.uid, p.url).then(r => {
       reading?.(false);
-      const from = offer.sizeQty > 0 ? null : readSize(r.title),
-        sz = from?.size;
+      const told = readSize(r.title),
+        from = offer.sizeQty > 0 ? null : told,
+        sz = from?.size,
+        priced = r.price > 0 && (!r.currency || r.currency === S.currencyAt(p.store.uid));
+      // The page tells another size or barcode than the receipt did: they are two products.
+      const page = told && { sizeQty: told.size.qty, sizeUnit: told.size.unit, pack: told.pack };
+      if (bought && ((page && !oneSize(bought, page)) || otherBarcode(bought.code ?? "", r.code, p.store.name))) {
+        const typed = !!p.typed && p.cents > 0,
+          online = priced && !typed ? r.price : p.cents;
+        S.splitOffer(bought, offer.cents, p.name, {
+          ...offer,
+          cents: online > 0 ? online : -1,
+          sizeQty: told?.size.qty ?? size?.qty ?? 0,
+          sizeUnit: told?.size.unit ?? size?.unit ?? "",
+          pack: (told ?? got)?.pack ?? null,
+          source: typed ? "typed" : priced ? "page" : p.cents > 0 ? "search" : "",
+          code: r.code,
+        });
+        return;
+      }
       // A price the person typed stands; the page fills in one that is missing or came from a search snippet.
       // One in another currency than the store's is not its price (a site showing its prices for abroad).
-      if (r.price > 0 && (!r.currency || r.currency === S.currencyAt(p.store.uid)) && !(p.typed && p.cents > 0))
+      if (priced && !(p.typed && p.cents > 0))
         S.putOffer({
           uid,
           ...offer,

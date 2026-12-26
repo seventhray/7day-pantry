@@ -137,7 +137,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </div>
-      <p className="muted small-note">No personal information is shared with error reports.</p>
+      <p className="muted small-note">Error reports exclude your account and household IDs.</p>
       {S.readsReceipts() && (
         <>
           <h3>Share corrected receipt names</h3>

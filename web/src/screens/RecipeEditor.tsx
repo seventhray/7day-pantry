@@ -78,19 +78,21 @@ export function RecipeEditor({ recipe, onDone }: { recipe?: Recipe; onDone: (uid
         <input value={r.servings} onChange={set("servings")} maxLength={60} placeholder="4 servings" />
       </label>
       <CategoryPicker tags={r.tags} typed={typed} onChange={(tags, t) => put({ ...r, tags }, t)} />
-      <label>
-        Ingredients, one a line
-        <textarea
-          value={r.ingredients}
-          onChange={set("ingredients")}
-          rows={8}
-          placeholder={"2 cups flour\n1 cup milk"}
-        />
-      </label>
-      <label>
-        Directions, one step a line
-        <textarea value={r.steps} onChange={set("steps")} rows={8} />
-      </label>
+      <div className="recipe-parts">
+        <label>
+          Ingredients, one a line
+          <textarea
+            value={r.ingredients}
+            onChange={set("ingredients")}
+            rows={8}
+            placeholder={"2 cups flour\n1 cup milk"}
+          />
+        </label>
+        <label>
+          Directions, one step a line
+          <textarea value={r.steps} onChange={set("steps")} rows={8} />
+        </label>
+      </div>
       <label>
         Notes
         <textarea value={r.notes} onChange={set("notes")} rows={3} />

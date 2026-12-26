@@ -1,6 +1,13 @@
 // The usage page's totals (scripts/usage-count.ts) and the page itself, on made-up households.
 import { within } from "../shared/sync-stats.ts";
-import { countDay, earlier, withDay, type Rows } from "../scripts/usage-count.ts";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { Meter, readWork } from "../gateway/work.ts";
+import { between, plus, ticksOf, type Reading } from "../scripts/usage-computer.ts";
+import { months, power, pricesFrom } from "../scripts/usage-cost.ts";
+import { countDay, daysChanges, earlier, withDay, type Look, type Rows } from "../scripts/usage-count.ts";
 import { page, ticks } from "../scripts/usage-page.ts";
 
 let passed = 0,
@@ -73,6 +80,22 @@ is("what came that day stays counted", [kept!.newHouseholds, kept!.newMembers, k
 is("…and who was here", [kept!.activeMembers, kept!.activeHouseholds], [[2, 3, 4], [2, 2, 3]]); // prettier-ignore
 is("days stay in order", withDay([{ ...d, day: "2027-02-01" }], d).map(x => x.day), ["2027-01-31", "2027-02-01"]); // prettier-ignore
 
+// The server clears old changes once a snapshot has them: the day's count goes on
+{
+  const day = "2027-01-31",
+    look = (before: Look | null, there: number, last: Record<string, number>, saved = 0, on = day) =>
+      daysChanges(before, { day: on, there, last: new Map(Object.entries(last)) }, saved);
+  const a = look(null, 40, { x: 500, y: 90 }),
+    b = look(a, 12, { x: 650, y: 90 }),
+    c = look(b, 5, { x: 660, y: 95, z: 7 });
+  is("changes that were cleared stay counted", [a, b, c].map(l => l.changes), [40, 190, 212]); // prettier-ignore
+  const late = look(c, 5, { x: 655, y: 95, z: 7 });
+  is("…once, though two looks end in the other order", look(late, 5, { x: 660, y: 95, z: 7 }).changes, 212);
+  is("…when a household is gone", look(c, 1, { y: 96 }).changes, 213);
+  is("…and after a restart", look(null, 5, { x: 660, y: 95 }, 212).changes, 212);
+  is("the next day starts at what was sent on it", look(c, 3, { x: 663, y: 95 }, 0, "2027-02-01").changes, 3);
+}
+
 const early = earlier(rows, "2027-01-31");
 is(
   "the days before the first count",
@@ -107,6 +130,96 @@ check(
   "before the first day it only says when",
   page(null, "2027-02-07", "").includes("Counting starts on Feb 7, 2027."),
 );
+
+// The month: whoever was here since it began, and not in the one before
+{
+  const first = Date.parse("2027-02-01T12:00:00Z");
+  is("households active this month", [d.monthHouseholds, countDay(rows, first).monthHouseholds], [3, 0]);
+  const [m] = withDay([{ ...d, work: { done: {}, most: 1, received: 1, sent: 1 } }], { ...later, monthHouseholds: 1 });
+  is("…is the most it was, and what the gateway counted stays", [m!.monthHouseholds, m!.work?.most], [3, 1]);
+}
+
+// What the gateway counts
+{
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "list-work-")), "work.json"),
+    m = new Meter(file, () => true);
+  let waits = 3;
+  const added = m.line("pictures", () => waits);
+  added();
+  waits = 1;
+  added();
+  m.did("receipts", 100, 1900, true);
+  m.did("receipts", 300, 2100, false);
+  const server = http.createServer((_, res) => res.end("x".repeat(5000)));
+  m.watch(server);
+  await new Promise<void>(r => server.listen(0, "127.0.0.1", r));
+  await (await fetch(`http://127.0.0.1:${(server.address() as { port: number }).port}/`)).text();
+  m.save();
+  const w = readWork(file),
+    day = w.days[0]!;
+  is("photos, failures, and the time they waited and took", day.done, { receipts: { n: 2, failed: 1, waited: 400, took: 4000 } }); // prettier-ignore
+  is("the longest line, and how many wait now", [day.most, w.waiting], [3, 1]);
+  check("the data that went out and came in", day.sent > 5000 && day.sent < 6000 && day.received > 50, day);
+  m.save();
+  is("nothing is counted twice", readWork(file).days[0]!.sent, day.sent);
+  server.closeAllConnections();
+  server.close();
+  const again = new Meter(file, () => true);
+  again.did("names", 0, 50, true);
+  again.save();
+  is("a new start goes on where the last one was", Object.keys(readWork(file).days[0]!.done), ["receipts", "names"]);
+  const off = new Meter(`${file}.off`, () => false);
+  off.did("names", 0, 50, true);
+  off.save();
+  check("before the first day nothing is kept", !fs.existsSync(`${file}.off`));
+  fs.writeFileSync(file, "{");
+  new Meter(file, () => true).did("names", 0, 1, true);
+  check("a broken file doesn't stop the server", true);
+}
+
+// How hard the computer works, and what that costs
+{
+  is("the processor's ticks", ticksOf("cpu  100 0 50 800 50 0 0 0 9 0\ncpu0 1"), { all: 1000, busy: 150 });
+  const at = (s: number, busy: number, own: number, gpu: Reading["gpu"] = null): Reading => ({
+    at: s * 1000,
+    busy,
+    all: s * 1000,
+    own: new Map([["gateway", own]]),
+    gpu,
+  });
+  const c = between(at(0, 0, 0), at(60, 15_000, 12e6, { share: 50, watts: 100 }), 10)!;
+  is("a quarter of it in use, a fiftieth by the app", [c.cpu, c.own, c.gpu, c.gpuJoules], [15, 1.2, 30, 6000]);
+  is("a program that started anew counts from nothing", between(at(0, 0, 9e6), at(60, 0, 3e6), 10)!.own, 0.3);
+  is("a night asleep is left out", between(at(0, 0, 0), at(7200, 5, 5), 10), null);
+  is("two times together", plus(c, { seconds: 60, cpu: 5 }), { ...c, seconds: 120, cpu: 20 });
+  const rates = { idle: 40, busy: 140, ai: 90, price: 0.2, monthly: 3, currency: "USD" },
+    full = { seconds: 86_400, cpu: 8640, own: 864, gpuSeconds: 86_400, gpu: 0, gpuJoules: 864_000 },
+    done = { names: { n: 40, failed: 0, waited: 0, took: 400_000 } },
+    one = {
+      ...d,
+      computer: full,
+      work: { done, most: 2, received: 5, sent: 7 },
+      stored: { database: 10, backups: 50 },
+    };
+  const p = power(one, rates)!;
+  is("kilowatt-hours a day", [p.whole.toFixed(2), p.own.toFixed(3)], ["1.44", "0.034"]);
+  is("no watts, no costs", power(one, { ...rates, idle: 0 }), null);
+  const [feb, jan] = months([one, { ...one, day: "2027-02-01", monthHouseholds: 2, stored: { database: 16, backups: 40 } }], rates); // prettier-ignore
+  is("a month's numbers, the newest first", [feb!.month, jan!.active, feb!.active, feb!.done.names.n], ["2027-02", 3, 2, 40]); // prettier-ignore
+  is("what grew since the month before", [jan!.stored?.databaseMore, feb!.stored?.databaseMore, feb!.stored?.backupsMore], [0, 6, -10]); // prettier-ignore
+  is("one day counted stands for the whole month's costs", [jan!.cost!.whole.toFixed(2), feb!.cost!.whole.toFixed(2)], ["11.93", "11.06"]); // prettier-ignore
+  const seen = { days: [one], early, sync: [], waiting: 4 },
+    server = page(seen, "2027-01-31", "7", "server", rates);
+  check("the page has them by month", /Active households<\/th><td>3</.test(server) && /names, by AI<\/th><td>40</.test(server)); // prettier-ignore
+  check("…with the queue, and the cost of a household", /Queue<\/h2><p class="big">4</.test(server) && /big">\$1\.07</.test(server), /Per active[^]{0,90}/.exec(server)?.[0]); // prettier-ignore
+  check("…a period keeps to that page", server.includes('href="?view=server&amp;days=30"'));
+  const none = page({ ...seen, days: [d] }, "2027-01-31", "7", "server", { ...rates, price: 0 });
+  const typed = (s: string) => pricesFrom(new URLSearchParams(s));
+  is("prices typed on the page", [typed("price=0.30&monthly=0"), typed("price=.2&monthly=12.5")], [{ price: 0.3, monthly: 0 }, { price: 0.2, monthly: 12.5 }]); // prettier-ignore
+  is("…and what is no price", ["price=1", "price=-1&monthly=0", "price=a&monthly=0", "price=1e9&monthly=0", "price=&monthly=0"].map(typed), [null, null, null, null, null]); // prettier-ignore
+  check("a cost under a cent is no zero", page(seen, "2027-01-31", "7", "server", { ...rates, price: 0.001, monthly: 0 }).includes('big">under $0.01<')); // prettier-ignore
+  check("what wasn't counted is no zero", /Receipt photos<\/th><td>–</.test(none) && none.includes("Costs need"));
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

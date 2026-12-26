@@ -4,12 +4,49 @@
  */
 import { abbreviates } from "./item-words.ts";
 import { codeKeys } from "./receipt-names.ts";
+import { baseOf, printedOf, unlike, type Pack, type Size } from "./sizes.ts";
 
 /** One product number, though one is printed with its check digit or zeros and the other without. */
 export const sameCode = (a: string, b: string, store = "") => {
   const mine = new Set([a, ...codeKeys(a, store)]);
   return [b, ...codeKeys(b, store)].some(k => mine.has(k));
 };
+
+/** Two barcodes, and not of one product. A store's own number beside a barcode says nothing. */
+export const otherBarcode = (a: string, b: string, store = "") =>
+  [a, b].every(c => /^\d{11,14}$/.test(c)) && !sameCode(a, b, store);
+
+export type Sized = { sizeQty: number; sizeUnit: string; pack?: Pack | null };
+/** Whether two measures are one, or null when they don't compare, as 12 ct and 50 oz. */
+function equal(a: Size, b: Size): boolean | null {
+  const [m, n] = [baseOf(a), baseOf(b)];
+  if (!m || !n || m.family !== n.family || unlike(a, b)) return null;
+  // An ounce is 28.3 g on one label and 28.35 on another
+  return Math.abs(m.amount - n.amount) <= (m.family === "oz" ? Math.max(m.amount, n.amount) * 0.01 : 0);
+}
+/**
+ * Whether two sizes are of one package. "unknown": one has none, or they don't compare. "maybe": one is what each piece
+ * in the other has, so 12 oz can be the pack of twelve cans or a single can. What was paid for one size is never the
+ * price of another, so nothing is put together by itself after "maybe" or "no".
+ */
+export function sizesAgree(a: Sized, b: Sized): "yes" | "maybe" | "no" | "unknown" {
+  const [x, y] = [a, b].map(s => ({ qty: s.sizeQty, unit: s.sizeUnit })) as [Size, Size],
+    whole = equal(x, y);
+  if (whole) return "yes";
+  if (a.pack && b.pack) {
+    if (a.pack.count !== b.pack.count) return "no";
+    const each = equal(printedOf(x, a.pack), printedOf(y, b.pack));
+    return each ? "yes" : each === null ? "unknown" : "no";
+  }
+  const pack = a.pack ?? b.pack;
+  if (pack) {
+    const [packed, other] = a.pack ? [x, y] : [y, x],
+      count = equal({ qty: pack.count, unit: "ct" }, other);
+    if (count !== null) return count ? "yes" : "no";
+    if (equal(printedOf(packed, pack), other)) return "maybe";
+  }
+  return whole === null ? "unknown" : "no";
+}
 
 const SMALL = /^(?:THE|AND|OF|WITH|FOR|IN|OZ|FL|LBS?|CT|PK|PACK|COUNT|EACH|EA|GAL|QT|ML|KG?|G|L)$/;
 /**

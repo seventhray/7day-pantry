@@ -180,8 +180,11 @@ export const unitPx = (text = textPx()) => 0.5 + text / 34;
  * the same case.
  */
 export const fitOf = (text: number) => (innerWidth / text < 18 ? "tight" : "usual");
+/** Wide enough for two columns, each about as wide as a phone (style/wide.css). */
+export const isWide = (text = textPx()) => innerWidth / text >= 44;
 function fit() {
   document.documentElement.dataset.fit = fitOf(textPx());
+  document.documentElement.toggleAttribute("data-wide", isWide());
 }
 addEventListener("resize", fit);
 // The phone's own text size may have changed while the app was away.
