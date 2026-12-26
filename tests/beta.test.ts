@@ -180,10 +180,31 @@ try {
         "…with the way to the demo below signing up",
         (await demoLink(p)) === "/demo" &&
           (await p.$$eval("button, a", all => all.map(e => e.textContent).join("|"))).endsWith(
-            "|Join|New household|Recovery code|Try the demo|Privacy policy",
+            "|New household|Paste|Recovery code|Try the demo|Privacy policy",
           ),
       );
-      await p.screenshot({ path: SHOTS + "beta-4-first.png" });
+      const main = () => p.$$eval("main button", all => all.map(b => `${b.textContent}${b.matches(".primary:enabled") ? "!" : ""}`)); // prettier-ignore
+      await p.type("input", "Vic");
+      check("a name is all it takes to start", (await main()).includes("New household!"), (await main()).join());
+      check(
+        "…so Join isn't there without a code",
+        !(await main()).some(b => b.startsWith("Join")),
+        (await main()).join(),
+      );
+      check("the features are under that", /Try the demo\s+Features\s+Share shopping lists/.test(await text(p)), await text(p)); // prettier-ignore
+      await p.evaluate(() => scrollTo(0, 0));
+      await p.screenshot({ path: SHOTS + "beta-4-first.png", fullPage: true });
+      const box = "input[placeholder^='From an invite']",
+        top = () => p.$eval(box, e => Math.round(e.getBoundingClientRect().top)),
+        was = await top();
+      await p.type(box, "ABCD");
+      check("with a code typed, Join is there and the box hasn't moved", (await main()).includes("Join") && (await top()) === was); // prettier-ignore
+      check(
+        "…and nobody starts a household by mistake",
+        (await main()).includes("New household"),
+        (await main()).join(),
+      );
+      await p.screenshot({ path: SHOTS + "beta-4b-code.png", fullPage: true });
       await Promise.all([p.waitForNavigation(), tap(p, "Try the demo")]);
       await until(p, s => s.includes("Bananas"));
       check("…and so does the demo", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
@@ -196,11 +217,16 @@ try {
     (async () => {
       const p = await visitor(ANDROID, "/join#ABCD-EFGH-JKLM-NPQR-STUV");
       check("someone invited isn't asked", !(await text(p)).includes(ASK) && (await demoLink(p)) === "");
+      check(
+        "…and sees Join and no features",
+        /Join/.test(await text(p)) && !/New household|Features/.test(await text(p)),
+      );
+      await p.screenshot({ path: SHOTS + "beta-4c-invited.png", fullPage: true });
     })(),
     (async () => {
       const p = await visitor("");
       check("a visitor at a computer sees the demo only", (await demoLink(p)) === "/demo" && !(await steps(p)));
-      await p.screenshot({ path: SHOTS + "beta-6-computer.png" });
+      await p.screenshot({ path: SHOTS + "beta-6-computer.png", fullPage: true });
     })(),
     (async () => {
       const p = await visitor(WINDOW);
@@ -215,7 +241,8 @@ try {
         (await text(p)).includes("Home Screen") && (await demoLink(p)) === "/demo" && !(await steps(p)),
         (await text(p)).slice(0, 200),
       );
-      await p.screenshot({ path: SHOTS + "beta-7-iphone.png" });
+      check("…and the features", (await text(p)).includes("Share shopping lists"));
+      await p.screenshot({ path: SHOTS + "beta-7-iphone.png", fullPage: true });
     })(),
     (async () => {
       const p = await someone(ANDROID);

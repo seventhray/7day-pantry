@@ -1639,7 +1639,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(una, s => s.includes("New household"));
     await put(una, "input[autocomplete=given-name]", "Una");
     await una.type(".welcome input:not([autocomplete=given-name])", c12);
-    const both = await una.$$eval("button", bs => bs.some(b => b.textContent === "New household"));
+    const both = await una.$$eval("button", bs => bs.some(b => b.textContent === "New household" && !b.disabled));
     await tap(una, "Join");
     await sleep(1500);
     const all = Buffer.concat(sent).toString("latin1");

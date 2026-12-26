@@ -4,6 +4,7 @@ import { isIos, installed } from "../device.ts";
 import { offersBeta } from "../beta.ts";
 import * as S from "../store.ts";
 import { AndroidTest } from "./AndroidTest.tsx";
+import { Features } from "./Features.tsx";
 import { LeftBehind } from "./Plight.tsx";
 import { Wordmark } from "./Wordmark.tsx";
 
@@ -53,6 +54,18 @@ export function Welcome({
     };
   }, [code, online]);
   const own = from?.use === "device"; // from another device of the same person's
+  // Someone nobody invited starts a household, and the code comes after that: people took it for something they needed.
+  // It stays where it is while a code is typed, so that the box doesn't move.
+  const start = (
+    <button
+      className={visitor ? "primary" : "plain"}
+      disabled={!ready || !!code}
+      onClick={() => run(() => S.createHousehold(name))}
+      aria-label="Start a new household"
+    >
+      New household
+    </button>
+  );
   if (isIos && !installed() && !skipInstall)
     return <InstallFirst code={linkCode} onSkip={() => setSkipInstall(true)} />; // after every hook above
   if (recovering)
@@ -127,8 +140,9 @@ export function Welcome({
           />
         </label>
       )}
+      {visitor && !own && start}
       <label>
-        Code
+        {visitor ? "Have a code?" : "Code"}
         <input
           value={code}
           onChange={e => setCode(S.codeFrom(e.target.value))}
@@ -158,24 +172,17 @@ export function Welcome({
           Sign in
         </button>
       ) : (
-        <button
-          className="primary"
-          disabled={!ready || !S.wholeCode(code)}
-          onClick={() => run(() => S.joinHousehold(code, name))}
-        >
-          Join
-        </button>
+        (code || !visitor) && (
+          <button
+            className="primary"
+            disabled={!ready || !S.wholeCode(code)}
+            onClick={() => run(() => S.joinHousehold(code, name))}
+          >
+            Join
+          </button>
+        )
       )}
-      {!code && (
-        <button
-          className="plain"
-          disabled={!ready}
-          onClick={() => run(() => S.createHousehold(name))}
-          aria-label="Start a new household"
-        >
-          New household
-        </button>
-      )}
+      {!visitor && !code && start}
       {!own && (
         <button className="plain small" onClick={() => setRecovering(true)} aria-label="I have a recovery code">
           Recovery code
@@ -191,6 +198,7 @@ export function Welcome({
           Try the demo
         </a>
       )}
+      {visitor && <Features />}
       <p className="muted small-note about-links">
         <a href="/privacy">Privacy policy</a>
       </p>
@@ -260,6 +268,7 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
           Try the demo
         </a>
       )}
+      {!code && <Features />}
       <p className="muted small-note">
         <a href="/privacy">Privacy policy</a>
       </p>

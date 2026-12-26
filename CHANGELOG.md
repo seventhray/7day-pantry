@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.12.0, December 26, 2026
+
+- The first page has "New household" as its main button, right under your name. The box for a code comes after it, and Join appears once you type one.
+  Before, it looked like everyone needed a code.
+- The first page lists the app's main features.
+
 ## 1.11.1, December 26, 2026
 
 - 7daypantry.com counts households, members and devices from December 26, 2026 on. 1.11.0 said January 3, 2027.

@@ -142,6 +142,17 @@ h2 > .wordmark {
   display: grid;
   gap: calc(var(--u) * 16);
 }
+.features h2 {
+  margin: calc(var(--u) * 8) 0;
+  font-size: 1.05rem;
+}
+.features ul {
+  display: grid;
+  gap: calc(var(--u) * 8);
+  margin: 0;
+  padding-left: calc(var(--u) * 20);
+  line-height: 1.4;
+}
 .steps {
   padding-left: calc(var(--u) * 20);
   line-height: 1.6;
