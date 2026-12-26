@@ -304,7 +304,7 @@ check(
 );
 check(
   "…and is off the list of people",
-  await until(ann, s => !/\bBob\b/.test(s.split("Invite new member")[0]!)),
+  await until(ann, s => !/\bBob\b/.test(s.split("Invite a member")[0]!)),
   await text(ann),
 );
 await tap(ann, "Done");
@@ -985,7 +985,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   };
   const inviteFrom = async (p: Page) => {
     await menu(p, "Household");
-    await until(p, s => s.includes("reate invite code") || s.includes("New code") || /Code\s*[A-Z2-9]{4}-/.test(s));
+    await until(p, s => s.includes("reate invite code") || s.includes("Replace code") || /Code\s*[A-Z2-9]{4}-/.test(s));
     if (!/Code\s*[A-Z2-9]{4}-/.test(await text(p))) await tap(p, "Create invite code");
     await until(p, s => /Code\s*[A-Z2-9]{4}-/.test(s));
     const c = await codeOn(p, 5);
@@ -1213,7 +1213,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
         await until(q, s => s.includes("Capers"), 15_000),
         await text(q),
       );
-      await tap(rae, "New code to invite with", 500);
+      await tap(rae, "Replace the invite code", 500);
       await q.close();
     }
     await until(rae, s => s.includes("Your other device is now signed in"));
@@ -1284,7 +1284,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
         "an invite that ends while the question is open takes nobody out of anything",
         !!hh &&
           !!until0 &&
-          (await until(noa, s => /This invite has expired/.test(s) && /Nothing has changed here/.test(s), 12_000)),
+          (await until(noa, s => /This invite has expired/.test(s) && /Nothing was changed/.test(s), 12_000)),
         `${hh} ${until0} ${await text(noa)}`,
       );
       await tap(noa, "Cancel");
@@ -1886,9 +1886,9 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await sleep(1500);
     await yan.goto("about:blank");
     await menu(uma, "Household");
-    await tap(uma, "New code to invite with");
+    await tap(uma, "Replace the invite code");
     await until(uma, s => s.includes("Create a new invite code?"));
-    await tap(uma, "New code");
+    await tap(uma, "Replace code");
     await until(uma, s => !s.includes("Create a new invite code?"));
     await sleep(1500);
     await tap(uma, "Done");

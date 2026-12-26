@@ -408,13 +408,13 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
                     {plainNew.length > 1 && (
                       <div className="spread">
                         <span className="muted small-note">
-                          {ticked} of {plainNew.length} ticked
+                          {ticked} of {plainNew.length} checked
                         </span>
                         <span>
                           <button
                             className="plain small"
                             onClick={() => plainNew.forEach(i => change(i, { act: "add" }))}
-                            aria-label="Tick all"
+                            aria-label="Check all"
                           >
                             All
                           </button>

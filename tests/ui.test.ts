@@ -2020,18 +2020,18 @@ await bob.keyboard.press("Escape");
 await sleep(300);
 await goTab(bob, "Plan");
 await menu(bob, "Send feedback");
-await until(bob, s => s.includes("What went wrong"));
+await until(bob, s => s.includes("Report a problem"));
 await bob.type(".sheet textarea", "The list is great");
 await bob.type(".sheet input[type=email]", "bob@");
 await sleep(100);
 await clickText(bob, "Send");
 check(
   "an email address that can't be one is pointed out, and nothing is sent",
-  await until(bob, s => s.includes("Check the email address.")),
+  await until(bob, s => s.includes("Enter a valid email address.")),
 );
 await bob.type(".sheet input[type=email]", "example.com");
 await clickText(bob, "Send");
-check("feedback is sent", await until(bob, s => s.includes("Sent. Thank you.")));
+check("feedback is sent", await until(bob, s => s.includes("Feedback sent. Thank you.")));
 await clickText(bob, "Done");
 await tabTo(bob, "Plan");
 
@@ -2058,7 +2058,7 @@ const greyed = (p: Page, l: string) =>
 check(
   "a member sees who the admin is, and no admin's controls",
   (await untilSheet(bob, s => /Ann\s*Admin/.test(s))) &&
-    !/Manage|New code|invite code\n|Turn off/.test(await inSheet(bob)),
+    !/Manage|Replace code|invite code\n|Turn off/.test(await inSheet(bob)),
   await inSheet(bob),
 );
 check(

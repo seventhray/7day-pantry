@@ -4,13 +4,14 @@ import { MAX_PRICE } from "../../../shared/money.ts";
 import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
 import { plainWords } from "../../../shared/receipt-words.ts";
+import { sameCode } from "../../../shared/same-product.ts";
 import { parseSize, readSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
 import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
 import { money, plain, readPrice, shortDay } from "../format.ts";
 import { useFoot } from "../hooks.ts";
-import { type Op, called, receiptOffer, sameSize } from "../overlay.ts";
+import { type Op, called, isProduct, receiptOffer, sameSize } from "../overlay.ts";
 import { keyOf, MAX_AMOUNT } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
@@ -103,19 +104,20 @@ const ASKS: Record<string, string> = {
   fetching: "The receipt reader (45 MB) is still downloading.",
   absent: "Couldn't download the receipt reader (45 MB).",
   full: "Not enough storage on this device for the receipt reader (45 MB).",
-  nothing: "No text was found in the photo.",
+  nothing: "No text found in the photo.",
   slow: "Reading the photo on this device took too long.",
-  paused: "The reader on this device had trouble with the last receipts, so it didn't try this one.",
+  paused: "This device had trouble with your last receipts, so it didn't try this one.",
 };
 
+const UNREAD = "The server read this receipt because this device couldn't.";
 const BY_SERVER: Record<string, string> = {
-  paused: "Read by the server: the reader on this device had trouble with the receipts before.",
-  fetching: "Read by the server: the reader on this device was still downloading.",
-  absent: "Read by the server: the receipt reader couldn't be downloaded.",
-  full: "Read by the server: this device doesn't have enough storage for the receipt reader.",
-  slow: "Read by the server: this device took too long.",
-  failed: "Read by the server: the reader on this device didn't work.",
-  nothing: "Read by the server: this device found no text in the photo.",
+  fetching: "The server read this receipt because the receipt reader was still downloading.",
+  absent: "The server read this receipt because the receipt reader couldn't be downloaded.",
+  full: "The server read this receipt because this device doesn't have enough storage for the receipt reader.",
+  paused: UNREAD,
+  slow: UNREAD,
+  failed: UNREAD,
+  nothing: UNREAD,
 };
 
 /** What a weighed line weighs. null for the others. */
@@ -140,7 +142,7 @@ function HereNote({ scan }: { scan: Scan }) {
   const said = !S.phoneReads()
     ? ""
     : scan.ms
-      ? `Read on this device in ${(scan.ms / 1000).toFixed(1)} s. The photo stayed here.`
+      ? `Read on this device in ${(scan.ms / 1000).toFixed(1)} s. The photo wasn't sent.`
       : BY_SERVER[scan.byServer ?? ""];
   return said ? (
     <p className="muted small-note" role="status">
@@ -410,18 +412,19 @@ export function ReceiptSheet({
       const line = weight ? null : readSize(l.text),
         size = weight ? { qty: 1, unit: weight.unit } : line?.pack ? line.size : parseSize(l.size);
       const offers = known.filter(p => p.key === key && p.storeUid === storeUid);
-      // The offer this line is: the same barcode, else the same size, else the store's only offer when nothing tells
+      // The offer this line is: the same barcode, else the product its words are, else the same size, else the store's only offer when nothing tells
       // them apart. A different size or barcode is a different product: a new offer, never written over the old one's
       // product and link. A product saved under the line's own printed words is that product; one another line of this
       // receipt just wrote is not.
       const free = offers.filter(o => (written.get(o.uid) ?? words) === words),
-        byName = free.find(o => o.product && textKey(o.product) === words && !(l.code && o.code && o.code !== l.code));
-      const found = byName ?? receiptOffer(free, size, l.code ?? ""),
+        sameNumber = (o: S.StorePrice) => !!l.code && !!o.code && sameCode(o.code, l.code, storeName),
+        byName = free.find(o => o.product && textKey(o.product) === words && (!l.code || !o.code || sameNumber(o)));
+      const found = byName ?? receiptOffer(free, size, l.code ?? "", l.text, storeName),
         several = shared(x);
       const proven =
         !!found &&
         found !== "unsure" &&
-        (found === byName || (!!l.code && found.code === l.code) || (!!size && sameSize(found, size)));
+        (found === byName || sameNumber(found) || isProduct(found, l.text) || (!!size && sameSize(found, size)));
       const m = several && !proven ? null : found;
       // several there and nothing to tell which: the price paid is recorded, not guessed into one
       if (m === "unsure") continue;
@@ -457,7 +460,7 @@ export function ReceiptSheet({
         code: l.code || target?.code || "",
       } as S.StorePrice);
       // The barcode number, by which the next receipt's line is known, at any store
-      if (l.code && l.code !== target?.code) S.setOfferCode(offerUid, l.code);
+      if (l.code && !(target && sameNumber(target))) S.setOfferCode(offerUid, l.code);
     }
     for (const [uid, p] of sums)
       S.setPaid(uid, {
@@ -748,7 +751,7 @@ export function ReceiptSheet({
           <div className="foot">
             {told && (
               <p className="muted small-note foot-note">
-                Corrections to receipt suggestions may be used to improve accuracy for all users.
+                Shares the printed text and the corrected name. Anyone can download the list.
               </p>
             )}
             <div className="receipt-total" role="status">
@@ -955,7 +958,7 @@ function ItemPicker({
             ),
         )}
       </div>
-      {typed && fit.length === 0 && <p className="muted">Nothing like that in your items.</p>}
+      {typed && fit.length === 0 && <p className="muted">No matching items.</p>}
     </Sheet>
   );
 }

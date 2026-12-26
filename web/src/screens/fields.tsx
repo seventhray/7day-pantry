@@ -191,11 +191,11 @@ export function TickAll({ count, picked, onAll }: { count: number; picked: numbe
   return (
     <div className="spread">
       <label className="tick all">
-        <input ref={box} type="checkbox" checked={all} onChange={() => onAll(!all)} aria-label="Tick all" />
+        <input ref={box} type="checkbox" checked={all} onChange={() => onAll(!all)} aria-label="Check all" />
         All
       </label>
       <span className="muted small-note">
-        {picked} of {count} ticked
+        {picked} of {count} checked
       </span>
     </div>
   );

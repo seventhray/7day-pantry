@@ -5,6 +5,7 @@ import { keyOf } from "./parse.ts";
 import { isWeight, unitPrice, printedOf, type Pack } from "../../shared/sizes.ts";
 import { addLine, addQty, lastMeasured, lineTotal, priceFits, sizeOf } from "../../shared/totals.ts";
 import { guessSection } from "../../shared/sections.ts";
+import { sameCode, sameProduct } from "../../shared/same-product.ts";
 
 export type Item = {
   uid: string;
@@ -820,9 +821,9 @@ export function estimate(x: Item, offer?: StorePrice, paid?: Paid): number | nul
 }
 
 /**
- * The store offer a receipt line is: the same barcode, else the same size, else the store's only offer when nothing
- * tells them apart. null: a new offer (a different size or barcode is a different product, never written over the old
- * one's product and link). "unsure": several offers and nothing to choose by.
+ * The store offer a receipt line is: the same barcode, else the one whose product the printed words are, else the same
+ * size, else the store's only offer when nothing tells them apart. null: a new offer (a different size or barcode is a
+ * different product, never written over the old one's product and link). "unsure": several offers and nothing to choose by.
  */
 /** Whether a size printed on a receipt can be this offer's: the whole package's, each one's, or how many. */
 export const sameSize = (o: StorePrice, size: { qty: number; unit: string }) =>
@@ -832,18 +833,27 @@ export const sameSize = (o: StorePrice, size: { qty: number; unit: string }) =>
       Math.abs(printedOf({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack).qty - size.qty) < 0.01) ||
       (size.qty === o.pack.count && ["ct", "pack", "each"].includes(size.unit))));
 
+/** Whether these printed words are the offer's product. */
+export const isProduct = (o: StorePrice, text: string) =>
+  !!text && !!o.product && sameProduct(text, o.product, o.sizeQty > 0 ? { qty: o.sizeQty } : null);
+
 export function receiptOffer(
   offers: StorePrice[],
   size: { qty: number; unit: string } | null | undefined,
   code: string,
+  text = "",
+  store = "",
 ): StorePrice | null | "unsure" {
-  const byCode = code ? offers.find(o => o.code === code) : undefined;
+  const other = (o: StorePrice) => !!code && !!o.code && !sameCode(o.code, code, store);
+  const byCode = code ? offers.find(o => o.code && !other(o)) : undefined;
   if (byCode) return byCode;
+  const byWords = offers.filter(o => !other(o) && !(size && o.sizeQty > 0 && !sameSize(o, size)) && isProduct(o, text));
+  if (byWords.length === 1) return byWords[0]!;
   const bySize = size ? offers.find(o => sameSize(o, size)) : undefined;
-  if (bySize && !(code && bySize.code && bySize.code !== code)) return bySize;
+  if (bySize && !other(bySize)) return bySize;
   if (offers.length === 1) {
     const o = offers[0];
-    const differs = (!!code && !!o.code && o.code !== code) || (!!size && o.sizeQty > 0 && !sameSize(o, size));
+    const differs = other(o) || (!!size && o.sizeQty > 0 && !sameSize(o, size));
     return differs ? null : o;
   }
   if (offers.length > 1 && !size && !code) return "unsure";

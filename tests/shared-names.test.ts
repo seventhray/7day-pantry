@@ -16,6 +16,7 @@ import {
   handedOut,
   markFor,
   meaningsOf,
+  namesOf,
   type Correction,
   type Line,
 } from "../shared/shared-names.ts";
@@ -76,15 +77,16 @@ const lines = new Map<string, Line>(),
   put = (...all: Correction[]) => all.forEach(c => add(lines, c, "2026-12"));
 put(says("a", "BC SDNLY SL", "Pasta salad"), says("b", "BC SDNLY SL", "Suddenly Salad"));
 check(
-  "a name in grocery words is handed out from the first one; another waits for three",
-  handedOut(lines.values())
-    .map(r => r[3])
+  "a name in grocery words is good from the first one; another waits for three",
+  namesOf(lines.get("Walmart\nBC SDNLY SL\n")!)
+    .map(n => n[0])
     .join() === "Pasta salad",
-  handedOut(lines.values()),
+  [...lines.values()],
 );
-put(says("b", "BC SDNLY SL", "suddenly salad"), says("c", "BC SDNLY SL", "Suddenly Salad"));
-check("the same device twice is one", handedOut(lines.values()).length === 1, handedOut(lines.values()));
-put(says("d", "BC SDNLY SL", "Suddenly Salad"));
+check("printed words that aren't grocery words wait for three devices", handedOut(lines.values()).length === 0);
+put(says("b", "BC SDNLY SL", "suddenly salad"), says("b", "BC SDNLY SL", "Suddenly Salad"));
+check("the same device twice is one", handedOut(lines.values()).length === 0, handedOut(lines.values()));
+put(says("c", "BC SDNLY SL", "Suddenly Salad"), says("d", "BC SDNLY SL", "Suddenly Salad"));
 const rows = handedOut(lines.values());
 check(
   "a line has several meanings, the likeliest first, with how many gave each",
@@ -96,6 +98,56 @@ put(says("a", "BC SDNLY SL", "Suddenly Salad"));
 check("who changes their mind takes the first answer back", handedOut(lines.values()).length === 1, [
   ...lines.values(),
 ]);
+put(says("d", "BC SDNLY SL", "Suddenly Salad"));
+
+// A misread receipt, with somebody's words beside the product
+const someone = (text: string, code = "", devices = 1) => {
+  const m = new Map<string, Line>();
+  for (let i = 0; i < devices; i++) {
+    const c = asCorrection(says(`${i}`, text, "Milk", "Walmart", code));
+    if (c) add(m, c, "2026-12");
+  }
+  return { kept: m.size, out: handedOut(m.values()) };
+};
+const refused = [
+  "MILK jane@example.com",
+  "MILK www.example.com",
+  "MILK EXAMPLE.COM",
+  "MILK (555) 123-4567",
+  "MILK 555-123-4567",
+  "MILK 123 MAIN ST",
+  "MILK 9 N ELM GROVE ROAD",
+  "MILK APT 4 12 LONG LANE",
+].filter(t => someone(t).kept);
+check("an address, a phone number or an email address on a line keeps all of it here", !refused.length, refused);
+check(
+  "a price beside an @, and St. Louis ribs, are no address",
+  someone("MILK 2@3.99").kept === 1 && someone("2 LB ST LOUIS RIBS").kept === 1,
+);
+check(
+  "a person's name beside the product isn't handed out from one device or two",
+  ["MILK JANE EXAMPLE", "MILK JAMES SMITH", "MILK LEE"].every(t => !someone(t, "", 2).out.length),
+);
+check(
+  "…with a product number the line goes out by that, without the words",
+  JSON.stringify(someone("MILK JANE EXAMPLE", "078742351865").out) === '[["Walmart","","078742351865","Milk",1]]',
+  someone("MILK JANE EXAMPLE", "078742351865").out,
+);
+check("a number that can be a phone number isn't handed out either", !someone("MILK JANE", "5552234567").out.length);
+check("what three devices have printed is the store's", someone("MILK ORZIGO", "", 3).out[0]?.[1] === "MILK ORZIGO");
+check(
+  "short forms, sizes and amounts go out from the first one",
+  ["GV WHL MLK GAL", "MILK 2% 64OZ", "ORG MLK 1/2 GAL", "2 @ 3.99 MILK"].every(t => someone(t).out[0]?.[1]),
+);
+const mixed = ["YOGURT", "APPLES", "MILK"].map(t => says("a", t, t));
+check(
+  "the list is in the order of the words, not in the order they came",
+  handedOut(
+    new Map(mixed.map(c => [c.text, { ...c, names: [{ name: "Milk", month: "2026-12", marks: ["a"] }] }])).values(),
+  )
+    .map(r => r[1])
+    .join() === "APPLES,MILK,YOGURT",
+);
 put(says("z", "LOCAL THING", "Dannys zork"));
 forget(lines, new Date("2027-11-30"));
 const after = lines.has("Walmart\nLOCAL THING\n");
@@ -104,6 +156,13 @@ check(
   "a name nobody else gave goes within 12 months",
   after && !lines.has("Walmart\nLOCAL THING\n") && lines.size === 1,
 );
+const held = new Map<string, Line>(),
+  jane = asCorrection(says("a", "MILK JANE EXAMPLE", "Milk", "Walmart", "078742351865"))!;
+add(held, jane, "2026-12");
+forget(held, new Date("2027-11-30"));
+const kept11 = held.size;
+forget(held, new Date("2027-12-01"));
+check("…and so do printed words that nobody else got", kept11 === 1 && held.size === 0);
 
 // Looking up
 const call = meaningsOf([
@@ -265,7 +324,7 @@ try {
     get = (tag = "") => fetch(`${APP}/api/names`, { headers: tag ? { "if-none-match": tag } : {} });
   const list = async () => ((await (await get()).json()) as { names: unknown[][] }).names;
   check("an empty list at first", (await list()).length === 0);
-  await post([says("a", "KETTL CHIP", "Kettlebrand"), says("a", "OG BNNA", "Bananas")], "1.1.1.1");
+  await post([says("a", "KETTL CHIP", "Kettlebrand"), says("a", "OG BNNS", "Bananas")], "1.1.1.1");
   await post([says("b", "KETTL CHIP", "Kettlebrand")], "1.1.1.1");
   await post([says("c", "KETTL CHIP", "Kettlebrand")], "1.1.1.1");
   check(
@@ -316,7 +375,7 @@ try {
   );
   // The model looks at new names
   await post(
-    [says("g", "HOVEN WHT", "Bread"), says("g", "HOVEN WHT CRKR", "Wovenettes"), says("g", "ASPRN", "Sarah pills")],
+    [says("g", "GRN WHT", "Bread"), says("g", "WHT CRKR", "Wovenettes"), says("g", "ASPRN", "Sarah pills")],
     "7.7.7.7",
   );
   const named = async (n: string) => (await list()).some(r => r[3] === n);
@@ -343,11 +402,11 @@ try {
   );
   check(
     "it was told the store, the printed words and the names, and no mark",
-    asked.includes("Store: Walmart\nPrinted: HOVEN WHT\nNames:\n1. Bread") && !/[0-9a-f]{16}/.test(asked.join()),
+    asked.includes("Store: Walmart\nPrinted: GRN WHT\nNames:\n1. Bread") && !/[0-9a-f]{16}/.test(asked.join()),
     asked.slice(-3),
   );
   const times = asked.length;
-  await post([says("h", "HOVEN WHT", "Crackers")], "8.8.8.8");
+  await post([says("h", "GRN WHT", "Crackers")], "8.8.8.8");
   await script("--review");
   await script("--review");
   check(

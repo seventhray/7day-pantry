@@ -100,7 +100,7 @@ export const putMeal = (m: { uid?: string; day: string; recipeUid?: string; text
 /** Take a meal off the plan, with Undo. */
 export const deleteMeal = (m: Meal) => {
   queue("deleteMeal", { mealUid: m.uid });
-  offerUndo(`Took ${m.text} off the plan`, () => putMeal(m));
+  offerUndo(`Removed ${m.text} from the plan`, () => putMeal(m));
 };
 
 /** Delete a recipe, with Undo. */

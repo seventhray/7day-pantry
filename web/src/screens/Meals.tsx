@@ -226,7 +226,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                       {!placing && (
                         <button
                           className="icon small-icon"
-                          aria-label={`Take ${m.text} off the plan`}
+                          aria-label={`Remove ${m.text} from the plan`}
                           onClick={() => S.deleteMeal(m)}
                         >
                           <CloseIcon size={16} />
@@ -266,7 +266,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
         </p>
       ) : (
         meals.length === 0 &&
-        !placing && <p className="muted">Nothing planned. Tap Add on a day, or Add to meal plan on a recipe.</p>
+        !placing && <p className="muted">No meals planned. Tap Add on a day, or Add to meal plan on a recipe.</p>
       )}
       <button className="plain small with-icon to-calendar" onClick={() => setCalendar(true)}>
         <OpenIcon size={16} /> Calendar link
@@ -583,8 +583,8 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
             <div className="hint" role="alert">
               <span>
                 {sure === "replace"
-                  ? "The old link stops working, and everyone who follows the plan adds the new one."
-                  : "The plan stops updating in every calendar that follows it."}
+                  ? "The old link will stop working. Everyone who uses it has to add the new one."
+                  : "The plan will stop updating in every calendar that uses the link."}
               </span>
               <button
                 className="plain small danger-text"

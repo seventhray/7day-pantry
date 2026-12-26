@@ -1,5 +1,6 @@
 // An item at a store: products, prices and sizes.
 import { useState, useRef, useEffect } from "react";
+import { sameProduct } from "../../../shared/same-product.ts";
 import { formatSize, readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
 import { searchLink, readPastedLink, domainOf, readsPrice } from "../../../shared/stores.ts";
 import { has } from "../extras.ts";
@@ -34,6 +35,17 @@ export function StoreOption({
     .filter(p => p.key === itemKey && p.storeUid === store.uid)
     .sort((a, b) => Number(b.uid === plainUid) - Number(a.uid === plainUid) || a.at - b.at);
   const [blank, setBlank] = useState<string[]>([]); // new offers being typed, not saved yet
+  const [picked, setPicked] = useState<string[] | null>(null); // to merge, while there are more than two to pick from
+  const merge = (uids: string[]) => {
+    const [a, b] = offers.filter(o => uids.includes(o.uid));
+    if (a && b) S.mergeOffers(a, b, name);
+    setPicked(null);
+  };
+  const pick = (uid: string) => {
+    const now = picked!.includes(uid) ? picked!.filter(u => u !== uid) : [...picked!, uid];
+    if (now.length === 2) merge(now);
+    else setPicked(now);
+  };
   const here_ = useRef<HTMLLIElement>(null);
   // Back from this store's page with the item's sheet open: go to the field the page was for. A product's page puts the
   // cursor in that product's price; a search opens Paste link. No separate question.
@@ -177,15 +189,35 @@ export function StoreOption({
           usualUnit={usualUnit}
           pound={d.storePrices.some(p => p.key === itemKey && p.sizeUnit === "lb")}
           hint={i === 0 && paid ? `${money(paid.price, store.uid)} paid` : money(0, store.uid)}
+          picked={picked && r.offer ? picked.includes(r.uid) : null}
+          onPick={() => pick(r.uid)}
         />
       ))}
-      <button
-        aria-label="Add another size or product"
-        className="plain small add-offer with-icon"
-        onClick={() => setBlank([...blank, crypto.randomUUID().replace(/-/g, "").slice(0, 16)])}
-      >
-        <PlusIcon size={14} /> Add
-      </button>
+      <div className="offer-acts">
+        <button
+          aria-label="Add another size or product"
+          className="plain small with-icon"
+          onClick={() => setBlank([...blank, crypto.randomUUID().replace(/-/g, "").slice(0, 16)])}
+        >
+          <PlusIcon size={14} /> Add
+        </button>
+        {offers.length > 1 && (
+          <button
+            aria-label={picked ? "Cancel merging" : `Merge products at ${store.name}`}
+            className="plain small"
+            onClick={() =>
+              picked ? setPicked(null) : offers.length === 2 ? merge(offers.map(o => o.uid)) : setPicked([])
+            }
+          >
+            {picked ? "Cancel" : "Merge"}
+          </button>
+        )}
+      </div>
+      {picked && (
+        <p className="muted small-note" role="status">
+          Pick two that are the same product.
+        </p>
+      )}
       {pasting && d.sealed && <p className="muted small-note">The server opens the page to read its price.</p>}
       {pasting && (
         <form
@@ -288,6 +320,8 @@ function OfferRow({
   hint,
   usualUnit,
   pound,
+  picked,
+  onPick,
 }: {
   uid: string;
   offer?: S.StorePrice;
@@ -297,6 +331,8 @@ function OfferRow({
   hint: string;
   usualUnit: string;
   pound: boolean;
+  /** Whether it is picked for merging; null: nothing is being merged. */ picked: boolean | null;
+  onPick: () => void;
 }) {
   const [price, setPrice] = useState(offer && offer.price >= 0 ? plain(offer.price, store.uid) : "");
   const [size, setSize] = useState(
@@ -427,7 +463,16 @@ function OfferRow({
         onBlur={e => save(e.target.value, size)}
         onKeyDown={blur}
       />
-      {offer ? (
+      {picked !== null ? (
+        <button
+          className={picked ? "chip small on pick-offer" : "chip small pick-offer"}
+          aria-pressed={picked}
+          aria-label={`Merge ${offer?.product || "this price"}`}
+          onClick={onPick}
+        >
+          <CheckIcon size={14} />
+        </button>
+      ) : offer ? (
         <button
           className="icon small-icon remove-offer"
           aria-label={`Remove ${offer.product || "this price"} at ${store.name}`}
@@ -466,9 +511,10 @@ function OfferRow({
 }
 
 /**
- * A product at a store becomes a price for that product (a SKU): the offer with the same link is updated, a plain price
- * with no product yet takes it, or it is a new offer. The size is read from its name. Where the store's pages answer,
- * the page's own price and barcode number follow (shared/stores.ts, pagePrice). Returns the offer's uid.
+ * A product at a store becomes a price for that product (a SKU): the offer with the same link is updated, one from a
+ * receipt whose printed words are this product or a plain price with no product yet takes it, or it is a new offer. The
+ * size is read from its name. Where the store's pages answer, the page's own price and barcode number follow
+ * (shared/stores.ts, pagePrice). Returns the offer's uid.
  */
 function saveProduct(
   offers: S.StorePrice[],
@@ -485,15 +531,18 @@ function saveProduct(
 ) {
   const same = p.url ? offers.find(o => o.url === p.url) : undefined;
   const plain = offers.find(o => !o.product && !o.url);
-  const base = same ?? plain;
   const got = p.size ? null : readSize(p.product),
     size = p.size ?? got?.size ?? null;
+  const printed = offers.filter(o => !o.url && o.product && sameProduct(o.product, p.product, size)),
+    bought = !same && printed.length === 1 ? printed[0] : undefined;
+  const base = same ?? bought ?? plain,
+    paid = bought?.source === "receipt" && bought.price > 0; // what was paid stands, whatever the site says
   const offer = {
     name: p.name,
     storeUid: p.store.uid,
     product: p.product || base?.product || "",
     url: p.url,
-    cents: p.cents > 0 ? p.cents : (base?.price ?? -1),
+    cents: p.cents > 0 && !paid ? p.cents : (base?.price ?? -1),
     sizeQty: size?.qty ?? base?.sizeQty ?? 0,
     sizeUnit: size?.unit ?? base?.sizeUnit ?? "",
     ...(size ? { pack: got?.pack ?? null } : {}),
@@ -501,7 +550,7 @@ function saveProduct(
   const uid = S.putOffer({
     uid: base?.uid,
     ...offer,
-    source: p.cents > 0 ? (p.typed ? "typed" : "search") : ((base?.source as S.PriceSource | undefined) ?? ""),
+    source: p.cents > 0 && !paid ? (p.typed ? "typed" : "search") : ((base?.source as S.PriceSource | undefined) ?? ""),
   });
   if (p.url && readsPrice(p.url)) {
     reading?.(true);
@@ -515,13 +564,13 @@ function saveProduct(
         S.putOffer({
           uid,
           ...offer,
-          cents: r.price,
+          cents: paid ? offer.cents : r.price,
           sizeQty: sz?.qty ?? offer.sizeQty,
           sizeUnit: sz?.unit ?? offer.sizeUnit,
           ...(from ? { pack: from.pack } : {}),
-          source: "page",
+          source: paid ? "receipt" : "page",
         });
-      if (r.code) S.setOfferCode(uid, r.code);
+      if (r.code && !bought?.code) S.setOfferCode(uid, r.code);
     });
   }
   return uid;

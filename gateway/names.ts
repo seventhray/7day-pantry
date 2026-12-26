@@ -1,12 +1,23 @@
 // The shared list of receipt names (shared/shared-names.ts): taking corrections in, and handing the list out. No sign-in is
 // asked, so that the server can't tell whose a correction is. So little is taken, few from one address, and one address
-// counts once a line in an hour. Kept in a file beside the error reports; scripts/names.ts shows it and takes names out.
+// counts once a line in an hour. Kept in a file beside the error reports, in the order of the words, so that it doesn't say
+// which came together; scripts/names.ts shows it and takes names out.
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { add, asCorrection, forget, handedOut, lineKey, type Line } from "../shared/shared-names.ts";
+import {
+  add,
+  asCorrection,
+  asPrinted,
+  forget,
+  handedOut,
+  inOrderOfWords,
+  lastMonth,
+  lineKey,
+  type Line,
+} from "../shared/shared-names.ts";
 import { ERRORS_FILE } from "./errors.ts";
-import { dropOldest, json, listOut, quota, readBody, visitor, WINDOW_MS } from "./http.ts";
+import { json, listOut, quota, readBody, visitor, WINDOW_MS } from "./http.ts";
 
 export const NAMES_FILE = path.join(path.dirname(ERRORS_FILE), "names.json");
 type Kept = { lines: Line[]; /** Names taken out, in lower case: not taken in again. */ never: string[] };
@@ -17,7 +28,7 @@ export const readNames = (file = NAMES_FILE): Kept => {
 };
 export function writeNames(all: Kept, file = NAMES_FILE) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(`${file}.tmp`, JSON.stringify(all), { mode: 0o600 });
+  fs.writeFileSync(`${file}.tmp`, JSON.stringify({ ...all, lines: inOrderOfWords(all.lines) }), { mode: 0o600 });
   fs.renameSync(`${file}.tmp`, file);
 }
 /** Change the list, as it is now; false: nothing has changed. */
@@ -71,7 +82,10 @@ export async function namesIn(req: IncomingMessage, res: ServerResponse) {
       n++;
     }
     forget(lines, new Date(now));
-    dropOldest(lines, MAX_LINES);
+    // Too many: the ones not seen for longest go
+    if (lines.size > MAX_LINES)
+      for (const l of [...lines.values()].sort((a, b) => (lastMonth(a) < lastMonth(b) ? 1 : -1)).slice(MAX_LINES))
+        lines.delete(lineKey(l));
     return n > 0;
   });
   came.set(who, before);
@@ -81,17 +95,21 @@ export async function namesIn(req: IncomingMessage, res: ServerResponse) {
 
 export const namesOut = listOut(NAMES_FILE, () => ({ names: handedOut(readNames().lines) }));
 
+/** What was taken before the rules for it were what they are now goes. */
+function outgrown(lines: Map<string, Line>) {
+  for (const [k, l] of lines) if (!asPrinted(l)) lines.delete(k);
+}
+const tidyNames = () =>
+  changeNames(lines => {
+    const names = () => [...lines.values()].reduce((n, l) => n + l.names.length + (l.guess ? 1 : 0), 0),
+      had = names();
+    forget(lines, new Date());
+    outgrown(lines);
+    return names() < had;
+  });
+tidyNames();
 /** Once a day too, as the privacy page says when a name goes, whether or not another comes in. */
-setInterval(
-  () =>
-    changeNames(lines => {
-      const names = () => [...lines.values()].reduce((n, l) => n + l.names.length + (l.guess ? 1 : 0), 0),
-        had = names();
-      forget(lines, new Date());
-      return names() < had;
-    }),
-  24 * HOUR,
-).unref();
+setInterval(tidyNames, 24 * HOUR).unref();
 setInterval(() => {
   const now = Date.now();
   for (const [who, all] of came) if (!all.some(c => now - c.at < HOUR)) came.delete(who);

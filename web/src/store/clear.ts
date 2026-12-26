@@ -1,12 +1,11 @@
 // Nothing of a household stays on this device.
-import { APART_KEY, BEFORE_KEY, CACHE_KEY, DB, DRAFT_KEY, EMPTY, LEAVING_KEY, SEEN_KEY, app, bump } from "./base.ts";
-import { COOKING_KEY, NOW_KEY } from "../cooking.ts";
-import { TIMERS_KEY, dropTimers } from "../timers.ts";
+import { EMPTY, app, bump } from "./base.ts";
+import { clearKept } from "./kept.ts";
+import { dropTimers } from "../timers.ts";
 import { disk, forgetCopy, notesHere, tabs, unsaved, writeNotes } from "./storage.ts";
 import { drafts, texts } from "./recipe-texts.ts";
 import { behindHome, dropBehind, homeStore, tooBig, troubleNow } from "./household.ts";
 import { scans } from "./scans.ts";
-import { WAITING } from "./shared-prices.ts";
 
 /**
  * Nothing of the household stays on this phone. told: another tab of the app did it, and this one follows. keepWaiting:
@@ -50,25 +49,16 @@ export async function clearHousehold(told = false, keepWaiting = false, keepHome
         keepHome ? null : homeStore.clear(),
         behind ? dropBehind() : null,
       ]);
-  if (!told)
-    for (const k of [
-      SEEN_KEY,
-      APART_KEY,
-      CACHE_KEY,
-      LEAVING_KEY,
-      BEFORE_KEY,
-      DRAFT_KEY,
-      TIMERS_KEY,
-      COOKING_KEY,
-      NOW_KEY,
-      `list.keys:list:${DB}`,
-      ...(keepWaiting ? [] : [WAITING, ...notesHere()]),
-    ])
-      try {
-        localStorage.removeItem(k);
-      } catch {
-        /* none */
-      }
+  if (!told) {
+    clearKept(keepWaiting);
+    if (!keepWaiting)
+      for (const k of notesHere())
+        try {
+          localStorage.removeItem(k);
+        } catch {
+          /* none */
+        }
+  }
   dropTimers();
   await cleared;
   app.trouble = troubleNow();

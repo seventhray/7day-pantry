@@ -17,196 +17,315 @@
     <main>
       <p class="top"><a href="/">Back to the app</a></p>
       <h1>Privacy</h1>
-
       <p>
-        The person or group who set up this server runs it. They decide how long backups and logs are kept, and who can
-        use the server. The developers of the app don't run it and get no data from it. If you don't know who runs this
-        server, ask the person who gave you its address.
+        This page describes how the self-hosted version of 7day Pantry handles your information. The person or
+        organization running this server decides who can use it, which services it connects to and how long to keep logs
+        and backups.
       </p>
-      <p>This page says what the app itself does with your data.</p>
-
+      <p>
+        The app does not automatically send your data to its developers. For questions about this server, contact its
+        operator. If you don’t know who that is, ask the person who gave you the server address.
+      </p>
+      <h2 id="summary">Privacy at a glance</h2>
+      <p>
+        Your device encrypts your household’s lists, recipes, meal plans and purchase history before syncing them.
+        Everyone in your household can read them. The server cannot read the encrypted copies.
+      </p>
+      <p>
+        Some features send information separately so the server can process it. For example, a product search sends the
+        item and store names. Receipt suggestions are on by default on new installations. If you share corrections or
+        prices, the product details may appear in publicly downloadable lists.
+      </p>
+      <p>
+        You can change the three <a href="#receipts">receipt settings</a> on each device. You can also
+        <a href="#delete">delete your account or household</a>.
+      </p>
       <nav aria-label="On this page">
         <ul>
-          <li><a href="#encrypted">What the server can't read</a></li>
+          <li><a href="#summary">Privacy at a glance</a></li>
+          <li><a href="#encrypted">What end-to-end encryption protects</a></li>
           <li><a href="#stored">What the server knows</a></li>
-          <li><a href="#features">What some features send</a></li>
+          <li><a href="#features">What individual features send</a></li>
+          <li><a href="#receipts">Receipt scanning and sharing</a></li>
           <li><a href="#device">What stays on your device</a></li>
+          <li><a href="#kept">How long the server keeps data</a></li>
           <li><a href="#delete">Delete your account and data</a></li>
-          <li><a href="#security">Security</a></li>
+          <li><a href="#unopened">Inactive households</a></li>
+          <li><a href="#security">Security and recovery</a></li>
         </ul>
       </nav>
-
-      <h2 id="encrypted">What the server can't read</h2>
-      <p>Your device encrypts this before sending it. The server stores the encrypted copy and doesn't have the key.</p>
+      <h2 id="encrypted">What end-to-end encryption protects</h2>
+      <p>Your household’s devices hold the keys to the following information.</p>
       <ul>
-        <li>The first names of the people in your household, the household's name and the names of your devices</li>
-        <li>Your lists, items, notes and stores, and who added or bought what</li>
+        <li>Members’ first names, the household name and device names</li>
+        <li>Shopping lists, items, notes, stores and records of who added or bought each item</li>
         <li>Prices, purchase history and receipts</li>
-        <li>Your recipes and meal plan</li>
+        <li>Recipes and meal plans</li>
       </ul>
       <p>
-        Everyone in your household can see all of this. The section
-        <a href="#features">What some features send</a> lists the exceptions.
+        The server stores an encrypted copy so your devices can stay in sync. If you use one of the
+        <a href="#features">features described below</a>, the information you send separately is readable by the service
+        that processes it.
       </p>
-
       <h2 id="stored">What the server knows</h2>
+      <p>
+        The server uses the following information to manage access, sync devices, diagnose problems and prevent misuse.
+      </p>
       <ul>
         <li>
-          ID numbers for your household, your account and each of your devices, which of them belong together, and who
-          is an admin
+          ID numbers for households, accounts and devices, the relationships between them and which members are
+          administrators
         </li>
         <li>
-          When your household was started, when each person joined, when each device signed in, and the last day each
-          person used the app
+          When the household was created, when each member joined, when each device signed in and the last day each
+          member used the app
         </li>
-        <li>For each change you make: which device sent it, when, and roughly how large it is</li>
-        <li>When each device connects, and how much data your household sends in a day</li>
+        <li>Which device sent each change, when it sent it and the approximate size of the change</li>
+        <li>Device connection times and the amount of data each household sends per day</li>
         <li>
-          Whether you have an open invite, a recovery code or a code for another device, and when it was made or
-          expires. The server can check a code, but it never gets the code itself.
+          Whether an invitation, recovery code or device sign-in code exists, when it was created and when it expires,
+          if applicable
         </li>
-        <li>How well syncing worked each day, added up for everyone, and when each device last sent its numbers</li>
-        <li>
-          Your IP address, in memory, to limit misuse. The app doesn't save it. A service that carries the traffic to
-          this server can see it too.
-        </li>
+        <li>Daily sync statistics across all users and the last time each device reported them</li>
       </ul>
-
-      <h2 id="features">What some features send</h2>
+      <p>The server can verify a code without receiving the code itself.</p>
       <p>
-        The server has to read something to do these jobs. They run only when someone in your household uses them or
-        turns them on. The two below about receipt names have settings of their own. The app hides the ones this server
-        doesn't have.
+        The app uses your IP address in memory to prevent misuse. The server operator’s network providers and any
+        services that route your connection may also see your IP address.
       </p>
-      <h3>Product search</h3>
-      <p>The server gets the item's name and the store, and passes them to the search service its operator chose.</p>
-      <h3>Product and recipe links</h3>
+      <h2 id="features">What individual features send</h2>
       <p>
-        When you add a product or import a recipe from a link, the server opens that page to read it. The website sees
-        the server's address and doesn't get yours.
+        Available features depend on how the operator configured this server. Ask the operator which outside providers
+        they use.
       </p>
-      <h3>Receipt photos</h3>
+      <h3>Product searches and links</h3>
       <p>
-        Your device reads the photo itself where it can. If it can't, the app asks whether to send the photo to the
-        server. The server keeps the photo in memory while it reads it and doesn't save it to disk.
-      </p>
-      <h3>Pictures of lists and recipes</h3>
-      <p>
-        The app asks each time before it sends a picture you import. The AI service that this server's operator chose
-        reads it.
-      </p>
-      <h3>Receipt lines your device can't read</h3>
-      <p>
-        When your device can't work out a product's name on a receipt, it sends the text printed on that line, its
-        product number, and the store if it's a well-known chain. The server's AI service suggests a name. Your account
-        and household aren't sent, and neither are prices or the photo. This happens only while
-        <b>Suggest product names from receipts</b> is on in Settings.
+        When you search for a product in the app, the server sends the item and store names to the search service the
+        operator has chosen.
       </p>
       <p>
-        The server keeps the printed text and the suggested name for up to 12 months, so the same line isn't asked about
-        again. The setting is on for devices that first opened the app in version 1.2.0 or later. On older ones it's off
-        until you turn it on. Lines with a long number, or with a word such as prescription, card or member, aren't
-        sent.
-      </p>
-      <h3>Corrected receipt names</h3>
-      <p>
-        When you correct an item's name on a receipt, your device sends the text printed on that line, its product
-        number, the new name, and the store if it's a well-known chain. The server adds them to a list that every
-        household on it downloads, so the same line gets the right name next time. The list doesn't say who added a
-        name.
+        When you add a product or import a recipe from a link, the server opens the page. The website sees the server’s
+        IP address. The link itself may contain identifying information.
       </p>
       <p>
-        The app tells you before the first one is sent. You can turn this off with
-        <b>Share corrected receipt names</b> in Settings. Lines with a long number, or with a word such as prescription,
-        card or member, aren't sent.
+        If you tap a product or recipe link, or use a store’s <b>Search</b> button, your browser opens the site
+        directly. The site, or DuckDuckGo for some stores, can then see your IP address and any search terms you send.
       </p>
+      <h3>Photos of lists and recipes</h3>
       <p>
-        A new name made of common grocery words goes to other households right away. Any other name goes to them after 3
-        devices have sent it.
+        The app asks each time before sending a picture to the server. The AI service chosen by the operator reads it.
       </p>
+      <h3>Calendar links</h3>
       <p>
-        If this server has an AI service, it checks new names once an hour. It gets the printed text, the store and the
-        names. If a name fits the printed text, it goes to other households. If it doesn't fit, it goes to them only
-        after 3 devices have sent it. If it looks private or rude, it's deleted.
+        Calendar sharing is off by default. If an administrator turns it on, the server can read the dates and names of
+        everyone’s planned meals. Anyone with the link can see that information, including any calendar service you add
+        it to.
       </p>
+      <h3>Feedback and email</h3>
       <p>
-        A name that other households don't get is deleted within 12 months after a device last sent it. The server
-        doesn't keep who sent a name.
-      </p>
-      <h3>Calendar link</h3>
-      <p>
-        This is off unless an admin turns it on for the household. While it's on, the server can read the dates and
-        names of everyone's planned meals. Anyone who has the link can see them too, including the calendar service you
-        add it to.
-      </p>
-      <h3>Feedback</h3>
-      <p>
-        When you send feedback, the operator of this server gets your message, your first name, the app version, your
-        type of device, your household's and account's ID numbers, and your email if you add it.
+        When you send feedback, the server operator receives your message, first name, app version, device type,
+        household ID and account ID. You can include an email address for a reply.
       </p>
       <h3>Error reports</h3>
       <p>
-        These are off unless you allow them. They go to this server. A report has the error, where in the app's code it
-        happened, the app version, your type of device and browser, the screen you were on, whether you were online, and
-        the last few actions in the app, such as "add item". It has no name and no ID.
+        Error reporting is off by default. If you enable it, the app sends the error, its location in the code, the app
+        version, your device and browser type, the current screen, your connection status and a few recent actions, such
+        as “add item.”
       </p>
-
+      <p>
+        The app filters out quoted text, links and long numbers before sending a report. It does not add your name or an
+        account, household or device ID.
+      </p>
+      <h2 id="receipts">Receipt scanning and sharing</h2>
+      <h3>Receipt photos</h3>
+      <p>
+        Your device tries to read each photo locally. If it can’t, the app asks before sending the photo to the server.
+        The server reads it in memory and does not save the photo to disk.
+      </p>
+      <h3>Your three receipt settings</h3>
+      <p>
+        Reading a photo on your device can still result in receipt text being sent to the server. You can change each of
+        the following options independently in <b>Settings</b>. Your choices apply to this device. When you sign out or
+        leave the household, the app turns off sharing of names and prices that you had turned on. The suggestion
+        setting stays as it is.
+      </p>
+      <p>
+        The app doesn’t send a line if it finds a long number, a phone number, an email or street address, or a word
+        such as “prescription,” “card” or “member” on it. It can miss personal information, especially if the scanner
+        combines lines. Check the text before sharing corrections or prices.
+      </p>
+      <h3>Suggest product names from receipts</h3>
+      <p>
+        This setting is on by default on new installations. If you were already signed in on this device before version
+        1.2.0, the setting remains off unless you turned it on. Check <b>Settings</b> on each device.
+      </p>
+      <p>
+        If the app can’t identify a product, it can send the printed description, product number and recognized store
+        chain for a suggestion. The request excludes the photo, price, account ID and household ID.
+      </p>
+      <p>
+        The server can use its configured AI service to suggest a name. It keeps the printed description and suggestion
+        for up to 12 months to answer repeat requests.
+      </p>
+      <h3>Share corrected receipt names</h3>
+      <p>
+        The first time you make an eligible correction, the app displays a notice. Unless you’ve already turned sharing
+        off in <b>Settings</b>, tapping <b>Confirm</b> enables sharing and sends the correction. You can turn it off in
+        <b>Settings</b>.
+      </p>
+      <p>
+        Each correction includes the printed description, product number, corrected name and recognized store chain. The
+        server can immediately share a name made up of common grocery words. Other names generally require matching
+        contributions from three devices.
+      </p>
+      <p>
+        If the operator enables AI review, the AI service receives the printed description, store and proposed names for
+        hourly review. It can approve a matching name sooner. A rejected match requires agreement from three devices.
+        The server removes names flagged as private or offensive.
+      </p>
+      <p>
+        The server deletes unpublished names and printed descriptions within 12 months of the last submission. Published
+        ones have no fixed expiration date.
+      </p>
+      <h3>Share receipt prices</h3>
+      <p>
+        Price sharing is off by default. When it’s on and you confirm a receipt, the app queues eligible lines from
+        recognized chains. Each line includes the printed description, product number, product name, price, currency,
+        unit where applicable, store chain and month of purchase.
+      </p>
+      <p>
+        The app excludes skipped lines, the photo, the exact date, the store address and account and household IDs. It
+        sends each line separately within two days or when you next open the app after that. Turning sharing off clears
+        unsent prices.
+      </p>
+      <p>
+        The server keeps prices for up to 12 months. Names outside the common grocery vocabulary require contributions
+        from three devices before they appear in the price list.
+      </p>
+      <h3>Who can see shared data</h3>
+      <p>
+        Anyone with access to the server’s public pages can download the shared name and price lists without signing in.
+        The lists can include printed descriptions, store chains, product numbers, product names and prices. They do not
+        include the contributor’s account or household ID.
+      </p>
+      <p>
+        A printed description appears in the lists only if it consists of common product words, abbreviations and sizes,
+        or after three devices have sent the same line. Until then, the lists leave the description out.
+      </p>
+      <p>
+        For each distinct product line, the app sends a device-generated identifier so the server can recognize repeat
+        contributions. The name and price lists use separate identifiers. These identifiers do not appear in the
+        downloadable lists.
+      </p>
+      <p>
+        Contact the operator to request removal of a specific entry. Removing it from the server does not remove copies
+        others have downloaded.
+      </p>
+      <h3>Product number lookups</h3>
+      <p>
+        If the operator enables external lookups, the server may send an unfamiliar product number to UPCitemdb or
+        another configured service. The lookup includes only the product number.
+      </p>
       <h2 id="device">What stays on your device</h2>
       <p>
-        The app keeps your household's data, its keys, your sign-in and your settings in your browser's storage, so it
-        works without a connection. Anyone who can unlock your device can open the app and read your lists.
+        The app stores a local copy of your household data, encryption keys, sign-in information and settings so you can
+        use it offline. Anyone who can unlock your device can open the app.
       </p>
       <p>
-        The Android app's widgets show your list, meal plan or recipe on your home screen. Anyone who can see your home
-        screen can read them. Signing out or leaving the household empties them.
+        Android widgets can display your shopping list, meals or a recipe. Anyone who can see your home screen can read
+        them. Signing out or leaving the household clears the widgets.
       </p>
       <p>
-        The app uses one cookie, <code>list-test</code>. It lets the app read receipts faster. It has no ID in it and
-        isn't used to track you.
+        The app uses one cookie, <code>list-test</code>, to help read receipts faster. It contains no identifier and the
+        app does not use it for tracking.
+      </p>
+      <h3>When you sign out or leave</h3>
+      <p>
+        The app clears the household’s local copy when you sign out or leave, with the exceptions below. If interrupted,
+        it finishes the next time you open it. The device’s own settings and a random device ID remain until you clear
+        the app’s storage or the website’s data in your browser.
       </p>
       <p>
-        Signing out or leaving the household deletes your household's data from that device. Your settings and a random
-        device ID stay until you clear the website's data in your browser.
-      </p>
-
-      <h2 id="unopened">If nobody opens the app</h2>
-      <p>
-        The server deletes a household when none of its members has opened the app for 12 months. It deletes a household
-        after 30 days instead if the household has one member who made 5 or fewer changes, and takes up 8 KB or less on
-        the server. Adding, editing or deleting an item is one change. An Android widget connects about once an hour,
-        and that counts as opening the app.
+        Corrections, prices and error reports that haven’t been sent are deleted too. The app also forgets that you
+        allowed it to share them, so the next person on the device decides again.
       </p>
       <p>
-        The household is deleted 7 days after the 12 months or 30 days are over. If a member opens the app with a
-        connection during those 7 days, it isn't deleted. If a member's device still has the household's data, that
-        member can open the app and tap <b>Restore household</b>.
+        If you’re the only member and leave to join another household, your device keeps a copy until the new household
+        admits you. If the switch fails, the copy remains until you choose to restore or delete it.
       </p>
-
+      <p>
+        If an administrator removes you or deletes the household, open the app on each affected device while online and
+        tap <b>Continue</b> to clear its copy.
+      </p>
+      <h2 id="kept">How long the server keeps data</h2>
+      <p>
+        The server keeps your household’s records until the household is deleted. After deletion, old database files,
+        logs and backups may still contain copies. Ask the operator how long those copies are kept.
+      </p>
+      <p>
+        The server retains random device and household IDs and a short status message after sign-out, removal or
+        deletion so it can tell the device what happened. These records have no fixed expiration date. Shared receipt
+        data has <a href="#receipts">separate retention periods</a>.
+      </p>
       <section id="delete" class="box">
         <h2>Delete your account and data</h2>
-        <ol>
-          <li>Open <b>More</b>, then <b>Household</b>.</li>
+        <p>Your account is your membership in a household. Open <b>More</b>, then <b>Household</b>.</p>
+        <ul>
           <li>
-            To delete everything for everyone, tap <b>Delete household</b>. This takes effect after 7 days, and any
-            admin can cancel it until then. Only an admin can do this.
+            <b>Delete your account.</b> Tap <b>Leave household</b>. Your membership ends immediately. If you’re the only
+            administrator and other members remain, first choose <b>Manage</b>, then <b>Promote to Admin</b> for another
+            member. If you’re the only member, delete the household instead.
           </li>
           <li>
-            To delete only your own account, tap <b>Leave household</b>. This takes effect right away. What you added
-            stays in the household, with your first name on it.
+            <b>Delete the household for everyone.</b> An administrator can tap <b>Delete household</b>. Deletion takes
+            effect after seven days. Any administrator can cancel it during that period.
           </li>
-        </ol>
+        </ul>
+        <h3>What deletion removes</h3>
         <p>
-          The data is then removed from the server's database. The database's old files, logs and backups can hold it
-          for longer. The operator of this server decides how long.
+          Leaving removes your account, device sign-ins, recovery code and feedback. The household keeps the items you
+          added or bought, along with your first name.
         </p>
-        <p>If you can't sign in, ask an admin in your household or the operator of this server.</p>
+        <p>
+          Deleting the household removes its encrypted records, accounts, device registrations, invitations, codes,
+          calendar link and feedback from the active database. See <a href="#device">device storage</a> and
+          <a href="#kept">retention periods</a> for exceptions. Deletion does not automatically remove contributions to
+          the shared receipt lists.
+        </p>
+        <p>
+          If you can’t sign in, ask a household administrator or the server operator for help.
+          <b>Never send anyone your recovery code.</b>
+        </p>
       </section>
-
-      <h2 id="security">Security</h2>
+      <h2 id="unopened">Inactive households</h2>
       <p>
-        The app loads from this server, so you're trusting its operator to send you the real one. No outside security
-        firm has reviewed the encryption yet. If your household loses all its devices and recovery codes, nobody can
-        recover its data, including the operator.
+        The server schedules a household for deletion after 12 months of inactivity. The server uses a shorter period of
+        30 days only when all three conditions apply.
+      </p>
+      <ul>
+        <li>The household has one member.</li>
+        <li>That member has made five or fewer changes. Adding, editing or deleting an item counts as one change.</li>
+        <li>The household uses 8 KB or less on the server.</li>
+      </ul>
+      <p>
+        Deletion takes effect seven days after the inactivity period ends. If any member opens the app while online
+        during those seven days, the server cancels deletion. Offline use does not count. An Android widget normally
+        connects about once an hour, and a successful connection counts as activity.
+      </p>
+      <p>
+        If a device still has a local copy after deletion, open the app and tap <b>Restore household</b> to recover it.
+        To delete the local copy instead, tap <b>Start over</b>.
+      </p>
+      <h2 id="security">Security and recovery</h2>
+      <p>
+        Your device downloads the app and its updates from the server. You rely on the operator to deliver authentic
+        software. No independent security firm has reviewed the encryption.
+      </p>
+      <p>
+        <b
+          >If your household loses access to all its devices and recovery codes, no one can recover its encrypted
+          data.</b
+        >
       </p>
     </main>
   </body>

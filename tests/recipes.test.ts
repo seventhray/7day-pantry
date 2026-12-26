@@ -781,10 +781,10 @@ try {
   await until(ann, s => s.includes("Boil the pasta."));
   await click(ann, "Add to list");
   const lt = Object.fromEntries((await ticked(ann)) as [string, boolean][]);
-  const boxes = async (p: Page) => ((await ticked(p)) as [string, boolean][]).filter(([l]) => l !== "Tick all");
+  const boxes = async (p: Page) => ((await ticked(p)) as [string, boolean][]).filter(([l]) => l !== "Check all");
   const some = (all: [string, boolean][]) => all.filter(([, on]) => on).length;
   const allBox = (p: Page) =>
-    p.$eval("input[aria-label='Tick all']", e => {
+    p.$eval("input[aria-label='Check all']", e => {
       const i = e as HTMLInputElement;
       return i.indeterminate ? "some" : i.checked ? "all" : "none";
     });
@@ -797,9 +797,9 @@ try {
       (await ann.$eval(".add-ingredients .foot .primary", e => (e as HTMLButtonElement).disabled)),
     JSON.stringify(lt),
   );
-  await tick(ann, "Tick all");
+  await tick(ann, "Check all");
   check("…one box ticks them all", some(await boxes(ann)) === 4 && (await allBox(ann)) === "all");
-  await tick(ann, "Tick all");
+  await tick(ann, "Check all");
   check("…and takes them all off again", some(await boxes(ann)) === 0 && (await allBox(ann)) === "none");
   await tick(ann, "1 lb spaghetti");
   await tick(ann, "2 lemons, zested");
@@ -977,7 +977,7 @@ try {
     (await until(bob, s => !choosing(s) && !s.includes("Add to the shopping list?"))) &&
       (await bob.$(".day.place")) === null,
   );
-  await click(bob, "Take Lemon Spaghetti off the plan");
+  await click(bob, "Remove Lemon Spaghetti from the plan");
   await tab(bob, "Recipes");
   await bob.waitForSelector(".recipe-row");
   await bob.evaluate(() =>
@@ -1148,7 +1148,7 @@ try {
   };
   check("a meal planned later is in it soon after", await inFeed(true));
   await bob.evaluate(() =>
-    (document.querySelector("button[aria-label='Take Pizza night off the plan']") as HTMLButtonElement).click(),
+    (document.querySelector("button[aria-label='Remove Pizza night from the plan']") as HTMLButtonElement).click(),
   );
   check("…and one taken off is gone", await inFeed(false));
   check(
@@ -1211,7 +1211,7 @@ try {
     ),
   );
   check("…with nothing ticked", some(await boxes(ann)) === 0);
-  await tick(ann, "Tick all");
+  await tick(ann, "Check all");
   for (const l of ["1 cup water", "Salt to taste"]) await tick(ann, l);
   const goes = await ann.evaluate(() => document.querySelector(".goes-on")?.textContent ?? "");
   check(
@@ -1240,11 +1240,11 @@ try {
   await tab(bob, "Meals");
   await click(ann, "Done");
   await ann.evaluate(() =>
-    (document.querySelector("button[aria-label='Take Leftovers off the plan']") as HTMLButtonElement).click(),
+    (document.querySelector("button[aria-label='Remove Leftovers from the plan']") as HTMLButtonElement).click(),
   );
   check(
     "a meal comes off the plan, with Undo",
-    await until(ann, s => s.includes("Took Leftovers off the plan") && !s.includes("Leftovers\n")),
+    await until(ann, s => s.includes("Removed Leftovers from the plan") && !s.includes("Leftovers\n")),
   );
   await tab(bob, "Plan");
   await tab(ann, "Plan");

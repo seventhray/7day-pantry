@@ -176,7 +176,11 @@ device sends the printed text, the product number, the store if it is a known ch
 household. A mark made from a secret on the device lets one device count once a line; the marks of two lines have nothing in common. A line can
 have several names, each with a count, and the highest count is the likeliest. Two spellings of one name are counted together. A name in
 common grocery words is given to other households right away. Any other name waits until three devices have sent it, so a private name for
-something doesn't get around. Each device downloads the whole list, so the server doesn't learn what is looked up. From the pairs on it, the
+something doesn't get around. The printed words of a line go along only when each is a grocery word, a usual short form, a size or short for
+a word of the name (`plainPrinted`), or when three devices have sent the line: a misread receipt can have a customer's name beside a product.
+Without them the line goes out by its product number. A line with an address, a phone number or an email address never leaves the device, and
+the server refuses it too. The list and the server's file are in the order of the words, so they don't show which lines came together. Anyone
+can download the list without signing in. Each device downloads the whole list, so the server doesn't learn what is looked up. From the pairs on it, the
 device also learns what shortened words stand for, at each chain, and uses them on lines that nobody has corrected. `node scripts/names.ts`
 shows the list and takes names out.
 
@@ -215,8 +219,8 @@ The gateway knows visitors apart only when `LIST_IP_HEADER` is set (`.env.exampl
 
 ## What the server learns about people
 
-`web/public/privacy.html` says it for the people who use a server. It has to stay true. A change to what leaves a device, what is stored
-or how long it is kept changes that page too. Error reports (`shared/errors.ts`) are asked for once, leave out names and texts, and don't
+`web/public/privacy.html` says it for the people who use a server, and `deploy/privacy.html` for 7daypantry.com. They have to stay true. A change to what leaves a device, what is stored
+or how long it is kept changes both pages. Error reports (`shared/errors.ts`) are asked for once, leave out names and texts, and don't
 say whose device it was. There are no usage statistics.
 
 SpacetimeDB keeps every change in its files for good, deleted rows included. `scripts/clean-history.sh` makes the database anew from the
@@ -246,6 +250,8 @@ again. The devices send what the copy lacks: each keeps its last 500 changes for
 - **"Device", not "phone",** in what people read. Comments may say phone.
 - **Buttons** have the simplest word that informs: Add, not Add one more. Nouns for fields, verbs for buttons, sentence case.
 - **Messages** say what is wrong and the next step, without explaining.
+- **What the app keeps on a device** has a name in `web/src/store/kept.ts`, with until when. What belongs to the household goes when it is
+  cleared, and so does each "yes" to sharing. A name that isn't on the list fails a test.
 - **What can be undone** shows Undo for six seconds, and then until the next tap on anything else. What can't asks first.
 - **Touch areas** are 44 px, even where the button looks smaller.
 - **Sizes** are counted in `--u` (`web/src/style/theme.css`), which grows half as fast as the text. The text goes from 70% to 200%, and

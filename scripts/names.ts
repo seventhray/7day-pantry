@@ -6,7 +6,7 @@ import { reviewNames } from "../gateway/names-model.ts";
 import { readNames, writeNames } from "../gateway/names.ts";
 import { readPrices, writePrices } from "../gateway/prices.ts";
 import { LLM } from "../gateway/settings.ts";
-import { handedOut } from "../shared/shared-names.ts";
+import { handedOut, namesOf } from "../shared/shared-names.ts";
 
 const [arg = "", ...more] = process.argv.slice(2),
   kept = readNames();
@@ -35,14 +35,18 @@ if (arg === "--remove") {
 } else {
   const words = [arg, ...more].join(" ").toLowerCase();
   for (const l of kept.lines) {
-    const out = handedOut([l]).map(r => r[3]),
+    const out = namesOf(l).map(([name]) => name),
+      row = handedOut([l])[0],
+      without = [!row?.[1] && "words", l.code && !row?.[2] && "number"].filter(Boolean).join(" and "),
       said = (n: (typeof l.names)[number]) => (n.fits === undefined ? "" : n.fits ? ", fits" : ", doesn't fit"),
       says = [
         l.store || "any store",
         l.text,
         l.code,
         l.names.map(n => `${n.name} (${n.marks.length}${said(n)})`).join(", "),
-        ...(l.names.length ? [`handed out: ${out.join(", ") || "none"}`] : []),
+        ...(l.names.length
+          ? [`handed out: ${(row && out.join(", ")) || "none"}${row && without ? `, without the ${without}` : ""}`]
+          : []),
         ...(l.guess ? [`the model read: ${l.guess.name || "nothing"}`] : []),
       ].join("  ");
     if (says.toLowerCase().includes(words)) console.log(says);

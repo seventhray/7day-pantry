@@ -168,8 +168,8 @@ export function ViewSheet({
         onChange={S.setGroupBy}
         note={
           allStores
-            ? "By store puts each item under the store it's bought at."
-            : "Grouping by store applies when All stores is picked."
+            ? "Group by store to see each item under the store where you buy it."
+            : "Pick All stores to group items by store."
         }
       />
       {anyOffers && (
@@ -209,16 +209,16 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             note.
           </li>
           <li>Items already on the list aren't added twice. A new amount in the same unit is added to the item.</li>
-          <li>Tap an item to edit or delete it. Swipe left to take it off the list.</li>
+          <li>Tap an item to edit or delete it. Swipe left to remove it from the list.</li>
           <li>Pick a store at the top to see its items in aisle order. Items for other stores turn gray.</li>
-          <li>Not sold at, in an item, hides it when you pick one of those stores.</li>
+          <li>Use Not sold at, on an item's page, to hide the item at those stores.</li>
           <li>
-            Buy at, in an item, sets its stores, prices and package sizes. Find sends the item's name to search engines,
-            without your name or IP address.
+            Use Buy at, on an item's page, to set its stores, prices and package sizes. Find sends the item's name to
+            search engines, without your name or IP address.
           </li>
-          <li>Select, or a long press, picks several items at once.</li>
-          <li>Merge makes two items one. It is in Select, and on each item's page.</li>
-          <li>History has past items, with dates and prices paid.</li>
+          <li>To pick several items, tap Select, or press and hold an item.</li>
+          <li>Use Merge to make two items one. It's in Select, and on each item's page.</li>
+          <li>History shows past items, with dates and prices paid.</li>
         </ul>
         <h3>Shop</h3>
         <ul>
@@ -228,10 +228,10 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             separately.
           </li>
           <li>
-            Your first item in the cart starts a trip. Done shopping checks that the list is current and shows what's
+            A trip starts when you check off the first item. Tap Done shopping to see if the list is current and what's
             left. End trip moves the cart to Recently bought.
           </li>
-          <li>Scan receipt marks items bought, with the prices paid.</li>
+          <li>Use Scan receipt to mark items bought, with the prices paid.</li>
         </ul>
         <h3>Recipes and Meals</h3>
         <ul>
@@ -241,15 +241,15 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             have no price yet.
           </li>
           <li>Tap a time in the directions to start a timer. It rings only while the app is open on the screen.</li>
-          <li>Add to list shows the ingredients first. Tick the ones to buy. Those already on the list say so.</li>
+          <li>Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked.</li>
           <li>Add to meal plan opens Meals. Tap a day to add the recipe to it.</li>
-          <li>Rename an item from a recipe, and the app asks whether to update the recipe too.</li>
+          <li>When you rename an item from a recipe, the app asks if you want to update the recipe too.</li>
           <li>Swipe left or right in Meals to see other days.</li>
-          <li>Add to shopping list puts the planned recipes' ingredients on a list.</li>
+          <li>In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list.</li>
           <li>Tap the dates in Meals to pick a day from a month.</li>
-          <li>Calendar link, in Meals, links the plan to a calendar app.</li>
-          <li>Export saves recipes as a file.</li>
-          <li>Import and Sort, in More, imports recipes and lists, and finds duplicates.</li>
+          <li>In Meals, tap Calendar link to see the plan in a calendar app.</li>
+          <li>Use Export to save recipes as a file.</li>
+          <li>Open More, then Import and Sort, to import recipes and lists or find duplicates.</li>
         </ul>
         {S.hasWidgets() && (
           <>
@@ -265,14 +265,14 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
         <ul>
           <li>
             <span className="dot ok" /> Green: saved. <span className="dot busy" /> Blue: connecting or saving.{" "}
-            <span className="dot off" /> Grey: offline.
+            <span className="dot off" /> Gray: offline.
           </li>
           <li>Lists work offline. Changes sync when you're back online.</li>
         </ul>
         <h3>Devices and members</h3>
         <ul>
-          <li>Another device: More, Household, Add a device.</li>
-          <li>New member: More, Household, Create invite code.</li>
+          <li>To add a device, open More, then Household, and tap Add a device.</li>
+          <li>To invite a member, open More, then Household, and tap Create invite code.</li>
         </ul>
       </div>
     </Sheet>
@@ -285,7 +285,8 @@ export function FeedbackSheet({ onClose }: { onClose: () => void }) {
     [state, setState] = useState<"" | "sending" | "sent">(""),
     [error, setError] = useState("");
   const send = async () => {
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Check the email address.");
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      return setError("Enter a valid email address.");
     setState("sending");
     const e = await S.sendFeedback(text.trim(), email.trim());
     setError(e);
@@ -294,13 +295,13 @@ export function FeedbackSheet({ onClose }: { onClose: () => void }) {
   if (state === "sent")
     return (
       <Sheet title="Send feedback" onClose={onClose}>
-        <p role="status">Sent. Thank you.</p>
+        <p role="status">Feedback sent. Thank you.</p>
       </Sheet>
     );
   return (
     <Sheet title="Send feedback" onClose={onClose}>
       <label>
-        What went wrong, or what would help?
+        Report a problem or suggest an improvement
         <textarea
           value={text}
           onChange={e => setText(e.target.value)}
@@ -310,7 +311,7 @@ export function FeedbackSheet({ onClose }: { onClose: () => void }) {
         />
       </label>
       <label>
-        If you would like a reply to your feedback, enter your email.
+        Email address (optional, for replies)
         <input
           type="email"
           value={email}
@@ -355,8 +356,8 @@ export function AboutSheet({ onClose }: { onClose: () => void }) {
       {sealed ? (
         <>
           <p>
-            Household is end-to-end encrypted. Only member devices can see lists, recipes, meals and prices. There are
-            no ads, and no advertising or tracking.
+            Your household is end-to-end encrypted. Only its members' devices can read its lists, recipes, meals and
+            prices. There are no ads and no tracking.
           </p>
           <p className="muted">
             Some features send the server unencrypted content, such as a product search or a photo you choose to send.

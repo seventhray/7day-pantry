@@ -3,7 +3,7 @@
 // as "/?widgets" (main.tsx). What they show stays on the device.
 import { ingredientItem } from "../../../shared/ingredients.ts";
 import { scaleLine } from "../../../shared/purchase.ts";
-import { nowCooking, crossedOff, setCrossed } from "../cooking.ts";
+import { nowCooking, crossedOff, setCrossed, sumOf } from "../cooking.ts";
 import { dayKey, addDays } from "../days.ts";
 import { forStore, inSections, lookup } from "../overlay.ts";
 import { amount } from "../parse.ts";
@@ -19,7 +19,7 @@ import { pickedStore } from "./stores.ts";
 import { oneTab, setTab, showRecipe, startTrip, trip, wantAdd } from "./tabs.ts";
 
 type Kind = "shop" | "meals" | "cook";
-type Act = { id: string; uid: string; on: boolean } & (
+type Act = { id: string; /** The line's. */ uid: string; on: boolean } & (
   { do: "check" } | { do: "cross"; part: "ingredients" | "steps"; line: number }
 );
 /** What the app says each time it is told something. */
@@ -39,7 +39,7 @@ type Line =
   | { h: string }
   | { t: string; ends: number; left: number }
   | {
-      uid?: string;
+      /** An item's, or lineOf a recipe. */ uid?: string;
       part?: "ingredients" | "steps";
       line?: number;
       /** A step's number. */ n?: number;
@@ -99,6 +99,9 @@ function planned(d: ReturnType<typeof shown>) {
     .map(m => ({ day: m.day, name: m.text, recipe: d.recipes?.some(r => r.uid === m.recipeUid) ? m.recipeUid : "" }));
 }
 
+/** With the recipe's text in it: a tap made before that was edited could be on another line by now. */
+const lineOf = (r: Parameters<typeof sumOf>[0]) => `${r.uid} ${sumOf(r)}`;
+
 /** The recipe opened last, for 12 hours, else the first one planned for today. */
 function cooking(d: ReturnType<typeof shown>) {
   const now = nowCooking(),
@@ -114,7 +117,7 @@ function cooking(d: ReturnType<typeof shown>) {
       ? r.ingredients.split("\n").map((l, i): Line =>
           ingredientItem(l)
             ? {
-                uid: r.uid,
+                uid: lineOf(r),
                 part: "ingredients",
                 line: i,
                 name: scaleLine(l, times),
@@ -129,7 +132,7 @@ function cooking(d: ReturnType<typeof shown>) {
           .map((l, i): Line =>
             /:$/.test(l)
               ? { h: l }
-              : { uid: r.uid, part: "steps", line: i, n: ++n, name: l, done: done.steps.includes(i) },
+              : { uid: lineOf(r), part: "steps", line: i, n: ++n, name: l, done: done.steps.includes(i) },
           )
       : [],
     ringing = timers().map(t => ({ t: isOver(t) ? `${t.label}, over` : t.label, ends: t.ends, left: t.left }));
@@ -186,8 +189,8 @@ async function make(acts: Act[]): Promise<string[]> {
       still.add(x.uid);
       kept.push(put("checkItemAt", { itemUid: x.uid, checked: a.on, storeUid }).kept);
     } else {
-      const r = d.recipes?.find(r => r.uid === a.uid);
-      if (r) setCrossed(r, a.part, a.line, a.on);
+      const r = d.recipes?.find(r => a.uid.startsWith(`${r.uid} `));
+      if (r && a.uid === lineOf(r)) setCrossed(r, a.part, a.line, a.on);
     }
   }
   clearTimeout(settle);

@@ -23,6 +23,8 @@ function compute() {
   return {
     ...data,
     undo: undo ? undo.text : null,
+    canUndo: !!undo?.put,
+    undoOver: !!undo?.over,
     asking,
     sheets,
     me,

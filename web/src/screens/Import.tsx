@@ -301,7 +301,7 @@ function ImportReview({
   return (
     <Sheet title={importTitle(kind)} onBack={onBack} onClose={onClose}>
       {result.note && <p className={nothing ? "error" : "muted"}>{result.note}</p>}
-      {nothing && !result.note && <p className="muted">Found nothing to import.</p>}
+      {nothing && !result.note && <p className="muted">No items or recipes found.</p>}
       {!!result.skipped && (
         <p className="muted">
           Skipped {result.skipped} unreadable {result.skipped === 1 ? "recipe" : "recipes"}.
@@ -337,7 +337,7 @@ function ImportReview({
       {items.length > 0 && (
         <section className="part">
           <h3>Items ({items.length})</h3>
-          <p className="muted small-note">Crossed-off items and those already on the list start unticked.</p>
+          <p className="muted small-note">Crossed-off items and those already on the list start unchecked.</p>
           <TickAll
             count={items.length}
             picked={pickedItems.size}

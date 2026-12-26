@@ -558,8 +558,8 @@ export function ListScreen() {
           {mayAsk && rows.length > 0 && !shopping && !hint.seen("swipe") && (
             <div className="hint swipe-hint" role="note">
               <span>
-                {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to take it
-                off the list.
+                {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to remove it
+                from the list.
               </span>
               <button className="plain small" onClick={() => hint.see("swipe")}>
                 Got it
@@ -875,13 +875,15 @@ export function ListScreen() {
       )}
       {d.undo && (
         <div
-          className={barOn && !selecting ? "undo above-trip" : selecting ? "undo above-select" : "undo"}
+          className={`undo${barOn && !selecting ? " above-trip" : selecting ? " above-select" : ""}${d.undoOver ? " over" : ""}`}
           role="status"
         >
           {d.undo}
-          <button className="plain small" onClick={S.undoRemove}>
-            Undo
-          </button>
+          {d.canUndo && (
+            <button className="plain small" onClick={S.undoRemove}>
+              Undo
+            </button>
+          )}
         </div>
       )}
     </main>

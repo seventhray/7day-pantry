@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { KEPT } from "../web/src/store/kept.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 let passed = 0,
@@ -67,6 +68,56 @@ const visit = (file: string, way: string[]) => {
 };
 for (const file of uses.keys()) visit(file, []);
 check("no files import each other in a circle", circles.length === 0, circles.join("; "));
+
+// What the app keeps on a device is on one list, with until when: what isn't there would stay after signing out.
+const kept = Object.keys(KEPT),
+  named = new Set<string>();
+for (const file of [...[...uses.keys()].filter(f => f.startsWith("web/src/")), "web/index.html"])
+  if (!file.endsWith("/kept.ts"))
+    for (const [, name] of fs.readFileSync(path.join(root, file), "utf8").matchAll(/["'`](list\.[\w.]+:?)/g))
+      if (!/^list\.(?:map|filter|length|find)/.test(name!)) named.add(name!);
+const unlisted = [...named].filter(n => !kept.some(k => n === k || (/[:.]$/.test(k) && n.startsWith(k)))),
+  unused = kept.filter(k => ![...named].some(n => n === k || n.startsWith(k)));
+check("all that is kept on a device is in web/src/store/kept.ts", named.size > 30 && !unlisted.length, unlisted.join());
+check("and all that is in there is used", unused.length === 0, unused.join());
+
+// The privacy page of 7daypantry.com and the one for everybody's own server say the same things leave a device.
+const hosted = path.join(root, "deploy/privacy.html");
+if (fs.existsSync(hosted)) {
+  const heads = (file: string) => {
+      const page = fs.readFileSync(file, "utf8");
+      const from = page.indexOf('id="features"'),
+        to = page.indexOf("<h2", page.indexOf('id="receipts"'));
+      return [...page.slice(from, to).matchAll(/<h3>(.*?)<\/h3>/g)].map(m => m[1]!);
+    },
+    [ours, theirs] = [heads(hosted), heads(path.join(root, "web/public/privacy.html"))];
+  check(
+    "both privacy pages have the same features in them",
+    ours.length > 10 && ours.join() === theirs.join(),
+    `${ours.join()} | ${theirs.join()}`,
+  );
+}
+
+// Words that docs/WRITING.md has another one for, in what the screens show.
+const NOT_OURS = /\b(?:tick(?:ed|s)?|unticked|grey|log (?:in|out)|unable to)\b|(?<!i)\bphones?\b|[\u2013\u2014\u2192]/i,
+  odd: string[] = [];
+for (const file of [...uses.keys()].filter(f => /^web\/src\/(?:screens|store)\//.test(f))) {
+  const source = ts.createSourceFile(
+      file,
+      fs.readFileSync(path.join(root, file), "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+    ),
+    look = (n: ts.Node) => {
+      const said =
+        ts.isJsxText(n) || ts.isStringLiteralLike(n) || ts.isTemplateHead(n) || ts.isTemplateMiddleOrTemplateTail(n);
+      if (said && / /.test(n.text.trim()) && /^[\s]*[A-Z]|[.?]\s*$/.test(n.text) && NOT_OURS.test(n.text))
+        odd.push(`${file}: ${n.text.trim().replace(/\s+/g, " ")}`);
+      ts.forEachChild(n, look);
+    };
+  look(source);
+}
+check("the screens use the app's own words", odd.length === 0, odd.join(" | "));
 
 // Suites run side by side, and two that listen at the same port only pass by luck. 4280 and 4291 are npm run dev's.
 const ports = new Map<string, Set<string>>();

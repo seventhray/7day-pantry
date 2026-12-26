@@ -125,7 +125,7 @@ export function Plight({
       {what === "removed" && (
         <>
           <p role="alert">
-            {status || "You were taken out of the household."} When you continue, its data will be deleted from this
+            {status || "You were removed from the household."} When you continue, its data will be deleted from this
             device.
           </p>
           <button className="primary" disabled={busy} onClick={() => void run(S.forgetHousehold)}>

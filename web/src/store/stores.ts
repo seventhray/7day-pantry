@@ -54,23 +54,53 @@ export const learnReceipt = (pairs: { text: string; name: string }[]) => {
 /** Save a barcode number with an offer (from a receipt line or a product page). */
 export const setOfferCode = (offerUid: string, code: string) => queue("setOfferCode", { offerUid, code });
 
+/** An offer as it was, its number too. */
+const putBack = (o: StorePrice, name: string) => {
+  putOffer({
+    uid: o.uid,
+    name,
+    storeUid: o.storeUid,
+    product: o.product,
+    url: o.url,
+    cents: o.price,
+    sizeQty: o.sizeQty,
+    sizeUnit: o.sizeUnit,
+    source: (o.source ?? "") as PriceSource,
+    pack: o.pack ?? null,
+  });
+  setOfferCode(o.uid, o.code ?? "");
+};
 /** Remove a price or product at a store, with Undo. name is the item's name, which the offer is kept under. */
 export const removeOffer = (o: StorePrice, name: string, storeName: string) => {
   queue("removeOffer", { offerUid: o.uid });
-  offerUndo(`Removed ${o.product || "the price"} at ${storeName}`, () =>
-    putOffer({
-      uid: o.uid,
-      name,
-      storeUid: o.storeUid,
-      product: o.product,
-      url: o.url,
-      cents: o.price,
-      sizeQty: o.sizeQty,
-      sizeUnit: o.sizeUnit,
-      source: (o.source ?? "") as PriceSource,
-      ...(o.pack ? { pack: o.pack } : {}),
-    }),
-  );
+  offerUndo(`Removed ${o.product || "the price"} at ${storeName}`, () => putBack(o, name));
+};
+/**
+ * Two offers that are one product become one, with Undo: the one with a link stays, with the newer price, and what it
+ * lacks comes from the other.
+ */
+export const mergeOffers = (a: StorePrice, b: StorePrice, name: string) => {
+  const [keep, other] = a.url || (!b.url && a.product.length >= b.product.length) ? [a, b] : [b, a],
+    priced = [keep, other].filter(o => o.price >= 0).sort((x, y) => y.at - x.at)[0] ?? keep,
+    sized = keep.sizeQty > 0 ? keep : other;
+  putOffer({
+    uid: keep.uid,
+    name,
+    storeUid: keep.storeUid,
+    product: keep.product || other.product,
+    url: keep.url,
+    cents: priced.price,
+    sizeQty: sized.sizeQty,
+    sizeUnit: sized.sizeUnit,
+    source: (priced.source ?? "") as PriceSource,
+    pack: sized.pack ?? null,
+  });
+  if (!keep.code && other.code) setOfferCode(keep.uid, other.code);
+  queue("removeOffer", { offerUid: other.uid });
+  offerUndo("Products merged", () => {
+    putBack(keep, name);
+    putBack(other, name);
+  });
 };
 
 export const addSection = (name: string) => queue("addSection", { sectionUid: newId(), name });

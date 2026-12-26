@@ -536,3 +536,35 @@ export const plainWords = (name: string) =>
     .split(/[^\p{L}\p{N}%]+/u)
     .filter(Boolean)
     .every(w => COMMON.has(w) || COMMON.has(w.replace(/(?:es|s)$/, "")) || /^\d{1,3}%?$/.test(w));
+
+// On the lists above because of a product (Granny Smith, Jimmy Dean), and people's names beside anything else
+const PEOPLE =
+  /\b(?:ANGEL|BEN|BURT|CAMPBELLS?|CANDY|CHERIE?|CLEMENT|COLE(?! ?SLAW)|DAWN|DEAN|DON|JACK(?! (?:CHEESE|CHS|CHZ))|JAMES|JEAN|JIMMY|JO|JOE|LAND|LEE|MARIE|OSCAR|PETER|REED|ROSA|SARA|SCOTT|(?<!GRANNY )SMITH|TOM)\b/;
+/**
+ * Whether the printed words of a line are a product's alone, so that nobody can be told by what stands beside it: each is
+ * a grocery word, a usual short form of one, short for a word of the line's name, a size, or letters without a vowel. A
+ * misread receipt can have a customer's name or street on the same line.
+ */
+export function plainPrinted(text: string, name: string): boolean {
+  const up = text.toUpperCase(),
+    said = name
+      .toUpperCase()
+      .split(/[^\p{L}]+/u)
+      .filter(w => w.length > 2 && plainWords(w))
+      .flatMap(w => [w, w.replace(/(?<=..)E?S$/, ""), w.replace(/(?<=..)S$/, "")]);
+  return (
+    !PEOPLE.test(up) &&
+    up
+      .split(/[^\p{L}\p{N}%]+/u)
+      .every(
+        w =>
+          w.length < 3 ||
+          /^\d+[A-Z]{0,4}%?$/.test(w) ||
+          /^[^AEIOUY]+$/.test(w) ||
+          SIZE.test(w) ||
+          Object.hasOwn(SHORT, w) ||
+          plainWords(w) ||
+          said.some(s => abbreviates(w, s)),
+      )
+  );
+}

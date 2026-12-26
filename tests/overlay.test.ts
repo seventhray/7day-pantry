@@ -681,6 +681,53 @@ check(
     r([two, o({ uid: "oc", code: "333" })], null, "333") === "oc" ? "PASS" : "FAIL",
     " a matching barcode wins",
   );
+  // BJ's prints BJLIQDISH100 for what its page calls Berkley Jensen Ultra Dishwashing Liquid Dish Soap, 100 oz.
+  const soap = o({
+      uid: "soap",
+      product: "Berkley Jensen Ultra Dishwashing Liquid Dish Soap, 100 oz.",
+      sizeQty: 100,
+      sizeUnit: "oz",
+    }),
+    other = o({ uid: "dawn", product: "Dawn Ultra Dish Soap, 90 oz.", sizeQty: 90, sizeUnit: "oz" }),
+    at = (offers: any[], text: string, code = "", size: any = null) => {
+      const m = receiptOffer(offers, size, code, text, "BJ's");
+      return m === null ? "new" : m === "unsure" ? "unsure" : m.uid;
+    };
+  check(
+    "a receipt's short words find the product with the link",
+    at([other, soap], "BJLIQDISH100", "88867017717") === "soap",
+  );
+  check("…but not in another size", at([other, soap], "BJLIQDISH64", "88867017717") === "new");
+  check(
+    "…nor one with another product number",
+    at([o({ ...soap, code: "123456789012" })], "BJLIQDISH100", "88867017717") === "new",
+  );
+  check(
+    "a number with and without its check digit is one product",
+    at([other, o({ ...soap, product: "Soap", code: "888670177174" })], "ZZZ", "88867017717") === "soap",
+  );
+  const coffee = ["Classic Roast", "Decaf Classic Roast"].map((k, i) =>
+    o({ uid: `c${i}`, product: `Member's Mark ${k} Ground Coffee, 40 oz.`, sizeQty: 40, sizeUnit: "oz" }),
+  );
+  check("words that fit two products choose neither", at(coffee, "MM COFFEE 40OZ") === "unsure");
+}
+// One product, or two
+{
+  const { sameProduct } = await import("../shared/same-product.ts");
+  const no = [
+    ["GV 2% MLK", "Great Value Whole Milk, 1 gal"],
+    ["KS ORG EGGS", "Kirkland Signature Organic Peanut Butter"],
+    ["SOAP", "Dish Soap"],
+    ["MILD CHED 8OZ", "Sharp Cheddar Cheese, 8 oz"],
+    ["", "Dish Soap"],
+  ].filter(([a, b]) => sameProduct(a!, b!));
+  check("other words, another number or a single word is no proof of one product", !no.length, no.join(" | "));
+  const yes = [
+    ["GV WHL MLK", "Great Value Whole Milk, 1 gal"],
+    ["KS ORG PNT BTR", "Kirkland Signature Organic Peanut Butter"],
+    ["BOUNTY 12CT", "Bounty Select-A-Size Paper Towels, 12 ct"],
+  ].filter(([a, b]) => !sameProduct(a!, b!));
+  check("short words of its name are", !yes.length, yes.join(" | "));
 }
 // Packs: by the ounce and by the piece
 {

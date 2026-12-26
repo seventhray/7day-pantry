@@ -16,10 +16,9 @@ import { dailyList, secretOf } from "./daily-list.ts";
 const MAY = "list.prices",
   SECRET = "list.prices.secret",
   ADDRESS = "/api/prices",
+  WAITING = "list.prices.waiting",
   WITHIN = 2 * 86_400_000,
   MOST = 1000;
-/** Goes with the household, too (clear.ts): it is what they bought. */
-export const WAITING = "list.prices.waiting";
 type Waiting = { at: number; line: PricedLine };
 
 /** Off until somebody turns it on. */

@@ -200,7 +200,7 @@ export function CheckoutSheet({
           </ul>
         </>
       ) : (
-        <p>Nothing left on the list.</p>
+        <p>Everything on the list is checked off.</p>
       )}
     </Sheet>
   );

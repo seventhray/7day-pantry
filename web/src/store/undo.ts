@@ -1,14 +1,27 @@
-// Undo, after a removal.
+// A short message at the bottom of the screen: what was removed, with Undo, or only what was done.
 import { bump } from "./base.ts";
 
-export let undo: { text: string; put: () => void; until: number } | null = null; // the last removal
+type Undo = {
+  text: string;
+  put: (() => void) | null;
+  until: number;
+  /** Done on an open sheet: shown over it. */ over: boolean;
+};
+export let undo: Undo | null = null; // the last one
 
 /**
- * Show "Undo" after a removal; put is what puts it back. It is there for six seconds at least, and then until the next tap
- * on anything else. Time alone doesn't take it away: some people need longer to get to it.
+ * Show "Undo" after a removal; put is what puts it back, null when there is nothing to put back. It is there for six
+ * seconds at least, and then until the next tap on anything else. Time alone doesn't take it away: some people need
+ * longer to get to it.
  */
-export function offerUndo(text: string, put: () => void) {
-  undo = { text, put, until: Date.now() + 6000 };
+export function offerUndo(text: string, put: (() => void) | null) {
+  undo = { text, put, until: Date.now() + 6000, over: !!document.querySelector(".sheet") };
+  bump();
+}
+/** The last open sheet has closed: from then on the message is the list's. */
+export function undoOnList() {
+  if (!undo?.over) return;
+  undo.over = false;
   bump();
 }
 document.addEventListener(
@@ -30,6 +43,6 @@ export function undoRemove() {
   if (!undo) return;
   const put = undo.put;
   undo = null;
-  put();
+  put?.();
   bump();
 }

@@ -870,5 +870,5 @@ export function fromModel(out: Json): Imported {
         .slice(0, MAX_ITEMS),
       recipes: [],
     };
-  return { items: [], recipes: [], note: "Found no list or recipe there." };
+  return { items: [], recipes: [], note: "No list or recipe found." };
 }

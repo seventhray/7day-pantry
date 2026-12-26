@@ -75,7 +75,7 @@ export const leaveForInvite = (
   return (app.going ??= leaveNow(alone, anyway)
     .catch(e => {
       events.broke(e);
-      return "Something went wrong. Nothing has changed here.";
+      return "Something went wrong. Nothing was changed.";
     })
     .then(e => (overError = e))
     .finally(() => {
@@ -96,7 +96,7 @@ async function leaveNow(alone: boolean, anyway: boolean): Promise<string> {
   if (!(await reached()) || !app.keeper) return "No connection.";
   if (!code || !(await inviteFrom(code)))
     return app.state === "online"
-      ? "This invite has expired. Ask for a new one. Nothing has changed here."
+      ? "This invite has expired. Ask for a new one. Nothing was changed."
       : "No connection.";
   const end = Date.now() + 8000;
   while (app.outbox.length && !isFull() && Date.now() < end) await new Promise(r => setTimeout(r, 100));
@@ -129,7 +129,7 @@ async function leaveNow(alone: boolean, anyway: boolean): Promise<string> {
       if (alone) await dropBehind();
       return /^(no connection|not up to date|not connected)/i.test(m)
         ? "No connection."
-        : `${m[0]?.toUpperCase()}${m.slice(1)}. Nothing has changed here.`;
+        : `${m[0]?.toUpperCase()}${m.slice(1)}. Nothing was changed.`;
     }
     before = name;
     const e = await goOver(old);

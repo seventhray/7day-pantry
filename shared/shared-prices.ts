@@ -8,7 +8,17 @@
  */
 import { CURRENCIES } from "./money.ts";
 import type { Priced } from "./receipt-prices.ts";
-import { add, asName, asPrinted, handedOut, lineKey, type Line, type Printed } from "./shared-names.ts";
+import {
+  add,
+  asName,
+  asPrinted,
+  inOrderOfWords,
+  lineKey,
+  lineOut,
+  namesOf,
+  type Line,
+  type Printed,
+} from "./shared-names.ts";
 import { chainOf } from "./known-stores.ts";
 
 export type Price = {
@@ -75,19 +85,19 @@ export function forgetPrices(lines: Map<string, PriceLine>, now: Date) {
     if (!l.prices.length || !l.names.length) lines.delete(k);
   }
 }
-/** In the order of their words: the order they came in could tell which were bought together. */
-export const inOrder = (lines: Iterable<PriceLine>): PriceLine[] =>
-  [...lines].sort((a, b) => (lineKey(a) < lineKey(b) ? -1 : 1));
-
-/** What every device gets: a line whose name others may see (shared-names.ts), by its likeliest name. */
+/**
+ * What every device gets: a line whose name others may see (shared-names.ts), by its likeliest name. Its printed words
+ * and its number are left out while they could tell who someone is.
+ */
 export const pricesOut = (lines: Iterable<PriceLine>): PriceRow[] =>
-  [...lines].flatMap(l => {
-    const name = handedOut([l])[0]?.[3];
+  inOrderOfWords(lines).flatMap(l => {
+    const name = namesOf(l)[0]?.[0];
     if (!name) return [];
-    const by = new Map<string, PriceRow>();
+    const [text, code] = lineOut(l, name),
+      by = new Map<string, PriceRow>();
     for (const p of l.prices) {
       const k = `${p.currency} ${p.per}`,
-        row = by.get(k) ?? [l.store, l.text, l.code, name, p.currency, p.per, []];
+        row = by.get(k) ?? [l.store, text, code, name, p.currency, p.per, []];
       if (!row[6].includes(p.cents)) row[6].push(p.cents);
       by.set(k, row);
     }

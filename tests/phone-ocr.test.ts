@@ -335,7 +335,7 @@ try {
   await q.setCacheEnabled(true);
   check(
     "the first receipt brings the reader to the phone, with a download that breaks off three times, and is read there",
-    (await until(s => /Read on this device in [\d.]+ s\. The photo stayed here\./.test(s), 60000)) &&
+    (await until(s => /Read on this device in [\d.]+ s\. The photo wasn't sent\./.test(s), 60000)) &&
       cut === 3 &&
       got.length === 7 &&
       (await text()).includes("Total $45.83"),
@@ -444,7 +444,7 @@ try {
   check(
     "a phone that is too slow asks before the photo goes to the server",
     (await until(s =>
-      /had trouble with the last receipts, so it didn't try this one\. Send it to the server\?/.test(s),
+      /had trouble with your last receipts, so it didn't try this one\. Send it to the server\?/.test(s),
     )) &&
       photos === 0 &&
       !posts.length,
@@ -457,9 +457,7 @@ try {
   check(
     "…and after a yes it does",
     (await until(
-      s =>
-        s.includes("7 lines") &&
-        s.includes("Read by the server: the reader on this device had trouble with the receipts before."),
+      s => s.includes("7 lines") && s.includes("The server read this receipt because this device couldn't."),
       20000,
     )) && photos === 1,
     (await text()).slice(-400),
@@ -481,7 +479,7 @@ try {
   );
   check("the reader is fetched once", got.length === first, `${first} ${got.length}`);
   // A corrected name goes to the shared list (shared/shared-names.ts), once the person has been told
-  const told = "Corrections to receipt suggestions may be used to improve accuracy for all users.";
+  const told = "Shares the printed text and the corrected name. Anyone can download the list.";
   const none = !(await text()).includes(told);
   const correct = async (from: string, to: string) => {
     await q.evaluate(

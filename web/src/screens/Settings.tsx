@@ -159,7 +159,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            Corrections to receipt suggestions may be used to improve accuracy for all users.
+            Shares the printed text and the corrected name. Anyone can download the list.
           </p>
         </>
       )}
@@ -184,8 +184,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            Product names and prices from receipts may be used to improve accuracy for all users, and may be published.
-            No personal information is shared.
+            Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent.
           </p>
         </>
       )}
@@ -210,9 +209,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            On: The application will use a remote language model to guess product names that this device can't read.
-            <br />
-            Off: Those names will remain exactly as printed on the receipt.
+            Send unidentified receipt lines to the server for product name suggestions.
           </p>
         </>
       )}

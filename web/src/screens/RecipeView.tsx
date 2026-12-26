@@ -86,7 +86,7 @@ export function AddIngredients({
     setAdded(
       n
         ? `Updated ${listName(d, target)}: ${n} ${n === 1 ? "item" : "items"}.`
-        : `${listName(d, target)} already has all of it.`,
+        : `${listName(d, target)} already has all the ingredients.`,
     );
     setTicked(new Set());
     onDone?.();

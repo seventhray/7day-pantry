@@ -1,7 +1,21 @@
 // The home screen widgets of the Android app, from the page's side: what they are told, and what a tap on one does. The
 // app itself is stood in for; its own side is in android/.
 //   npm run test:widgets      (needs npm run dev)
-import { APP, begin, check, done, phone, sleep, text, until, type Page } from "./household.ts";
+import {
+  APP,
+  begin,
+  check,
+  done,
+  inviteFrom,
+  menu,
+  phone,
+  put,
+  sleep,
+  tap as tapOn,
+  text,
+  until,
+  type Page,
+} from "./household.ts";
 
 type Line = { h?: string; t?: string; uid?: string; name?: string; qty?: string; note?: string; done?: boolean };
 type Shown = {
@@ -26,6 +40,10 @@ const ANDROID = `(() => {
   };
 })()`;
 const p = await phone("Ann");
+// As the app's own window says it, on Android 12
+await p.setUserAgent(
+  "Mozilla/5.0 (Linux; Android 12; Pixel 6; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36",
+);
 await p.evaluateOnNewDocument(ANDROID);
 await p.goto(APP);
 const shown = (of: Page = p) => of.evaluate(() => (window as any).android.data as Shown | null);
@@ -138,8 +156,9 @@ check(
   words((await shown())?.cook?.lines),
 );
 const soup = (await shown())!.cook!.uid;
-await tap({ do: "cross", uid: soup, part: "ingredients", line: 2, on: true });
-await tap({ do: "cross", uid: soup, part: "steps", line: 0, on: true });
+const inSoup = (await shown())!.cook!.lines.find(l => l.name === "1 onion")!.uid!;
+await tap({ do: "cross", uid: inSoup, part: "ingredients", line: 2, on: true });
+await tap({ do: "cross", uid: inSoup, part: "steps", line: 0, on: true });
 check(
   "a tap crosses off an ingredient, and a step",
   await when(s => {
@@ -166,6 +185,35 @@ check(
   words((await shown())?.cook?.lines),
 );
 
+// The recipe was edited, and the widget still showed it as it was
+const [onion, simmer] = ["1 onion", "Simmer for 10 minutes."].map(
+  async name => (await shown())!.cook!.lines.find(l => l.name === name)!.uid!,
+);
+const old = [await onion, await simmer];
+await store(`
+  const r = app.cache.recipes[0];
+  S.putRecipe({ ...r, ingredients: "2 cups broth\\nTo serve:\\n1 egg\\n1 onion", steps: "Chop.\\nSimmer for 10 minutes." });
+`);
+await when(s => words(s.cook?.lines).includes("1 egg"));
+await tap({ do: "cross", uid: old[0], part: "ingredients", line: 2, on: true });
+await tap({ do: "cross", uid: old[1], part: "steps", line: 0, on: true });
+await tap({ do: "cross", uid: soup, part: "steps", line: 0, on: true });
+await sleep(500);
+check(
+  "a tap on a recipe as it was before an edit crosses nothing off",
+  !/ x\b/.test(words((await shown())?.cook?.lines)) &&
+    (await p.evaluate(() => (window as any).android.acts.length)) === 0,
+  words((await shown())?.cook?.lines),
+);
+await tap({
+  do: "cross",
+  uid: (await shown())!.cook!.lines.find(l => l.name === "1 egg")!.uid,
+  part: "ingredients",
+  line: 2,
+  on: true,
+});
+check("…and one on the new lines does", await when(s => words(s.cook?.lines).includes("1 egg x")));
+
 // Opened from a widget
 await opens("meals");
 check("a tap on Meals opens Meals", (await tab()) === "Meals", String(await tab()));
@@ -177,6 +225,32 @@ check(
 );
 await opens("shop");
 check("…and the title the list alone", (await tab()) === "Shop" && !(await p.$("[role=dialog]")));
+
+// A link held down is copied: the app's window has no menu for it
+await p.evaluate(`
+  window.copied = [];
+  Object.defineProperty(navigator, "clipboard", { value: { writeText: async t => void copied.push(t) }, configurable: true });
+`);
+const hold = (href: string) =>
+  p.evaluate(href => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = "soap";
+    document.body.append(a);
+    const e = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    a.dispatchEvent(e);
+    a.remove();
+    return e.defaultPrevented;
+  }, href);
+check(
+  "a product's link held down is copied, and it says so",
+  (await hold("https://www.bjs.com/product/soap/3000000000000123")) &&
+    (await p.evaluate(() => (window as any).copied.join())) === "https://www.bjs.com/product/soap/3000000000000123" &&
+    (await until(p, s => s.includes("Link copied"))) &&
+    !(await p.$$eval(".undo button, [role=status] button", els => els.some(e => e.textContent === "Undo"))),
+  await text(p),
+);
+check("…a link inside the app isn't", !(await hold(`${APP}/privacy`)));
 
 // Only what is on the home screen
 const told = () => p.evaluate(() => (window as any).android.told as number);
@@ -211,6 +285,34 @@ check(
 );
 check("…and draws nothing itself", (await text(q)).trim() === "" && !(await q.$(".bottombar")));
 await q.close();
+
+// Taken out of the household by somebody else
+await p.goto(APP);
+await until(p, s => s.includes("Groceries"));
+const code = await inviteFrom(p),
+  zoe = await phone("Zoe");
+await zoe.evaluateOnNewDocument(ANDROID);
+await zoe.goto(`${APP}/join#${code}`);
+await put(zoe, "input[autocomplete=given-name]", "Zoe");
+await tapOn(zoe, "Join");
+await until(zoe, s => s.includes("last four characters"), 12_000);
+await tapOn(zoe, "Later");
+check(
+  "who joins has the household's lists in the widgets",
+  await when(s => words(s.shop?.lines).includes("Rice"), zoe),
+);
+await menu(p, "Household");
+await tapOn(p, "Manage Zoe");
+await p.waitForSelector(".people .danger-text");
+await p.evaluate(() => document.querySelector<HTMLElement>(".people .danger-text")!.click());
+await until(p, s => s.includes("Remove Zoe from the household?"));
+await tapOn(p, "Remove");
+check(
+  "who is removed has them no more",
+  await when(s => Object.keys(s).length === 0, zoe, 15_000),
+  JSON.stringify(await shown(zoe)),
+);
+await zoe.close();
 
 // Signed out
 await p.goto(APP);

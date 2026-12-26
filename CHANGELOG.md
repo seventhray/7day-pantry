@@ -5,6 +5,28 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.9.0, December 26, 2026
+
+New:
+
+- Two products at a store that are the same can be merged. Press Merge under them on the item's page. The link, size, price and product number
+  are kept.
+- A receipt's short product name is matched to a product you linked before, and a new link to a product from a receipt. For example, BJLIQDISH100
+  is Berkley Jensen Ultra Dishwashing Liquid Dish Soap, 100 oz.
+- In the Android app, hold a link to copy it.
+
+Fixed:
+
+- Printed words from receipts are shared with other households only if they are common product words, abbreviations and sizes, or after 3 devices
+  have sent the same line. Lines with an email address, street address or phone number aren't sent.
+- The shared list of names is sorted, so it doesn't show which names came from the same receipt.
+- Signing out or leaving a household deletes corrections, prices and error reports that haven't been sent. It also turns sharing off, so the next
+  person on the device decides again.
+- A tap on the Cook widget does nothing if the recipe was edited after the widget showed it. It could cross off the wrong line before.
+- Undo for a removed product brings back its product number, and shows above the item's page.
+- Help and many messages are clearer.
+- Both privacy policies are rewritten, and the one for other servers describes shared prices and product number lookups.
+
 ## 1.8.1, December 26, 2026
 
 - 7daypantry.com's privacy policy says what the Android widgets show, and that they connect about once an hour.

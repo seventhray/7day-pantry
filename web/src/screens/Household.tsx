@@ -44,7 +44,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
   /** Why this person can't leave, or "". */
   const cantLeave =
     people.length < 2
-      ? "You are the only member. Delete the household instead."
+      ? "You're the only member. To leave, delete the household."
       : d.iOwn && owners === 1
         ? "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
         : "";
@@ -113,7 +113,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
       </ul>
       {!d.iOwn && quiet && (
         <div className="inline wrap">
-          <p className="muted small-note">No admin has been here for 30 days.</p>
+          <p className="muted small-note">No admin has opened the app for 30 days.</p>
           <button
             className="plain small"
             onClick={() =>
@@ -131,7 +131,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
       {people.length > 1 && (
         <p className="muted small-note">Admins can invite and remove people, and delete the household.</p>
       )}
-      <h3>Invite new member</h3>
+      <h3>Invite a member</h3>
       {joining ? (
         <>
           <p className="muted">Scan with a camera to join. On iPhone, add the app to the home screen first.</p>
@@ -159,8 +159,8 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
           {d.home?.deleteAt
             ? "Nobody can join while the household is being deleted."
             : d.iOwn
-              ? "An invite code works for 24 hours."
-              : "Nobody can join right now. An admin can create an invite code."}
+              ? "Invite codes expire after 24 hours."
+              : "There's no invite code right now. An admin can create one."}
         </p>
       )}
       {d.iOwn && !d.home?.deleteAt && (
@@ -175,13 +175,13 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
               onClick={() =>
                 setAsk({
                   text: "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected.",
-                  yes: "New code",
+                  yes: "Replace code",
                   onYes: () => void act(S.changeCode()),
                 })
               }
-              aria-label="New code to invite with"
+              aria-label="Replace the invite code"
             >
-              New code
+              Replace code
             </button>
           )}
           {joining && (
@@ -228,15 +228,14 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
                 </button>
               </div>
               <p className="muted small-note">
-                Recovery codes can only be read when created. If you have lost your recovery code, delete it and create
-                another.
+                Recovery codes are shown only once. If you lose yours, delete it and create another.
               </p>
             </>
           ) : (
             <>
               <p className="muted">
                 {d.sealed
-                  ? "Used to sign in if this device is lost. Household can't be recovered if all devices and recovery codes are lost."
+                  ? "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
                   : "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."}
               </p>
               <button className="primary small" onClick={() => setMaking(true)}>
@@ -282,7 +281,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
       {d.sealed ? (
         <>
           <p className="muted">
-            Household data is encrypted. Some data generated during use is visible to the application, see the{" "}
+            Household data is encrypted. Some features send data the server can read. See the{" "}
             <a href="/privacy#features">Privacy Policy</a> for details.
           </p>
         </>

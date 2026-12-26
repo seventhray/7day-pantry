@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keysOf, LIBRARIES, packOf, productRow, type Numbered } from "../shared/product-numbers.ts";
-import { handedOut } from "../shared/shared-names.ts";
+import { likePhone, namesOf } from "../shared/shared-names.ts";
 import { ERRORS_FILE } from "./errors.ts";
 import { readNames } from "./names.ts";
 import { readPrices } from "./prices.ts";
@@ -48,12 +48,13 @@ const inLibrary = (key: string): boolean => {
 /** The numbers to ask for next, at most so many: first those of lines that have no name yet. */
 export function toLookUp(most = AT_ONCE, now = Date.now()): string[] {
   const names = readNames().lines,
-    unnamed = (l: (typeof names)[number]) => !handedOut([l]).length,
+    unnamed = (l: (typeof names)[number]) => !namesOf(l).length,
     // Not in the order they came in: two that are asked together would often be from one receipt.
     mixed = (all: { code: string }[]) => all.map(l => l.code).sort((a, b) => (packOf(a) < packOf(b) ? -1 : 1)),
     codes = [...mixed(names.filter(unnamed)), ...mixed([...names.filter(l => !unnamed(l)), ...readPrices()])],
     out = new Set<string>();
   for (const code of codes) {
+    if (likePhone(code)) continue;
     const keys = keysOf(code).filter(k => k.length < 13);
     if (keys.some(inLibrary) || keys.some(k => all()[k]?.name)) continue;
     // Whether the last digit is a check digit can't always be told: then both are asked, together.

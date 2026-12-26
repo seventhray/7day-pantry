@@ -112,6 +112,41 @@ await Promise.all([
       await text(p),
     );
   })(),
+  // What the person had allowed, and what waited to be sent: the next one on this device decides again
+  (async () => {
+    const p = await two("Dee");
+    const names = {
+      "list.names": "yes",
+      "list.prices": "yes",
+      "list.reports": "no",
+      "list.mayName": true,
+      "list.names.waiting": [{ text: "OLIVES" }],
+      "list.prices.waiting": [{ at: Date.now() + 9e7, line: { text: "OLIVES" } }],
+      "list.reports.waiting": [{ message: "gone" }],
+      "list.trip": { since: 1 },
+      "list.theme": { mode: "dark" },
+    };
+    await p.evaluate(all => {
+      for (const [k, v] of Object.entries(all)) localStorage.setItem(k, JSON.stringify(v));
+      localStorage.setItem("list.store:shopping-dev:abc", "def");
+    }, names);
+    await signOut(p);
+    await until(p, s => s.includes("Your first name"));
+    await sleep(500);
+    const left = (await p.evaluate(() => ({ ...localStorage }))) as Record<string, string>;
+    const gone = ["list.names", "list.prices", "list.names.waiting", "list.prices.waiting", "list.reports.waiting"];
+    check(
+      "signed out, sharing is no longer allowed and what waited to be shared is gone",
+      ![...gone, "list.trip", "list.store:shopping-dev:abc", "list.current:shopping-dev"].some(k => k in left) &&
+        !/OLIVES/i.test(JSON.stringify(left)),
+      JSON.stringify(left),
+    );
+    check(
+      "…while a no and this device's own settings stay",
+      left["list.reports"] === '"no"' && left["list.mayName"] === "true" && /dark/.test(left["list.theme"] ?? ""),
+      JSON.stringify(left),
+    );
+  })(),
   // Closed after the keys had gone, before the lists did
   (async () => {
     const p = await two("Cat");

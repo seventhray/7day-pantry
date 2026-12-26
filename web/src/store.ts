@@ -24,7 +24,7 @@ export {
 export { setSharesPrices, sharePrices, sharesPrices, type Paid } from "./store/shared-prices.ts";
 export { phoneReads, readsReceipts } from "./store/scans.ts";
 export { together } from "./store/outbox.ts";
-export { undoRemove } from "./store/undo.ts";
+export { offerUndo, undoOnList, undoRemove } from "./store/undo.ts";
 export {
   addItem,
   addMore,
@@ -63,6 +63,7 @@ export {
   pickStore,
   pickedStore,
   putOffer,
+  mergeOffers,
   removeOffer,
   removeStore,
   renameStore,

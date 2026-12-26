@@ -55,7 +55,10 @@ export function settleAccount() {
       .filter(p => p.claimedAt && p.name)
       .map(p => ({
         id: `${home}:claim:${p.accountId}:${p.claimedAt}`,
-        text: p.accountId === me.accountId ? "" : `${p.name} became an admin: no admin had been here for 30 days.`,
+        text:
+          p.accountId === me.accountId
+            ? ""
+            : `${p.name} became an admin because no admin had opened the app for 30 days.`,
       })),
     ...me.phones.map(p => ({
       id: `${home}:${p.identityHex.slice(0, 24)}`,

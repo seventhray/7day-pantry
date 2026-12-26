@@ -3,7 +3,7 @@
 // product that the printed words can be, and is it nobody's private matter? Without a model, a line keeps its printed
 // words, and a name that isn't common grocery words waits until three devices sent it.
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { asName, asPrinted, handedOut, lineKey, type Line, type Printed } from "../shared/shared-names.ts";
+import { asName, asPrinted, lineKey, namesOf, type Line, type Printed } from "../shared/shared-names.ts";
 import { saidBy } from "../shared/product-words.ts";
 import { textKey } from "../shared/receipt-ocr.ts";
 import { NOT_HERE } from "./extras.ts";
@@ -106,7 +106,7 @@ export async function namesRead(req: IncomingMessage, res: ServerResponse) {
     const kept = new Map(readNames().lines.map(l => [lineKey(l), l]));
     return (p: Printed) => {
       const l = kept.get(lineKey(p));
-      return l && (handedOut([l])[0]?.[3] ?? l.guess?.name);
+      return l && (namesOf(l)[0]?.[0] ?? l.guess?.name);
     };
   };
   const news = () => {

@@ -10,12 +10,14 @@ import "./garamond.css";
 import "./style.css";
 import { applyTheme } from "./theme.ts";
 import { report, watchErrors } from "./crash.ts";
+import { copyLinks } from "./link-copy.ts";
 import { Safe } from "./screens/Crash.tsx";
 
 const quiet = forWidgets();
 watchErrors(!quiet);
 
 applyTheme();
+copyLinks();
 
 const root = createRoot(document.getElementById("root")!);
 if (DEMO) {

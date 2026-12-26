@@ -151,7 +151,7 @@ export const begin = async (p: Page, name: string) => {
 };
 export const inviteFrom = async (p: Page) => {
   await menu(p, "Household");
-  await until(p, s => s.includes("reate invite code") || s.includes("New code") || /Code\s*[A-Z2-9]{4}-/.test(s));
+  await until(p, s => s.includes("reate invite code") || s.includes("Replace code") || /Code\s*[A-Z2-9]{4}-/.test(s));
   if (!/Code\s*[A-Z2-9]{4}-/.test(await text(p))) await tap(p, "Create invite code");
   await until(p, s => /Code\s*[A-Z2-9]{4}-/.test(s));
   const c = await codeOn(p, 5);

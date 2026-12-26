@@ -72,18 +72,25 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (e.key !== "Tab") return;
-  const all = focusable(top.box),
-    first = all[0],
-    last = all[all.length - 1],
-    at = document.activeElement;
-  if (!first) {
+  // What was done here can be undone here: the message with Undo lies over the sheet (style/swipes.css), and comes after
+  // the sheet's own.
+  const undo = document.querySelector<HTMLElement>(".undo.over"),
+    own = focusable(top.box),
+    all = [...own, ...(undo ? focusable(undo) : [])],
+    at = document.activeElement as HTMLElement,
+    i = all.indexOf(at);
+  if (!all.length) {
     e.preventDefault();
     return;
   }
-  const inside = top.box.contains(at);
-  if (e.shiftKey ? !inside || at === first || !all.includes(at as HTMLElement) : !inside || at === last) {
+  const inside = top.box.contains(at) || !!undo?.contains(at),
+    // Where the browser's own next one would be outside: at the ends, and between the sheet and the message
+    ends = e.shiftKey ? [0, own.length] : [own.length - 1, all.length - 1];
+  if (!inside || (e.shiftKey && i < 0) || ends.includes(i)) {
     e.preventDefault();
-    (e.shiftKey ? last : first).focus();
+    all[
+      !inside || i < 0 ? (e.shiftKey ? all.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + all.length) % all.length
+    ]!.focus();
   }
 });
 
@@ -106,6 +113,7 @@ function useDialog(onClose: () => void) {
       const had =
         me.box.contains(document.activeElement) || document.activeElement === document.body || !document.activeElement;
       dialogs.splice(dialogs.indexOf(me), 1);
+      if (!dialogs.length) S.undoOnList();
       if (had)
         setTimeout(() => {
           if (!document.activeElement || document.activeElement === document.body) refocus(opener);

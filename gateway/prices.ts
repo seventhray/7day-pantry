@@ -4,12 +4,11 @@
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { lineKey } from "../shared/shared-names.ts";
+import { inOrderOfWords, lineKey } from "../shared/shared-names.ts";
 import {
   addPrice,
   asPriced,
   forgetPrices,
-  inOrder,
   pricesOut,
   type PricedLine,
   type PriceLine,
@@ -23,7 +22,7 @@ export const readPrices = (file = PRICES_FILE): PriceLine[] =>
   fs.existsSync(file) ? ((JSON.parse(fs.readFileSync(file, "utf8")) as { lines?: PriceLine[] }).lines ?? []) : [];
 export function writePrices(lines: Iterable<PriceLine>, file = PRICES_FILE) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(`${file}.tmp`, JSON.stringify({ lines: inOrder(lines) }), { mode: 0o600 });
+  fs.writeFileSync(`${file}.tmp`, JSON.stringify({ lines: inOrderOfWords(lines) }), { mode: 0o600 });
   fs.renameSync(`${file}.tmp`, file);
 }
 

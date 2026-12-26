@@ -10,7 +10,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { abbreviates } from "./item-words.ts";
 import { codeKeys } from "./receipt-names.ts";
 import { textKey } from "./receipt-ocr.ts";
-import { plainWords, readableName } from "./receipt-words.ts";
+import { plainPrinted, plainWords, readableName } from "./receipt-words.ts";
 import { chainOf } from "./known-stores.ts";
 
 /** A line of a receipt, as sent: the chain or "", the printed words, the product number or "". */
@@ -19,20 +19,32 @@ export type Correction = Printed & { name: string; mark: string };
 /** As the server hands it out: store ("" for any), printed words, product number, name, how many devices. */
 export type SharedRow = [store: string, text: string, code: string, name: string, n: number];
 
-/** A name in words that are not on the list of grocery words is given to others once this many devices have sent it. */
+/**
+ * A name in words that are not on the list of grocery words is given to others once this many devices have sent it. So
+ * are printed words that aren't the product's alone (plainPrinted): a customer's name can stand beside it.
+ */
 export const ENOUGH = 3;
 
 // What could tell who someone is, or what is nobody's business: prescriptions, cards, people, long numbers, addresses.
 const PRIVATE =
   /\b(?:RX|PRESCRIPTION|PHARM\w*|PATIENT|COPAY|DOCTOR|DR(?! PEPPER)|CLINIC|MEMBER\w*|ACCOUNT|ACCT|CARD|CUSTOMER|PHONE|TEL|ORDER|MR(?! CLEAN)|MRS(?! (?:DASH|BUTTER))|MS)\b/i;
-const plain = (s: string) => !/[@\\<>{}[\]|~^`"=_]|https?:|www\.|\d[\d\s.-]{5,}\d/i.test(s) && !PRIVATE.test(s);
+// A street address, an address on the internet, and what is left of a phone number once its last digits are gone
+const PLACE =
+  /\b\d{1,6} (?:[NSEW] )?\p{L}{3,}(?: \p{L}{3,})? (?:ST(?! LOUIS)|STREET|AVE|AVENUE|RD|ROAD|BLVD|BOULEVARD|DRIVE|LANE|HWY|HIGHWAY|PKWY|PARKWAY|SUITE|STE|APT)\b|\b(?:GMAIL|YAHOO|HOTMAIL|ICLOUD|OUTLOOK|COM|WWW)\b|\b\d{3} \d{3}\b/iu;
+const plain = (s: string) =>
+  !/[@\\<>{}[\]|~^`"=_]|https?:|www\.|\d[\d\s.-]{5,}\d/i.test(s) && !PRIVATE.test(s) && !PLACE.test(s);
+/** Seen only in a line as it was printed: in good order, the signs that tell are gone. */
+const RAW =
+  /[\p{L}\d._-]@\p{L}|https?:|\p{L}\.(?:com|net|org|edu)\b|(?:\(\d{3}\)|\b\d{3}) ?[.-]? ?\d{3} ?[.-] ?\d{4}\b/iu;
 const inOrder = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
 /** A printed line in good order, or null for one that isn't sent or taken. */
 export function asPrinted(v: unknown): Printed | null {
   if (!v || typeof v !== "object") return null;
   const o = v as Record<string, unknown>,
-    text = textKey(inOrder(o["text"])),
+    raw = inOrder(o["text"]),
+    text = textKey(raw),
     code = inOrder(o["code"]);
+  if (RAW.test(raw)) return null;
   if (!/^(?:\d{4,14})?$/.test(code)) return null;
   if (text.length < 3 || text.length > 60 || !/\p{L}{2}/u.test(text) || !plain(text)) return null;
   return { store: chainOf(inOrder(o["store"])), text, code };
@@ -90,8 +102,7 @@ export function add(lines: Map<string, Line>, c: Correction, month: string) {
     .filter(n => n.marks.length)
     .sort((a, b) => b.marks.length - a.marks.length || (a.month < b.month ? 1 : a.month > b.month ? -1 : 0))
     .slice(0, MAX_NAMES);
-  lines.delete(k);
-  lines.set(k, line); // the last one touched is the last in the map
+  lines.set(k, line);
 }
 /** One name for "Peanut butter", "peanut-butter" and "PB", and for one tomato and several. */
 const sameAs = (name: string) => {
@@ -110,22 +121,48 @@ function shown(l: Line): Line["names"][] {
   return [...by.values()].filter(ns => votes(ns) >= ENOUGH || ns.some(n => n.fits ?? plainWords(n.name)));
 }
 const votes = (ns: Line["names"]) => new Set(ns.flatMap(n => n.marks)).size;
-/** What every device gets. */
+/** The names of a line that others may see, the likeliest first, with how many gave each. */
+export const namesOf = (l: Line): [name: string, n: number][] =>
+  shown(l)
+    .map((ns): [string, number] => {
+      // As most write it, and in full rather than short.
+      const [first] = [...ns].sort((a, b) => b.marks.length - a.marks.length || b.name.length - a.name.length);
+      return [first!.name, votes(ns)];
+    })
+    .sort((a, b) => b[1] - a[1]);
+/** Ten digits that can be a phone number: no lookup elsewhere has them either (gateway/numbers.ts). */
+export const likePhone = (code: string) => /^[2-9]\d{2}[2-9]\d{6}$/.test(code);
+/** What others see of the line itself: its words and number, each "" while it could tell who someone is. */
+export function lineOut(l: Line, name: string): [text: string, code: string] {
+  const enough = votes(l.names) >= ENOUGH;
+  return [enough || plainPrinted(l.text, name) ? l.text : "", enough || !likePhone(l.code) ? l.code : ""];
+}
+/** What every device gets, in the order of the words: the order they came in could tell which were bought together. */
 export const handedOut = (lines: Iterable<Line>): SharedRow[] =>
-  [...lines].flatMap(l =>
-    shown(l)
-      .map((ns): SharedRow => {
-        // As most write it, and in full rather than short.
-        const [first] = [...ns].sort((a, b) => b.marks.length - a.marks.length || b.name.length - a.name.length);
-        return [l.store, l.text, l.code, first!.name, votes(ns)];
-      })
-      .sort((a, b) => b[4] - a[4]),
-  );
+  [...lines]
+    .flatMap(l =>
+      namesOf(l).flatMap(([name, n]): SharedRow[] => {
+        const [text, code] = lineOut(l, name);
+        return text || code ? [[l.store, text, code, name, n]] : [];
+      }),
+    )
+    .sort((a, b) => inWords(a.slice(0, 3), b.slice(0, 3)));
+const inWords = (a: unknown[], b: unknown[]) => {
+  const [x, y] = [a.join("\n"), b.join("\n")];
+  return x < y ? -1 : x > y ? 1 : 0;
+};
+/** The same for what is kept. */
+export const inOrderOfWords = <L extends Line>(lines: Iterable<L>): L[] =>
+  [...lines].sort((a, b) => inWords([lineKey(a)], [lineKey(b)]));
+/** The month a line was last given in. */
+export const lastMonth = (l: Line) =>
+  [...l.names.map(n => n.month), l.guess?.month ?? ""].reduce((a, b) => (a > b ? a : b), "");
 /** Names others don't get, and what the model read, go within 12 months. */
 export function forget(lines: Map<string, Line>, now: Date) {
   const before = `${now.getUTCFullYear() - 1}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
   for (const [k, l] of lines) {
-    const seen = new Set(shown(l).flat());
+    // A line that others get without its words is kept like one they don't get: the words may be somebody's.
+    const seen = new Set(l.text && !namesOf(l).some(([name]) => lineOut(l, name)[0]) ? [] : shown(l).flat());
     l.names = l.names.filter(n => seen.has(n) || n.month > before);
     if (l.guess && l.guess.month <= before) delete l.guess;
     if (!l.names.length && !l.guess) lines.delete(k);

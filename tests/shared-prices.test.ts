@@ -7,12 +7,11 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { composeReceipt } from "../shared/receipt-names.ts";
 import type { RawReceipt } from "../shared/receipt-ocr.ts";
-import { markFor } from "../shared/shared-names.ts";
+import { inOrderOfWords, markFor } from "../shared/shared-names.ts";
 import {
   addPrice,
   asPriced,
   forgetPrices,
-  inOrder,
   pricesOut,
   sharedPricesOf,
   type PricedLine,
@@ -82,7 +81,7 @@ check(
 );
 check(
   "the list is in the order of the words, not in the order they came",
-  inOrder([...lines.values()].reverse())
+  inOrderOfWords([...lines.values()].reverse())
     .map(l => l.text)
     .join() === "ORG GRN GRPS,ZWQ BTS",
 );

@@ -11,7 +11,8 @@ type Marks = { at: number; /** Of the recipe's text: once that is edited, line 3
 >;
 type Text = { uid: string; ingredients: string; steps: string };
 
-const sumOf = (r: Text) => [...`${r.ingredients}\0${r.steps}`].reduce((n, c) => (n * 31 + c.codePointAt(0)!) | 0, 7);
+export const sumOf = (r: Text) =>
+  [...`${r.ingredients}\0${r.steps}`].reduce((n, c) => (n * 31 + c.codePointAt(0)!) | 0, 7);
 
 const fresh = () =>
   Object.fromEntries(

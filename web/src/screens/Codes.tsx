@@ -57,7 +57,7 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
       </div>
       <p className="muted small-note">Save it somewhere it can't be lost or stolen.</p>
       <label>
-        Confirm the last four characters
+        Enter the last four characters
         <input
           value={last}
           onChange={e => setLast(e.target.value.toUpperCase())}

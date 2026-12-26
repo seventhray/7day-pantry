@@ -76,6 +76,15 @@
 .undo .plain {
   color: var(--focus-undo);
 }
+/* What was removed or merged on an open sheet can be undone there. It stands at the bottom, and the sheet leaves room. */
+main:has(.sheet) > .undo.over {
+  z-index: 11;
+  bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom));
+}
+main:has(> .undo.over) .sheet {
+  --end: calc(var(--u) * 96 + env(safe-area-inset-bottom));
+  scroll-padding-bottom: max(calc(var(--u) * 96), calc(var(--foot, 0px) + var(--u) * 12));
+}
 .suggest {
   display: block;
   margin: calc(var(--u) * -4) 0 calc(var(--u) * 6);
@@ -145,8 +154,16 @@
   width: auto;
   margin: 0;
 }
-.add-offer {
-  justify-self: start;
+.offer-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 8);
+}
+.pick-offer {
+  justify-self: end;
+}
+.pick-offer:not(.on) .ico {
+  visibility: hidden;
 }
 .price-mode {
   display: flex;

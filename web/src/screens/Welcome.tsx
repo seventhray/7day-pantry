@@ -179,7 +179,7 @@ export function Welcome({
       )}
       {!code && (
         <p className="muted small-note">
-          Already have an account? On your other device, go to More, Household, Add a device.
+          Already have an account? On your other device, open More, then Household, and tap Add a device.
         </p>
       )}
       <p className="muted small-note about-links">
@@ -203,14 +203,14 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <main className="welcome">
-      <h1>Add to Home Screen first</h1>
+      <h1>First, add 7day Pantry to your Home Screen</h1>
       <p className="muted">
         On iOS, stop now and add this web app to your device home screen before creating or joining a household.
       </p>
       <ol className="steps">
         {code && (
           <li>
-            Tap <b>Copy</b> below, in case the app asks for the code.
+            Tap <b>Copy</b> below. The app may ask for the code.
           </li>
         )}
         <li>
@@ -224,7 +224,7 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
           {code && (
             <>
               {" "}
-              The code is filled in for you. If it isn't, tap <b>Paste</b>.
+              If the code isn't filled in, tap <b>Paste</b>.
             </>
           )}
         </li>
