@@ -1,5 +1,5 @@
 // The shared list of receipt names (shared/shared-names.ts, gateway/names.ts): what may go out, how meanings are counted,
-// and a gateway of its own (port 4297) that takes them in and hands them out. The app's side is in phone-ocr.test.ts.
+// and a gateway of its own (port 4284) that takes them in and hands them out. The app's side is in phone-ocr.test.ts.
 import { execFile, spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -213,12 +213,12 @@ check("what the household said itself comes first", taught.lines[0]?.match === "
 
 // The gateway
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "list-names-")),
-  APP = "http://127.0.0.1:4297",
+  APP = "http://127.0.0.1:4284",
   env = {
     ...process.env,
     LIST_ERRORS: path.join(dir, "errors.json"),
     LIST_CACHE: path.join(dir, "cache.json"),
-    LIST_PORT: "4297",
+    LIST_PORT: "4284",
     LIST_STDB: "http://127.0.0.1:9",
     LIST_DIST: dir,
     LIST_IP_HEADER: "cf-connecting-ip",

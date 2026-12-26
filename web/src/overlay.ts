@@ -44,6 +44,11 @@ export type Store = {
 };
 export type Section = { uid: string; name: string; position: number };
 export type Option = { uid: string; key: string; storeUid: string; product: string; url: string };
+/**
+ * A store without the item is kept as a link there with this for its product, so that everything that keeps and sends
+ * links does so with this too. A real link there takes its place. shown() has them apart, as notAt.
+ */
+export const NOT_SOLD = "Not sold here";
 export type Price = { key: string; storeUid: string; price: number; at: number };
 /** An offer: what an item costs at a store now, as a product and package size when known. -1 and 0 mean unknown. */
 export type StorePrice = {
@@ -176,6 +181,7 @@ export type Snapshot = {
   options: Option[];
   prices: Price[];
   storePrices: StorePrice[];
+  /** The stores said not to have an item. */ notAt?: Option[];
   recipes?: Recipe[];
   meals?: Meal[];
   lastBought?: LastBought[];
@@ -229,6 +235,10 @@ export function called(
       }
     : { name, key, said: "" };
 }
+/** Every name the household has for something to buy. */
+export const namesOf = (d: { known: { name: string }[]; items: { name: string }[]; also?: Also[] }): string[] => [
+  ...new Set([...d.known.map(k => k.name), ...d.items.map(x => x.name), ...(d.also ?? []).map(a => a.name)]),
+];
 /** The name said, in the note, so whoever shops knows which. */
 export const noting = (said: string, note: string) =>
   !said || note.toLowerCase().includes(said.toLowerCase()) ? note : (note ? `${note}, ${said}` : said).slice(0, 200);
@@ -722,15 +732,18 @@ export function walkingOrder(sections: Section[], store: Store | undefined): Sec
   return [...first, ...byPos.filter(s => !first.includes(s))];
 }
 
-/** What a store filter shows: items with a product at that store, and items with no product anywhere. */
-export function forStore(items: Item[], options: Option[] | Map<string, Option[]>, storeUid: string) {
-  if (!storeUid) return { shown: items, hidden: 0 };
-  const byKey = options instanceof Map ? options : groupBy(options, o => o.key);
-  const shown = items.filter(x => {
-    const mine = byKey.get(x.key) ?? [];
-    return mine.length === 0 || mine.some(o => o.storeUid === storeUid);
-  });
-  return { shown, hidden: items.length - shown.length };
+/**
+ * What a store filter makes of the items. here: with a product at that store, or with no product anywhere. others: for
+ * other stores. The rest that store is said not to have.
+ */
+export function forStore(items: Item[], ix: Pick<Lookup, "options" | "notAt">, storeUid: string) {
+  if (!storeUid) return { here: items, others: [] };
+  const sold = items.filter(x => !ix.notAt.has(`${x.key}|${storeUid}`)),
+    isHere = (x: Item) => {
+      const mine = ix.options.get(x.key) ?? [];
+      return mine.length === 0 || mine.some(o => o.storeUid === storeUid);
+    };
+  return { here: sold.filter(isHere), others: sold.filter(x => !isHere(x)) };
 }
 
 export function groupBy<T>(xs: T[], key: (x: T) => string) {
@@ -752,15 +765,26 @@ export type Lookup = {
   options: Map<string, Option[]>;
   offers: Map<string, StorePrice[]>;
   lastPaid: Map<string, Price>;
+  /** "key|storeUid" of every store said not to have an item. Its prices are left out of offers. */ notAt: Set<string>;
 };
-export function lookup(options: Option[], offers: StorePrice[], prices: Price[]): Lookup {
+export function lookup(d: Pick<Snapshot, "options" | "storePrices" | "prices" | "notAt">): Lookup {
+  const { options, storePrices: offers, prices } = d,
+    notAt = new Set((d.notAt ?? []).map(o => `${o.key}|${o.storeUid}`));
   const lastPaid = new Map<string, Price>();
   for (const p of prices) {
     const k = `${p.key}|${p.storeUid}`,
       o = lastPaid.get(k);
     if (!o || p.at > o.at) lastPaid.set(k, p);
   }
-  return { options: groupBy(options, o => o.key), offers: groupBy(offers, p => p.key), lastPaid };
+  return {
+    options: groupBy(options, o => o.key),
+    offers: groupBy(
+      offers.filter(p => !notAt.has(`${p.key}|${p.storeUid}`)),
+      p => p.key,
+    ),
+    lastPaid,
+    notAt,
+  };
 }
 
 /**

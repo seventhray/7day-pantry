@@ -781,14 +781,32 @@ try {
   await until(ann, s => s.includes("Boil the pasta."));
   await click(ann, "Add to list");
   const lt = Object.fromEntries((await ticked(ann)) as [string, boolean][]);
+  const boxes = async (p: Page) => ((await ticked(p)) as [string, boolean][]).filter(([l]) => l !== "Tick all");
+  const some = (all: [string, boolean][]) => all.filter(([, on]) => on).length;
+  const allBox = (p: Page) =>
+    p.$eval("input[aria-label='Tick all']", e => {
+      const i = e as HTMLInputElement;
+      return i.indeterminate ? "some" : i.checked ? "all" : "none";
+    });
+  const tick = (p: Page, label: string) =>
+    p.evaluate(l => (document.querySelector(`input[aria-label="${l}"]`) as HTMLInputElement).click(), label);
   check(
-    "…with what to buy ticked, and water and salt left out",
-    lt["1 lb spaghetti"] === true &&
-      lt["2 lemons, zested"] === true &&
-      lt["1 cup water"] === false &&
-      lt["Salt to taste"] === false,
+    "…with nothing ticked, and nothing to add yet",
+    Object.keys(lt).length === 5 &&
+      some(await boxes(ann)) === 0 &&
+      (await ann.$eval(".add-ingredients .foot .primary", e => (e as HTMLButtonElement).disabled)),
     JSON.stringify(lt),
   );
+  await tick(ann, "Tick all");
+  check("…one box ticks them all", some(await boxes(ann)) === 4 && (await allBox(ann)) === "all");
+  await tick(ann, "Tick all");
+  check("…and takes them all off again", some(await boxes(ann)) === 0 && (await allBox(ann)) === "none");
+  await tick(ann, "1 lb spaghetti");
+  await tick(ann, "2 lemons, zested");
+  check("…and has a dash when some are ticked", (await allBox(ann)) === "some");
+  await ann.click(".stepper.scale button[aria-label=More]");
+  check("…other servings leave the ticks as they are", some(await boxes(ann)) === 2);
+  await ann.click(".stepper.scale button[aria-label=Less]");
   await ann.screenshot({ path: SHOTS + "r3-recipe.png" });
   await clickStart(ann, "Add 2 to");
   check(
@@ -896,46 +914,96 @@ try {
   await bob.screenshot({ path: SHOTS + "r9-scaled.png" });
   await bob.click(".stepper.scale button[aria-label=Less]");
   await bob.click(".stepper.scale button[aria-label=Less]");
-  await click(bob, "Add to meal plan");
   {
-    // Both buttons and the days: large enough for a thumb, and apart
-    await bob.waitForSelector(".plan-days");
-    const at = await bob.evaluate(() =>
-      [...document.querySelectorAll(".recipe-do .chip, .plan-days .chip")].map(e => {
+    // Its two buttons: large enough for a thumb, and apart
+    const at = await bob.$$eval(".recipe-do .chip", els =>
+      els.map(e => {
         const r = e.getBoundingClientRect();
-        return { t: e.textContent, l: r.left, r: r.right, a: r.top, b: r.bottom, h: r.height };
+        return { l: r.left, r: r.right, a: r.top, b: r.bottom, h: r.height };
       }),
     );
-    const near = at.flatMap((x, i) =>
-      at
-        .slice(i + 1)
-        .filter(y => x.l - 6 < y.r && y.l - 6 < x.r && x.a - 6 < y.b && y.a - 6 < x.b)
-        .map(y => `${x.t}/${y.t}`),
-    );
+    const [x, y] = at;
     check(
-      "the recipe's buttons and the days are large and don't touch",
-      at.length === 9 && near.length === 0 && at.every(x => x.h >= 40),
-      `${near.join()} ${at.map(x => Math.round(x.h)).join()}`,
+      "the recipe's buttons are large and don't touch",
+      at.length === 2 && at.every(b => b.h >= 40) && (x.r + 6 <= y.l || x.b + 6 <= y.a),
+      JSON.stringify(at),
     );
   }
-  await click(bob, "Today");
-  check("Add to meal plan puts a recipe on a day", await until(bob, s => s.includes("Planned for today.")));
+  // Add to meal plan leads to the Meals tab, where the day is chosen
+  const heading = (p: Page) => p.evaluate(() => document.querySelector("h1.page-title")?.textContent ?? "");
+  const choosing = (s: string) => s.includes("Choose a day for Lemon Spaghetti");
+  const toDays = async () => {
+    await click(bob, "Add to meal plan");
+    return (await until(bob, choosing)) && (await heading(bob)) === "Meals";
+  };
+  check("Add to meal plan opens Meals, to choose a day", await toDays());
+  check(
+    "…each of the seven days takes the recipe",
+    (await bob.$$eval(
+      ".day.place button",
+      els => els.filter(e => /^Add Lemon Spaghetti on \w+day$/.test(e.getAttribute("aria-label") ?? "")).length,
+    )) === 7,
+  );
+  await bob.screenshot({ path: SHOTS + "r9b-choose-a-day.png" });
+  await click(bob, "Cancel");
+  check(
+    "…Cancel leads back to the recipe, and nothing is planned",
+    (await until(bob, s => s.includes("Boil the pasta."))) && (await heading(bob)) === "Lemon Spaghetti",
+  );
+  await toDays();
+  await bob.goBack();
+  check(
+    "…and so does Back",
+    (await until(bob, s => s.includes("Boil the pasta."))) && (await heading(bob)) === "Lemon Spaghetti",
+  );
+  await sleep(300); // the page has slid in
+  for (let i = 0; i < 4; i++) await bob.click(".stepper.scale button[aria-label=More]");
+  await toDays();
+  await click(bob, "7 days after");
+  check("…another week can be looked at first", await until(bob, s => choosing(s) && !s.includes("Next week")));
+  {
+    // A finger anywhere on the day will do: here on its name
+    const at = (await (await bob.$(".day.place:nth-child(3) h3"))!.boundingBox())!;
+    await bob.mouse.click(at.x + 4, at.y + at.height / 2);
+  }
+  check(
+    "a tap on a day puts the recipe there, and asks for the ingredients of as many servings",
+    (await until(bob, s => s.includes("For Lemon Spaghetti") && s.includes("2 lb spaghetti"))) &&
+      (await bob.$$eval(".day:nth-child(3) .meal-name", e => e.map(x => x.textContent).join())) === "Lemon Spaghetti",
+  );
+  await click(bob, "Skip");
+  check(
+    "…and the days are as before, with no day left to choose",
+    (await until(bob, s => !choosing(s) && !s.includes("Add to the shopping list?"))) &&
+      (await bob.$(".day.place")) === null,
+  );
+  await click(bob, "Take Lemon Spaghetti off the plan");
+  await tab(bob, "Recipes");
+  await bob.waitForSelector(".recipe-row");
+  await bob.evaluate(() =>
+    (
+      [...document.querySelectorAll(".recipe-row")].find(b => b.textContent?.includes("Lemon Spaghetti")) as HTMLElement
+    ).click(),
+  );
+  await until(bob, s => s.includes("Boil the pasta."));
+  await toDays();
+  await bob.click(".day.today button");
   check(
     "…then asks which items to add to the shopping list, and only that",
     (await until(bob, s => s.includes("Add to the shopping list?"))) &&
-      !/Goes on|pantry|have everything/i.test(await bob.$eval(".need-check", e => (e as HTMLElement).innerText)),
+      !/Goes on|pantry|have everything/i.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)),
   );
   const start = Object.fromEntries((await ticked(bob)) as [string, boolean][]);
   check(
-    "…what the list has already is marked and starts unticked, staples too",
-    start["1 lb spaghetti"] === false &&
-      start["Salt to taste"] === false &&
-      /1 lb spaghetti · on the list/.test(await bob.$eval(".need-check", e => (e as HTMLElement).innerText)),
-    JSON.stringify(start),
+    "…nothing starts ticked, and what the list has already says so, with how much",
+    Object.values(start).every(on => !on) &&
+      /1 lb spaghetti\s*On the list: 1 lb/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)) &&
+      !/Salt to taste\s*On the list/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)),
+    `${JSON.stringify(start)} ${await bob.$eval(".sheet", e => (e as HTMLElement).innerText)}`,
   );
   await bob.evaluate(() => (document.querySelector("input[aria-label='1 lb spaghetti']") as HTMLInputElement).click());
   await bob.screenshot({ path: SHOTS + "r10-need-check.png" });
-  await bob.click(".need-check button.primary");
+  await bob.click(".sheet .foot button.primary");
   check("…and closes once added", await until(bob, s => !s.includes("Add to the shopping list?")));
   await tab(bob, "Plan");
   check(
@@ -1142,12 +1210,9 @@ try {
       s => s.includes("Add to shopping list") && s.includes("8 tortillas") && s.includes("1 lb spaghetti"),
     ),
   );
-  const wt = Object.fromEntries((await ticked(ann)) as [string, boolean][]);
-  check(
-    "…ticking what to buy, what the list has included",
-    wt["8 tortillas"] === true && wt["1 lb spaghetti"] === true,
-    JSON.stringify(wt),
-  );
+  check("…with nothing ticked", some(await boxes(ann)) === 0);
+  await tick(ann, "Tick all");
+  for (const l of ["1 cup water", "Salt to taste"]) await tick(ann, l);
   const goes = await ann.evaluate(() => document.querySelector(".goes-on")?.textContent ?? "");
   check(
     "…showing what goes on the list: the spaghetti already there added to, by the pound",
@@ -1183,6 +1248,74 @@ try {
   );
   await tab(bob, "Plan");
   await tab(ann, "Plan");
+
+  // An item with another name, and the recipe it is for
+  {
+    const sheet = (p: Page) => p.$eval(".sheet", e => (e as HTMLElement).innerText).catch(() => "");
+    const rename = async (from: string, to: string) => {
+      await ann.waitForSelector(`button[aria-label='Edit ${from}']`);
+      await ann.click(`button[aria-label='Edit ${from}']`);
+      await ann.waitForSelector(".for-recipes");
+      await ann.click(".sheet input[maxlength='80']", { clickCount: 3 });
+      await ann.type(".sheet input[maxlength='80']", to);
+      await click(ann, "Done");
+    };
+    const says = async (p: Page, line: string) => {
+      await tab(p, "Recipes");
+      await until(p, s => s.includes("New recipe") || s.includes("All recipes"));
+      await p.evaluate(() =>
+        (
+          [...document.querySelectorAll(".recipe-row")].find(b => b.textContent?.includes("Lemon Spaghetti")) as
+            HTMLElement | undefined
+        )?.click(),
+      );
+      const ok = await until(p, s => s.includes(line) && s.includes("Boil the pasta."));
+      await tab(p, "Plan");
+      return ok;
+    };
+    await rename("Lemons", "Limes");
+    check(
+      "an item for a recipe has a new name: it asks whether the recipe says so too",
+      (await until(ann, s => s.includes("Update the recipe too?"))) &&
+        /Lemon Spaghetti\s+From\s+2 lemons, zested\s+To\s+2 limes, zested/.test(await sheet(ann)),
+      await sheet(ann),
+    );
+    await ann.screenshot({ path: SHOTS + "r13-rename-in-recipe.png" });
+    await click(ann, "Skip");
+    check(
+      "…Skip changes the list alone",
+      (await until(bob, s => s.includes("Limes") && !s.includes("Lemons"))) && (await says(bob, "2 lemons, zested")),
+    );
+    await rename("Limes", "Yuzu lemons");
+    await until(ann, s => s.includes("Update the recipe too?"));
+    await click(ann, "Update");
+    check(
+      "…Update says so, with Undo",
+      await until(ann, s => s.includes("Updated Lemon Spaghetti") && s.includes("Undo")),
+    );
+    check(
+      "…and the recipe has the new name, its own amount and the rest of the line, on the other phone too",
+      await says(bob, "2 Yuzu lemons, zested"),
+    );
+    await ann.click("button[aria-label='Edit Yuzu lemons']");
+    await ann.waitForSelector(".for-recipes");
+    check(
+      "…as what the item is for says",
+      /2 Yuzu lemons, zested$/m.test(await ann.$eval(".for-recipes", e => (e as HTMLElement).innerText)),
+      await ann.$eval(".for-recipes", e => (e as HTMLElement).innerText),
+    );
+    const many = async () => Number(/Yuzu lemons ×(\d+)/.exec(await text(ann))?.[1] ?? 1),
+      before = await many();
+    await ann.click(".sheet > .stepper button[aria-label='More']");
+    await click(ann, "Done");
+    check(
+      "a new quantity alone asks nothing",
+      (await until(ann, s => s.includes(`Yuzu lemons ×${before + 1}`))) &&
+        !(await text(ann)).includes("Update the recipe too?"),
+    );
+    await click(ann, "Undo");
+    check("…and Undo gives the recipe its line back", await says(bob, "2 lemons, zested"));
+  }
 
   // Any script and emoji
   for (const n of ["Crème fraîche", "牛奶", "Молоко 🥛", "خبز"]) {

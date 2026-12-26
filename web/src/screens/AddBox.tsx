@@ -11,6 +11,7 @@ import { unitPx } from "../theme.ts";
 import { CloseIcon, PlusIcon } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
 
+/** onAdded: it is in the popup of the +, which closes once something was added. The name is to be said aloud. */
 export function AddBox({
   listUid,
   onList,
@@ -58,6 +59,22 @@ export function AddBox({
   const [dup, setDup] = useState<null | { uid: string; was?: { qty: number; unit: string; note: string } }>(null);
   const there = dup && onList.find(x => x.uid === dup.uid);
   const much = (qty: number, unit: string) => amount(qty, unit) || "×1";
+  const more = (x: Item, name: string, qty: number, note: string, unit: string) => {
+    if (onAdded) {
+      S.addMore(
+        x,
+        name,
+        qty,
+        note,
+        unit,
+        now => `${x.name} is now ${much(now.qty, now.unit)}, and was ${much(x.qty, x.unit)}`,
+      );
+      onAdded(""); // the line with Undo is said aloud itself
+      return;
+    }
+    setDup({ uid: x.uid, was: { qty: x.qty, unit: x.unit, note: x.note } });
+    S.addItem(listUid, name, qty, note, unit);
+  };
   const add = (name: string) => {
     if (!name) return;
     const c = called(d.also, known, name),
@@ -65,18 +82,17 @@ export function AddBox({
       bare = entry.qty === 1 && !entry.unit && !entry.note && !/^\s*\d/.test(text);
     setText("");
     input.current?.focus();
-    setDup(
-      same ? { uid: same.uid, was: bare ? undefined : { qty: same.qty, unit: same.unit, note: same.note } } : null,
-    );
+    setDup(same ? { uid: same.uid } : null);
     // By another of its names, it is noted as wanted too, and still not doubled.
     if (same && bare) {
       const note = noting(c.said, same.note);
       if (note !== same.note) S.editItem(same.uid, same.name, same.qty, note, 4);
       return;
     }
+    if (same) return more(same, name, entry.qty, entry.note, entry.unit);
     S.addItem(listUid, name, entry.qty, entry.note, entry.unit);
-    onAdded?.(name);
-    if (!same) setLast(name);
+    if (onAdded) onAdded(name);
+    else setLast(name);
   };
   return (
     <div className="addbox">
@@ -144,10 +160,7 @@ export function AddBox({
               !there.unit && (
                 <button
                   className="plain small"
-                  onClick={() => {
-                    setDup({ uid: there.uid, was: { qty: there.qty, unit: there.unit, note: there.note } });
-                    S.addItem(listUid, there.name, 1, "", "");
-                  }}
+                  onClick={() => more(there, there.name, 1, "", "")}
                   aria-label="Add one more"
                 >
                   Add
@@ -321,29 +334,25 @@ export function AddButton({
   );
 }
 
-/** Adding from the floating button: the add box for the list on screen, open for several items in a row. */
+/** Adding from the floating button: the add box for the list on screen. It closes once an item was added. */
 export function AddSheet({
   list,
   items,
   known,
   onClose,
+  onAdded,
   onPast,
 }: {
   list: S.List;
   items: Item[];
   known: S.Known[];
   onClose: () => void;
+  onAdded: (name: string) => void;
   onPast: () => void;
 }) {
-  const [added, setAdded] = useState<string[]>([]);
   return (
     <Sheet title={`Add to ${list.name}`} onClose={onClose}>
-      <AddBox listUid={list.uid} onList={items} known={known} autoFocus onAdded={n => setAdded(a => [...a, n])} />
-      {added.length > 0 && (
-        <p className="muted" role="status">
-          Added {added.join(", ")}.
-        </p>
-      )}
+      <AddBox listUid={list.uid} onList={items} known={known} autoFocus onAdded={onAdded} />
       <button className="plain small" onClick={onPast}>
         History
       </button>

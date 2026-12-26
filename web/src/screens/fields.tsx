@@ -181,19 +181,21 @@ export function Choice<T extends string>({
 export const listName = (d: ReturnType<typeof S.useList>, uid: string) =>
   d.lists.find(l => l.uid === uid)?.name ?? "the list";
 
+/** One box for all of a list's: ticked when they all are, with a dash when some are. */
 export function TickAll({ count, picked, onAll }: { count: number; picked: number; onAll: (on: boolean) => void }) {
+  const box = useRef<HTMLInputElement>(null),
+    all = count > 0 && picked === count;
+  useEffect(() => {
+    box.current!.indeterminate = picked > 0 && !all;
+  });
   return (
     <div className="spread">
+      <label className="tick all">
+        <input ref={box} type="checkbox" checked={all} onChange={() => onAll(!all)} aria-label="Tick all" />
+        All
+      </label>
       <span className="muted small-note">
         {picked} of {count} ticked
-      </span>
-      <span>
-        <button className="plain small" onClick={() => onAll(true)} aria-label="Tick all">
-          All
-        </button>
-        <button className="plain small" onClick={() => onAll(false)}>
-          None
-        </button>
       </span>
     </div>
   );

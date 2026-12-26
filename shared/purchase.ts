@@ -419,7 +419,7 @@ export type Planned = {
   /** The recipes it is for, with their ingredients. */ from: ForRecipe[];
   unchanged: boolean;
 };
-const keyOf = (s: string) =>
+export const keyOf = (s: string) =>
   String(s ?? "")
     .replace(/\s+/g, " ")
     .trim()

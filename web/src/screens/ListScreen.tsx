@@ -40,6 +40,12 @@ export function ListScreen() {
     codeTold = useRef(S.hintSeen("code-told"));
   const { linger, add: lingerAdd } = useLinger();
   const [sheet, setSheet] = useState<null | SheetName | { item: Item }>(null);
+  const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
+  useEffect(() => {
+    if (!added) return;
+    const t = setTimeout(() => setAdded(""), 3000);
+    return () => clearTimeout(t);
+  }, [added]);
   const current = d.lists.find(l => l.uid === S.currentListUid()) ?? d.lists[0];
   const stores = sortedStores(d);
   const pickedUid = current ? S.pickedStore(current.uid, current.storeUid) : "";
@@ -62,8 +68,14 @@ export function ListScreen() {
   const cart = trip
     ? items.filter(x => !inPlace(x) && x.checkAt >= trip.since).sort((a, b) => b.checkAt - a.checkAt)
     : [];
-  const ix = useMemo(() => lookup(d.options, d.storePrices, d.prices), [d.options, d.storePrices, d.prices]);
-  const { shown, hidden } = forStore(items.filter(inPlace), ix.options, store?.uid ?? "");
+  const ix = useMemo(() => lookup(d), [d.options, d.storePrices, d.prices, d.notAt]);
+  const { here, others } = forStore(items.filter(inPlace), ix, store?.uid ?? "");
+  // Items for other stores: spacious keeps them in their places, in gray; compact leaves them out. What the store is
+  // said not to have is left out in both. All that is left out is counted.
+  const gray = new Set(loadTheme().rows === "spacious" ? others.map(x => x.uid) : []),
+    rows = gray.size ? [...here, ...others] : here,
+    hidden = items.filter(inPlace).length - rows.length,
+    away = (x: Item) => gray.has(x.uid);
   // Bought in the last day; then an item is only in History.
   const bought = items
     .filter(x => !inPlace(x) && !cart.includes(x) && x.checkAt > Date.now() - RECENT_MS)
@@ -99,8 +111,8 @@ export function ListScreen() {
   useBars(`${tab}|${barOn}|${one}|${selecting}`);
   // Open items grouped by section, in the picked store's walking order; items with no section go last.
   const order = walkingOrder(d.sections, store);
-  const groups = order.map(sec => ({ sec, items: shown.filter(x => x.sectionUid === sec.uid) }));
-  const loose = shown.filter(x => !order.some(sec => sec.uid === x.sectionUid));
+  const groups = order.map(sec => ({ sec, items: rows.filter(x => x.sectionUid === sec.uid) }));
+  const loose = rows.filter(x => !order.some(sec => sec.uid === x.sectionUid));
   const other = groups.find(g => g.sec.name === "Other");
   if (other) other.items.push(...loose);
   else if (loose.length) groups.push({ sec: { uid: "", name: "Other", position: 999 }, items: loose });
@@ -133,12 +145,17 @@ export function ListScreen() {
         return out;
       })();
   // An item's store links: with exactly one, the row names that store; with a store picked, it shows the product there.
-  const storeInfo = ({ key, unit }: Item) => {
-    const mine = ix.options.get(key) ?? [];
+  // One for other stores names those, and shows a price at one of them.
+  const storeInfo = (x: Item) => {
+    const { key, unit } = x,
+      gone = away(x),
+      mine = ix.options.get(key) ?? [];
     const only = mine.length === 1 ? stores.find(s => s.uid === mine[0].storeUid) : undefined;
     const option = (store && mine.find(o => o.storeUid === store.uid)) || (only ? mine[0] : undefined);
     // The offer to show: at the picked store, else across all stores; the lowest price or the best value, as chosen.
-    const offers = (ix.offers.get(key) ?? []).filter(p => !store || p.storeUid === store.uid);
+    const offers = (ix.offers.get(key) ?? []).filter(p =>
+      gone ? mine.some(o => o.storeUid === p.storeUid) : !store || p.storeUid === store.uid,
+    );
     const best = pickOffer(offers, mode, S.currencyAt, S.currencyAt());
     // A price of no known weight says little about 24 oz: what it was by the pound the last time does.
     const by =
@@ -150,12 +167,18 @@ export function ListScreen() {
       );
     const pick = by ? { offer: by, per: unitPrice(by.price, { qty: by.sizeQty, unit: by.sizeUnit }) } : best;
     // A product to name when no priced offer is chosen: one at the picked store, or at the item's only store.
-    const at = store?.uid ?? only?.uid;
+    const at = gone ? only?.uid : (store?.uid ?? only?.uid);
     const named = at ? (ix.offers.get(key) ?? []).find(p => p.storeUid === at && p.product) : undefined;
     return {
       option,
       only,
       named,
+      away: gone
+        ? stores
+            .filter(s => mine.some(o => o.storeUid === s.uid))
+            .map(s => s.name)
+            .join(", ")
+        : undefined,
       pick: pick && {
         ...pick,
         last: !!by,
@@ -533,7 +556,7 @@ export function ListScreen() {
             <AddBox listUid={current.uid} onList={items.filter(x => !x.checked)} known={d.known} />
           )}
           {d.asking && !d.sheets.length && <AskPrice key={d.asking.at} ask={d.asking} />}
-          {mayAsk && shown.length > 0 && !shopping && !hint.seen("swipe") && (
+          {mayAsk && rows.length > 0 && !shopping && !hint.seen("swipe") && (
             <div className="hint swipe-hint" role="note">
               <span>
                 {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to take it
@@ -549,7 +572,7 @@ export function ListScreen() {
               <button className="plain small" onClick={() => setSheet("past")}>
                 History
               </button>
-              {shown.length + bought.length > 0 && (
+              {rows.length + bought.length > 0 && (
                 <button className="plain small" onClick={() => setSel(new Set())}>
                   Select
                 </button>
@@ -560,7 +583,7 @@ export function ListScreen() {
             <div className="list-tools">
               {/* What's on screen: items the store filter hides are never picked unseen. */}
               {(() => {
-                const onScreen = [...shown, ...cart, ...(planning ? bought : [])].map(x => x.uid),
+                const onScreen = [...rows, ...cart, ...(planning ? bought : [])].map(x => x.uid),
                   all = onScreen.length > 0 && onScreen.every(u => sel!.has(u));
                 return (
                   <button className="plain small" onClick={() => setSel(new Set(all ? [] : onScreen))}>
@@ -568,6 +591,12 @@ export function ListScreen() {
                   </button>
                 );
               })()}
+            </div>
+          )}
+          {here.length === 0 && (
+            <div className="empty">
+              <p>Nothing to buy{store ? ` at ${store.name}` : ""}.</p>
+              {!store && items.length === 0 && <p className="muted">Type an item in the box above.</p>}
             </div>
           )}
           {shownGroups
@@ -592,7 +621,7 @@ export function ListScreen() {
                       selected={!!sel?.has(x.uid)}
                       onSelect={() => pick(x.uid)}
                       onLongPress={planning ? () => setSel(new Set([x.uid])) : undefined}
-                      lastPrice={lastPrice(x.key)}
+                      lastPrice={away(x) ? -1 : lastPrice(x.key)}
                       total={comesTo(x)}
                       onEdit={() => setSheet({ item: x })}
                     />
@@ -600,16 +629,10 @@ export function ListScreen() {
                 </ul>
               </section>
             ))}
-          {shown.length === 0 && (
-            <div className="empty">
-              <p>Nothing to buy{store ? ` at ${store.name}` : ""}.</p>
-              {!store && items.length === 0 && <p className="muted">Type an item in the box above.</p>}
-            </div>
-          )}
           {hidden > 0 && current && (
             <button
               className="plain small hidden-note"
-              aria-label={`${hidden} not shown, for other stores. Show all stores`}
+              aria-label={`${hidden} not shown. Show all stores`}
               onClick={() => S.pickStore(current.uid, "")}
             >
               {hidden} not shown
@@ -712,9 +735,16 @@ export function ListScreen() {
           items={items.filter(x => !x.checked)}
           known={d.known}
           onClose={() => setSheet(null)}
+          onAdded={name => {
+            setSheet(null);
+            setAdded(name);
+          }}
           onPast={() => setSheet("past")}
         />
       )}
+      <p className="visually-hidden" role="status">
+        {added && `Added ${added}`}
+      </p>
       {sheet === "past" && current && <PastSheet list={current} onClose={() => setSheet(null)} />}
       {selecting && current && (
         <SelectBar
@@ -742,7 +772,8 @@ export function ListScreen() {
         <TripBar
           thin={one}
           items={items}
-          shownUids={new Set(shown.map(x => x.uid))}
+          hereUids={new Set(here.map(x => x.uid))}
+          grayUids={gray}
           storeName={store?.name ?? ""}
           trip={trip}
           estimate={x => {
@@ -772,7 +803,11 @@ export function ListScreen() {
                   {d.sections.find(s => s.uid === x.sectionUid)
                     ? ` · ${d.sections.find(s => s.uid === x.sectionUid)!.name}`
                     : ""}
-                  {store && !shown.some(y => y.uid === x.uid) ? " · for another store" : ""}
+                  {!store || here.includes(x)
+                    ? ""
+                    : ix.notAt.has(`${x.key}|${store.uid}`)
+                      ? ` · not sold at ${store.name}`
+                      : " · for another store"}
                 </span>
               </li>
             ))}

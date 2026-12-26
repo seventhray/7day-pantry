@@ -20,6 +20,13 @@ const cases: [string, string | null, boolean?][] = [
   ["8 tortillas", "Tortillas"],
   ["1 onion, diced", "Onion"],
   ["2 cups stock", "Stock"],
+  // A comma among the words on what it is like is not the end of the name
+  ["2 lb boneless, skinless chicken breasts, cut into cubes", "Boneless skinless chicken breasts"],
+  ["4 bone-in, skin-on chicken thighs", "Bone-in skin-on chicken thighs"],
+  ["3 large ripe, peeled tomatoes", "Ripe peeled tomatoes"],
+  ["2 cups fresh, chopped cilantro", "Fresh chopped cilantro"],
+  ["1 cup frozen peas, thawed", "Frozen peas"],
+  ["1 lb chicken, boneless, skinless", "Chicken"],
 ];
 for (const [line, want, pantry] of cases) {
   const got = ingredientItem(line);

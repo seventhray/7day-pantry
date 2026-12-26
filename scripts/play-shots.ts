@@ -74,6 +74,9 @@ try {
   // Dark and compact, with the recipe's ingredients on the list
   await tap("Add to list");
   const add = await p.waitForSelector(".add-ingredients button.primary");
+  await p.$$eval(".add-ingredients li input", all => {
+    for (const e of all as HTMLInputElement[]) if (!/^salt/i.test(e.getAttribute("aria-label")!)) e.click();
+  });
   await add!.evaluate(b => (b as HTMLElement).click());
   await sleep(500);
   const appearance = async () => {

@@ -70,6 +70,9 @@ textarea {
   accent-color: var(--accent);
   padding: 0;
 }
+.tick.all {
+  font-weight: 600;
+}
 .ingredients {
   gap: 0;
 }

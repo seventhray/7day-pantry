@@ -27,6 +27,7 @@ export { together } from "./store/outbox.ts";
 export { undoRemove } from "./store/undo.ts";
 export {
   addItem,
+  addMore,
   addList,
   checkItem,
   checkItems,
@@ -58,6 +59,7 @@ export {
   addStore,
   learnReceipt,
   linkOption,
+  markNotSold,
   pickStore,
   pickedStore,
   putOffer,
@@ -93,6 +95,7 @@ export {
 } from "./store/receipts.ts";
 export {
   changeRecipes,
+  renameInRecipes,
   deleteMeal,
   deleteRecipe,
   forgetApart,
@@ -165,16 +168,20 @@ export {
   backLayer,
   endTrip,
   oneTab,
+  planRecipe,
+  recipeToPlan,
   seeIncoming,
   setOneTab,
   setTab,
   showRecipe,
   startTrip,
   tab,
+  takeRecipeToPlan,
   takeWantedRecipe,
   wantedRecipe,
   trip,
   type Tab,
+  type ToPlan,
   type Trip,
 } from "./store/tabs.ts";
 export {

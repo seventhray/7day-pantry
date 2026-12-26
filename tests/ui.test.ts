@@ -673,17 +673,41 @@ check(
         document.activeElement?.getAttribute("aria-label") === "Add an item",
     )),
 );
+const popup = async () => !!(await ann.$(".sheet[aria-label^='Add to']"));
+const plus = async (n: string) => {
+  await ann.click("button.fab");
+  await ann.waitForSelector(".sheet input[aria-label='Add an item']");
+  await ann.keyboard.type(n);
+  await ann.keyboard.press("Enter");
+  await sleep(300);
+};
 await ann.keyboard.type("Butter");
 await ann.keyboard.press("Enter");
-await ann.keyboard.type("Jam");
-await ann.keyboard.press("Enter");
 check(
-  "…it stays open for several items, on the other phone at once",
-  (await until(ann, s => s.includes("Added Butter, Jam"))) &&
-    (await until(bob, s => s.includes("Butter") && s.includes("Jam"))),
+  "…it closes once the item is added, which is on the other phone at once",
+  (await until(ann, s => !s.includes("Add to Groceries"))) && (await until(bob, s => s.includes("Butter"))),
 );
-await clickText(ann, "Done");
-await until(ann, s => !s.includes("Add to Groceries"));
+await plus("Jam");
+check("…and again", !(await popup()) && (await until(bob, s => s.includes("Jam"))));
+await plus("3 Jam");
+check(
+  "more of what is on the list: it closes, and says what the item is now, with Undo",
+  !(await popup()) && (await until(ann, s => s.includes("Jam is now ×4, and was ×1"))),
+  await text(ann),
+);
+await ann.click(".undo button");
+check("…which takes it back", await until(bob, s => /Jam/.test(s) && !/Jam ×/.test(s)));
+await plus("Jam");
+check(
+  "a name on the list already adds nothing, so it stays open and says so",
+  (await popup()) && (await until(ann, s => s.includes("Jam is already on the list"))),
+);
+await ann.click(".sheet .already button[aria-label='Add one more']");
+check("…and one more closes it", (await until(ann, s => s.includes("Jam is now ×2, and was ×1"))) && !(await popup()));
+await ann.click(".undo button");
+await sleep(300);
+await undoGone();
+await sleep(300);
 const resting = (await fab()).y;
 await ann.evaluate(() => (document.querySelector(`button[aria-label="Edit Jam"]`) as HTMLButtonElement)?.click());
 await until(ann, s => s.includes("Added by "));
@@ -1413,16 +1437,16 @@ const pastRows = () =>
     ),
   );
 check(
-  "…under the day it was bought, or that it was not",
-  (await pastRows()).some(r => /^Today \| Raisins \| (?!.*(today|Not bought))/.test(r)) &&
-    (await pastRows()).some(r => /^Today \| Quinoa \| Not bought yet/.test(r)),
+  "…under its day, with when it was last added and last bought",
+  (await pastRows()).some(r => /^Today \| Raisins \| Added today · Bought today/.test(r)) &&
+    (await pastRows()).some(r => /^Today \| Quinoa \| Added today · Not bought yet/.test(r)),
   (await pastRows()).join("\n"),
 );
 await clickText(bob, "A to Z");
 await sleep(150);
 check(
-  "…and by name there are no days, so each row says its own",
-  (await pastRows()).every(r => r.startsWith("- |")) && (await pastRows()).some(r => /Raisins \| Bought today/.test(r)),
+  "…and by name there are no days above them",
+  (await pastRows()).every(r => r.startsWith("- |")) && (await pastRows()).some(r => /Raisins \| Added today/.test(r)),
   (await pastRows()).join("\n"),
 );
 await clickText(bob, "Recent");
@@ -1449,7 +1473,10 @@ await bob.click(".past-name");
 await until(bob, s => s.includes("Purchases"));
 check(
   "an item in History opens as one on the list does: name, section, stores",
-  await until(bob, s => s.includes("Section") && s.includes("Buy at") && s.includes("Purchases")),
+  await until(
+    bob,
+    s => s.includes("Section") && s.includes("Buy at") && s.includes("Added today") && s.includes("Purchases"),
+  ),
 );
 await bob.evaluate(() => {
   const all = [...document.querySelectorAll<HTMLElement>(".sheet .chip.outline")];

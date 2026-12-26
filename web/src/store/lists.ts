@@ -28,6 +28,19 @@ export const addItem = (listUid: string, name: string, qty: number, note: string
   return itemUid;
 };
 
+/**
+ * More of an item the list has already, asked for with the +. Its popup is gone by then, so what the item is now is said
+ * at the bottom, with Undo.
+ */
+export function addMore(x: Item, name: string, qty: number, note: string, unit: string, say: (now: Item) => string) {
+  addItem(x.listUid, name, qty, note, unit);
+  const now = shown().items.find(y => y.uid === x.uid) ?? x;
+  offerUndo(say(now), () => {
+    editItem(x.uid, x.name, x.qty, x.note, 2 | 4);
+    if (now.unit !== x.unit) setUnit(x.uid, x.unit);
+  });
+}
+
 export const setUnit = (itemUid: string, unit: string) => queue("setUnit", { itemUid, unit });
 
 export const checkItem = (itemUid: string, checked: boolean, storeUid = "") =>

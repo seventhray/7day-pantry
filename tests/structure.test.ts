@@ -67,5 +67,15 @@ const visit = (file: string, way: string[]) => {
 };
 for (const file of uses.keys()) visit(file, []);
 check("no files import each other in a circle", circles.length === 0, circles.join("; "));
+
+// Suites run side by side, and two that listen at the same port only pass by luck. 4280 and 4291 are npm run dev's.
+const ports = new Map<string, Set<string>>();
+for (const f of fs.readdirSync(path.join(root, "tests")).filter(f => f.endsWith(".test.ts")))
+  for (const [, port] of fs
+    .readFileSync(path.join(root, "tests", f), "utf8")
+    .matchAll(/(?:127\.0\.0\.1:|localhost:|PORT: "|PORT = |listen\()(\d{4})\b/g))
+    if (!["4280", "4291", "3011"].includes(port!)) ports.set(port!, (ports.get(port!) ?? new Set()).add(f));
+const twice = [...ports].filter(([, by]) => by.size > 1).map(([port, by]) => `${port}: ${[...by].join(", ")}`);
+check("no two suites listen at the same port", ports.size > 10 && twice.length === 0, twice.join("; "));
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

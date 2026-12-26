@@ -13,7 +13,7 @@ export type RecipeCost = {
 
 /** items: what each line is, as itemFor says. factor: how many times the recipe. */
 export function recipeCost(
-  d: Pick<Snapshot, "storePrices" | "lastBought">,
+  d: Pick<Snapshot, "storePrices" | "lastBought" | "notAt">,
   lines: string[],
   items: ReturnType<typeof itemFor>[],
   factor: number,
@@ -26,7 +26,9 @@ export function recipeCost(
     if (!it || it.pantry) return null; // a heading, or salt and water
     const key = keyOf(it.name),
       last = d.lastBought?.find(b => b.key === key && b.price >= 0);
-    let offers: (Priced & { storeUid: string })[] = d.storePrices.filter(p => p.key === key && p.price >= 0);
+    let offers: (Priced & { storeUid: string })[] = d.storePrices.filter(
+      p => p.key === key && p.price >= 0 && !d.notAt?.some(o => o.key === key && o.storeUid === p.storeUid),
+    );
     if (!offers.length && last) offers = [{ price: last.price, storeUid: last.storeUid, sizeQty: 0, sizeUnit: "" }];
     // Prices in two currencies aren't compared: the household's own come first.
     const own = offers.some(o => S.currencyAt(o.storeUid) === home),

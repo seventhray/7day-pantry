@@ -1,5 +1,5 @@
 // One recipe: reading it, its servings, and its ingredients onto a list.
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useId, useRef } from "react";
 import { linkOf } from "../../../shared/links.ts";
 import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "../../../shared/purchase.ts";
 import { formatMoney } from "../../../shared/money.ts";
@@ -7,23 +7,23 @@ import { crossedOff, crossOff } from "../cooking.ts";
 import { recipeCost } from "../costs.ts";
 import { sums } from "../format.ts";
 import { useWakeLock } from "../hooks.ts";
-import { called } from "../overlay.ts";
+import { called, namesOf } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
 import * as S from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { listName, TickAll } from "./fields.tsx";
 import { MinusIcon, PlusIcon, OpenIcon } from "./icons.tsx";
-import { PlanPicker } from "./PlanPicker.tsx";
 import type { Recipe } from "./Recipes.tsx";
 import { WithTimes } from "./Timers.tsx";
 
 /**
  * Adding ingredients to a list: each line is the household's own item when one fits by name (shared/
  * purchase.ts), and what goes on the list is what to buy, the list's own amount included: "3 eggs" makes Eggs 1 dozen,
- * "2 onions" adds 2 to the Onions already there. Shown before anything is added. Staples start unticked.
+ * "2 onions" adds 2 to the Onions already there. Nothing is ticked until someone does, and what the list has already
+ * says so, with how much. Shown before anything is added.
  *
  * ask: a recipe was just planned, and the one question is which of its items to add: a list to tick, Add and
- * Skip. What the list has already is marked and starts unticked. No preview, and nothing about what is at home.
+ * Skip. No preview, and nothing about what is at home.
  */
 export type IngredientRow = { id: string; line: string; factor: number; recipe: string; recipeUid: string };
 
@@ -41,28 +41,11 @@ export function AddIngredients({
   const d = S.useList();
   const [target, setTarget] = useState(listUid);
   const all = groups.flatMap(g => g.rows);
-  const known = useMemo(
-    () => [...new Set([...d.known.map(k => k.name), ...d.items.map(x => x.name), ...(d.also ?? []).map(a => a.name)])],
-    [d.known, d.items, d.also],
-  );
+  const known = useMemo(() => namesOf(d), [d.known, d.items, d.also]);
   const main = (n: string) => called(d.also, d.known, n).name;
   const info = (r: IngredientRow) => itemFor(r.line, known, main);
-  const onIt = new Set(d.items.filter(x => x.listUid === target && !x.checked).map(x => x.key));
-  const there = (r: IngredientRow) => {
-    const it = info(r);
-    return !!it && onIt.has(keyOf(it.name));
-  };
-  const [ticked, setTicked] = useState<Set<string>>(
-    () =>
-      new Set(
-        all
-          .filter(r => {
-            const it = info(r);
-            return it && !it.pantry && !(ask && there(r));
-          })
-          .map(r => r.id),
-      ),
-  );
+  const [ticked, setTicked] = useState<Set<string>>(new Set());
+  const id = useId();
   const [added, setAdded] = useState("");
   const toggle = (id: string) => {
     const t = new Set(ticked);
@@ -73,6 +56,7 @@ export function AddIngredients({
   const onTarget: ListItem[] = d.items
     .filter(x => x.listUid === target && !x.checked)
     .map(x => ({ key: x.key, name: x.name, qty: x.qty, unit: x.unit, uid: x.uid }));
+  const there = new Map(onTarget.map(x => [x.key, x]));
   const packOf = (key: string): Pack | undefined => {
     const o = d.storePrices.filter(p => p.key === key && p.sizeQty > 0).sort((a, b) => b.at - a.at)[0];
     return o ? { qty: o.sizeQty, unit: o.sizeUnit } : undefined;
@@ -109,13 +93,14 @@ export function AddIngredients({
   };
   return (
     <div className="add-ingredients">
-      {ask && (
-        <TickAll
-          count={all.filter(r => info(r)).length}
-          picked={ticked.size}
-          onAll={on => setTicked(new Set(on ? all.filter(r => info(r)).map(r => r.id) : []))}
-        />
-      )}
+      <TickAll
+        count={all.filter(r => info(r)).length}
+        picked={ticked.size}
+        onAll={on => {
+          setTicked(new Set(on ? all.filter(r => info(r)).map(r => r.id) : []));
+          setAdded("");
+        }}
+      />
       {groups.map((g, gi) => (
         <section key={gi}>
           {g.title && (
@@ -138,7 +123,10 @@ export function AddIngredients({
           <ul className="plainlist ingredients">
             {g.rows.map(r => {
               const it = info(r),
-                shownLine = scaleLine(r.line, r.factor);
+                has = it && there.get(keyOf(it.name)),
+                // By its name on the list where the line has another, and how much of it the list has
+                as =
+                  it && [it.matched && !it.same && it.name, has && amount(has.qty, has.unit)].filter(Boolean).join(" ");
               return it ? (
                 <li key={r.id}>
                   <label className="tick">
@@ -147,12 +135,17 @@ export function AddIngredients({
                       checked={ticked.has(r.id)}
                       onChange={() => toggle(r.id)}
                       aria-label={r.line}
+                      aria-describedby={has ? `${id}${r.id}` : undefined}
                     />
                     <span>
-                      {shownLine}
-                      {!ask
-                        ? it.matched && !it.same && <span className="item-tag">{it.name}</span>
-                        : there(r) && <span className="muted"> · on the list</span>}
+                      {scaleLine(r.line, r.factor)}
+                      {has ? (
+                        <span className="item-tag there" id={`${id}${r.id}`}>
+                          On the list{as && `: ${as}`}
+                        </span>
+                      ) : (
+                        as && <span className="item-tag">{as}</span>
+                      )}
                     </span>
                   </label>
                 </li>
@@ -211,9 +204,12 @@ export function AddIngredients({
           className="primary"
           disabled={!planned.some(p => !p.unchanged)}
           onClick={add}
-          aria-label={`Add ${planned.filter(p => !p.unchanged).length} to ${listName(d, target)}`}
+          aria-label={`Add ${planned.filter(p => !p.unchanged).length || ""} to ${listName(d, target)}`.replace(
+            "  ",
+            " ",
+          )}
         >
-          Add {planned.filter(p => !p.unchanged).length}
+          Add {planned.filter(p => !p.unchanged).length || ""}
         </button>
         {ask && (
           <button className="plain" onClick={() => onDone?.()}>
@@ -233,10 +229,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
   useEffect(() => {
     if (recipe.partial) S.wantRecipeText(recipe.uid);
   }, [recipe.uid, recipe.partial]);
-  const known = useMemo(
-    () => [...new Set([...d.known.map(k => k.name), ...d.items.map(x => x.name), ...(d.also ?? []).map(a => a.name)])],
-    [d.known, d.items, d.also],
-  );
+  const known = useMemo(() => namesOf(d), [d.known, d.items, d.also]);
   const items = useMemo(
     () => lines.map(l => itemFor(l, known, n => called(d.also, d.known, n).name)),
     [lines, known, d.also, d.known],
@@ -248,13 +241,16 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
   const step = base ? 1 : 0.5;
   const cost = useMemo(
     () => recipeCost(d, lines, items, factor),
-    [d.storePrices, d.lastBought, d.stores, d.region, lines, items, factor],
+    [d.storePrices, d.notAt, d.lastBought, d.stores, d.region, lines, items, factor],
   );
-  const [planning, setPlanning] = useState(false);
-  const [planned, setPlanned] = useState("");
   // Reading first: the ingredients are a plain list until Add to list asks for ticks.
-  const [picking, setPicking] = useState(false);
-  const [needing, setNeeding] = useState(false);
+  const [picking, setPicking] = useState(false),
+    under = useRef<HTMLHeadingElement>(null);
+  // With large text it opens below the screen, and the tap seemed to do nothing.
+  useEffect(() => {
+    const at = under.current;
+    if (picking && at && at.getBoundingClientRect().bottom > innerHeight * 0.6) at.scrollIntoView();
+  }, [picking]);
   const [, redraw] = useState(0),
     crossed = crossedOff(recipe),
     cross = (what: "ingredients" | "steps", line: number) => () => {
@@ -285,47 +281,24 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       </p>
       <div className="inline wrap recipe-do">
         <button
-          className={planning ? "chip on" : "chip"}
-          aria-expanded={planning}
+          className="chip"
           onClick={() => {
-            setPlanning(!planning);
-            setPlanned("");
-            setNeeding(false);
+            S.planRecipe(recipe.uid, factor);
+            scrollTo(0, 0);
           }}
         >
           Add to meal plan
         </button>
         {lines.length > 0 && (
-          <button
-            className={picking ? "chip on" : "chip"}
-            aria-expanded={picking}
-            onClick={() => {
-              setPicking(!picking);
-              setNeeding(false);
-            }}
-          >
+          <button className={picking ? "chip on" : "chip"} aria-expanded={picking} onClick={() => setPicking(!picking)}>
             Add to list
           </button>
         )}
-        {planned && (
-          <span className="muted" role="status">
-            {planned}
-          </span>
-        )}
       </div>
-      {planning && (
-        <PlanPicker
-          recipe={recipe}
-          onDone={said => {
-            setPlanning(false);
-            setPlanned(said);
-            setNeeding(true);
-            setPicking(false);
-          }}
-        />
-      )}
       <div className="ing-head-row">
-        <h3 aria-level={2}>Ingredients</h3>
+        <h3 aria-level={2} ref={under}>
+          Ingredients
+        </h3>
         {lines.length > 0 && (
           <div className="stepper scale" role="group" aria-label={base ? "Servings" : "Amount"}>
             <span>{base ? "Servings" : "Amount"}</span>
@@ -345,28 +318,6 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           {base > 0 && ` · ${sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)])))} a serving`}
         </p>
       )}
-      {needing && lines.length > 0 && (
-        <section className="need-check">
-          <p className="need-title">Add to the shopping list?</p>
-          <AddIngredients
-            ask
-            listUid={listUid}
-            key={`need${factor}`}
-            onDone={() => setNeeding(false)}
-            groups={[
-              {
-                rows: lines.map((line, i) => ({
-                  id: String(i),
-                  line,
-                  factor,
-                  recipe: recipe.name,
-                  recipeUid: recipe.uid,
-                })),
-              },
-            ]}
-          />
-        </section>
-      )}
       {missing ? (
         <p className="muted" role="status">
           {d.state !== "offline"
@@ -376,7 +327,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       ) : (
         lines.length === 0 && <p className="muted">None listed.</p>
       )}
-      {!picking && !needing && (
+      {!picking && (
         <ul className="ingredients reading">
           {lines.map((l, i) => {
             const it = items[i],
@@ -405,7 +356,6 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
       )}
       {picking && (
         <AddIngredients
-          key={`${factor}`}
           listUid={listUid}
           groups={[
             {

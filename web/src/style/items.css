@@ -65,6 +65,11 @@
   color: var(--ink);
   font-weight: 600;
 } /* the price, what one unit costs and what the line comes to: a wrong one has to be seen */
+/* With a store picked, an item for other stores: a gray that can still be read (4.5 to 1) */
+.row.away .name,
+.row.away .check .note.price b {
+  color: var(--muted);
+}
 .row .edit {
   padding: calc(var(--u) * 8) calc(var(--u) * 10);
 }

@@ -210,7 +210,8 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
           </li>
           <li>Items already on the list aren't added twice. A new amount in the same unit is added to the item.</li>
           <li>Tap an item to edit or delete it. Swipe left to take it off the list.</li>
-          <li>Pick a store at the top to see its items in aisle order.</li>
+          <li>Pick a store at the top to see its items in aisle order. Items for other stores turn gray.</li>
+          <li>Not sold at, in an item, hides it when you pick one of those stores.</li>
           <li>
             Buy at, in an item, sets its stores, prices and package sizes. Find sends the item's name to search engines,
             without your name or IP address.
@@ -239,7 +240,9 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             have no price yet.
           </li>
           <li>Tap a time in the directions to start a timer. It rings only while the app is open on the screen.</li>
-          <li>Add to list shows the items first. Untick what you already have.</li>
+          <li>Add to list shows the ingredients first. Tick the ones to buy. Those already on the list say so.</li>
+          <li>Add to meal plan opens Meals. Tap a day to add the recipe to it.</li>
+          <li>Rename an item from a recipe, and the app asks whether to update the recipe too.</li>
           <li>Swipe left or right in Meals to see other days.</li>
           <li>Add to shopping list puts the planned recipes' ingredients on a list.</li>
           <li>Tap the dates in Meals to pick a day from a month.</li>

@@ -7,7 +7,7 @@ import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
 import { RecipeView, AddIngredients } from "./RecipeView.tsx";
-import { Sheet } from "./Sheet.tsx";
+import { Sheet, useBack } from "./Sheet.tsx";
 
 const TURN = 60; // pixels a finger has to travel to change the days
 
@@ -96,7 +96,27 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const [viewing, setViewing] = useState<S.Meal | null>(null);
   const [shopping, setShopping] = useState(false);
   const [calendar, setCalendar] = useState(false);
-  const [needFor, setNeedFor] = useState<S.Recipe | null>(null); // just planned: what is needed for it
+  const [needFor, setNeedFor] = useState<{ recipe: S.Recipe; times: number } | null>(null); // just planned: what is needed for it
+  // Add to meal plan on a recipe leads here: the next tap on a day puts it there.
+  const [toPlan, setToPlan] = useState<S.ToPlan | null>(S.recipeToPlan);
+  useEffect(() => {
+    const p = S.takeRecipeToPlan();
+    if (!p) return;
+    setToPlan(p);
+    setViewing(null);
+    setAdding(null);
+  });
+  const placing = toPlan && d.recipes?.find(r => r.uid === toPlan.uid);
+  const noDay = () => {
+    setToPlan(null);
+    if (toPlan?.from !== "recipes") return;
+    S.showRecipe(toPlan.uid);
+    scrollTo(0, 0);
+  };
+  useBack(!!placing, noDay);
+  const planned = (recipe?: S.Recipe, times = 1) => {
+    if (recipe && (recipe.ingredients || recipe.partial)) setNeedFor({ recipe, times });
+  };
   const [y, m, date] = (from || today).split("-").map(Number),
     days = Array.from({ length: 7 }, (_, i) => new Date(y, m - 1, date + i));
   const show = (k: string) => setFrom(k === today ? "" : k),
@@ -104,7 +124,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const keys = days.map(dayKey),
     span = from ? `${shortDate(days[0])} to ${shortDate(days[6])}` : "Next week";
   const meals = (d.meals ?? []).filter(m => keys.includes(m.day)).sort((a, b) => a.addedAt - b.addedAt);
-  const needNow = needFor && ((d.recipes ?? []).find(r => r.uid === needFor.uid) ?? needFor),
+  const needNow = needFor && ((d.recipes ?? []).find(r => r.uid === needFor.recipe.uid) ?? needFor.recipe),
     needText = needNow?.ingredients;
   const recipeOf = (m: S.Meal) => (d.recipes ?? []).find(r => r.uid === m.recipeUid);
   const withRecipes = meals.filter(m => recipeOf(m));
@@ -129,6 +149,16 @@ export function MealPlan({ listUid }: { listUid: string }) {
           </button>
         )}
       </div>
+      {placing && (
+        <div className="hint" role="status">
+          <span>
+            Choose a day for <b>{placing.name}</b>
+          </span>
+          <button className="plain small" onClick={noDay}>
+            Cancel
+          </button>
+        </div>
+      )}
       <div className="week-nav">
         <button className="icon small-icon" aria-label="7 days before" onClick={() => turn(-1)}>
           <BackIcon size={18} />
@@ -149,13 +179,18 @@ export function MealPlan({ listUid }: { listUid: string }) {
         <ol className="plainlist days">
           {days.map((day, i) => {
             const k = keys[i],
-              mine = meals.filter(m => m.day === k);
+              mine = meals.filter(m => m.day === k),
+              weekday = day.toLocaleDateString(undefined, { weekday: "long" });
             return (
-              <li key={k} className={k === today ? "day today" : k < today ? "day past" : "day"}>
+              <li
+                key={k}
+                className={["day", k === today ? "today" : k < today ? "past" : "", placing ? "place" : ""]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
                 <div className="day-head">
                   <h3 aria-level={2}>
-                    {day.toLocaleDateString(undefined, { weekday: "long" })}{" "}
-                    <span className="muted">{shortDate(day)}</span>
+                    {weekday} <span className="muted">{shortDate(day)}</span>
                     {k === today && (
                       <>
                         {" "}
@@ -166,8 +201,13 @@ export function MealPlan({ listUid }: { listUid: string }) {
                   {adding !== k && (
                     <button
                       className="plain small with-icon"
-                      aria-label={`Add a meal on ${day.toLocaleDateString(undefined, { weekday: "long" })}`}
-                      onClick={() => setAdding(k)}
+                      aria-label={`Add ${placing ? placing.name : "a meal"} on ${weekday}`}
+                      onClick={() => {
+                        if (!placing) return setAdding(k);
+                        S.putMeal({ day: k, recipeUid: placing.uid, text: placing.name });
+                        setToPlan(null);
+                        planned(placing, toPlan!.times);
+                      }}
                     >
                       <PlusIcon size={14} /> Add
                     </button>
@@ -176,20 +216,22 @@ export function MealPlan({ listUid }: { listUid: string }) {
                 <ul className="plainlist day-meals">
                   {mine.map(m => (
                     <li key={m.uid} className="meal">
-                      {recipeOf(m) ? (
+                      {recipeOf(m) && !placing ? (
                         <button className="meal-name link" onClick={() => setViewing(m)}>
                           {m.text}
                         </button>
                       ) : (
                         <span className="meal-name">{m.text}</span>
                       )}
-                      <button
-                        className="icon small-icon"
-                        aria-label={`Take ${m.text} off the plan`}
-                        onClick={() => S.deleteMeal(m)}
-                      >
-                        <CloseIcon size={16} />
-                      </button>
+                      {!placing && (
+                        <button
+                          className="icon small-icon"
+                          aria-label={`Take ${m.text} off the plan`}
+                          onClick={() => S.deleteMeal(m)}
+                        >
+                          <CloseIcon size={16} />
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -199,7 +241,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                     recipes={d.recipes ?? []}
                     onDone={r => {
                       setAdding(null);
-                      if (r && (r.ingredients || r.partial)) setNeedFor(r);
+                      planned(r);
                     }}
                   />
                 )}
@@ -208,7 +250,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
           })}
         </ol>
       </div>
-      {withRecipes.length > 0 && (
+      {withRecipes.length > 0 && !placing && (
         <button className="primary week-shop" disabled={waitFor > 0} onClick={() => setShopping(true)}>
           Add to shopping list ({withRecipes.length} {withRecipes.length === 1 ? "recipe" : "recipes"})
         </button>
@@ -223,9 +265,8 @@ export function MealPlan({ listUid }: { listUid: string }) {
           {d.state !== "offline" ? "Loading…" : "Connect to the internet to see earlier days."}
         </p>
       ) : (
-        meals.length === 0 && (
-          <p className="muted">Nothing planned. Tap Add on a day, or Add to meal plan on a recipe.</p>
-        )
+        meals.length === 0 &&
+        !placing && <p className="muted">Nothing planned. Tap Add on a day, or Add to meal plan on a recipe.</p>
       )}
       <button className="plain small with-icon to-calendar" onClick={() => setCalendar(true)}>
         <OpenIcon size={16} /> Calendar link
@@ -252,7 +293,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
         </Sheet>
       )}
       {needFor && (
-        <Sheet title={`For ${needFor.name}`} onClose={() => setNeedFor(null)}>
+        <Sheet title={`For ${needFor.recipe.name}`} onClose={() => setNeedFor(null)}>
           <h3>Add to the shopping list?</h3>
           {!needText ? (
             <p className="muted" role="status">
@@ -268,9 +309,9 @@ export function MealPlan({ listUid }: { listUid: string }) {
                   rows: needText.split("\n").map((line, i) => ({
                     id: String(i),
                     line,
-                    factor: 1,
-                    recipe: needFor.name,
-                    recipeUid: needFor.uid,
+                    factor: needFor.times,
+                    recipe: needFor.recipe.name,
+                    recipeUid: needFor.recipe.uid,
                   })),
                 },
               ]}
@@ -467,7 +508,7 @@ function WeekShop({
   });
   return (
     <Sheet title="Add to shopping list" onClose={onClose}>
-      <AddIngredients key={JSON.stringify(times)} groups={groups} listUid={listUid} />
+      <AddIngredients groups={groups} listUid={listUid} />
     </Sheet>
   );
 }

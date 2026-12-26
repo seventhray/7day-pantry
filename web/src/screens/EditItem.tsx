@@ -9,6 +9,7 @@ import * as S from "../store.ts";
 import type { Store, Item } from "../store.ts";
 import { CloseIcon, PlusIcon, MinusIcon, BookIcon } from "./icons.tsx";
 import { StoreOption } from "./Offers.tsx";
+import { type RecipeRename, recipeRenames, RenameInRecipes } from "./RenameInRecipes.tsx";
 import { type Ask, ConfirmSheet, Sheet } from "./Sheet.tsx";
 import { sortedStores } from "./Stores.tsx";
 
@@ -117,11 +118,13 @@ export function ItemPlaces({
     stores = sortedStores(d);
   const [open, setOpen] = useState<string[]>([]); // stores opened in this sheet, kept open even when unpicked again
   // Stores the item is bought at, or has prices at, open with their prices and products. The others wait as chips.
+  const not = (st: Store) => d.notAt?.find(o => o.key === itemKey && o.storeUid === st.uid),
+    sells = stores.filter(st => !not(st));
   const used = (st: Store) =>
     d.options.some(o => o.key === itemKey && o.storeUid === st.uid) ||
     d.storePrices.some(p => p.key === itemKey && p.storeUid === st.uid) ||
     open.includes(st.uid);
-  const rest = stores.filter(st => !used(st));
+  const rest = sells.filter(st => !used(st));
   return (
     <>
       <AlsoCalled name={name} itemKey={itemKey} />
@@ -147,14 +150,14 @@ export function ItemPlaces({
           <h3>Buy at</h3>
           <p className="muted small-note">Pick the stores that sell this item.</p>
           <ul className="plainlist">
-            {stores.filter(used).map(st => (
+            {sells.filter(used).map(st => (
               <StoreOption key={st.uid} store={st} name={name} query={query} itemKey={itemKey} />
             ))}
           </ul>
           {rest.length > 0 && (
             <>
               <p className="muted small-note">
-                {stores.length === rest.length
+                {sells.length === rest.length
                   ? "Tap a store to pick it, search it or add a price there."
                   : "Other stores:"}
               </p>
@@ -172,6 +175,23 @@ export function ItemPlaces({
               </div>
             </>
           )}
+          <h3>Not sold at</h3>
+          <p className="muted small-note">The item is hidden when you pick one of these stores.</p>
+          <div className="chipwrap not-sold" role="group" aria-label="Not sold at">
+            {stores.map(st => {
+              const mark = not(st);
+              return (
+                <button
+                  key={st.uid}
+                  className={mark ? "chip small on" : "chip small"}
+                  aria-pressed={!!mark}
+                  onClick={() => (mark ? S.unlinkOption(mark.uid) : S.markNotSold(name, st.uid))}
+                >
+                  {st.name}
+                </button>
+              );
+            })}
+          </div>
         </>
       )}
     </>
@@ -189,7 +209,9 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
   const [price, setPrice] = useState(item.price >= 0 ? plain(item.price, priceStore) : "");
   const live = d.items.find(x => x.uid === item.uid) ?? item;
   const boughtAt = d.stores.find(s => s.uid === live.boughtAt);
-  const save = () => {
+  const [renamed, setRenamed] = useState<{ changes: RecipeRename[]; then: () => void } | null>(null);
+  const save = (then = onClose) => {
+    const changes = name.trim() && name.trim() !== item.name ? recipeRenames(d, live, name.trim()) : [];
     // Only the fields changed in this sheet are sent, so a change another phone made meanwhile is never put back.
     const fields =
       (name.trim() && name.trim() !== item.name ? 1 : 0) |
@@ -199,7 +221,8 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
     if (normalUnit(unit) !== live.unit) S.setUnit(item.uid, normalUnit(unit).slice(0, 24));
     const minor = price.trim() === "" ? -1 : readPrice(price, priceStore);
     if (minor !== null && minor !== live.price) S.setPrice(item.uid, minor);
-    onClose();
+    if (changes.length) setRenamed({ changes, then });
+    else then();
   };
   // The store the price is for: where it was bought, else the store picked on the list.
   const priceAt = live.checked ? boughtAt : store;
@@ -224,8 +247,9 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
               : paid && { ...paid, total: -1, ...(whole ? { sizeQty: 0, sizeUnit: "" } : {}) },
           ),
     many = line !== null && line !== one;
+  if (renamed) return <RenameInRecipes itemUid={item.uid} changes={renamed.changes} onClose={renamed.then} />;
   return (
-    <Sheet title="Item" onClose={save}>
+    <Sheet title="Item" onClose={() => save()}>
       <label>
         Name
         <input value={name} onChange={e => setName(e.target.value)} maxLength={80} />
@@ -268,11 +292,13 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
               {d.recipes?.some(x => x.uid === r.uid) ? (
                 <button
                   className="plain with-icon"
-                  onClick={() => {
-                    save();
-                    S.showRecipe(r.uid);
-                    scrollTo(0, 0);
-                  }}
+                  onClick={() =>
+                    save(() => {
+                      onClose();
+                      S.showRecipe(r.uid);
+                      scrollTo(0, 0);
+                    })
+                  }
                 >
                   <BookIcon size={16} /> {r.name}
                 </button>

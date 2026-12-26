@@ -1,6 +1,6 @@
 // What was bought before, and one item's own history.
 import { useState, useMemo, useEffect } from "react";
-import { boughtAt, boughtLine } from "../bought.ts";
+import { boughtLine } from "../bought.ts";
 import { daysAgo, day } from "../format.ts";
 import { called } from "../overlay.ts";
 import { keyOf } from "../parse.ts";
@@ -29,6 +29,9 @@ const pastDay = (at: number) => {
             ...(a.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }),
           });
 };
+
+const addedLine = (k: { count: number; lastAt: number }) =>
+  k.count > 1 ? `Added ${k.count} times, last ${day(k.lastAt)}` : `Added ${day(k.lastAt)}`;
 
 type PastOrder = "recent" | "often" | "name";
 
@@ -65,7 +68,7 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
     hits = typed
       ? past.filter(k => k.key.includes(typed) || (d.also ?? []).some(a => a.target === k.key && a.key.includes(typed)))
       : past;
-  // By date, items stand under their day, and a row says only what the day does not.
+  // By date, items stand under the day they were last added or bought.
   const groups: { label: string; rows: typeof past }[] = [];
   for (const k of hits.slice(0, max)) {
     const label = order === "recent" ? pastDay(k.at) : "",
@@ -73,22 +76,8 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
     if (g?.label === label) g.rows.push(k);
     else groups.push({ label, rows: [k] });
   }
-  const about = (k: (typeof past)[number]) => {
-    const b = k.bought,
-      said = order === "recent" && daysAgo(k.at) < 7; // the heading is the very day
-    return [
-      !b
-        ? said
-          ? "Not bought yet"
-          : `Added ${day(k.lastAt)}`
-        : said && daysAgo(b.at) === daysAgo(k.at)
-          ? boughtAt(d, b)
-          : `Bought ${boughtLine(d, b)}`,
-      k.count > 1 ? `added ${k.count} times` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  };
+  const about = (k: (typeof past)[number]) =>
+    `${addedLine(k)} · ${k.bought ? `Bought ${boughtLine(d, k.bought)}` : "Not bought yet"}`;
   const add = (name: string) => {
     S.addItem(list.uid, name, 1, "", "");
     setAdded(a => [...a, name]);
@@ -141,7 +130,7 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
                         <div className="spread">
                           <button className="past-name" title="Edit" onClick={() => setOpen(k.name)}>
                             <b>{k.name}</b>
-                            {about(k) && <span className="muted">{about(k)}</span>}
+                            <span className="muted">{about(k)}</span>
                           </button>
                           <button
                             className="plain small"
@@ -245,6 +234,7 @@ function HistoryItem({
         onSection={uid => S.setKnownSection(name, uid)}
       />
       <h3>Purchases</h3>
+      {known && <p className="muted">{addedLine(known)}</p>}
       {past === "asking" ? (
         <p className="muted" role="status">
           Loading…

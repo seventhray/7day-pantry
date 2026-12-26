@@ -68,6 +68,23 @@ export function takeWantedRecipe() {
   return u;
 }
 
+/** A recipe to plan, whose day is picked in the Meals tab. times: how much of it, for its ingredients. */
+export type ToPlan = { uid: string; times: number; from: Tab };
+let toPlan: ToPlan | null = null;
+
+export function planRecipe(uid: string, times: number) {
+  toPlan = { uid, times, from: tab() };
+  setTab("meals");
+}
+
+export const recipeToPlan = () => toPlan;
+
+export function takeRecipeToPlan() {
+  const p = toPlan;
+  toPlan = null;
+  return p;
+}
+
 export function setTab(t: Tab) {
   if (t === "shop") save(SHOP_KEY, Date.now());
   const was = tab();

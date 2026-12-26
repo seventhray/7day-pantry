@@ -1,6 +1,6 @@
 // Stores, their sections, and what things cost there.
 import type { Pack } from "../../../shared/sizes.ts";
-import type { StorePrice } from "../overlay.ts";
+import { NOT_SOLD, type StorePrice } from "../overlay.ts";
 import { kindOfSite, siteOf } from "../../../shared/stores.ts";
 import { DB, bump, newId } from "./base.ts";
 import { queue } from "./outbox.ts";
@@ -97,6 +97,9 @@ export const removeStore = (storeUid: string) => queue("removeStore", { storeUid
 
 export const linkOption = (name: string, storeUid: string, product: string, url: string) =>
   queue("linkOption", { optionUid: newId(), name, storeUid, product, url });
+
+/** This store doesn't have the item. Its link there, if any, goes. */
+export const markNotSold = (name: string, storeUid: string) => linkOption(name, storeUid, NOT_SOLD, "");
 
 export const unlinkOption = (optionUid: string) => queue("unlinkOption", { optionUid });
 

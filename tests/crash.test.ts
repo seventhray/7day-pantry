@@ -1,5 +1,5 @@
 // Error reports (shared/errors.ts, scripts/errors.ts, web/src/crash.ts): what they leave out, how they are kept, and
-// the built app breaking for real behind the gateway (port 4296). Needs the development database.
+// the built app breaking for real behind the gateway (port 4283). Needs the development database.
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
 import { audit } from "./audit.ts";
@@ -117,13 +117,13 @@ const version = (
 fs.mkdirSync(path.join(maps, version), { recursive: true });
 const mapFiles = fs.readdirSync(path.join(dist, "assets")).filter(n => n.endsWith(".map"));
 for (const n of mapFiles) fs.copyFileSync(path.join(dist, "assets", n), path.join(maps, version, n));
-const APP = "http://127.0.0.1:4296",
+const APP = "http://127.0.0.1:4283",
   env = {
     ...process.env,
     LIST_ERRORS: file,
     LIST_MAPS: maps,
     LIST_CACHE: path.join(dir, "cache.json"),
-    LIST_PORT: "4296",
+    LIST_PORT: "4283",
     LIST_DB: "shopping-dev",
     LIST_STDB: "http://127.0.0.1:3011",
     LIST_DIST: "web/dist-crash",

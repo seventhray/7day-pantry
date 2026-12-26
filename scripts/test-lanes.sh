@@ -2,8 +2,8 @@
 # Runs test suites side by side. Each argument is a lane: the suites in it run one after another, and the lanes at the
 # same time. A suite with arguments is written with colons: textsize:usual:1/3. With no arguments, everything.
 #   scripts/test-lanes.sh ui "leak crash" textsize:small:1/3
-# Needs npm run dev. Don't edit web/ while it runs. Logs: $LOGS, or a new folder. These can't run at the same time:
-# leak, crash (port 4296); demo with any suite that starts households, as it counts them; keeper likewise. (In braces:
+# Needs npm run dev. Don't edit web/ while it runs. Logs: $LOGS, or a new folder. Not everything can run at once:
+# demo with any suite that starts households, as it counts them; keeper likewise. (In braces:
 # bash reads it whole before it starts, so it can be changed while it runs.)
 {
 cd "$(dirname "$0")/.." || exit 1

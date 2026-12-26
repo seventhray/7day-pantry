@@ -159,6 +159,7 @@ export function Row({
   total,
   option,
   only,
+  away,
   named,
   pick,
   lastPrice,
@@ -177,6 +178,7 @@ export function Row({
   /** What the line comes to, or came to. */ total?: number | null;
   option?: S.Option;
   only?: Store;
+  /** With a store picked, an item for others: their names. */ away?: string;
   named?: S.StorePrice;
   pick?: Pick | null;
   lastPrice: number;
@@ -320,6 +322,7 @@ export function Row({
       ref={li}
       className={
         (item.checked ? "row done" : "row") +
+        (away === undefined ? "" : " away") +
         (fresh ? " fresh" : "") +
         (gone ? " gone " + gone : "") +
         (selecting ? " selecting" : "") +
@@ -391,7 +394,9 @@ export function Row({
             </span>
             {item.note && <span className="note">{item.note}</span>}
             {/* The store with the best price is by the price; the item's own one where there is none */}
-            {!item.checked && only && !o && only.uid !== store?.uid && <span className="note store">{only.name}</span>}
+            {!item.checked && !o && (away || (only && only.uid !== store?.uid)) && (
+              <span className="note store">{away || only!.name}</span>
+            )}
             {!item.checked && priceNote && (
               <span className="note price">
                 <b className="one">{priceNote}</b>

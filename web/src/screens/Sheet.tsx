@@ -128,7 +128,7 @@ export function Sheet({
   onClose: () => void;
   /** Opened from another: Back, here or the device's own, leads there. */ onBack?: () => void;
   children: React.ReactNode;
-  close?: "Done" | "Cancel" | "Hide" | "Back";
+  close?: "Done" | "Cancel" | "Hide" | "Back" | "Skip";
 }) {
   useEffect(() => S.sheetOpened().close, []);
   useBack(true, onBack ?? onClose);

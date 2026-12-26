@@ -236,10 +236,9 @@ check(
   "…says what was added",
   await p.evaluate(() => [...document.querySelectorAll("[role=status]")].some(e => e.textContent === "Added Butter")),
 );
-await p.keyboard.press("Escape");
 await sleep(300);
 check(
-  "…and gives the focus back to the +",
+  "…closes, and gives the focus back to the +",
   /^Add an item to/.test((await active(p)).label),
   JSON.stringify(await active(p)),
 );

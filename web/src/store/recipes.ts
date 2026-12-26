@@ -1,7 +1,8 @@
 // The recipe box and the meal plan.
-import type { Meal, Recipe } from "../overlay.ts";
+import type { ForRecipe, Meal, Recipe } from "../overlay.ts";
 import { APART_KEY, DRAFT_KEY, app, bump, load, newId, save } from "./base.ts";
 import { isFull } from "./household.ts";
+import { linkRecipes } from "./lists.ts";
 import { shown } from "./shown.ts";
 import { outcome, put, queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
@@ -114,6 +115,32 @@ export function changeRecipes(list: Recipe[], text: string, was: Recipe[]) {
   if (!list.length || list.some(r => r.partial)) return; // without its text a recipe would be saved empty
   void saveRecipes(list);
   offerUndo(text, () => void saveRecipes(was));
+}
+
+/** An item's new name in the recipes it is for, and in what the item says it is for. */
+export function renameInRecipes(
+  itemUid: string,
+  list: { recipe: Recipe; ingredients: string; link: ForRecipe; line: string }[],
+) {
+  // One that only the note names is not a link, and the note stays as it was written.
+  const link = (line: (x: (typeof list)[number]) => string) =>
+    linkRecipes([
+      {
+        itemUid,
+        recipes: list
+          .filter(x => !x.link.said)
+          .flatMap(x => [
+            { ...x.link, line: "" },
+            { ...x.link, line: line(x) },
+          ]),
+      },
+    ]);
+  void saveRecipes(list.map(x => ({ ...x.recipe, ingredients: x.ingredients })));
+  link(x => x.line);
+  offerUndo(`Updated ${list.length === 1 ? list[0]!.recipe.name : `${list.length} recipes`}`, () => {
+    void saveRecipes(list.map(x => x.recipe));
+    link(x => x.link.line);
+  });
 }
 
 /**

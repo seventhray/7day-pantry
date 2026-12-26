@@ -1,5 +1,5 @@
 // The lists as the person has them: the server's rows with this device's own changes on top.
-import { applyOps, fromNotes, type Snapshot } from "../overlay.ts";
+import { NOT_SOLD, applyOps, fromNotes, type Snapshot } from "../overlay.ts";
 import { app } from "./base.ts";
 
 /** The lists as they are with this phone's own changes. */
@@ -11,6 +11,8 @@ export function shown() {
   );
   data.lists.sort((a, b) => a.position - b.position);
   data.items = fromNotes(data.items, data.recipes);
+  data.notAt = data.options.filter(o => o.product === NOT_SOLD);
+  data.options = data.options.filter(o => o.product !== NOT_SOLD);
   return data;
 }
 

@@ -135,7 +135,7 @@ for (const [label, where] of [
   if (await press(label)) {
     await sleep(400);
     await audit(where);
-    await p.keyboard.press("Escape");
+    if (!(await press("Cancel"))) await p.keyboard.press("Escape"); // the day is chosen in the Meals tab
     await sleep(300);
   }
 

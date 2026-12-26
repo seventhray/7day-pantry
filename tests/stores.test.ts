@@ -479,10 +479,75 @@ try {
 
   // Store filter
   await click(bob, "Aldi");
+  const awayRow = () =>
+    bob.evaluate(() => {
+      const gray = document.querySelector<HTMLElement>("section.group .row.away"),
+        usual = document.querySelector<HTMLElement>("section.group .row:not(.away, .done) .name"),
+        name = gray?.querySelector<HTMLElement>(".name");
+      return {
+        text: name?.innerText.replace(/\s+/g, " ") ?? "",
+        gray: !!name && !!usual && getComputedStyle(name).color !== getComputedStyle(usual).color,
+        box: gray?.querySelector(".check")?.getAttribute("role") ?? "",
+      };
+    });
   check(
-    "at Aldi, the item linked only at Sam's Club is hidden, and counted",
+    "at Aldi, the item linked only at Sam's Club stays on the list in gray, with its store",
+    (await waitFor(async () => /^Coffee.*Sam's Club/.test((await awayRow()).text))) &&
+      (await awayRow()).gray &&
+      !(await text(bob)).includes("not shown"),
+    JSON.stringify(await awayRow()),
+  );
+  const rowsAs = (rows: string) =>
+    bob.evaluate(
+      rows =>
+        localStorage.setItem(
+          "list.theme",
+          JSON.stringify({ ...JSON.parse(localStorage.getItem("list.theme") ?? "{}"), rows }),
+        ),
+      rows,
+    );
+  await rowsAs("compact");
+  await click(bob, "All stores");
+  await click(bob, "Aldi");
+  check(
+    "…and the compact list leaves it out, and counts it",
     await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 not shown")),
   );
+  await rowsAs("spacious");
+  // A store that doesn't have it: hidden there whatever the look, and nowhere else.
+  const notSold = (store: string) =>
+    ann.evaluate(store => {
+      const chip = [...document.querySelectorAll<HTMLElement>(".not-sold button")].find(b => b.textContent === store);
+      chip!.click();
+    }, store);
+  await edit(ann, "Coffee");
+  await until(ann, s => s.includes("Not sold at"));
+  await notSold("Aldi");
+  await click(ann, "Done");
+  await click(bob, "All stores");
+  await click(bob, "Aldi");
+  check(
+    "an item marked as not sold at Aldi is hidden there, and counted",
+    await until(bob, s => !/\bCoffee\b/.test(s.split("Recently")[0]) && s.includes("1 not shown")),
+  );
+  await click(bob, "Walmart");
+  check(
+    "…and is gray at a store that is only another one",
+    (await until(bob, s => s.includes("Coffee"))) && !!(await awayRow()).text,
+  );
+  await click(bob, "All stores");
+  check("…and on the list with all stores", await until(bob, s => /\bCoffee\b/.test(s.split("Recently")[0])));
+  await edit(ann, "Coffee");
+  await until(ann, s => s.includes("Not sold at"));
+  await ann.screenshot({ path: SHOTS + "m4-3-not-sold.png" });
+  check(
+    "the mark is no store to buy it at",
+    !(await ann.evaluate(() => document.querySelector("[aria-label='Buy at Aldi'], [aria-label='Show Aldi']"))),
+  );
+  await notSold("Aldi");
+  await click(ann, "Done");
+  await click(bob, "Aldi");
+  check("…and unmarked it is back, in gray", await waitFor(async () => /^Coffee/.test((await awayRow()).text)));
   await click(bob, "Sam's Club");
   check(
     "at Sam's Club, it shows, with its product's page a tap away",
@@ -662,7 +727,14 @@ try {
   check("an item assigned to one store shows that store", await waitNote("Aldi"), await milkNote());
   await bob.screenshot({ path: SHOTS + "m4-8-assigned.png" });
   await click(bob, "Walmart");
-  check("…and is hidden at other stores", await until(bob, s => !/\bMilk\b/.test(s.split("Recently")[0])));
+  check(
+    "…and is gray at other stores",
+    await waitFor(() =>
+      bob.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>(".row.away")].some(r => /^Milk[^]*Aldi/.test(r.innerText.trim())),
+      ),
+    ),
+  );
   await edit(ann, "Milk");
   await until(ann, s => s.includes("Buy at"));
   await show(ann, "Walmart");

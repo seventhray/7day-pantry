@@ -10,7 +10,8 @@ import { Sheet } from "./Sheet.tsx";
 export function TripBar({
   thin,
   items,
-  shownUids,
+  hereUids,
+  grayUids,
   storeName,
   trip,
   estimate,
@@ -18,7 +19,8 @@ export function TripBar({
 }: {
   /** One small line and no button. */ thin: boolean;
   items: Item[];
-  shownUids: Set<string>;
+  /** To get at the store picked. */ hereUids: Set<string>;
+  /** For other stores, and on the list in gray. */ grayUids: Set<string>;
   storeName: string;
   /** None yet: what is to get, and nothing to be done with. */ trip: S.Trip | null;
   estimate: (x: Item) => { n: number; currency: string } | null;
@@ -33,7 +35,8 @@ export function TripBar({
     leftN: 0,
     unpriced: 0,
     cartUnpriced: 0,
-    elsewhere: 0,
+    others: 0,
+    hidden: 0,
   };
   const count = (m: Map<string, number>, e: { n: number; currency: string }) =>
     m.set(e.currency, (m.get(e.currency) ?? 0) + e.n);
@@ -44,7 +47,8 @@ export function TripBar({
       t.cartN++;
       if (e === null) t.cartUnpriced++;
       else count(t.cart, e);
-    } else if (!shownUids.has(x.uid)) t.elsewhere++;
+    } else if (grayUids.has(x.uid)) t.others++;
+    else if (!hereUids.has(x.uid)) t.hidden++;
     else {
       const e = estimate(x);
       t.leftN++;
@@ -57,7 +61,8 @@ export function TripBar({
   const more = [
       t.left.size ? `about ${sums(t.left)}` : "",
       t.unpriced ? `${t.unpriced} with no price` : "",
-      t.elsewhere ? `${t.elsewhere} not shown` : "",
+      t.others ? `${t.others} for other stores` : "",
+      t.hidden ? `${t.hidden} not shown` : "",
     ]
       .filter(Boolean)
       .join(", "),

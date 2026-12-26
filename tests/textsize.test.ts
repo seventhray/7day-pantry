@@ -117,6 +117,15 @@ for (const n of [
   await press("All recipes");
   await sleep(150);
 }
+// An item that is on the list for a recipe, to give another name
+await p.evaluate(() => (document.querySelector(".recipe-row") as HTMLElement).click());
+await sleep(300);
+await press("Add to list");
+await p.waitForSelector("input[aria-label='2 cups oats']");
+await p.click("input[aria-label='2 cups oats']");
+await p.click(".add-ingredients .foot .primary");
+await sleep(300);
+let renamed = 0;
 await tab("Plan");
 await p.evaluate(() => {
   for (const h of ["swipe", "recovery"]) localStorage.setItem("list.hint." + h, "1");
@@ -327,6 +336,17 @@ for (const [width, height] of [
         await look("an item");
         await press("Done");
         await sleep(200);
+        await p.evaluate(() =>
+          (document.querySelector("[aria-label^='Edit '][aria-label*='oats' i]") as HTMLElement).click(),
+        );
+        await p.waitForSelector(".for-recipes");
+        await p.click(".sheet input[maxlength='80']", { count: 3 });
+        await p.type(".sheet input[maxlength='80']", `Organic steel-cut oats ${++renamed}`);
+        await press("Done");
+        await sleep(200);
+        await look("a new name for the recipe");
+        check0(await press("Skip"), "Skip");
+        await sleep(200);
         await press("History");
         await look("History");
         await press("Done");
@@ -360,6 +380,13 @@ for (const [width, height] of [
         await sleep(200);
         await p.evaluate(() => (document.querySelector(".recipe-row") as HTMLElement).click());
         await look("a recipe");
+        await press("Add to list");
+        await look("a recipe's ingredients to tick");
+        await press("Add to list");
+        await press("Add to meal plan");
+        await look("choosing a day");
+        check0(await press("Cancel"), "Cancel");
+        await sleep(300);
         await press("All recipes");
         await sleep(150);
         await tab("Plan");

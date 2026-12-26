@@ -1,5 +1,15 @@
 // The outbox overlay: what a phone shows while changes wait.
-import { pickOffer, applyOps, walkingOrder, forStore, estimate, type Snapshot, type Op } from "../web/src/overlay.ts";
+import {
+  NOT_SOLD,
+  pickOffer,
+  applyOps,
+  walkingOrder,
+  forStore,
+  lookup,
+  estimate,
+  type Snapshot,
+  type Op,
+} from "../web/src/overlay.ts";
 import { lastMeasured } from "../shared/totals.ts";
 let failed = 0;
 const check = (name: string, ok: boolean, extra = "") => {
@@ -139,15 +149,27 @@ check(
     .map(s => s.uid)
     .join() === "S2,S1,S3",
 );
-const withOpts = { ...base(), options: [{ uid: "o1", key: "coffee", storeUid: "W", product: "Great Value", url: "" }] };
+const link = (uid: string, storeUid: string, product: string) => ({ uid, key: "coffee", storeUid, product, url: "" });
+const withOpts = { ...base(), options: [link("o1", "W", "Great Value")] };
 const its = [{ key: "coffee" }, { key: "milk" }] as any[];
-check(
-  "the store filter hides an item linked only at other stores",
-  forStore(its, withOpts.options, "A")
-    .shown.map(x => x.key)
-    .join() === "milk" && forStore(its, withOpts.options, "A").hidden === 1,
-);
-check("…and shows it at its own store", forStore(its, withOpts.options, "W").shown.length === 2);
+const at = (storeUid: string, notAt = [] as ReturnType<typeof link>[]) => {
+  const f = forStore(its, lookup({ ...withOpts, notAt }), storeUid);
+  return [f.here, f.others].map(xs => xs.map(x => x.key).join()).join("|");
+};
+check("the store filter tells an item linked only at other stores from the rest", at("A") === "milk|coffee", at("A"));
+check("…and has it here at its own store", at("W") === "coffee,milk|", at("W"));
+check("…and nothing is for other stores with none picked", at("") === "coffee,milk|", at(""));
+{
+  const not = [link("o2", "A", NOT_SOLD)];
+  check("an item a store doesn't have is in neither there", at("A", not) === "milk|", at("A", not));
+  check("…and as before at the others", at("W", not) === "coffee,milk|", at("W", not));
+  const old = { storePrices: [{ key: "coffee", storeUid: "A", price: 1 }] as any[] };
+  check(
+    "…and its old price there is no offer any more",
+    !!lookup({ ...withOpts, ...old }).offers.get("coffee") &&
+      !lookup({ ...withOpts, ...old, notAt: not }).offers.get("coffee"),
+  );
+}
 check(
   "linking again at the same store replaces the product",
   applyOps(

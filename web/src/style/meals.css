@@ -153,7 +153,7 @@
   border-radius: 50%;
   background: var(--accent);
 }
-/* What a recipe is opened for, and the days it can be planned on: large enough for a thumb, with room between. */
+/* What a recipe is opened for: large enough for a thumb, with room between. */
 .recipe-do {
   gap: calc(var(--u) * 10);
   margin-bottom: calc(var(--u) * 12);
@@ -174,14 +174,6 @@
   color: var(--accent);
   box-shadow: inset 0 0 0 2px var(--accent);
 }
-.plan-days {
-  gap: calc(var(--u) * 10);
-  margin-bottom: calc(var(--u) * 16);
-}
-.plan-days .chip {
-  min-height: calc(var(--u) * 42);
-  padding: 0 calc(var(--u) * 12);
-}
 .week {
   touch-action: pan-y;
 }
@@ -197,6 +189,16 @@
 }
 .day.today {
   box-shadow: inset 3px 0 0 var(--focus);
+}
+/* A recipe is looking for its day: a tap anywhere on one is a tap on its Add. */
+.day.place {
+  position: relative;
+}
+.day.place .day-head button {
+  position: static;
+}
+.day.place .day-head button::after {
+  inset: 0;
 }
 .today-tag {
   color: var(--focus-ink);
@@ -366,6 +368,11 @@
     sans-serif;
   white-space: nowrap;
 }
+.item-tag.there {
+  background: var(--accent-soft);
+  color: var(--ink);
+  white-space: normal;
+}
 .ing-head-row {
   display: flex;
   align-items: center;
@@ -399,7 +406,20 @@
 .goes-on li {
   padding: 3px 0;
 }
-.need-title {
-  font-weight: 600;
-  margin: calc(var(--u) * 4) 0 0;
+/* An item's new name, in the recipes it is for */
+.renames {
+  display: grid;
+  gap: calc(var(--u) * 14);
+}
+.renames dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 4) calc(var(--u) * 12);
+  margin: calc(var(--u) * 6) 0 0;
+}
+.renames dt {
+  color: var(--muted);
+}
+.renames dd {
+  margin: 0;
 }

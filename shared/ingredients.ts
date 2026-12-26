@@ -81,7 +81,22 @@ const UNIT = String.raw`(?:${UNITS.join("|")})(?![a-z])`;
 const ONE_SIZE = String.raw`(?:small|medium|large|extra[- ]large|jumbo|heaping|level|scant|rounded|generous|big|whole)`;
 const SIZE = String.raw`${ONE_SIZE}(?:(?:\s+to\s+|\s+or\s+|\s*[-–/]\s*)${ONE_SIZE})?`;
 const PREP = String.raw`(?:chopped|finely|roughly|coarsely|thinly|freshly|diced|minced|sliced|grated|shredded|melted|softened|beaten|cooked|uncooked|peeled|crushed|halved|quartered|cubed|trimmed|rinsed|drained|divided|packed|lightly|firmly|sifted|toasted|room[- ]temperature)`;
-const LEAD = new RegExp(
+/** What an ingredient is like, said before its name: with a comma after it, the name is still to come. */
+const KIND = String.raw`(?:boneless|skinless|bone-in|skin-on|fresh|frozen|ripe|raw|dried|lean|organic|unsalted|salted|firm|cold|warm|hot)`;
+export const HOW = new RegExp(String.raw`^(?:${SIZE}|${PREP}),?\s+`, "i");
+export const LIKE = new RegExp(String.raw`^${KIND},?\s+`, "i");
+export const A_KIND = new RegExp(String.raw`\b${KIND}(?![\w-])`, "i");
+export const ALL_HOW = new RegExp(String.raw`^\s*(?:${PREP}\s*)*$`, "i");
+/** An amount after the name: "chicken breast 2 lb". */
+export const AT_END = new RegExp(String.raw`\s+(?:[-–:x×]\s*)?${RANGE}\s*${UNIT}\s*$`, "i");
+const BEFORE_NAME = new RegExp(
+  String.raw`^((?:(?:${SIZE}|${PREP}|${KIND}),?\s+)*(?:${SIZE}|${PREP}|${KIND})),\s+(?=\p{L})`,
+  "iu",
+);
+/** What comes after the name: "; or to taste". */
+export const AFTER =
+  /\s*[,;].*$|\b(?:to taste|as needed|for serving|for garnish|optional|or more|plus more.*|if desired)\b.*$/i;
+export const LEAD = new RegExp(
   String.raw`^(?:about\s+|approx(?:imately|\.)?\s+|~\s*)?(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?\s+)?(?:of\s+)?(?:\(\s*[^)]*\)\s*)?`,
   "i",
 );
@@ -98,8 +113,8 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
   for (let i = 0; i < 3; i++) s = s.replace(new RegExp(String.raw`^(?:${SIZE}|${PREP})\s+`, "i"), "");
   s = s
     .replace(/\([^)]*\)/g, " ") // (15 oz), (optional)
-    .replace(/\s*[,;].*$/, "") // , diced  ; or to taste
-    .replace(/\b(?:to taste|as needed|for serving|for garnish|optional|or more|plus more.*|if desired)\b.*$/i, "")
+    .replace(BEFORE_NAME, (_, like: string) => `${like.replace(/,/g, "")} `) // "boneless, skinless chicken" is chicken
+    .replace(AFTER, "") // , diced  ; or to taste
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[.:]$/, "");

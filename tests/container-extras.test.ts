@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MODEL } from "../shared/reader-files.ts";
 
-const PORT = 4286,
+const PORT = 4282,
   APP = `http://localhost:${PORT}`,
   root = fileURLToPath(new URL("..", import.meta.url)),
   compose = process.env.COMPOSE ?? "docker compose";

@@ -5,6 +5,25 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.6.0, December 26, 2026
+
+New:
+
+- An item can be marked as not sold at a store. It is hidden when you pick that store.
+- Rename an item that came from a recipe, and the app asks whether to update the recipe too. The recipe keeps its own amounts.
+
+Changed:
+
+- Add to meal plan opens Meals, where you tap the day.
+- Ingredients start unticked when you add them to a list. One box ticks all or none, and items already on the list say so.
+- The + popup closes after you add an item.
+- History shows when each item was last added and last bought.
+- Pick a store, and items for other stores stay on the list in gray. The compact list still hides them.
+
+Fixed:
+
+- "Boneless, skinless chicken breasts" in a recipe was added to the list as "Boneless".
+
 ## 1.5.1, December 25, 2026
 
 Fixed:

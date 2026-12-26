@@ -117,6 +117,10 @@ can stop it. If no admin has been there for 30 days, any member can become one.
   model, after a yes. Nothing is saved before the person has seen it.
 - **From an ingredient to something to buy** (`shared/ingredients.ts`, `shared/purchase.ts`): the household's own item when one fits by
   name, and the amount rounded to what is sold. "3 large eggs" is a dozen eggs, and two recipes with 3 eggs each are still one dozen.
+  Nothing is ticked at first, and what the list has already says so, with how much.
+- **An item renamed on the list** (`shared/recipe-rename.ts`): when it is there for a recipe, the app asks whether the recipe's line gets
+  the name too, and shows the line before and after. Only the name in the line changes. The amount, the cut and the remarks are the
+  recipe's, and a new amount on the list never goes to the recipe.
 - **What a recipe costs** (`shared/recipe-cost.ts`): the amount each line uses, at the household's lowest price for that much. An amount
   in one measure and a price in another meet by what the food weighs (`shared/foods.ts`, from the USDA's tables). With no size, a price
   is for one of what is sold one by one, else for a package, counted once. What can't be told has no price, and the sum says "at least".
