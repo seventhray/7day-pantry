@@ -5,6 +5,10 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.8.1, December 26, 2026
+
+- 7daypantry.com's privacy policy says what the Android widgets show, and that they connect about once an hour.
+
 ## 1.8.0, December 26, 2026
 
 New:
