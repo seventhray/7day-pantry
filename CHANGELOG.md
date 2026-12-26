@@ -5,6 +5,15 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.10.1, December 26, 2026
+
+- "Try the demo" is below the sign-up part of the first page.
+
+Fixed:
+
+- A device could stop saving the full copy of the household on the server until the app was opened again. No changes were lost. It happened when a
+  part of the household became what it had been before, for example after a new recipe was deleted.
+
 ## 1.10.0, December 26, 2026
 
 New:

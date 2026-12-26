@@ -114,11 +114,6 @@ export function Welcome({
           "Grocery List and Meal Planner"
         )}
       </p>
-      {visitor && (
-        <a className="primary" href="/demo">
-          Try the demo
-        </a>
-      )}
       {visitor && offersBeta && <AndroidTest />}
       {!own && (
         <label>
@@ -191,6 +186,11 @@ export function Welcome({
           Already have an account? On your other device, open More, then Household, and tap Add a device.
         </p>
       )}
+      {visitor && (
+        <a className="primary" href="/demo">
+          Try the demo
+        </a>
+      )}
       <p className="muted small-note about-links">
         <a href="/privacy">Privacy policy</a>
       </p>
@@ -252,14 +252,14 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
           {copied ? "Copied" : "Copy"}
         </button>
       )}
+      <button className="plain" onClick={onSkip}>
+        Use Safari
+      </button>
       {!code && (
         <a className="primary" href="/demo">
           Try the demo
         </a>
       )}
-      <button className="plain" onClick={onSkip}>
-        Use Safari
-      </button>
       <p className="muted small-note">
         <a href="/privacy">Privacy policy</a>
       </p>

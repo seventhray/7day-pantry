@@ -185,7 +185,8 @@ const has = (e: unknown, words: string) => String((e as Error)?.message ?? e).in
 const NOT_LISTED = "this device is no longer in the household";
 const OLD_KEY = "has a new key",
   BEHIND = "has moved on",
-  OLD_APP = "newest version";
+  OLD_APP = "newest version",
+  MISSING = "a part of the snapshot is missing";
 /** The server's answer to a device it does not have in the household. */
 const NOT_IN = /this device is not in (?:a household yet|that household)/;
 /** How long news of what others did may take to get here, on a weak signal. */
@@ -267,7 +268,7 @@ export class Keeper {
   private healed = -1; // a number where another phone had something else; the snapshot it was settled by
   private waiters = new Map<string, ((o: Settled) => void)[]>();
   private skew = 0; // this phone's clock less the server's
-  private handed = new Set<string>(); // parts the server has said it has
+  private handed = new Set<string>(); // parts the server has said it has: it may have let go of them since
   // putting the household back: the same key and log for as long as it is the same try
   private attempt: { of: string; ring: Ring; log: string } | null = null;
   private busy = false;
@@ -843,7 +844,7 @@ export class Keeper {
    * about to show, and it is looked at again.
    */
   private async replaced(e: unknown, h: HomeRow): Promise<boolean> {
-    if (!has(e, "a part of the snapshot is missing")) return false;
+    if (!has(e, MISSING)) return false;
     const w = this.wire,
       end = Date.now() + NEWS_MS,
       same = () => {
@@ -1046,7 +1047,7 @@ export class Keeper {
         epoch: number;
         box: Uint8Array;
       }[];
-      if (!rows.length) throw new Error("a part of the snapshot is missing on the server");
+      if (!rows.length) throw new Error(`${MISSING} on the server`);
       for (const p of rows) {
         if (hashBox(p.box) !== left.get(p.id)) throw new Error("the snapshot is not one of the household's");
         out.set(p.id, openFrom(ring, "part", p.id, p.epoch, p.box));
@@ -1066,7 +1067,7 @@ export class Keeper {
       epoch: number;
       box: Uint8Array;
     }[];
-    if (!p || p.id !== h.manifest) throw new Error("a part of the snapshot is missing on the server");
+    if (!p || p.id !== h.manifest) throw new Error(`${MISSING} on the server`);
     const name = snapshotName(h.log, h.snap, p.box),
       good =
         p.epoch === ring.epoch ||
@@ -1314,6 +1315,19 @@ export class Keeper {
       name: snapshotName(log, m.seq, box),
     };
   }
+  /**
+   * An upload, and what makes it the household's. The server lets go of parts that two snapshots didn't need, or that
+   * waited for a day. A piece that is again what it was then has the ID it had, and this phone took it for handed in.
+   */
+  private async whole<T>(handIn: () => Promise<T>): Promise<T> {
+    try {
+      return await handIn();
+    } catch (e) {
+      if (!has(e, MISSING)) throw e;
+      this.handed.clear();
+      return handIn();
+    }
+  }
   private taken() {
     const m = this.home.manifest();
     return { m, texts: new Map(Object.keys(m.pieces).map(n => [n, this.home.piece(n).text])), epoch: this.home.epoch };
@@ -1344,22 +1358,20 @@ export class Keeper {
         /* all of it, then */
       }
     try {
-      const { manifest, parts, list, name } = await this.upload(
-        m,
-        { ...this.me.ring, epoch },
-        texts,
-        old,
-        h.log,
-        (id, box) => w.call("putPart", { home: h.pub, id, epoch, box }),
-      );
-      await w.call("commitSnapshot", {
-        home: h.pub,
-        log: h.log,
-        base: big(h.snap),
-        seq: big(m.seq),
-        rules: RULES,
-        manifest,
-        parts,
+      const { manifest, list, name } = await this.whole(async () => {
+        const made = await this.upload(m, { ...this.me.ring, epoch }, texts, old, h.log, (id, box) =>
+          w.call("putPart", { home: h.pub, id, epoch, box }),
+        );
+        await w.call("commitSnapshot", {
+          home: h.pub,
+          log: h.log,
+          base: big(h.snap),
+          seq: big(m.seq),
+          rules: RULES,
+          manifest: made.manifest,
+          parts: made.parts,
+        });
+        return made;
       });
       this.listed = { manifest, list, name };
       this.me.ring = since(this.me.ring, epoch);
@@ -1503,21 +1515,24 @@ export class Keeper {
       texts = new Map(Object.keys(m.pieces).map(n => [n, next.piece(n).text]));
     let made;
     try {
-      made = await this.upload(m, ring, texts, null, log, (id, box) =>
-        w.call("putPart", { home: h.pub, id, epoch, box }),
-      );
-      await w.call("replaceLog", {
-        home: h.pub,
-        log: h.log,
-        at: big(h.seq),
-        newLog: log,
-        seq: big(seq),
-        chain: m.chain,
-        rules: RULES,
-        epoch,
-        manifest: made.manifest,
-        parts: made.parts,
-        ...this.boxes(ring, [], [], next),
+      made = await this.whole(async () => {
+        const x = await this.upload(m, ring, texts, null, log, (id, box) =>
+          w.call("putPart", { home: h.pub, id, epoch, box }),
+        );
+        await w.call("replaceLog", {
+          home: h.pub,
+          log: h.log,
+          at: big(h.seq),
+          newLog: log,
+          seq: big(seq),
+          chain: m.chain,
+          rules: RULES,
+          epoch,
+          manifest: x.manifest,
+          parts: x.parts,
+          ...this.boxes(ring, [], [], next),
+        });
+        return x;
       });
     } catch (e) {
       if (!has(e, BEHIND)) throw e;

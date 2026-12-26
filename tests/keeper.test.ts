@@ -33,6 +33,7 @@ import {
 } from "../shared/seal.ts";
 import { Home, RULES } from "../shared/home.ts";
 import { chainOf } from "../shared/chain.ts";
+import { hash2 } from "../shared/local-db.ts";
 import { unopened } from "../shared/out.ts";
 import { openDisk0 } from "./memory-disk.ts";
 
@@ -1573,6 +1574,41 @@ SNAPSHOT_AFTER.changes = 1000;
     n1 - n0 <= 30 && (await until(() => ann.wire.home()!.snap > s0, 5000)),
     `${n0} ${n1} ${s0} ${ann.wire.home()!.snap}`,
   );
+  dan.k.attach(dan.wire);
+  await even(ann, dan);
+}
+
+// A piece of a snapshot comes back to what it was: a recipe is added beside another, changed and deleted. Its ID is then
+// the one it had, and the server let go of that piece two snapshots ago.
+{
+  dan.k.detach();
+  const first = uid(),
+    beside = (() => {
+      for (;;) {
+        const u = uid();
+        if (hash2(u)[0] % 64 === hash2(first)[0] % 64) return u;
+      }
+    })();
+  const said: string[] = [];
+  const step = async (r: string, a: Record<string, unknown>) => {
+    await ann.k.send(uid(), r, { clientAt: Date.now(), ...a });
+    await until(() => ann.k.standing === "current");
+    said.push(await fails(ann.k.snapshot()));
+  };
+  const recipe = (recipeUid: string, name: string) => ({
+    recipes: [{ recipeUid, name, source: "", servings: "", ingredients: "1 egg", steps: "", notes: "", tags: "" }],
+  });
+  const now = () => JSON.stringify(ann.k.home.manifest().pieces[`recipe:${hash2(first)[0] % 64}`]);
+  await step("putRecipes", recipe(first, "Stew"));
+  const before = now();
+  await step("putRecipes", recipe(beside, "Soup"));
+  await step("putRecipes", recipe(beside, "Pie"));
+  const between = now();
+  await step("deleteRecipe", { recipeUid: beside });
+  check("(a piece of the household is what it was)", before === now() && before !== between, `${before} ${now()}`);
+  check("a piece that comes back is handed in again", said.join("") === "", said.join(" | "));
+  const h = ann.wire.home()!;
+  check("…and the snapshot is there", h.snap === h.seq, `${h.snap} ${h.seq}`);
   dan.k.attach(dan.wire);
   await even(ann, dan);
 }

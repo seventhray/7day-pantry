@@ -176,7 +176,13 @@ try {
     (async () => {
       const p = await visitor(ANDROID);
       check("on Android, the first page asks a visitor", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
-      check("…under the way to the demo", (await demoLink(p)) === "/demo");
+      check(
+        "…with the way to the demo below signing up",
+        (await demoLink(p)) === "/demo" &&
+          (await p.$$eval("button, a", all => all.map(e => e.textContent).join("|"))).endsWith(
+            "|Join|New household|Recovery code|Try the demo|Privacy policy",
+          ),
+      );
       await p.screenshot({ path: SHOTS + "beta-4-first.png" });
       await Promise.all([p.waitForNavigation(), tap(p, "Try the demo")]);
       await until(p, s => s.includes("Bananas"));
