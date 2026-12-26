@@ -14,7 +14,7 @@
 [data-fit="tight"] .receipt-row .receipt-pick {
   grid-column: 1 / -1;
 }
-[data-fit="tight"] .receipt-head {
+[data-fit="tight"] .receipt-head span:first-child {
   display: none;
 }
 [data-fit="tight"] .receipt-total {

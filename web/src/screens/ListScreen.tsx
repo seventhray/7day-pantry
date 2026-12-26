@@ -28,7 +28,7 @@ import { AskPrice } from "./Offers.tsx";
 import { LeftBehind } from "./Plight.tsx";
 import { ScanNotes, ReceiptSheet } from "./Receipt.tsx";
 import { RecipeBox } from "./Recipes.tsx";
-import { Row, SelectBar } from "./Row.tsx";
+import { MergeSheet, Row, SelectBar } from "./Row.tsx";
 import { SettingsSheet } from "./Settings.tsx";
 import { useBack, Sheet } from "./Sheet.tsx";
 import { sortedStores, AddStoreSheet } from "./Stores.tsx";
@@ -39,7 +39,7 @@ export function ListScreen() {
   const d = S.useList(),
     codeTold = useRef(S.hintSeen("code-told"));
   const { linger, add: lingerAdd } = useLinger();
-  const [sheet, setSheet] = useState<null | SheetName | { item: Item }>(null);
+  const [sheet, setSheet] = useState<null | SheetName | { item: Item } | { merge: Item[] }>(null);
   const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
   useEffect(() => {
     if (!added) return;
@@ -756,6 +756,7 @@ export function ListScreen() {
           canBuy={canBuy}
           going={!!trip}
           onEdit={x => setSheet({ item: x })}
+          onMerge={() => setSheet({ merge: picked })}
           onDone={() => setSel(null)}
         />
       )}
@@ -862,6 +863,16 @@ export function ListScreen() {
       {sheet === "store" && <AddStoreSheet onClose={() => setSheet(null)} />}
       {sheet && typeof sheet === "object" && "item" in sheet && (
         <EditSheet item={sheet.item} store={store} onClose={() => setSheet(null)} />
+      )}
+      {sheet && typeof sheet === "object" && "merge" in sheet && (
+        <MergeSheet
+          items={sheet.merge}
+          onDone={() => {
+            setSheet(null);
+            setSel(null);
+          }}
+          onClose={() => setSheet(null)}
+        />
       )}
       {d.undo && (
         <div

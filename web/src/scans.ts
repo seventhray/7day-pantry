@@ -17,10 +17,10 @@ export type Draft = {
   l: ReceiptLine;
   choice: string;
   name: string;
-  qty: string;
-  price: string;
+  /** How many, or what weighed food weighs. */ qty: string;
+  /** The price of one, or of a pound or kilogram, as the person wrote it. Without it, it follows from the line. */
+  each?: string;
   touched: boolean;
-  /** Keep the line's own name as another name for the item. */ also?: boolean;
   /** Picked as a new product, or named, by the person: other lines can be the same. */ meant?: boolean;
 };
 /** What the server had for a receipt's lines. */

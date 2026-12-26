@@ -936,6 +936,15 @@ try {
   );
   check("a matched line picks the list's item", await waitFor(async () => (await itemOf("Gv mlk 1gal")) === "Milk"));
   check("an unmatched line is added as bought", (await itemOf("Bounty 6 dbl rl")) === "New product");
+  const field = (label: string) =>
+    ann.$eval(`[aria-label="${label}"]`, e => (e as HTMLInputElement).value).catch(() => null);
+  check(
+    "weighed food has its weight, the price of a pound, and what it came to",
+    (await field("Weight of Bananas, lb")) === "2.31" &&
+      (await field("Unit price of Bananas, per lb")) === "0.58" &&
+      (await text(ann)).includes("$1.34 total"),
+    `${await field("Weight of Bananas, lb")} ${await field("Unit price of Bananas, per lb")}`,
+  );
   await pickItem("Gv blk beans", "Ignore");
   await ann.screenshot({ path: SHOTS + "m5-1-receipt.png" });
   await ann.evaluate(() =>
@@ -1018,7 +1027,9 @@ try {
   check(
     "…two at $3.98 as two, a deposit ignored",
     (await val("Quantity of Sprkl wtr lime")) === "2" &&
-      (await val("Price of Sprkl wtr lime")) === "7.96" &&
+      (await val("Unit price of Sprkl wtr lime")) === "3.98" &&
+      /unit price/i.test(await text(ann)) &&
+      (await text(ann)).includes("$7.96 total") &&
       (await val("Item for Bottle deposit")) === "Ignore",
     JSON.stringify(await lineNames()),
   );
@@ -1039,20 +1050,28 @@ try {
     JSON.stringify(await lineNames()),
   );
   check("…and a name written by hand stays", (await val("Name of Ktchn timer")) === "Egg timer");
-  await put("Price of Sprkl wtr lime", "9.96");
+  await put("Quantity of Sprkl wtr lime", "4");
   check(
-    "a changed price changes the sums, which then say what is off",
+    "a changed quantity changes the price of one, and not what was paid",
+    (await waitFor(async () => (await val("Unit price of Sprkl wtr lime")) === "1.99")) &&
+      (await text(ann)).includes("$7.96 total") &&
+      (await text(ann)).includes("Total $21.24"),
+    String(await val("Unit price of Sprkl wtr lime")),
+  );
+  await put("Quantity of Sprkl wtr lime", "2");
+  await put("Unit price of Sprkl wtr lime", "4.98");
+  check(
+    "a changed unit price changes the sums, which then say what is off",
     await until(
       ann,
       s => s.includes("Total $23.24") && s.includes("Lines add up to $22.61. The receipt's subtotal is $20.61"),
     ),
     (await text(ann)).slice(0, 500),
   );
-  await put("Price of Sprkl wtr lime", "7.96");
-  await put("Quantity of Sprkl wtr lime", "4");
+  await put("Unit price of Sprkl wtr lime", "3.98");
   check(
-    "…a changed quantity the price of one",
-    await until(ann, s => s.includes("$1.99 each") && s.includes("Total $21.24") && !s.includes("Lines add up to")),
+    "…until it is what the receipt says again",
+    await until(ann, s => s.includes("$7.96 total") && s.includes("Total $21.24") && !s.includes("Lines add up to")),
   );
   await ann.screenshot({ path: SHOTS + "m5-2-review.png" });
   await audit(ann, "accessibility of a receipt's review", check);
@@ -1277,7 +1296,7 @@ try {
     ),
   );
   await put("Name of line 5", "Matches");
-  await put("Price of line 5", "1.00");
+  await put("Unit price of line 5", "1.00");
   await put("Quantity of Sprkl wtr lime", "2");
   await put("Name of Sprkl wtr lime", "Seltzer");
   await click(ann, "Confirm");
@@ -1609,7 +1628,7 @@ try {
   );
   await click(bob, "Done");
 
-  // A new product someone means can be other lines' too, and a picked item can keep the line's name
+  // A new product someone means can be other lines' too, and an item picked for a line is remembered
   paper = [
     ["WALMART"],
     ["JUMBO GIFT WRAP", "4.10 N"],
@@ -1666,13 +1685,7 @@ try {
     /New on this receipt[\s\S]*Gift paper[\s\S]*Ribbon/i.test(await pickerText("Qvz crackers")),
   );
   await pickItem("Qvz crackers", "Pepper jack");
-  check(
-    "a line put under an item can lend it its name",
-    (await text(ann)).includes("Qvz crackers always means Pepper jack"),
-    (await text(ann)).slice(-500),
-  );
-  await ann.evaluate(() => (document.querySelector(".receipt-also input") as HTMLElement).click());
-  await sleep(100);
+  check("a line put under an item asks nothing more", !(await ann.$(".receipt-lines input[type=checkbox]")));
   await click(ann, "Confirm");
   await until(ann, s => s.includes("marked bought"));
   await click(ann, "Done");
@@ -1681,11 +1694,29 @@ try {
     await until(bob, s => (s.match(/Gift paper/g) ?? []).length === 1 && /Gift paper[\s\S]{0,30}\$6\.30/.test(s)),
     (await text(bob)).slice(-600),
   );
+  paper = [["WALMART"], ["QVZ CRACKERS", "3.60 N"], ["SUBTOTAL", "3.60"], ["TOTAL", "3.60"], ["12/24/26"]];
+  await scan();
+  await until(ann, s => s.includes("QVZ CRACKERS"));
+  check(
+    "…and the next receipt has it under that item by itself",
+    await waitFor(async () => (await itemOf("Qvz crackers")) === "Pepper jack"),
+    String(await itemOf("Qvz crackers")),
+  );
+  await click(ann, "Cancel");
+  await sleep(400);
   await click(bob, "All stores");
+  await edit(bob, "Pepper jack");
+  await until(bob, s => s.includes("Also called"));
+  await bob.click("button[aria-label='Add alternate name']");
+  await bob.type("input[aria-label='Alternate name']", "Qvz crackers");
+  await bob.keyboard.press("Enter");
+  await sleep(300);
+  await click(bob, "Done");
+  await sleep(300);
   await bob.type("input[aria-label='Add an item']", "QVZ crackers");
   await bob.keyboard.press("Enter");
   check(
-    "…and from then on that name is the item, typed too",
+    "another name given on the item's page is the item, typed too",
     await until(ann, s => /Pepper jack\s+QVZ crackers/.test(s.split("Recently")[0])),
     (await text(ann)).slice(0, 700),
   );
@@ -1696,15 +1727,36 @@ try {
   await bob.type("input[aria-label='Alternate name']", "Gift paper");
   await bob.keyboard.press("Enter");
   check(
-    "a name that is an item of its own asks before it joins",
-    await until(bob, s => s.includes("Join Gift paper with Pepper jack?")),
+    "a name that is an item of its own asks before it is merged",
+    await until(bob, s => s.includes("Merge Gift paper into Pepper jack?")),
   );
-  await bob.evaluate(() =>
-    (
-      [...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Cancel") as HTMLElement
-    ).click(),
-  );
+  const answer = (l: string) =>
+    bob.evaluate(
+      l =>
+        (
+          [...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === l) as HTMLElement
+        ).click(),
+      l,
+    );
+  await answer("Cancel");
   await sleep(200);
+  const rowNames = (p: Page, sel = "li.row") =>
+    p.$$eval(`${sel} .name`, els => els.map(e => (e.firstChild?.textContent ?? "").trim().toLowerCase()));
+  await bob.click("button[aria-label='Merge with another item']");
+  await bob.type("input[aria-label='Item to merge']", "rib");
+  await sleep(150);
+  const offered = await bob.$$eval("[aria-label='Merge into Pepper jack'] button", els => els.map(e => e.textContent));
+  await bob.screenshot({ path: SHOTS + "m5-4-merge.png" });
+  check("the item's page finds another item to merge", offered.join() === "Ribbon", offered.join());
+  await click(bob, "Ribbon");
+  await until(bob, s => s.includes("Merge Ribbon into Pepper jack?"));
+  await answer("Merge");
+  check(
+    "…which becomes one of its names, and no item of its own",
+    (await waitFor(async () => !!(await bob.$("button[aria-label='Remove Ribbon']")))) &&
+      (await waitFor(async () => !(await rowNames(ann)).some(n => n.startsWith("ribbon")))),
+    (await rowNames(ann)).join(),
+  );
   await bob.evaluate(() => (document.querySelector("button[aria-label='Remove Qvz crackers']") as HTMLElement).click());
   await sleep(300);
   check("…and a name can be taken back", !(await bob.$("button[aria-label='Remove Qvz crackers']")));
@@ -1716,6 +1768,36 @@ try {
     "…to be an item of its own again",
     await until(ann, s => /qvz crackers/i.test(s.split("Recently")[0].replace(/Pepper jack\s+QVZ crackers/, ""))),
     (await text(ann)).slice(0, 700),
+  );
+  await click(bob, "Select");
+  await until(bob, s => s.includes("0 selected"));
+  await bob.evaluate(() => {
+    for (const n of ["qvz crackers", "pepper jack"])
+      (
+        [...document.querySelectorAll("li.row:not(.done)")]
+          .find(li => li.querySelector(".name")?.textContent?.toLowerCase().startsWith(n))!
+          .querySelector(".check") as HTMLElement
+      ).click();
+  });
+  await until(bob, s => s.includes("2 selected"));
+  await click(bob, "Merge");
+  await click(bob, "Pepper jack");
+  await sleep(100);
+  await bob.screenshot({ path: SHOTS + "m5-5-merge-picked.png" });
+  check(
+    "two items picked on the list say what merging does",
+    (await text(bob)).includes(
+      "becomes an alternate name for Pepper jack. Its products, prices and purchases move there. This can't be undone.",
+    ),
+    (await text(bob)).slice(-400),
+  );
+  await click(bob, "Merge into Pepper jack");
+  const lines = async () =>
+    (await rowNames(ann, "li.row:not(.done)")).filter(n => /^(pepper jack|qvz crackers)/.test(n)).join();
+  check(
+    "…and are one line then, with both amounts, on every device",
+    !(await bob.$(".selectbar, .sheet")) && (await waitFor(async () => (await lines()) === "pepper jack ×2")),
+    await lines(),
   );
   await edit(bob, "Bananas");
   await until(bob, s => s.includes("Buy at"));

@@ -355,6 +355,12 @@ for (const [width, height] of [
         await sleep(150);
         await p.evaluate(() => (document.querySelector("li.row .check") as HTMLElement).click());
         await look("Select");
+        await p.evaluate(() => (document.querySelectorAll("li.row .check")[1] as HTMLElement).click());
+        await press("Merge");
+        await sleep(150);
+        await look("merging two items");
+        await press("Cancel");
+        await sleep(200);
         await p.evaluate(() =>
           (
             [...document.querySelectorAll(".selectbar button")].find(b => b.textContent === "Done") as HTMLElement

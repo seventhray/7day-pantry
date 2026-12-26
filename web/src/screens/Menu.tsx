@@ -217,6 +217,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             without your name or IP address.
           </li>
           <li>Select, or a long press, picks several items at once.</li>
+          <li>Merge makes two items one. It is in Select, and on each item's page.</li>
           <li>History has past items, with dates and prices paid.</li>
         </ul>
         <h3>Shop</h3>

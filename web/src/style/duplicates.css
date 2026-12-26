@@ -59,6 +59,13 @@ h4 {
 .dupe .small-note {
   margin: 0;
 }
+/* Items by their whole names, however long. */
+.chipwrap.names .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
 .keep-name {
   font-size: max(0.85rem, 11px);
 }

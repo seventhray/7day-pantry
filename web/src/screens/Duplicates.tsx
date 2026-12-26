@@ -216,7 +216,7 @@ function ItemPair({
       </div>
       {open && (
         <>
-          <div className="chipwrap" role="group" aria-label="Name to keep">
+          <div className="chipwrap names" role="group" aria-label="Name to keep">
             <b className="keep-name">Keep</b>
             {[a.name, b.name].map(n => (
               <button

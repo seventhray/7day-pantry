@@ -8,8 +8,12 @@ import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item, Store } from "../store.ts";
 import { CheckIcon, TrashIcon, BookIcon, OpenIcon, MoreIcon } from "./icons.tsx";
+import { Sheet } from "./Sheet.tsx";
 
-/** What Select does with the items picked: edit one, check off, move to another list, file in a section, remove. */
+/**
+ * What Select does with the items picked: edit one or merge several, check off, move to another list, file in a section,
+ * remove.
+ */
 export function SelectBar({
   items,
   list,
@@ -19,6 +23,7 @@ export function SelectBar({
   canBuy,
   going,
   onEdit,
+  onMerge,
   onDone,
 }: {
   items: Item[];
@@ -29,6 +34,7 @@ export function SelectBar({
   canBuy: boolean;
   /** A trip is on. */ going: boolean;
   onEdit: (x: Item) => void;
+  onMerge: () => void;
   onDone: () => void;
 }) {
   const [open, setOpen] = useState<"" | "move" | "section">("");
@@ -83,15 +89,24 @@ export function SelectBar({
         </button>
       </div>
       <div className="select-actions">
-        <button
-          disabled={n !== 1}
-          onClick={() => {
-            onEdit(items[0]);
-            onDone();
-          }}
-        >
-          Edit
-        </button>
+        {n < 2 ? (
+          <button
+            disabled={none}
+            onClick={() => {
+              onEdit(items[0]);
+              onDone();
+            }}
+          >
+            Edit
+          </button>
+        ) : (
+          <button
+            disabled={new Set(items.map(x => x.key)).size < 2} // one item can be on the list and among the bought
+            onClick={onMerge}
+          >
+            Merge
+          </button>
+        )}
         {(canBuy || allBought) && (
           <button
             disabled={none}
@@ -135,6 +150,47 @@ export function SelectBar({
         </button>
       </div>
     </div>
+  );
+}
+
+/** Several items picked on the list become one: which name stays, and what happens to the others. */
+export function MergeSheet({ items, onDone, onClose }: { items: Item[]; onDone: () => void; onClose: () => void }) {
+  const apart = [...new Map(items.map(x => [x.key, x])).values()],
+    [key, setKey] = useState(apart[0]?.key),
+    keep = apart.find(x => x.key === key);
+  if (!keep) return null;
+  return (
+    <Sheet title="Merge" onClose={onClose} close="Cancel">
+      <h3>Keep</h3>
+      <div className="chipwrap names" role="group" aria-label="Name to keep">
+        {apart.map(x => (
+          <button
+            key={x.key}
+            className={x === keep ? "chip small on" : "chip small"}
+            aria-pressed={x === keep}
+            onClick={() => setKey(x.key)}
+          >
+            {x.name}
+          </button>
+        ))}
+      </div>
+      <p className="muted small-note">
+        {apart.length === 2
+          ? `${apart.find(x => x !== keep)!.name} becomes an alternate name for ${keep.name}. Its`
+          : `The others become alternate names for ${keep.name}. Their`}{" "}
+        products, prices and purchases move there. This can't be undone.
+      </p>
+      <button
+        className="primary"
+        aria-label={`Merge into ${keep.name}`}
+        onClick={() => {
+          for (const x of apart) if (x !== keep) S.setAlso(keep.name, x.name, true);
+          onDone();
+        }}
+      >
+        Merge
+      </button>
+    </Sheet>
   );
 }
 

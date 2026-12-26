@@ -1,5 +1,6 @@
 // One item's details: amount, note, section, where to buy it, its other names.
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { itemTwins } from "../../../shared/item-match.ts";
 import { formatSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
 import { plain, readPrice, money } from "../format.ts";
@@ -19,26 +20,52 @@ import { sortedStores } from "./Stores.tsx";
  */
 /**
  * Other names an item goes by: typed, imported, on a receipt or in a recipe, each is this item, with the name
- * in its note. Nothing is joined unless someone does it here, or on a receipt.
+ * in its note. Another item can be merged into this one. Nothing is merged unless someone does it.
  */
 function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
   const d = S.useList(),
     mine = (d.also ?? []).filter(a => a.target === itemKey);
-  const [adding, setAdding] = useState(false),
+  const [adding, setAdding] = useState<"" | "name" | "merge">(""),
     [text, setText] = useState(""),
     [ask, setAsk] = useState<Ask>(null);
+  const swap = (to: typeof adding) => {
+      setText("");
+      setAdding(to);
+    },
+    close = () => swap("");
+  // To merge: what the typed letters fit, and before that what is much like this item.
+  const twins = useMemo(() => (adding === "merge" ? itemTwins(d.known) : []), [adding, d.known]);
+  const typed = keyOf(text),
+    others = d.known.filter(x => keyOf(x.name) !== itemKey),
+    fit =
+      adding !== "merge"
+        ? []
+        : typed
+          ? others
+              .filter(x => keyOf(x.name).includes(typed))
+              .sort(
+                (a, b) =>
+                  Number(keyOf(b.name).startsWith(typed)) - Number(keyOf(a.name).startsWith(typed)) ||
+                  b.count - a.count,
+              )
+              .slice(0, 8)
+          : twins.flatMap(t => (keyOf(t.a.name) === itemKey ? [t.b] : keyOf(t.b.name) === itemKey ? [t.a] : []));
+  const askMerge = (from: string) =>
+    setAsk({
+      text: `Merge ${from} into ${name}? Its products, prices and purchases move to ${name}. This can't be undone.`,
+      yes: "Merge",
+      onYes: () => {
+        S.setAlso(name, from, true);
+        close();
+      },
+    });
   const add = () => {
     const also = text.replace(/\s+/g, " ").trim(),
       k = keyOf(also);
-    if (!k || k === itemKey) {
-      setText("");
-      setAdding(false);
-      return;
-    }
+    if (!k || k === itemKey) return close();
     const go = () => {
       S.setAlso(name, also, true);
-      setText("");
-      setAdding(false);
+      close();
     };
     const taken = (d.also ?? []).find(a => a.key === k && a.target !== itemKey),
       own = d.known.find(x => keyOf(x.name) === k);
@@ -48,12 +75,7 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
         yes: "Move",
         onYes: go,
       });
-    else if (own)
-      setAsk({
-        text: `Join ${own.name} with ${name}? Its products, prices and purchases move to ${name}. Taking the name back later won't separate them.`,
-        yes: "Join",
-        onYes: go,
-      });
+    else if (own) askMerge(own.name);
     else go();
   };
   return (
@@ -68,13 +90,47 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
             </button>
           </span>
         ))}
-        {!adding && (
-          <button className="chip small add" onClick={() => setAdding(true)} aria-label="Add alternate name">
+        {adding !== "name" && (
+          <button className="chip small add" onClick={() => swap("name")} aria-label="Add alternate name">
             <PlusIcon size={14} /> Name
           </button>
         )}
+        {others.length > 0 && (
+          <button
+            className={adding === "merge" ? "chip small on" : "chip small"}
+            aria-expanded={adding === "merge"}
+            aria-label="Merge with another item"
+            onClick={() => (adding === "merge" ? close() : swap("merge"))}
+          >
+            Merge
+          </button>
+        )}
       </div>
-      {adding && (
+      {adding === "merge" && (
+        <>
+          <input
+            autoFocus
+            value={text}
+            onChange={e => setText(e.target.value)}
+            maxLength={80}
+            placeholder="Search items"
+            aria-label="Item to merge"
+          />
+          <div className="chipwrap names" role="group" aria-label={`Merge into ${name}`}>
+            {fit.map(x => (
+              <button key={x.name} className="chip small" onClick={() => askMerge(x.name)}>
+                {x.name}
+              </button>
+            ))}
+          </div>
+          {typed && !fit.length && (
+            <p className="muted small-note" role="status">
+              No items found.
+            </p>
+          )}
+        </>
+      )}
+      {adding === "name" && (
         <form
           className="inline"
           onSubmit={e => {

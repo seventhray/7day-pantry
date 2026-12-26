@@ -5,6 +5,19 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.7.0, December 26, 2026
+
+New:
+
+- Two items can be merged by hand. Pick them with Select, or use Merge on an item's page. One name stays, and the other becomes an alternate
+  name for it.
+
+Fixed:
+
+- The price next to each line of a scanned receipt is the unit price. When a line has more than one, its total is shown above it.
+- Weighed food on a receipt shows its weight, and its price per pound or kilogram.
+- The "always means" box is gone from receipts. The item you pick for a line is remembered for later receipts by itself.
+
 ## 1.6.0, December 26, 2026
 
 New:

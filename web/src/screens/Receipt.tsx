@@ -1,5 +1,6 @@
 // Scanning a receipt, and checking what was read before it is saved.
 import { useState, useMemo, useEffect, useLayoutEffect } from "react";
+import { MAX_PRICE } from "../../../shared/money.ts";
 import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
 import { plainWords } from "../../../shared/receipt-words.ts";
@@ -117,6 +118,23 @@ const BY_SERVER: Record<string, string> = {
   nothing: "Read by the server: this device found no text in the photo.",
 };
 
+/** What a weighed line weighs. null for the others. */
+const weightOf = (l: Draft["l"]) => (l.weight ? parseSize(l.weight) : null);
+
+/** A review kept from before 1.7.0, when the price of a line was its total. */
+function sinceTotals(x: Draft & { price?: string }): Draft {
+  if (x.price === undefined) return x;
+  const { price, ...rest } = x,
+    weight = weightOf(x.l),
+    qty = weight?.qty ?? Math.max(1, Math.round(Number(x.qty)) || 1),
+    total = readPrice(price);
+  return {
+    ...rest,
+    qty: String(qty),
+    ...(total === x.l.total ? {} : { each: total ? plain(Math.round(total / qty)) : "" }),
+  };
+}
+
 /** Who read a receipt, on a device that reads them itself. */
 function HereNote({ scan }: { scan: Scan }) {
   const said = !S.phoneReads()
@@ -185,7 +203,7 @@ export function ReceiptSheet({
    * What each line is at first: the server's match, on this list and not yet bought first, else from History; no match
    * is a new product. Which line gets an item two could be is the server's to say (oneEach in receipt-ocr.ts).
    */
-  const draft = (rc: S.Receipt, old: Draft[], store: string): Draft[] => {
+  const draft = (rc: S.Receipt, old: Draft[]): Draft[] => {
     const rank = (a: Item, b: Item) =>
       Number(b.listUid === listUid) - Number(a.listUid === listUid) || Number(a.checked) - Number(b.checked);
     old = old.map(o =>
@@ -195,13 +213,7 @@ export function ReceiptSheet({
     ); // taken off the list meanwhile
     const read = rc.lines.map((l, i): Draft => {
       if (old[i]?.touched) return { ...old[i], l: { ...old[i].l, total: l.total, each: l.each, discount: l.discount } };
-      const fields = {
-        l,
-        name: l.match || l.name,
-        qty: String(l.qty),
-        price: l.total > 0 ? plain(l.total, store) : "",
-        touched: false,
-      };
+      const fields = { l, name: l.match || l.name, qty: String(weightOf(l)?.qty ?? l.qty), touched: false };
       if (l.fee) return { ...fields, choice: "skip" };
       const k = called(d.also, d.known, l.match || l.name).key,
         on = items.filter(x => x.key === k).sort(rank)[0],
@@ -229,7 +241,7 @@ export function ReceiptSheet({
       stores[0]?.uid ??
       "";
     setStoreUid(was => was || guess);
-    setDrafts(old => draft(receipt, old.length ? old : (scan?.review?.drafts ?? []), storeUid || guess));
+    setDrafts(old => draft(receipt, old.length ? old : (scan?.review?.drafts ?? []).map(sinceTotals)));
   }, [scan?.id, receipt]);
   useEffect(() => {
     if (scan && drafts.length) S.keepReview(scan.id, { storeUid, drafts });
@@ -256,12 +268,34 @@ export function ReceiptSheet({
         choice: "new",
         name: "",
         qty: "1",
-        price: "",
         touched: true,
       },
     ]);
-  const priceOf = (x: Draft) => (x.price.trim() ? (readPrice(x.price, storeUid) ?? -1) : -1),
-    qtyOf = (x: Draft) => Math.min(MAX_AMOUNT, Math.max(1, Math.round(Number(x.qty)) || 1));
+  // The line's total is what the receipt prints and what its sums confirm. The price of one follows from it, also when
+  // the quantity is put right, until the person writes a price of one: then the total follows from that.
+  const qtyOf = (x: Draft) => {
+      const n = Number(x.qty.replace(",", ".")),
+        weight = weightOf(x.l);
+      return Math.min(MAX_AMOUNT, weight ? (n > 0 ? n : weight.qty) : Math.max(1, Math.round(n) || 1));
+    },
+    sameQty = (x: Draft) => qtyOf(x) === (weightOf(x.l)?.qty ?? x.l.qty),
+    readEach = (x: Draft) =>
+      x.l.total <= 0
+        ? -1
+        : sameQty(x) && !x.l.discount && !!x.l.weight === !!weightOf(x.l) && x.l.each > 0
+          ? x.l.each
+          : Math.round(x.l.total / qtyOf(x)),
+    eachOf = (x: Draft) =>
+      x.each === undefined ? readEach(x) : x.each.trim() ? (readPrice(x.each, storeUid) ?? -1) : -1,
+    priceOf = (x: Draft) => {
+      const each = eachOf(x);
+      return each < 0 ? -1 : each === readEach(x) ? x.l.total : Math.min(MAX_PRICE, Math.round(each * qtyOf(x)));
+    },
+    /** "/lb" for weighed food, else "". */
+    perOf = (x: Draft) => {
+      const unit = weightOf(x.l)?.unit;
+      return unit ? `/${unit}` : "";
+    };
   // Tax: on top of the lines, or in them already (Receipt.taxed). The lines are checked against the receipt's sum of
   // the same kind.
   const sum = drafts.reduce((a, x) => a + Math.max(0, priceOf(x)), 0),
@@ -306,6 +340,7 @@ export function ReceiptSheet({
         y = settled(x),
         choice = y.choice,
         total = priceOf(x),
+        one = eachOf(x),
         qty = qtyOf(x);
       if (choice === "skip") {
         // Ignored by the person, and not one of their items: ignored from now on, until they pick it.
@@ -334,16 +369,15 @@ export function ReceiptSheet({
         name = it.name;
         matched++;
       }
-      if (x.also) S.setAlso(name, plainOf(x), true);
       S.checkItem(uid, true, storeUid);
       const words = textKey(l.text);
       if (words) learned.push({ text: words, name });
       if (total < 0) continue; // no price on it: bought, and nothing to record
       // The price paid: one package (or the line, for weighed food). The store's price: per package, or per pound when
       // weighed.
-      const weight = l.weight ? parseSize(l.weight) : null,
-        untouched = total === l.total && qty === l.qty;
-      const each = untouched ? l.each : weight ? Math.round(total / weight.qty) : Math.round(total / qty);
+      const weight = weightOf(l),
+        untouched = total === l.total && sameQty(x);
+      const each = untouched ? l.each : one;
       // The printed words themselves say nothing to others, unless they are plain.
       const unread = choice === "new" && !x.touched && keyOf(name) === keyOf(plainName(l.text)) && !plainWords(name);
       if (l.text && !unread)
@@ -362,7 +396,7 @@ export function ReceiptSheet({
         priced.add(uid);
       }
       // What the line came to, and lines of one item together: three cheeses are one sum.
-      const amountOf = weight ? { qty: weight.qty, unit: weight.unit } : { qty, unit: "" },
+      const amountOf = { qty, unit: weight?.unit ?? "" },
         so = sums.get(uid);
       sums.set(uid, {
         total: (so?.total ?? 0) + total,
@@ -484,15 +518,6 @@ export function ReceiptSheet({
             ? [j]
             : [],
         );
-  /** What the line itself is called, and whether it may become another name for the item it was put under. */
-  const plainOf = (x: Draft) => (x.l.match || !x.l.name ? plainName(x.l.text) : x.l.name);
-  const mayAlso = (x: Draft) => {
-    if (!x.touched || x.choice === "new" || x.choice === "skip" || x.choice.startsWith("line:")) return false;
-    const k = keyOf(plainOf(x));
-    return (
-      !!k && k !== keyOfLine(x) && !(d.also ?? []).some(a => a.key === k) && !d.known.some(y => keyOf(y.name) === k)
-    );
-  };
   const [picking, setPicking] = useState(-1); // the line whose item is being picked
   const shownAs = (x: Draft): string =>
     x.choice.startsWith("line:")
@@ -637,7 +662,7 @@ export function ReceiptSheet({
           <div className="receipt-row receipt-head" aria-hidden>
             <span>Item</span>
             <span>Qty</span>
-            <span>Price</span>
+            <span>Unit price</span>
           </div>
           <ul className="plainlist receipt-lines">
             {drafts.map((x, i) => {
@@ -648,11 +673,7 @@ export function ReceiptSheet({
                   <div className="receipt-as muted">
                     {byHand ? "Added by hand" : x.l.text}
                     {x.l.code ? <span className="mono"> {x.l.code}</span> : null}
-                    {x.l.weight
-                      ? ` · ${x.l.weight} at ${inStore(x.l.each)}/${parseSize(x.l.weight)?.unit ?? (S.region().measures === "metric" ? "kg" : "lb")}`
-                      : qtyOf(x) > 1 && priceOf(x) > 0
-                        ? ` · ${inStore(Math.round(priceOf(x) / qtyOf(x)))} each`
-                        : ""}
+                    {qtyOf(x) !== 1 && priceOf(x) > 0 ? ` · ${inStore(priceOf(x))} total` : ""}
                     {x.l.size ? ` · ${x.l.size}` : ""}
                     {from(x)}
                   </div>
@@ -667,22 +688,25 @@ export function ReceiptSheet({
                       <DownIcon size={16} />
                     </button>
                     <input
-                      aria-label={`Quantity of ${label}`}
-                      inputMode="numeric"
-                      maxLength={4}
+                      aria-label={weightOf(x.l) ? `Weight of ${label}, ${weightOf(x.l)!.unit}` : `Quantity of ${label}`}
+                      inputMode={weightOf(x.l) ? "decimal" : "numeric"}
+                      maxLength={weightOf(x.l) ? 6 : 4}
                       value={x.qty}
                       onFocus={e => e.target.select()}
                       onChange={e => change(i, { qty: e.target.value })}
                     />
-                    <input
-                      className="store-price"
-                      aria-label={`Price of ${label}`}
-                      inputMode="decimal"
-                      maxLength={12}
-                      value={x.price}
-                      onFocus={e => e.target.select()}
-                      onChange={e => change(i, { price: e.target.value })}
-                    />
+                    <span className={perOf(x) ? "receipt-each weighed" : "receipt-each"}>
+                      <input
+                        className="store-price"
+                        aria-label={`Unit price of ${label}${perOf(x).replace("/", ", per ")}`}
+                        inputMode="decimal"
+                        maxLength={12}
+                        value={x.each ?? (eachOf(x) > 0 ? plain(eachOf(x), storeUid) : "")}
+                        onFocus={e => e.target.select()}
+                        onChange={e => change(i, { each: e.target.value })}
+                      />
+                      {perOf(x) && <span aria-hidden>{perOf(x)}</span>}
+                    </span>
                   </div>
                   {x.choice === "new" && (
                     <input
@@ -713,14 +737,6 @@ export function ReceiptSheet({
                           .join(", ")}
                       </span>
                     </div>
-                  )}
-                  {mayAlso(x) && (
-                    <label className="tick receipt-also">
-                      <input type="checkbox" checked={!!x.also} onChange={e => change(i, { also: e.target.checked })} />
-                      <span>
-                        {plainOf(x)} always means {shownAs(x)}
-                      </span>
-                    </label>
                   )}
                 </li>
               );
@@ -793,7 +809,11 @@ export function ReceiptSheet({
       {drafts[picking] && (
         <ItemPicker
           printed={drafts[picking].l.text || drafts[picking].name}
-          price={priceOf(drafts[picking]) > 0 ? inStore(priceOf(drafts[picking])) : ""}
+          price={
+            eachOf(drafts[picking]) > 0
+              ? `${inStore(eachOf(drafts[picking]))}${perOf(drafts[picking]) || (qtyOf(drafts[picking]) > 1 ? " each" : "")}`
+              : ""
+          }
           called={S.othersCall.names(drafts[picking].l, receipt?.store || storeName).slice(0, 4)}
           items={items}
           known={d.known}
@@ -811,7 +831,7 @@ export function ReceiptSheet({
             ).values(),
           ].reverse()}
           onPick={c => {
-            change(picking, { also: false, meant: false, ...c });
+            change(picking, { meant: false, ...c });
             setPicking(-1);
           }}
           onClose={() => setPicking(-1)}

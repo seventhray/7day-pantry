@@ -1094,8 +1094,8 @@ check(
     (await bob.$$eval("li.row.selected", els => els.filter(e => !e.classList.contains("done")).length)) === 2,
 );
 check(
-  "…and Edit waits for a single item",
-  await bob.$eval(".select-actions button", b => (b as HTMLButtonElement).disabled),
+  "…and Merge takes the place of Edit when two are picked",
+  (await bob.$eval(".select-actions button", b => b.textContent)) === "Merge",
 );
 await bob.screenshot({ path: SHOTS + "16-select.png" });
 await clickText(bob, "Move");
