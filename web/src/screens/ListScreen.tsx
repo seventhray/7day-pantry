@@ -261,7 +261,7 @@ export function ListScreen() {
       !hint.seen("unopened") &&
       since > 0 &&
       Date.now() - since > DAY_MS,
-    // To those who were here before it began, and for a while after
+    // To those who were here when it began, and for a while after
     totals = Date.parse(USAGE_FROM),
     tellTotals =
       !wrong &&
@@ -271,7 +271,7 @@ export function ListScreen() {
       !shopping &&
       !DEMO &&
       since > 0 &&
-      since < totals &&
+      since < totals + DAY_MS &&
       Date.now() < totals + 90 * DAY_MS &&
       !hint.seen("totals"),
     mayAsk = !wrong && !came && !codeInFull && !tellUnopened && !tellTotals,
