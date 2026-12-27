@@ -3,12 +3,13 @@
 // scaled, becomes what to buy, together with what the list already has: eggs by the dozen, garlic by the head, a
 // product's own package size when a store gave one, weights in lb or oz, cans and bunches as they are. A cup of flour
 // or a pinch of spice is one package, or nothing more when the list already has it. List quantities are whole numbers.
-import { unmarked } from "./letters.ts";
+import { folded, wordsIn, WORD_END, WORD_GAP } from "./letters.ts";
 import { MAX_QTY, addLine } from "./totals.ts";
-import { sameKind, singular } from "./foods.ts";
-import { digitsAs, inPlainDigits } from "./digits.ts";
-import { ingredientItem } from "./ingredients.ts";
-import { either, forSpeech, speech } from "./speech.ts";
+import { headsOf, sameKind, singular } from "./foods.ts";
+import { digitsAs, narrow } from "./digits.ts";
+import { inPlainDigits, METRIC_SIGNS, metricOf } from "./signs.ts";
+import { amountFirst, ingredientItem, nameFirst } from "./ingredients.ts";
+import { either, forSpeech, headOf, speech } from "./speech.ts";
 
 // ---- amounts
 
@@ -32,28 +33,30 @@ const FRACTIONS: Record<string, number> = {
 const FR = Object.keys(FRACTIONS).join("");
 const ONE = String.raw`(?:\d+\s*[${FR}]|\d+\s+\d+\s*/\s*\d+|\d+\s*/\s*\d+|\d+(?:[.,]\d+)?|[${FR}])`;
 const ABOUT = forSpeech(
-  s => String.raw`^\s*(?:about\s+|approx(?:imately|\.)?\s+|~\s*${s ? String.raw`|(?:${s.recipe.about})\s+` : ""})?`,
+  s =>
+    String.raw`^\s*(?:about\s+|approx(?:imately|\.)?\s+|~\s*${s?.recipe.about ? String.raw`|(?:${s.recipe.about})${WORD_GAP}` : ""})?`,
 );
 const AMOUNT = forSpeech(
-  s =>
-    new RegExp(
-      String.raw`${ABOUT()}(${ONE})(?:\s*(?:-|–|${either("to|or", s?.times.to)})\s*(${ONE}))?`,
-      s ? "iu" : "i",
-    ),
+  s => new RegExp(String.raw`${ABOUT()}(${ONE})(?:\s*(?:-|–|~|${either("to|or", s?.times.to)})\s*(${ONE}))?`, "iu"),
 );
 /** The units of a recipe in the language in use, by their English words: "2 cucharadas de" is "2 tbsp". */
 const OWN_UNITS = forSpeech(s =>
   Object.entries(s?.recipe.units ?? {}).map(
     ([unit, p]) =>
-      [unit, new RegExp(String.raw`^(?:${p})\.?(?![\p{L}\p{M}])\s*(?:${s!.recipe.of || "(?!)"})?`, "iu")] as const,
+      [unit, new RegExp(String.raw`^(?:${p})\.?${WORD_END}\s*(?:${s!.recipe.of || "(?!)"})?`, "iu")] as const,
   ),
 );
 /** "de" in "500 g de harina". */
 const OF = forSpeech(s => new RegExp(s?.recipe.of ? `^(?:${s.recipe.of})` : "(?!)", "iu"));
+const SIGN = new RegExp(String.raw`^(?:${METRIC_SIGNS})\.?${WORD_END}`, "iu");
 function inEnglish(rest: string): string {
   let best = rest,
     len = 0;
-  if (!speech) return rest;
+  const sign = rest.match(SIGN);
+  if (sign) {
+    best = `${metricOf(sign[0])} ${rest.slice(sign[0].length).trim().replace(OF(), "")}`;
+    len = sign[0].length;
+  }
   for (const [unit, is] of OWN_UNITS()) {
     const m = rest.match(is)?.[0].length ?? 0;
     if (m > len) {
@@ -219,13 +222,15 @@ export function amountOf(
   line: string,
   low = false,
 ): { n: number; family: Family; unit: string; rest: string; inner?: string } {
-  const text = String(line ?? "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = amountFirst(
+    String(line ?? "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
   const m = inPlainDigits(text).match(AMOUNT());
   if (!m) return { n: 1, family: "count", unit: "", rest: text };
   const n = num(low ? m[1] : (m[2] ?? m[1])); // a range ("2 to 3") buys for the larger
-  const after = text.slice(m[0].length).replace(/^-(?=[a-z])/i, " "), // "a 14-oz can"
+  const after = narrow(text.slice(m[0].length)).replace(/^-(?=[a-z])/i, " "), // "a 14-oz can"
     inner = after.match(/^\s*\(([^)]*)\)/)?.[1];
   const rest = inEnglish(after.replace(/^\s*\([^)]*\)\s*/, " ").trim());
   const u = rest.match(UNIT_WORD),
@@ -270,6 +275,14 @@ const nice = (x: number) => {
 /** The line with its amount scaled: "2 cups flour" at 1.5 is "3 cups flour"; "1 egg" at 0.5 is "½ egg". */
 export function scaleLine(line: string, factor: number): string {
   if (factor === 1) return line;
+  const last = nameFirst(line);
+  if (last) {
+    const n = last.n.match(new RegExp(String.raw`^(${ONE})(?:\D*?(${ONE}))?$`, "u")),
+      end = last.at + last.n.length;
+    if (!n) return line;
+    const scaled = nice(num(n[1]) * factor) + (n[2] ? `-${nice(num(n[2]) * factor)}` : "");
+    return line.slice(0, last.at) + digitsAs(line.slice(last.at, end), scaled) + line.slice(end);
+  }
   const m = inPlainDigits(String(line)).match(AMOUNT());
   if (!m) return line;
   const lead = m[0].match(new RegExp(ABOUT(), "iu"))![0];
@@ -301,13 +314,14 @@ const STOP = new Set([
   "skinless",
 ]);
 const words = (s: string) =>
-  unmarked(String(s ?? "").toLowerCase())
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
-    .trim()
-    .split(" ")
-    .filter(w => w && !STOP.has(w))
+  wordsIn(folded(String(s ?? "")))
+    .filter(w => !STOP.has(w))
     .map(singular);
 
+const sameHead = (a: string[], b: string[], nameA: string, nameB: string) => {
+  const theirs = headsOf(b, headOf(nameB));
+  return headsOf(a, headOf(nameA)).some(w => theirs.includes(w));
+};
 /**
  * The household item an ingredient is, by name: the known name whose words all appear in the ingredient's ("Flour" for
  * "all-purpose flour"), the longest such name winning; else a more particular item holding all the line's words
@@ -333,7 +347,7 @@ export function matchName(ingredientName: string, names: string[]): string | und
   // wins.
   for (const n of names) {
     const w = words(n);
-    if (!mine.every(x => w.includes(x)) || w[w.length - 1] !== mine[mine.length - 1] || !sameKind(ingredientName, n))
+    if (!mine.every(x => w.includes(x)) || !sameHead(mine, w, ingredientName, n) || !sameKind(ingredientName, n))
       continue;
     if (!best || n.length < best.length) best = n;
   }

@@ -8,6 +8,7 @@ import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { deflateSync, Inflate } from "fflate";
 import { V, bound, hashOf, hex } from "./chain.ts";
+import { codeLetters } from "./digits.ts";
 export { FIRST_CHAIN, chainOf, hex } from "./chain.ts";
 
 const enc = new TextEncoder(),
@@ -240,7 +241,7 @@ export const INVITE = 20,
 type Use = "invite" | "recovery" | "device";
 const lengthOf = (use: Use) => (use === "recovery" ? RECOVERY : INVITE);
 export const newSecret = (use: Use) => Array.from(random(lengthOf(use)), b => LETTERS[b % 32]).join("");
-export const cleanSecret = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+export const cleanSecret = codeLetters;
 export const showSecret = (s: string) => cleanSecret(s).replace(/(.{4})(?=.)/g, "$1-");
 export const isSecret = (s: string, use: Use) => {
   const c = cleanSecret(s);

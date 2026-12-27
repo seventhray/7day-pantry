@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { textOf } from "../shared/charset.ts";
 import { CURRENCIES, storeCurrency, priceIn } from "../shared/money.ts";
 import {
   STORE_KINDS,
@@ -121,13 +122,13 @@ export async function productPage(req: IncomingMessage, res: ServerResponse) {
   if (!lookupLeft(String(m[0]))) return json(res, 429, { error: "Too many searches. Try again in a minute." });
   try {
     // The same guarded fetch, named honestly: a store that turns tools away keeps its price to itself.
-    const { body: buf } = await fetchBytes(PAGE_BASE ? `${PAGE_BASE}?u=${encodeURIComponent(u)}` : u, {
+    const { body, type } = await fetchBytes(PAGE_BASE ? `${PAGE_BASE}?u=${encodeURIComponent(u)}` : u, {
       timeoutMs: 12000,
       max: 3 * 1024 * 1024,
       accept: "text/html",
       plain: !!PAGE_BASE,
     });
-    const page = readProductPage(buf.toString("utf8"), kind, currency);
+    const page = readProductPage(textOf(body, [], type), kind, currency);
     if (page.price > 0) keep(key, { page });
     json(res, 200, page);
   } catch {

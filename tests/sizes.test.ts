@@ -1,15 +1,6 @@
 // Package sizes: npx tsx tests/sizes.test.ts
-import {
-  parseSize,
-  readSize,
-  asPack,
-  printedOf,
-  packFrom,
-  formatSize,
-  baseOf,
-  unitPrice,
-  formatUnitPrice,
-} from "../shared/sizes.ts";
+import { parseSize, readSize, packFrom } from "../shared/read-size.ts";
+import { asPack, printedOf, formatSize, baseOf, unitPrice, formatUnitPrice } from "../shared/sizes.ts";
 import { formatMoney } from "../shared/money.ts";
 const perOz = (u: ReturnType<typeof unitPrice>) =>
   formatUnitPrice(u, "us", n => formatMoney(n, "USD", false, "en-US"), true);

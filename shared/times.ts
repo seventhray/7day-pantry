@@ -1,6 +1,7 @@
 // The times in a recipe's directions: "simmer for 20 minutes". A tap on one starts a timer (web/src/timers.ts).
 
-import { inPlainDigits } from "./digits.ts";
+import { inPlainDigits } from "./signs.ts";
+import { capital, UNSPACED, WORD_END } from "./letters.ts";
 import { either, forSpeech, speech } from "./speech.ts";
 
 const WORDS: Record<string, number> = {
@@ -32,7 +33,9 @@ const UNIT_S = { h: 3600, m: 60, s: 1 };
 const MOST_S = 24 * 3600;
 
 const SIGN = `[${Object.keys(SIGNS).join("")}]`,
-  DASH = "[-\u2010\u2011\u2013\u2014]";
+  DASH = "[-~\u2010\u2011\u2013\u2014]",
+  /** Not in the middle of a word or a number, but in a script without spaces beside any letter. */
+  START = `(?:(?<=[${UNSPACED}])|(?<![\\p{L}\\d/.,]))`;
 /** The patterns, in English and in the language in use. */
 const patterns = forSpeech(s => {
   const own = s?.times,
@@ -44,18 +47,21 @@ const patterns = forSpeech(s => {
     NUMBER = `(?:\\d+\\s+\\d/\\d|\\d+\\s?${SIGN}|\\d/\\d|${SIGN}|\\d+(?:[.,]\\d)?|(?:${WORD})(?:\\s+and\\s+a\\s+half)?)`,
     // "8 to 10 minutes", "a 10- to 15-minute rest"
     AMOUNT = `(${NUMBER})(?:${DASH}?\\s*(?:${DASH}|${either("to|or", own?.to)})\\s*${NUMBER})?`,
-    // An end of a word that knows letters with accents
-    END = s ? "(?!\\p{L})" : "\\b",
-    UNIT = `(${own ? `${own.hour}|${own.minute}|${own.second}|` : ""}hours?|hrs?|minutes?|mins?|seconds?|secs?)${END}\\.?`,
-    ONE = `${AMOUNT}(?:\\s+(?:more|additional|extra))?\\s*${DASH}?\\s*${UNIT}`,
-    HALF = `(half\\s+an?\\s+hour|half[-\\s]hour|quarter\\s+of\\s+an\\s+hour${own ? `|${Object.keys(own.words).join("|")}` : ""})${s ? END : ""}`,
+    UNIT = `(${own ? `${own.hour}|${own.minute}|${own.second}|` : ""}hours?|hrs?|minutes?|mins?|seconds?|secs?)${WORD_END}\\.?`,
+    ONE = own?.unitFirst
+      ? `${UNIT}\\s*${AMOUNT}`
+      : `${AMOUNT}(?:\\s+(?:more|additional|extra))?\\s*${DASH}?\\s*${UNIT}`,
+    HALF = `(half\\s+an?\\s+hour|half[-\\s]hour|quarter\\s+of\\s+an\\s+hour${Object.keys(own?.words ?? {})
+      .map(w => `|${w}`)
+      .join("")})${WORD_END}`,
     SHORT = "(\\d+)\\s?h(?:\\s?(\\d{1,2})(?:\\s?m(?:in)?)?)?\\b"; // 1h, 1h30, 1h 30m
   return {
     numbers,
-    TIME: new RegExp(`(?<![\\p{L}\\d/.,])(?:${s ? `${HALF}|${ONE}` : `${ONE}|${HALF}`}|${SHORT})`, "giu"),
+    TIME: new RegExp(`${START}(?:${HALF}|${ONE}|${SHORT})`, "giu"),
+    unitFirst: !!own?.unitFirst,
     // What goes on after it: "1 hour and 15 minutes", "an hour and a half"
     ON: new RegExp(
-      `^(?:,?\\s*(?:(?:${either("and", own?.and)})\\s+|&\\s*)?${ONE}|\\s+and\\s+a\\s+(half|quarter)\\b${own?.half ? `|\\s+(${own.half}|${own.quarter})${END}` : ""})`,
+      `^(?:,?\\s*(?:(?:${either("and", own?.and)})\\s+|&\\s*)?${ONE}|\\s+and\\s+a\\s+(half|quarter)\\b${own?.half ? `|\\s*(${own.half}|${own.quarter || "(?!)"})${WORD_END}` : ""})`,
       "iu",
     ),
     unitOf: (u: string): keyof typeof UNIT_S =>
@@ -102,17 +108,19 @@ export type Time = { /** Where it is in the text. */ at: number; end: number; ms
 export function timesIn(line: string): Time[] {
   const text = inPlainDigits(line),
     found: Time[] = [];
-  const { TIME, ON, unitOf, whole: wholeTime, isHalf } = patterns();
+  const { TIME, ON, unitFirst, unitOf, whole: wholeTime, isHalf } = patterns(),
+    inOrder = (a?: string, b?: string) => (unitFirst ? [b, a] : [a, b]) as [string, string];
   TIME.lastIndex = 0;
   for (let m; (m = TIME.exec(text));) {
-    const [whole, half, amount, unit, h, min] = speech ? m : [m[0], m[3], m[1], m[2], m[4], m[5]];
+    const [whole, half, one, two, h, min] = m,
+      [amount, unit] = inOrder(one, two);
     let s = 0,
       end = m.index + whole.length;
     if (half) s = wholeTime(half);
     else if (h) s = Number(h) * 3600 + Number(min ?? 0) * 60;
-    else if (!isNone(amount!, unitOf(unit!))) {
-      let last = unitOf(unit!);
-      s = valueOf(amount!) * UNIT_S[last];
+    else if (!isNone(amount, unitOf(unit))) {
+      let last = unitOf(unit);
+      s = valueOf(amount) * UNIT_S[last];
       for (let on; (on = ON.exec(text.slice(end)));) {
         const part = on[3] ?? on[4];
         if (part) {
@@ -121,9 +129,10 @@ export function timesIn(line: string): Time[] {
           end += on[0].length;
           break;
         }
-        if (UNIT_S[unitOf(on[2]!)] >= UNIT_S[last]) break;
-        last = unitOf(on[2]!);
-        s += valueOf(on[1]!) * UNIT_S[last];
+        const [n, u] = inOrder(on[1], on[2]);
+        if (UNIT_S[unitOf(u)] >= UNIT_S[last]) break;
+        last = unitOf(u);
+        s += valueOf(n) * UNIT_S[last];
         end += on[0].length;
       }
     }
@@ -136,7 +145,13 @@ export function timesIn(line: string): Time[] {
 }
 
 /** Where a thought ends: a mark, or "and". */
-const BREAK = forSpeech(s => new RegExp(String.raw`[.!?;:,]\s+|\s(?:and|then${s ? `|${s.times.and}` : ""})\s+`, "giu"));
+const BREAK = forSpeech(
+  s =>
+    new RegExp(
+      String.raw`[.!?;:,،؛؟।۔።]\s+|[。！？；：，、]\s*|\s(?:and|then${s?.times.and ? `|${s.times.and}` : ""})\s+`,
+      "giu",
+    ),
+);
 const SMALL =
   /^(?:for|about|around|another|approximately|roughly|an?|the|until|or|up|to|at|least|in|only|just|then|and|after|over|within|every|further|exactly|under|more)$/i;
 
@@ -156,11 +171,11 @@ export function aboutTime(text: string, t: Time): string {
   // German says what is done after the time: "20 Minuten köcheln lassen".
   const verb =
     speech?.head === "last" && !/\p{L}/u.test(text.slice(from, t.at).replace(/\p{L}+/gu, w => (w.length < 6 ? "" : w)))
-      ? (text.slice(t.end).match(/^[^.!?;:,\n]{0,40}(?=[.!?;:,\n]|$)/)?.[0] ?? "")
+      ? (text.slice(t.end).match(/^[^.!?;:,،؛؟।。！？；：，、\n]{0,40}(?=[.!?;:,،؛؟।。！？；：，、\n]|$)/)?.[0] ?? "")
       : "";
   const said = text
     .slice(from, t.end + verb.length)
     .trim()
     .replace(/^(?:(?:and|then)\s+)+/i, "");
-  return said.charAt(0).toUpperCase() + said.slice(1);
+  return capital(said);
 }

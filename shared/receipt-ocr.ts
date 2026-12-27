@@ -8,6 +8,8 @@
  */
 
 import { abbreviates } from "./item-words.ts";
+import { inPlainDigits } from "./signs.ts";
+import { capital, lower, UNSPACED, wordsIn } from "./letters.ts";
 import { chainIn, chainOfSite, nearChain, nearStore } from "./known-stores.ts";
 import { plainStore } from "./stores.ts";
 import { headingOf } from "./receipt-goods.ts";
@@ -246,7 +248,22 @@ const WIDE = ["SUBTOTAL", "TOTAL", "BALANCE", "CHANGE", "CASH", "CREDIT", "DEBIT
     ] as const,
 );
 const together = (row: string) =>
-  WIDE.reduce((s, [w, wide]) => s.replace(wide, as => (/[\s1|]/.test(as) ? w : as)), row);
+  ownLetters(WIDE.reduce((s, [w, wide]) => s.replace(wide, as => (/[\s1|]/.test(as) ? w : as)), row));
+/** Capitals that are drawn alike: a reader of Cyrillic or Greek takes "СУМА" for "CYMA" with nothing else beside it. */
+const ALIKE = [
+  ["ABEKMHOPCTYXI", "АВЕКМНОРСТУХІ"],
+  ["ABEZHIKMNOPTYX", "ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ"],
+].map(([latin, own]) => new Map([...latin!].map((c, i) => [c, [...own!][i]!])));
+/** The words of a receipt's own rows, in their own letters. */
+const ownLetters = (row: string) =>
+  row.replace(/\p{Lu}{3,}/gu, w => {
+    if (!/[A-Z]/.test(w)) return w;
+    for (const as of ALIKE) {
+      const own = w.replace(/[A-Z]/g, c => as.get(c) ?? c);
+      if (!/[A-Z]/.test(own) && [TOTAL, SUBTOTAL, TAX, PAID].some(r => r.test(own))) return own;
+    }
+    return w;
+  });
 /** The rows as printed, with the amounts expected so far above or below their words. */
 function printed(words: Row[], amounts: Row[], h: number, off: number): { rows: string[]; cost: number } {
   const { row, cost } = paired(
@@ -336,14 +353,16 @@ function marksOf(digits: number): Marks {
 const CODE = /\b(\d{4,14})\b/;
 const DATE =
   /\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2}|[0-4]\d)\b|(?<![\d.,])(\d{1,2})\.(\d{1,2})\.(20\d{2}|[2-4]\d)(?![\d,]|\.\d)/;
-const ISO = /\b(20\d{2})([-/.])(\d{1,2})\2(\d{1,2})\b|(20\d{2})年\s?(\d{1,2})月\s?(\d{1,2})日/;
+const ISO = /\b(20\d{2})([-/.])(\d{1,2})\2(\d{1,2})\b|(20\d{2})[年년]\s?(\d{1,2})[月월]\s?(\d{1,2})[日일]/;
 /** "26 Dec 2026", "26DEC26" and "Dec 26, 2026" */
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December".split("|"),
   A_MONTH = `(${MONTHS.map(m => `${m}|${m.slice(0, 3)}`).join("|")}|Sept)`,
   DAY_MONTH = new RegExp(`\\b(\\d{1,2})[ -]?${A_MONTH}\\.?[ ,-]*(20\\d{2}|[2-4]\\d)(?![\\d\\p{L}]|[.,]\\d)`, "iu"),
   MONTH_DAY = new RegExp(`(?<!\\p{L})${A_MONTH}\\.? ?(\\d{1,2}),? ?(20\\d{2})(?![\\d\\p{L}]|[.,]\\d)`, "iu");
 /** The date in a row, as 2026-12-26, or "". 3/4 is March 4 or the third of April; 26/12 can be only one of the two. */
-export function dateIn(row: string, monthFirst = true): string {
+export function dateIn(printed: string, monthFirst = true): string {
+  // Thailand counts the years from 543 before ours: 2569 is 2026.
+  const row = printed.replace(/(?<!\d)25[5-9]\d(?!\d)/g, y => String(Number(y) - 543));
   const say = (y: string | undefined, m: number, d: number) =>
     m >= 1 && m <= 12 && d >= 1 && d <= 31
       ? `${y!.length === 2 ? `20${y}` : y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
@@ -365,16 +384,16 @@ export function dateIn(row: string, monthFirst = true): string {
 /** Some of Aldi's: "Goods: 10.84". */
 const GOODS = /^\W*GOODS\W*\d/i;
 const SUBTOTAL = said(
-  "[SŠ]UB[\\s-]?TOTALE?|SUBTL|SUBT[O0]T\\p{L}?|SOUS[\\s-]?TOTAL|ZWISCHENSUMME|TUSSENTOTAAL|DELSUMMA?|DELTOTAL|MELLANSUMMA|SUMA PARCIAL|MEZISOU[CČ]ET|SUMA CZ[EĘ][SŚ]CIOWA|小計|小计",
+  "[SŠ]UB[\\s-]?TOTALE?|SUBTL|SUBT[O0]T\\p{L}?|SOUS[\\s-]?TOTAL|ZWISCHENSUMME|TUSSENTOTAAL|DELSUMMA?|DELTOTAL|MELLANSUMMA|SUMA PARCIAL|MEZISOU[CČ]ET|SUMA CZ[EĘ][SŚ]CIOWA|MEDZIS[UÚ][CČ]ET|ARA TOPLAM|ПОДЫТОГ|ПРОМІЖНА СУМА|МЕЖДИННА СУМА|ΜΕΡΙΚΟ ΣΥΝΟΛΟ|المجموع الفرعي|المجموع قبل الضريبة|جمع جزء|소계|小計|小计|ยอดรวมย่อย|รวมย่อย|उप-?योग|TẠM TÍNH",
 );
 const TOTAL = said(
-  "TOTAL|BALANCE DUE|BALANCE TO PAY|AMOUNT DUE|TOTALE|TOTAAL|TOTALT|SUMME|GESAMT(?:SUMME|BETRAG)?|ZU ZAHLEN|TE BETALEN|[AÀ] PAYER|A PAGAR|ATT BETALA|SUMA|RAZEM|DO ZAP[LŁ]ATY|CELKEM|YHTEENS[AÄ]|TOPLAM|合計|合计",
+  "TOTAL|BALANCE DUE|BALANCE TO PAY|AMOUNT DUE|TOTALE|TOTAAL|TOTALT|SUMME|GESAMT(?:SUMME|BETRAG)?|ZU ZAHLEN|TE BETALEN|[AÀ] PAYER|A PAGAR|ATT BETALA|SUMA|RAZEM|DO ZAP[LŁ]ATY|CELKEM|YHTEENS[AÄ]|TOPLAM|SPOLU|[OÖ]SSZESEN|FIZETEND[OŐ]|UKUPNO|ZA PLA[CČ]ILO|SKUPAJ|KOP[AĀ]|KOKKU|I ALT|[AÅ] BETALE|SAMTALS|JUMLAH|T[OỔ]NG (?:C[OỘ]NG|TI[EỀ]N)|THANH TO[AÁ]N|ИТОГО?|ВСЕГО|К ОПЛАТЕ|СУМА|УСЬОГО|РАЗОМ|ДО СПЛАТИ|ОБЩА СУМА|УКУПНО|УКУПАН ИЗНОС|ЗА УПЛАТУ|ΣΥΝΟΛΟ|ΠΛΗΡΩΤΕΟ|סה[\"״']?כ(?: לתשלום)?|לתשלום|المجموع|المجموع الكلي|[اإ]جمالي|ال[اإ]جمالي|المبلغ المستحق|جمع|جمع ک[لُ]+|(?:مبلغ )?قابل پرداخت|합계|총액|총합계|결제금액|받을금액|รวม|รวมทั้งสิ้น|รวมเงิน|ยอดรวม|ยอดสุทธิ|สุทธิ|कुल|कुल (?:राशि|योग)|योग|மொத்தம்|మొత్తం|合計|合计|总计|總計|应付|應付",
 );
 const INCLUDING = said(
   "INCL|INKL|INC|INCLUDING|INCLUS|INCLUSO|INCLUIDO|INCLU[IÍ]DOS?|TTC|COMPRIS|ENTHALTEN|HERAV|VARAV|WAARVAN|DI CUI|内税|税込",
 );
 const TAX = said(
-  "TAX(?:ES|ABLE)?|SALES TAX|HST|GST|PST|QST|VAT|TVA|TPS|TVQ|MWST|MW ST|UST|IVA|I\\.V\\.A|BTW|MOMS|MVA|ALV|DPH|PTU|[AÁ]FA|KDV|PDV|DDV|PVM|IGV|ISV|IPI|ICMS|PPN|SST|CGST|SGST|IGST|IMPUESTOS?|IMPOSTOS?|IMPOSTA|NDS|НДС|消費税|外税|内税|税",
+  "TAX(?:ES|ABLE)?|SALES TAX|HST|GST|PST|QST|VAT|TVA|TPS|TVQ|MWST|MW ST|UST|IVA|I\\.V\\.A|BTW|MOMS|MVA|ALV|DPH|PTU|[AÁ]FA|KDV|PDV|DDV|PVM|IGV|ISV|IPI|ICMS|PPN|SST|CGST|SGST|IGST|IMPUESTOS?|THU[EẾ]|ПДВ|ДДС|ΦΠΑ|Φ\\.Π\\.Α|מע[\"״']?מ|ضريبة(?: القيمة المضافة)?|الضريبة|مالیات|부가세|부가가치세|ภาษี(?:มูลค่าเพิ่ม)?|कर|जीएसटी|IMPOSTOS?|IMPOSTA|NDS|НДС|消費税|外税|内税|税",
 );
 const ROUNDING = said(
   "ROUND(?:ING|ED)?|RUNDUNG|ARRONDI|AFRONDING|[OÖ]RESAVRUNDNING|AVRUNDNING|REDONDEO|ARROTONDAMENTO|ZAOKR\\p{L}*",
@@ -411,6 +430,32 @@ const TAX_AND_BALANCE = /^\W*TAX (\d*[.,]\d\d) BAL (\d+[.,]\d\d)\b/i;
 const NET = /^\W*NET SALES\b/i;
 const NOT_PRODUCT =
   /\b(TEND|TENDER|CHANGE|CASH|VISA|MASTERCARD|MC|AMEX|DEBIT|CREDIT|EBT|BALANCE|ITEMS SOLD|SAVINGS|YOU SAVED|TOTAL SAVINGS|REWARDS?|POINTS|APPROVED|AUTH|REF|TERMINAL|(?<!\p{L} )(?:CHIP|BAR)|CHIP (?:READ|CARD|USED)|CARD|R[UÜ]CKGELD|KARTE|CARTE|TARJETA|EFECTIVO|CONTANT)\b/iu;
+/** What was paid and how, and the change, in other languages. No product is called so. */
+const PAID = said(
+  "CONTANTI|RESTO|WISSELGELD|PINNEN|DINHEIRO|TROCO|GOT[OÓ]WKA|RESZTA|HOTOVOS[TŤ]|K[AÄ]TEINEN|KORTTI|KONTANTT?|KASSZA|K[EÉ]SZP[EÉ]NZ|VISSZAJ[AÁ]R[OÓ]|NAK[IİI]T|PARA [UÜ]ST[UÜ]|KRED[IİI] KARTI|TI[EỀ]N (?:M[AẶ]T|TH[UỪ]A)|TUNAI|KEMBALI(?:AN)?|ESP[EÈ]CES|RENDU|GEGEBEN|НАЛИЧНЫ(?:МИ|Е)|БЕЗНАЛИЧНЫ(?:МИ|Е)|СДАЧА|КАРТОЙ|ГОТІВКА|РЕШТА|КАРТКА|В БРОЙ|РЕСТО|ГОТОВИНА|ПОВРАЋАЈ|ΜΕΤΡΗΤΑ|ΡΕΣΤΑ|מזומן|עודף|אשראי|ΚΑΡΤΑ|نقد[اًيی]*|بطاقة|الباقي|المدفوع|نقدی|کارت|현금|신용카드|카드|거스름돈|받은금액|เงินสด|เงินทอน|บัตรเครดิต|नकद|கொடுத்தது|నగదు|現金|现金|お釣り|お預り|找零|找零錢",
+);
+/**
+ * Letters enough for a name: two. And enough for a word beside an amount: three, or two of a script with short words.
+ * In Chinese and Japanese one character is both, but on other receipts it is a speck.
+ */
+const OTHER = "[^\\P{L}\\p{sc=Latin}\\p{sc=Cyrl}\\p{sc=Grek}]",
+  ONE = "(?![円元年月日個个])\\p{sc=Han}",
+  NAME = "\\p{L}\\p{M}*\\p{L}",
+  WORD = `\\p{L}\\p{M}*\\p{L}\\p{M}*\\p{L}|${OTHER}\\p{M}*${OTHER}`,
+  ANY = { name: new RegExp(NAME, "u"), word: new RegExp(WORD, "u") },
+  CHINESE = { name: new RegExp(`${NAME}|${ONE}`, "u"), word: new RegExp(`${WORD}|${ONE}`, "u") };
+const wordsOn = (rows: string[]) => {
+  const all = rows.join("").match(/\p{L}/gu) ?? [],
+    { name, word } =
+      all.filter(c => /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}]/u.test(c)).length * 3 > all.length ? CHINESE : ANY;
+  return { hasName: (s: string) => name.test(s), aWord: (s: string) => word.test(s) };
+};
+/** A currency's word after an amount: "89,99 руб." */
+const COIN =
+  /(?<=\d)\s?(?:руб\.?|р\.|грн\.?|лв\.?|ден\.?|дин\.?|тг\.?|บาท|원|円|元|ريال|ر\.س\.?|د\.إ\.?|ج\.م\.?|درهم|جنيه|ریال|تومان|ש"ח)$/u;
+/** A Persian seven is read as a V. */
+const PERSIAN = /(?<=[\u06f0-\u06f9\u0660-\u0669])V|V(?=[\u06f0-\u06f9\u0660-\u0669])/g;
+const isPaid = (row: string) => NOT_PRODUCT.test(row) || PAID.test(row);
 /** What a cashier took back, what is left on a gift card, and what a list of an order says about it. */
 const UNDONE = /\b(?:(?:ITEM|ENTRY) (?:CANCELLED|VOIDED)|VOIDED (?:ITEM|ENTRY)|NEW BAL)\b|^\W*(?:SKU\b|ORDER ?#)/i;
 // Above the subtotal only these: "Choc chip cookies" and "Birthday card" are products there.
@@ -471,6 +516,7 @@ function parseRows(
   /** "You save 0.49-" is taken off, or is off already; so are savings under a "Regular price". */ takesOff: boolean,
 ): RawReceipt & { proof: Proof } {
   const { end: MONEY_END, all: AMOUNTS, qty: QTY, lost: LOST, deal: DEAL, weight: WEIGHT } = marksOf(digits),
+    { hasName, aWord } = wordsOn(rows),
     num = (s: string) => numOf(s, digits);
   let lines: RawLine[] = [];
   const proof: Proof = { agree: 0, differ: 0, lone: 0, unpriced: 0, rounding: 0, off: 0, heads: 0 };
@@ -490,7 +536,7 @@ function parseRows(
   let seenProduct = false,
     after: RawLine[] | null = null; // lines below the subtotal: taxes and payments, or a second part
   const paysLast = rows.some(r => PAY.test(r)),
-    isTotal = (r: string) => TOTAL.test(r) && !NOT_PRODUCT.test(r.replace(TOTAL, "")) && !PART.test(r),
+    isTotal = (r: string) => TOTAL.test(r) && !isPaid(r.replace(TOTAL, "")) && !PART.test(r),
     hasTotal = rows.some(r => isTotal(r) && MONEY_END.test(r)),
     ordered = rows.some(r => isTotal(r) && !ORDER.test(r) && MONEY_END.test(r)),
     isSubtotal = (r: string) => SUBTOTAL.test(r) || GOODS.test(r) || (ordered && ORDER.test(r)),
@@ -689,7 +735,7 @@ function parseRows(
       continue;
     }
     const deal = DEAL.exec(row);
-    if (deal && !/\p{L}{3}/u.test(row.replace(DEAL, ""))) {
+    if (deal && !aWord(row.replace(DEAL, ""))) {
       const rest = row.slice(deal[0].length).match(MONEY_END),
         paid = rest ? num(rest[2]) : 0,
         each = num(deal[3]!) / Number(deal[2]),
@@ -716,7 +762,7 @@ function parseRows(
       }
     }
     const qty = row.match(QTY);
-    if (qty && !/\p{L}{3}/u.test(row.replace(QTY, ""))) {
+    if (qty && !aWord(row.replace(QTY, ""))) {
       // A quantity line belongs to a product near it; tidy() moves it to the one whose price it explains.
       const rest = row.slice(qty[0].length).match(MONEY_END);
       if (rest && above && !after) add(above, num(rest[2]));
@@ -756,17 +802,17 @@ function parseRows(
     if (
       UNDONE.test(row) ||
       NOT_PRODUCT_ABOVE.test(row) ||
-      (!((hasSubtotal || hasTotal) && !after && !summed) && NOT_PRODUCT.test(row))
+      (!((hasSubtotal || hasTotal) && !after && !summed) && isPaid(row))
     ) {
       pendingText = "";
       continue;
     }
-    if (money && last && !last.price && (!/\p{L}{2}/u.test(before) || LETTERS.test(before))) {
+    if (money && last && !last.price && (!hasName(before) || LETTERS.test(before))) {
       last.price = amount;
       continue;
     }
     // "2 x" lost in the glare: 1.25 alone under 2.50 is the price of one of two.
-    if (money && last && !after && last.qty === 1 && !last.each && !/\p{L}{2}/u.test(before) && amount > 0) {
+    if (money && last && !after && last.qty === 1 && !last.each && !hasName(before) && amount > 0) {
       const n = Math.round(last.price / amount);
       if (n >= 2 && n <= 24 && cents(amount) * n === cents(last.price)) {
         last.qty = n;
@@ -777,8 +823,8 @@ function parseRows(
     }
     if (money) {
       let text = before;
-      if (!/\p{L}{2}/u.test(text) && pendingText) text = `${pendingText} ${text}`.trim();
-      if (!/\p{L}{2}/u.test(text)) {
+      if (!hasName(text) && pendingText) text = `${pendingText} ${text}`.trim();
+      if (!hasName(text)) {
         if (!after) proof.lone++;
         pendingText = "";
         continue;
@@ -794,7 +840,7 @@ function parseRows(
     }
     // A row with words, a product number and no price: a product whose price is on the next row (weighed food).
     if (
-      /\p{L}{2}/u.test(row) &&
+      hasName(row) &&
       (row.match(CODE)?.[1] ?? "").length >= 6 &&
       (seenProduct || (!/https?:|www\.|\bST(?:ORE)?\b|#/i.test(row) && !AT_TOP.test(row) && !DATE.test(row))) &&
       !after
@@ -805,7 +851,7 @@ function parseRows(
       continue;
     }
     // A row with words and no price: a name whose price is on the next row, or a header.
-    wordsBefore = /\p{L}{2}/u.test(row) ? row : "";
+    wordsBefore = hasName(row) ? row : "";
     pendingText = seenProduct ? wordsBefore : "";
   }
   unmarked(lines);
@@ -952,7 +998,8 @@ const NO_STORE =
  * first row that may be a name.
  */
 function storeOf(rows: string[], stores: string[]): string {
-  const first = rows.slice(0, 10),
+  const { aWord } = wordsOn(rows),
+    first = rows.slice(0, 10),
     top = [...first, ...rows.filter(r => /www\.|https?:|\.(?:com|[a-z]{2})\b/i.test(r))].map(plainStore),
     here = stores
       .filter(s => plainStore(s).length >= 3)
@@ -966,7 +1013,7 @@ function storeOf(rows: string[], stores: string[]): string {
     nearStore(first, stores, 5) ||
     nearChain(names) ||
     chainOfSite(rows) ||
-    (names.find(r => /\p{L}{3}/u.test(r) && !NO_STORE.test(r)) ?? "")
+    (names.find(r => aWord(r) && !NO_STORE.test(r)) ?? "")
   );
 }
 
@@ -990,6 +1037,23 @@ export function parseOcr(
 }
 const FAINT = 0.75,
   plainOf = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "");
+const RIGHT = /[\p{sc=Arab}\p{sc=Hebr}]/u;
+/** A receipt that runs from the right has its prices on the left. Mirrored, its words come first as on any other. */
+function fromTheLeft(ocr: Ocr): Ocr {
+  const middle = (ls: OcrLine[]) => median(ls.map(l => (l.box[0] + l.box[2]) / 2)),
+    words = ocr.lines.filter(l => RIGHT.test(l.text)),
+    { aWord } = wordsOn(ocr.lines.map(l => l.text)),
+    amounts = ocr.lines.filter(l => /\p{Nd}/u.test(l.text) && !aWord(l.text));
+  if (words.length * 3 < ocr.lines.length || !amounts.length || middle(words) < middle(amounts)) return ocr;
+  return {
+    ...ocr,
+    lines: ocr.lines.map(l => ({
+      ...l,
+      box: [ocr.width - l.box[2], l.box[1], ocr.width - l.box[0], l.box[3]],
+      ...(l.tilt === undefined ? {} : { tilt: -l.tilt }),
+    })),
+  };
+}
 /** The best way to read these lines as a receipt, and how well it agrees with its own sums. */
 function readAs(
   ocr: Ocr,
@@ -998,9 +1062,11 @@ function readAs(
   usual: Taxed,
   monthFirst: boolean,
 ): { read: RawReceipt; score: number } {
-  const MONEY_END = marksOf(digits).end;
-  const boxes: Box[] = ocr.lines
-    .map(l => ({ ...l, text: digits === 2 ? whole(l.text.trim()) : l.text.trim() }))
+  const MONEY_END = marksOf(digits).end,
+    { aWord } = wordsOn(ocr.lines.map(l => l.text));
+  const boxes: Box[] = fromTheLeft(ocr)
+    .lines.map(l => ({ ...l, text: inPlainDigits(l.text.trim().replace(PERSIAN, "\u06f7")).replace(COIN, "") }))
+    .map(l => ({ ...l, text: digits === 2 ? whole(l.text) : l.text }))
     // A speck over a tax letter is no accent ("Fč" is FC), and a faint stroke by itself is dirt.
     .map(l => (/^[A-Z][À-ž]$/.test(l.text) ? { ...l, text: plainOf(l.text).toUpperCase() } : l))
     .filter(l => l.text && !(l.conf < FAINT && /^[iIl]$/.test(l.text)))
@@ -1010,7 +1076,7 @@ function readAs(
       cy: (l.box[1] + l.box[3]) / 2,
       y: 0,
       h: Math.max(1, l.high ?? l.box[3] - l.box[1]),
-      money: MONEY_END.test(l.text) && !/\p{L}{3}/u.test(l.text) && (l.box[0] + l.box[2]) / 2 > ocr.width * 0.5,
+      money: MONEY_END.test(l.text) && !aWord(l.text) && (l.box[0] + l.box[2]) / 2 > ocr.width * 0.5,
     }));
   if (!boxes.length)
     return {
@@ -1100,8 +1166,9 @@ export function textKey(text: string): string {
 
 /** Two letters that stand for whole words, on a receipt and in an item's name. */
 const SHORT: Record<string, string> = { GF: "GLUTEN FREE", DF: "DAIRY FREE", PB: "PEANUT BUTTER", BF: "BEEF" };
+const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
 const words = (s: string) =>
-  s
+  (RUNS_ON.test(s) ? wordsIn(s).join(" ") : s)
     .toUpperCase()
     .replace(/[^\p{L}\p{M}\p{N} ]/gu, " ")
     .split(/\s+/)
@@ -1112,7 +1179,8 @@ const words = (s: string) =>
  * "GV WHL MLK GAL" names "Whole milk" (and "Milk"); the item with the most words wins. "" when none does.
  */
 export function matchKnown(text: string, known: string[]): string {
-  const toks = words(text);
+  const toks = words(text),
+    all = toks.join("");
   let best = "",
     bestScore = 0;
   for (const name of known) {
@@ -1128,7 +1196,8 @@ export function matchKnown(text: string, known: string[]): string {
       }
       used.add(i);
     }
-    if (!ok) continue;
+    // "นมสด" in "นมสดพาสเจอร์ไรส์", which may be split in another place.
+    if (!ok && !(RUNS_ON.test(name) && ws.join("").length >= 2 && all.includes(ws.join("")))) continue;
     const score = ws.length * 10 + ws.join("").length / 100;
     if (score > bestScore) {
       best = name;
@@ -1142,7 +1211,7 @@ export function matchKnown(text: string, known: string[]): string {
 // Not the pairs that make it another product: sugar free, low or reduced fat, low sodium, whole wheat, dark, turkey. Some
 // have two meanings (FF is fat free, or French fries), so they are kept as they are and a person says.
 const NOISE =
-  /^(?!(?:SF|FF|LF|NF|RF|LS|NS|CF|WW|WG|DT|DK|VG|TK|CK)$)(?:\d+\p{L}{0,3}|\p{L}{1,2}|GAL|PCS?|PKG?|EACH|LBS?|OZ|DOZ|LRG|SML|MED|REG|ORG(?:ANIC)?)$/u;
+  /^(?!(?:SF|FF|LF|NF|RF|LS|NS|CF|WW|WG|DT|DK|VG|TK|CK)$)(?:\d+\p{L}{0,3}|[\p{sc=Latin}\p{sc=Cyrl}\p{sc=Grek}]{1,2}|GAL|PCS?|PKG?|EACH|LBS?|OZ|DOZ|LRG|SML|MED|REG|ORG(?:ANIC)?)$/u;
 /**
  * How much a line and an item's name say the same: words in common, spelled out, abbreviated or from the same stem
  * ("SHREDS", "Shredded"), less those of the line the name does not have.
@@ -1207,11 +1276,13 @@ export function oneEach<T extends { text: string; match: string }>(
  */
 export function plainName(text: string): string {
   // "OatRingsBigPack": words run together to fit the line
-  const t = text
-    .replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2")
-    .replace(/(\p{Ll}{3,})and(?=\s?\p{Lu})/gu, "$1 and")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-  return t ? t[0].toUpperCase() + t.slice(1) : "";
+  return capital(
+    lower(
+      text
+        .replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2")
+        .replace(/(\p{Ll}{3,})and(?=\s?\p{Lu})/gu, "$1 and")
+        .replace(/\s+/g, " ")
+        .trim(),
+    ),
+  );
 }

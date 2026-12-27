@@ -3,9 +3,12 @@
  * a recipe has besides: its ingredients and the page it is from. Nothing is decided here for good: the import page
  * shows what was found and the person says what to do with it.
  */
-import { unmarked } from "./letters.ts";
+import { headsOf, singular } from "./foods.ts";
+import { folded, wordsIn } from "./letters.ts";
 import { likeness } from "./receipt-ocr.ts";
+import { narrow } from "./digits.ts";
 import { ingredientItem } from "./ingredients.ts";
+import { headOf } from "./speech.ts";
 import { saying } from "./same-words.ts";
 
 export type Dish = { name: string; source: string; ingredients: string };
@@ -13,12 +16,11 @@ export type Dish = { name: string; source: string; ingredients: string };
 const PRAISE =
   /\b(?:the|a|an|my|our|best|easy|easiest|simple|quick|perfect|perfectly|favou?rite|homemade|classic|copycat|authentic|traditional|ultimate|famous|amazing|delicious|super|really|ever|recipe|recipes|style|version|how to make|from scratch)\b/gi;
 export const dishName = (n: string) =>
-  unmarked(n.normalize("NFKC"))
+  folded(narrow(n))
     .replace(/\([^)]*\)/g, " ")
     .replace(PRAISE, " ")
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
-    .trim()
-    .toLowerCase();
+    .trim();
 /** A page's address without what tracks a visitor, or "" when it has none or it is only a site's front page. */
 const pageOf = (s: string) => {
   const m = s.trim().match(/^https?:\/\/(?:www\.|m\.)?([^?#]+)/i);
@@ -41,14 +43,6 @@ const SMALL = new Set([
   "good",
   "quality",
 ]);
-const one = (w: string) =>
-  w.length > 3 && /ies$/.test(w)
-    ? `${w.slice(0, -3)}y`
-    : w.length > 3 && /(?:oes|ches|shes|sses|xes)$/.test(w)
-      ? w.slice(0, -2)
-      : w.length > 2 && /[^s]s$/.test(w)
-        ? w.slice(0, -1)
-        : w;
 
 type Item = { head: string; words: Set<string> };
 type Read = { name: string; words: number; page: string; items: Item[]; lines: Set<string>; keys: Set<string> };
@@ -61,13 +55,12 @@ function read(d: Dish): Read {
     if (!it) continue;
     lines.add(saying(l));
     if (it.pantry) continue; // salt and water are in everything
-    const ws = unmarked(it.name.toLowerCase().normalize("NFKC"))
-      .split(/[^\p{L}\p{M}\p{N}]+/u)
-      .filter(w => w && !SMALL.has(w))
-      .map(one);
-    if (ws.length) items.set(ws.join(" "), { head: ws.at(-1)!, words: new Set(ws) });
+    const ws = wordsIn(folded(it.name))
+      .filter(w => !SMALL.has(w))
+      .map(singular);
+    if (ws.length) items.set(ws.join(" "), { head: headsOf(ws, headOf(it.name))[0]!, words: new Set(ws) });
   }
-  const nameWords = name.split(" "),
+  const nameWords = wordsIn(name),
     page = pageOf(d.source);
   return {
     name,

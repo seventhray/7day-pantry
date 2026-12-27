@@ -39,6 +39,7 @@ change.
   stands between them.
 - An English word with two meanings says which in front: "section/Household".
 - Dates, prices and measures inside a text come from the app, never from the translation.
+- A number that stands by itself goes through `figures` (`web/src/locale.ts`), which writes it in the digits of the language.
 - A price or an amount beside other words goes through `apart`, and what somebody typed stands in `Typed` or `Written`. Without that, "$3.49/lb"
   falls apart in Arabic.
 - Room for a text is made by the layout. A text may be 40 percent longer than its English.
@@ -56,9 +57,26 @@ each text, six plural forms and the page mirrored. To look at it yourself, open 
 4. For amounts, foods and times typed in the language, add its words in a file such as `web/src/languages/es.ts`. This part can come later. Until
    then the app reads English ones.
 5. Add it to the list in `tests/languages.test.ts`.
+6. For the Android app's widgets, translate `android/app/src/main/res/values/strings.xml` into a folder such as `values-pt-rBR`. `language` in it
+   is the language's own code. The widgets come with the next version of the Android app.
 
 A language written from right to left needs nothing more: the page is mirrored by itself. Where the English says left or right, the translation
 says the opposite.
+
+Digits, calendar, plural forms, line height, fonts and sorting follow from the language's code. The words of step 4 are described in
+`shared/speech.ts`. These say how a language differs from English:
+
+| Field                             | For a language where                                          | Example                          |
+| --------------------------------- | ------------------------------------------------------------- | -------------------------------- |
+| `forms`                           | a number has other than two forms                             | 1 бутылка, 2 бутылки, 5 бутылок  |
+| `head`                            | the word that says what a thing is comes first                | zumo de naranja                  |
+| `joined`                          | words are joined into one                                     | Apfelsaft                        |
+| `before`, `after`                 | short words or endings are attached to a word                 | الحليب                           |
+| `recipe.unitFirst`, `times.unitFirst` | the unit comes before the number                          | 大さじ2, vikombe 2               |
+| `recipe.amountLast`               | an amount without a unit comes after the name                 | 玉ねぎ 2                         |
+| `page`, `columns`                 | (every language) the headings of a pasted recipe or a table   | Zutaten, Menge                   |
+
+The order of number and unit on the screen is a text of its own, `amount/{n} {unit}`. Japanese has "{n}{unit}" there.
 
 ## Privacy, deletion and rules
 

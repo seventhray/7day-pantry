@@ -1,5 +1,8 @@
 // Reading what people import, and pictures the server reads. Nothing is saved by reading.
 import { signedIn } from "./base.ts";
+import { spokenHere } from "../../../shared/letters.ts";
+import { speech } from "../../../shared/speech.ts";
+import type { ToRead } from "../import.worker.ts";
 import { t } from "../words.ts";
 import { heard } from "../heard.ts";
 
@@ -91,7 +94,7 @@ export type Imported = {
 
 /** Pasted text or a file, read here (import.worker.ts). A minute at most: a broken file must not go on for ever. */
 function readHere(
-  what: { text: string } | { file: ArrayBuffer; name: string },
+  what: ToRead,
   signal?: AbortSignal,
 ): Promise<{ result?: Imported; error?: string; cancelled?: boolean }> {
   const reader = new Worker(new URL("../import.worker.ts", import.meta.url), { type: "module" });
@@ -103,7 +106,7 @@ function readHere(
     };
     reader.onerror = () => done({ error: t("Couldn't read that file.") });
     signal?.addEventListener("abort", () => done({ cancelled: true }));
-    reader.postMessage(what, "file" in what ? [what.file] : []);
+    reader.postMessage({ ...what, speech, language: spokenHere() }, "file" in what ? [what.file] : []);
   }).finally(() => reader.terminate());
 }
 

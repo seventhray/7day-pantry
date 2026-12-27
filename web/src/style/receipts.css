@@ -74,7 +74,7 @@
 .receipt-pick span {
   min-width: 0;
   overflow-wrap: anywhere;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--tall));
 }
 .receipt-pick .ico {
   flex: none;
@@ -200,8 +200,8 @@
 .receipt-head span {
   font-size: max(0.72rem, 11px);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--capitals);
+  letter-spacing: calc(0.04em * var(--spaced));
   white-space: nowrap;
   color: var(--muted);
 }
@@ -215,7 +215,7 @@
 }
 .receipt-total {
   display: grid;
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--tall));
   flex: 1;
   min-width: 0;
 }

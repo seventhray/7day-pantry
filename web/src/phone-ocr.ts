@@ -2,14 +2,24 @@
 // household. The photo leaves the phone only when this can't read it, and only after a yes.
 import { holds, readRows } from "../../shared/receipt-names.ts";
 import { largerSide, type Ask, type Read, type Told, type Why } from "../../shared/ocr-steps.ts";
-import { MODEL, readerFiles } from "../../shared/reader-files.ts";
+import { MODEL, readerFiles, scriptFiles, scriptFor } from "../../shared/reader-files.ts";
 import { bring } from "./bring.ts";
 import { report } from "./crash.ts";
+import { language } from "./words.ts";
 
 const at = (f: string) => `/ocr-models/${f}`,
   MODELS = { find: at(MODEL.find), read: at(MODEL.read), chars: at(MODEL.chars) },
   FILES = readerFiles(__ORT_VERSION__).map(at),
   STORE = "ocr-models";
+/** A reader for another script, where the app or the device is in a language that has one: about 8 MB more. */
+const SCRIPT = scriptFor([language, ...navigator.languages]),
+  ALSO = SCRIPT && {
+    script: SCRIPT,
+    read: at(scriptFiles(SCRIPT).read),
+    chars: at(scriptFiles(SCRIPT).chars),
+  };
+/** What there is to download on this device. */
+export const READER_MB = SCRIPT ? (SCRIPT === "Kore" ? 59 : 53) : 45;
 /** Longest side the first model gets; how long reading may take; how long its memory is kept for another receipt. */
 const SIDE = 1600,
   READ_MS = 15_000,
@@ -42,17 +52,20 @@ export const rest = (wrong: boolean, now = Date.now()) => {
   }
 };
 
-/** The reader's files on their way to the device, once: about 45 MB. */
-const reader = bring(FILES, {
-  store: () => caches.open(STORE),
-  get: f => fetch(f),
-  online: () => navigator.onLine !== false,
-  now: Date.now,
-  failed(why, gaveUp) {
-    console.warn(`receipt: the reader is not here yet. ${why}`);
-    if (gaveUp) report("error", new Error(`receipt reader not downloaded. ${why}`));
-  },
-});
+const brought = (files: string[]) =>
+  bring(files, {
+    store: () => caches.open(STORE),
+    get: f => fetch(f),
+    online: () => navigator.onLine !== false,
+    now: Date.now,
+    failed(why, gaveUp) {
+      console.warn(`receipt: the reader is not here yet. ${why}`);
+      if (gaveUp) report("error", new Error(`receipt reader not downloaded. ${why}`));
+    },
+  });
+/** The reader's files on their way to the device, once. */
+const reader = brought(FILES),
+  alsoReader = ALSO && brought([ALSO.read, ALSO.chars]);
 
 /** Files of a reader before this one. */
 let tidied = false;
@@ -62,7 +75,8 @@ async function tidy() {
   const store = await caches.open(STORE);
   for (const r of await store.keys()) {
     const { pathname } = new URL(r.url);
-    if (pathname.startsWith("/ocr-models/") && !FILES.includes(pathname)) await store.delete(r);
+    if (pathname.startsWith("/ocr-models/") && ![...FILES, ALSO?.read, ALSO?.chars].includes(pathname))
+      await store.delete(r);
   }
 }
 
@@ -84,8 +98,11 @@ export function readOnPhone(
     .then(async (): Promise<Read | Why> => {
       if (!now && resting()) return "paused";
       if (!globalThis.caches || !globalThis.Worker || !globalThis.OffscreenCanvas) return "failed";
-      const brought = await reader();
-      if (brought !== "here") return brought;
+      const own = await reader();
+      if (own !== "here") return own;
+      // A server without the other one, or a device without room for it, still reads what it can.
+      const also = (await alsoReader?.()) ?? "absent";
+      if (also === "fetching") return also;
       void tidy().catch(() => {});
       if (signal.aborted) return "failed";
       clearTimeout(idle);
@@ -114,7 +131,12 @@ export function readOnPhone(
               timer = setTimeout(() => done("late"), READ_MS);
             }
           };
-          w.postMessage({ photo, models: MODELS, side, ...(turn === undefined ? {} : { turn }) } satisfies Ask);
+          w.postMessage({
+            photo,
+            models: { ...MODELS, ...(ALSO && also === "here" ? { also: ALSO } : {}) },
+            side,
+            ...(turn === undefined ? {} : { turn }),
+          } satisfies Ask);
         });
         clearTimeout(timer!);
         signal.removeEventListener("abort", abort);

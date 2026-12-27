@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import * as S from "../store.ts";
 import { t, together } from "../words.ts";
 import { rich } from "./rich.tsx";
-import { Careful } from "./fields.tsx";
+import { Careful, CodeField } from "./fields.tsx";
 
 /**
  * A new recovery code: shown, copied, and known to be saved once its last four characters are typed. Only then does it
@@ -68,14 +68,7 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
       <p className="muted small-note">{t("Save it somewhere it can't be lost or stolen.")}</p>
       <label>
         {t("Enter the last four characters")}
-        <input
-          value={last}
-          onChange={e => setLast(e.target.value.toUpperCase())}
-          autoCapitalize="characters"
-          autoComplete="off"
-          maxLength={5}
-          placeholder={t("Once you've saved it")}
-        />
+        <CodeField value={last} onChange={setLast} maxLength={5} placeholder={t("Once you've saved it")} />
       </label>
       {error && (
         <p className="error" role="alert">

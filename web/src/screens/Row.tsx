@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 import { Typed, Careful } from "./fields.tsx";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { weighed } from "../../../shared/totals.ts";
-import { about, perUnit, money, sizeText } from "../format.ts";
+import { about, byTheLb, perUnit, money, sizeText } from "../format.ts";
 import type { List, Section } from "../overlay.ts";
 import { amount } from "../parse.ts";
 import * as S from "../store.ts";
@@ -274,8 +274,10 @@ export function Row({
   const priceAtStore = o && pick!.store ? ` ${t("at {store}", { store: pick!.store })}` : "";
   const priceNote = o
     ? was
-      ? t("{price} last time", { price: `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}` })
-      : apart(`${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}`)
+      ? t("{price} last time", { price: byPound ? byTheLb(money(o.price, o.storeUid)) : money(o.price, o.storeUid) })
+      : byPound
+        ? byTheLb(money(o.price, o.storeUid))
+        : money(o.price, o.storeUid)
     : item.price >= 0
       ? money(item.price, item.boughtAt)
       : lastPrice >= 0

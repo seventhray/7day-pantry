@@ -2,7 +2,8 @@
 import { rowsOf, type Rows } from "../sealed.ts";
 import type { DbConnection } from "../module_bindings/index.ts";
 import type { ForRecipe, Recipe, Snapshot } from "../overlay.ts";
-import { packFrom, type Pack } from "../../../shared/sizes.ts";
+import { packFrom } from "../../../shared/read-size.ts";
+import { type Pack } from "../../../shared/sizes.ts";
 import type { Keeper } from "../../../shared/keeper.ts";
 import { daysFor } from "../../../shared/unopened.ts";
 import { HOME_REGION, app, bump, n, parseOrder } from "./base.ts";

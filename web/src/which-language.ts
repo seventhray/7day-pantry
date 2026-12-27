@@ -22,6 +22,17 @@ export function bestLanguage<L extends string>(wanted: readonly string[], have: 
   }
   return undefined;
 }
+/** The script a language is written in: "Latn", "Arab", "Deva". */
+export const scriptOf = (l: string) => read(l)?.written.split("-")[1] ?? "Latn";
+/** Whose way of drawing Chinese characters a device reads: the first of its languages that has them. */
+export function hanOf(languages: readonly string[]): string {
+  for (const l of languages) {
+    const script = scriptOf(l);
+    if (/^(?:Jpan|Kore|Hans|Hant)$/.test(script))
+      return { Jpan: "ja", Kore: "ko", Hans: "hans", Hant: "hant" }[script]!;
+  }
+  return "hans";
+}
 const RIGHT_TO_LEFT = /-(?:Arab|Hebr|Thaa|Syrc|Nkoo|Adlm|Rohg)$/;
 /** Is it written from right to left? The whole page is mirrored then. */
 export const fromTheRight = (l: string) => RIGHT_TO_LEFT.test(read(l)?.written ?? "");

@@ -2,9 +2,11 @@
 // them in its own words, found by the English one. A text without one stays English. tests/words.test.ts checks that no
 // file lacks any.
 import { DEMO } from "./demo-apart.ts";
+import { capital } from "../../shared/letters.ts";
 import { speak } from "../../shared/speech.ts";
+import { figuresIn, numeralsOf } from "./writing.ts";
 import { LANGUAGES, ownOf, type Language } from "./languages.ts";
-import { bestLanguage, fromTheRight, MADE_UP } from "./which-language.ts";
+import { bestLanguage, fromTheRight, hanOf, MADE_UP, scriptOf } from "./which-language.ts";
 
 /** Which form of a text a number takes, in a language's own way of counting. */
 export type Forms = (n: number) => number;
@@ -38,6 +40,8 @@ let words: Words = {},
 
 /** Before the first screen is drawn. Without the language's file (no connection, never fetched) the app is English. */
 export async function wordsReady(l: Language = pickedLanguage() || deviceLanguage()) {
+  // English may be there for want of the device's own language: names are then typed in that one.
+  speak(null, pickedLanguage() === "en" ? "en" : navigator.language);
   if (l !== "en")
     try {
       const own = ownOf(l)!,
@@ -47,7 +51,7 @@ export async function wordsReady(l: Language = pickedLanguage() || deviceLanguag
         ]);
       words = texts.default;
       form = texts.form;
-      speak(reads?.speech ?? null);
+      speak(reads?.speech ?? null, l, form);
       language = l;
       if (fromTheRight(l)) {
         along = -1;
@@ -57,6 +61,9 @@ export async function wordsReady(l: Language = pickedLanguage() || deviceLanguag
       console.warn(`no words for ${l}`, e);
     }
   document.documentElement.lang = language;
+  document.documentElement.dataset.script = scriptOf(language);
+  document.documentElement.dataset.han = hanOf([language, ...(navigator.languages ?? [navigator.language])]);
+  document.documentElement.style.setProperty("--numerals", numeralsOf(language));
 }
 /** The demo in the language picked here: it can't look for itself (demo-apart.ts). */
 export const demoLink = () => (pickedLanguage() ? `/demo?lang=${pickedLanguage()}` : "/demo");
@@ -73,8 +80,10 @@ export function pickLanguage(l: Language | "") {
 }
 
 export type Put = Record<string, string | number>;
-const fill = (s: string, put?: Put, own: (s: string | number) => string = String) =>
-  put ? s.replace(/\{(\w+)\}/g, (all, k) => (put[k] === undefined ? all : own(put[k]!))) : s;
+/** What is put into a text: a number in its digits, and in a mirrored line all of it in its own order. */
+export const put = (x: string | number) => apart(typeof x === "number" ? figuresIn(language, x) : x);
+const fill = (s: string, of?: Put, as: (s: string | number) => string = String) =>
+  of ? s.replace(/\{(\w+)\}/g, (all, k) => (of[k] === undefined ? all : as(of[k]!))) : s;
 /** A name, a price or an amount keeps its own order in a line that runs from the right: "$3.49/lb" (Unicode's FSI, PDI). */
 export const apart = (s: string | number) => (along > 0 || s === "" ? String(s) : `\u2068${s}\u2069`);
 /** A text whose English has two meanings says which before a slash: "section/Household". */
@@ -93,13 +102,13 @@ function said(words: string, english: string) {
   return words;
 }
 
-/** A text of the app in the language in use. {name} in it is put in from `put`. */
-export const t = (english: string, put?: Put) => said(fill(found(english), put, apart), fill(plainly(english), put));
+/** A text of the app in the language in use. {name} in it is put in from `of`. */
+export const t = (english: string, of?: Put) => said(fill(found(english), of, put), fill(plainly(english), of));
 /** A text about a number: "1 item" or "5 items". {n} is the number. */
-export function many(n: number, one: string, more: string, put?: Put) {
-  const all = { n, ...put },
+export function many(n: number, one: string, more: string, of?: Put) {
+  const all = { n, ...of },
     english = fill(n === 1 ? one : more, all);
-  return Object.hasOwn(words, more) ? said(fill(found(more, n), all, apart), english) : english;
+  return Object.hasOwn(words, more) ? said(fill(found(more, n), all, put), english) : english;
 }
 /** Marks a text that is kept in English and goes through t() where it is shown. */
 export const w = <T extends string>(english: T): T => english;
@@ -124,6 +133,6 @@ export const original = (said: string) => originals.get(said) ?? "";
 /** A label in the middle of a sentence. German nouns keep their capital. */
 export const inSentence = (s: string) => (/^de\b/.test(language) ? s : s.toLocaleLowerCase(language));
 /** A text at the start of a line: "about $5" as "About $5", "mercredi" as "Mercredi". */
-export const titled = (s: string) => s.replace(/^\p{L}/u, c => c.toLocaleUpperCase(language));
+export const titled = (s: string) => capital(s, language);
 /** For texts with parts of the page in them (screens/rich.tsx). */
 export const parts = (english: string) => found(english).split(/\{(\w+)\}/);

@@ -1,6 +1,7 @@
 // The outbox's changes applied on top of the server's rows, the way the server will apply them (server/src),
 // so a change shows at once. Pure, for the unit test.
 import { kindOfSite, siteOf } from "../../shared/stores.ts";
+import { alike, atOdds } from "../../shared/letters.ts";
 import { keyOf } from "./parse.ts";
 import { isWeight, unitPrice, type Pack } from "../../shared/sizes.ts";
 import { addLine, addQty, lastMeasured, lineTotal, priceFits, sizeOf } from "../../shared/totals.ts";
@@ -235,6 +236,20 @@ export function called(
         said: name.replace(/\s+/g, " ").trim(),
       }
     : { name, key, said: "" };
+}
+/**
+ * A name as the household spells it, where it has it already: "İncir" for "incir", which the rules would take for
+ * another item. They can't see it themselves, as they go by the same plain comparison on every device.
+ */
+export function asSpelled(
+  d: { known: { name: string }[]; items: { name: string }[]; also?: Also[] },
+  name: string,
+): string {
+  const key = keyOf(name),
+    names = namesOf(d);
+  if (names.some(n => keyOf(n) === key)) return name;
+  const like = keyOf(alike(name));
+  return names.find(n => keyOf(alike(n)) === like && !atOdds(n, name)) ?? name;
 }
 /** Every name the household has for something to buy. */
 export const namesOf = (d: { known: { name: string }[]; items: { name: string }[]; also?: Also[] }): string[] => [

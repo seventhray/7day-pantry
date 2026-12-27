@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MODEL } from "../shared/reader-files.ts";
+import { MODEL, SCRIPTS, scriptFiles, type Script } from "../shared/reader-files.ts";
 
 const PORT = 4282,
   APP = `http://localhost:${PORT}`,
@@ -66,7 +66,7 @@ check(
 check("…and hides what needs a language model", !!lacks?.includes("pictures"), lacks);
 {
   const sizes = await Promise.all(
-    Object.values(MODEL).map(f =>
+    [...Object.values(MODEL), ...Object.keys(SCRIPTS).map(s => scriptFiles(s as Script).read)].map(f =>
       fetch(`${APP}/ocr-models/${f}`).then(async r => (r.ok ? (await r.arrayBuffer()).byteLength : 0)),
     ),
   );
@@ -97,6 +97,22 @@ check(
   lines.filter(l => Math.abs(l.tilt ?? 1) < 0.5 && (l.high ?? 0) > 5).length > lines.length / 2,
   read,
 );
+for (const [script, photo, wants] of [
+  ["cyrillic", "receipt-ru.jpg", ["МОЛОКО", "495,79"]],
+  ["arabic", "receipt-ar.jpg", ["خبز أبيض", "70.70"]],
+] as const) {
+  const own = inside(
+    "pantry",
+    "node -e",
+    asking(`http://receipts:8897/ocr?script=${script}`, ', { method: "POST", body: Buffer.concat(parts) }'),
+    fs.readFileSync(path.join(root, "tests/fixtures", photo)),
+  );
+  check(
+    `…and one in ${script} letters`,
+    wants.every(w => own.includes(w)),
+    own,
+  );
+}
 let found = "";
 for (let i = 0; i < 40 && !found.startsWith("200"); i++) {
   found = inside("pantry", "node -e", asking("http://search:8080/search?format=json&q=milk"));

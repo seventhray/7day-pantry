@@ -1,11 +1,11 @@
 // What was bought before, and one item's own history.
 import { useState, useMemo, useEffect } from "react";
 import { Typed } from "./fields.tsx";
-import { weekday, month, monthYear, IN_ORDER } from "../locale.ts";
+import { weekday, month, monthYear, inOrder } from "../locale.ts";
 import { boughtLine } from "../bought.ts";
-import { daysAgo, day, loose } from "../format.ts";
+import { daysAgo, day } from "../format.ts";
 import { called } from "../overlay.ts";
-import { keyOf } from "../parse.ts";
+import { keyOf, loose } from "../parse.ts";
 import * as S from "../store.ts";
 import { ItemPlaces } from "./EditItem.tsx";
 import { Sheet } from "./Sheet.tsx";
@@ -63,7 +63,7 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
       .filter(k => !onList.has(k.key))
       .sort((a, b) =>
         order === "name"
-          ? IN_ORDER.compare(a.name, b.name)
+          ? inOrder(a.name, b.name)
           : order === "often"
             ? b.count - a.count || b.lastAt - a.lastAt
             : b.at - a.at,

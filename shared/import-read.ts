@@ -9,9 +9,14 @@
 // .paprikarecipe files, and what other recipe apps save (recipe-files.ts), by themselves or in a zip. Links and
 // pictures: gateway/imports.ts.
 import { Gunzip, Inflate } from "fflate";
-import { categoriesOf, categoryLine, categoryName } from "./categories.ts";
+import { textOf as decoded } from "./charset.ts";
+import { categoriesOf, categoryLine, categoryName, namesTyped } from "./categories.ts";
 import { MAX_ITEMS, MAX_RECIPES } from "./import-limits.ts";
+import { nameFirst } from "./ingredients.ts";
+import { UNSPACED, WORD_END } from "./letters.ts";
 import * as Files from "./recipe-files.ts";
+import { inPlainDigits, METRIC_SIGNS } from "./signs.ts";
+import { either, forSpeech, speech } from "./speech.ts";
 
 const MB = 1024 * 1024,
   MAX_ROWS = 20_000;
@@ -60,16 +65,9 @@ export type Imported = {
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true }),
   utf8 = (b: Uint8Array) => decoder.decode(b),
   latin = (b: Uint8Array, from: number, to: number) => String.fromCharCode(...b.subarray(from, to));
-/** A file's text. Older programs save in Windows' own character set, and some in UTF-16. */
-function textOf(b: Uint8Array): string {
-  const wide = b[0] === 0xff && b[1] === 0xfe ? "utf-16le" : b[0] === 0xfe && b[1] === 0xff ? "utf-16be" : "";
-  if (wide) return new TextDecoder(wide).decode(b);
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(b);
-  } catch {
-    return new TextDecoder("windows-1252").decode(b);
-  }
-}
+/** The device's languages, for a file from a program that doesn't say how it writes letters. */
+let languages: readonly string[] = [];
+const textOf = (b: Uint8Array) => decoded(b, languages);
 /** Unpack, a piece at a time, and give up past max bytes: a small file made to swell must not fill the memory. */
 function swell(z: Inflate | Gunzip, data: Uint8Array, max: number): Uint8Array {
   const parts: Uint8Array[] = [];
@@ -393,7 +391,8 @@ export function recipesInHtml(html: string, source = ""): ImportRecipe[] {
 
 // ---- lists and recipes in plain text
 
-const BULLET = /^\s*(?:[-*+•·▪◦‣⁃–—>]|\[\s?\]|\(\s?\)|☐|□|○|◯|\d{1,3}[.)](?=\s))\s*/;
+const BULLET =
+  /^\s*(?:[-*+•·・･▪◦‣⁃●○◆◇■★☆–—>＊]|\[\s?\]|\(\s?\)|☐|□|○|◯|\p{Nd}{1,3}(?:[.)](?=\s)|[．、）])|[①-⑳])\s*/u;
 const DONE = /^\s*(?:[-*+]\s*)?(?:\[[xX✓✔]\]|☑|☒|✓|✔|✅)\s*/;
 /** A line without its bullets and boxes ("- [ ] milk" is "milk"). */
 const unmark = (l: string) => {
@@ -401,18 +400,50 @@ const unmark = (l: string) => {
   for (let i = 0; i < 3 && BULLET.test(t); i++) t = t.replace(BULLET, "");
   return t;
 };
-// A heading may say a little more: "Ingredients (serves 4)", "Method:", "INSTRUCTIONS".
-const HEADINGS = {
-  ingredients: /^(?:[#*\s]*)(ingredients?|you(?:'|’)ll need|what you need)\b[^.]{0,30}$/i,
-  steps: /^(?:[#*\s]*)(directions?|instructions?|method|steps|preparation|how to make(?: it)?|to make)\b[^.]{0,30}$/i,
-  notes: /^(?:[#*\s]*)(notes?|tips?)\s*:?$/i,
+const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
+/** The words of a written-out recipe, in English and in the language in use. */
+const pageWords = forSpeech(s => {
+  const own = s?.page,
+    // A heading may say a little more: "Ingredients (serves 4)", "Method:", "INSTRUCTIONS".
+    heading = (words: string, more = "") =>
+      new RegExp(
+        String.raw`^(?:[#*\s【\[■●◆]*)(?:${either(words, own ? more : undefined)})${WORD_END}[^.。]{0,30}$`,
+        "iu",
+      ),
+    says = (words: string, more?: string) =>
+      new RegExp(String.raw`^(?:${either(words, more)})${WORD_END}\s*[:：]?\s*(.+)$`, "iu"),
+    names = (words: string, more?: string) => new RegExp(String.raw`^(?:${either(words, more)})\s*[:：]\s*(.+)$`, "iu"),
+    SERVES = "serves|servings|yield|makes",
+    measures = `cups?|c\\.|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|l|liters?|cloves?|cans?|pinch|sticks?|large|medium|small|${METRIC_SIGNS}`;
+  return {
+    ingredients: heading("ingredients?|you(?:'|’)ll need|what you need", own?.ingredients),
+    steps: heading("directions?|instructions?|method|steps|preparation|how to make(?: it)?|to make", own?.steps),
+    notes: new RegExp(String.raw`^(?:[#*\s]*)(?:${either("notes?|tips?", own?.notes)})\s*[:：]?$`, "iu"),
+    serves: says(SERVES, own?.serves),
+    name: names("title|name|recipe(?: name)?"),
+    source: names("from|source|original url|url", own?.source),
+    top: new RegExp(
+      `^(?:${either(`${SERVES}|prep|cook|total|from|source`, [own?.serves, own?.top, own?.source].filter(Boolean).join("|"))})${WORD_END}`,
+      "iu",
+    ),
+    categories: new RegExp(String.raw`^(?:${either("tags|categories", own?.categories)})\s*[:：]\s*`, "iu"),
+    // An ingredient line by its measure ("2 cups", "1 tbsp", "3 cloves"), and a step by being a sentence.
+    measured: new RegExp(
+      String.raw`^\s*(?:[-*•·・]\s*)?(?:\d|[½⅓⅔¼¾⅛])[\d\s/.,½⅓⅔¼¾⅛~–-]*\s*(?:${either(measures, s ? Object.values(s.recipe.units).join("|") : undefined)})${WORD_END}`,
+      "iu",
+    ),
+  };
+});
+const isMeasured = (l: string) => {
+  const plain = inPlainDigits(l);
+  return (
+    pageWords().measured.test(plain) || ((!!speech || /[^\0-\u024f]/.test(plain)) && !!nameFirst(unmark(l).trim()))
+  );
 };
-// An ingredient line by its measure ("2 cups", "1 tbsp", "3 cloves"), and a step by being a sentence.
-const MEASURED =
-  /^\s*(?:[-*•·]\s*)?(?:\d|[½⅓⅔¼¾⅛])[\d\s/.,½⅓⅔¼¾⅛–-]*\s*(?:cups?|c\.|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|l|liters?|cloves?|cans?|pinch|sticks?|large|medium|small)\b/i;
-const SENTENCE = (l: string) =>
-  (/[.!]$/.test(l) && l.split(/\s+/).length >= 5 && !MEASURED.test(l)) ||
-  /^(?:step\s*)?\d{1,2}[.)]\s+\S.{25,}/i.test(l);
+const isSentence = (l: string) =>
+  (/[.!。！।۔။።]$/.test(l) && (l.split(/\s+/).length >= 5 || (RUNS_ON.test(l) && l.length >= 10)) && !isMeasured(l)) ||
+  /^(?:step\s*)?\p{Nd}{1,2}(?:[.)]\s+|[．、）]\s*)\S.{25,}/iu.test(l) ||
+  /^(?:\p{Nd}{1,2}[.)．、）]\s*|[①-⑳]\s*)[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}].{9,}/u.test(l);
 
 /**
  * Pasted text as a recipe (it has an Ingredients heading and a Directions heading) or as a list: one item a line,
@@ -468,27 +499,25 @@ function readOneText(text: unknown): Imported {
     .replace(/\r\n?/g, "\n")
     .split("\n")
     .map(l => l.replace(/ /g, " ").trimEnd());
-  const iIng = rows.findIndex(l => HEADINGS.ingredients.test(l.trim()));
-  const iSteps = rows.findIndex((l, i) => i > iIng && HEADINGS.steps.test(l.trim()));
+  const says = pageWords(),
+    iIng = rows.findIndex(l => says.ingredients.test(l.trim())),
+    iSteps = rows.findIndex((l, i) => i > iIng && says.steps.test(l.trim()));
   if (iIng >= 0 && iSteps > iIng) {
     const before = rows
       .slice(0, iIng)
       .map(l => l.trim())
       .filter(Boolean);
-    const servings =
-      before.map(l => l.match(/^(?:serves|servings|yield|makes)\s*:?\s*(.+)$/i)?.[1]).find(Boolean) ?? "";
+    const servings = before.map(l => l.match(says.serves)?.[1]).find(Boolean) ?? "";
     const name =
-      before.map(l => l.match(/^(?:title|name|recipe(?: name)?)\s*:\s*(.+)$/i)?.[1]).find(Boolean) ??
-      before.find(l => !/^(?:serves|servings|yield|makes|prep|cook|total|from|source)\b/i.test(l)) ??
-      "Recipe";
-    const source = before.map(l => l.match(/^(?:from|source|original url|url)\s*:\s*(.+)$/i)?.[1]).find(Boolean) ?? "";
+      before.map(l => l.match(says.name)?.[1]).find(Boolean) ?? before.find(l => !says.top.test(l)) ?? "Recipe";
+    const source = before.map(l => l.match(says.source)?.[1]).find(Boolean) ?? "";
     // A last "Categories: a, b" line (the app's text export; "Tags:" before 2026-12-23) has the categories.
     let tail = rows.slice(iSteps + 1);
     let tagAt = tail.length - 1;
-    while (tagAt >= 0 && !/^(?:tags|categories)\s*:/i.test(tail[tagAt]!.trim())) tagAt--;
-    const tags = tagAt >= 0 ? tail[tagAt].trim().replace(/^(?:tags|categories)\s*:\s*/i, "") : "";
+    while (tagAt >= 0 && !says.categories.test(tail[tagAt]!.trim())) tagAt--;
+    const tags = tagAt >= 0 ? namesTyped(tail[tagAt].trim().replace(says.categories, "")).join(", ") : "";
     if (tagAt >= 0) tail = tail.filter((_, i) => i !== tagAt);
-    const notesAt = tail.findIndex(l => HEADINGS.notes.test(l.trim()));
+    const notesAt = tail.findIndex(l => says.notes.test(l.trim()));
     const r = recipeOf({
       name,
       servings,
@@ -508,29 +537,30 @@ function readOneText(text: unknown): Imported {
   }
   let lines = rows.map(l => l.trim()).filter(Boolean);
   // A recipe without headings: three or more measured lines, then sentences. The first plain line is its name.
-  const firstStep = lines.findIndex(l => SENTENCE(l));
-  if (lines.filter(l => MEASURED.test(l)).length >= 3 && firstStep > 0) {
+  const firstStep = lines.findIndex(l => isSentence(l));
+  if (lines.filter(isMeasured).length >= 3 && firstStep > 0) {
     const head = lines.slice(0, firstStep);
-    const nameAt = head.findIndex(l => !MEASURED.test(l) && l.length <= 80);
-    const name = nameAt >= 0 && nameAt < head.findIndex(l => MEASURED.test(l)) ? head[nameAt] : "Recipe";
+    const nameAt = head.findIndex(l => !isMeasured(l) && l.length <= 80);
+    const name = nameAt >= 0 && nameAt < head.findIndex(isMeasured) ? head[nameAt] : "Recipe";
     const r = recipeOf({
       name,
       ingredients: head
         .filter((_, i) => i !== nameAt || name === "Recipe")
-        .filter(l => !/^(serves|servings|makes|yield)\b/i.test(l))
+        .filter(l => !says.serves.test(l))
         .map(l => l.replace(BULLET, ""))
         .join("\n"),
-      servings: head.map(l => l.match(/^(?:serves|servings|yield|makes)\s*:?\s*(.+)$/i)?.[1]).find(Boolean) ?? "",
+      servings: head.map(l => l.match(says.serves)?.[1]).find(Boolean) ?? "",
       steps: lines
         .slice(firstStep)
-        .map(l => l.replace(/^(?:step\s*)?\d{1,2}[.)]\s+/i, ""))
+        .map(l => l.replace(/^(?:step\s*)?\p{Nd}{1,2}(?:[.)]\s+|[．、）]\s*)|^[①-⑳]\s*/iu, ""))
         .join("\n"),
     });
     if (r) return { items: [], recipes: [r] };
   }
-  if (lines.length === 1 && lines[0].includes(","))
+  // The comma of "1,5 kg" is no end of a thing.
+  if (lines.length === 1 && /[,،、，]/.test(lines[0]))
     lines = lines[0]
-      .split(",")
+      .split(/(?<!\d),|,(?!\d)|[،、，]/)
       .map(s => s.trim())
       .filter(Boolean);
   const marked = lines.filter(l => BULLET.test(l) || DONE.test(l)).length;
@@ -540,7 +570,7 @@ function readOneText(text: unknown): Imported {
       bulleted = done || BULLET.test(l);
     // When most lines carry a bullet or a box, a line without one is a title or an aisle heading.
     if (marked >= Math.max(2, lines.length / 2) && !bulleted) continue;
-    if (/:$/.test(l) && !bulleted) continue;
+    if (/[:：]$/.test(l) && !bulleted) continue;
     const t = line(unmark(l), 160);
     if (t) items.push({ text: t, done });
   }
@@ -614,12 +644,14 @@ export function readCsv(text: unknown): Imported {
   if (found) return { items: [], recipes: kept(found) };
   const head = rows[0].map(h => h.toLowerCase());
   const col = (re: RegExp) => head.findIndex(h => re.test(h));
-  const iName = col(/^(item|items|name|title|product|ingredient|food|what)$/);
+  const own = speech?.columns,
+    named = (words: string, more?: string) => col(new RegExp(`^(?:${either(words, more)})$`, "iu"));
+  const iName = named("item|items|name|title|product|ingredient|food|what", own?.item);
   const hasHead = iName >= 0;
-  const iQty = col(/^(qty|quantity|amount|count|number)$/),
-    iUnit = col(/^(unit|units|measure)$/),
-    iNote = col(/^(note|notes|details|comment|comments|description)$/),
-    iDone = col(/^(checked|done|completed|bought|purchased|crossed off)$/);
+  const iQty = named("qty|quantity|amount|count|number", own?.qty),
+    iUnit = named("unit|units|measure", own?.unit),
+    iNote = named("note|notes|details|comment|comments|description", own?.note),
+    iDone = named("checked|done|completed|bought|purchased|crossed off", own?.done);
   const items: ImportItem[] = [];
   for (const r of hasHead ? rows.slice(1) : rows) {
     const name = line(r[hasHead ? iName : 0], 120);
@@ -788,7 +820,10 @@ function readZip(buf: Uint8Array, room: Room, depth: number): Imported {
 }
 
 /** A file, by its name and contents. Pictures are not read here: they go to the model (readScreenshot). */
-export const readFile = (buf: Uint8Array, name = ""): Imported => whole(() => fileIn(buf, name, roomy(), 0));
+export function readFile(buf: Uint8Array, name = "", device: readonly string[] = []): Imported {
+  languages = device;
+  return whole(() => fileIn(buf, name, roomy(), 0));
+}
 function fileIn(buf: Uint8Array, name: string, room: Room, depth: number): Imported {
   const ext =
       String(name)

@@ -2,6 +2,7 @@
 // from left to right and dark to bright from bottom to top, over a slider of all hues. Finger, mouse or arrow keys.
 import { useEffect, useRef, useState } from "react";
 import { hexOfHsv, hsvOf } from "../colors.ts";
+import { percent } from "../locale.ts";
 import { t } from "../words.ts";
 
 const held = (n: number) => Math.min(1, Math.max(0, n));
@@ -39,7 +40,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (hex
     }
   };
   const hue = hexOfHsv({ h: at.h, s: 1, v: 1 }),
-    says = (n: number) => `${Math.round(n * 100)}%`;
+    says = (n: number) => percent(n);
   return (
     <div className="picker" dir="ltr">
       <div

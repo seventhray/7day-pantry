@@ -69,6 +69,27 @@ const visit = (file: string, way: string[]) => {
 for (const file of uses.keys()) visit(file, []);
 check("no files import each other in a circle", circles.length === 0, circles.join("; "));
 
+// The household's rules run on every device and on the server, and have to come out the same. So nothing they use knows a
+// language, or asks the browser what a word is.
+const inRules = new Set<string>(),
+  follow = (file: string) => {
+    if (inRules.has(file)) return;
+    inRules.add(file);
+    for (const t of uses.get(file) ?? []) follow(t);
+  };
+for (const file of uses.keys()) if (file.startsWith("server/src/")) follow(file);
+const tongues = [...inRules].filter(
+  f =>
+    /shared\/(?:letters|signs|speech|read-size|foods|ingredients|purchase|times)\.ts$/.test(f) ||
+    (f.startsWith("shared/") &&
+      /\bIntl\.Segmenter|toLocale(?:Upper|Lower)Case/.test(fs.readFileSync(path.join(root, f), "utf8"))),
+);
+check(
+  "the household's rules know no language",
+  inRules.size > 20 && inRules.has("shared/sizes.ts") && !tongues.length,
+  tongues.join(),
+);
+
 // What the app keeps on a device is on one list, with until when: what isn't there would stay after signing out.
 const kept = Object.keys(KEPT),
   named = new Set<string>();
@@ -141,10 +162,12 @@ for (const f of fs.readdirSync(path.join(root, "web/src/style"))) {
 }
 check("every corner in the app is one of four, or round", shapes.length === 0, shapes.join("; "));
 
-// Every region: a date or number is written by locale.ts, and a layout says start and end, so it also fits a language
+// Every region: a date or number is written by locale.ts and writing.ts, and a layout says start and end, so it also fits a language
 // written from the right.
 const fixed: string[] = [];
-for (const file of [...uses.keys()].filter(f => f.startsWith("web/src/") && f !== "web/src/locale.ts"))
+for (const file of [...uses.keys()].filter(
+  f => f.startsWith("web/src/") && !/^web\/src\/(?:locale|writing)\.ts$/.test(f),
+))
   for (const [found] of fs
     .readFileSync(path.join(root, file), "utf8")
     .matchAll(/toLocale(?:Date|Time)?String\(|new Intl\.(?:NumberFormat|DateTimeFormat|Collator)\(/g))

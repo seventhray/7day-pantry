@@ -6,6 +6,7 @@
  * Every format reads back in through Import (tests/exports.test.ts checks the round trip).
  */
 import { linkOf } from "../../shared/links.ts";
+import { upTo } from "../../shared/letters.ts";
 import type { Recipe } from "./overlay.ts";
 import { categoriesOf } from "../../shared/categories.ts";
 
@@ -150,12 +151,13 @@ export function zip(files: { name: string; data: Uint8Array }[]): Uint8Array {
 }
 
 const fileName = (s: string) =>
-  (
+  upTo(
     s
       .replace(/[\\/:*?"<>|]+/g, " ")
       .replace(/\s+/g, " ")
-      .trim() || "Recipe"
-  ).slice(0, 80);
+      .trim() || "Recipe",
+    80,
+  );
 
 /** The export file: its name, type and bytes. One recipe is named for itself; several are "Recipes". */
 export async function exportFile(

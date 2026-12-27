@@ -6,6 +6,7 @@ import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
+import { figures } from "../locale.ts";
 import { commas, many, t, titled } from "../words.ts";
 import { rich } from "./rich.tsx";
 
@@ -99,7 +100,7 @@ export function TripBar({
       <div className="trip-sums">
         <span>
           {sum.cartN && !sum.cart.size
-            ? rich("{n} in the cart", { n: <b>{sum.cartN}</b> })
+            ? rich("{n} in the cart", { n: <b>{figures(sum.cartN)}</b> })
             : sum.cartUnpriced
               ? rich("{price} in the cart ({n}, {unpriced} with no price)", {
                   price: <b>{sums(sum.cart)}</b>,

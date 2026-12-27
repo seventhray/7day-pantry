@@ -104,6 +104,22 @@ export const speech: Speech = {
       "agua(?:\\s+(?:fría|caliente|tibia))?|hielo|sal|pimienta|sal\\s+y\\s+pimienta|pimienta\\s+negra|sal\\s+gruesa",
     heading: "para\\s+(?:el|la|los|las)",
   },
+  page: {
+    ingredients: "ingredientes?|necesitas|qué necesitas",
+    steps: "preparación|elaboración|instrucciones|pasos|modo de preparación|cómo se hace|procedimiento",
+    notes: "notas?|consejos?|trucos?",
+    serves: "para|porciones|raciones|rinde|personas|comensales",
+    top: "tiempo|preparación|cocción|total",
+    source: "fuente|de|origen",
+    categories: "categorías?|etiquetas?",
+  },
+  columns: {
+    item: "artículos?|productos?|nombre|ingredientes?|alimentos?",
+    qty: "cantidad|cant\\.?|número",
+    unit: "unidad(?:es)?|medida",
+    note: "notas?|comentarios?|detalles?|descripción",
+    done: "comprado|hecho|marcado|listo",
+  },
   times: {
     hour: "horas?|hrs?",
     minute: "minutos?|mins?",

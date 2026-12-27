@@ -1,7 +1,7 @@
 // Items and recipes saved twice: More, Import and Sort. Nothing is joined by itself; each pair is kept or merged here.
 import { useEffect, useMemo, useState } from "react";
 import { Dots, Typed } from "./fields.tsx";
-import { shortDateYear } from "../locale.ts";
+import { figures, shortDateYear } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
 import { MergeParts } from "./ImportRecipes.tsx";
@@ -100,7 +100,7 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
             }}
           >
             {label}
-            {n !== undefined && ` (${n})`}
+            {n !== undefined && ` (${figures(n)})`}
           </button>
         ))}
       </div>

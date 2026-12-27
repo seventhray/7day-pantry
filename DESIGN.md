@@ -137,7 +137,10 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 ## Receipts
 
 The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). The one that reads the letters was trained
-further on made-up receipt lines, faint and badly printed ones among them. `shared/receipt-ocr.ts` puts the words
+further on made-up receipt lines, faint and badly printed ones among them. It knows Latin letters, Chinese and Japanese. A device in a language
+with other letters also gets the reader for those (PP-OCRv5, `shared/reader-files.ts`). There is one for Arabic, Cyrillic, Devanagari, Greek,
+Korean, Tamil, Telugu and Thai. It tries a few lines of each receipt first, and reads the whole of it if a fifth of the letters are its own. The
+server's reader works the same way (`ocr/server.py`). `shared/receipt-ocr.ts` puts the words
 back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in order. The
 receipt's own sums confirm the result. Chains print a sale, a deal ("1 @ 2 FOR 6.00") or a coupon in ways of their own. Where the same
 words mean "taken off" at one store and "off already" at another, both are tried and the sums decide. A discount on the whole receipt is
@@ -271,8 +274,9 @@ How the app writes days, numbers and prices depends on the device, in one file (
 
 - **Days and months** are in the language of the app's texts, in the order and with the clock of the region in the device's language: 26 Dec and
   14:05 for English in Germany.
-- **Numbers and prices** are written as that region does ("3,49 €"), always in the digits 0 to 9. Digits typed in other scripts are read too
-  (`shared/digits.ts`).
+- **Numbers and prices** are written as that region does ("3,49 €"), in the digits of the app's language (`web/src/writing.ts`). English has 0 to 9
+  everywhere. Digits typed in any script are read (`shared/digits.ts`).
+- **The calendar** is the one of the app's language too: a month in Persian begins around the 21st.
 - **Currency and units** of a new household follow the device's clock, and its language only when the browser doesn't tell which country a clock
   belongs to.
 - **Dates on receipts** are read by the receipt's currency, since 3/4 is March 4 in the US and April 3 in most other places.
@@ -281,7 +285,9 @@ How the app writes days, numbers and prices depends on the device, in one file (
   browser does translate.
 - **Styles** say start and end, not left and right, so they also fit a language written from the right.
 - **Names are compared** without accents in Latin, Greek, Arabic and Hebrew letters. In other scripts, such as Hindi and Thai, the marks are
-  vowels and stay (`shared/letters.ts`).
+  vowels and stay (`shared/letters.ts`). Chinese, Japanese, Thai, Khmer, Lao and Burmese have no spaces, and the browser's own word lists
+  (`Intl.Segmenter`) say where a word ends. The four letters Turkish has for i count as one.
+- **Codes** are read whatever keyboard they are typed on: a Cyrillic С counts as a C.
 
 ### In other languages
 
@@ -299,22 +305,26 @@ and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) say
   arrows. Prices and amounts are kept in one piece (`apart`).
 - **A made-up language** finds what no translator would see. `scripts/made-up.ts` makes it from the English, with longer texts, accents, six
   plural forms and a mirrored page. `npm run test:made-up` presses each button of the demo in it, and fails on a text that isn't in the files or has
-  no room. It is not in the app people get.
+  no room. Its numbers have Arabic digits, so a 0 to 9 the app wrote itself fails too. It is not in the app people get.
 - **Translations are automatic.** `node scripts/words.ts` lists what a language lacks, and `tests/words.test.ts` fails until each has every text.
   A text about deletion, recovery, encryption or sharing also shows its English (`Careful` in `web/src/screens/fields.tsx`). The privacy policy is
   in English only.
-- **What people type** is read by the language in use (`shared/speech.ts`): units, the words of an ingredient line, times in directions, and which
-  section a food belongs to. The words of each language have a file of their own (`web/src/languages/es.ts`). English is always read too.
+- **What people type** is read by the language in use (`shared/speech.ts`): units, the words of an ingredient line, times in directions, the
+  headings of a pasted recipe, and which section a food belongs to. The words of each language have a file of their own
+  (`web/src/languages/es.ts`). English is always read too. `tests/any-language.test.ts` tries it with Japanese, Russian, Arabic, Hindi,
+  Swahili, Turkish and Chinese, whose amounts, units and endings are built in other ways.
 - **The household's rules stay the same in every language.** They run on every member's device and must come to the same answer, so they know English
   words only. A device with another language sends the section it found along with the new item. Sections are stored under their English names, and
   shown in the reader's language until someone renames them.
-- **Not translated**: receipts are read with English words, and the store list has no words for a language's own store types.
+- **On receipts** the words for a total, a tax and a payment are known in more than 30 languages (`shared/receipt-ocr.ts`). The short forms of products
+  are known in English only, and the store list has no words for a language's own store types.
 
 ## Not there yet
 
-- Languages other than those four, and receipts in Spanish, French and German.
-- For languages to come: Chinese, Japanese and Thai are written without spaces, and the app matches names word by word. Turkish has an i without
-  a dot, and the app takes it for another letter.
+- Translations into languages other than those four, and the short forms of products on receipts in any language but English.
+- Receipts in letters that no small reader exists for: Hebrew, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Sinhala, Georgian, Armenian,
+  Ethiopic, Khmer, Lao and Burmese. The prices on them are read. Persian digits are read poorly.
+- Dates on receipts with the month in words of another language, or by another calendar than the Gregorian and the Thai one.
 - A security review by people who do that for a living.
 - An app that doesn't come from the server each time it is updated, which end-to-end encryption in a web page can't get around.
 - One person in several households at a time.

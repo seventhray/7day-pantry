@@ -69,6 +69,9 @@ const SECTION = "A section of the store, as the list is sorted by.",
   notesOf = (key: string) => [
     ...(key.startsWith("section/") ? [SECTION] : []),
     ...(key.startsWith("sentences/") ? ["Two sentences, one after the other. Japanese has no space there."] : []),
+    ...(key.startsWith("amount/")
+      ? ["A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first."]
+      : []),
     ...(key.startsWith("things/")
       ? ["Things one after the other: milk, eggs. Arabic has ، there and Japanese 、."]
       : []),
@@ -127,33 +130,58 @@ export const template = () =>
     head: headOf("", "nplurals=INTEGER; plural=EXPRESSION;"),
     entries: entries().map(e => ({ ...e, says: e.many === undefined ? [""] : ["", ""] })),
   });
-/** The plural rules of gettext, by how the language counts (its categories in Unicode's CLDR). */
-const RULES: [like: string[], rule: string][] = [
-  [["ja", "ko", "zh", "vi", "th", "id", "ms"], "nplurals=1; plural=0;"],
-  [["fr", "pt"], "nplurals=2; plural=(n > 1);"],
+/**
+ * The plural rules of gettext, by how the language counts (its categories in Unicode's CLDR). What isn't here has one
+ * and more, as English does. tests/words.test.ts compares them with Unicode's own, for every language it knows. The
+ * form that French and others have for whole millions is left out: the app never counts that far.
+ */
+const RULES: [languages: string, rule: string][] = [
   [
-    ["ru", "uk", "be"],
-    "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);",
+    "bm bo dz hnj id ig ii ja jbo jv kde kea km ko lkt lo ms my nqo osa sah ses sg su th to tpi vi wo yo yue zh",
+    "nplurals=1; plural=0;",
   ],
   [
-    ["sr", "hr", "bs"],
+    "ak am as bho bn csw doi fa ff fr gu guw hi hy kab kn kok ln mg nso pa pcm pt si ti wa zu",
+    "nplurals=2; plural=(n > 1);",
+  ],
+  ["is mk", "nplurals=2; plural=(n%10==1 && n%100!=11 ? 0 : 1);"],
+  ["ceb fil tl", "nplurals=2; plural=(n>3 && (n%10==4 || n%10==6 || n%10==9) ? 1 : 0);"],
+  ["tzm", "nplurals=2; plural=(n<=1 || (n>=11 && n<=99) ? 0 : 1);"],
+  ["he iu iw naq sat se sma smi smj smn sms", "nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);"],
+  ["blo cv ksh lag", "nplurals=3; plural=(n==0 ? 0 : n==1 ? 1 : 2);"],
+  ["shi", "nplurals=3; plural=(n<=1 ? 0 : n<=10 ? 1 : 2);"],
+  [
+    "be bs cnr hr ru sh sr uk",
     "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);",
   ],
-  [["pl"], "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"],
-  [["cs", "sk"], "nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);"],
-  [["ro"], "nplurals=3; plural=(n==1 ? 0 : n==0 || (n%100>0 && n%100<20) ? 1 : 2);"],
+  ["pl", "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"],
+  ["cs sk", "nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);"],
+  ["mo ro", "nplurals=3; plural=(n==1 ? 0 : n==0 || (n%100>0 && n%100<20) ? 1 : 2);"],
   [
-    ["lt"],
+    "lt",
     "nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && n%10<=9 && (n%100<11 || n%100>19) ? 1 : 2);",
   ],
-  [["lv"], "nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);"],
-  [["sl"], "nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);"],
-  [["he"], "nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);"],
-  [["ga"], "nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n>=3 && n<=6 ? 2 : n>=7 && n<=10 ? 3 : 4);"],
-  [["ar"], "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"],
+  ["lv prg", "nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);"],
+  ["dsb hsb sl", "nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);"],
+  ["gd", "nplurals=4; plural=(n==1 || n==11 ? 0 : n==2 || n==12 ? 1 : n>=3 && n<=19 ? 2 : 3);"],
+  ["gv", "nplurals=4; plural=(n%10==1 ? 0 : n%10==2 ? 1 : n%20==0 ? 2 : 3);"],
+  ["sgs", "nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n==2 ? 1 : n%10>=2 && (n%100<11 || n%100>19) ? 2 : 3);"],
+  [
+    "br",
+    "nplurals=4; plural=(n%10==1 && n%100!=11 && n%100!=71 && n%100!=91 ? 0 : n%10==2 && n%100!=12 && n%100!=72 && n%100!=92 ? 1 : (n%10==3 || n%10==4 || n%10==9) && (n%100<10 || n%100>19) && (n%100<70 || n%100>79) && n%100<90 ? 2 : 3);",
+  ],
+  [
+    "mt",
+    "nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n==0 || (n%100>=3 && n%100<=10) ? 2 : n%100>=11 && n%100<=19 ? 3 : 4);",
+  ],
+  ["ga", "nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n>=3 && n<=6 ? 2 : n>=7 && n<=10 ? 3 : 4);"],
+  ["ar ars", "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"],
+  ["cy", "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n==3 ? 3 : n==6 ? 4 : 5);"],
+  ["kw", "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n%20==2 ? 2 : n%20==3 ? 3 : n%20==1 ? 4 : 5);"],
 ];
 export const pluralRule = (l: string) =>
-  RULES.find(([like]) => like.includes(l.split("-")[0]!))?.[1] ?? "nplurals=2; plural=(n != 1);";
+  (l === "pt-PT" ? undefined : RULES.find(([like]) => like.split(" ").includes(l.split("-")[0]!))?.[1]) ??
+  "nplurals=2; plural=(n != 1);";
 export const newPo = (l: string): Po => upToDate({ top: TOP, head: headOf(l, pluralRule(l)), entries: [] });
 
 export const ALL_FILES = () => [

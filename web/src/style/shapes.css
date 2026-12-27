@@ -5,12 +5,12 @@ h1,
   hyphens: auto;
   font-family: var(--serif);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em * var(--spaced));
 }
 .sheet-title,
 .sheet h2:first-child {
   font-size: calc(0.65rem + 11.05px);
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--tall));
 }
 .sheet h2:first-child button {
   font-size: 1rem;
@@ -36,8 +36,8 @@ h1,
   font-family: var(--ui);
   font-size: max(0.72rem, 11px);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: var(--capitals);
+  letter-spacing: calc(0.1em * var(--spaced));
   color: var(--ink-2);
 }
 .bought h2,

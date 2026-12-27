@@ -7,20 +7,22 @@ import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
 import { plainWords } from "../../../shared/receipt-words.ts";
 import { sameCode } from "../../../shared/same-product.ts";
-import { parseSize, readSize } from "../../../shared/sizes.ts";
+import { parseSize, readSize } from "../../../shared/read-size.ts";
 import { priceFits } from "../../../shared/totals.ts";
 import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
-import { money, plain, readPrice, typedNumber, longDate } from "../format.ts";
+import { money, plain, readPrice, typedNumber, longDate, sizeText, unitWord } from "../format.ts";
 import { useFoot } from "../hooks.ts";
-import { type Op, called, isProduct, receiptOffer, sameSize } from "../overlay.ts";
+import { type Op, asSpelled, called, isProduct, receiptOffer, sameSize } from "../overlay.ts";
+import { upTo } from "../../../shared/letters.ts";
 import { keyOf, MAX_AMOUNT } from "../parse.ts";
+import { READER_MB } from "../phone-ocr.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { CameraIcon, DownIcon, PlusIcon } from "./icons.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { sortedStores } from "./Stores.tsx";
-import { commas, t, many, w, together } from "../words.ts";
+import { apart, commas, t, many, w, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { heard } from "../heard.ts";
 
@@ -34,7 +36,7 @@ type Draft = S.Draft;
 type Scan = S.Scan;
 
 const receiptName = (r: S.Receipt) =>
-  r.store ? t("{store} receipt", { store: r.store.length > 24 ? `${r.store.slice(0, 23)}…` : r.store }) : t("Receipt");
+  r.store ? t("{store} receipt", { store: r.store.length > 24 ? `${upTo(r.store, 23)}…` : r.store }) : t("Receipt");
 
 /** Receipts being read, or read and waiting, at the top of every tab. One line each, the same height
  *  throughout, so nothing moves when one is ready. */
@@ -114,9 +116,9 @@ export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
  */
 /** Why the photo is still not read, when the person is asked what to do with it. */
 const ASKS: Record<string, string> = {
-  fetching: w("The receipt reader (45 MB) is still downloading."),
-  absent: w("Couldn't download the receipt reader (45 MB)."),
-  full: w("Not enough storage on this device for the receipt reader (45 MB)."),
+  fetching: w("The receipt reader ({size} MB) is still downloading."),
+  absent: w("Couldn't download the receipt reader ({size} MB)."),
+  full: w("Not enough storage on this device for the receipt reader ({size} MB)."),
   nothing: w("No text found in the photo."),
   slow: w("Reading the photo on this device took too long."),
   paused: w("This device had trouble with your last receipts, so it didn't try this one."),
@@ -309,7 +311,7 @@ export function ReceiptSheet({
     /** "/lb" for weighed food, else "". */
     perOf = (x: Draft) => {
       const unit = weightOf(x.l)?.unit;
-      return unit ? `/${unit}` : "";
+      return unit ? `/${unitWord(unit)}` : "";
     };
   // Tax: on top of the lines, or in them already (Receipt.taxed). The lines are checked against the receipt's sum of
   // the same kind.
@@ -367,7 +369,7 @@ export function ReceiptSheet({
         key: string,
         name: string;
       if (choice === "new" || choice === "past") {
-        const typed = y.name.trim() || y.l.name;
+        const typed = asSpelled(d, y.name.trim() || y.l.name);
         if (!typed) continue;
         ({ name, key } = called(d.also, d.known, typed));
         const before = made.get(key);
@@ -634,7 +636,7 @@ export function ReceiptSheet({
           <p>
             <Careful>
               {together(
-                t(ASKS[scan.byServer ?? ""] ?? w("This device couldn't read the photo.")),
+                t(ASKS[scan.byServer ?? ""] ?? w("This device couldn't read the photo."), { size: READER_MB }),
                 has("receipts") && t("Send it to the server? The photo will be sent unencrypted and not saved."),
               )}
             </Careful>
@@ -664,7 +666,7 @@ export function ReceiptSheet({
         <div className="reading" role="status">
           <p>
             {scan?.waits === "reader"
-              ? t("Downloading the receipt reader (45 MB). This only happens once.")
+              ? t("Downloading the receipt reader ({size} MB). This only happens once.", { size: READER_MB })
               : scan?.waits === "signal"
                 ? t("Waiting for a connection. The receipt will be read automatically.")
                 : scan?.waits === "turn" || scan?.ahead
@@ -747,7 +749,7 @@ export function ReceiptSheet({
                     {byHand ? t("Added by hand") : <Typed>{x.l.text}</Typed>}
                     {x.l.code ? <span className="mono"> {x.l.code}</span> : null}
                     {qtyOf(x) !== 1 && priceOf(x) > 0 ? ` · ${t("{price} total", { price: inStore(priceOf(x)) })}` : ""}
-                    {x.l.size ? ` · ${x.l.size}` : ""}
+                    {x.l.size ? ` · ${sizeText(parseSize(x.l.size)) || x.l.size}` : ""}
                     {from(x)}
                   </div>
                   <div className="receipt-row">
@@ -765,7 +767,7 @@ export function ReceiptSheet({
                     <input
                       aria-label={
                         weightOf(x.l)
-                          ? t("Weight of {label}, {unit}", { label, unit: weightOf(x.l)!.unit })
+                          ? t("Weight of {label}, {unit}", { label, unit: unitWord(weightOf(x.l)!.unit) })
                           : t("Quantity of {label}", { label })
                       }
                       inputMode={weightOf(x.l) ? "decimal" : "numeric"}
@@ -897,7 +899,11 @@ export function ReceiptSheet({
           printed={drafts[picking].l.text || drafts[picking].name}
           price={
             eachOf(drafts[picking]) > 0
-              ? `${inStore(eachOf(drafts[picking]))}${perOf(drafts[picking]) || (qtyOf(drafts[picking]) > 1 ? " each" : "")}`
+              ? perOf(drafts[picking])
+                ? apart(`${inStore(eachOf(drafts[picking]))}${perOf(drafts[picking])}`)
+                : qtyOf(drafts[picking]) > 1
+                  ? t("{price} each", { price: inStore(eachOf(drafts[picking])) })
+                  : inStore(eachOf(drafts[picking]))
               : ""
           }
           called={S.othersCall.names(drafts[picking].l, receipt?.store || storeName).slice(0, 4)}

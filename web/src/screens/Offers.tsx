@@ -1,8 +1,10 @@
 // An item at a store: products, prices and sizes.
 import { useState, useRef, useEffect } from "react";
-import { Typed } from "./fields.tsx";
+import { upTo } from "../../../shared/letters.ts";
+import { isEnter, Typed } from "./fields.tsx";
 import { otherBarcode, sameProduct, sizesAgree, type Sized } from "../../../shared/same-product.ts";
-import { readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
+import { readSize, parseSize } from "../../../shared/read-size.ts";
+import { unitPrice, asPack, printedOf } from "../../../shared/sizes.ts";
 import { searchLink, readPastedLink, domainOf, readsPrice } from "../../../shared/stores.ts";
 import { has } from "../extras.ts";
 import { money, plain, readPrice, about, perUnit, sizeText } from "../format.ts";
@@ -111,7 +113,7 @@ export function StoreOption({
   };
   const savePasted = () => {
     if (!link) return;
-    addProduct((pastedName.trim() || link.product || name).slice(0, 160), link.url, -1);
+    addProduct(upTo(pastedName.trim() || link.product || name, 160), link.url, -1);
     setPasting(false);
     setPasted("");
     setPastedName("");
@@ -441,7 +443,7 @@ function OfferRow({
   };
   const what = first ? "" : offer?.product || t("another size");
   const blur = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.nativeEvent.isComposing) (e.target as HTMLInputElement).blur();
+    if (isEnter(e)) (e.target as HTMLInputElement).blur();
   };
   return (
     <div className="offer">
@@ -480,7 +482,7 @@ function OfferRow({
       <input
         className="offer-size"
         value={size}
-        placeholder={apart(S.region().measures === "metric" ? "500 g" : "64 oz")}
+        placeholder={sizeText(parseSize(S.region().measures === "metric" ? "500 g" : "64 oz"))}
         aria-label={
           what
             ? t("Size for {product} at {store}", { product: what, store: store.name })

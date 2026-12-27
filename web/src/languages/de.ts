@@ -25,6 +25,7 @@ export const speech: Speech = {
     roll: ["Rolle", "Rollen"],
   },
   head: "last",
+  joined: true,
   sections: {
     Produce:
       "früchte,frucht,kraut,morelle,kastanie,maronen,rhabarber,quitte,kresse,zuckerschoten,chicorée,spitzkohl,steckrübe,obst,gemüse,salat,kopfsalat,feldsalat,rucola,spinat,mangold,kohl,blumenkohl,brokkoli,kohlrabi,wirsing,tomate,gurke,paprika,chilischote,chili,peperoni,zwiebel,schalotte,lauch,porree,knoblauch,karotte,möhre,rüben,rote bete,radieschen,rettich,sellerie,fenchel,pastinake,kartoffel,süßkartoffel,kürbis,zucchini,aubergine,artischocke,spargel,pilz,champignon,pfifferling,mais,maiskolben,bohne,grüne bohnen,erbse,avocado,apfel,äpfel,birne,banane,orange,apfelsine,mandarine,clementine,zitrone,limette,grapefruit,traube,weintraube,beere,erdbeere,himbeere,brombeere,blaubeere,heidelbeere,johannisbeere,kirsche,pflaume,zwetschge,pfirsich,nektarine,aprikose,melone,ananas,mango,papaya,kiwi,granatapfel,feige,kokosnuss,petersilie,koriander,basilikum,minze,rosmarin,thymian,dill,schnittlauch,kräuter,ingwer,sprossen,tofu",
@@ -102,6 +103,22 @@ export const speech: Speech = {
     pantry:
       "(?:kaltes\\s+|warmes\\s+|heißes\\s+|lauwarmes\\s+)?wasser|eiswürfel|salz|pfeffer|salz\\s+und\\s+pfeffer|salz,?\\s+pfeffer|schwarzer\\s+pfeffer|meersalz",
     heading: "für\\s+(?:den|die|das)",
+  },
+  page: {
+    ingredients: "zutaten|das brauchst du|ihr braucht",
+    steps: "zubereitung|anleitung|schritte|so geht(?:'|’)?s|arbeitsschritte",
+    notes: "notizen?|tipps?|hinweise?|anmerkungen?",
+    serves: "für|portionen|ergibt|personen",
+    top: "zubereitungszeit|vorbereitung(?:szeit)?|arbeitszeit|kochzeit|backzeit|ruhezeit|gesamtzeit|dauer",
+    source: "quelle|von",
+    categories: "kategorien?|schlagwörter|schlagworte",
+  },
+  columns: {
+    item: "artikel|produkte?|name|zutaten?|lebensmittel",
+    qty: "menge|anzahl",
+    unit: "einheit(?:en)?",
+    note: "notiz(?:en)?|hinweise?|bemerkung(?:en)?|beschreibung",
+    done: "gekauft|erledigt|abgehakt",
   },
   times: {
     hour: "stunden?|std\\.?|std",

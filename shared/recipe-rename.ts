@@ -1,13 +1,14 @@
 // An item on the list was called something else, and the recipe it is for can say so too: "2 lb chicken breast, cubed"
 // is then "2 lb chicken thighs, cubed". Only the name changes. The amount, the cut and the remarks stay the recipe's.
-import { inPlainDigits } from "./digits.ts";
-import { ingredientItem, linePatterns } from "./ingredients.ts";
+import { narrow } from "./digits.ts";
+import { inPlainDigits } from "./signs.ts";
+import { ingredientItem, linePatterns, nameFirst } from "./ingredients.ts";
 import { forSpeech } from "./speech.ts";
 import { FOODS, singular } from "./foods.ts";
 import { itemFor, keyOf, matchName } from "./purchase.ts";
 
 const plainly = (name: string) =>
-  name
+  narrow(name)
     .toLowerCase()
     .split(/[^\p{L}\p{M}\p{N}%]+/u)
     .filter(Boolean)
@@ -23,7 +24,8 @@ const OR_AND = forSpeech(
 export const sameName = (a: string, b: string) => plainly(a) === plainly(b);
 
 /** A name typed with an amount before it, without the amount. */
-const bare = (name: string) => (/^\d[\d.,/\s]*\s\p{L}/u.test(name) ? (ingredientItem(name)?.name ?? name) : name);
+const bare = (name: string) =>
+  /^\d[\d.,/\s]*\s\p{L}/u.test(inPlainDigits(name)) || nameFirst(name) ? (ingredientItem(name)?.name ?? name) : name;
 
 const FOOD_WORDS = new Set(FOODS.flatMap(x => x.names.flatMap(n => n.split(" ").map(singular))));
 /**
@@ -52,7 +54,7 @@ export function renameIn(line: string, item: string, to: string, usual: (word: s
   if (like >= 0 && (A_KIND.test(to) || A_KIND.test(item))) at = like;
   const lead = line.slice(0, at).replace(/\bwhole\s+$/i, ""), // "whole milk" is another milk now
     rest = line.slice(at),
-    open = rest.replace(/\([^)]*\)/g, b => "(".repeat(b.length)); // what is in brackets is not looked through
+    open = narrow(rest).replace(/\([^)]*\)/g, b => "(".repeat(b.length)); // what is in brackets is not looked through
   let end = open.search(AFTER),
     aside = "";
   if (end < 0) end = rest.length;
@@ -63,8 +65,10 @@ export function renameIn(line: string, item: string, to: string, usual: (word: s
       end = from; // "butter (1 stick) softened"
     else aside = ` ${rest.slice(from, till).trim()}`; // "black (dry) beans"
   }
-  const amount = AT_END.exec(rest.slice(0, end));
-  if (amount) end = amount.index;
+  const last = nameFirst(line),
+    amount = AT_END.exec(inPlainDigits(rest.slice(0, end)));
+  if (last && last.name.length > at) end = last.name.length - at;
+  else if (amount) end = amount.index;
   const name = rest.slice(0, end).replace(/[\s.:]+$/, "");
   if (!name) return line;
   // More than one capital is a name: "Green Giant peas", "BBQ sauce".

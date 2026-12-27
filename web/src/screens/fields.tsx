@@ -8,7 +8,52 @@ import { t, original } from "../words.ts";
  * What somebody typed: a name or a note, in any language and direction. It keeps its own order beside English words and
  * numbers, and a browser that translates the page leaves it as it is.
  */
-export const Typed = ({ children }: { children: React.ReactNode }) => <bdi translate="no">{children}</bdi>;
+export const Typed = ({ children }: { children: React.ReactNode }) => (
+  <bdi translate="no" className={typeof children === "string" ? looksOf(children) : undefined}>
+    {children}
+  </bdi>
+);
+const JOINED = /[\p{sc=Arabic}\p{sc=Syriac}\p{sc=Mongolian}\p{sc=Nko}\p{sc=Devanagari}\p{sc=Bengali}\p{sc=Gurmukhi}]/u,
+  TALL =
+    /[\p{sc=Arabic}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}\p{sc=Tibetan}\p{sc=Devanagari}\p{sc=Bengali}\p{sc=Gurmukhi}\p{sc=Gujarati}\p{sc=Oriya}\p{sc=Tamil}\p{sc=Telugu}\p{sc=Kannada}\p{sc=Malayalam}\p{sc=Sinhala}]/u;
+/** What its letters need, whatever the app's own language: no space between joined ones, and a higher line (theme.css). */
+const looksOf = (s: string) =>
+  /^[\0-\u052f]*$/.test(s)
+    ? undefined
+    : [JOINED.test(s) && "joined", TALL.test(s) && "tall"].filter(Boolean).join(" ") || undefined;
+/** Enter, and not the one that takes the word a Japanese or Chinese keyboard offers (229 is Safari's way to say so). */
+export const isEnter = (e: React.KeyboardEvent) => e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229;
+/**
+ * A box for a code. Codes have Latin letters and run from the left in every language. What a keyboard is still putting
+ * together stays as it is until it is done: changing it would type it twice.
+ */
+export function CodeField({
+  value,
+  onChange,
+  ...rest
+}: { value: string; onChange: (code: string) => void } & Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "value" | "onChange"
+>) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <input
+      {...rest}
+      className="code-box"
+      lang="en"
+      dir={value || open ? "ltr" : undefined}
+      value={open ?? value}
+      onChange={e => {
+        setOpen((e.nativeEvent as InputEvent).isComposing ? e.target.value : null);
+        onChange(e.target.value);
+      }}
+      onCompositionEnd={() => setOpen(null)}
+      autoCapitalize="characters"
+      autoComplete="off"
+      spellCheck={false}
+    />
+  );
+}
 /** What a recipe says, in its own direction too. A browser may translate it: it is there to be read. */
 export const Written = ({ children }: { children: React.ReactNode }) => <bdi className="own">{children}</bdi>;
 /** The parts of one line, with a dot between the ones there are. */

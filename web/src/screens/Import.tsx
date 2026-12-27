@@ -1,13 +1,13 @@
 // Importing recipes and lists: from text, a link, a file or a picture, then what to keep.
-import { useState, useRef, useEffect } from "react";
-import { number } from "../locale.ts";
+import { useState, useRef, useEffect, useMemo } from "react";
+import { figures, number } from "../locale.ts";
 import { MAX_RECIPES, MAX_ITEMS } from "../../../shared/import-limits.ts";
 import { linkOf } from "../../../shared/links.ts";
 import { has } from "../extras.ts";
-import { called } from "../overlay.ts";
+import { asSpelled, called } from "../overlay.ts";
 import { parseEntry } from "../parse.ts";
 import * as S from "../store.ts";
-import { listName, TickAll } from "./fields.tsx";
+import { isEnter, listName, TickAll } from "./fields.tsx";
 import { ImportIcon, CameraIcon } from "./icons.tsx";
 import { ImportRecipes } from "./ImportRecipes.tsx";
 import { Sheet } from "./Sheet.tsx";
@@ -102,7 +102,7 @@ export function ImportSheet({
               <div className="progress">
                 <span style={{ width: `${Math.min(95, wait.seconds / 0.8)}%` }} />
               </div>
-              <p className="muted">{wait.seconds} s</p>
+              <p className="muted">{figures(wait.seconds)} s</p>
             </>
           )}
           <button
@@ -256,7 +256,16 @@ function ImportReview({
   const d = S.useList();
   const [target, setTarget] = useState(listUid);
   const have = onList(d, target);
-  const items = result.items.map((x, i) => ({ i, ...x, entry: parseEntry(x.text) })).filter(x => x.entry.name);
+  const items = useMemo(
+    () =>
+      result.items
+        .map((x, i) => {
+          const entry = parseEntry(x.text);
+          return { i, ...x, entry: { ...entry, name: asSpelled(d, entry.name) } };
+        })
+        .filter(x => x.entry.name),
+    [result.items, d.known, d.items, d.also],
+  );
   const [pickedItems, setPickedItems] = useState(
     () => new Set(items.filter(x => !x.done && !have.has(called(d.also, d.known, x.entry.name).key)).map(x => x.i)),
   );
@@ -305,7 +314,7 @@ function ImportReview({
         aria-label={t("Recipe name")}
         maxLength={160}
         onKeyDown={e => {
-          if (e.key === "Enter" && !e.nativeEvent.isComposing) keepAsRecipe();
+          if (isEnter(e)) keepAsRecipe();
         }}
       />
       <button className="primary small" onClick={keepAsRecipe} aria-label={t("Save recipe")}>

@@ -1,8 +1,8 @@
 // The meal plan: a week, a day's meals, shopping for them, and the calendar link.
 import { useRef, useLayoutEffect, useState, useEffect, useMemo } from "react";
-import { Typed } from "./fields.tsx";
-import { loose } from "../format.ts";
-import { weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
+import { loose } from "../parse.ts";
+import { isEnter, Typed } from "./fields.tsx";
+import { daysOfMonth, figures, weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
 import { mealsCalendar } from "../../../shared/calendar.ts";
 import { useToday, dayKey, dayName } from "../days.ts";
 import { isIos } from "../device.ts";
@@ -364,9 +364,13 @@ function MonthSheet({
   onClose: () => void;
 }) {
   const d = S.useList(),
-    [at, setAt] = useState(shown[0].slice(0, 7)); // "2026-12"
-  const [y, m] = at.split("-").map(Number),
-    turn = (by: 1 | -1) => setAt(dayKey(new Date(y, m - 1 + by, 1)).slice(0, 7));
+    [on, setOn] = useState(shown[0]), // any day of the month shown
+    days = useMemo(() => daysOfMonth(new Date(`${on}T00:00`)), [on]),
+    at = dayKey(days[0]!);
+  const turn = (by: 1 | -1) => {
+    const end = by > 0 ? days.at(-1)! : days[0]!;
+    setOn(dayKey(new Date(end.getFullYear(), end.getMonth(), end.getDate() + by)));
+  };
   const swipe = useDaysSwipe(false, turn, at),
     first = useMemo(weekStart, []);
   const planned = useMemo(() => {
@@ -374,11 +378,10 @@ function MonthSheet({
     for (const x of d.meals ?? []) n.set(x.day, (n.get(x.day) ?? 0) + 1);
     return n;
   }, [d.meals]);
-  const days = Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => new Date(y, m - 1, i + 1)),
-    lead = (days[0].getDay() - first + 7) % 7;
-  const earlier = `${at}-01` < d.mealsFrom;
+  const lead = (days[0]!.getDay() - first + 7) % 7;
+  const earlier = at < d.mealsFrom;
   useEffect(() => {
-    if (earlier) S.showMeals(`${at}-01`);
+    if (earlier) S.showMeals(at);
   }, [at, earlier, d.mealsFrom, d.state]);
   return (
     <Sheet title={t("Go to a day")} onClose={onClose}>
@@ -386,7 +389,7 @@ function MonthSheet({
         <button className="icon small-icon" aria-label={t("Month before")} onClick={() => turn(-1)}>
           <BackIcon size={18} />
         </button>
-        <b role="status">{monthYear(days[0])}</b>
+        <b role="status">{monthYear(days[0]!)}</b>
         <button className="icon small-icon flip" aria-label={t("Month after")} onClick={() => turn(1)}>
           <BackIcon size={18} />
         </button>
@@ -416,7 +419,7 @@ function MonthSheet({
               aria-label={`${longDay(day)}${n ? `, ${many(n, "{n} meal", "{n} meals")}` : ""}`}
               onClick={() => onPick(k)}
             >
-              {i + 1}
+              {figures(i + 1)}
             </button>
           );
         })}
@@ -462,7 +465,7 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
         aria-label={t("Meal")}
         maxLength={160}
         onKeyDown={e => {
-          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+          if (isEnter(e)) {
             const exact = hits.find(r => loose(r.name) === q);
             exact ? pick(exact) : words();
           }

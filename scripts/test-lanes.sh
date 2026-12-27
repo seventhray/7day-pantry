@@ -18,7 +18,7 @@ suite() {
 lanes() { local l t; for l in "$@"; do ( for t in $l; do suite "$t"; done ) & done; wait; }
 if [ $# -gt 0 ]; then lanes "$@"; else
   lanes ui sealed stores offline recipes "products cooking widgets offers" a11y a11y-more connection "region languages" made-up "leak crash beta unopened usage-notice wide" "left full late box" "unit home server rollback confined" textsize:{usual,small}:{1,2,3}/3
-  lanes "clean fresh restore" own phone-ocr; lanes keeper; lanes demo
+  lanes "clean fresh restore" own "phone-ocr phone-scripts"; lanes keeper; lanes demo
 fi
 echo "$SECONDS s, logs in $LOGS"
 [ ! -s "$bad" ] || { echo "failed: $(tr '\n' ' ' < "$bad")"; exit 1; }

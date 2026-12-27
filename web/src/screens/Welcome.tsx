@@ -5,6 +5,7 @@ import { offersBeta } from "../beta.ts";
 import * as S from "../store.ts";
 import { AndroidTest } from "./AndroidTest.tsx";
 import { Features } from "./Features.tsx";
+import { CodeField } from "./fields.tsx";
 import { LeftBehind } from "./Plight.tsx";
 import { Wordmark } from "./Wordmark.tsx";
 import { t, demoLink } from "../words.ts";
@@ -77,11 +78,9 @@ export function Welcome({
         <p className="muted">{t("Enter your recovery code to sign in on this device.")}</p>
         <label>
           {t("Recovery code")}
-          <input
+          <CodeField
             value={rec}
-            onChange={e => setRec(e.target.value.toUpperCase())}
-            autoCapitalize="characters"
-            autoComplete="off"
+            onChange={setRec}
             autoFocus
             maxLength={34}
             placeholder={t("ABCD-EFGH-JKLM-NPQR-STUV-WXYZ")}
@@ -144,11 +143,9 @@ export function Welcome({
       {visitor && !own && start}
       <label>
         {visitor ? t("Have a code?") : t("Code")}
-        <input
+        <CodeField
           value={code}
-          onChange={e => setCode(S.codeFrom(e.target.value))}
-          autoCapitalize="characters"
-          autoComplete="off"
+          onChange={v => setCode(S.codeFrom(v))}
           placeholder={t("From an invite or your other device")}
         />
       </label>

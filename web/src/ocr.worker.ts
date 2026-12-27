@@ -7,6 +7,8 @@ import {
   boxesOf,
   cutOut,
   flatWidth,
+  fromTheRight,
+  inScript,
   slantOf,
   wordsOf,
   type Ask,
@@ -14,6 +16,7 @@ import {
   type Quad,
   type Told,
 } from "../../shared/ocr-steps.ts";
+import type { Script } from "../../shared/reader-files.ts";
 import type { Ocr } from "../../shared/receipt-ocr.ts";
 
 const tell = (t: Told) => postMessage(t);
@@ -22,7 +25,8 @@ const tell = (t: Told) => postMessage(t);
 const MAX_SIDE = 2000,
   SURE = 0.5,
   BATCH = 2,
-  NARROW = 64;
+  NARROW = 64,
+  TRIED = 8; // so many lines tell whether a receipt is in the script of the other reader
 
 ort.env.wasm.wasmPaths = { mjs: new URL(loaderUrl, location.origin).href };
 // Several cores only where the page is walled off from other sites (gateway/files.ts sends that to phones in an
@@ -52,20 +56,28 @@ async function kept(url: string, progress: (part: number) => void): Promise<Arra
   await store?.put(url, new Response(all.slice(0))).catch(() => {}); // no room: fetched again next time
   return all;
 }
-let ready: Promise<{ find: ort.InferenceSession; read: ort.InferenceSession; chars: string[] }> | null = null;
+/** One that reads letters, started when it is first needed: a device with two of them mostly uses one. */
+type Reader = { script?: Script; chars: string[]; start: () => Promise<ort.InferenceSession> };
+let ready: Promise<{ find: ort.InferenceSession; own: Reader; also?: Reader }> | null = null;
 const load = (from: Ask["models"]) =>
   (ready ??= (async () => {
-    const chars = JSON.parse(new TextDecoder().decode(await kept(from.chars, () => {}))) as string[];
+    const list = async (url: string) => JSON.parse(new TextDecoder().decode(await kept(url, () => {}))) as string[];
+    const chars = await list(from.chars);
     // The program that runs the models, then the two models: about 15, 10 and 21 MB.
     const step = (at: number, size: number) => (p: number) => tell({ step: "models", part: at + p * size });
     ort.env.wasm.wasmBinary = await kept(`/ocr-models/ort-${ort.env.versions.web}.wasm`, step(0, 0.32));
     const find = await kept(from.find, step(0.32, 0.22)),
       read = await kept(from.read, step(0.54, 0.46));
     const o: ort.InferenceSession.SessionOptions = { executionProviders: ["wasm"], graphOptimizationLevel: "all" };
+    const reader = (model: ArrayBuffer, chars: string[], script?: Script): Reader => {
+      let started: Promise<ort.InferenceSession> | undefined;
+      return { script, chars, start: () => (started ??= ort.InferenceSession.create(model, o)) };
+    };
+    const { also } = from;
     return {
       find: await ort.InferenceSession.create(find, o),
-      read: await ort.InferenceSession.create(read, o),
-      chars,
+      own: reader(read, chars),
+      ...(also ? { also: reader(await kept(also.read, () => {}), await list(also.chars), also.script) } : {}),
     };
   })());
 
@@ -113,22 +125,35 @@ async function look(
   const t1 = performance.now(),
     lines: { q: Quad; text: string; conf: number }[] = [];
   const flat = boxes.map(q => ({ q, ...flatWidth(q) })).sort((a, b) => a.width - b.width);
-  for (let i = 0; i < flat.length; i += BATCH) {
-    const part = flat.slice(i, i + BATCH),
+  const read = async (by: Reader, part: typeof flat) => {
+    const m = await by.start(),
       full = Math.max(NARROW, ...part.map(b => b.width)),
       plane = 3 * LINE_H * full,
       batch = new Float32Array(part.length * plane);
     part.forEach((b, k) => cutOut(pic, b.q, b.onEnd, batch, k * plane, Math.min(b.width, full), full));
-    const got = (
-        await m.read.run({ [m.read.inputNames[0]!]: new ort.Tensor("float32", batch, [part.length, 3, LINE_H, full]) })
-      )[m.read.outputNames[0]!]!,
+    const got = (await m.run({ [m.inputNames[0]!]: new ort.Tensor("float32", batch, [part.length, 3, LINE_H, full]) }))[
+        m.outputNames[0]!
+      ]!,
       [, steps, letters] = got.dims as [number, number, number],
       p = got.data as Float32Array;
-    part.forEach((b, k) => {
-      const { text, conf } = wordsOf(p, k * steps * letters, steps, letters, m.chars);
-      if (text.trim() && conf >= SURE) lines.push({ q: b.q, text, conf });
+    const said = part.flatMap((b, k) => {
+      const { text, conf } = wordsOf(p, k * steps * letters, steps, letters, by.chars);
+      return text.trim() && conf >= SURE
+        ? [{ q: b.q, text: by.script === "Arab" ? fromTheRight(text) : text, conf }]
+        : [];
     });
     got.dispose();
+    return said;
+  };
+  let by = m.own;
+  if (m.also) {
+    // The widest lines are the likeliest to have words.
+    const some: string[] = [];
+    for (const b of flat.slice(-TRIED)) some.push(...(await read(m.also, [b])).map(l => l.text));
+    if (inScript(m.also.script!, some)) by = m.also;
+  }
+  for (let i = 0; i < flat.length; i += BATCH) {
+    lines.push(...(await read(by, flat.slice(i, i + BATCH))));
     progress(Math.min(1, (i + BATCH) / flat.length));
   }
   const long = lines.filter(l => l.text.length >= 4),

@@ -5,6 +5,7 @@ import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "
 import { crossedOff, noteCooking, setCrossed } from "../cooking.ts";
 import { recipeCost } from "../costs.ts";
 import { sums, moneyIn } from "../format.ts";
+import { figures } from "../locale.ts";
 import { useWakeLock } from "../hooks.ts";
 import { called, namesOf } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
@@ -69,7 +70,7 @@ export function AddIngredients({
     packOf,
     main,
   );
-  const shown = (qty: number, unit: string) => amount(qty, unit) || "1";
+  const shown = (qty: number, unit: string) => amount(qty, unit) || figures(1);
   const add = () => {
     let n = 0;
     const links: Parameters<typeof S.linkRecipes>[0] = [];
@@ -113,7 +114,7 @@ export function AddIngredients({
                   <button onClick={() => g.onTimes!((g.times ?? 1) - 1)} aria-label={t("Fewer times")}>
                     <MinusIcon size={16} />
                   </button>
-                  <b>×{g.times ?? 1}</b>
+                  <b>×{figures(g.times ?? 1)}</b>
                   <button onClick={() => g.onTimes!((g.times ?? 1) + 1)} aria-label={t("More times")}>
                     <PlusIcon size={16} />
                   </button>
@@ -313,7 +314,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                 <button onClick={() => setServes(Math.max(step, serves - step))} aria-label={t("Less")}>
                   <MinusIcon size={16} />
                 </button>
-                <b>{base ? serves : `×${serves}`}</b>
+                <b>{base ? figures(serves) : `×${figures(serves)}`}</b>
                 <button
                   onClick={() => setServes(Math.min(base ? base * 10 : 10, serves + step))}
                   aria-label={t("More")}

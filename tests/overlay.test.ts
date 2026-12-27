@@ -732,7 +732,7 @@ check(
 // One package, or two sizes of it
 {
   const { otherBarcode, sizesAgree } = await import("../shared/same-product.ts"),
-    { readSize } = await import("../shared/sizes.ts");
+    { readSize } = await import("../shared/read-size.ts");
   const size = (t: string) => {
     const r = readSize(t);
     return { sizeQty: r?.size.qty ?? 0, sizeUnit: r?.size.unit ?? "", pack: r?.pack ?? null };

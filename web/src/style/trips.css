@@ -97,7 +97,7 @@
 [data-add-in-bar] .tripbar .primary.small {
   width: min-content;
   white-space: normal;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--tall));
   padding-block: calc(var(--u) * 7);
 } /* on two lines: the sums get the room */
 .list {

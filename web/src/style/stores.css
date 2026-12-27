@@ -9,8 +9,8 @@
 .group h3 {
   margin: calc(var(--u) * 14) calc(var(--u) * 4) 2px;
   font-size: max(0.75rem, 11px);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: var(--capitals);
+  letter-spacing: calc(0.06em * var(--spaced));
 }
 .chipwrap {
   display: flex;

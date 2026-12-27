@@ -36,15 +36,19 @@ final class Lines {
             JSONObject l = lines.getJSONObject(i); all.add(l);
             if (l.has("t") && timer == null) timer = l;
             if (!l.has("uid") || l.optBoolean("away") || Kept.done(taps, l)) continue;
-            left++; if (next.isEmpty() && "steps".equals(l.optString("part"))) next = l.optInt("n") + ". " + l.getString("name");
+            left++; if (next.isEmpty() && "steps".equals(l.optString("part"))) next = step(c, l);
         }
-        short_ = timer != null ? timer.getString("t") : !shop ? next : left == 0 ? c.getString(R.string.nothing) : left == 1 ? c.getString(R.string.one_left) : c.getString(R.string.left, left);
+        short_ = timer != null ? timer.getString("t") : !shop ? next : left == 0 ? c.getString(R.string.nothing) : left == 1 ? c.getString(R.string.one_left) : String.format(language(c), c.getString(R.string.left), left);
         if (all.isEmpty()) none = c.getString(shop ? R.string.nothing : R.string.loading);
     }
 
+    /** "2. Roast for 40 minutes.", the number in the digits of the widget's language. */
+    static String step(Context c, JSONObject l) throws JSONException { return String.format(language(c), "%d. ", l.optInt("n")) + l.getString("name"); }
+    private static Locale language(Context c) { return Locale.forLanguageTag(c.getString(R.string.language)); }
+
     /** Seven days from today on, by the device's clock: the page may have said it yesterday. */
     private void meals(Context c, JSONArray meals) throws JSONException {
-        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", Locale.forLanguageTag(c.getString(R.string.language)));
+        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", language(c));
         Calendar day = Calendar.getInstance();
         for (int d = 0; d < 7; d++, day.add(Calendar.DATE, 1)) {
             String of = key.format(day.getTime()), label = d == 0 ? c.getString(R.string.today) : name.format(day.getTime()); boolean first = true;

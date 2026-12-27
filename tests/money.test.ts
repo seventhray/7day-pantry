@@ -11,7 +11,8 @@ import {
   priceIn,
   storeCurrency,
 } from "../shared/money.ts";
-import { baseOf, formatSize, formatUnitPrice, parseSize, unitPrice } from "../shared/sizes.ts";
+import { parseSize } from "../shared/read-size.ts";
+import { baseOf, formatSize, formatUnitPrice, unitPrice } from "../shared/sizes.ts";
 import { amount, parseEntry } from "../web/src/parse.ts";
 
 let passed = 0,

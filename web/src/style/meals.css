@@ -78,7 +78,7 @@
 .page-title {
   font-family: var(--serif);
   font-size: calc(0.8rem + 13.6px);
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--tall));
   margin: calc(var(--u) * 8) 0 calc(var(--u) * 12);
 }
 .page .back {

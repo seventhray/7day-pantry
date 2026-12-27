@@ -2,9 +2,9 @@
 // already is shown with what it is like, to skip, merge, rename or add. The match can be changed, and any recipe
 // matched by hand.
 import { memo, useEffect, useMemo, useState } from "react";
+import { loose } from "../parse.ts";
 import { Typed } from "./fields.tsx";
-import { loose } from "../format.ts";
-import { IN_ORDER, listOf } from "../locale.ts";
+import { inOrder, listOf } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
 import { DownIcon } from "./icons.tsx";
@@ -603,7 +603,7 @@ function RecipePicker({
     PAGE = 60;
   const fit = box
     .filter(r => (typed ? loose(r.name).includes(typed) : !like.includes(r)))
-    .sort((a, b) => IN_ORDER.compare(a.name, b.name));
+    .sort((a, b) => inOrder(a.name, b.name));
   const list = (title: string, rs: Recipe[]) =>
     rs.length > 0 && (
       <section aria-label={title}>

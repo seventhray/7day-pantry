@@ -1,12 +1,11 @@
 // Adding items: the box, and the button that floats over the list.
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from "react";
 import { Typed } from "./fields.tsx";
-import { loose } from "../format.ts";
 import { setSpot, spots, useSpot, type Spot } from "../add-spot.ts";
 import { heightOf } from "../hooks.ts";
 import { useTimers } from "../timers.ts";
-import { called, noting } from "../overlay.ts";
-import { parseEntry, keyOf, amount } from "../parse.ts";
+import { asSpelled, called, noting } from "../overlay.ts";
+import { parseEntry, keyOf, amount, loose } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { unitPx } from "../theme.ts";
@@ -78,8 +77,9 @@ export function AddBox({
     setDup({ uid: x.uid, was: { qty: x.qty, unit: x.unit, note: x.note } });
     S.addItem(listUid, name, qty, note, unit);
   };
-  const add = (name: string) => {
-    if (!name) return;
+  const add = (said: string) => {
+    if (!said) return;
+    const name = asSpelled(d, said);
     const c = called(d.also, known, name),
       same = onList.find(x => x.key === c.key),
       bare = entry.qty === 1 && !entry.unit && !entry.note && !/^\s*\d/.test(text);

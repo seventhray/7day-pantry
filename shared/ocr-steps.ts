@@ -5,11 +5,17 @@
  * wordsOf turns its answer into letters.
  */
 import type { Ocr, RawReceipt } from "./receipt-ocr.ts";
+import type { Script } from "./reader-files.ts";
 
 /** What the phone's reader (web/src/ocr.worker.ts) is asked, and what it answers. */
 export type Ask = {
   photo: Blob;
-  /** Where each file is. */ models: { find: string; read: string; chars: string };
+  /** Where each file is. */ models: {
+    find: string;
+    read: string;
+    chars: string;
+    /** A reader for another script the person reads. */ also?: { script: Script; read: string; chars: string };
+  };
   /** Longest side the first model gets. */ side: number;
   /** Reading it again, larger: how far it was turned the first time. */ turn?: number;
 };
@@ -289,4 +295,31 @@ export function wordsOf(
     last = best;
   }
   return { text, conf: n ? sum / n : 0 };
+}
+
+/**
+ * Arabic as the reader gives it, from the left as it stands in the picture, in the order it is read. Numbers and Latin
+ * words run from the left in both.
+ */
+export const fromTheRight = (text: string) =>
+  (text.match(/[\p{Nd}\p{sc=Latin} :*./%+-]+|[^]/gu) ?? []).reverse().join("");
+
+const OF: Record<Script, RegExp> = {
+  Arab: /\p{sc=Arab}/gu,
+  Cyrl: /\p{sc=Cyrl}/gu,
+  Deva: /\p{sc=Deva}/gu,
+  Grek: /\p{sc=Grek}/gu,
+  Kore: /\p{sc=Hang}/gu,
+  Taml: /\p{sc=Taml}/gu,
+  Telu: /\p{sc=Telu}/gu,
+  Thai: /\p{sc=Thai}/gu,
+};
+/**
+ * Whether a receipt is in this script, by some of its lines as the script's reader has them: a fifth of the letters. On
+ * one in English it finds hardly any, and how sure the readers are says nothing.
+ */
+export function inScript(script: Script, lines: string[]): boolean {
+  const all = lines.join(""),
+    letters = all.match(/\p{L}/gu)?.length ?? 0;
+  return (all.match(OF[script])?.length ?? 0) * 5 > letters && letters > 0;
 }

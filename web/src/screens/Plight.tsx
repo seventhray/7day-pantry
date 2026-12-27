@@ -7,7 +7,7 @@ import { ConfirmSheet, type Ask } from "./Sheet.tsx";
 import { Wordmark } from "./Wordmark.tsx";
 import { t, many, together } from "../words.ts";
 import { rich } from "./rich.tsx";
-import { Careful } from "./fields.tsx";
+import { Careful, CodeField } from "./fields.tsx";
 import { heard } from "../heard.ts";
 
 /**
@@ -207,11 +207,9 @@ export function Plight({
           <>
             <label>
               {t("Recovery code")}
-              <input
+              <CodeField
                 value={rec}
-                onChange={e => setRec(e.target.value.toUpperCase())}
-                autoCapitalize="characters"
-                autoComplete="off"
+                onChange={setRec}
                 autoFocus
                 maxLength={34}
                 placeholder={t("ABCD-EFGH-JKLM-NPQR-STUV-WXYZ")}

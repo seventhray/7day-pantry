@@ -73,7 +73,8 @@ public abstract class Widget extends AppWidgetProvider {
         v.setViewVisibility(R.id.low, low && !lines.short_.isEmpty() ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.clock, lines.timer != null ? View.VISIBLE : View.GONE);
         if (lines.timer != null) look.clock(v, lines.timer, 14);
-        v.setViewPadding(R.id.head, 0, 0, shop ? 0 : Math.round(12 * c.getResources().getDisplayMetrics().density), 0);      // as far from the edge as on the left
+        int edge = shop ? 0 : Math.round(12 * c.getResources().getDisplayMetrics().density); boolean mirrored = c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        v.setViewPadding(R.id.head, mirrored ? edge : 0, 0, mirrored ? 0 : edge, 0);      // as far from the edge as on the other side
         v.setViewVisibility(R.id.body, low ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.none, lines.none.isEmpty() ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.refresh, shop && !narrow ? View.VISIBLE : View.GONE);

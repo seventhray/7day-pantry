@@ -1,6 +1,7 @@
 // The app in a language made up from its English (scripts/made-up.ts): every text in ⟦brackets⟧, with accents, 40 percent
 // longer, in a page that runs from right to left. The demo is walked through: each button of each screen is pressed once.
-// Letters outside of brackets were never given to a translator, or were put together from pieces of English.
+// Letters outside of brackets were never given to a translator, or were put together from pieces of English. Numbers are in
+// the digits of Arabic: 0 to 9 is what somebody typed, or was forgotten.
 //   npm run test:made-up      (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
@@ -33,7 +34,7 @@ const LOOK = `(() => {
     // the name of the app, web addresses, a day or a currency as the browser says it in Arabic, a version
     known = s => s.replace(/7day Pantry|https?:\\S+|[\\w-]+\\.(?:com|me|org)\\b\\S*|\\b[A-Z]{3}\\b|\\bv?\\d[\\w.]*\\b/g, " ").replace(/\\p{Script=Arabic}/gu, " "),
     seen = e => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: false }) ?? true,
-    blocks = new Map(), out = { left: [], cut: [], press: [], at: "" };
+    blocks = new Map(), out = { left: [], cut: [], digits: [], press: [], at: "" };
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const e = n.parentElement;
@@ -42,7 +43,9 @@ const LOOK = `(() => {
     while (b.parentElement && getComputedStyle(b).display === "inline") b = b.parentElement;
     blocks.set(b, (blocks.get(b) ?? "") + n.data);
   }
-  const say = s => { const rest = known(bare(s)); if (/\\p{L}/u.test(rest)) out.left.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90) + (rest.trim().length < 4 ? " in " + s.trim().slice(0, 80) : "")); };
+  // a name typed with a number in it may stand in a text, and versions and web addresses have the digits they have
+  const numbers = s => { const rest = s.replace(/https?:\\S+|\\bv?\\d+\\.\\d+\\.\\d+\\b|7d[aá][yý]/g, " ").replace(/\\u2068[^\\u2068\\u2069]*[a-z]{4}[^\\u2068\\u2069]*\\u2069/gi, " "); if (/[0-9]/.test(rest)) out.digits.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90)); };
+  const say = s => { numbers(s); const rest = known(bare(s)); if (/\\p{L}/u.test(rest)) out.left.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90) + (rest.trim().length < 4 ? " in " + s.trim().slice(0, 80) : "")); };
   // a label may be what somebody typed, as it stands beside it
   const typed = new Set([...document.querySelectorAll("[translate=no], .own")].map(e => e.textContent.trim()));
   for (const s of blocks.values()) say(s);
@@ -78,12 +81,13 @@ const LOOK = `(() => {
   out.at = (top.querySelector("h1, h2")?.innerText ?? "").slice(0, 40);
   return out;
 })()`;
-type Look = { left: string[]; cut: string[]; press: string[]; at: string };
+type Look = { left: string[]; cut: string[]; digits: string[]; press: string[]; at: string };
 /** Away from the demo, or to another language. */
 const NOT = /Êxït|Şëé thé wëb|^[^|]*\|[^|]*\|[^|]*\|⟦(?:Ènglïsh)/;
 
 const left = new Map<string, string>(),
   cut = new Map<string, string>(),
+  digits = new Map<string, string>(),
   errors = new Map<string, string>(),
   known = new Set<string>(),
   queue: string[][] = [[]];
@@ -125,6 +129,7 @@ async function walker(i: number) {
       if (now) {
         screens++;
         for (const s of now.left) if (!left.has(s)) left.set(s, at);
+        for (const s of now.digits) if (!digits.has(s)) digits.set(s, at);
         for (const s of now.cut) if (!cut.has(s)) cut.set(s, at);
         for (const id of now.press)
           if (!known.has(id) && !NOT.test(id) && path.length < 5 && known.size < MOST) {
@@ -146,6 +151,7 @@ console.log(`${screens} screens in ${Math.round((Date.now() - started) / 1000)} 
 check("the whole demo was walked through", screens > 150 ? [] : [`${screens} screens`]);
 check("no error on any screen", list(errors));
 check("every text can be translated", list(left));
+check("every number is in the language's digits", list(digits));
 check("every text has room when it is 40 percent longer", list(cut));
 console.log(`\n${passed} passed, ${failed} failed`);
 await browser.close();

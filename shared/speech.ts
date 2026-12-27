@@ -4,13 +4,23 @@
 //
 // Only a device has a language. The household's rules (home.ts) never read any of this: they give the same answer on
 // every device, whatever its language.
-import { unmarked } from "./letters.ts";
+import { folded, headByScript, saysFirst, speakIn, tongueIs, UNSPACED } from "./letters.ts";
 
 export type Speech = {
-  /** The app's own units: how one is written, how more are, then other ways people write it. */
+  /**
+   * The app's own units: how one is written, how more are, then other ways people write it. With other than two forms
+   * for a number (forms), those come first, in the order of the language's file: "бутылка", "бутылки", "бутылок".
+   */
   units: Record<string, readonly string[]>;
+  /** How many forms a number has, where it isn't two: Plural-Forms in the language's file. */
+  forms?: number;
   /** Which word of a name says what the thing is: "zumo de naranja" is a juice by its first, "Apfelsaft" by its last. */
   head: "first" | "last";
+  /** Words are joined into one: "saft" is in "Apfelsaft". */
+  joined?: true;
+  /** What may stand before a word below without a space, and after it, for sections. As patterns: "ال", "лар|дар". */
+  before?: string;
+  after?: string;
   /** The section a word belongs in, for names the household hasn't moved yet. Words with commas between. */
   sections: Record<string, string>;
   /** The same for words that decide it wherever they stand: "congelado". As a pattern. */
@@ -28,15 +38,30 @@ export type Speech = {
     /** The same, after the name: "ajo picado". */ prepAfter: string;
     /** What it is like: "fresh", "boneless". */ kind: string;
     /** What the cook needs to know and the shopper doesn't: "to taste". */ aside: string;
+    /** An amount without a unit may come last: "玉ねぎ 2". One with a unit may in every language. */ amountLast?: true;
+    /** The unit comes before the number: "大さじ2", "vikombe 2". */ unitFirst?: true;
     /** What every kitchen has: "water". */ pantry: string;
     /** "For the sauce". */ heading: string;
   };
+  /** What the parts of a recipe are called where it is written out, to find them in a pasted text. As patterns. */
+  page?: {
+    ingredients: string;
+    steps: string;
+    notes: string;
+    /** "Serves 4", "Makes". */ serves: string;
+    /** "Prep time", "From", and what else stands at the top and is not the name. */ top?: string;
+    source?: string;
+    categories?: string;
+  };
+  /** The columns of a list saved as a table. As patterns. */
+  columns?: { item: string; qty: string; unit: string; note: string; done: string };
   times: {
     hour: string;
     minute: string;
     second: string;
     /** "8 to 10". */ to: string;
     /** "1 hour and 15 minutes". */ and: string;
+    /** The unit comes before the number: "dakika 20". */ unitFirst?: true;
     /** "1 hour and a half", "and a quarter". */ half: string;
     quarter: string;
     /** Numbers in words. */ numbers: Record<string, number>;
@@ -44,11 +69,22 @@ export type Speech = {
   };
 };
 
+const english = (n: number): number => (n === 1 ? 0 : 1);
+let form = english;
 /** The language in use, or null in English. */
 export let speech: Speech | null = null;
-export const speak = (s: Speech | null) => {
+/** language: what names are typed in: the app's, or in English the device's. */
+export const speak = (s: Speech | null, language = "en", forms = english) => {
   speech = s;
+  form = forms;
+  speakIn(language);
 };
+/** One of the app's units as the language says it for a number, or undefined in English and for a unit it lacks. */
+export const unitSaid = (unit: string, n: number): string | undefined =>
+  speech?.units[unit]?.[Math.min(form(n), (speech.forms ?? 2) - 1)];
+/** Which end of a name says what the thing is. "" is as in English, whose foods the app knows (foods.ts). */
+export const headOf = (name: string): "first" | "last" | "either" | "" =>
+  headByScript(name) || (speech ? speech.head : tongueIs("en") ? "" : saysFirst() ? "first" : "last");
 /** Something made for the language in use, and made once: patterns are costly. */
 export function forSpeech<T>(make: (s: Speech | null) => T): () => T {
   let of: Speech | null | undefined, made: T;
@@ -63,12 +99,10 @@ export function forSpeech<T>(make: (s: Speech | null) => T): () => T {
 /** "english" where there is no other language, else both. */
 export const either = (english: string, own?: string) => (own ? `${own}|${english}` : english);
 
+const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
 /** A name as the words below are compared with it: lower case, without accents, with a space at both ends. */
 const said = (s: string) =>
-  ` ${unmarked(s)
-    .replace(/ß/g, "ss")
-    .replace(/œ/gi, "oe")
-    .toLowerCase()
+  ` ${folded(s)
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()} `;
 const sectionWords = forSpeech(s => ({
@@ -76,15 +110,17 @@ const sectionWords = forSpeech(s => ({
     words.split(",").map(w => ({ section, word: said(w).trim() })),
   ),
   anywhere: Object.entries(s?.anywhere ?? {}).map(([section, p]) => ({ section, is: new RegExp(p, "u") })),
+  before: new RegExp(`(?:^| )(?:${s?.before ?? ""})?$`, "u"),
+  after: new RegExp(`^(?:${s?.after ?? "n|en|e|er|r|s|es|x|ne|nes"})? `, "u"),
 }));
 /**
  * The section a name belongs in by the words of the language in use, or "". A word counts with an ending more ("tomate"
- * in "tomates"), and in German also at the end of a longer one ("saft" in "Apfelsaft").
+ * in "tomates"), in German also at the end of a longer one ("saft" in "Apfelsaft"), and in Japanese anywhere.
  */
 export function sectionIn(name: string): string {
   if (!speech) return "";
   const n = said(name),
-    { words, anywhere } = sectionWords();
+    { words, anywhere, before, after } = sectionWords();
   for (const { section, is } of anywhere) if (is.test(n)) return section;
   const main = speech.until ? `${n.split(new RegExp(speech.until, "u"))[0]!.trimEnd()} ` : n;
   let best = "",
@@ -92,9 +128,10 @@ export function sectionIn(name: string): string {
   for (const { section, word } of words)
     for (let at = main.indexOf(word); at > 0; at = main.indexOf(word, at + 1)) {
       const end = at + word.length,
-        starts = main[at - 1] === " ",
-        ends = /^(?:n|en|e|er|r|s|es|x|ne|nes)? /.test(main.slice(end));
-      if (!ends || !(starts || speech.head === "last")) continue;
+        anywhere = RUNS_ON.test(word),
+        starts = anywhere || speech.joined || before.test(main.slice(0, at)),
+        ends = anywhere || after.test(main.slice(end));
+      if (!starts || !ends) continue;
       const value = (speech.head === "first" ? 1000 - at : end) * 100 + word.length;
       if (value > score) {
         best = section;

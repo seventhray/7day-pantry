@@ -1,56 +1,17 @@
 // How this device's region writes things. Days and months are in the language of the app's texts, in the region's order:
 // a German device whose app is in English gets "Saturday 26 Dec" and "3,49 €".
-import { REGIONS } from "../../shared/money.ts";
+import { figuresIn, REGION, regionHere, said, writing, type Said } from "./writing.ts";
 import { language } from "./words.ts";
 
-type Said = Intl.Locale & {
-  getTimeZones?: () => string[] | undefined;
-  timeZones?: string[];
-  getWeekInfo?: () => { firstDay: number };
-  weekInfo?: { firstDay: number };
-};
-const said = (() => {
-  try {
-    return new Intl.Locale(navigator.language);
-  } catch {
-    return new Intl.Locale("en-US");
-  }
-})();
-
-const zonesOf = (region: string) => {
-  const l = new Intl.Locale(`und-${region}`) as Said;
-  return l.getTimeZones?.() ?? l.timeZones ?? [];
-};
-/**
- * Where the device is, by its clock, else by its language: plenty of phones in Berlin are set to English (US), and
- * their shops still take euros. Firefox doesn't say which clocks a region has.
- */
-export function regionHere(): string {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone,
-    here = (r?: string) => !!r && zonesOf(r).includes(zone);
-  return (here(said.region) ? said.region : REGIONS.find(here)) ?? said.maximize().region ?? "US";
-}
-
-/** The region whose way of writing is used: the one the device's language names. "en" alone names none. */
-const REGION = said.region ?? regionHere();
-const known = (l: string) => new Intl.DateTimeFormat(l).resolvedOptions().locale === l;
-/** English as that region writes it. Where there is none, 26 Dec, as in most of the world. */
-const ENGLISH = known(`en-${REGION}`) ? `en-${REGION}` : "en-001";
-/** The language of the texts, as that region writes it. */
-const here = () => {
-  const there = new Intl.Locale(language, { region: REGION }).toString();
-  return language === "en" ? ENGLISH : known(there) ? there : (language as string);
-};
-/** Numbers as the region writes them, in the digits the rest of the page has. */
-const NUMBERS = ["Latn", "Cyrl", "Grek"].includes(said.maximize().script ?? "")
-  ? new Intl.Locale(said.baseName, { region: REGION, numberingSystem: "latn" }).toString()
-  : ENGLISH;
+export { regionHere };
 const CLOCK = new Intl.DateTimeFormat(navigator.language, { hour: "numeric" }).resolvedOptions().hourCycle;
-
-/** The months and years are the ones the app's calendar shows, and the digits the ones its numbers have. */
-const COMMON = { calendar: "gregory", numberingSystem: "latn" } as const;
+/** The calendar and the digits of the texts, for a date. */
+const own = () => {
+  const { calendar, digits } = writing(language);
+  return { calendar, numberingSystem: digits };
+};
 const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) =>
-  new Date(at).toLocaleDateString(here(), { ...o, ...COMMON });
+  new Date(at).toLocaleDateString(writing(language).dates, { ...o, ...own() });
 /** "Saturday" */ export const weekday = date({ weekday: "long" });
 /** "Sat" */ export const shortWeekday = date({ weekday: "short" });
 /** "26 Dec" */ export const shortDate = date({ month: "short", day: "numeric" });
@@ -62,24 +23,49 @@ const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) =>
 /** "December 2026" */ export const monthYear = date({ month: "long", year: "numeric" });
 /** "14:05" or "2:05 PM" */
 export const clock = (at: Date | number) =>
-  new Date(at).toLocaleTimeString(here(), { hour: "numeric", minute: "2-digit", hourCycle: CLOCK, ...COMMON });
+  new Date(at).toLocaleTimeString(writing(language).dates, {
+    hour: "numeric",
+    minute: "2-digit",
+    hourCycle: CLOCK,
+    ...own(),
+  });
 
+const midnight = (d: Date, by: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + by);
+/** The days of the month a day is in, by the calendar of the texts: Persian months begin around the 21st. */
+export function daysOfMonth(at: Date): Date[] {
+  const { calendar } = writing(language),
+    name = new Intl.DateTimeFormat("en", { calendar, era: "short", year: "numeric", month: "numeric" }),
+    of = (d: Date) => name.format(d),
+    day = midnight(at, 0),
+    days = [day];
+  while (of(midnight(days[0]!, -1)) === of(day)) days.unshift(midnight(days[0]!, -1));
+  while (of(midnight(days.at(-1)!, 1)) === of(day)) days.push(midnight(days.at(-1)!, 1));
+  return days;
+}
+
+/** The locale that money and sizes are written in. */
+export const numbers = () => writing(language).numbers;
 /** "1,500" */
-export const number = (n: number) => n.toLocaleString(NUMBERS);
+export const number = (n: number) => n.toLocaleString(numbers());
 /** "1.5", for a field to type in and beside a unit. */
 export const plainNumber = (n: number, digits = 2) =>
-  n.toLocaleString(NUMBERS, { maximumFractionDigits: digits, useGrouping: false });
+  n.toLocaleString(numbers(), { maximumFractionDigits: digits, useGrouping: false });
 /** "6.0" */
 export const fixedNumber = (n: number, digits: number) =>
-  n.toLocaleString(NUMBERS, { minimumFractionDigits: digits, maximumFractionDigits: digits });
-export { NUMBERS };
+  n.toLocaleString(numbers(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** "40%" */
+export const percent = (n: number) => n.toLocaleString(numbers(), { style: "percent" });
+/** A number as it is, in the digits of the texts: what stands by itself, outside of t(). */
+export const figures = (n: number | string) => figuresIn(language, n);
 
 /** "name, source and notes" */
 export const listOf = (parts: string[]) =>
   new Intl.ListFormat(language === "en" ? "en-GB" : language, { type: "conjunction" }).format(parts);
 
-/** Names in the order the device's language has them. */
-export const IN_ORDER = new Intl.Collator(navigator.language, { numeric: true });
+/** Names in the order the app's language has them, or in English the device's: people type them in their own. */
+let order: Intl.Collator | undefined;
+export const inOrder = (a: string, b: string) =>
+  (order ??= new Intl.Collator(language === "en" ? navigator.language : language, { numeric: true })).compare(a, b);
 
 // Regions whose week doesn't start on Monday, for Firefox, which does not say.
 const SUNDAY =

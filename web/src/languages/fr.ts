@@ -105,6 +105,22 @@ export const speech: Speech = {
       "eau(?:\\s+(?:froide|chaude|tiède))?|glaçons|sel|poivre|sel\\s+et\\s+poivre|sel,?\\s+poivre|gros\\s+sel|poivre\\s+noir",
     heading: "pour\\s+(?:le|la|les|l['’])",
   },
+  page: {
+    ingredients: "ingrédients?|il vous faut",
+    steps: "préparation|instructions?|étapes|réalisation|recette|progression",
+    notes: "notes?|conseils?|astuces?|remarques?",
+    serves: "pour|portions?|parts|personnes",
+    top: "temps|préparation|cuisson|repos|total",
+    source: "source|de|origine",
+    categories: "catégories?|étiquettes?|mots[- ]clés",
+  },
+  columns: {
+    item: "articles?|produits?|nom|ingrédients?|aliments?",
+    qty: "quantités?|qté\\.?|nombre",
+    unit: "unités?|mesure",
+    note: "notes?|remarques?|commentaires?|détails?|description",
+    done: "achetée?|fait|cochée?",
+  },
   times: {
     hour: "heures?",
     minute: "minutes?|mins?|mn",

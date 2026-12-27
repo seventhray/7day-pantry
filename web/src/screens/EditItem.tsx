@@ -1,12 +1,12 @@
 // One item's details: amount, note, section, where to buy it, its other names.
 import { useMemo, useState } from "react";
 import { Typed } from "./fields.tsx";
-import { shortDate } from "../locale.ts";
+import { figures, shortDate } from "../locale.ts";
 import { itemTwins } from "../../../shared/item-match.ts";
 import { priceFits } from "../../../shared/totals.ts";
-import { plain, readPrice, money, sizeText, loose } from "../format.ts";
-import { called, walkingOrder, estimate } from "../overlay.ts";
-import { keyOf, normalUnit, MAX_AMOUNT, commonUnits, unitName } from "../parse.ts";
+import { plain, readPrice, money, sizeText } from "../format.ts";
+import { asSpelled, called, walkingOrder, estimate } from "../overlay.ts";
+import { keyOf, normalUnit, MAX_AMOUNT, commonUnits, unitName, loose } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store, Item } from "../store.ts";
 import { CloseIcon, PlusIcon, MinusIcon, BookIcon } from "./icons.tsx";
@@ -67,7 +67,7 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
       },
     });
   const add = () => {
-    const also = text.replace(/\s+/g, " ").trim(),
+    const also = asSpelled(d, text.replace(/\s+/g, " ").trim()),
       k = keyOf(also);
     if (!k || k === itemKey) return close();
     const go = () => {
@@ -326,7 +326,7 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
         <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label={t("Fewer")}>
           <MinusIcon size={18} />
         </button>
-        <b>{qty}</b>
+        <b>{figures(qty)}</b>
         <button onClick={() => setQty(Math.min(MAX_AMOUNT, qty + 1))} aria-label={t("More")}>
           <PlusIcon size={18} />
         </button>

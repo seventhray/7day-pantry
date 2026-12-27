@@ -5,6 +5,30 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.18.0, December 27, 2026
+
+New:
+
+- Lists and recipes work in every script. Names in Chinese, Japanese and Thai, which are written without spaces, are searched, matched and merged
+  like the others, and so are Turkish names with ı and İ.
+- Receipts in Arabic, Cyrillic, Devanagari, Greek, Korean, Tamil, Telugu and Thai letters are read on the device. The device downloads the reader
+  for its own language, about 8 MB more, or 14 MB for Korean.
+- Totals, taxes and dates on receipts are found in more languages.
+- A pasted recipe or a list in a table can have its headings in Spanish, French or German, such as Ingredientes or Zutaten. Text files from
+  older programs are read in other alphabets too.
+- Join and recovery codes can be typed with a keyboard for another script.
+- The app is ready for a translation into any language: with its own digits and calendar, its own words for amounts, and its own order of number
+  and unit. docs/WRITING.md says how to add one.
+
+Fixed:
+
+- In Spanish, French and German the sizes of cans, bottles and pieces were in English. It is now "12 Stück" and "0,25 €/Stück".
+- One word on the receipt screen was in English in the other languages.
+- In Spanish, French and German a recipe's ingredient could be taken for another food whose name begins the same: "pommes de terre" was added to
+  Pommes. "Leche" is now also found as Leche entera on the list.
+
+For people who run a server: the receipt reader's container is built again, and `scripts/deploy.sh` downloads 67 MB of models.
+
 ## 1.17.0, December 27, 2026
 
 New:

@@ -433,6 +433,14 @@ msgid_plural "{n} days"
 msgstr[0] "{n} jour"
 msgstr[1] "{n} jours"
 
+#. A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first.
+#: format.ts
+#: parse.ts
+#, python-brace-format
+msgctxt "amount"
+msgid "{n} {unit}"
+msgstr "{n} {unit}"
+
 #: heard.ts
 msgid "This device is already in a household."
 msgstr "Cet appareil est déjà dans un foyer."
@@ -4195,16 +4203,19 @@ msgid "Show the receipt"
 msgstr "Afficher le ticket"
 
 #: screens/Receipt.tsx
-msgid "The receipt reader (45 MB) is still downloading."
-msgstr "Le lecteur de tickets (45 Mo) est encore en cours de téléchargement."
+#, python-brace-format
+msgid "The receipt reader ({size} MB) is still downloading."
+msgstr "Le lecteur de tickets ({size} Mo) est encore en cours de téléchargement."
 
 #: screens/Receipt.tsx
-msgid "Couldn't download the receipt reader (45 MB)."
-msgstr "Impossible de télécharger le lecteur de tickets (45 Mo)."
+#, python-brace-format
+msgid "Couldn't download the receipt reader ({size} MB)."
+msgstr "Impossible de télécharger le lecteur de tickets ({size} Mo)."
 
 #: screens/Receipt.tsx
-msgid "Not enough storage on this device for the receipt reader (45 MB)."
-msgstr "Pas assez d'espace sur cet appareil pour le lecteur de tickets (45 Mo)."
+#, python-brace-format
+msgid "Not enough storage on this device for the receipt reader ({size} MB)."
+msgstr "Pas assez d'espace sur cet appareil pour le lecteur de tickets ({size} Mo)."
 
 #: screens/Receipt.tsx
 msgid "No text found in the photo."
@@ -4349,8 +4360,9 @@ msgid "Cancel the scan"
 msgstr "Annuler le scan"
 
 #: screens/Receipt.tsx
-msgid "Downloading the receipt reader (45 MB). This only happens once."
-msgstr "Téléchargement du lecteur de tickets (45 Mo). Cela n'arrive qu'une fois."
+#, python-brace-format
+msgid "Downloading the receipt reader ({size} MB). This only happens once."
+msgstr "Téléchargement du lecteur de tickets ({size} Mo). Cela n'arrive qu'une fois."
 
 #: screens/Receipt.tsx
 msgid "Waiting for a connection. The receipt will be read automatically."
@@ -4547,6 +4559,11 @@ msgstr[1] "{n} modifications de ce ticket n'ont pas pu être enregistrées."
 #: screens/Trip.tsx
 msgid "Retry"
 msgstr "Réessayer"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} each"
+msgstr "{price} pièce"
 
 #: screens/Receipt.tsx
 msgid "New on this receipt"

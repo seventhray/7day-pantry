@@ -116,7 +116,7 @@
 .join-code {
   font-family: var(--mono);
   font-size: calc(0.65rem + 11.05px);
-  letter-spacing: 0.06em;
+  letter-spacing: calc(0.06em * var(--spaced));
   text-align: center;
   margin: calc(var(--u) * 8) 0;
 }

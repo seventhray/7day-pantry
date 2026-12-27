@@ -9,7 +9,7 @@ export function abbreviates(token: string, word: string): boolean {
     return false;
   // Abbreviations drop vowels ("MLK", "CHKN"). One that keeps a vowel is the word's own beginning up to there: "CARS"
   // is no "crackers".
-  const v = token.slice(1).search(/[AEIOU]/) + 1;
+  const v = token.slice(1).search(/[AEIOUАЕЁИОУЫЭЮЯІЇЄΑΕΗΙΟΥΩ]/) + 1;
   if (v && token.slice(0, v + 1) !== word.slice(0, v + 1)) return false;
   let i = 0;
   for (const c of word) if (c === token[i]) i++;

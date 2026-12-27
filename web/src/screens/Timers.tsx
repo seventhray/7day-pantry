@@ -7,6 +7,7 @@ import { loadTheme } from "../theme.ts";
 import * as T from "../timers.ts";
 import { CloseIcon, PauseIcon, PlayIcon, TimerIcon } from "./icons.tsx";
 import { Written } from "./fields.tsx";
+import { figures } from "../locale.ts";
 import { t } from "../words.ts";
 
 /** The screen stays on for a timer that ends within this time: longer ones are not waited for beside the phone. */
@@ -16,9 +17,11 @@ const WAIT_MS = 4 * 3600_000;
 function clock(ms: number) {
   const s = Math.max(0, ms) / 1000,
     two = (n: number) => String(Math.floor(n)).padStart(2, "0");
-  return s >= 3600
-    ? `${Math.floor(s / 3600)}:${two((s % 3600) / 60)}:${two(s % 60)}`
-    : `${Math.floor(s / 60)}:${two(s % 60)}`;
+  return figures(
+    s >= 3600
+      ? `${Math.floor(s / 3600)}:${two((s % 3600) / 60)}:${two(s % 60)}`
+      : `${Math.floor(s / 60)}:${two(s % 60)}`,
+  );
 }
 
 export function Timers({ onOpen }: { onOpen: (recipeUid: string) => void }) {

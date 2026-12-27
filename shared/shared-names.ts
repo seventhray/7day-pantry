@@ -57,13 +57,13 @@ export function asPrinted(v: unknown): Printed | null {
     code = inOrder(o["code"]);
   if (RAW.test(raw) || placed(raw)) return null;
   if (!/^(?:\d{4,14})?$/.test(code)) return null;
-  if (text.length < 3 || text.length > 60 || !/\p{L}{2}/u.test(text) || !plain(text)) return null;
+  if (text.length < 3 || text.length > 60 || !/\p{L}\p{M}*\p{L}|\p{sc=Han}/u.test(text) || !plain(text)) return null;
   return { store: chainOf(inOrder(o["store"])), text, code };
 }
 /** A product's name in good order, or "". */
 export const asName = (v: unknown): string => {
   const name = inOrder(v);
-  return name.length < 2 || name.length > 40 || !/\p{L}{2}/u.test(name) || !plain(name) ? "" : name;
+  return name.length < 2 || name.length > 40 || !/\p{L}\p{M}*\p{L}|\p{sc=Han}/u.test(name) || !plain(name) ? "" : name;
 };
 /** A correction in good order, or null for one that isn't sent or taken. */
 export function asCorrection(v: unknown): Correction | null {

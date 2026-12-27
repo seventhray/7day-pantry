@@ -1,6 +1,7 @@
 import type { ServerResponse, IncomingMessage } from "node:http";
 import { storeCurrency, CURRENCIES } from "../shared/money.ts";
 import { clean, codesOf } from "../shared/receipt-names.ts";
+import { scriptFor } from "../shared/reader-files.ts";
 import { domainOf } from "../shared/stores.ts";
 import { sql, sender, identityOf } from "./database.ts";
 import { has, NOT_HERE } from "./extras.ts";
@@ -144,6 +145,14 @@ function withoutNames(req: IncomingMessage): HouseholdNames {
   };
 }
 
+/** "uk-UA,uk;q=0.9,en;q=0.8" */
+const scriptOf = (req: IncomingMessage) =>
+  scriptFor(
+    String(req.headers["accept-language"] ?? "")
+      .split(",", 10)
+      .map(l => l.split(";")[0]!.trim()),
+  );
+
 export async function receiptStart(req: IncomingMessage, res: ServerResponse) {
   const who = await sender(req, res);
   if (!who) return;
@@ -162,8 +171,9 @@ export async function receiptStart(req: IncomingMessage, res: ServerResponse) {
         return [413, "That photo is too big."];
       }
       if (image.length < 1000 || image[0] !== 0xff || image[1] !== 0xd8) return [400, "That isn't a JPEG photo."];
-      if (urlOf(req).searchParams.get("rows") === "1") return { kind: "rows", image, household: withoutNames(req) };
-      return { kind: "receipt", image, household: await namesOf(who.hh) };
+      if (urlOf(req).searchParams.get("rows") === "1")
+        return { kind: "rows", image, household: { ...withoutNames(req), script: scriptOf(req) } };
+      return { kind: "receipt", image, household: { ...(await namesOf(who.hh)), script: scriptOf(req) } };
     },
     true,
   ); // it is read while the app is used for something else, or closed

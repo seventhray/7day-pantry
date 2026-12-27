@@ -1,8 +1,8 @@
 // The recipe box: search, sort, export.
 import { useState, useMemo, useEffect } from "react";
+import { loose } from "../parse.ts";
 import { Dots, Typed, Written } from "./fields.tsx";
-import { loose } from "../format.ts";
-import { IN_ORDER } from "../locale.ts";
+import { inOrder } from "../locale.ts";
 import { dayKey } from "../days.ts";
 import { type ExportKind, exportFile, toText } from "../exports.ts";
 import { has } from "../extras.ts";
@@ -115,7 +115,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
       ),
       howMany = (r: Recipe) => count.get(r.uid) ?? 0;
     const name = new Map((d.recipes ?? []).map(r => [r.uid, letters(r.name)])),
-      byName = (a: Recipe, b: Recipe) => IN_ORDER.compare(name.get(a.uid)!, name.get(b.uid)!);
+      byName = (a: Recipe, b: Recipe) => inOrder(name.get(a.uid)!, name.get(b.uid)!);
     // What has nothing to sort by (never made, no ingredients) comes last either way.
     const none = (r: Recipe) => Number(sort === "made" ? !made.has(r.uid) : sort === "few" ? !howMany(r) : false),
       turn = down ? -1 : 1;

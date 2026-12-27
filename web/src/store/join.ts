@@ -202,8 +202,7 @@ const sha256 = async (code: string) =>
     .map(b => b.toString(16).padStart(2, "0"))
     .join("");
 
-/** A join code as typed or read aloud: dashes, spaces and lower case are all fine. */
-export const cleanCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+export const cleanCode = cleanSecret;
 
 /** What someone typed or pasted into the code box: a code, a code with dashes, or the whole join link. */
 export const codeFrom = (text: string) => {

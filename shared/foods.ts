@@ -3,8 +3,8 @@
 // (SR Legacy, in the public domain), under the number of each food there. A cup known by its spoons is 16 tablespoons
 // or 48 teaspoons, a head of garlic ten cloves, and one of a juice what a fruit gives. Peel and bone are left out, so what is bought weighs a little more.
 
-import { unmarked } from "./letters.ts";
-import { speech, type Speech } from "./speech.ts";
+import { atOdds, folded, wordsIn } from "./letters.ts";
+import { forSpeech, headOf, speech, type Speech } from "./speech.ts";
 
 export type Food = {
   /** What it is called. The last word says what it is. */ names: string[];
@@ -333,11 +333,8 @@ const englishSingular = (w: string) =>
         : w;
 const SMALL = new Set(["of", "and", "the", "a", "an"]);
 const wordsOf = (s: string) =>
-  unmarked(s.toLowerCase())
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
-    .trim()
-    .split(" ")
-    .filter(w => w && !SMALL.has(w))
+  wordsIn(folded(s))
+    .filter(w => !SMALL.has(w))
     .map(w => singular(w).replace(/^(lea|hal|loa)ve$/, "$1f"));
 const BY_LAST = new Map<string, { words: string[]; food: Food }[]>();
 for (const food of FOODS)
@@ -362,6 +359,11 @@ export function foodOf(name: string): Food | undefined {
   }
   return undefined;
 }
+/** The words that say what a thing is, by the end they stand at. */
+export const headsOf = (words: string[], head: ReturnType<typeof headOf>): string[] =>
+  (head === "first" ? [words[0]] : head === "either" ? [words[0], words.at(-1)] : [words.at(-1)]).filter(
+    (w): w is string => !!w,
+  );
 const parts = (name: string) => [name, ...(/\bor\b|\//i.test(name) ? name.split(/\s+or\s+|\//i) : [])];
 /** Another thing made of what comes before it: "tomato soup" is no tomato. */
 const MADE = new Set(
@@ -369,19 +371,35 @@ const MADE = new Set(
     " ",
   ),
 );
+/** The foods whose names are several words in the language in use: "pomme de terre" is no apple. */
+const LONG = forSpeech(s =>
+  Object.values(s?.sections ?? {})
+    .flatMap(list => list.split(","))
+    .map(n => ` ${wordsOf(n).join(" ")} `)
+    .filter(n => n.trim().includes(" "))
+    .sort((a, b) => b.length - a.length),
+);
+const longIn = (name: string) => {
+  const words = ` ${wordsOf(name).join(" ")} `;
+  return LONG().find(n => words.includes(n)) ?? "";
+};
+/** Whether one of the names is such a food and the other isn't. */
+export const longApart = (a: string, b: string) => longIn(a) !== longIn(b);
 /**
  * Whether an ingredient can be that item, going by the foods their names say: roma tomatoes can be Tomatoes, flour
  * tortillas can't be Flour. With "or" between two foods, either will do.
  */
 export function sameKind(ingredient: string, item: string): boolean {
+  if (atOdds(ingredient, item)) return false;
   const is = foodOf(item),
     those = parts(ingredient).map(foodOf),
-    last = wordsOf(ingredient).at(-1) ?? "";
-  // By the word that says what it is: "salsa de tomate" is no tomato, and a black bean is a bean.
-  if (speech) {
-    const words = wordsOf(ingredient);
-    return wordsOf(item).includes((speech.head === "first" ? words[0] : words.at(-1)) ?? "");
-  }
+    words = wordsOf(ingredient),
+    last = words.at(-1) ?? "",
+    head = headOf(ingredient);
+  // By the word that says what it is: "salsa de tomate" is no tomato, and a black bean is a bean. Foods with English
+  // names are known, also on a device in a language the app doesn't have.
+  if (longApart(ingredient, item)) return false;
+  if (head && (speech || !(is && those[0]))) return headsOf(words, head).some(w => wordsOf(item).includes(w));
   if (is && those[0]) return those.some(f => !!f && (f === is || (!!f.kin && f.kin === is.kin)));
   return !MADE.has(last) || wordsOf(item).includes(last);
 }

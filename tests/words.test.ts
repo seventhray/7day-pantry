@@ -125,53 +125,33 @@ check(
   })(),
 );
 
-// the plural rules, against the ones the browser has (Unicode's CLDR), for whole numbers
-const COUNTS = [...Array(131).keys(), 200, 201, 202, 205, 211, 1000, 1001, 1002, 1011];
-for (const l of [
-  "ar",
-  "be",
-  "cs",
-  "de",
-  "en",
-  "es",
-  "fr",
-  "ga",
-  "he",
-  "hr",
-  "it",
-  "ja",
-  "ko",
-  "lt",
-  "lv",
-  "nl",
-  "pl",
-  "pt",
-  "ro",
-  "ru",
-  "sk",
-  "sl",
-  "sr",
-  "sv",
-  "tr",
-  "uk",
-  "vi",
-  "zh",
-]) {
-  const head = newPo(l).head,
-    form = formOf(head),
-    theirs = new Intl.PluralRules(l),
-    pairs = new Map<string, Set<number>>();
-  for (const n of COUNTS)
-    (pairs.get(theirs.select(n)) ?? pairs.set(theirs.select(n), new Set()).get(theirs.select(n))!).add(form(n));
-  check(
-    `${l}: numbers take the ${formsOf(head).count} forms they should`,
-    pairs.size === formsOf(head).count &&
-      [...pairs.values()].every(x => x.size === 1) &&
-      new Set([...pairs.values()].map(x => [...x][0])).size === pairs.size
-      ? []
-      : [...pairs].map(([k, x]) => `${k}: ${[...x]}`),
-  );
-}
+// The plural rules, against the ones the browser has (Unicode's CLDR), for whole numbers up to a thousand, in every
+// language it knows: each of its categories is one form, and no two are the same.
+const LETTERS = [..."abcdefghijklmnopqrstuvwxyz"],
+  pairs = LETTERS.flatMap(a => LETTERS.map(b => a + b)),
+  tags = [...pairs, ...pairs.flatMap(p => LETTERS.map(c => p + c)), "pt-PT", "pt-BR", "zh-Hant", "sr-Latn"],
+  every = [
+    ...new Set(tags.filter(l => Intl.PluralRules.supportedLocalesOf(l).length).map(l => new Intl.Locale(l).toString())),
+  ];
+check(
+  `numbers take the forms they should in all ${every.length} languages there are rules for`,
+  every.flatMap(l => {
+    const head = { "Plural-Forms": pluralRule(l) },
+      form = formOf(head),
+      theirs = new Intl.PluralRules(l),
+      took = new Map<string, Set<number>>();
+    for (let n = 0; n < 1000; n++) {
+      const k = theirs.select(n);
+      took.set(k, (took.get(k) ?? new Set()).add(form(n)));
+    }
+    const right =
+      took.size === formsOf(head).count &&
+      new Set([...took.values()].flatMap(x => [...x])).size === took.size &&
+      [...took.values()].every(x => x.size === 1);
+    return right ? [] : [`${l}: ${[...took].map(([k, x]) => `${k}: ${[...x]}`).join("; ")}`];
+  }),
+);
+check("(there are more than 150)", every.length > 150 ? [] : [String(every.length)]);
 
 // which language a device gets
 for (const [wanted, have, best] of [

@@ -2,7 +2,7 @@
 // them, and the part of a recipe's form that ticks them. What they are is in shared/categories.ts.
 import { useEffect, useRef, useState } from "react";
 import * as S from "../store.ts";
-import { RenameField, Typed } from "./fields.tsx";
+import { isEnter, RenameField, Typed } from "./fields.tsx";
 import { ConfirmSheet, Sheet } from "./Sheet.tsx";
 import { TrashIcon, ViewIcon } from "./icons.tsx";
 import {
@@ -10,6 +10,7 @@ import {
   categoriesOf,
   categoryLine,
   categoryName,
+  namesTyped,
   recategorized,
   sameCategory,
 } from "../../../shared/categories.ts";
@@ -193,14 +194,7 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
 
 /** What was typed goes with those ticked: one the household has already, in its spelling. */
 export function withTyped(tags: string, typed: string, all: string[]): string {
-  return categoryLine([
-    tags,
-    ...typed
-      .split(",")
-      .map(categoryName)
-      .filter(Boolean)
-      .map(t => all.find(a => sameCategory(a, t)) ?? t),
-  ]);
+  return categoryLine([tags, ...namesTyped(typed).map(t => all.find(a => sameCategory(a, t)) ?? t)]);
 }
 /** In a recipe's form: the household's categories to tick, and a new one. */
 export function CategoryPicker({
@@ -224,7 +218,7 @@ export function CategoryPicker({
     setFull(want.some(w => !now.some(c => sameCategory(c, w))));
     onChange(next, left);
   };
-  const add = () => put(withTyped(tags, typed, all), typed.split(",").map(categoryName).filter(Boolean), "");
+  const add = () => put(withTyped(tags, typed, all), namesTyped(typed), "");
   return (
     <div className="cat-pick" role="group" aria-label={t("Categories")}>
       <span className="cat-title">{t("Categories")}</span>
@@ -252,7 +246,7 @@ export function CategoryPicker({
           value={typed}
           onChange={e => onChange(tags, e.target.value)}
           onKeyDown={e => {
-            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+            if (isEnter(e)) {
               e.preventDefault();
               add();
             }

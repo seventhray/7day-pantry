@@ -8,6 +8,7 @@ import net from "node:net";
 import https from "node:https";
 import http from "node:http";
 
+import { textOf } from "../shared/charset.ts";
 import { fromModel, recipesInHtml, type Imported } from "../shared/import-read.ts";
 import { LLM, LLM_MODEL } from "./settings.ts";
 export * from "../shared/import-read.ts";
@@ -121,7 +122,7 @@ export async function fetchPage(u: string, { timeoutMs = 15000, max = 6 * 1024 *
   for (let hop = 0; hop < 5; hop++) {
     if (!/^https:\/\//i.test(url)) throw new Error("only https links");
     const r = await getOnce(url, { timeoutMs, max });
-    if (r.bytes) return r.bytes.toString("utf8");
+    if (r.bytes) return textOf(r.bytes, [], r.type);
     url = r.redirect;
   }
   throw new Error("too many redirects");

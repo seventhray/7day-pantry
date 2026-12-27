@@ -11,6 +11,8 @@
 import { oneEach, type Ocr, type RawReceipt, type Receipt } from "../shared/receipt-ocr.ts";
 import { monthFirst } from "../shared/money.ts";
 import { composeReceipt, currencyOf, readRows, tidy, type Taught } from "../shared/receipt-names.ts";
+import { inScript } from "../shared/ocr-steps.ts";
+import { SCRIPTS, type Script } from "../shared/reader-files.ts";
 import { LLM, LLM_MODEL, OCR } from "./settings.ts";
 export { tidy };
 
@@ -129,10 +131,22 @@ export async function readReceipt(
 // shared/receipt-ocr.ts, and each line is named from what the household already knows: its receipt dictionary, the
 // barcode numbers its receipts saved on store offers, its item names. The vision model is the fallback (readReceipt above).
 
-/** The OCR service's text boxes for a photo, or null when it is not running or can't read it. */
-export async function ocrPhoto(image: Uint8Array, { timeoutMs = 30000 } = {}): Promise<Ocr | null> {
+/**
+ * The OCR service's text boxes for a photo, or null when it is not running or can't read it. script: one the sender
+ * reads that has a reader of its own. It is used if the receipt turns out to be in it.
+ */
+export async function ocrPhoto(
+  image: Uint8Array,
+  { timeoutMs = 30000, script = null as Script | null } = {},
+): Promise<Ocr | null> {
+  const own = script && (await boxesFrom(`${OCR}?script=${SCRIPTS[script]}`, image, timeoutMs)),
+    lines = own ? own.lines.map(l => l.text) : [];
+  if (script && inScript(script, lines)) return own;
+  return boxesFrom(OCR, image, timeoutMs);
+}
+async function boxesFrom(url: string, image: Uint8Array, timeoutMs: number): Promise<Ocr | null> {
   if (!OCR) return null;
-  const r = await fetch(OCR, {
+  const r = await fetch(url, {
     method: "POST",
     headers: { "content-type": "image/jpeg" },
     body: image,
@@ -172,10 +186,10 @@ export function readReceiptOcr(
 /** A photo's rows, for a phone that puts the receipt together itself. */
 export async function readPhotoRows(
   image: Uint8Array,
-  { stores, currency, money }: HouseholdNames,
+  { stores, currency, money, script }: HouseholdNames,
 ): Promise<{ read: { raw: RawReceipt; currency: string } | null; how: string }> {
   const t0 = Date.now(),
-    ocr = await ocrPhoto(image),
+    ocr = await ocrPhoto(image, { script }),
     read = ocr && readRows(ocr, { stores, currency, money });
   return {
     read: read?.raw.lines.length ? read : null,
@@ -194,6 +208,7 @@ export type HouseholdNames = {
   /** Other names, in lower case, to the item each is for. */ also?: Map<string, string>;
   /** What its receipts are in. */ currency?: string;
   /** Its stores with prices in another currency, by name. */ money?: Map<string, string>;
+  /** What whoever sent it reads, by the languages their browser asks for. */ script?: Script | null;
 };
 
 /**
@@ -203,10 +218,10 @@ export type HouseholdNames = {
  */
 export async function readReceiptPhoto(
   image: Uint8Array,
-  { names, printed, ...household }: HouseholdNames,
+  { names, printed, script, ...household }: HouseholdNames,
 ): Promise<{ receipt: Receipt; how: string }> {
   const t0 = Date.now(),
-    ocr = await ocrPhoto(image),
+    ocr = await ocrPhoto(image, { script }),
     read = ocr && readReceiptOcr(ocr, names, { ...household, names: printed });
   if (read)
     return {

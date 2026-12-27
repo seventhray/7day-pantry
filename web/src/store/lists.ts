@@ -1,5 +1,5 @@
 // Lists, items, and what the household remembers of them.
-import { type ForRecipe, type Item, namesOf } from "../overlay.ts";
+import { type ForRecipe, type Item, asSpelled, namesOf } from "../overlay.ts";
 import { LIST_KEY, app, bump, n, newId } from "./base.ts";
 import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
@@ -25,8 +25,9 @@ export const setCurrentList = (uid: string) => {
   bump();
 };
 
-export const addItem = (listUid: string, name: string, qty: number, note: string, unit = "") => {
+export const addItem = (listUid: string, typed: string, qty: number, note: string, unit = "") => {
   const itemUid = newId(),
+    name = asSpelled(shown(), typed),
     section = newSection(name, unit);
   queue("addItemWithUnit", { listUid, itemUid, name, qty, note, unit });
   if (section) setSection(itemUid, section);

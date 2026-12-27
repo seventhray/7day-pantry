@@ -132,7 +132,7 @@ textarea {
 input,
 select {
   padding: calc(var(--u) * 7) calc(var(--u) * 10);
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--tall));
 }
 textarea {
   padding: calc(var(--u) * 7) calc(var(--u) * 10);

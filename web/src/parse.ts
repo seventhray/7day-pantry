@@ -1,7 +1,10 @@
-import { plainDigits } from "../../shared/digits.ts";
-import { either, forSpeech, speech } from "../../shared/speech.ts";
+import { digitsAs, narrow, plainDigits } from "../../shared/digits.ts";
+import { METRIC_SIGNS, metricOf } from "../../shared/signs.ts";
+import { alike, capital, folded, seen, UNSPACED, WORD_END, WORD_GAP } from "../../shared/letters.ts";
+import { either, forSpeech, speech, unitSaid } from "../../shared/speech.ts";
 import { MAX_QTY } from "../../shared/totals.ts";
-import { apart } from "./words.ts";
+import { figures } from "./locale.ts";
+import { apart, t, w } from "./words.ts";
 // Units and forms the add box understands, by every way of writing them, to the one the list shows.
 const UNIT_WORDS: Record<string, string> = {
   lb: "lb",
@@ -87,15 +90,15 @@ export const MAX_AMOUNT = MAX_QTY;
 const PLURAL: Record<string, string> = { box: "boxes", bunch: "bunches", loaf: "loaves", dozen: "dozen" };
 /** A unit's word, as people write it, to the app's own: "lbs" to "lb", "latas" to "can" in Spanish. "" for no unit. */
 const unitWord = (word: string): string => {
-  const w = word.toLowerCase().replace(/\.$/, "");
+  const it = alike(word).replace(/\.$/, "");
   if (speech) {
-    for (const [unit, said] of Object.entries(speech.units)) if (said.some(s => s.toLowerCase() === w)) return unit;
-    if (!MEASURES.has(UNIT_WORDS[w] ?? "")) return ""; // an English word is a name's there
+    for (const [unit, said] of Object.entries(speech.units)) if (said.some(s => alike(s) === it)) return unit;
+    if (!MEASURES.has(UNIT_WORDS[it] ?? "")) return metricOf(it); // an English word is a name's there
   }
-  return UNIT_WORDS[w] ?? "";
+  return UNIT_WORDS[it] ?? metricOf(it);
 };
 /** A unit as it is shown, by itself: "can" is "lata" in Spanish. One somebody made up stays as it is. */
-export const unitName = (unit: string, qty = 1) => speech?.units[unit]?.[qty === 1 ? 0 : 1] ?? unit;
+export const unitName = (unit: string, qty = 1) => unitSaid(unit, qty) ?? unit;
 const MEASURES = new Set(["lb", "oz", "kg", "g", "gal", "qt", "pt", "L", "mL", "ct"]);
 /** A unit as the list keeps it: "lbs" and "pounds" are "lb", "Cans" is "can". Unknown units stay as typed. */
 export function normalUnit(unit: string): string {
@@ -109,21 +112,38 @@ export function normalUnit(unit: string): string {
 /** How a quantity and unit read on the list: "×2", "2 lb", "3 cans", "1 bag". */
 export function amount(qty: number, raw: string): string {
   const unit = normalUnit(raw);
-  if (!unit) return qty > 1 ? apart(`×${qty}`) : "";
-  if (speech?.units[unit]) return apart(`${qty} ${unitName(unit, qty)}`);
-  if (/s$/i.test(unit)) return apart(`${qty} ${unit}`); // already plural, or a word like "glass"
-  if (qty === 1 || MEASURES.has(unit) || !/^[a-z]+$/.test(unit)) return apart(`${qty} ${unit}`);
-  return apart(`${qty} ${PLURAL[unit] ?? unit + "s"}`);
+  if (!unit) return qty > 1 ? apart(`×${figures(qty)}`) : "";
+  const of = (said: string) => apart(t("amount/{n} {unit}", { n: qty, unit: said }));
+  if (speech?.units[unit]) return of(unitName(unit, qty));
+  if (/s$/i.test(unit)) return of(unit); // already plural, or a word like "glass"
+  if (qty === 1 || MEASURES.has(unit) || !/^[a-z]+$/.test(unit)) return of(unit);
+  return of(PLURAL[unit] ?? unit + "s");
 }
 
-/** "2 lb of chicken". */
-const LEAD_UNIT = forSpeech(
-  s =>
-    new RegExp(
-      String.raw`^(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}[\p{L}\p{M}]*\.?)\s+(?:${either(String.raw`of\s+`, s?.recipe.of)})?(.+)$`,
-      s ? "iu" : "u",
-    ),
-);
+const N = String.raw`(\d{1,4}(?:[.,]\d{1,3})?)`,
+  escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const entryPatterns = forSpeech(s => {
+  /** Any word, or where no space need follow it, one of the units there are. */
+  const known = [
+      ...Object.values(s?.units ?? {})
+        .flat()
+        .filter(u => RUNS_ON.test(u))
+        .map(escaped),
+      METRIC_SIGNS,
+    ]
+      .sort((a, b) => b.length - a.length)
+      .join("|"),
+    WORD = String.raw`((?:${known})(?<=[${UNSPACED}])|\p{L}[\p{L}\p{M}״"”]*\.?)`,
+    of = `(?:${either(String.raw`of\s+`, s?.recipe.of)})?`;
+  return {
+    /** "2 lb of chicken", "200克面粉". */ LEAD: new RegExp(`^${N}\\s*${WORD}${WORD_GAP}${of}(.+)$`, "iu"),
+    /** "chicken 2 lb", "牛乳2本". */ TRAIL: new RegExp(`^(.+?)${WORD_GAP}${N}\\s*${WORD}$`, "iu"),
+    /** "vikombe 2 unga": the unit before the number, at the start or the end. */
+    UNIT_LEAD: s?.recipe.unitFirst ? new RegExp(`^${WORD}\\s*${N}${WORD_GAP}${of}(.+)$`, "iu") : null,
+    UNIT_TRAIL: s?.recipe.unitFirst ? new RegExp(`^(.+?)${WORD_GAP}${WORD}\\s*${N}$`, "iu") : null,
+  };
+});
+const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
 
 /**
  * What was typed into the add box, as a name, a quantity, a unit and a note.
@@ -131,11 +151,17 @@ const LEAD_UNIT = forSpeech(
  *   "eggs (large)" has the note "large". A bare number name ("7up") stays a name, and so does "7 Up" (numberName).
  */
 export function parseEntry(text: string): { name: string; qty: number; unit: string; note: string } {
-  let s = String(text ?? "")
+  const typed = narrow(seen(String(text ?? "")))
     .normalize("NFC")
-    .replace(/^[\p{Nd}٫]+|[\p{Nd}٫]+(?=\s*[a-z]*\.?$)/giu, n => plainDigits(n).replace("٫", "."))
     .replace(/\s+/g, " ")
     .trim();
+  let s = typed
+    .replace(/^[\p{Nd}٫/]+|[\p{Nd}٫/]+(?=\s*(?:\p{L}[\p{L}\p{M}]*\.?)?(?:\s*\([^)]*\))?\s*$)/gu, n =>
+      plainDigits(n).replace("٫", "."),
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+  const plain = s;
   let note = "",
     unit = "";
   const paren = s.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
@@ -160,8 +186,12 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
   } else if (back && unitWord(back[5]!))
     s = `${back[1]!.trim()} ${Math.round((Number(back[2] ?? 0) + Number(back[3]) / Number(back[4])) * 1000) / 1000} ${back[5]}`;
   let qty = 1;
-  const leadUnit = s.match(LEAD_UNIT());
-  const trailUnit = s.match(/^(.+?)\s+(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}[\p{L}\p{M}]*\.?)$/u);
+  const { LEAD, TRAIL, UNIT_LEAD, UNIT_TRAIL } = entryPatterns(),
+    turned = UNIT_LEAD?.exec(s),
+    turnedBack = UNIT_TRAIL?.exec(s);
+  const leadUnit = turned && unitWord(turned[1]!) ? [s, turned[2]!, turned[1]!, turned[3]!] : s.match(LEAD);
+  const trailUnit =
+    turnedBack && unitWord(turnedBack[2]!) ? [s, turnedBack[1]!, turnedBack[3]!, turnedBack[2]!] : s.match(TRAIL);
   const measured = (n: string, u: string) => {
     const x = Number(n.replace(",", ".")),
       [times, small] = SMALLER[u] ?? [1, u];
@@ -178,7 +208,7 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
   const numberName = (t: string) =>
     /^\d{1,3}\s+(up|musketeers|grain|spice|bean|hour|layer|minute|in\s+1|grand|alarm|way)\b/i.test(t);
   const lead = numberName(s) ? null : s.match(/^(\d{1,3})\s*[x×]?\s+(.+)$/i);
-  const trail = s.match(/^(.+?)\s+[x×]\s*(\d{1,3})$/i);
+  const trail = s.match(new RegExp(`^(.+?)${WORD_GAP}[x×]\\s*(\\d{1,3})$`, "iu"));
   if (leadUnit && unitWord(leadUnit[2]) && !numberName(s)) {
     measured(leadUnit[1], unitWord(leadUnit[2]));
     s = leadUnit[3];
@@ -193,8 +223,9 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
     s = trail[1];
   }
   qty = Math.min(MAX_AMOUNT, Math.max(1, qty || 1));
-  const name = s ? s[0].toUpperCase() + s.slice(1) : "";
-  return { name, qty, unit, note };
+  // A number that belongs to the name keeps its digits.
+  const own = s === plain ? typed : /\d/.test(typed) ? s : digitsAs(typed, s);
+  return { name: capital(own), qty, unit, note };
 }
 
 /** The match key: lower case with single spaces, as the server makes it. */
@@ -203,3 +234,11 @@ export const keyOf = (s: string) =>
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
+/**
+ * A text to search in or for: "creme brulee" finds Crème Brûlée, and とまと finds トマト. Taken apart, so that a word half
+ * typed is found too: the "야" of 양파.
+ */
+export const loose = (s: string) => {
+  const t = keyOf(s);
+  return /^[\x20-\x7e]*$/.test(t) ? t : keyOf(folded(t)).normalize("NFD");
+};

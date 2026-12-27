@@ -9,15 +9,22 @@
 /* A page in a language written from right to left is mirrored: -1 turns what is counted along the line around. */
 :root {
   --along: 1;
+  /* What the script of the app's language changes (words.ts sets data-script): capitals and the space between them, how
+    much higher a line is, and the digits of a numbered list. */
+  --capitals: uppercase;
+  --spaced: 1;
+  --tall: 1;
+  --numerals: decimal;
   /* Inter and EB Garamond cover Latin (with accents), Greek, Cyrillic and Vietnamese. Any other script (Chinese,
     Japanese, Korean, Arabic, Hebrew, Hindi, Thai) and emoji fall through to the phone's own fonts, named here so each
     platform picks its best match in the same style (broader character support). */
   --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --han-ui: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans", "Microsoft YaHei";
+  --han-serif: "Noto Serif CJK SC", "Songti SC";
   --ui:
-    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC",
-    "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", "PingFang SC", "Hiragino Sans",
-    "Microsoft YaHei", sans-serif, var(--emoji);
-  --serif: "EB Garamond Variable", Georgia, "Noto Serif", "Noto Serif CJK SC", "Songti SC", serif, var(--emoji);
+    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic",
+    "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", var(--han-ui), sans-serif, var(--emoji);
+  --serif: "EB Garamond Variable", Georgia, "Noto Serif", var(--han-serif), serif, var(--emoji);
   --mono: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace, var(--emoji);
   --accent: #5c4299;
   --on-accent: #ffffff;
@@ -54,6 +61,60 @@
 }
 [dir="rtl"] {
   --along: -1;
+}
+/* Most scripts have no capitals, and space between the letters would pull Arabic apart. */
+[data-script]:not([data-script="Latn"], [data-script="Cyrl"], [data-script="Grek"], [data-script="Armn"]) {
+  --capitals: none;
+  --spaced: 0;
+}
+/* Marks above and below the letters need a higher line. */
+:is(
+  [data-script="Arab"],
+  [data-script="Thai"],
+  [data-script="Laoo"],
+  [data-script="Khmr"],
+  [data-script="Mymr"],
+  [data-script="Tibt"],
+  [data-script="Deva"],
+  [data-script="Beng"],
+  [data-script="Guru"],
+  [data-script="Gujr"],
+  [data-script="Orya"],
+  [data-script="Taml"],
+  [data-script="Telu"],
+  [data-script="Knda"],
+  [data-script="Mlym"],
+  [data-script="Sinh"]
+) {
+  --tall: 1.2;
+}
+/* Chinese, Japanese and Korean share characters and draw them in their own way. words.ts sets which the device reads. */
+[data-han="ja"] {
+  --han-ui: "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo;
+  --han-serif: "Hiragino Mincho ProN", "Noto Serif CJK JP", "Yu Mincho";
+}
+[data-han="ko"] {
+  --han-ui: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic";
+  --han-serif: AppleMyungjo, "Noto Serif CJK KR", Batang;
+}
+[data-han="hant"] {
+  --han-ui: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei";
+  --han-serif: "Songti TC", "Noto Serif CJK TC", PMingLiU;
+}
+/* Korean breaks a line between words, and Japanese never before a small letter or a mark. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:lang(ja) {
+  line-break: strict;
+}
+/* The same for a name in another script than the app's (Typed in screens/fields.tsx). */
+.joined {
+  letter-spacing: 0;
+}
+.tall {
+  line-height: 1.5;
 }
 .ico.sided {
   transform: scaleX(var(--along));

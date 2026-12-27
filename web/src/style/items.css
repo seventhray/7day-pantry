@@ -13,7 +13,7 @@
   gap: 1px 8px;
   flex: 1;
   min-width: 0;
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--tall));
 }
 .check .name > span:first-child {
   overflow-wrap: anywhere;
@@ -123,7 +123,7 @@
   gap: calc(var(--u) * 8);
   flex: 1;
   min-width: 0;
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--tall));
 }
 /* The name comes first: it has all the room it needs, and wraps between words only where the line is too short for it.
   A note asks for no room of its own and gets what is left. Asking for some and shrinking took a hair off the name too,

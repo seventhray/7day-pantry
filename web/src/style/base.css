@@ -169,6 +169,10 @@ h2 > .wordmark {
   padding-inline-start: calc(var(--u) * 20);
   line-height: 1.4;
 }
+.steps,
+.steps-list {
+  list-style-type: var(--numerals);
+}
 .steps {
   padding-inline-start: calc(var(--u) * 20);
   line-height: 1.6;
@@ -504,8 +508,11 @@ header {
   padding: 8px;
   border-radius: var(--radius);
 }
+.code-box:not(:placeholder-shown) {
+  text-transform: uppercase;
+}
 .code {
   text-align: center;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em * var(--spaced));
   margin: 0;
 }

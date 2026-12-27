@@ -55,7 +55,7 @@ public class Rows extends RemoteViewsService {
 
         private RemoteViews line(JSONObject l) throws JSONException {
             RemoteViews v = of(R.layout.row); boolean ticked = l.has("uid"), done = ticked && Kept.done(lines.taps, l);
-            String name = l.has("n") ? l.getInt("n") + ". " + l.getString("name") : l.getString("name"), qty = l.optString("qty"), note = l.optString("note");
+            String name = l.has("n") ? Lines.step(c, l) : l.getString("name"), qty = l.optString("qty"), note = l.optString("note");
             SpannableString said = new SpannableString(qty.isEmpty() ? name : name + " " + qty); if (done) said.setSpan(new StrikethroughSpan(), 0, name.length(), 0);
             look.text(v, R.id.name, said, 15, done || l.optBoolean("away") ? "muted" : "ink");
             look.text(v, R.id.note, note, 13, "muted"); v.setViewVisibility(R.id.note, note.isEmpty() ? View.GONE : View.VISIBLE);

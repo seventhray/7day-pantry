@@ -4,8 +4,8 @@
   padding: calc(var(--u) * 12) 0 calc(var(--u) * 2);
   font-family: var(--ui);
   font-size: max(0.72rem, 11px);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: var(--capitals);
+  letter-spacing: calc(0.08em * var(--spaced));
 }
 .past-list section:first-child h3 {
   padding-top: 0;
@@ -28,7 +28,7 @@
   display: grid;
   gap: 1px;
   text-align: start;
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--tall));
   padding: calc(var(--u) * 7) 0;
   min-height: calc(var(--u) * 42);
   align-content: center;

@@ -14,7 +14,10 @@ export const OPEN = "⟦",
   CLOSE = "⟧";
 const LONGER = ["ör", "möré", "wörðš", "älšö", "ïñ", "hérê"];
 export function madeUpOf(english: string): string {
-  const said = english.replace(/\{\w+\}|[a-z]/gi, x => ACCENTS[x] ?? x),
+  const said = english
+      .replace(/\{\w+\}|[a-z]/gi, x => ACCENTS[x] ?? x)
+      // A translator writes a number as the language does. 7day is a name.
+      .replace(/(?<![\p{L}\d])\d+(?!\p{L})/gu, n => Number(n).toLocaleString("ar-EG")),
     room = Math.ceil(english.replace(/\{\w+\}/g, "").length * 0.4);
   let more = "";
   for (let i = 0; more.length < room; i++) more += ` ${LONGER[i % LONGER.length]}`;
