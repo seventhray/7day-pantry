@@ -1,6 +1,6 @@
 // Scanning a receipt, and checking what was read before it is saved.
 import { useState, useMemo, useEffect, useLayoutEffect } from "react";
-import { Typed } from "./fields.tsx";
+import { Typed, Careful } from "./fields.tsx";
 import { fixedNumber, plainNumber, dayAndDate } from "../locale.ts";
 import { MAX_PRICE } from "../../../shared/money.ts";
 import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
@@ -20,6 +20,9 @@ import type { Item } from "../store.ts";
 import { CameraIcon, DownIcon, PlusIcon } from "./icons.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { sortedStores } from "./Stores.tsx";
+import { t, many, w, together } from "../words.ts";
+import { rich } from "./rich.tsx";
+import { heard } from "../heard.ts";
 
 /**
  * Scan a paper receipt: take or pick a photo, wait a few seconds while the server reads it, then check each line's
@@ -31,7 +34,7 @@ type Draft = S.Draft;
 type Scan = S.Scan;
 
 const receiptName = (r: S.Receipt) =>
-  r.store ? `${r.store.length > 24 ? `${r.store.slice(0, 23)}…` : r.store} receipt` : "Receipt";
+  r.store ? t("{store} receipt", { store: r.store.length > 24 ? `${r.store.slice(0, 23)}…` : r.store }) : t("Receipt");
 
 /** Receipts being read, or read and waiting, at the top of every tab. One line each, the same height
  *  throughout, so nothing moves when one is ready. */
@@ -40,7 +43,7 @@ const refusedName = (op: Op, d: ReturnType<typeof S.useList>) =>
   String(
     op.args.name ||
       d.items.find(x => x.uid === op.args.itemUid)?.name ||
-      (op.reducer === "learnReceipt" ? "Names for next time" : "A change"),
+      (op.reducer === "learnReceipt" ? t("Names for next time") : t("A change")),
   );
 
 export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
@@ -55,23 +58,27 @@ export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
               ? `, ${money(s.receipt.total, d.stores.find(x => x.name === s.receipt!.store)?.uid ?? "")}`
               : "";
           const [what, more, button] = s.refused?.length
-            ? ["Receipt partly saved", `${s.refused.length} ${s.refused.length === 1 ? "change" : "changes"}`, "Show"]
+            ? [t("Receipt partly saved"), many(s.refused.length, "{n} change", "{n} changes"), t("Show")]
             : s.error
-              ? ["Receipt not read", "", "Show"]
+              ? [t("Receipt not read"), "", t("Show")]
               : s.receipt
-                ? [`${receiptName(s.receipt)} ready`, `${s.receipt.lines.length} lines${paid}`, "Review"]
+                ? [
+                    t("{receipt} ready", { receipt: receiptName(s.receipt) }),
+                    `${t("{n} lines", { n: s.receipt.lines.length })}${paid}`,
+                    t("Review"),
+                  ]
                 : s.asks
-                  ? ["Couldn't read the receipt on this device", "", "Show"]
+                  ? [t("Couldn't read the receipt on this device"), "", t("Show")]
                   : [
                       s.waits === "signal"
-                        ? "Receipt waiting for a connection"
+                        ? t("Receipt waiting for a connection")
                         : s.waits === "reader"
-                          ? "Downloading the receipt reader…"
+                          ? t("Downloading the receipt reader…")
                           : s.waits === "turn" || s.ahead
-                            ? "Receipt in queue"
-                            : "Reading receipt…",
+                            ? t("Receipt in queue")
+                            : t("Reading receipt…"),
                       "",
-                      "Show",
+                      t("Show"),
                     ];
           return (
             <div
@@ -83,7 +90,11 @@ export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
                 <b>{what}</b>
                 {more && <span className="muted">{more}</span>}
               </span>
-              <button className="plain small" aria-label={`${button} the receipt`} onClick={() => onOpen(s.id)}>
+              <button
+                className="plain small"
+                aria-label={button === t("Review") ? t("Review the receipt") : t("Show the receipt")}
+                onClick={() => onOpen(s.id)}
+              >
                 {button}
               </button>
             </div>
@@ -103,19 +114,19 @@ export function ScanNotes({ onOpen }: { onOpen: (id: string) => void }) {
  */
 /** Why the photo is still not read, when the person is asked what to do with it. */
 const ASKS: Record<string, string> = {
-  fetching: "The receipt reader (45 MB) is still downloading.",
-  absent: "Couldn't download the receipt reader (45 MB).",
-  full: "Not enough storage on this device for the receipt reader (45 MB).",
-  nothing: "No text found in the photo.",
-  slow: "Reading the photo on this device took too long.",
-  paused: "This device had trouble with your last receipts, so it didn't try this one.",
+  fetching: w("The receipt reader (45 MB) is still downloading."),
+  absent: w("Couldn't download the receipt reader (45 MB)."),
+  full: w("Not enough storage on this device for the receipt reader (45 MB)."),
+  nothing: w("No text found in the photo."),
+  slow: w("Reading the photo on this device took too long."),
+  paused: w("This device had trouble with your last receipts, so it didn't try this one."),
 };
 
-const UNREAD = "The server read this receipt because this device couldn't.";
+const UNREAD = w("The server read this receipt because this device couldn't.");
 const BY_SERVER: Record<string, string> = {
-  fetching: "The server read this receipt because the receipt reader was still downloading.",
-  absent: "The server read this receipt because the receipt reader couldn't be downloaded.",
-  full: "The server read this receipt because this device doesn't have enough storage for the receipt reader.",
+  fetching: w("The server read this receipt because the receipt reader was still downloading."),
+  absent: w("The server read this receipt because the receipt reader couldn't be downloaded."),
+  full: w("The server read this receipt because this device doesn't have enough storage for the receipt reader."),
   paused: UNREAD,
   slow: UNREAD,
   failed: UNREAD,
@@ -144,7 +155,7 @@ function HereNote({ scan }: { scan: Scan }) {
   const said = !S.phoneReads()
     ? ""
     : scan.ms
-      ? `Read on this device in ${fixedNumber(scan.ms / 1000, 1)} s. The photo wasn't sent.`
+      ? t("Read on this device in {n} s. The photo wasn't sent.", { n: fixedNumber(scan.ms / 1000, 1) })
       : BY_SERVER[scan.byServer ?? ""];
   return said ? (
     <p className="muted small-note" role="status">
@@ -475,9 +486,36 @@ export function ReceiptSheet({
     S.shareNames(corrected);
     // One receipt counts once, however often it is scanned.
     if (!again) S.sharePrices(paid);
-    const st = storeName || "the store";
+    const at = { store: storeName || t("the store") },
+      sized = drafts.some(x => x.choice !== "skip" && (x.l.size || x.l.weight));
     setSummary(
-      `${matched} ${matched === 1 ? "item" : "items"} marked bought at ${st}${fresh ? `, ${fresh} added` : ""}, with prices${drafts.some(x => x.choice !== "skip" && (x.l.size || x.l.weight)) ? " and sizes" : ""}.`,
+      fresh
+        ? sized
+          ? many(
+              matched,
+              "{n} item marked bought at {store}, {added} added, with prices and sizes.",
+              "{n} items marked bought at {store}, {added} added, with prices and sizes.",
+              { ...at, added: fresh },
+            )
+          : many(
+              matched,
+              "{n} item marked bought at {store}, {added} added, with prices.",
+              "{n} items marked bought at {store}, {added} added, with prices.",
+              { ...at, added: fresh },
+            )
+        : sized
+          ? many(
+              matched,
+              "{n} item marked bought at {store}, with prices and sizes.",
+              "{n} items marked bought at {store}, with prices and sizes.",
+              at,
+            )
+          : many(
+              matched,
+              "{n} item marked bought at {store}, with prices.",
+              "{n} items marked bought at {store}, with prices.",
+              at,
+            ),
     );
   };
   // A new product someone meant, by picking it or by writing its name, can be the item of other lines too:
@@ -527,55 +565,56 @@ export function ReceiptSheet({
   const shownAs = (x: Draft): string =>
     x.choice.startsWith("line:")
       ? settled(x) === x
-        ? "New product"
+        ? t("New product")
         : settled(x).choice === "new"
           ? settled(x).name.trim()
           : shownAs(settled(x))
       : x.choice === "new"
-        ? "New product"
+        ? t("New product")
         : x.choice === "skip"
-          ? "Ignore"
+          ? t("Ignore")
           : x.choice === "past"
             ? x.name
-            : (items.find(y => y.uid === x.choice)?.name ?? "New product");
+            : (items.find(y => y.uid === x.choice)?.name ?? t("New product"));
   const from = (x: Draft) =>
     x.choice.startsWith("line:")
-      ? " · as another line"
+      ? ` · ${t("as another line")}`
       : x.choice === "past"
-        ? " · in History"
+        ? ` · ${t("in History")}`
         : SPECIAL.has(x.choice)
           ? ""
           : items.find(y => y.uid === x.choice)?.checked
-            ? " · recently bought"
-            : " · on the list";
+            ? ` · ${t("recently bought")}`
+            : ` · ${t("on the list")}`;
   const end = () => {
     if (scan) S.dropScan(scan.id);
     onClose();
   };
   /** Only changes made by hand are worth a question. */
   const cancel = () => {
-    if (drafts.some(x => x.touched)) setAsk({ text: "Discard this receipt?", yes: "Discard", onYes: end });
+    if (drafts.some(x => x.touched)) setAsk({ text: t("Discard this receipt?"), yes: t("Discard"), onYes: end });
     else end();
   };
   return (
     <Sheet
-      title="Scan a receipt"
+      title={t("Scan a receipt")}
       onClose={scan?.error ? end : onClose}
-      close={step === "done" || step === "refused" ? "Done" : step === "pick" ? "Cancel" : "Hide"}
+      close={step === "done" || step === "refused" ? t("Done") : step === "pick" ? t("Cancel") : t("Hide")}
     >
       {step === "pick" && (
         <>
           <p className="muted">
-            Take a photo of the whole receipt, flat and in good light. It is read on{" "}
-            {d.sealed && has("reader") ? "this device" : "the server"}, then deleted.
+            {d.sealed && has("reader")
+              ? t("Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted.")
+              : t("Take a photo of the whole receipt, flat and in good light. It is read on the server, then deleted.")}
           </p>
           <label className="primary file-button with-icon">
-            <CameraIcon size={18} /> {error || scan?.error ? "Retake" : "Add photo"}
+            <CameraIcon size={18} /> {error || scan?.error ? t("Retake") : t("Add photo")}
             <input
               type="file"
               accept="image/*"
               capture="environment"
-              aria-label="Receipt photo"
+              aria-label={t("Receipt photo")}
               onChange={e => {
                 const f = e.target.files?.[0];
                 e.target.value = "";
@@ -585,7 +624,7 @@ export function ReceiptSheet({
           </label>
           {(error || scan?.error) && (
             <p className="error" role="alert">
-              {error || scan?.error}
+              {error || heard(scan?.error ?? "")}
             </p>
           )}
         </>
@@ -593,22 +632,30 @@ export function ReceiptSheet({
       {step === "reading" && scan?.asks && (
         <div className="reading" role="alert">
           <p>
-            {ASKS[scan.byServer ?? ""] ?? "This device couldn't read the photo."}
-            {has("receipts") && " Send it to the server? The photo will be sent unencrypted and not saved."}
+            <Careful>
+              {together(
+                t(ASKS[scan.byServer ?? ""] ?? w("This device couldn't read the photo.")),
+                has("receipts") && t("Send it to the server? The photo will be sent unencrypted and not saved."),
+              )}
+            </Careful>
           </p>
           <div className="inline wrap">
             {has("receipts") && (
               <button className="primary" onClick={() => S.sendScan(scan.id)}>
-                Send
+                {t("Send")}
               </button>
             )}
             {has("reader") && (
-              <button className="plain" onClick={() => S.readScanAgain(scan.id)} aria-label="Try again on this device">
-                Try again
+              <button
+                className="plain"
+                onClick={() => S.readScanAgain(scan.id)}
+                aria-label={t("Try again on this device")}
+              >
+                {t("Try again")}
               </button>
             )}
-            <button className="plain" onClick={end} aria-label="Cancel the scan">
-              Cancel
+            <button className="plain" onClick={end} aria-label={t("Cancel the scan")}>
+              {t("Cancel")}
             </button>
           </div>
         </div>
@@ -617,27 +664,27 @@ export function ReceiptSheet({
         <div className="reading" role="status">
           <p>
             {scan?.waits === "reader"
-              ? "Downloading the receipt reader (45 MB). This only happens once."
+              ? t("Downloading the receipt reader (45 MB). This only happens once.")
               : scan?.waits === "signal"
-                ? "Waiting for a connection. The receipt will be read automatically."
+                ? t("Waiting for a connection. The receipt will be read automatically.")
                 : scan?.waits === "turn" || scan?.ahead
-                  ? "Waiting in queue…"
-                  : "Reading the receipt…"}
+                  ? t("Waiting in queue…")
+                  : t("Reading the receipt…")}
           </p>
           <div className="progress">
             <span style={{ width: `${scan?.waits ? 0 : Math.round(95 * (1 - Math.exp(-seconds / 6)))}%` }} />
           </div>
-          <p className="muted">You can hide this or close the app. It will continue.</p>
-          <button className="plain" onClick={cancel} aria-label="Cancel the scan">
-            Cancel
+          <p className="muted">{t("You can hide this or close the app. It will continue.")}</p>
+          <button className="plain" onClick={cancel} aria-label={t("Cancel the scan")}>
+            {t("Cancel")}
           </button>
         </div>
       )}
       {step === "review" && receipt && (
         <>
           <label>
-            Store
-            <select value={storeUid} onChange={e => setStoreUid(e.target.value)} aria-label="Receipt store">
+            {t("Store")}
+            <select value={storeUid} onChange={e => setStoreUid(e.target.value)} aria-label={t("Receipt store")}>
               {stores.map(s => (
                 <option key={s.uid} value={s.uid}>
                   {s.name}
@@ -646,46 +693,67 @@ export function ReceiptSheet({
             </select>
           </label>
           <p className="muted small-note" role="status">
-            Read as {receipt.store || "an unnamed store"}
-            {receipt.date ? `, ${longDate(receipt.date)}` : ""}. {receipt.lines.length} lines.
-            {naming && (scan!.waits === "signal" ? " New names will load when you're online." : " Matching names…")}
+            {together(
+              receipt.date
+                ? t("Read as {store}, {date}.", {
+                    store: receipt.store || t("an unnamed store"),
+                    date: longDate(receipt.date),
+                  })
+                : t("Read as {store}.", { store: receipt.store || t("an unnamed store") }),
+              t("{n} lines.", { n: receipt.lines.length }),
+              naming &&
+                (scan!.waits === "signal" ? t("New names will load when you're online.") : t("Matching names…")),
+            )}
           </p>
           <HereNote scan={scan!} />
           {again && (
             <p className="error" role="status">
-              This receipt was confirmed on {dayAndDate(again.at)}
-              {again.by ? ` by ${again.by}` : ""}. Confirming it again records it twice.
+              {again.by
+                ? t("This receipt was confirmed on {date} by {person}. Confirming it again records it twice.", {
+                    date: dayAndDate(again.at),
+                    person: again.by,
+                  })
+                : t("This receipt was confirmed on {date}. Confirming it again records it twice.", {
+                    date: dayAndDate(again.at),
+                  })}
             </p>
           )}
           {!agree && (
             <p className="error" role="status">
-              Lines add up to {inStore(sum)}. The receipt's {added && receipt.subtotal > 0 ? "subtotal" : "total"} is{" "}
-              {inStore(goal)}
-              {added && receipt.subtotal <= 0 && tax > 0 ? " before tax" : ""}. Check for missing or misread lines.
+              {t(
+                added && receipt.subtotal > 0
+                  ? w("Lines add up to {sum}. The receipt's subtotal is {total}. Check for missing or misread lines.")
+                  : added && tax > 0
+                    ? w(
+                        "Lines add up to {sum}. The receipt's total is {total} before tax. Check for missing or misread lines.",
+                      )
+                    : w("Lines add up to {sum}. The receipt's total is {total}. Check for missing or misread lines."),
+                { sum: inStore(sum), total: inStore(goal) },
+              )}
             </p>
           )}
           <div className="receipt-row receipt-head" aria-hidden>
-            <span>Item</span>
-            <span>Qty</span>
-            <span>Unit price</span>
+            <span>{t("Item")}</span>
+            <span>{t("Qty")}</span>
+            <span>{t("Unit price")}</span>
           </div>
           <ul className="plainlist receipt-lines">
             {drafts.map((x, i) => {
-              const label = x.l.text ? plainName(x.l.text) : x.l.name || `line ${i + 1}`,
+              const label = x.l.text ? plainName(x.l.text) : x.l.name || t("line {n}", { n: i + 1 }),
                 byHand = i >= receipt.lines.length;
               return (
                 <li key={i} className={x.choice === "skip" ? "receipt-line ignored" : "receipt-line"}>
                   <div className="receipt-as muted">
-                    {byHand ? "Added by hand" : x.l.text}
+                    {byHand ? t("Added by hand") : x.l.text}
                     {x.l.code ? <span className="mono"> {x.l.code}</span> : null}
-                    {qtyOf(x) !== 1 && priceOf(x) > 0 ? ` · ${inStore(priceOf(x))} total` : ""}
+                    {qtyOf(x) !== 1 && priceOf(x) > 0 ? ` · ${t("{price} total", { price: inStore(priceOf(x)) })}` : ""}
                     {x.l.size ? ` · ${x.l.size}` : ""}
                     {from(x)}
                   </div>
                   <div className="receipt-row">
                     <button
                       className="receipt-pick"
-                      aria-label={`Item for ${label}: ${shownAs(x)}`}
+                      aria-label={t("Item for {label}: {name}", { label, name: shownAs(x) })}
                       aria-haspopup="dialog"
                       onClick={() => setPicking(i)}
                     >
@@ -695,7 +763,11 @@ export function ReceiptSheet({
                       <DownIcon size={16} />
                     </button>
                     <input
-                      aria-label={weightOf(x.l) ? `Weight of ${label}, ${weightOf(x.l)!.unit}` : `Quantity of ${label}`}
+                      aria-label={
+                        weightOf(x.l)
+                          ? t("Weight of {label}, {unit}", { label, unit: weightOf(x.l)!.unit })
+                          : t("Quantity of {label}", { label })
+                      }
                       inputMode={weightOf(x.l) ? "decimal" : "numeric"}
                       maxLength={weightOf(x.l) ? 6 : 4}
                       value={x.qty}
@@ -705,7 +777,11 @@ export function ReceiptSheet({
                     <span className={perOf(x) ? "receipt-each weighed" : "receipt-each"}>
                       <input
                         className="store-price"
-                        aria-label={`Unit price of ${label}${perOf(x).replace("/", ", per ")}`}
+                        aria-label={
+                          perOf(x)
+                            ? t("Unit price of {label}, per {unit}", { label, unit: perOf(x).slice(1) })
+                            : t("Unit price of {label}", { label })
+                        }
                         inputMode="decimal"
                         maxLength={12}
                         value={x.each ?? (eachOf(x) > 0 ? plain(eachOf(x), storeUid) : "")}
@@ -718,8 +794,8 @@ export function ReceiptSheet({
                   {x.choice === "new" && (
                     <input
                       autoFocus={byHand}
-                      aria-label={`Name of ${label}`}
-                      placeholder="Product name"
+                      aria-label={t("Name of {label}", { label })}
+                      placeholder={t("Product name")}
                       maxLength={80}
                       value={x.name}
                       onChange={e => change(i, { name: e.target.value, meant: true })}
@@ -736,7 +812,7 @@ export function ReceiptSheet({
                           );
                         }}
                       >
-                        Same for {alike(i).length} more
+                        {t("Same for {n} more", { n: alike(i).length })}
                       </button>
                       <span className="muted">
                         {alike(i)
@@ -749,35 +825,39 @@ export function ReceiptSheet({
               );
             })}
           </ul>
-          <button className="plain small with-icon add-line" onClick={addLine} aria-label="Add a line">
-            <PlusIcon size={14} /> Line
+          <button className="plain small with-icon add-line" onClick={addLine} aria-label={t("Add a line")}>
+            <PlusIcon size={14} /> {t("Line")}
           </button>
           <div className="foot">
             {told && (
               <p className="muted small-note foot-note">
-                Shares the printed text and the corrected name. Anyone can download the list.
+                <Careful>{t("Shares the printed text and the corrected name. Anyone can download the list.")}</Careful>
               </p>
             )}
             <div className="receipt-total" role="status">
-              <b>Total {inStore(sum - off + (added ? tax : 0) + rounding)}</b>
+              <b>{t("Total {price}", { price: inStore(sum - off + (added ? tax : 0) + rounding) })}</b>
               {(tax > 0 || off > 0) && (
                 <span className="muted">
                   {[
-                    (off > 0 || added) && `Items ${inStore(sum)}`,
-                    off > 0 && ` - discounts ${inStore(off)}`,
-                    tax > 0 && added && ` + tax ${inStore(tax)}`,
-                    tax > 0 && !added && `${off > 0 ? ", includes" : "Includes"} ${inStore(tax)} tax`,
+                    (off > 0 || added) && t("Items {price}", { price: inStore(sum) }),
+                    off > 0 && ` - ${t("discounts {price}", { price: inStore(off) })}`,
+                    tax > 0 && added && ` + ${t("tax {price}", { price: inStore(tax) })}`,
+                    tax > 0 &&
+                      !added &&
+                      (off > 0
+                        ? `, ${t("includes {price} tax", { price: inStore(tax) })}`
+                        : t("Includes {price} tax", { price: inStore(tax) })),
                   ]
                     .filter(Boolean)
                     .join("")}
                 </span>
               )}
             </div>
-            <button className="plain small" onClick={cancel} aria-label="Cancel the receipt">
-              Cancel
+            <button className="plain small" onClick={cancel} aria-label={t("Cancel the receipt")}>
+              {t("Cancel")}
             </button>
-            <button className="primary" onClick={apply} disabled={!storeUid} aria-label="Confirm receipt">
-              Confirm
+            <button className="primary" onClick={apply} disabled={!storeUid} aria-label={t("Confirm receipt")}>
+              {t("Confirm")}
             </button>
           </div>
         </>
@@ -786,13 +866,16 @@ export function ReceiptSheet({
       {step === "refused" && scan && (
         <>
           <p className="error" role="alert">
-            {scan.refused!.length === 1 ? "One change" : `${scan.refused!.length} changes`} from this receipt couldn't
-            be saved.
+            {many(
+              scan.refused!.length,
+              "One change from this receipt couldn't be saved.",
+              "{n} changes from this receipt couldn't be saved.",
+            )}
           </p>
           <ul className="plainlist">
             {scan.refused!.map(({ op, why }, i) => (
               <li key={i} className="muted">
-                {refusedName(op, d)}: {why}
+                {refusedName(op, d)}: {heard(why)}
               </li>
             ))}
           </ul>
@@ -804,10 +887,10 @@ export function ReceiptSheet({
                 onClose();
               }}
             >
-              Retry
+              {t("Retry")}
             </button>
             <button className="plain" onClick={end}>
-              Dismiss
+              {t("Dismiss")}
             </button>
           </div>
         </>
@@ -884,14 +967,14 @@ function ItemPicker({
       key: keyOf(f.name),
       name: f.name,
       choice: f.choice,
-      where: "New on this receipt",
+      where: t("New on this receipt"),
     })),
     here = new Set([...items.map(x => x.key), ...made.map(h => h.key)]);
   const past: Hit[] = known
-    .map(k => ({ key: keyOf(k.name), name: k.name, choice: "past", where: "History", at: k.lastAt }))
+    .map(k => ({ key: keyOf(k.name), name: k.name, choice: "past", where: t("History"), at: k.lastAt }))
     .filter(k => !here.has(k.key))
     .sort((a, b) => b.at - a.at);
-  const all = [...made, ...on(false, "On the list"), ...on(true, "Recently bought"), ...past],
+  const all = [...made, ...on(false, t("On the list")), ...on(true, t("Recently bought")), ...past],
     others = (h: Hit) => also.filter(a => a.target === h.key),
     fit = all.filter(h => !typed || h.key.includes(typed) || others(h).some(a => a.key.includes(typed)));
   const best = typed
@@ -906,16 +989,16 @@ function ItemPicker({
     .filter(n => !typed && !all.some(h => h.key === keyOf(n)))
     .map((name): Hit => ({ key: keyOf(name), name, choice: "new", where: "" }));
   const groups: [string, Hit[]][] = [
-    ["Like it", best],
-    ["Other households' names", theirs],
-    ...["New on this receipt", "On the list", "Recently bought", "History"].map((w): [string, Hit[]] => [
+    [t("Like it"), best],
+    [t("Other households' names"), theirs],
+    ...[t("New on this receipt"), t("On the list"), t("Recently bought"), t("History")].map((w): [string, Hit[]] => [
       w,
       fit.filter(h => h.where === w && !best.includes(h)),
     ]),
   ];
   const PAGE = 60;
   return (
-    <Sheet title="Pick an item" onClose={onClose} close="Cancel">
+    <Sheet title={t("Pick an item")} onClose={onClose} close={t("Cancel")}>
       <p className="muted small-note">
         {printed}
         {price && ` · ${price}`}
@@ -923,8 +1006,8 @@ function ItemPicker({
       <input
         value={q}
         onChange={e => setQ(e.target.value)}
-        placeholder="Search"
-        aria-label="Search your items"
+        placeholder={t("Search")}
+        aria-label={t("Search your items")}
         autoComplete="off"
       />
       <div className="pick-do">
@@ -933,9 +1016,9 @@ function ItemPicker({
             onPick(q.trim() ? { choice: "new", name: q.trim(), meant: true } : { choice: "new", meant: true })
           }
         >
-          New product{q.trim() && `: ${q.trim()}`}
+          {q.trim() ? t("New product: {name}", { name: q.trim() }) : t("New product")}
         </button>
-        {!typed && <button onClick={() => onPick({ choice: "skip" })}>Ignore</button>}
+        {!typed && <button onClick={() => onPick({ choice: "skip" })}>{t("Ignore")}</button>}
       </div>
       <div className="past-list pick-list">
         {groups.map(
@@ -958,13 +1041,13 @@ function ItemPicker({
                   ))}
                 </ul>
                 {hits.length > PAGE && (
-                  <p className="muted small-note">{hits.length - PAGE} more. Type to find them.</p>
+                  <p className="muted small-note">{t("{n} more. Type to find them.", { n: hits.length - PAGE })}</p>
                 )}
               </section>
             ),
         )}
       </div>
-      {typed && fit.length === 0 && <p className="muted">No matching items.</p>}
+      {typed && fit.length === 0 && <p className="muted">{t("No matching items.")}</p>}
     </Sheet>
   );
 }

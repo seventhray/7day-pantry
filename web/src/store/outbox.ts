@@ -36,6 +36,8 @@ import { keepStats, madeOnline, stats } from "./stats.ts";
 import { connect } from "./connection.ts";
 import { handInPlan } from "./calendar.ts";
 import { scans } from "./scans.ts";
+import { t, many } from "../words.ts";
+import { heard } from "../heard.ts";
 
 // what became of a change this visit sent, for progress that means saved
 export const outcome = new Map<string, "ok" | "failed">();
@@ -129,7 +131,11 @@ export function dropStrays() {
     if (op) scans.refused(op, "made in another household");
   }
   finish(strays, true);
-  app.notice = `${strays.length === 1 ? "A change" : `${strays.length} changes`} made in another household could not be saved.`;
+  app.notice = many(
+    strays.length,
+    "A change made in another household could not be saved.",
+    "{n} changes made in another household could not be saved.",
+  );
 }
 
 export function mergeOps(stored: Op[]) {
@@ -293,7 +299,7 @@ export async function send() {
       if (app.keeper && !failure && /Meal$/.test(op.reducer)) handInPlan(app.keeper, true).catch(events.broke);
       outcome.set(String(op.args.changeId), failure ? "failed" : "ok");
       if (failure) scans.refused(op, failure);
-      if (failure) app.notice = `Not saved: ${failure}`;
+      if (failure) app.notice = t("Not saved: {why}", { why: heard(failure) });
       bump();
     }
   } finally {

@@ -1,11 +1,12 @@
 import { BESIDE, NAME, SHAPES, VIOLET, WHITE } from "../logo.ts";
+import { t } from "../words.ts";
 
 /**
  * The app's name as its logo. The icons in public/ are the same drawing. It belongs on its own violet (.wordmark), in
  * every theme.
  */
 export const Logo = () => (
-  <svg viewBox="53 100 4950 924" role="img" aria-label="7day Pantry">
+  <svg viewBox="53 100 4950 924" role="img" aria-label={t("7day Pantry")}>
     {SHAPES.map(s => (
       <path
         key={s.d}

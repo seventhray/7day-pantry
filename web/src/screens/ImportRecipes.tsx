@@ -4,7 +4,7 @@
 import { memo, useEffect, useMemo, useState } from "react";
 import { Typed } from "./fields.tsx";
 import { loose } from "../format.ts";
-import { IN_ORDER } from "../locale.ts";
+import { IN_ORDER, listOf } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
 import { DownIcon } from "./icons.tsx";
@@ -12,6 +12,8 @@ import { recipeMatcher, type Found } from "../../../shared/recipe-match.ts";
 import { changed, differing, merge, newCategories, type Part, type Take, type Takes } from "../merge.ts";
 import { mended } from "../repair.ts";
 import { categoryLine } from "../../../shared/categories.ts";
+import { t, many, w, inSentence } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 type Recipe = NonNullable<ReturnType<typeof S.useList>["recipes"]>[number];
 type Do = "skip" | "merge" | "rename" | "add";
@@ -26,20 +28,20 @@ type Choice = {
 };
 
 const DO: [Do, string][] = [
-  ["skip", "Skip"],
-  ["merge", "Merge"],
-  ["rename", "Rename"],
-  ["add", "Add"],
+  ["skip", w("Skip")],
+  ["merge", w("Merge")],
+  ["rename", w("Rename")],
+  ["add", w("Add")],
 ];
 const PART: Record<Part, string> = {
-  name: "Name",
-  source: "Source",
-  servings: "Servings",
-  ingredients: "Ingredients",
-  steps: "Directions",
-  notes: "Notes",
+  name: w("Name"),
+  source: w("Source"),
+  servings: w("Servings"),
+  ingredients: w("Ingredients"),
+  steps: w("Directions"),
+  notes: w("Notes"),
 };
-const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const ingredients = (n: number) => many(n, "{n} ingredient", "{n} ingredients");
 const lineCount = (s: string) => (s ? s.split("\n").length : 0);
 const breathe = () => new Promise(r => setTimeout(r));
 
@@ -220,11 +222,15 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
     });
     setMessage(
       [
-        last.saved ? `Saved ${count(last.saved, "recipe")} to the recipe box.` : "",
-        last.saved && merged && !last.failed ? `${merged} merged.` : "",
-        last.saved && filed && !last.failed ? `${count(filed, "recipe")} got categories.` : "",
-        last.failed ? `${count(last.failed, "recipe")} not saved.` : "",
-        last.queued ? `${count(last.queued, "recipe")} waiting to sync.` : "",
+        last.saved
+          ? many(last.saved, "Saved {n} recipe to the recipe box.", "Saved {n} recipes to the recipe box.")
+          : "",
+        last.saved && merged && !last.failed ? t("{n} merged.", { n: merged }) : "",
+        last.saved && filed && !last.failed
+          ? many(filed, "{n} recipe got categories.", "{n} recipes got categories.")
+          : "",
+        last.failed ? many(last.failed, "{n} recipe not saved.", "{n} recipes not saved.") : "",
+        last.queued ? many(last.queued, "{n} recipe waiting to sync.", "{n} recipes waiting to sync.") : "",
       ]
         .filter(Boolean)
         .join(" "),
@@ -238,36 +244,39 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
     const was = before;
     setBefore([]);
     await S.saveRecipes(was);
-    setMessage(`${count(was.length, "recipe")} put back as before.`);
+    setMessage(many(was.length, "{n} recipe put back as before.", "{n} recipes put back as before."));
   };
 
   const why = (i: number) => {
-    const t = target(i),
+    const like = target(i),
       r = recipes[i]!,
       a = auto![i]!;
-    if (!t?.recipe) return "";
-    if (a.group === "mend" && !choice[i]?.uid) return "Cut short in the recipe box, will be repaired";
+    if (!like?.recipe) return "";
+    if (a.group === "mend" && !choice[i]?.uid) return t("Cut short in the recipe box, will be repaired");
     const cats = files(i).join(", ");
-    if (a.group === "same" || !t.found) {
-      const parts = differing(t.recipe, r).map(x => PART[x.part].toLowerCase());
+    if (a.group === "same" || !like.found) {
+      const parts = differing(like.recipe, r).map(x => inSentence(t(PART[x.part])));
       return cats
-        ? `New categories: ${cats}`
+        ? t("New categories: {cats}", { cats })
         : parts.length
-          ? `Different ${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0]}`
-          : "The same";
+          ? t("Different {parts}", { parts: listOf(parts) })
+          : t("The same");
     }
     return [
-      t.nth !== undefined && "In this import",
-      t.found.name && "Same name",
-      t.found.page && "Same page",
-      t.found.of > 0 && `${t.found.shared} of ${count(t.found.of, "ingredient")} the same`,
+      like.nth !== undefined && t("In this import"),
+      like.found.name && t("Same name"),
+      like.found.page && t("Same page"),
+      like.found.of > 0 &&
+        many(like.found.of, "{shared} of {n} ingredient the same", "{shared} of {n} ingredients the same", {
+          shared: like.found.shared,
+        }),
     ]
       .filter(Boolean)
       .join(" · ");
   };
   const row = (i: number) => {
     const r = recipes[i]!,
-      t = target(i),
+      like = target(i),
       a = act(i),
       c = choice[i] ?? {};
     const about = (
@@ -275,10 +284,10 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
         <b>
           <Typed>{r.name}</Typed>
         </b>
-        <span className="muted"> · {count(lineCount(r.ingredients), "ingredient")}</span>
+        <span className="muted"> · {ingredients(lineCount(r.ingredients))}</span>
       </span>
     );
-    if (!t)
+    if (!like)
       return (
         <li key={i} className="new-recipe">
           <label className="tick">
@@ -296,9 +305,9 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
               className="plain small"
               disabled={!!saving}
               onClick={() => setPicking(i)}
-              aria-label={`Match ${r.name} to a recipe`}
+              aria-label={t("Match {recipe} to a recipe", { recipe: r.name })}
             >
-              Match
+              {t("Match")}
             </button>
           )}
         </li>
@@ -308,12 +317,12 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
         {about}
         <button className="receipt-pick" disabled={!!saving} onClick={() => setPicking(i)}>
           <span>
-            Like: <Typed>{t.name}</Typed>
+            {rich("Like: {recipe}", { recipe: <Typed>{like.name}</Typed> })}
             <small className="muted">{why(i)}</small>
           </span>
           <DownIcon size={16} />
         </button>
-        <div className="dupe-do" role="group" aria-label={`What to do with ${r.name}`}>
+        <div className="dupe-do" role="group" aria-label={t("What to do with {recipe}", { recipe: r.name })}>
           {DO.map(([v, label]) => (
             <button
               key={v}
@@ -322,7 +331,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
               disabled={!!saving}
               onClick={() => change(i, { act: v })}
             >
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -331,16 +340,16 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
             autoFocus
             value={c.name ?? r.name}
             onChange={e => change(i, { name: e.target.value })}
-            aria-label={`New name for ${r.name}`}
+            aria-label={t("New name for {recipe}", { recipe: r.name })}
             maxLength={160}
           />
         )}
-        {a === "merge" && t.recipe && !(auto![i]!.group === "mend" && !differing(t.recipe, r).length) && (
+        {a === "merge" && like.recipe && !(auto![i]!.group === "mend" && !differing(like.recipe, r).length) && (
           <MergeParts
-            box={t.recipe}
+            box={like.recipe}
             file={r}
             takes={c.takes ?? {}}
-            titles={t.uid ? ["Recipe box", "Import"] : ["Import", "This one"]}
+            titles={like.uid ? [t("Recipe box"), t("Import")] : [t("Import"), t("This one")]}
             onTake={(p, v) => change(i, { takes: { ...c.takes, [p]: v } })}
           />
         )}
@@ -355,12 +364,12 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
           {message}
         </p>
         <div className="inline">
-          <button className="plain" onClick={onRecipes} aria-label="Open recipes">
-            Open
+          <button className="plain" onClick={onRecipes} aria-label={t("Open recipes")}>
+            {t("Open")}
           </button>
           {before.length > 0 && (
-            <button className="plain" onClick={() => void undoMerge()} aria-label="Undo">
-              Undo
+            <button className="plain" onClick={() => void undoMerge()} aria-label={t("Undo")}>
+              {t("Undo")}
             </button>
           )}
         </div>
@@ -370,7 +379,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
   const maybe = of("maybe"),
     fresh = of("new"),
     mend = of("mend"),
-    have = of("same").sort((a, b) => Number(why(a) === "The same") - Number(why(b) === "The same"));
+    have = of("same").sort((a, b) => Number(why(a) === t("The same")) - Number(why(b) === t("The same")));
   const plainNew = fresh.filter(i => !target(i)),
     ticked = plainNew.filter(i => act(i) !== "skip").length,
     others = maybe.length + mend.length + have.length > 0;
@@ -379,7 +388,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
     filable = recipes.filter((_, i) => auto && files(i).length).length;
   return (
     <section className="part">
-      <h3>Recipes ({recipes.length})</h3>
+      <h3>{t("Recipes ({n})", { n: recipes.length })}</h3>
       {message && (
         <p className="error" role="status">
           {message}
@@ -387,7 +396,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
       )}
       {!auto ? (
         <p className="muted" role="status">
-          Comparing with the recipe box…
+          {t("Comparing with the recipe box…")}
         </p>
       ) : (
         <>
@@ -398,36 +407,42 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
                 {filable > 0 && (
                   <label className="tick file-cats">
                     <input type="checkbox" checked={filing} disabled={!!saving} onChange={() => setFiling(!filing)} />
-                    <span>Add categories to {count(filable, "recipe")} you already have</span>
+                    <span>
+                      {many(
+                        filable,
+                        "Add categories to {n} recipe you already have",
+                        "Add categories to {n} recipes you already have",
+                      )}
+                    </span>
                   </label>
                 )}
                 {maybe.length > 0 && (
-                  <section aria-label="Possible duplicates">
-                    <h4>Possible duplicates ({maybe.length})</h4>
+                  <section aria-label={t("Possible duplicates")}>
+                    <h4>{t("Possible duplicates ({n})", { n: maybe.length })}</h4>
                     <ul className="plainlist ingredients">{maybe.map(row)}</ul>
                   </section>
                 )}
                 {fresh.length > 0 && (
-                  <section aria-label="New recipes">
-                    {others && <h4>New ({fresh.length})</h4>}
+                  <section aria-label={t("New recipes")}>
+                    {others && <h4>{t("New ({n})", { n: fresh.length })}</h4>}
                     {plainNew.length > 1 && (
                       <div className="spread">
                         <span className="muted small-note">
-                          {ticked} of {plainNew.length} checked
+                          {t("{ticked} of {n} checked", { ticked, n: plainNew.length })}
                         </span>
                         <span>
                           <button
                             className="plain small"
                             onClick={() => plainNew.forEach(i => change(i, { act: "add" }))}
-                            aria-label="Check all"
+                            aria-label={t("Check all")}
                           >
-                            All
+                            {t("All")}
                           </button>
                           <button
                             className="plain small"
                             onClick={() => plainNew.forEach(i => change(i, { act: "skip" }))}
                           >
-                            None
+                            {t("None")}
                           </button>
                         </span>
                       </div>
@@ -437,13 +452,13 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
                 )}
                 {mend.length > 0 && (
                   <details className="dupes">
-                    <summary>Cut short, will be repaired ({mend.length})</summary>
+                    <summary>{t("Cut short, will be repaired ({n})", { n: mend.length })}</summary>
                     <ul className="plainlist ingredients">{mend.map(row)}</ul>
                   </details>
                 )}
                 {have.length > 0 && (
                   <details className="dupes">
-                    <summary>Already have ({have.length})</summary>
+                    <summary>{t("Already have ({n})", { n: have.length })}</summary>
                     <ul className="plainlist ingredients">{have.map(row)}</ul>
                   </details>
                 )}
@@ -464,8 +479,9 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
           )}
           {saving ? (
             <p className="muted" role="status">
-              Saved {saving.done} of {saving.of}
-              {saving.failed ? `, ${saving.failed} failed` : ""}…
+              {saving.failed
+                ? t("Saved {n} of {all}, {failed} failed…", { n: saving.done, all: saving.of, failed: saving.failed })
+                : t("Saved {n} of {all}…", { n: saving.done, all: saving.of })}
             </p>
           ) : (
             <div className="foot">
@@ -473,9 +489,9 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
                 className="primary"
                 disabled={!plan.list.length || plan.waits}
                 onClick={() => void save()}
-                aria-label={`Save ${plan.list.length} to the recipe box`}
+                aria-label={t("Save {n} to the recipe box", { n: plan.list.length })}
               >
-                Save {plan.list.length}
+                {t("Save {n}", { n: plan.list.length })}
               </button>
             </div>
           )}
@@ -516,7 +532,7 @@ export function MergeParts({
   if (!parts.length)
     return (
       <p className="muted small-note">
-        {changed(box, merge(box, file)) ? "Nothing to choose: they fit together." : "They say the same."}
+        {changed(box, merge(box, file)) ? t("Nothing to choose: they fit together.") : t("They say the same.")}
       </p>
     );
   return (
@@ -533,26 +549,28 @@ export function MergeParts({
           >
             <small>{title}</small>
             <span className={long && all !== part ? "merge-text short" : "merge-text"}>
-              {listed ? lines.join("\n") || "Nothing more" : whole}
+              {listed ? lines.join("\n") || t("Nothing more") : whole}
             </span>
             {listed && lineCount(whole) > lines.length && (
-              <small className="muted">{count(lineCount(whole) - lines.length, "line")} the same</small>
+              <small className="muted">
+                {many(lineCount(whole) - lines.length, "{n} line the same", "{n} lines the same")}
+              </small>
             )}
           </button>
         );
         return (
-          <div key={part} role="group" aria-label={`${PART[part]} to keep`}>
+          <div key={part} role="group" aria-label={t("{part} to keep", { part: t(PART[part]) })}>
             <div className="spread">
-              <b>{PART[part]}</b>
+              <b>{t(PART[part])}</b>
               <span>
                 {long && (
                   <button className="plain small" onClick={() => setAll(all === part ? null : part)}>
-                    {all === part ? "Less" : "More"}
+                    {all === part ? t("Less") : t("More")}
                   </button>
                 )}
                 {part === "notes" && (
                   <button className="plain small" aria-pressed={take === "both"} onClick={() => onTake(part, "both")}>
-                    Both
+                    {t("Both")}
                   </button>
                 )}
               </span>
@@ -603,29 +621,31 @@ function RecipePicker({
             </li>
           ))}
         </ul>
-        {rs.length > PAGE && <p className="muted small-note">{rs.length - PAGE} more. Type to find them.</p>}
+        {rs.length > PAGE && (
+          <p className="muted small-note">{t("{n} more. Type to find them.", { n: rs.length - PAGE })}</p>
+        )}
       </section>
     );
   return (
-    <Sheet title="Pick a recipe" onClose={onClose} close="Cancel">
+    <Sheet title={t("Pick a recipe")} onClose={onClose} close={t("Cancel")}>
       <p className="muted small-note">
         <Typed>{recipe.name}</Typed>
       </p>
       <input
         value={q}
         onChange={e => setQ(e.target.value)}
-        placeholder="Search"
-        aria-label="Search your recipes"
+        placeholder={t("Search")}
+        aria-label={t("Search your recipes")}
         autoComplete="off"
       />
       <div className="pick-do">
-        <button onClick={() => onPick(null)}>New recipe</button>
+        <button onClick={() => onPick(null)}>{t("New recipe")}</button>
       </div>
       <div className="past-list pick-list">
-        {!typed && list("Like it", like)}
-        {list("Recipe box", fit)}
+        {!typed && list(t("Like it"), like)}
+        {list(t("Recipe box"), fit)}
       </div>
-      {typed && !fit.length && <p className="muted">No recipe matches "{q.trim()}".</p>}
+      {typed && !fit.length && <p className="muted">{t('No recipe matches "{q}".', { q: q.trim() })}</p>}
     </Sheet>
   );
 }

@@ -3,6 +3,8 @@ import { useRef, useLayoutEffect, useState, useEffect } from "react";
 import * as S from "../store.ts";
 import { BackIcon } from "./icons.tsx";
 import { Logo } from "./Wordmark.tsx";
+import { t } from "../words.ts";
+import { Careful } from "./fields.tsx";
 
 // ---- sheets
 
@@ -129,14 +131,14 @@ export function Sheet({
   onClose,
   onBack,
   children,
-  close = "Done",
+  close = t("Done"),
 }: {
   title: string;
   /** The logo stands in the title's place. */ logo?: boolean;
   onClose: () => void;
   /** Opened from another: Back, here or the device's own, leads there. */ onBack?: () => void;
   children: React.ReactNode;
-  close?: "Done" | "Cancel" | "Hide" | "Back" | "Skip";
+  /** "Done", "Cancel", "Hide", "Back" or "Skip". */ close?: string;
 }) {
   useEffect(() => S.sheetOpened().close, []);
   useBack(true, onBack ?? onClose);
@@ -163,7 +165,7 @@ export function Sheet({
         </h2>
         {onBack && (
           <button className="plain small with-icon back" onClick={onBack}>
-            <BackIcon size={16} /> Back
+            <BackIcon size={16} /> {t("Back")}
           </button>
         )}
         {children}
@@ -198,10 +200,12 @@ export function ConfirmSheet({
         aria-label={yes}
         aria-describedby="confirm-text"
       >
-        <p id="confirm-text">{text}</p>
+        <p id="confirm-text">
+          <Careful>{text}</Careful>
+        </p>
         <div className="confirm-buttons">
           <button className="plain" data-start onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             className="primary danger-fill"

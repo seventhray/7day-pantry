@@ -10,6 +10,8 @@ import * as S from "../store.ts";
 import type { Store } from "../store.ts";
 import { PlusIcon, OpenIcon } from "./icons.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
+import { t } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /** Name a store and, if it has one, pick its website (for search links and Find product). */
 export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
@@ -35,18 +37,18 @@ export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
       }}
     >
       <label>
-        Store
+        {t("Store")}
         <input
           value={name}
           onChange={e => setName(e.target.value)}
-          placeholder="Any store"
+          placeholder={t("Any store")}
           maxLength={40}
           autoComplete="off"
-          aria-label="Store name"
+          aria-label={t("Store name")}
         />
       </label>
       {hits.length > 0 && (
-        <div className="chipwrap" role="group" aria-label="Suggestions">
+        <div className="chipwrap" role="group" aria-label={t("Suggestions")}>
           {hits.map(([n, w]) => (
             <button type="button" key={w} className="chip small outline" onClick={() => add(n, w)}>
               <PlusIcon size={14} /> {n}
@@ -57,24 +59,24 @@ export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
       {name.trim() && (
         <>
           <label>
-            Website
+            {t("Website")}
             <input
               value={web}
               onChange={e => setWeb(e.target.value)}
-              placeholder="Optional"
+              placeholder={t("Optional")}
               inputMode="url"
               autoCapitalize="none"
               autoComplete="off"
-              aria-label="Store website"
+              aria-label={t("Store website")}
             />
           </label>
           {bad && (
             <p className="error" role="alert">
-              That isn't a website address.
+              {t("That isn't a website address.")}
             </p>
           )}
           <button className="primary small" disabled={bad}>
-            Add
+            {t("Add")}
           </button>
         </>
       )}
@@ -92,7 +94,11 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
   const site = siteOf(web),
     bad = !!web.trim() && !site,
     builtIn = store.kind !== "other" && site === domainOf(store);
-  const learned = page.includes("%s") ? page.trim() : page.trim() ? learnSearch(page) : "",
+  const learned = page.includes("%s")
+      ? page.trim()
+      : page.trim()
+        ? learnSearch(page, t("milk").toLowerCase()) || learnSearch(page)
+        : "",
     good = !page.trim() || goodSearch(learned, site);
   const save = () => {
     if (name.trim() && name.trim() !== store.name) S.renameStore(store.uid, name.trim());
@@ -107,17 +113,17 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
     onClose();
   };
   return (
-    <Sheet title="Store" onClose={save}>
+    <Sheet title={t("Store")} onClose={save}>
       <label>
-        Name
+        {t("Name")}
         <input value={name} onChange={e => setName(e.target.value)} maxLength={40} />
       </label>
       <label>
-        Website
+        {t("Website")}
         <input
           value={web}
           onChange={e => setWeb(e.target.value)}
-          placeholder="Optional"
+          placeholder={t("Optional")}
           inputMode="url"
           autoCapitalize="none"
           autoComplete="off"
@@ -125,28 +131,33 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
       </label>
       {bad && (
         <p className="error" role="alert">
-          That isn't a website address.
+          {t("That isn't a website address.")}
         </p>
       )}
       {site && !builtIn && (
         <>
           <label>
-            Search page
+            {t("Search page")}
             <input
               value={page}
               onChange={e => setPage(e.target.value)}
-              placeholder="Optional"
+              placeholder={t("Optional")}
               inputMode="url"
               autoCapitalize="none"
               autoComplete="off"
             />
           </label>
           <p className="muted small-note">
-            Search for <b>milk</b> on {site}, then paste that page's address here.
+            {rich("Search for {word} on {site}, then paste that page's address here.", {
+              word: <b>{t("milk")}</b>,
+              site,
+            })}
           </p>
           {!good && (
             <p className="error" role="alert">
-              {learned ? `That page isn't on ${site}.` : "That address doesn't have the word milk in it."}
+              {learned
+                ? t("That page isn't on {site}.", { site })
+                : t("That address doesn't have the word {word} in it.", { word: t("milk") })}
             </p>
           )}
         </>
@@ -154,18 +165,20 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
       {site && good && (
         <a
           className="plain small with-icon"
-          href={searchLink({ kind: builtIn ? store.kind : "other", site, search: learned }, "milk")}
+          href={searchLink({ kind: builtIn ? store.kind : "other", site, search: learned }, t("milk"))}
           target="_blank"
           rel="noreferrer"
-          aria-label="Try a search for milk"
+          aria-label={t("Try a search for {word}", { word: t("milk") })}
         >
-          Try <OpenIcon size={14} />
+          {t("Try")} <OpenIcon size={14} />
         </a>
       )}
       <label>
-        Currency
+        {t("Currency")}
         <select value={currency} onChange={e => setCurrency(e.target.value)}>
-          <option value="">{currencyName(storeCurrency("", site, S.currencyAt()))} (automatic)</option>
+          <option value="">
+            {t("{currency} (automatic)", { currency: currencyName(storeCurrency("", site, S.currencyAt())) })}
+          </option>
           {currencies().map(c => (
             <option key={c.code} value={c.code}>
               {c.name}
@@ -177,8 +190,10 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
         className="danger"
         onClick={() =>
           setAsk({
-            text: `Remove ${store.name}? Its product links and prices go with it, for everyone in the household.`,
-            yes: "Remove",
+            text: t("Remove {store}? Its product links and prices go with it, for everyone in the household.", {
+              store: store.name,
+            }),
+            yes: t("Remove"),
             onYes: () => {
               S.removeStore(store.uid);
               onClose();
@@ -186,7 +201,7 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
           })
         }
       >
-        Remove
+        {t("Remove")}
       </button>
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
     </Sheet>
@@ -198,12 +213,14 @@ export function AddStoreSheet({ onClose }: { onClose: () => void }) {
   const [added, setAdded] = useState<string[]>([]); // several can be added in a row
   const names = added.map(u => d.stores.find(s => s.uid === u)?.name).filter(Boolean);
   return (
-    <Sheet title="Add a store" onClose={onClose}>
+    <Sheet title={t("Add a store")} onClose={onClose}>
       <AddStoreForm onAdded={uid => setAdded(a => [...a, uid])} />
       <p className="muted" role="status">
-        {names.length > 0 && `Added ${names.join(", ")}.`}
+        {names.length > 0 && t("Added {names}.", { names: names.join(", ") })}
       </p>
-      <p className="muted small-note">Stores with website links can be searched for matching products and prices.</p>
+      <p className="muted small-note">
+        {t("Stores with website links can be searched for matching products and prices.")}
+      </p>
     </Sheet>
   );
 }

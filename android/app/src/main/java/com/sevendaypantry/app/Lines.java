@@ -44,7 +44,7 @@ final class Lines {
 
     /** Seven days from today on, by the device's clock: the page may have said it yesterday. */
     private void meals(Context c, JSONArray meals) throws JSONException {
-        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", Locale.ENGLISH);
+        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", Locale.forLanguageTag(c.getString(R.string.language)));
         Calendar day = Calendar.getInstance();
         for (int d = 0; d < 7; d++, day.add(Calendar.DATE, 1)) {
             String of = key.format(day.getTime()), label = d == 0 ? c.getString(R.string.today) : name.format(day.getTime()); boolean first = true;

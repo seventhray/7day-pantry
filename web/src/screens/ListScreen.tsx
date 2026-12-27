@@ -1,16 +1,16 @@
 // The main screen: the list under its tabs, and every sheet that opens over it.
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from "react";
-import { Typed } from "./fields.tsx";
+import { Typed, Careful } from "./fields.tsx";
 import { dayAndDate } from "../locale.ts";
 import { RECENT_MS } from "../../../shared/recent.ts";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { lastMeasured } from "../../../shared/totals.ts";
-import { DAY_MS, inWords } from "../../../shared/unopened.ts";
+import { DAY_MS } from "../../../shared/unopened.ts";
 import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
 import { USAGE_FROM } from "../extras.ts";
-import { longDate, hint } from "../format.ts";
+import { longDate, hint, inWords } from "../format.ts";
 import { useLinger, useWakeLock, useRowAnchor, useBars } from "../hooks.ts";
 import { lookup, forStore, inSections, walkingOrder, pickOffer, estimate } from "../overlay.ts";
 import { amount } from "../parse.ts";
@@ -39,6 +39,9 @@ import { useBack, Sheet } from "./Sheet.tsx";
 import { sortedStores, AddStoreSheet } from "./Stores.tsx";
 import { Timers } from "./Timers.tsx";
 import { TripBar, CheckoutSheet } from "./Trip.tsx";
+import { t, many, original, together } from "../words.ts";
+import { rich } from "./rich.tsx";
+import { sectionName } from "../section-names.ts";
 
 export function ListScreen() {
   const d = S.useList(),
@@ -125,7 +128,7 @@ export function ListScreen() {
   // store. Inside a store, items keep the section order.
   const byStore = !store && S.groupBy() === "store" && stores.length > 0;
   const shownGroups = !byStore
-    ? groups.map(g => ({ id: g.sec.uid || "other", name: g.sec.name, items: g.items }))
+    ? groups.map(g => ({ id: g.sec.uid || "other", name: sectionName(g.sec.name), items: g.items }))
     : (() => {
         const sectioned = groups.flatMap(g => g.items);
         // The item's own stores ("Buy at") come first: the best offer among them, else the first of them. With none
@@ -143,7 +146,7 @@ export function ListScreen() {
         };
         const out = [
           ...stores.map(st => ({ id: st.uid, name: st.name, items: [] as Item[] })),
-          { id: "any", name: "Any store", items: [] as Item[] },
+          { id: "any", name: t("list/Any store"), items: [] as Item[] },
         ];
         for (const x of sectioned) (out.find(g => g.id === home(x)) ?? out[out.length - 1]).items.push(x);
         return out;
@@ -224,23 +227,26 @@ export function ListScreen() {
     document.addEventListener("click", away);
     return () => document.removeEventListener("click", away);
   }, [showConn]);
-  const waiting = d.waiting ? `${d.waiting} ${d.waiting === 1 ? "change" : "changes"} waiting to sync` : "";
+  const waiting = d.waiting ? many(d.waiting, "{n} change waiting to sync", "{n} changes waiting to sync") : "";
   // Says what is confirmed, not just whether a socket is open (release roadmap 1): when the server last proved the list
   // current.
-  const checked = `Last synced ${S.ago(d.confirmedAt)}.`;
-  const stale = d.confirmedAt ? ` Last synced ${S.ago(d.confirmedAt)}.` : "";
-  const kept = waiting ? ` ${waiting}.` : "";
+  const checked = t("Last synced {time}.", { time: S.ago(d.confirmedAt) });
+  const stale = d.confirmedAt ? checked : "";
+  const kept = waiting && `${waiting}.`;
   const conn =
     d.state === "online" && !d.synced
-      ? { cls: "busy", text: d.trouble || "Syncing…" }
+      ? { cls: "busy", text: d.trouble || t("Syncing…") }
       : d.state === "online"
         ? d.waiting
-          ? { cls: "busy", text: `Saving ${d.waiting} ${d.waiting === 1 ? "change" : "changes"}…` }
-          : { cls: "ok", text: `Up to date. ${checked}` }
+          ? {
+              cls: "busy",
+              text: many(d.waiting, "Saving {n} change…", "Saving {n} changes…"),
+            }
+          : { cls: "ok", text: together(t("Up to date."), checked) }
         : // Offline only once an attempt has failed (attemptFailed in store.ts); until then the dot alone shows it.
           d.state === "connecting"
-          ? { cls: "busy", text: `Connecting…${stale}${kept}` }
-          : { cls: "off", text: `Offline.${stale}${kept}` };
+          ? { cls: "busy", text: together(t("Connecting…"), stale, kept) }
+          : { cls: "off", text: together(t("Offline."), stale, kept) };
   const anyOffers = d.storePrices.some(p => p.price >= 0 && p.sizeQty > 0);
   const lastPrice = (key: string) => {
     if (!store) return -1;
@@ -303,7 +309,7 @@ export function ListScreen() {
       {onList && (
         <>
           <header>
-            <nav className="chips fade" aria-label="Lists">
+            <nav className="chips fade" aria-label={t("Lists")}>
               {d.lists.map(l => (
                 <button
                   key={l.uid}
@@ -315,8 +321,8 @@ export function ListScreen() {
                 </button>
               ))}
               {/* Labeled, so it isn't read as adding an item. */}
-              <button className="chip outline new-list" aria-label="New list" onClick={() => setSheet("newlist")}>
-                <PlusIcon size={14} /> New list
+              <button className="chip outline new-list" aria-label={t("New list")} onClick={() => setSheet("newlist")}>
+                <PlusIcon size={14} /> {t("New list")}
               </button>
             </nav>
             <button
@@ -334,19 +340,19 @@ export function ListScreen() {
           </header>
           {onList && current && (
             <h1 className="visually-hidden">
-              {one ? "Lists" : tab === "shop" ? "Shop" : "Plan"}: <Typed>{current.name}</Typed>
+              {one ? t("Lists") : tab === "shop" ? t("Shop") : t("Plan")}: <Typed>{current.name}</Typed>
             </h1>
           )}
           {current && (
             <div className="storebar">
-              <nav className="chips stores fade" aria-label="Store">
+              <nav className="chips stores fade" aria-label={t("Store")}>
                 {stores.length > 0 && (
                   <button
                     className={!store ? "chip small on" : "chip small"}
                     aria-pressed={!store}
                     onClick={() => S.pickStore(current.uid, "")}
                   >
-                    All stores
+                    {t("All stores")}
                   </button>
                 )}
                 {stores.map(st => (
@@ -361,18 +367,18 @@ export function ListScreen() {
                 ))}
                 <button
                   className={stores.length ? "chip small add" : "chip small outline"}
-                  aria-label="Add a store"
-                  title="Add a store"
+                  aria-label={t("Add a store")}
+                  title={t("Add a store")}
                   onClick={() => setSheet("store")}
                 >
                   <PlusIcon size={14} />
-                  {!stores.length && " Store"}
+                  {!stores.length && ` ${t("Store")}`}
                 </button>
               </nav>
               <button
                 className="icon small-icon"
-                aria-label="View options"
-                title="View options"
+                aria-label={t("View options")}
+                title={t("View options")}
                 onClick={() => setSheet("view")}
               >
                 <ViewIcon size={20} />
@@ -389,9 +395,7 @@ export function ListScreen() {
           {incoming.length > 0 && onList && (
             <div className="incoming" role="status">
               <span>
-                <b>
-                  {incoming.length} {incoming.length === 1 ? "item" : "items"} added while shopping
-                </b>
+                <b>{many(incoming.length, "{n} item added while shopping", "{n} items added while shopping")}</b>
                 <span className="incoming-names">
                   {incoming
                     .slice(0, 4)
@@ -401,19 +405,23 @@ export function ListScreen() {
                 </span>
               </span>
               <button className="plain small" onClick={() => setSheet("incoming")}>
-                Review
+                {t("Review")}
               </button>
             </div>
           )}
           {!!d.home?.deleteAt && (
             <div className="notice" role="alert">
               <span>
-                This household will be deleted on {dayAndDate(d.home.deleteAt)}.
-                {d.home.deleteBy && ` ${d.home.deleteBy} asked for it.`}
+                <Careful>
+                  {together(
+                    t("This household will be deleted on {date}.", { date: dayAndDate(d.home.deleteAt) }),
+                    d.home.deleteBy && t("{person} asked for it.", { person: d.home.deleteBy }),
+                  )}
+                </Careful>
               </span>
               {d.iOwn && (
-                <button className="plain small" onClick={() => void S.keepHousehold()} aria-label="Keep it">
-                  Keep
+                <button className="plain small" onClick={() => void S.keepHousehold()} aria-label={t("Keep it")}>
+                  {t("Keep")}
                 </button>
               )}
             </div>
@@ -423,12 +431,12 @@ export function ListScreen() {
             <div className="hint arrivals" role="status">
               <span>
                 {d.arrivals.map(a => a.text).join(" ")}{" "}
-                {d.iOwn || d.arrivals.some(a => a.text.startsWith("New sign-in"))
-                  ? "Don't recognize this? Remove it under More, Household."
+                {d.iOwn || d.arrivals.some(a => (original(a.text) || a.text).startsWith("New sign-in"))
+                  ? t("Don't recognize this? Remove it under More, Household.")
                   : ""}
               </span>
               <button className="plain small" onClick={S.seeArrivals}>
-                OK
+                {t("OK")}
               </button>
             </div>
           )}
@@ -441,13 +449,17 @@ export function ListScreen() {
             <div className={codeInFull ? "notice warn" : "notice warn slim"} role="note">
               <span>
                 {!codeInFull
-                  ? "No recovery code"
+                  ? t("No recovery code")
                   : (d.people?.length ?? 0) < 2 && d.account!.phones.length < 2
-                    ? "No recovery code. Household can't be recovered if this device is lost."
-                    : "No recovery code. Without one, you could lose access to your household."}
+                    ? t("No recovery code. Household can't be recovered if this device is lost.")
+                    : t("No recovery code. Without one, you could lose access to your household.")}
               </span>
-              <button className="plain small" onClick={() => setSheet("recovery")} aria-label="Create a recovery code">
-                Create
+              <button
+                className="plain small"
+                onClick={() => setSheet("recovery")}
+                aria-label={t("Create a recovery code")}
+              >
+                {t("Create")}
               </button>
             </div>
           )}
@@ -459,19 +471,19 @@ export function ListScreen() {
             !hint.seen("recovery") &&
             hint.seen("swipe") && (
               <div className="hint" role="note">
-                <span>Create a recovery code to sign in if you lose access to this device.</span>
+                <span>{t("Create a recovery code to sign in if you lose access to this device.")}</span>
                 <button
                   className="plain small"
                   onClick={() => {
                     hint.see("recovery");
                     setSheet("recovery");
                   }}
-                  aria-label="Create one"
+                  aria-label={t("Create one")}
                 >
-                  Create
+                  {t("Create")}
                 </button>
                 <button className="plain small" onClick={() => hint.see("recovery")}>
-                  Not now
+                  {t("Not now")}
                 </button>
               </div>
             )}
@@ -479,11 +491,14 @@ export function ListScreen() {
           {tellUnopened && (
             <div className="hint" role="note">
               <span>
-                If no one in this household opens the app for {inWords(d.home!.goesAfter!)}, the household will be
-                deleted.
+                <Careful>
+                  {t("If no one in this household opens the app for {time}, the household will be deleted.", {
+                    time: inWords(d.home!.goesAfter!),
+                  })}
+                </Careful>
               </span>
               <button className="plain small" onClick={() => hint.see("unopened")}>
-                Got it
+                {t("Got it")}
               </button>
             </div>
           )}
@@ -491,11 +506,13 @@ export function ListScreen() {
           {tellTotals && (
             <div className="hint" role="note">
               <span>
-                Starting {longDate(USAGE_FROM)}, the server counts households, members and devices each day. The totals
-                have no names or ID numbers. <a href="/privacy#stored">Privacy policy</a>
+                {rich(
+                  "Starting {date}, the server counts households, members and devices each day. The totals have no names or ID numbers. {link}",
+                  { date: longDate(USAGE_FROM), link: <a href="/privacy#stored">{t("Privacy policy")}</a> },
+                )}
               </span>
               <button className="plain small" onClick={() => hint.see("totals")}>
-                Got it
+                {t("Got it")}
               </button>
             </div>
           )}
@@ -508,7 +525,7 @@ export function ListScreen() {
             hint.seen("swipe") &&
             (hint.seen("recovery") || !d.iOwn || !!d.account?.recoveryAt) && (
               <div className="hint" role="note">
-                <span>Send error reports? They exclude your account and household IDs.</span>
+                <span>{t("Send error reports? They exclude your account and household IDs.")}</span>
                 <button
                   className="plain small"
                   onClick={() => {
@@ -516,7 +533,7 @@ export function ListScreen() {
                     hint.see("reports");
                   }}
                 >
-                  Allow
+                  {t("Allow")}
                 </button>
                 <button
                   className="plain small"
@@ -525,7 +542,7 @@ export function ListScreen() {
                     hint.see("reports");
                   }}
                 >
-                  No
+                  {t("No")}
                 </button>
               </div>
             )}
@@ -541,7 +558,7 @@ export function ListScreen() {
             hint.seen("swipe") &&
             mayReport() !== "" && (
               <div className="hint" role="note">
-                <span>Help test the Android app.</span>
+                <span>{t("Help test the Android app.")}</span>
                 <a
                   className="plain small"
                   href={BETA_GROUP}
@@ -552,16 +569,16 @@ export function ListScreen() {
                     hint.see("beta");
                   }}
                 >
-                  Join group
+                  {t("Join group")}
                 </a>
                 <button className="plain small" onClick={() => hint.see("beta")}>
-                  Not now
+                  {t("Not now")}
                 </button>
               </div>
             )}
           {mayAsk && offersBeta && !shopping && hint.seen("beta-group") && !hint.seen("beta-app") && (
             <div className="hint" role="note">
-              <span>Joined the group? Get the Android app.</span>
+              <span>{t("Joined the group? Get the Android app.")}</span>
               <a
                 className="plain small"
                 href={BETA_JOIN}
@@ -569,17 +586,17 @@ export function ListScreen() {
                 rel="noreferrer"
                 onClick={() => hint.see("beta-app")}
               >
-                Get app
+                {t("Get app")}
               </a>
               <button className="plain small" onClick={() => hint.see("beta-app")}>
-                Not now
+                {t("Not now")}
               </button>
             </div>
           )}
           {d.notice && (
             <div className="notice" role="alert">
               <span>{d.notice}</span>
-              <button className="icon small-icon" aria-label="Dismiss" onClick={S.clearNotice}>
+              <button className="icon small-icon" aria-label={t("Dismiss")} onClick={S.clearNotice}>
                 <CloseIcon size={18} />
               </button>
             </div>
@@ -591,22 +608,23 @@ export function ListScreen() {
           {mayAsk && rows.length > 0 && !shopping && !askTesters && !hint.seen("swipe") && (
             <div className="hint swipe-hint" role="note">
               <span>
-                {canBuy ? "Swipe an item right when it's bought." : "Tap an item to change it."} Swipe left to remove it
-                from the list.
+                {canBuy
+                  ? t("Swipe an item right when it's bought. Swipe left to remove it from the list.")
+                  : t("Tap an item to change it. Swipe left to remove it from the list.")}
               </span>
               <button className="plain small" onClick={() => hint.see("swipe")}>
-                Got it
+                {t("Got it")}
               </button>
             </div>
           )}
           {current && planning && !selecting && (
             <div className="list-tools">
               <button className="plain small" onClick={() => setSheet("past")}>
-                History
+                {t("History")}
               </button>
               {rows.length + bought.length > 0 && (
                 <button className="plain small" onClick={() => setSel(new Set())}>
-                  Select
+                  {t("Select")}
                 </button>
               )}
             </div>
@@ -619,7 +637,7 @@ export function ListScreen() {
                   all = onScreen.length > 0 && onScreen.every(u => sel!.has(u));
                 return (
                   <button className="plain small" onClick={() => setSel(new Set(all ? [] : onScreen))}>
-                    {all ? "Select none" : "Select all"}
+                    {all ? t("Select none") : t("Select all")}
                   </button>
                 );
               })()}
@@ -627,8 +645,8 @@ export function ListScreen() {
           )}
           {here.length === 0 && (
             <div className="empty">
-              <p>Nothing to buy{store ? ` at ${store.name}` : ""}.</p>
-              {!store && items.length === 0 && <p className="muted">Type an item in the box above.</p>}
+              <p>{store ? t("Nothing to buy at {store}.", { store: store.name }) : t("Nothing to buy.")}</p>
+              {!store && items.length === 0 && <p className="muted">{t("Type an item in the box above.")}</p>}
             </div>
           )}
           <Columns view={`${tab}|${current?.uid}|${store?.uid}`}>
@@ -665,15 +683,15 @@ export function ListScreen() {
             {hidden > 0 && current && (
               <button
                 className="plain small hidden-note"
-                aria-label={`${hidden} ${hidden === 1 ? "item" : "items"} not shown. Show all stores`}
+                aria-label={many(hidden, "{n} item not shown. Show all stores", "{n} items not shown. Show all stores")}
                 onClick={() => S.pickStore(current.uid, "")}
               >
-                {hidden} {hidden === 1 ? "item" : "items"} not shown
+                {many(hidden, "{n} item not shown", "{n} items not shown")}
               </button>
             )}
             {cart.length > 0 && (
               <section className="bought cart" data-part="cart" data-rows="compact" data-count={cart.length}>
-                <h2>In the cart ({cart.length})</h2>
+                <h2>{t("In the cart ({n})", { n: cart.length })}</h2>
                 <ul className="items">
                   {cart.map(x => (
                     <Row
@@ -697,7 +715,7 @@ export function ListScreen() {
             {bought.length > 0 && planning && (
               <section className="bought" data-part="bought" data-count={bought.length}>
                 <h2>
-                  Recently bought{" "}
+                  {t("Recently bought")}{" "}
                   <span>
                     {S.readsReceipts() && (
                       <button
@@ -707,11 +725,11 @@ export function ListScreen() {
                           setSheet("receipt");
                         }}
                       >
-                        <CameraIcon size={16} /> Scan receipt
+                        <CameraIcon size={16} /> {t("Scan receipt")}
                       </button>
                     )}
                     <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
-                      Clear
+                      {t("Clear")}
                     </button>
                   </span>
                 </h2>
@@ -745,7 +763,7 @@ export function ListScreen() {
                 setSheet("receipt");
               }}
             >
-              <CameraIcon size={16} /> Scan receipt
+              <CameraIcon size={16} /> {t("Scan receipt")}
             </button>
           )}
         </>
@@ -777,7 +795,7 @@ export function ListScreen() {
         />
       )}
       <p className="visually-hidden" role="status">
-        {added && `Added ${added}`}
+        {added && t("Added {added}", { added })}
       </p>
       {sheet === "past" && current && <PastSheet list={current} onClose={() => setSheet(null)} />}
       {selecting && current && (
@@ -821,7 +839,7 @@ export function ListScreen() {
       )}
       {sheet === "incoming" && (
         <Sheet
-          title="Added while shopping"
+          title={t("Added while shopping")}
           onClose={() => {
             S.seeIncoming();
             setSheet(null);
@@ -836,15 +854,15 @@ export function ListScreen() {
                 {amount(x.qty, x.unit) && <span className="qty"> {amount(x.qty, x.unit)}</span>}
                 <span className="muted">
                   {" "}
-                  · {x.askedBy || "someone"}, {S.ago(x.askedAt)}
+                  · {x.askedBy || t("someone")}, {S.ago(x.askedAt)}
                   {d.sections.find(s => s.uid === x.sectionUid)
-                    ? ` · ${d.sections.find(s => s.uid === x.sectionUid)!.name}`
+                    ? ` · ${sectionName(d.sections.find(s => s.uid === x.sectionUid)!.name)}`
                     : ""}
                   {!store || here.includes(x)
                     ? ""
                     : ix.notAt.has(`${x.key}|${store.uid}`)
-                      ? ` · not sold at ${store.name}`
-                      : " · for another store"}
+                      ? ` · ${t("not sold at {store}", { store: store.name })}`
+                      : ` · ${t("for another store")}`}
                 </span>
               </li>
             ))}
@@ -856,7 +874,7 @@ export function ListScreen() {
               setSheet(null);
             }}
           >
-            Got it
+            {t("Got it")}
           </button>
         </Sheet>
       )}
@@ -918,7 +936,7 @@ export function ListScreen() {
           {d.undo}
           {d.canUndo && (
             <button className="plain small" onClick={S.undoRemove}>
-              Undo
+              {t("Undo")}
             </button>
           )}
         </div>

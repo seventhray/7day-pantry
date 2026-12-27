@@ -3,6 +3,7 @@ import { newId } from "./base.ts";
 import { scans } from "./scans.ts";
 import { queue, together } from "./outbox.ts";
 import { shrink } from "./imports.ts";
+import { t } from "../words.ts";
 
 /** Start one from a photo. Its id, or why the photo can't be used. */
 export async function scanReceipt(file: Blob, listUid: string): Promise<{ id?: string; error?: string }> {
@@ -12,7 +13,7 @@ export async function scanReceipt(file: Blob, listUid: string): Promise<{ id?: s
     await scans.add(id, listUid, await photo.arrayBuffer());
     return { id };
   } catch {
-    return { error: "Couldn't open the photo." };
+    return { error: t("Couldn't open the photo.") };
   }
 }
 

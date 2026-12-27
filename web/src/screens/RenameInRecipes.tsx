@@ -6,6 +6,7 @@ import { plainWord, type Renamed, renamedRecipe } from "../../../shared/recipe-r
 import { called, namesOf, type ForRecipe, type Item, type Snapshot } from "../overlay.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
+import { t } from "../words.ts";
 
 export type RecipeRename = Renamed & { recipe: S.Recipe; link: ForRecipe; line: string };
 
@@ -42,7 +43,11 @@ export function RenameInRecipes({
     [off, setOff] = useState<string[]>([]),
     picked = changes.filter(c => !off.includes(c.recipe.uid));
   return (
-    <Sheet title={many ? "Update the recipes too?" : "Update the recipe too?"} close="Skip" onClose={onClose}>
+    <Sheet
+      title={many ? t("Update the recipes too?") : t("Update the recipe too?")}
+      close={t("Skip")}
+      onClose={onClose}
+    >
       <ul className="plainlist renames">
         {changes.map(({ recipe: r, lines }) => (
           <li key={r.uid}>
@@ -64,9 +69,9 @@ export function RenameInRecipes({
             )}
             {lines.map((l, i) => (
               <dl key={i}>
-                <dt>From</dt>
+                <dt>{t("From")}</dt>
                 <dd>{l.was}</dd>
-                <dt>To</dt>
+                <dt>{t("To")}</dt>
                 <dd>{l.now}</dd>
               </dl>
             ))}
@@ -82,7 +87,7 @@ export function RenameInRecipes({
             onClose();
           }}
         >
-          Update
+          {t("Update")}
         </button>
       </div>
     </Sheet>

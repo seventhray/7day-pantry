@@ -9,6 +9,8 @@ import { undo } from "./undo.ts";
 import { asking, sheets } from "./products.ts";
 import { aloneHere, overError, restoring, undecided } from "./leave.ts";
 import { status } from "./update.ts";
+import { t, many } from "../words.ts";
+import { heard } from "../heard.ts";
 
 export const clearNotice = () => {
   app.notice = "";
@@ -37,10 +39,12 @@ function compute() {
     thisPhone: app.identityHex,
     synced: !app.conn || upToDate(),
     iOwn: !!data.people?.find(p => p.accountId === data.account?.accountId)?.owner,
-    status,
+    status: heard(status),
     notice: app.notice,
     trouble: undecided()
-      ? "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost."
+      ? t(
+          "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost.",
+        )
       : app.trouble,
     plight: app.plight,
     going: !!app.going,
@@ -82,16 +86,16 @@ export function useList() {
 /** "just now", "4 minutes ago", "2 hours ago", "yesterday". */
 export function ago(at: number, now = Date.now()) {
   const s = Math.max(0, now - at) / 1000;
-  if (!at) return "never";
-  if (s < 60) return "just now";
+  if (!at) return t("never");
+  if (s < 60) return t("just now");
   if (s < 3600) {
     const m = Math.floor(s / 60);
-    return `${m} ${m === 1 ? "minute" : "minutes"} ago`;
+    return many(m, "{n} minute ago", "{n} minutes ago");
   }
   if (s < 86400) {
     const h = Math.floor(s / 3600);
-    return `${h} ${h === 1 ? "hour" : "hours"} ago`;
+    return many(h, "{n} hour ago", "{n} hours ago");
   }
   const d = Math.floor(s / 86400);
-  return d === 1 ? "yesterday" : `${d} days ago`;
+  return d === 1 ? t("yesterday") : many(d, "{n} day ago", "{n} days ago");
 }

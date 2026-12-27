@@ -5,6 +5,7 @@ import { drafts, texts } from "./recipe-texts.ts";
 import { direct, sealedCall } from "./calls.ts";
 import { meIn, shown } from "./shown.ts";
 import { newCode } from "./join.ts";
+import { t } from "../words.ts";
 
 let named = "";
 let seededAccounts = "";
@@ -49,7 +50,7 @@ export function settleAccount() {
       .filter(p => p.name)
       .map(p => ({
         id: `${home}:${p.accountId}`,
-        text: p.accountId === me.accountId ? "" : `${p.name} joined the household.`,
+        text: p.accountId === me.accountId ? "" : t("{name} joined the household.", { name: p.name }),
       })),
     ...app.cache.people
       .filter(p => p.claimedAt && p.name)
@@ -58,11 +59,16 @@ export function settleAccount() {
         text:
           p.accountId === me.accountId
             ? ""
-            : `${p.name} became an admin because no admin had opened the app for 30 days.`,
+            : t("{name} became an admin because no admin had opened the app for 30 days.", { name: p.name }),
       })),
     ...me.phones.map(p => ({
       id: `${home}:${p.identityHex.slice(0, 24)}`,
-      text: p.identityHex === app.identityHex ? "" : `New sign-in to your account${p.label ? `: ${p.label}` : ""}.`,
+      text:
+        p.identityHex === app.identityHex
+          ? ""
+          : p.label
+            ? t("New sign-in to your account: {device}.", { device: t(p.label) })
+            : t("New sign-in to your account."),
     })),
   ];
   const seen = load<string[] | null>(SEEN_KEY, null);

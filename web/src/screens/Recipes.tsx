@@ -13,6 +13,8 @@ import { BackIcon, PlusIcon, ImportIcon, OpenIcon } from "./icons.tsx";
 import { RecipeEditor } from "./RecipeEditor.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { useBack } from "./Sheet.tsx";
+import { t, w, many } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 export type Recipe = S.Recipe;
 
@@ -31,14 +33,14 @@ type RecipeSort = "name" | "new" | "made" | "few";
 
 /** What the recipes can be sorted by, each way, in one menu beside Search (a row of buttons before). */
 const SORTS: [string, string][] = [
-  ["name up", "Name, A to Z"],
-  ["name down", "Name, Z to A"],
-  ["new down", "Newest first"],
-  ["new up", "Oldest first"],
-  ["made down", "Recently made"],
-  ["made up", "Not made lately"],
-  ["few up", "Fewest ingredients"],
-  ["few down", "Most ingredients"],
+  ["name up", w("Name, A to Z")],
+  ["name down", w("Name, Z to A")],
+  ["new down", w("Newest first")],
+  ["new up", w("Oldest first")],
+  ["made down", w("Recently made")],
+  ["made up", w("Not made lately")],
+  ["few up", w("Fewest ingredients")],
+  ["few down", w("Most ingredients")],
 ];
 
 const SORT_KEY = "list.recipeSort";
@@ -111,11 +113,11 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
           ? (d.recipes ?? []).map(r => [r.uid, r.ingredients.split("\n").filter(l => l.trim()).length])
           : [],
       ),
-      many = (r: Recipe) => count.get(r.uid) ?? 0;
+      howMany = (r: Recipe) => count.get(r.uid) ?? 0;
     const name = new Map((d.recipes ?? []).map(r => [r.uid, letters(r.name)])),
       byName = (a: Recipe, b: Recipe) => IN_ORDER.compare(name.get(a.uid)!, name.get(b.uid)!);
     // What has nothing to sort by (never made, no ingredients) comes last either way.
-    const none = (r: Recipe) => Number(sort === "made" ? !made.has(r.uid) : sort === "few" ? !many(r) : false),
+    const none = (r: Recipe) => Number(sort === "made" ? !made.has(r.uid) : sort === "few" ? !howMany(r) : false),
       turn = down ? -1 : 1;
     const by = (a: Recipe, b: Recipe) =>
       sort === "new"
@@ -123,7 +125,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
         : sort === "made"
           ? (made.get(a.uid) ?? "").localeCompare(made.get(b.uid) ?? "")
           : sort === "few"
-            ? many(a) - many(b)
+            ? howMany(a) - howMany(b)
             : byName(a, b);
     return [...(d.recipes ?? [])].sort((a, b) => none(a) - none(b) || turn * by(a, b) || byName(a, b));
   }, [d.recipes, d.meals, sort, down]);
@@ -138,9 +140,9 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
 
   if (exporting) {
     return (
-      <Page title="Export">
+      <Page title={t("Export")}>
         <button className="plain small with-icon back" onClick={() => setExporting(null)}>
-          <BackIcon size={16} /> {exporting.length === 1 ? exporting[0].name : "All recipes"}
+          <BackIcon size={16} /> {exporting.length === 1 ? exporting[0].name : t("All recipes")}
         </button>
         <ExportView recipes={exporting} />
       </Page>
@@ -148,7 +150,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
   }
   if (open === "new" || (current && editing)) {
     return (
-      <Page title={current ? "Edit recipe" : "New recipe"}>
+      <Page title={current ? t("Edit recipe") : t("New recipe")}>
         <RecipeEditor
           recipe={current}
           onDone={uid => {
@@ -164,18 +166,18 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
       <Page title={<Typed>{current.name}</Typed>}>
         <div className="recipe-top">
           <button className="plain small with-icon back" onClick={() => setOpen(null)}>
-            <BackIcon size={16} /> All recipes
+            <BackIcon size={16} /> {t("All recipes")}
           </button>
           <button
             className="chip small"
             disabled={current.partial}
             onClick={() => setEditing(true)}
-            aria-label="Edit recipe"
+            aria-label={t("Edit recipe")}
           >
-            Edit
+            {t("Edit")}
           </button>
           <button className="chip small" disabled={current.partial} onClick={() => setExporting([current])}>
-            Export
+            {t("Export")}
           </button>
           <button
             className="chip small danger-text"
@@ -184,9 +186,9 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
               S.deleteRecipe(current);
               setOpen(null);
             }}
-            aria-label="Delete recipe"
+            aria-label={t("Delete recipe")}
           >
-            Delete
+            {t("Delete")}
           </button>
         </div>
         <RecipeView key={current.uid} recipe={current} listUid={listUid} />
@@ -194,39 +196,42 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
     );
   }
   return (
-    <Page title="Recipes">
+    <Page title={t("Recipes")}>
       <div className="inline">
         <button className="primary small with-icon" onClick={() => setOpen("new")}>
-          <PlusIcon size={16} /> New recipe
+          <PlusIcon size={16} /> {t("New recipe")}
         </button>
         <button className="plain small with-icon" onClick={onImport}>
-          <ImportIcon size={16} /> Import
+          <ImportIcon size={16} /> {t("Import")}
         </button>
         {recipes.length > 0 && (
           <button className="plain small" disabled={loading > 0 || !shown.length} onClick={() => setExporting(shown)}>
-            Export{some && shown.length ? ` ${shown.length}` : ""}
+            {some && shown.length ? t("Export {n}", { n: shown.length }) : t("Export")}
           </button>
         )}
       </div>
       {loading > 0 && (
         <p className="muted" role="status">
           {d.state !== "offline"
-            ? `Loading ${loading} of ${recipes.length} recipes…`
-            : `${loading} of ${recipes.length} recipes haven't downloaded yet. Connect to the internet to load them.`}
+            ? t("Loading {loading} of {n} recipes…", { loading, n: recipes.length })
+            : t("{loading} of {n} recipes haven't downloaded yet. Connect to the internet to load them.", {
+                loading,
+                n: recipes.length,
+              })}
         </p>
       )}
       <div className="recipe-find">
         <input
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="Search recipes"
-          aria-label="Search recipes"
+          placeholder={t("Search recipes")}
+          aria-label={t("Search recipes")}
         />
         {recipes.length > 1 && (
-          <select value={order} onChange={e => setSort(e.target.value)} aria-label="Sort recipes">
+          <select value={order} onChange={e => setSort(e.target.value)} aria-label={t("Sort recipes")}>
             {SORTS.map(([v, label]) => (
               <option key={v} value={v}>
-                {label}
+                {t(label)}
               </option>
             ))}
           </select>
@@ -235,8 +240,11 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
       {cat.all.length > 0 && <CategoryBar of={cat} onEdit={() => setCats(true)} />}
       {recipes.length === 0 ? (
         <p className="muted">
-          No recipes yet. Import them from another recipe app, a recipe link
-          {has("pictures") ? ", a file or a screenshot" : " or a file"}, or add one by hand.
+          {has("pictures")
+            ? t(
+                "No recipes yet. Import them from another recipe app, a recipe link, a file or a screenshot, or add one by hand.",
+              )
+            : t("No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand.")}
         </p>
       ) : (
         <ul className="plainlist recipes">
@@ -251,7 +259,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
                     r.servings,
                     r.partial && !r.ingredients
                       ? ""
-                      : `${r.ingredients ? r.ingredients.split("\n").length : 0} ${r.ingredients && !r.ingredients.includes("\n") ? "ingredient" : "ingredients"}`,
+                      : many(r.ingredients ? r.ingredients.split("\n").length : 0, "{n} ingredient", "{n} ingredients"),
                     r.tags,
                   ]
                     .filter(Boolean)
@@ -262,13 +270,16 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
           ))}
           {shown.length === 0 && (
             <li className="muted">
-              No recipe{cat.name ? ` in ${cat.name}` : ""} matches "{q.trim()}".
+              {cat.name
+                ? t('No recipe in {category} matches "{q}".', { category: cat.name, q: q.trim() })
+                : t('No recipe matches "{q}".', { q: q.trim() })}
             </li>
           )}
         </ul>
       )}
       <a className="plain small with-icon web-search" href={onTheWeb(q)} target="_blank" rel="noreferrer">
-        {q.trim() ? `Search for "${q.trim()}" online` : "Search for recipes online"} <OpenIcon size={14} />
+        {q.trim() ? t('Search for "{q}" online', { q: q.trim() }) : t("Search for recipes online")}{" "}
+        <OpenIcon size={14} />
       </a>
       {cats && <CategorySheet recipes={recipes} onClose={() => setCats(false)} />}
     </Page>
@@ -280,9 +291,9 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
  * (save to Files, send in a message); elsewhere it downloads. Text can be copied too.
  */
 const KINDS: [ExportKind, string, string][] = [
-  ["paprika", "Paprika file", "Opens in Paprika, Mealie and Tandoor."],
-  ["json", "Recipe JSON", "Read by most recipe apps."],
-  ["text", "Text", "For reading and printing."],
+  ["paprika", w("Paprika file"), w("Opens in Paprika, Mealie and Tandoor.")],
+  ["json", w("Recipe JSON"), w("Read by most recipe apps.")],
+  ["text", w("Text"), w("For reading and printing.")],
 ];
 
 function ExportView({ recipes }: { recipes: Recipe[] }) {
@@ -295,28 +306,28 @@ function ExportView({ recipes }: { recipes: Recipe[] }) {
     if (navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: f.name });
-        setStatus(`Shared ${f.name}.`);
+        setStatus(t("Shared {name}.", { name: f.name }));
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setStatus("Couldn't share it.");
+        if ((e as Error).name !== "AbortError") setStatus(t("Couldn't share it."));
       }
       return;
     }
     saveFile(file);
-    setStatus(`Saved ${f.name}.`);
+    setStatus(t("Saved {name}.", { name: f.name }));
   };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(recipes.map(toText).join("\n\n---\n\n"));
-      setStatus("Copied.");
+      setStatus(t("Copied."));
     } catch {
-      setStatus("Couldn't copy. Use Save instead.");
+      setStatus(t("Couldn't copy. Use Save instead."));
     }
   };
   return (
     <div className="export">
-      {recipes.length > 1 && <p className="muted">{recipes.length} recipes</p>}
+      {recipes.length > 1 && <p className="muted">{t("{n} recipes", { n: recipes.length })}</p>}
       <fieldset className="kinds">
-        <legend className="visually-hidden">Format</legend>
+        <legend className="visually-hidden">{t("Format")}</legend>
         {KINDS.map(([k, label, sub]) => (
           <label key={k} className={k === kind ? "kind on" : "kind"}>
             <input
@@ -329,18 +340,18 @@ function ExportView({ recipes }: { recipes: Recipe[] }) {
                 setStatus("");
               }}
             />
-            <b>{label}</b>
-            <span className="muted">{sub}</span>
+            <b>{t(label)}</b>
+            <span className="muted">{t(sub)}</span>
           </label>
         ))}
       </fieldset>
       <div className="inline">
-        <button className="primary" onClick={save} aria-label="Save file">
-          Save
+        <button className="primary" onClick={save} aria-label={t("Save file")}>
+          {t("Save")}
         </button>
         {kind === "text" && (
           <button className="plain small" onClick={copy}>
-            Copy
+            {t("Copy")}
           </button>
         )}
       </div>

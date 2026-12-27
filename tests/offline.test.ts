@@ -343,6 +343,61 @@ try {
     await until(s => s.includes("Milk"));
     await saved();
   }
+  // The texts of another language: there with no signal once it was picked, in a new version too
+  {
+    const files = () =>
+        p.evaluate(async () =>
+          (await (await caches.open("list-v1")).keys())
+            .map(r => new URL(r.url).pathname)
+            .filter(n => /language-/.test(n)),
+        ),
+      tab = (label: string) => until(s => s.includes(label) && s.includes("Milk"));
+    check("an English app keeps no other language on the phone", (await files()).length === 0, (await files()).join());
+    await p.evaluate(() => localStorage.setItem("list.language", "de"));
+    await p.reload();
+    await tab("Mahlzeiten");
+    await sleep(500);
+    await p.setOfflineMode(true);
+    await p.reload();
+    check("the language picked is there with no signal", await tab("Mahlzeiten"), (await text()).slice(0, 200));
+    await p.setOfflineMode(false);
+    await stop();
+    const dist = path.join(web, "dist-test-offline"),
+      old = (await files())[0] ?? "",
+      nw = http.createServer((q, r) => {
+        const at = new URL(q.url ?? "/", APP).pathname,
+          f = path.join(dist, at === "/" ? "index.html" : at === "/assets/language-de-NEWNEW22.js" ? old : at);
+        if (!fs.existsSync(f)) {
+          r.writeHead(404);
+          return void r.end();
+        }
+        r.writeHead(200, {
+          "content-type": /html$/.test(f)
+            ? "text/html"
+            : /js$/.test(f)
+              ? "text/javascript"
+              : /css$/.test(f)
+                ? "text/css"
+                : "application/octet-stream",
+        });
+        r.end(
+          at === "/" ? fs.readFileSync(f, "utf8").replace(old, "/assets/language-de-NEWNEW22.js") : fs.readFileSync(f),
+        );
+      });
+    await new Promise<void>(r => nw.listen(4281, "127.0.0.1", r));
+    await p.reload().catch(() => {});
+    await tab("Mahlzeiten");
+    let kept = false;
+    for (let i = 0; i < 40 && !kept; i++, await sleep(100)) kept = (await files()).some(f => /NEWNEW22/.test(f));
+    check("…and its file of a new version comes with it", !!old && kept, `${old} ${(await files()).join()}`);
+    nw.closeAllConnections();
+    await new Promise(r => nw.close(r));
+    await serve();
+    await p.evaluate(() => localStorage.removeItem("list.language"));
+    await p.reload();
+    await until(s => s.includes("Milk"));
+    await saved();
+  }
   // The privacy policy is a page of its own: kept as the app's page, it would be what opens without a signal
   await p.goto(`${APP}/privacy.html`);
   check("the privacy policy opens", await until(s => s.includes("What the server knows")));

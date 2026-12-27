@@ -6,6 +6,7 @@ import { ListScreen } from "./ListScreen.tsx";
 import { Plight, InvitedElsewhere } from "./Plight.tsx";
 import { Welcome } from "./Welcome.tsx";
 import { Wordmark } from "./Wordmark.tsx";
+import { t } from "../words.ts";
 
 export default function App() {
   const d = S.useList();
@@ -13,7 +14,7 @@ export default function App() {
     return (
       <main className="welcome">
         <Wordmark />
-        <p role="status">Joining…</p>
+        <p role="status">{t("Joining…")}</p>
       </main>
     );
   if (d.plight)
@@ -33,7 +34,7 @@ export default function App() {
   if (d.welcome && d.sealed)
     return (
       <main className="welcome">
-        <h1>Recovery code</h1>
+        <h1>{t("Recovery code")}</h1>
         <RecoveryCode onDone={S.passWelcome} onLater={S.passWelcome} />
       </main>
     );
@@ -41,8 +42,8 @@ export default function App() {
     <>
       {DEMO && (
         <div className="demo-bar" role="note">
-          <span>This is a demo. Changes aren't saved.</span>
-          <a href="/">Exit</a>
+          <span>{t("This is a demo. Changes aren't saved.")}</span>
+          <a href="/">{t("Exit")}</a>
         </div>
       )}
       <ListScreen />

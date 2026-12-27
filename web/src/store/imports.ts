@@ -1,5 +1,7 @@
 // Reading what people import, and pictures the server reads. Nothing is saved by reading.
 import { signedIn } from "./base.ts";
+import { t } from "../words.ts";
+import { heard } from "../heard.ts";
 
 /**
  * A photo made small enough to send quickly and still sharp enough to read: at most 2000 pixels on its long side, JPEG.
@@ -36,11 +38,11 @@ async function waitForJob(
   while (Date.now() - reading < 6 * 60_000 && Date.now() - began < 30 * 60_000) {
     const waited = Date.now() - began;
     await new Promise<void>(res => {
-      const t = setTimeout(res, waited < 2000 ? 400 : waited < 15_000 ? 1000 : 3000);
+      const late = setTimeout(res, waited < 2000 ? 400 : waited < 15_000 ? 1000 : 3000);
       signal?.addEventListener(
         "abort",
         () => {
-          clearTimeout(t);
+          clearTimeout(late);
           res();
         },
         { once: true },
@@ -54,17 +56,17 @@ async function waitForJob(
       .then(x => x.json())
       .catch(() => null);
     if (!c) {
-      if (++missed > 40) return { error: "No connection." };
+      if (++missed > 40) return { error: t("No connection.") };
       continue;
     } // signal comes and goes
     missed = 0;
     if (c.state === "done") return { done: c.result };
-    if (c.error) return { error: c.error };
+    if (c.error) return { error: heard(c.error) };
     if (c.state === "waiting") reading = Date.now();
     onWait?.({ seconds: Math.round((Date.now() - began) / 1000), ahead: c.ahead ?? 0 });
   }
   void fetch(path, { method: "DELETE", headers: auth }).catch(() => {});
-  return { error: "The request timed out. Try again." };
+  return { error: t("The request timed out. Try again.") };
 }
 
 /** A recipe as an import reads it, before it is saved. */
@@ -92,17 +94,17 @@ function readHere(
   what: { text: string } | { file: ArrayBuffer; name: string },
   signal?: AbortSignal,
 ): Promise<{ result?: Imported; error?: string; cancelled?: boolean }> {
-  const w = new Worker(new URL("../import.worker.ts", import.meta.url), { type: "module" });
+  const reader = new Worker(new URL("../import.worker.ts", import.meta.url), { type: "module" });
   return new Promise<{ result?: Imported; error?: string; cancelled?: boolean }>(done => {
-    const t = setTimeout(() => done({ error: "Reading the file took too long. Try again." }), 60_000);
-    w.onmessage = e => {
-      clearTimeout(t);
+    const late = setTimeout(() => done({ error: t("Reading the file took too long. Try again.") }), 60_000);
+    reader.onmessage = e => {
+      clearTimeout(late);
       done(e.data);
     };
-    w.onerror = () => done({ error: "Couldn't read that file." });
+    reader.onerror = () => done({ error: t("Couldn't read that file.") });
     signal?.addEventListener("abort", () => done({ cancelled: true }));
-    w.postMessage(what, "file" in what ? [what.file] : []);
-  }).finally(() => w.terminate());
+    reader.postMessage(what, "file" in what ? [what.file] : []);
+  }).finally(() => reader.terminate());
 }
 
 /** A picture goes to the server's model; anything else is read on the phone. */
@@ -122,11 +124,11 @@ export async function readImport(
 ): Promise<{ result?: Imported; error?: string; cancelled?: boolean }> {
   if (typeof body === "string" && kind === "text")
     return body.length > 5_000_000
-      ? { error: "Text too long. Import it as a file instead." }
+      ? { error: t("Text too long. Import it as a file instead.") }
       : readHere({ text: body }, signal);
   if (body instanceof Blob && !isPicture(body))
     return body.size > 60 * 1024 * 1024
-      ? { error: "File too large. The maximum size is 60 MB." }
+      ? { error: t("File too large. The maximum size is 60 MB.") }
       : readHere({ file: await body.arrayBuffer(), name }, signal);
   const auth = signedIn();
   try {
@@ -135,11 +137,11 @@ export async function readImport(
     const r = await fetch(`/api/import?type=${kind}`, { method: "POST", headers: auth, body: send, signal });
     const start = await r.json().catch(() => ({}));
     if (r.status === 200) return { result: start };
-    if (r.status !== 202 || !start.job) return { error: start.error ?? "Couldn't send it." };
+    if (r.status !== 202 || !start.job) return { error: start.error ? heard(start.error) : t("Couldn't send it.") };
     const { done, ...end } = await waitForJob(`/api/import/${start.job}`, auth, onWait, signal);
     return done ? { result: done } : end;
   } catch (e) {
     if (signal?.aborted) return { cancelled: true };
-    return { error: "Couldn't send the file." };
+    return { error: t("Couldn't send the file.") };
   }
 }

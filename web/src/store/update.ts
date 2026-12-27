@@ -26,6 +26,7 @@ import { clearHousehold } from "./clear.ts";
 import { goOn, putHouseholdBack } from "./leave.ts";
 import { settleAccount } from "./people.ts";
 import { registerKeys } from "./encrypt.ts";
+import { t } from "../words.ts";
 
 let adopting = false;
 let puttingBack = false;
@@ -59,7 +60,7 @@ async function adopt() {
     } // (another tab may have put it there, too)
     if (!app.conn) return;
     if (app.keeper?.me.sure) {
-      app.trouble = "Not syncing: the server has another household in the place of yours.";
+      app.trouble = t("Not syncing: the server has another household in the place of yours.");
       bump();
       return;
     }
@@ -127,7 +128,7 @@ function applyServer() {
         void homeStore.clear();
       }
     } else if (house) {
-      app.trouble = "Not syncing: the server says this household is not encrypted.";
+      app.trouble = t("Not syncing: the server says this household is not encrypted.");
       bump();
       return;
     } else if (!app.settling && app.keeper.home.phones().length) {
@@ -177,7 +178,7 @@ function applyServer() {
     void dropBehind(); // let in: what was left behind for it is not needed any more
   if (there && app.keeper!.me.next?.open && !app.settling) {
     void app.keeper!.stayed();
-    app.notice = "You're still in your household. To join the other one, open the invite again.";
+    app.notice = t("You're still in your household. To join the other one, open the invite again.");
   } // a new connection, and the server has it here
   const had = !!app.cache.household;
   app.cache = fromServer(app.conn);

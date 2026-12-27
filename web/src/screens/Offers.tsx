@@ -10,6 +10,8 @@ import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
 import { CheckIcon, OpenIcon, PlusIcon, CloseIcon } from "./icons.tsx";
+import { t } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /** Nothing says that these are two sizes. */
 const oneSize = (a: Sized, b: Sized) => ["yes", "unknown"].includes(sizesAgree(a, b));
@@ -127,7 +129,7 @@ export function StoreOption({
         <button
           className={here ? "chip small on" : "chip small"}
           aria-pressed={here}
-          aria-label={`Buy at ${store.name}`}
+          aria-label={t("Buy at {store}", { store: store.name })}
           onClick={() => (here ? S.unlinkOption(option!.uid) : S.linkOption(name, store.uid, "", ""))}
         >
           {here && <CheckIcon size={14} />} <Typed>{store.name}</Typed>
@@ -141,16 +143,16 @@ export function StoreOption({
               rel="noreferrer"
               onClick={() => S.noteOpened(name, store.uid, "", "")}
             >
-              Search <OpenIcon size={14} />
+              {t("Search")} <OpenIcon size={14} />
             </a>
           )}
           {has("search") && domainOf(store) && (
             <button className="plain small" disabled={busy} onClick={find}>
-              {busy ? "Finding…" : "Find"}
+              {busy ? t("Finding…") : t("Find")}
             </button>
           )}
           <button className="plain small" onClick={() => setPasting(!pasting)}>
-            Paste link
+            {t("Paste link")}
           </button>
         </span>
       </div>
@@ -174,16 +176,16 @@ export function StoreOption({
           <button
             className="plain small"
             onClick={() => S.linkOption(name, store.uid, "", "")}
-            aria-label="Remove product"
+            aria-label={t("Remove product")}
           >
-            Remove
+            {t("Remove")}
           </button>
         </div>
       )}
       <div className="offer offer-head" aria-hidden>
         <span />
-        <span>Size</span>
-        <span>Price</span>
+        <span>{t("Size")}</span>
+        <span>{t("Price")}</span>
         <span />
       </div>
       {rows.map((r, i) => (
@@ -196,22 +198,22 @@ export function StoreOption({
           first={i === 0}
           usualUnit={usualUnit}
           pound={d.storePrices.some(p => p.key === itemKey && p.sizeUnit === "lb")}
-          hint={i === 0 && paid ? `${money(paid.price, store.uid)} paid` : money(0, store.uid)}
+          hint={i === 0 && paid ? t("{price} paid", { price: money(paid.price, store.uid) }) : money(0, store.uid)}
           picked={picked && r.offer ? picked.includes(r.uid) : null}
           onPick={() => pick(r.uid)}
         />
       ))}
       <div className="offer-acts">
         <button
-          aria-label="Add another size or product"
+          aria-label={t("Add another size or product")}
           className="plain small with-icon"
           onClick={() => setBlank([...blank, crypto.randomUUID().replace(/-/g, "").slice(0, 16)])}
         >
-          <PlusIcon size={14} /> Add
+          <PlusIcon size={14} /> {t("Add")}
         </button>
         {offers.length > 1 && (
           <button
-            aria-label={picked || sizes ? "Cancel merging" : `Merge products at ${store.name}`}
+            aria-label={picked || sizes ? t("Cancel merging") : t("Merge products at {store}", { store: store.name })}
             className="plain small"
             onClick={() => {
               if (picked || sizes) {
@@ -221,19 +223,19 @@ export function StoreOption({
               else setPicked([]);
             }}
           >
-            {picked || sizes ? "Cancel" : "Merge"}
+            {picked || sizes ? t("Cancel") : t("Merge")}
           </button>
         )}
       </div>
       {picked && (
         <p className="muted small-note" role="status">
-          Pick two that are the same product.
+          {t("Pick two that are the same product.")}
         </p>
       )}
       {sizes && (
-        <div role="group" aria-label="Size of the merged product">
+        <div role="group" aria-label={t("Size of the merged product")}>
           <p className="muted small-note" role="status">
-            These products have different sizes. Which size is right?
+            {t("These products have different sizes. Which size is right?")}
           </p>
           <div className="chipwrap">
             {sizes.map(o => (
@@ -253,7 +255,7 @@ export function StoreOption({
           </div>
         </div>
       )}
-      {pasting && d.sealed && <p className="muted small-note">The server opens the page to read its price.</p>}
+      {pasting && d.sealed && <p className="muted small-note">{t("The server opens the page to read its price.")}</p>}
       {pasting && (
         <form
           className="paste"
@@ -265,14 +267,14 @@ export function StoreOption({
           <input
             value={pasted}
             onChange={e => onPaste(e.target.value)}
-            placeholder={`Paste a ${store.name} product link`}
-            aria-label={`Product link at ${store.name}`}
+            placeholder={t("Paste a {store} product link", { store: store.name })}
+            aria-label={t("Product link at {store}", { store: store.name })}
             inputMode="url"
             autoFocus
           />
           {pasted.trim() && !link && (
             <p className="error" role="alert">
-              That isn't an https link.
+              {t("That isn't an https link.")}
             </p>
           )}
           {link && (
@@ -284,17 +286,17 @@ export function StoreOption({
               }}
               placeholder={name}
               maxLength={160}
-              aria-label="Product name"
+              aria-label={t("Product name")}
             />
           )}
-          <button className="primary small" disabled={!link} aria-label="Save link">
-            Save
+          <button className="primary small" disabled={!link} aria-label={t("Save link")}>
+            {t("Save")}
           </button>
         </form>
       )}
       {reading && (
         <p className="muted small-note" role="status">
-          Reading the price from <Typed>{store.name}</Typed>'s page…
+          {rich("Reading the price from {store}'s page…", { store: <Typed>{store.name}</Typed> })}
         </p>
       )}
       {error && (
@@ -303,7 +305,7 @@ export function StoreOption({
         </p>
       )}
       {hits && hits.length === 0 && !error && (
-        <p className="muted">No products found. Try Search, then paste the product's link.</p>
+        <p className="muted">{t("No products found. Try Search, then paste the product's link.")}</p>
       )}
       {hits && hits.length > 0 && (
         <ul className="hits">
@@ -332,7 +334,9 @@ export function StoreOption({
                 )}
                 <span>
                   {h.title}
-                  {h.price > 0 && <span className="hit-price"> {money(h.price, store.uid)} online</span>}
+                  {h.price > 0 && (
+                    <span className="hit-price"> {t("{price} online", { price: money(h.price, store.uid) })}</span>
+                  )}
                 </span>
               </button>
             </li>
@@ -434,7 +438,7 @@ function OfferRow({
       pack: { count: pack.count, how, sure: true },
     });
   };
-  const what = first ? "" : `${offer?.product || "another size"} `;
+  const what = first ? "" : offer?.product || t("another size");
   const blur = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.nativeEvent.isComposing) (e.target as HTMLInputElement).blur();
   };
@@ -456,17 +460,17 @@ function OfferRow({
             offer.product
           )
         ) : (
-          <span className="muted">{first ? "Usual size" : "Other size"}</span>
+          <span className="muted">{first ? t("Usual size") : t("Other size")}</span>
         )}
         {per && (
           <span className="muted">
             {" "}
             · {about(offer!, perUnit(per, store.uid, pound))}
-            {pack && ` · ${money(Math.round(offer!.price / pack.count), store.uid)}/ea`}
+            {pack && ` · ${t("{price}/ea", { price: money(Math.round(offer!.price / pack.count), store.uid) })}`}
           </span>
         )}
         {offer?.code && (
-          <span className="muted barcode" title="Barcode number, from a receipt">
+          <span className="muted barcode" title={t("Barcode number, from a receipt")}>
             {" "}
             · <span className="mono">{offer.code}</span>
           </span>
@@ -476,7 +480,11 @@ function OfferRow({
         className="offer-size"
         value={size}
         placeholder={S.region().measures === "metric" ? "500 g" : "64 oz"}
-        aria-label={`Size ${first ? "" : "for " + what}at ${store.name}`.replace("  ", " ")}
+        aria-label={
+          what
+            ? t("Size for {product} at {store}", { product: what, store: store.name })
+            : t("Size at {store}", { store: store.name })
+        }
         onChange={e => {
           editing.current = true;
           setSize(e.target.value);
@@ -490,7 +498,11 @@ function OfferRow({
         value={price}
         inputMode="decimal"
         placeholder={hint}
-        aria-label={`Price ${first ? "" : "for " + what}at ${store.name}`.replace("  ", " ")}
+        aria-label={
+          what
+            ? t("Price for {product} at {store}", { product: what, store: store.name })
+            : t("Price at {store}", { store: store.name })
+        }
         onChange={e => {
           editing.current = true;
           setPrice(e.target.value);
@@ -502,7 +514,7 @@ function OfferRow({
         <button
           className={picked ? "chip small on pick-offer" : "chip small pick-offer"}
           aria-pressed={picked}
-          aria-label={`Merge ${offer?.product || "this price"}`}
+          aria-label={t("Merge {product}", { product: offer?.product || t("this price") })}
           onClick={onPick}
         >
           <CheckIcon size={14} />
@@ -510,8 +522,11 @@ function OfferRow({
       ) : offer ? (
         <button
           className="icon small-icon remove-offer"
-          aria-label={`Remove ${offer.product || "this price"} at ${store.name}`}
-          title="Remove (Undo appears)"
+          aria-label={t("Remove {product} at {store}", {
+            product: offer.product || t("this price"),
+            store: store.name,
+          })}
+          title={t("Remove (Undo appears)")}
           onClick={() => S.removeOffer(offer, name, store.name)}
         >
           <CloseIcon size={16} />
@@ -520,25 +535,29 @@ function OfferRow({
         <span />
       )}
       {pack && whole && (
-        <div className="offer-pack" role="group" aria-label={`What ${sizeText(printedOf(whole, pack))} is`}>
+        <div
+          className="offer-pack"
+          role="group"
+          aria-label={t("What {size} is", { size: sizeText(printedOf(whole, pack)) })}
+        >
           <span className="muted">
-            {pack.count} in it. {sizeText(printedOf(whole, pack))} is
+            {t("{count} in it. {size} is", { count: pack.count, size: sizeText(printedOf(whole, pack)) })}
           </span>
           <button
             className={pack.how === "each" ? "chip small on" : "chip small"}
             aria-pressed={pack.how === "each"}
             onClick={() => settle("each")}
           >
-            each
+            {t("each")}
           </button>
           <button
             className={pack.how === "total" ? "chip small on" : "chip small"}
             aria-pressed={pack.how === "total"}
             onClick={() => settle("total")}
           >
-            in all
+            {t("in all")}
           </button>
-          {!pack.sure && <span className="muted">a guess</span>}
+          {!pack.sure && <span className="muted">{t("a guess")}</span>}
         </div>
       )}
     </div>
@@ -683,23 +702,21 @@ export function AskPrice({ ask }: { ask: S.Opened }) {
       }}
     >
       <label>
-        <span>
-          Price at <Typed>{st.name}</Typed> for {what}?
-        </span>
+        <span>{rich("Price at {store} for {what}?", { store: <Typed>{st.name}</Typed>, what })}</span>
         <span className="inline">
           <input
             value={price}
             onChange={e => setPrice(e.target.value)}
             inputMode="decimal"
             placeholder={o && o.price >= 0 ? plain(o.price, st.uid) : money(0, st.uid)}
-            aria-label={`Price at ${st.name} for ${ask.name}`}
+            aria-label={t("Price at {store} for {ask}", { store: st.name, ask: ask.name })}
             autoFocus
           />
           <button className="primary small" disabled={cents < 0}>
-            Save
+            {t("Save")}
           </button>
           <button type="button" className="plain small" onClick={S.stopAsking}>
-            Not now
+            {t("Not now")}
           </button>
         </span>
       </label>

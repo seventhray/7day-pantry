@@ -2,6 +2,7 @@
 // from left to right and dark to bright from bottom to top, over a slider of all hues. Finger, mouse or arrow keys.
 import { useEffect, useRef, useState } from "react";
 import { hexOfHsv, hsvOf } from "../colors.ts";
+import { t } from "../words.ts";
 
 const held = (n: number) => Math.min(1, Math.max(0, n));
 export function ColorPicker({ value, onChange }: { value: string; onChange: (hex: string) => void }) {
@@ -46,11 +47,14 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (hex
         className="picker-square"
         tabIndex={0}
         role="slider"
-        aria-label="Shade"
+        aria-label={t("Shade")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(at.s * 100)}
-        aria-valuetext={`Strength ${says(at.s)}, brightness ${says(at.v)}`}
+        aria-valuetext={t("Strength {strength}, brightness {brightness}", {
+          strength: says(at.s),
+          brightness: says(at.v),
+        })}
         style={{ backgroundColor: hue }}
         onKeyDown={key}
         onPointerDown={e => {
@@ -70,7 +74,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (hex
         max={359}
         step={1}
         value={Math.round(at.h) % 360}
-        aria-label="Hue"
+        aria-label={t("Hue")}
         style={{ color: hue }}
         onChange={e => go({ h: Number(e.target.value) })}
       />

@@ -7,6 +7,8 @@ import { events, homeStore, wire } from "./household.ts";
 import { reached } from "./connection.ts";
 import { direct } from "./calls.ts";
 import { arrived } from "./join.ts";
+import { t } from "../words.ts";
+import { heard } from "../heard.ts";
 
 let registered = "";
 let registeredAt = 0;
@@ -40,16 +42,16 @@ function keysThere(): boolean {
  * before the server lets go of a row. '' or what went wrong; then all is as it was.
  */
 export async function encryptHousehold(progress: (share: number) => void): Promise<string> {
-  if (!(await reached()) || !app.conn || !app.cache.household || app.keeper) return "No connection.";
+  if (!(await reached()) || !app.conn || !app.cache.household || app.keeper) return t("No connection.");
   const end = Date.now() + 8000;
   while (app.outbox.length && Date.now() < end) await new Promise(r => setTimeout(r, 200));
-  if (app.outbox.length) return "Some changes haven't synced yet. Try again in a moment.";
+  if (app.outbox.length) return t("Some changes haven't synced yet. Try again in a moment.");
   for (let i = 0; i < 50 && !keysThere(); i++) {
     registeredAt = 0;
     registerKeys();
     await new Promise(r => setTimeout(r, 200));
   }
-  if (!keysThere() || !app.conn) return "This device isn't ready yet. Close and reopen the app, then try again.";
+  if (!keysThere() || !app.conn) return t("This device isn't ready yet. Close and reopen the app, then try again.");
   const c = app.conn,
     db = c.db as any,
     before = c.db as unknown as Rows,
@@ -87,7 +89,7 @@ export async function encryptHousehold(progress: (share: number) => void): Promi
   } catch (e: any) {
     const m = String(e?.message ?? e);
     events.broke(e);
-    return /connect|closed|socket/i.test(m) ? "No connection." : `${m[0]?.toUpperCase()}${m.slice(1)}.`;
+    return /connect|closed|socket/i.test(m) ? t("No connection.") : heard(m);
   } finally {
     app.settling--;
     serverChanged();

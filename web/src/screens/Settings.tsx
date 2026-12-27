@@ -8,6 +8,8 @@ import * as S from "../store.ts";
 import { useTheme } from "./Appearance.tsx";
 import { ListsSettings } from "./Lists.tsx";
 import { Sheet } from "./Sheet.tsx";
+import { t, language, LANGUAGES, pickedLanguage, pickLanguage, type Language } from "../words.ts";
+import { Careful } from "./fields.tsx";
 
 /** The household's currency and measures. */
 function RegionSettings() {
@@ -18,11 +20,11 @@ function RegionSettings() {
   void d;
   return (
     <>
-      <h3>Currency</h3>
+      <h3>{t("Currency")}</h3>
       <select
         className="whole"
         value={r.currency}
-        aria-label="Currency"
+        aria-label={t("Currency")}
         onChange={e => set({ currency: e.target.value })}
       >
         {currencies().map(c => (
@@ -31,25 +33,25 @@ function RegionSettings() {
           </option>
         ))}
       </select>
-      <h3>Units of measure</h3>
-      <div className="chipwrap" role="group" aria-label="Units of measure">
+      <h3>{t("Units of measure")}</h3>
+      <div className="chipwrap" role="group" aria-label={t("Units of measure")}>
         <button
           className={r.measures === "us" ? "chip small on" : "chip small"}
           aria-pressed={r.measures === "us"}
           onClick={() => set({ measures: "us" })}
         >
-          US (lb, oz)
+          {t("US (lb, oz)")}
         </button>
         <button
           className={r.measures === "metric" ? "chip small on" : "chip small"}
           aria-pressed={r.measures === "metric"}
           onClick={() => set({ measures: "metric" })}
         >
-          Metric (kg, L)
+          {t("Metric (kg, L)")}
         </button>
       </div>
       <p className="muted small-note">
-        Takes effect for entire household. Override store currencies in Store settings.
+        {t("Takes effect for entire household. Override store currencies in Store settings.")}
       </p>
       {error && (
         <p className="error" role="alert">
@@ -60,67 +62,94 @@ function RegionSettings() {
   );
 }
 
-/** More, Settings: how the app works, on this phone and for the household. How it looks is in Appearance. */
-export function SettingsSheet({ onClose }: { onClose: () => void }) {
-  const d = S.useList();
-  const [t, set] = useTheme(),
-    [reports, setReports] = useState(mayReport() === "yes"),
-    one = S.oneTab(),
-    spot = useSpot();
+function LanguageSettings() {
   return (
-    <Sheet title="Settings" onClose={onClose}>
-      <ListsSettings onClose={onClose} />
-      <h3>Combine Plan and Shop tabs?</h3>
-      <div className="chipwrap" role="group" aria-label="Combine Plan and Shop tabs?">
-        <button className={one ? "chip small on" : "chip small"} aria-pressed={one} onClick={() => S.setOneTab(true)}>
-          On
-        </button>
-        <button className={one ? "chip small" : "chip small on"} aria-pressed={!one} onClick={() => S.setOneTab(false)}>
-          Off
-        </button>
-      </div>
-      {"wakeLock" in navigator && (
-        <>
-          <h3>Keep the screen on</h3>
-          <div className="chipwrap" role="group" aria-label="Keep the screen on">
-            <button
-              className={t.screen === "yes" ? "chip small on" : "chip small"}
-              aria-pressed={t.screen === "yes"}
-              onClick={() => set({ screen: "yes" })}
-            >
-              Yes
-            </button>
-            <button
-              className={t.screen === "no" ? "chip small on" : "chip small"}
-              aria-pressed={t.screen === "no"}
-              onClick={() => set({ screen: "no" })}
-            >
-              No
-            </button>
-          </div>
-          <p className="muted small-note">Takes effect in Shop, in Recipes and while a timer runs.</p>
-        </>
-      )}
-      <h3>+ button position</h3>
+    <>
+      <h3>{t("Language")}</h3>
       <select
         className="whole"
-        value={spot}
-        aria-label="+ button position"
-        onChange={e => setSpot(e.target.value as Spot)}
+        value={pickedLanguage()}
+        aria-label={t("Language")}
+        onChange={e => pickLanguage(e.target.value as Language | "")}
       >
-        {Object.entries(SPOT_NAMES).map(([s, name]) => (
-          <option key={s} value={s}>
+        <option value="">{t("System")}</option>
+        {Object.entries(LANGUAGES).map(([l, name]) => (
+          <option key={l} value={l} lang={l}>
             {name}
           </option>
         ))}
       </select>
+      {language !== "en" && (
+        <p className="muted small-note">
+          {t("Translations are automatic and may contain mistakes. Report them with Send feedback.")}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** More, Settings: how the app works, on this phone and for the household. How it looks is in Appearance. */
+export function SettingsSheet({ onClose }: { onClose: () => void }) {
+  const d = S.useList();
+  const [now, set] = useTheme(),
+    [reports, setReports] = useState(mayReport() === "yes"),
+    one = S.oneTab(),
+    spot = useSpot();
+  return (
+    <Sheet title={t("Settings")} onClose={onClose}>
+      <ListsSettings onClose={onClose} />
+      <h3>{t("Combine Plan and Shop tabs?")}</h3>
+      <div className="chipwrap" role="group" aria-label={t("Combine Plan and Shop tabs?")}>
+        <button className={one ? "chip small on" : "chip small"} aria-pressed={one} onClick={() => S.setOneTab(true)}>
+          {t("On")}
+        </button>
+        <button className={one ? "chip small" : "chip small on"} aria-pressed={!one} onClick={() => S.setOneTab(false)}>
+          {t("Off")}
+        </button>
+      </div>
+      {"wakeLock" in navigator && (
+        <>
+          <h3>{t("Keep the screen on")}</h3>
+          <div className="chipwrap" role="group" aria-label={t("Keep the screen on")}>
+            <button
+              className={now.screen === "yes" ? "chip small on" : "chip small"}
+              aria-pressed={now.screen === "yes"}
+              onClick={() => set({ screen: "yes" })}
+            >
+              {t("Yes")}
+            </button>
+            <button
+              className={now.screen === "no" ? "chip small on" : "chip small"}
+              aria-pressed={now.screen === "no"}
+              onClick={() => set({ screen: "no" })}
+            >
+              {t("No")}
+            </button>
+          </div>
+          <p className="muted small-note">{t("Takes effect in Shop, in Recipes and while a timer runs.")}</p>
+        </>
+      )}
+      <h3>{t("+ button position")}</h3>
+      <select
+        className="whole"
+        value={spot}
+        aria-label={t("+ button position")}
+        onChange={e => setSpot(e.target.value as Spot)}
+      >
+        {Object.entries(SPOT_NAMES).map(([s, name]) => (
+          <option key={s} value={s}>
+            {t(name)}
+          </option>
+        ))}
+      </select>
+      <LanguageSettings />
       <RegionSettings />
-      <h3>Send error reports</h3>
-      <div className="chipwrap" role="group" aria-label="Send error reports">
+      <h3>{t("Send error reports")}</h3>
+      <div className="chipwrap" role="group" aria-label={t("Send error reports")}>
         {(
           [
-            [true, "On"],
-            [false, "Off"],
+            [true, t("On")],
+            [false, t("Off")],
           ] as const
         ).map(([v, label]) => (
           <button
@@ -136,15 +165,17 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </div>
-      <p className="muted small-note">Error reports exclude your account and household IDs.</p>
+      <p className="muted small-note">
+        <Careful>{t("Error reports exclude your account and household IDs.")}</Careful>
+      </p>
       {S.readsReceipts() && (
         <>
-          <h3>Share corrected receipt names</h3>
-          <div className="chipwrap" role="group" aria-label="Share corrected receipt names">
+          <h3>{t("Share corrected receipt names")}</h3>
+          <div className="chipwrap" role="group" aria-label={t("Share corrected receipt names")}>
             {(
               [
-                [true, "On"],
-                [false, "Off"],
+                [true, t("On")],
+                [false, t("Off")],
               ] as const
             ).map(([v, label]) => (
               <button
@@ -158,18 +189,18 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            Shares the printed text and the corrected name. Anyone can download the list.
+            <Careful>{t("Shares the printed text and the corrected name. Anyone can download the list.")}</Careful>
           </p>
         </>
       )}
       {S.readsReceipts() && (
         <>
-          <h3>Share receipt prices</h3>
-          <div className="chipwrap" role="group" aria-label="Share receipt prices">
+          <h3>{t("Share receipt prices")}</h3>
+          <div className="chipwrap" role="group" aria-label={t("Share receipt prices")}>
             {(
               [
-                [true, "On"],
-                [false, "Off"],
+                [true, t("On")],
+                [false, t("Off")],
               ] as const
             ).map(([v, label]) => (
               <button
@@ -183,18 +214,22 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent.
+            <Careful>
+              {t(
+                "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent.",
+              )}
+            </Careful>
           </p>
         </>
       )}
       {S.readsReceipts() && (has("names") || has("numbers")) && (
         <>
-          <h3>Suggest product names from receipts</h3>
-          <div className="chipwrap" role="group" aria-label="Suggest product names from receipts">
+          <h3>{t("Suggest product names from receipts")}</h3>
+          <div className="chipwrap" role="group" aria-label={t("Suggest product names from receipts")}>
             {(
               [
-                [true, "On"],
-                [false, "Off"],
+                [true, t("On")],
+                [false, t("Off")],
               ] as const
             ).map(([v, label]) => (
               <button
@@ -208,7 +243,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <p className="muted small-note">
-            Send unidentified receipt lines to the server for product name suggestions.
+            <Careful>{t("Send unidentified receipt lines to the server for product name suggestions.")}</Careful>
           </p>
         </>
       )}

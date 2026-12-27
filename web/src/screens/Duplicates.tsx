@@ -9,12 +9,13 @@ import { keyOf } from "../parse.ts";
 import { itemTwins } from "../../../shared/item-match.ts";
 import { recipeMatcher, type Found } from "../../../shared/recipe-match.ts";
 import { merge, type Takes } from "../merge.ts";
+import { t, many } from "../words.ts";
 
 type Recipe = NonNullable<ReturnType<typeof S.useList>["recipes"]>[number];
 type Kind = "items" | "recipes";
 type Pair = { a: Recipe; b: Recipe; found: Found<Recipe> };
 const day = (ms: number) => shortDateYear(ms);
-const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const ingredients = (n: number) => many(n, "{n} ingredient", "{n} ingredients");
 
 export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onClose: () => void }) {
   const d = S.useList(),
@@ -69,7 +70,10 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
   };
   const keep = (id: string, a: string, b: string) => {
     S.keepApart(id, true);
-    setSaid({ text: a === b ? `Kept both: ${a}.` : `Kept ${a} and ${b}.`, undo: () => S.keepApart(id, false) });
+    setSaid({
+      text: a === b ? t("Kept both: {a}.", { a }) : t("Kept {a} and {b}.", { a, b }),
+      undo: () => S.keepApart(id, false),
+    });
     setOpen("");
   };
   const onList = new Map(
@@ -77,12 +81,12 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
   );
   const none = kind === "items" ? !items.length : recipes && !recipes.length;
   return (
-    <Sheet title="Duplicates" onBack={onBack} onClose={onClose}>
-      <div className="chipwrap" role="group" aria-label="Look for">
+    <Sheet title={t("Duplicates")} onBack={onBack} onClose={onClose}>
+      <div className="chipwrap" role="group" aria-label={t("Look for")}>
         {(
           [
-            ["items", "Items", items.length],
-            ["recipes", "Recipes", recipes?.length],
+            ["items", t("Items"), items.length],
+            ["recipes", t("Recipes"), recipes?.length],
           ] as const
         ).map(([k, label, n]) => (
           <button
@@ -111,17 +115,17 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
                 setSaid(null);
               }}
             >
-              Undo
+              {t("Undo")}
             </button>
           )}
         </div>
       )}
       {kind === "recipes" && !recipes && (
         <p className="muted" role="status">
-          {loading ? "Loading the recipes…" : "Comparing…"}
+          {loading ? t("Loading the recipes…") : t("Comparing…")}
         </p>
       )}
-      {none && <p className="muted">No duplicates found.</p>}
+      {none && <p className="muted">{t("No duplicates found.")}</p>}
       <ul className="plainlist ingredients">
         {kind === "items" &&
           items.map(({ a, b, id }) => (
@@ -135,7 +139,7 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
               onKeep={() => keep(id, a.name, b.name)}
               onMerge={(to, from) => {
                 S.setAlso(to, from, true);
-                tell(`Merged ${from} into ${to}.`);
+                tell(t("Merged {from} into {to}.", { from, to }));
               }}
             />
           ))}
@@ -160,9 +164,9 @@ export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onCl
             S.forgetApart(kind);
             setSaid(null);
           }}
-          aria-label={`Show ${kept} kept`}
+          aria-label={t("Show {kept} kept", { kept })}
         >
-          Show {kept} kept
+          {t("Show {kept} kept", { kept })}
         </button>
       )}
     </Sheet>
@@ -197,30 +201,37 @@ function ItemPair({
       <span className="muted">
         {" "}
         ·{" "}
-        {[`added ${count(x.count, "time")}`, on.has(keyOf(x.name)) && `on ${on.get(keyOf(x.name)) || "the list"}`]
+        {[
+          many(x.count, "added {n} time", "added {n} times"),
+          on.has(keyOf(x.name)) && t("on {list}", { list: on.get(keyOf(x.name)) || t("the list") }),
+        ]
           .filter(Boolean)
           .join(" · ")}
       </span>
     </div>
   );
   return (
-    <li className="dupe" aria-label={`${a.name} and ${b.name}`}>
+    <li className="dupe" aria-label={t("{name} and {name2}", { name: a.name, name2: b.name })}>
       <div>
         {line(a)}
         {line(b)}
       </div>
-      <div className="dupe-do two" role="group" aria-label={`What to do with ${a.name} and ${b.name}`}>
+      <div
+        className="dupe-do two"
+        role="group"
+        aria-label={t("What to do with {name} and {name2}", { name: a.name, name2: b.name })}
+      >
         <button className="chip small" onClick={onKeep}>
-          Keep both
+          {t("Keep both")}
         </button>
         <button className={open ? "chip small on" : "chip small"} aria-expanded={open} onClick={onOpen}>
-          Merge
+          {t("Merge")}
         </button>
       </div>
       {open && (
         <>
-          <div className="chipwrap names" role="group" aria-label="Name to keep">
-            <b className="keep-name">Keep</b>
+          <div className="chipwrap names" role="group" aria-label={t("Name to keep")}>
+            <b className="keep-name">{t("Keep")}</b>
             {[a.name, b.name].map(n => (
               <button
                 key={n}
@@ -233,11 +244,13 @@ function ItemPair({
             ))}
           </div>
           <p className="muted small-note">
-            {from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be
-            undone.
+            {t(
+              "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone.",
+              { from, to },
+            )}
           </p>
-          <button className="primary" onClick={() => onMerge(to, from)} aria-label={`Merge into ${to}`}>
-            Merge
+          <button className="primary" onClick={() => onMerge(to, from)} aria-label={t("Merge into {to}", { to })}>
+            {t("Merge")}
           </button>
         </>
       )}
@@ -271,20 +284,24 @@ function RecipePair({
       </b>
       <span className="muted">
         {" "}
-        · {count(r.ingredients ? r.ingredients.split("\n").length : 0, "ingredient")} · added {day(r.addedAt)}
+        · {ingredients(r.ingredients ? r.ingredients.split("\n").length : 0)} ·{" "}
+        {t("added {date}", { date: day(r.addedAt) })}
       </span>
     </div>
   );
   const why = [
-    found.name && "Same name",
-    found.page && "Same page",
-    found.of > 0 && `${found.shared} of ${count(found.of, "ingredient")} the same`,
+    found.name && t("Same name"),
+    found.page && t("Same page"),
+    found.of > 0 &&
+      many(found.of, "{shared} of {n} ingredient the same", "{shared} of {n} ingredients the same", {
+        shared: found.shared,
+      }),
   ]
     .filter(Boolean)
     .join(" · ");
   const doMerge = () => {
     const whole = merge(a, b, takes);
-    onDone(`Merged into ${whole.name}.`, S.joinRecipes(a, b, whole));
+    onDone(t("Merged into {whole}.", { whole: whole.name }), S.joinRecipes(a, b, whole));
   };
   const doRename = () => {
     const was = [a, b],
@@ -292,7 +309,7 @@ function RecipePair({
     was.forEach((r, i) => {
       if (now[i] !== r.name) S.putRecipe({ ...r, name: now[i]! });
     });
-    onDone("Renamed.", () => {
+    onDone(t("Renamed."), () => {
       was.forEach((r, i) => {
         if (now[i] !== r.name) S.putRecipe(r);
       });
@@ -308,18 +325,22 @@ function RecipePair({
     </button>
   );
   return (
-    <li className="dupe" aria-label={`${a.name} and ${b.name}`}>
+    <li className="dupe" aria-label={t("{name} and {name2}", { name: a.name, name2: b.name })}>
       <div>
         {line(a)}
         {line(b)}
         <small className="muted">{why}</small>
       </div>
-      <div className="dupe-do three" role="group" aria-label={`What to do with ${a.name} and ${b.name}`}>
+      <div
+        className="dupe-do three"
+        role="group"
+        aria-label={t("What to do with {name} and {name2}", { name: a.name, name2: b.name })}
+      >
         <button className="chip small" onClick={onKeep}>
-          Keep both
+          {t("Keep both")}
         </button>
-        {act("merge", "Merge")}
-        {act("rename", "Rename")}
+        {act("merge", t("Merge"))}
+        {act("rename", t("Rename"))}
       </div>
       {open === "merge" && (
         <>
@@ -327,11 +348,15 @@ function RecipePair({
             box={a}
             file={b}
             takes={takes}
-            titles={["First", "Second"]}
+            titles={[t("First"), t("Second")]}
             onTake={(p, v) => setTakes({ ...takes, [p]: v })}
           />
-          <button className="primary" onClick={doMerge} aria-label={`Merge ${a.name} and ${b.name}`}>
-            Merge
+          <button
+            className="primary"
+            onClick={doMerge}
+            aria-label={t("Merge {name} and {name2}", { name: a.name, name2: b.name })}
+          >
+            {t("Merge")}
           </button>
         </>
       )}
@@ -342,7 +367,7 @@ function RecipePair({
               key={i}
               value={names[i]}
               maxLength={160}
-              aria-label={i ? "Second name" : "First name"}
+              aria-label={i ? t("Second name") : t("First name")}
               onChange={e => setNames(i ? [names[0], e.target.value] : [e.target.value, names[1]])}
             />
           ))}
@@ -351,7 +376,7 @@ function RecipePair({
             disabled={names[0].trim() === a.name && names[1].trim() === b.name}
             onClick={doRename}
           >
-            Rename
+            {t("Rename")}
           </button>
         </>
       )}

@@ -1,6 +1,6 @@
 // One item in a list, and the bar for several picked at once.
 import { useState, useRef } from "react";
-import { Typed } from "./fields.tsx";
+import { Typed, Careful } from "./fields.tsx";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { weighed } from "../../../shared/totals.ts";
 import { about, perUnit, money, sizeText } from "../format.ts";
@@ -10,6 +10,8 @@ import * as S from "../store.ts";
 import type { Item, Store } from "../store.ts";
 import { CheckIcon, TrashIcon, BookIcon, OpenIcon, MoreIcon } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
+import { t } from "../words.ts";
+import { sectionName } from "../section-names.ts";
 
 /**
  * What Select does with the items picked: edit one or merge several, check off, move to another list, file in a section,
@@ -48,9 +50,9 @@ export function SelectBar({
     onDone();
   };
   return (
-    <div className="selectbar" role="toolbar" aria-label="Selected items">
+    <div className="selectbar" role="toolbar" aria-label={t("Selected items")}>
       {open === "move" && (
-        <div className="select-pick" role="group" aria-label="Move to which list">
+        <div className="select-pick" role="group" aria-label={t("Move to which list")}>
           {others.map(l => (
             <button
               key={l.uid}
@@ -66,7 +68,7 @@ export function SelectBar({
         </div>
       )}
       {open === "section" && (
-        <div className="select-pick" role="group" aria-label="Which section">
+        <div className="select-pick" role="group" aria-label={t("Which section")}>
           {sections.map(sec => (
             <button
               key={sec.uid}
@@ -76,17 +78,17 @@ export function SelectBar({
                 finish();
               }}
             >
-              {sec.name}
+              {sectionName(sec.name)}
             </button>
           ))}
         </div>
       )}
       <div className="select-row">
         <span className="select-count" role="status">
-          {n} selected
+          {t("{n} selected", { n })}
         </span>
         <button className="plain small" onClick={onDone}>
-          Done
+          {t("Done")}
         </button>
       </div>
       <div className="select-actions">
@@ -98,14 +100,14 @@ export function SelectBar({
               onDone();
             }}
           >
-            Edit
+            {t("Edit")}
           </button>
         ) : (
           <button
             disabled={new Set(items.map(x => x.key)).size < 2} // one item can be on the list and among the bought
             onClick={onMerge}
           >
-            Merge
+            {t("Merge")}
           </button>
         )}
         {(canBuy || allBought) && (
@@ -117,7 +119,7 @@ export function SelectBar({
               finish();
             }}
           >
-            {allBought ? "Back on list" : "Bought"}
+            {allBought ? t("Back on list") : t("Bought")}
           </button>
         )}
         {others.length > 0 && (
@@ -127,7 +129,7 @@ export function SelectBar({
             className={open === "move" ? "on" : ""}
             onClick={() => setOpen(open === "move" ? "" : "move")}
           >
-            Move
+            {t("Move")}
           </button>
         )}
         {sections.length > 0 && (
@@ -137,7 +139,7 @@ export function SelectBar({
             className={open === "section" ? "on" : ""}
             onClick={() => setOpen(open === "section" ? "" : "section")}
           >
-            Section
+            {t("Section")}
           </button>
         )}
         <button
@@ -147,7 +149,7 @@ export function SelectBar({
             finish();
           }}
         >
-          Remove
+          {t("Remove")}
         </button>
       </div>
     </div>
@@ -161,9 +163,9 @@ export function MergeSheet({ items, onDone, onClose }: { items: Item[]; onDone: 
     keep = apart.find(x => x.key === key);
   if (!keep) return null;
   return (
-    <Sheet title="Merge" onClose={onClose} close="Cancel">
-      <h3>Keep</h3>
-      <div className="chipwrap names" role="group" aria-label="Name to keep">
+    <Sheet title={t("Merge")} onClose={onClose} close={t("Cancel")}>
+      <h3>{t("Keep")}</h3>
+      <div className="chipwrap names" role="group" aria-label={t("Name to keep")}>
         {apart.map(x => (
           <button
             key={x.key}
@@ -176,20 +178,27 @@ export function MergeSheet({ items, onDone, onClose }: { items: Item[]; onDone: 
         ))}
       </div>
       <p className="muted small-note">
-        {apart.length === 2
-          ? `${apart.find(x => x !== keep)!.name} becomes an alternate name for ${keep.name}. Its`
-          : `The others become alternate names for ${keep.name}. Their`}{" "}
-        products, prices and purchases move there. This can't be undone.
+        <Careful>
+          {apart.length === 2
+            ? t(
+                "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone.",
+                { from: apart.find(x => x !== keep)!.name, to: keep.name },
+              )
+            : t(
+                "The others become alternate names for {to}. Their products, prices and purchases move there. This can't be undone.",
+                { to: keep.name },
+              )}
+        </Careful>
       </p>
       <button
         className="primary"
-        aria-label={`Merge into ${keep.name}`}
+        aria-label={t("Merge into {keep}", { keep: keep.name })}
         onClick={() => {
           for (const x of apart) if (x !== keep) S.setAlso(keep.name, x.name, true);
           onDone();
         }}
       >
-        Merge
+        {t("Merge")}
       </button>
     </Sheet>
   );
@@ -262,13 +271,15 @@ export function Row({
     !item.checked && typeof total === "number" && total !== (o ? o.price : item.price)
       ? money(total, o ? o.storeUid : item.boughtAt)
       : "";
-  const priceAtStore = o && pick!.store ? ` at ${pick!.store}` : "";
+  const priceAtStore = o && pick!.store ? ` ${t("at {store}", { store: pick!.store })}` : "";
   const priceNote = o
-    ? `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}${was ? " last time" : ""}`
+    ? was
+      ? t("{price} last time", { price: `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}` })
+      : `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}`
     : item.price >= 0
       ? money(item.price, item.boughtAt)
       : lastPrice >= 0
-        ? `${money(lastPrice, store?.uid)} last time`
+        ? t("{price} last time", { price: money(lastPrice, store?.uid) })
         : "";
   const shown = o?.product ? o : (named ?? undefined);
   const product = shown?.product || option?.product || "";
@@ -401,10 +412,10 @@ export function Row({
     >
       <div className={tint} aria-hidden>
         <span>
-          <CheckIcon size={20} /> {item.checked ? "Back on list" : "Bought"}
+          <CheckIcon size={20} /> {item.checked ? t("Back on list") : t("Bought")}
         </span>
         <span>
-          Remove <TrashIcon size={20} />
+          {t("Remove")} <TrashIcon size={20} />
         </span>
       </div>
       <div
@@ -442,13 +453,13 @@ export function Row({
                 <span
                   className="for"
                   role="img"
-                  aria-label={`For ${item.recipes.map(r => r.name).join(", ")}`}
+                  aria-label={t("For {recipes}", { recipes: item.recipes.map(r => r.name).join(", ") })}
                   title={item.recipes.map(r => r.name).join(", ")}
                 >
                   <BookIcon size={14} />
                 </span>
               ) : null}
-              {fresh && <span className="new-tag">New</span>}
+              {fresh && <span className="new-tag">{t("New")}</span>}
             </span>
             {item.note && (
               <span className="note">
@@ -479,7 +490,7 @@ export function Row({
                     <span className="more"> · </span>
                     <b className="sum">
                       {whole}
-                      <span className="more"> total</span>
+                      <span className="more"> {t("total")}</span>
                     </b>
                   </>
                 )}
@@ -488,7 +499,9 @@ export function Row({
             {item.checked && boughtAt && (
               <span className="note paid">
                 <Typed>{boughtAt.name}</Typed>
-                {typeof total === "number" ? `, ${item.price < 0 ? "about " : ""}${money(total, item.boughtAt)}` : ""}
+                {typeof total === "number"
+                  ? `, ${item.price < 0 ? t("about {price}", { price: money(total, item.boughtAt) }) : money(total, item.boughtAt)}`
+                  : ""}
               </span>
             )}
           </span>
@@ -503,19 +516,24 @@ export function Row({
               const at = shown?.storeUid ?? option?.storeUid ?? "";
               if (at) S.noteOpened(item.name, at, product ?? "", productUrl);
             }}
-            aria-label={`Open ${product}`}
-            title="Open the product page"
+            aria-label={t("Open {product}", { product })}
+            title={t("Open the product page")}
           >
             <OpenIcon size={18} />
           </a>
         )}
         {item.checked && boughtAt && item.price < 0 && !selecting && (
           <button className="plain small" onClick={onEdit}>
-            Add price
+            {t("Add price")}
           </button>
         )}
         {!selecting && (
-          <button className="edit" aria-label={`Edit ${item.name}`} title="Edit" onClick={onEdit}>
+          <button
+            className="edit"
+            aria-label={t("Edit {item}", { item: item.name })}
+            title={t("Edit")}
+            onClick={onEdit}
+          >
             <MoreIcon size={20} />
           </button>
         )}

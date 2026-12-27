@@ -6,6 +6,7 @@
 import { MAX_QTY, addLine } from "./totals.ts";
 import { sameKind, singular } from "./foods.ts";
 import { ingredientItem } from "./ingredients.ts";
+import { either, forSpeech, speech } from "./speech.ts";
 
 // ---- amounts
 
@@ -28,10 +29,38 @@ const FRACTIONS: Record<string, number> = {
 };
 const FR = Object.keys(FRACTIONS).join("");
 const ONE = String.raw`(?:\d+\s*[${FR}]|\d+\s+\d+\s*/\s*\d+|\d+\s*/\s*\d+|\d+(?:[.,]\d+)?|[${FR}])`;
-const AMOUNT = new RegExp(
-  String.raw`^\s*(?:about\s+|approx(?:imately|\.)?\s+|~\s*)?(${ONE})(?:\s*(?:-|–|to|or)\s*(${ONE}))?`,
-  "i",
+const ABOUT = forSpeech(
+  s => String.raw`^\s*(?:about\s+|approx(?:imately|\.)?\s+|~\s*${s ? String.raw`|(?:${s.recipe.about})\s+` : ""})?`,
 );
+const AMOUNT = forSpeech(
+  s =>
+    new RegExp(
+      String.raw`${ABOUT()}(${ONE})(?:\s*(?:-|–|${either("to|or", s?.times.to)})\s*(${ONE}))?`,
+      s ? "iu" : "i",
+    ),
+);
+/** The units of a recipe in the language in use, by their English words: "2 cucharadas de" is "2 tbsp". */
+const OWN_UNITS = forSpeech(s =>
+  Object.entries(s?.recipe.units ?? {}).map(
+    ([unit, p]) =>
+      [unit, new RegExp(String.raw`^(?:${p})\.?(?!\p{L})\s*(?:${s!.recipe.of || "(?!)"})?`, "iu")] as const,
+  ),
+);
+/** "de" in "500 g de harina". */
+const OF = forSpeech(s => new RegExp(s?.recipe.of ? `^(?:${s.recipe.of})` : "(?!)", "iu"));
+function inEnglish(rest: string): string {
+  let best = rest,
+    len = 0;
+  if (!speech) return rest;
+  for (const [unit, is] of OWN_UNITS()) {
+    const m = rest.match(is)?.[0].length ?? 0;
+    if (m > len) {
+      best = `${unit} ${rest.slice(m)}`;
+      len = m;
+    }
+  }
+  return best;
+}
 
 function num(s: string): number {
   s = s.trim().replace(",", ".");
@@ -83,6 +112,8 @@ const VOLUME: Record<string, number> = {
   "fluid ounces": 1,
   floz: 1,
   ml: 1 / 29.57,
+  cl: 10 / 29.57,
+  dl: 100 / 29.57,
   milliliter: 1 / 29.57,
   milliliters: 1 / 29.57,
   millilitre: 1 / 29.57,
@@ -176,7 +207,7 @@ const TRACE = new Set([
   "stalk",
   "stalks",
 ]);
-const UNIT_WORD = new RegExp(String.raw`^\s*(fl\.?\s*oz\.?|fluid ounces?|[a-zA-Z]+)\.?(?![a-z])`);
+const UNIT_WORD = new RegExp(String.raw`^\s*(fl\.?\s*oz\.?|fluid ounces?|[a-zA-Z]+)\.?(?!\p{L})`, "u");
 
 /**
  * A line's amount: how much, in what. "2 1/2 cups flour" is 20 fl oz of volume; "3 large eggs" is 3 of count. low: the
@@ -189,28 +220,25 @@ export function amountOf(
   const text = String(line ?? "")
     .replace(/\s+/g, " ")
     .trim();
-  const m = text.match(AMOUNT);
+  const m = text.match(AMOUNT());
   if (!m) return { n: 1, family: "count", unit: "", rest: text };
   const n = num(low ? m[1] : (m[2] ?? m[1])); // a range ("2 to 3") buys for the larger
   const after = text.slice(m[0].length).replace(/^-(?=[a-z])/i, " "), // "a 14-oz can"
     inner = after.match(/^\s*\(([^)]*)\)/)?.[1];
-  const rest = after.replace(/^\s*\([^)]*\)\s*/, " ").trim();
-  const u = rest.match(UNIT_WORD);
+  const rest = inEnglish(after.replace(/^\s*\([^)]*\)\s*/, " ").trim());
+  const u = rest.match(UNIT_WORD),
+    left = () => rest.slice(u![0].length).trim().replace(OF(), "");
   const word = u ? u[1].replace(/\./g, "").replace(/\s+/g, " ") : "";
   const lower = word.toLowerCase(),
     key = word === "T" ? "T" : lower === "fl oz" || lower === "floz" ? "fl oz" : lower;
-  if (word && key in WEIGHT)
-    return { n: n * WEIGHT[key], family: "weight", unit: "oz", rest: rest.slice(u![0].length).trim(), inner };
-  if (word && key in VOLUME)
-    return { n: n * VOLUME[key], family: "volume", unit: "fl oz", rest: rest.slice(u![0].length).trim(), inner };
-  if (word && lower in PACKAGES)
-    return { n, family: "package", unit: PACKAGES[lower], rest: rest.slice(u![0].length).trim(), inner };
+  if (word && key in WEIGHT) return { n: n * WEIGHT[key], family: "weight", unit: "oz", rest: left(), inner };
+  if (word && key in VOLUME) return { n: n * VOLUME[key], family: "volume", unit: "fl oz", rest: left(), inner };
+  if (word && lower in PACKAGES) return { n, family: "package", unit: PACKAGES[lower], rest: left(), inner };
   if (word && (lower === "clove" || lower === "cloves"))
-    return { n, family: "count", unit: "clove", rest: rest.slice(u![0].length).trim(), inner };
+    return { n, family: "count", unit: "clove", rest: left(), inner };
   if (word && (lower === "stick" || lower === "sticks"))
-    return { n, family: "count", unit: "stick", rest: rest.slice(u![0].length).trim(), inner };
-  if (word && TRACE.has(lower))
-    return { n, family: "trace", unit: lower, rest: rest.slice(u![0].length).trim(), inner };
+    return { n, family: "count", unit: "stick", rest: left(), inner };
+  if (word && TRACE.has(lower)) return { n, family: "trace", unit: lower, rest: left(), inner };
   return { n, family: "count", unit: "", rest, inner };
 }
 
@@ -240,9 +268,9 @@ const nice = (x: number) => {
 /** The line with its amount scaled: "2 cups flour" at 1.5 is "3 cups flour"; "1 egg" at 0.5 is "½ egg". */
 export function scaleLine(line: string, factor: number): string {
   if (factor === 1) return line;
-  const m = String(line).match(AMOUNT);
+  const m = String(line).match(AMOUNT());
   if (!m) return line;
-  const lead = m[0].match(/^\s*(?:about\s+|approx(?:imately|\.)?\s+|~\s*)?/i)![0];
+  const lead = m[0].match(new RegExp(ABOUT(), "iu"))![0];
   const scaled = nice(num(m[1]) * factor) + (m[2] ? `-${nice(num(m[2]) * factor)}` : "");
   return lead + scaled + line.slice(m[0].length);
 }

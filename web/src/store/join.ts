@@ -9,6 +9,9 @@ import { connect, reached } from "./connection.ts";
 import { direct, sealedCall } from "./calls.ts";
 import { demoRegion, phoneRegion, setRegion } from "./region.ts";
 import { clearHousehold } from "./clear.ts";
+import { t, original, language } from "../words.ts";
+import { heard } from "../heard.ts";
+import { renameList } from "./lists.ts";
 
 /**
  * An invite's code comes after #, which no server sees. It leaves the address at once, as an installed app's address
@@ -77,14 +80,14 @@ export async function arrived(k: Keeper): Promise<string> {
   else void k.sync();
   const end = Date.now() + 30_000;
   while (Date.now() < end) {
-    if (app.keeper !== k) return "Something went wrong. Try again.";
+    if (app.keeper !== k) return t("Something went wrong. Try again.");
     if (k.standing === "current" && app.cache.household) return "";
-    if (k.standing === "clock") return "Check this device's date and time, then try again.";
+    if (k.standing === "clock") return t("Check this device's date and time, then try again.");
     if (k.standing === "stopped" || (k.standing === "out" && k.why))
       return `${k.why[0]!.toUpperCase()}${k.why.slice(1)}.`;
     await new Promise(r => setTimeout(r, 60));
   }
-  return "No connection.";
+  return t("No connection.");
 }
 
 /** Starting or joining an encrypted household: '' once it is here. */
@@ -92,7 +95,7 @@ export async function settled(
   f: () => Promise<Keeper>,
   want?: { by: "start" | "invite" | "recovery" | "device"; code?: string },
 ): Promise<string> {
-  if (!(await reached()) || !app.conn) return "No connection.";
+  if (!(await reached()) || !app.conn) return t("No connection.");
   app.settling++;
   try {
     // The recovery code is the next step (a lost phone must not mean lost lists). Set before the household is here, so
@@ -129,10 +132,10 @@ export async function settled(
     if (/^timeout/.test(m)) {
       console.info("[list] reconnect: no answer to a call");
       connect();
-      return "The server isn't responding. Try again.";
+      return t("The server isn't responding. Try again.");
     }
     app.welcome = false;
-    return `${m[0]?.toUpperCase()}${m.slice(1)}${/[.!?]$/.test(m) ? "" : "."}`;
+    return heard(m);
   } finally {
     app.settling--;
     serverChanged();
@@ -156,6 +159,13 @@ export const newCode = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(12)), b => CODE_ALPHABET[b % 32]).join("");
 
 export const createHousehold = async (memberName: string) => {
+  const e = await started(memberName),
+    first = app.cache.lists[0];
+  // Its first list is called Groceries by the household's rules, which know no language.
+  if (!e && first && language !== "en") renameList(first.uid, t("Groceries"));
+  return e;
+};
+const started = async (memberName: string) => {
   // A new household is encrypted from its first change on.
   if (!readableStart)
     return settled(
@@ -164,7 +174,7 @@ export const createHousehold = async (memberName: string) => {
         return Keeper.start(wire(), homeStore, events, {
           name: memberName,
           label: phoneKind(),
-          home: "Home",
+          home: t("Home"),
           listUid: newId(),
           currency: here.currency,
           measures: here.measures,
@@ -172,7 +182,12 @@ export const createHousehold = async (memberName: string) => {
       },
       { by: "start" },
     );
-  const e = await direct("createHousehold", { householdName: "Home", memberName, listUid: newId(), code: newCode() }),
+  const e = await direct("createHousehold", {
+      householdName: t("Home"),
+      memberName,
+      listUid: newId(),
+      code: newCode(),
+    }),
     here = phoneRegion();
   if (!e && (here.currency !== "USD" || here.measures !== "us")) void setRegion(here);
   return e;
@@ -215,11 +230,11 @@ async function fresh() {
 /** With whatever code is in the box: also one from another device, where the screen has not found out yet. */
 export async function joinHousehold(code: string, memberName: string): Promise<string> {
   if (isSecret(code, "invite")) {
-    if (!(await reached())) return "No connection.";
+    if (!(await reached())) return t("No connection.");
     try {
       if ((await Keeper.peek(wire(), cleanSecret(code)))?.use === "device") return signInWith(code);
     } catch {
-      return "No connection.";
+      return t("No connection.");
     }
   }
   return joinAs(code, memberName);
@@ -231,7 +246,7 @@ const joinAs = (code: string, memberName: string) =>
         () => Keeper.join(wire(), homeStore, events, { code: cleanSecret(code), name: memberName, label: phoneKind() }),
         { by: "invite", code: cleanSecret(code) },
       ).then(e => {
-        if (/ended|expired/.test(e)) deadInvite(cleanSecret(code));
+        if (/ended|expired/.test(original(e) || e)) deadInvite(cleanSecret(code));
         return e;
       })
     : fresh().then(async () => direct("joinBy", { hash: await sha256(cleanCode(code)), memberName }));
@@ -242,7 +257,7 @@ export const signInWith = (code: string) =>
     by: "device",
     code: cleanSecret(code),
   }).then(e => {
-    if (/ended|expired/.test(e)) deadInvite(cleanSecret(code));
+    if (/ended|expired/.test(original(e) || e)) deadInvite(cleanSecret(code));
     return e;
   });
 

@@ -6,6 +6,8 @@ import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
+import { t, many } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /** The trip's running total, above the tabs: in the cart, about what is left, and how many have no price yet. */
 export function TripBar({
@@ -29,7 +31,7 @@ export function TripBar({
 }) {
   // One pass for every figure. With a store picked, the items are that store's; the rest
   // of the list is named apart, so an empty store never reads as items left.
-  const t = {
+  const sum = {
     cart: new Map<string, number>(),
     cartN: 0,
     left: new Map<string, number>(),
@@ -45,42 +47,47 @@ export function TripBar({
     if (x.checked) {
       if (!trip || x.checkAt < trip.since) continue;
       const e = estimate(x);
-      t.cartN++;
-      if (e === null) t.cartUnpriced++;
-      else count(t.cart, e);
-    } else if (grayUids.has(x.uid)) t.others++;
-    else if (!hereUids.has(x.uid)) t.hidden++;
+      sum.cartN++;
+      if (e === null) sum.cartUnpriced++;
+      else count(sum.cart, e);
+    } else if (grayUids.has(x.uid)) sum.others++;
+    else if (!hereUids.has(x.uid)) sum.hidden++;
     else {
       const e = estimate(x);
-      t.leftN++;
-      if (e === null) t.unpriced++;
-      else count(t.left, e);
+      sum.leftN++;
+      if (e === null) sum.unpriced++;
+      else count(sum.left, e);
     }
   }
-  const at = storeName ? ` at ${storeName}` : "",
-    open = t.leftN ? `${t.leftN} ${t.leftN === 1 ? "item" : "items"}${at}` : `Nothing left${at}`;
+  const open = sum.leftN
+    ? storeName
+      ? many(sum.leftN, "{n} item at {store}", "{n} items at {store}", { store: storeName })
+      : many(sum.leftN, "{n} item", "{n} items")
+    : storeName
+      ? t("Nothing left at {store}", { store: storeName })
+      : t("Nothing left");
   const more = [
-      t.left.size ? `about ${sums(t.left)}` : "",
-      t.unpriced ? `${t.unpriced} with no price` : "",
-      t.others ? `${t.others} for other stores` : "",
-      t.hidden ? `${t.hidden} not shown` : "",
+      sum.left.size ? t("about {price}", { price: sums(sum.left) }) : "",
+      sum.unpriced ? t("{n} with no price", { n: sum.unpriced }) : "",
+      sum.others ? t("{n} for other stores", { n: sum.others }) : "",
+      sum.hidden ? t("{n} not shown", { n: sum.hidden }) : "",
     ]
       .filter(Boolean)
       .join(", "),
     rest = [open, more].filter(Boolean).join(", ");
   if (thin)
     return (
-      <p className="tripbar thin" role="status" aria-label="Cart total">
+      <p className="tripbar thin" role="status" aria-label={t("Cart total")}>
         <span>
-          {t.cart.size
-            ? `${sums(t.cart)} in the cart (${t.cartN})${t.cartUnpriced ? ` · ${t.cartUnpriced} with no price` : ""}`
-            : `${t.cartN} in the cart`}
+          {sum.cart.size
+            ? `${t("{price} in the cart ({n})", { price: sums(sum.cart), n: sum.cartN })}${sum.cartUnpriced ? ` · ${t("{n} with no price", { n: sum.cartUnpriced })}` : ""}`
+            : t("{n} in the cart", { n: sum.cartN })}
         </span>
       </p>
     );
   if (!trip)
     return (
-      <div className="tripbar" role="status" aria-label="List total">
+      <div className="tripbar" role="status" aria-label={t("List total")}>
         <div className="trip-sums">
           <span>
             <b>{open}</b>
@@ -90,24 +97,23 @@ export function TripBar({
       </div>
     );
   return (
-    <div className="tripbar" role="status" aria-label="Trip total">
+    <div className="tripbar" role="status" aria-label={t("Trip total")}>
       <div className="trip-sums">
         <span>
-          {t.cartN && !t.cart.size ? (
-            <>
-              <b>{t.cartN}</b> in the cart
-            </>
-          ) : (
-            <>
-              <b>{sums(t.cart)}</b> in the cart ({t.cartN}
-              {t.cartUnpriced ? `, ${t.cartUnpriced} with no price` : ""})
-            </>
-          )}
+          {sum.cartN && !sum.cart.size
+            ? rich("{n} in the cart", { n: <b>{sum.cartN}</b> })
+            : sum.cartUnpriced
+              ? rich("{price} in the cart ({n}, {unpriced} with no price)", {
+                  price: <b>{sums(sum.cart)}</b>,
+                  n: sum.cartN,
+                  unpriced: sum.cartUnpriced,
+                })
+              : rich("{price} in the cart ({n})", { price: <b>{sums(sum.cart)}</b>, n: sum.cartN })}
         </span>
         <span className="muted">{rest}</span>
       </div>
       <button className="primary small" onClick={onDone}>
-        Done shopping
+        {t("Done shopping")}
       </button>
     </div>
   );
@@ -145,10 +151,10 @@ export function CheckoutSheet({
   const bought = items.filter(x => x.checked && x.checkAt >= trip.since).length;
   const recent = (x: Item) => Date.now() - x.addedAt < 15 * 60_000 || x.addedAt > trip.since;
   return (
-    <Sheet title="Done shopping?" onClose={onBack} close="Back">
+    <Sheet title={t("Done shopping?")} onClose={onBack} close={t("Back")}>
       {!check && (
         <p className="checkout-line busy" role="status">
-          Checking…
+          {t("Checking…")}
         </p>
       )}
       {check && (
@@ -156,34 +162,34 @@ export function CheckoutSheet({
           <ul className="plainlist checkout-checks">
             <li className={check.reached ? "ok" : "warn"}>
               {check.reached
-                ? "List is up to date."
+                ? t("List is up to date.")
                 : state === "online"
-                  ? trouble || "This device doesn't have the latest changes yet."
-                  : "No connection."}
+                  ? trouble || t("This device doesn't have the latest changes yet.")
+                  : t("No connection.")}
             </li>
             <li className={check.saved ? "ok" : "warn"}>
-              {check.saved ? "All changes saved." : "Some changes haven't synced yet."}
+              {check.saved ? t("All changes saved.") : t("Some changes haven't synced yet.")}
             </li>
           </ul>
         </div>
       )}
       {check && !check.reached && (
         <button className="plain small" onClick={() => run(true)}>
-          Retry
+          {t("Retry")}
         </button>
       )}
-      <p className="muted">{bought} bought on this trip.</p>
+      <p className="muted">{t("{bought} bought on this trip.", { bought })}</p>
       <div className="inline">
         <button className="primary" disabled={!check} onClick={onEnd}>
-          End trip
+          {t("End trip")}
         </button>
         <button className="plain" onClick={onBack}>
-          Keep shopping
+          {t("Keep shopping")}
         </button>
       </div>
       {left.length > 0 ? (
         <>
-          <h3>Still on the list ({left.length})</h3>
+          <h3>{t("Still on the list ({n})", { n: left.length })}</h3>
           <ul className="plainlist checkout-left">
             {left.map(x => (
               <li key={x.uid}>
@@ -194,8 +200,10 @@ export function CheckoutSheet({
                 {recent(x) && (
                   <span className="muted">
                     {" "}
-                    · added {S.ago(x.addedAt)}
-                    {x.addedBy && x.addedBy !== me ? ` by ${x.addedBy}` : ""}
+                    ·{" "}
+                    {x.addedBy && x.addedBy !== me
+                      ? t("added {when} by {person}", { when: S.ago(x.addedAt), person: x.addedBy })
+                      : t("added {when}", { when: S.ago(x.addedAt) })}
                   </span>
                 )}
               </li>
@@ -203,7 +211,7 @@ export function CheckoutSheet({
           </ul>
         </>
       ) : (
-        <p>Everything on the list is checked off.</p>
+        <p>{t("Everything on the list is checked off.")}</p>
       )}
     </Sheet>
   );

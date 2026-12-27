@@ -75,11 +75,21 @@
 .group h3 {
   margin: calc(var(--u) * 12) calc(var(--u) * 4) calc(var(--u) * 4);
 }
+/* On the line of the first section's name, which goes onto a second line where a language's words need the room. The
+   box is no taller than that line, or the first item would have to make room too: the buttons stand out of it. */
 .list-tools:has(+ .group) {
-  margin: 0 0 -1.45rem;
+  float: inline-end;
+  align-items: flex-start;
+  height: 1rem;
+  margin: 0 0 0 calc(var(--u) * 8);
+}
+[data-rows="compact"] .list-tools:has(+ .group) {
+  margin-top: -5px;
 }
 [data-fit="tight"] .list-tools:has(+ .group) {
-  margin-bottom: -4px;
+  float: none;
+  height: auto;
+  margin: 0 0 -4px;
 }
 .bought {
   margin-top: calc(var(--u) * 16);

@@ -5,6 +5,19 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.16.0, December 26, 2026
+
+New:
+
+- The app is in Spanish, French and German too. It starts in the language of the device, and Settings has the choice.
+- In these languages the app reads amounts and units, recipe ingredients and times in directions, and puts foods in their section: "2 kg de papas"
+  goes to Frutas y verduras.
+- The translations are automatic and may contain mistakes. Texts about deleting, recovery, encryption and sharing show the English below them. The
+  privacy policy is in English.
+- The three widgets are in these languages from version 1.1.2 of the Android app on.
+
+Receipts are still read with English words.
+
 ## 1.15.0, December 26, 2026
 
 New:

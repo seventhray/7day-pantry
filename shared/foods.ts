@@ -3,6 +3,8 @@
 // (SR Legacy, in the public domain), under the number of each food there. A cup known by its spoons is 16 tablespoons
 // or 48 teaspoons, a head of garlic ten cloves, and one of a juice what a fruit gives. Peel and bone are left out, so what is bought weighs a little more.
 
+import { speech, type Speech } from "./speech.ts";
+
 export type Food = {
   /** What it is called. The last word says what it is. */ names: string[];
   /** Its number in FoodData Central. */ id: number;
@@ -312,7 +314,15 @@ export const FOODS: Food[] = [
 // ---- which food it is
 
 /** One of it, near enough to compare by: "tomatoes" is "tomato". */
-export const singular = (w: string) =>
+export const singular = (w: string): string => (speech ? ownSingular(speech, w) : englishSingular(w));
+function ownSingular(s: Speech, w: string) {
+  for (const [from, to] of s.ends) {
+    const one = w.replace(new RegExp(`${from}$`, "u"), to);
+    if (one !== w && one.length > 1) return one;
+  }
+  return w;
+}
+const englishSingular = (w: string) =>
   w.length > 3 && /ies$/.test(w)
     ? w.slice(0, -3) + "y"
     : w.length > 3 && /(oes|ches|shes|sses|xes)$/.test(w)
@@ -369,6 +379,11 @@ export function sameKind(ingredient: string, item: string): boolean {
   const is = foodOf(item),
     those = parts(ingredient).map(foodOf),
     last = wordsOf(ingredient).at(-1) ?? "";
+  // By the word that says what it is: "salsa de tomate" is no tomato, and a black bean is a bean.
+  if (speech) {
+    const words = wordsOf(ingredient);
+    return wordsOf(item).includes((speech.head === "first" ? words[0] : words.at(-1)) ?? "");
+  }
   if (is && those[0]) return those.some(f => !!f && (f === is || (!!f.kin && f.kin === is.kin)));
   return !MADE.has(last) || wordsOf(item).includes(last);
 }

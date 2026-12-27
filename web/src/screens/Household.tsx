@@ -2,11 +2,14 @@
 import QRCode from "qrcode";
 import { weekday, clock, dayAndDate } from "../locale.ts";
 import { useState, useEffect, useRef } from "react";
-import { inWords } from "../../../shared/unopened.ts";
+
 import * as S from "../store.ts";
 import { RecoveryCode, AddDevice } from "./Codes.tsx";
-import { RenameField, Typed } from "./fields.tsx";
+import { RenameField, Typed, Careful } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
+import { t, many, together } from "../words.ts";
+import { rich } from "./rich.tsx";
+import { inWords } from "../format.ts";
 
 export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?: "recovery" }) {
   const d = S.useList();
@@ -28,10 +31,20 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
     mine = d.account?.accountId;
   const owners = people.filter(p => p.owner).length,
     joining = !d.home?.joinOff && !d.home?.deleteAt && (d.home?.codeUntil ?? 0) > Date.now();
-  const when = (at: number) => `${weekday(at)} at ${clock(at)}`;
+  const when = (at: number) => t("{day} at {time}", { day: weekday(at), time: clock(at) });
   const today = Math.floor(Date.now() / 86_400_000),
     quiet = people.filter(p => p.owner).every(p => p.day && today - p.day > 30),
-    unready = d.unready.filter(p => !p.ready);
+    unready = d.unready.filter(p => !p.ready),
+    ready = d.unready.filter(p => p.ready),
+    whose = (list: typeof unready) =>
+      list
+        .map(p =>
+          t("{person}'s {device}", {
+            person: people.find(x => x.accountId === p.accountId)?.name ?? t("someone"),
+            device: p.label ? t(p.label) : t("device"),
+          }),
+        )
+        .join(", ");
   const encrypt = async () => {
     setMoved(0);
     const e = await S.encryptHousehold(setMoved);
@@ -43,44 +56,46 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
   /** Why this person can't leave, or "". */
   const cantLeave =
     people.length < 2
-      ? "You're the only member. To leave, delete the household."
+      ? t("You're the only member. To leave, delete the household.")
       : d.iOwn && owners === 1
-        ? "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
+        ? t(
+            "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members.",
+          )
         : "";
   useEffect(() => {
     if (start === "recovery") recoveryRef.current?.scrollIntoView();
   }, []);
   return (
-    <Sheet title="Household" onClose={onClose}>
+    <Sheet title={t("Household")} onClose={onClose}>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
       <label>
-        Your name
+        {t("Your name")}
         <RenameField own value={d.me?.name ?? ""} onSave={v => void act(S.renameMe(v))} />
       </label>
-      <h3>People</h3>
+      <h3>{t("People")}</h3>
       <ul className="plainlist people">
         {people.map(p => (
           <li key={p.accountId}>
             <div className="spread">
               <span>
-                {p.name || "New person"}
-                {p.owner && <span className="item-tag">Admin</span>}
+                {p.name || t("New person")}
+                {p.owner && <span className="item-tag">{t("Admin")}</span>}
               </span>
               {p.accountId === mine ? (
-                <span className="muted">you</span>
+                <span className="muted">{t("you")}</span>
               ) : (
                 d.iOwn && (
                   <button
                     className="plain small"
-                    aria-label={`Manage ${p.name || "New person"}`}
+                    aria-label={t("Manage {name}", { name: p.name || t("New person") })}
                     aria-expanded={open === p.accountId}
                     onClick={() => setOpen(open === p.accountId ? "" : p.accountId)}
                   >
-                    Manage
+                    {t("Manage")}
                   </button>
                 )
               )}
@@ -88,14 +103,25 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
             {open === p.accountId && (
               <div className="inline wrap">
                 <button className="plain small" onClick={() => void act(S.setOwner(p.accountId, !p.owner))}>
-                  {p.owner ? "Demote to Member" : "Promote to Admin"}
+                  {p.owner ? t("Demote to Member") : t("Promote to Admin")}
                 </button>
                 <button
                   className="plain small danger-text"
                   onClick={() =>
                     setAsk({
-                      text: `Remove ${p.name || "this person"} from the household? ${p.phones > 1 ? `Their ${p.phones} devices stop` : "Their device stops"} syncing, and the app there is asked to delete its copy. The invite code will stop working.${d.calendar ? " If they have the calendar link, replace it under Meals, Calendar." : ""}`,
-                      yes: "Remove",
+                      text: together(
+                        p.name
+                          ? t("Remove {name} from the household?", { name: p.name })
+                          : t("Remove this person from the household?"),
+                        many(
+                          Math.max(1, p.phones),
+                          "Their device stops syncing, and the app there is asked to delete its copy.",
+                          "Their {n} devices stop syncing, and the app there is asked to delete its copy.",
+                        ),
+                        t("The invite code will stop working."),
+                        d.calendar && t("If they have the calendar link, replace it under Meals, Calendar."),
+                      ),
+                      yes: t("Remove"),
                       onYes: () => {
                         setOpen("");
                         void act(S.removePerson(p.accountId));
@@ -103,7 +129,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
                     })
                   }
                 >
-                  Remove
+                  {t("Remove")}
                 </button>
               </div>
             )}
@@ -112,89 +138,91 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
       </ul>
       {!d.iOwn && quiet && (
         <div className="inline wrap">
-          <p className="muted small-note">No admin has opened the app for 30 days.</p>
+          <p className="muted small-note">{t("No admin has opened the app for 30 days.")}</p>
           <button
             className="plain small"
             onClick={() =>
               setAsk({
-                text: "Become an admin of the household? Everyone will be notified. The current admins stay admins.",
-                yes: "Become admin",
+                text: t("Become an admin of the household? Everyone will be notified. The current admins stay admins."),
+                yes: t("Become admin"),
                 onYes: () => void act(S.claimAdmin()),
               })
             }
           >
-            Become admin
+            {t("Become admin")}
           </button>
         </div>
       )}
       {people.length > 1 && (
-        <p className="muted small-note">Admins can invite and remove people, and delete the household.</p>
+        <p className="muted small-note">{t("Admins can invite and remove people, and delete the household.")}</p>
       )}
-      <h3>Invite a member</h3>
+      <h3>{t("Invite a member")}</h3>
       {joining ? (
         <>
-          <p className="muted">Scan with a camera to join. On iPhone, add the app to the home screen first.</p>
-          {qr && <img className="qr" src={qr} alt="Join QR code" />}
+          <p className="muted">{t("Scan with a camera to join. On iPhone, add the app to the home screen first.")}</p>
+          {qr && <img className="qr" src={qr} alt={t("Join QR code")} />}
           <p className="code">
-            Code <b>{S.showCode(d.household?.code ?? "")}</b>
+            {t("Code")} <b>{S.showCode(d.household?.code ?? "")}</b>
           </p>
-          <p className="muted small-note">Expires {when(d.home!.codeUntil)}.</p>
+          <p className="muted small-note">{t("Expires {when}.", { when: when(d.home!.codeUntil) })}</p>
           {"share" in navigator && (
             <button
               className="plain"
               onClick={() =>
                 navigator
-                  .share({ title: "7day Pantry", text: "Join our household on 7day Pantry", url: link })
+                  .share({ title: "7day Pantry", text: t("Join our household on 7day Pantry"), url: link })
                   .catch(() => {})
               }
-              aria-label="Send the link"
+              aria-label={t("Send the link")}
             >
-              Send
+              {t("Send")}
             </button>
           )}
         </>
       ) : (
         <p className="muted">
           {d.home?.deleteAt
-            ? "Nobody can join while the household is being deleted."
+            ? t("Nobody can join while the household is being deleted.")
             : d.iOwn
-              ? "Invite codes expire after 24 hours."
-              : "There's no invite code right now. An admin can create one."}
+              ? t("Invite codes expire after 24 hours.")
+              : t("There's no invite code right now. An admin can create one.")}
         </p>
       )}
       {d.iOwn && !d.home?.deleteAt && (
         <div className="inline wrap">
           {!joining ? (
             <button className="primary small" onClick={() => void act(S.changeCode())}>
-              Create invite code
+              {t("Create invite code")}
             </button>
           ) : (
             <button
               className="plain small"
               onClick={() =>
                 setAsk({
-                  text: "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected.",
-                  yes: "Replace code",
+                  text: t(
+                    "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected.",
+                  ),
+                  yes: t("Replace code"),
                   onYes: () => void act(S.changeCode()),
                 })
               }
-              aria-label="Replace the invite code"
+              aria-label={t("Replace the invite code")}
             >
-              Replace code
+              {t("Replace code")}
             </button>
           )}
           {joining && (
             <button
               className="plain small"
               onClick={() => void act(S.setJoining(false))}
-              aria-label="Turn off this code"
+              aria-label={t("Turn off this code")}
             >
-              Turn off
+              {t("Turn off")}
             </button>
           )}
         </div>
       )}
-      <h3 ref={recoveryRef}>Recovery code</h3>
+      <h3 ref={recoveryRef}>{t("Recovery code")}</h3>
       {making ? (
         <RecoveryCode onDone={() => setMaking(false)} onLater={() => setMaking(false)} />
       ) : (
@@ -207,46 +235,50 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
                 </b>
                 {/* Only its fingerprint is kept, so there is nothing to show but that there is one. */}
                 <span>
-                  <span className="mono" aria-label="Hidden code">
+                  <span className="mono" aria-label={t("Hidden code")}>
                     {Array(d.sealed ? 6 : 5)
                       .fill("••••")
                       .join("-")}
                   </span>
-                  <span className="muted">Created {dayAndDate(d.account.recoveryAt)}</span>
+                  <span className="muted">{t("Created {date}", { date: dayAndDate(d.account.recoveryAt) })}</span>
                 </span>
                 <button
                   className="plain small danger-text"
-                  aria-label="Delete the recovery code"
+                  aria-label={t("Delete the recovery code")}
                   onClick={() =>
                     setAsk({
-                      text: "Delete your recovery code? The code you saved will stop working.",
-                      yes: "Delete",
+                      text: t("Delete your recovery code? The code you saved will stop working."),
+                      yes: t("Delete"),
                       onYes: () => void act(S.deleteRecovery()),
                     })
                   }
                 >
-                  Delete
+                  {t("Delete")}
                 </button>
               </div>
               <p className="muted small-note">
-                Recovery codes are shown only once. If you lose yours, delete it and create another.
+                {t("Recovery codes are shown only once. If you lose yours, delete it and create another.")}
               </p>
             </>
           ) : (
             <>
               <p className="muted">
                 {d.sealed
-                  ? "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
-                  : "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."}
+                  ? t(
+                      "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered.",
+                    )
+                  : t(
+                      "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again.",
+                    )}
               </p>
               <button className="primary small" onClick={() => setMaking(true)}>
-                Create recovery code
+                {t("Create recovery code")}
               </button>
             </>
           )}
         </>
       )}
-      {(d.sealed || others.length > 0) && <h3>Other devices</h3>}
+      {(d.sealed || others.length > 0) && <h3>{t("Other devices")}</h3>}
       {d.sealed && <AddDevice onError={setError} />}
       {others.length > 0 && (
         <>
@@ -254,58 +286,70 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
             {others.map(p => (
               <li key={p.identityHex} className="spread">
                 <span>
-                  {p.label || "Device"}{" "}
+                  {p.label ? t(p.label) : t("Device")}{" "}
                   <span className="muted">
                     {d.others && !d.others.includes(p.identityHex)
-                      ? "Not signed in yet"
-                      : `Added ${dayAndDate(p.addedAt)}`}
+                      ? t("Not signed in yet")
+                      : t("Added {date}", { date: dayAndDate(p.addedAt) })}
                   </span>
                 </span>
                 <button
                   className="plain small danger-text"
                   onClick={() =>
                     setAsk({
-                      text: `Remove this ${p.label || "device"}? It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable. The invite code will stop working.${d.sealed && d.account?.recoveryAt ? " If you don't recognize it, delete your recovery code too." : ""}`,
-                      yes: "Remove",
+                      text: together(
+                        t("Remove this {device}?", { device: p.label ? t(p.label) : t("device") }),
+                        t(
+                          "It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable.",
+                        ),
+                        t("The invite code will stop working."),
+                        d.sealed &&
+                          !!d.account?.recoveryAt &&
+                          t("If you don't recognize it, delete your recovery code too."),
+                      ),
+                      yes: t("Remove"),
                       onYes: () => void act(S.removePhone(p.identityHex)),
                     })
                   }
                 >
-                  Remove
+                  {t("Remove")}
                 </button>
               </li>
             ))}
           </ul>
         </>
       )}
-      <h3>Encryption</h3>
+      <h3>{t("Encryption")}</h3>
       {d.sealed ? (
         <>
           <p className="muted">
-            Household data is encrypted. Some features send data the server can read. See the{" "}
-            <a href="/privacy#features">Privacy Policy</a> for details.
+            {rich(
+              "Household data is encrypted. Some features send data the server can read. See the {link} for details.",
+              { link: <a href="/privacy#features">{t("Privacy Policy")}</a> },
+            )}
           </p>
         </>
       ) : moved >= 0 ? (
         <>
-          <p role="status">Encrypting… {Math.round(moved * 100)}%</p>
-          <progress value={moved} max={1} aria-label="Encrypting" />
-          <p className="muted small-note">Keep the app open.</p>
+          <p role="status">{t("Encrypting… {n}%", { n: Math.round(moved * 100) })}</p>
+          <progress value={moved} max={1} aria-label={t("Encrypting")} />
+          <p className="muted small-note">{t("Keep the app open.")}</p>
         </>
       ) : (
         <>
           <p className="muted">
-            Not encrypted yet: the server can read this household.{d.iOwn ? "" : " An admin can change that."}
+            <Careful>
+              {together(
+                t("Not encrypted yet: the server can read this household."),
+                !d.iOwn && t("An admin can change that."),
+              )}
+            </Careful>
           </p>
           {d.iOwn && unready.length > 0 && (
             <p className="muted small-note">
-              Not ready:{" "}
-              {unready
-                .map(
-                  p => `${people.find(x => x.accountId === p.accountId)?.name ?? "someone"}'s ${p.label || "device"}`,
-                )
-                .join(", ")}
-              . Open the app on it first, or it will have to join again.
+              {t("Not ready: {devices}. Open the app on it first, or it will have to join again.", {
+                devices: whose(unready),
+              })}
             </p>
           )}
           {d.iOwn && (
@@ -313,21 +357,25 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
               className="primary small"
               onClick={() =>
                 setAsk({
-                  text: `Encrypt the household? ${d.unready.filter(p => p.ready).length === 1 ? "This device gets" : `These ${d.unready.filter(p => p.ready).length} devices get`} the key: ${d.unready
-                    .filter(p => p.ready)
-                    .map(
-                      p =>
-                        `${people.find(x => x.accountId === p.accountId)?.name ?? "someone"}'s ${p.label || "device"}`,
-                    )
-                    .join(
-                      ", ",
-                    )}. After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working.${d.calendar ? " The calendar link stays on, so the server can still read the meal plan." : ""}`,
-                  yes: "Encrypt",
+                  text: together(
+                    t("Encrypt the household?"),
+                    many(
+                      ready.length,
+                      "This device gets the key: {devices}.",
+                      "These {n} devices get the key: {devices}.",
+                      { devices: whose(ready) },
+                    ),
+                    t(
+                      "After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working.",
+                    ),
+                    d.calendar && t("The calendar link stays on, so the server can still read the meal plan."),
+                  ),
+                  yes: t("Encrypt"),
                   onYes: () => void encrypt(),
                 })
               }
             >
-              Encrypt household
+              {t("Encrypt household")}
             </button>
           )}
         </>
@@ -338,13 +386,33 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
             className="danger"
             onClick={() =>
               setAsk({
-                text: `Sign out on this device? The household will be deleted from it.${d.waiting ? ` ${d.waiting} ${d.waiting === 1 ? "change" : "changes"} not synced yet will be lost.` : ""}${d.scans.length ? ` ${d.scans.length} ${d.scans.length === 1 ? "receipt" : "receipts"} not finished yet will be lost.` : ""} Your other devices stay signed in. The invite code will stop working.${people.length < 2 && !d.account?.recoveryAt ? " You don't have a recovery code. If your other device can't open the household, it can't be recovered." : ""}`,
-                yes: "Sign out",
+                text: together(
+                  t("Sign out on this device? The household will be deleted from it."),
+                  d.waiting > 0 &&
+                    many(
+                      d.waiting,
+                      "{n} change not synced yet will be lost.",
+                      "{n} changes not synced yet will be lost.",
+                    ),
+                  d.scans.length > 0 &&
+                    many(
+                      d.scans.length,
+                      "{n} receipt not finished yet will be lost.",
+                      "{n} receipts not finished yet will be lost.",
+                    ),
+                  t("Your other devices stay signed in. The invite code will stop working."),
+                  people.length < 2 &&
+                    !d.account?.recoveryAt &&
+                    t(
+                      "You don't have a recovery code. If your other device can't open the household, it can't be recovered.",
+                    ),
+                ),
+                yes: t("Sign out"),
                 onYes: () => void act(S.signOutHere()),
               })
             }
           >
-            Sign out
+            {t("Sign out")}
           </button>
         )}
         <button
@@ -353,13 +421,15 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
           aria-describedby={cantLeave ? "cant-leave" : undefined}
           onClick={() =>
             setAsk({
-              text: "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data.",
-              yes: "Leave",
+              text: t(
+                "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data.",
+              ),
+              yes: t("Leave"),
               onYes: () => void act(S.leaveHousehold()),
             })
           }
         >
-          Leave household
+          {t("Leave household")}
         </button>
         {cantLeave && (
           <p id="cant-leave" className="muted small-note">
@@ -368,7 +438,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
         )}
         {d.home?.deleteAt && d.iOwn ? (
           <button className="plain" onClick={() => void act(S.keepHousehold())}>
-            Keep household
+            {t("Keep household")}
           </button>
         ) : (
           <button
@@ -377,23 +447,27 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
             aria-describedby={d.iOwn ? undefined : "cant-delete"}
             onClick={() =>
               setAsk({
-                text: "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months.",
-                yes: "Delete in 7 days",
+                text: t(
+                  "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months.",
+                ),
+                yes: t("Delete in 7 days"),
                 onYes: () => void act(S.deleteHousehold()),
               })
             }
           >
-            Delete household
+            {t("Delete household")}
           </button>
         )}
         {!d.iOwn && (
           <p id="cant-delete" className="muted small-note">
-            Only an admin can delete the household.
+            {t("Only an admin can delete the household.")}
           </p>
         )}
         {!!d.home?.goesAfter && !d.home.deleteAt && (
           <p className="muted small-note">
-            If no one in this household opens the app for {inWords(d.home.goesAfter)}, the household will be deleted.
+            {t("If no one in this household opens the app for {time}, the household will be deleted.", {
+              time: inWords(d.home.goesAfter),
+            })}
           </p>
         )}
       </div>

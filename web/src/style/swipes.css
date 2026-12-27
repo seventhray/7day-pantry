@@ -102,6 +102,13 @@ main:has(> .undo.over) .sheet {
 }
 /* Where the parent already spaces its rows, a little closer to what the note is about. Anywhere else that would pull it
   over it. */
+/* The English below a translated text (Careful in screens/fields.tsx) */
+.in-english {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 0.875em;
+  color: var(--muted);
+}
 .sheet > .small-note {
   margin-top: calc(var(--u) * -4);
 }

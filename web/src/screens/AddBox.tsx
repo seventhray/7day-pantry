@@ -12,6 +12,8 @@ import type { Item } from "../store.ts";
 import { unitPx } from "../theme.ts";
 import { CloseIcon, PlusIcon } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
+import { t } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /** onAdded: it is in the popup of the +, which closes once something was added. The name is to be said aloud. */
 export function AddBox({
@@ -63,13 +65,12 @@ export function AddBox({
   const much = (qty: number, unit: string) => amount(qty, unit) || "×1";
   const more = (x: Item, name: string, qty: number, note: string, unit: string) => {
     if (onAdded) {
-      S.addMore(
-        x,
-        name,
-        qty,
-        note,
-        unit,
-        now => `${x.name} is now ${much(now.qty, now.unit)}, and was ${much(x.qty, x.unit)}`,
+      S.addMore(x, name, qty, note, unit, now =>
+        t("{name} is now {now}, and was {before}", {
+          name: x.name,
+          now: much(now.qty, now.unit),
+          before: much(x.qty, x.unit),
+        }),
       );
       onAdded(""); // the line with Undo is said aloud itself
       return;
@@ -99,7 +100,7 @@ export function AddBox({
   return (
     <div className="addbox">
       <p className="visually-hidden" role="status">
-        {last && `Added ${last}`}
+        {last && t("Added {last}", { last })}
       </p>
       <form
         onSubmit={e => {
@@ -114,17 +115,17 @@ export function AddBox({
             setText(e.target.value);
             setDup(null);
           }}
-          placeholder="Add an item"
+          placeholder={t("Add an item")}
           enterKeyHint="done"
           autoComplete="off"
           autoCorrect="on"
           maxLength={120}
-          aria-label="Add an item"
+          aria-label={t("Add an item")}
           autoFocus={autoFocus}
         />
         {text && (
           <button type="submit" className="primary small">
-            Add
+            {t("Add")}
           </button>
         )}
       </form>
@@ -134,20 +135,37 @@ export function AddBox({
             <span>
               {dup.was ? (
                 <>
-                  <b>
-                    <Typed>{there.name}</Typed>
-                  </b>{" "}
-                  was already on the list. It is now {much(there.qty, there.unit)}, and was{" "}
-                  {much(dup.was.qty, dup.was.unit)}.
+                  {rich("{item} was already on the list. It is now {now}, and was {before}.", {
+                    item: (
+                      <b>
+                        <Typed>{there.name}</Typed>
+                      </b>
+                    ),
+                    now: much(there.qty, there.unit),
+                    before: much(dup.was.qty, dup.was.unit),
+                  })}
                 </>
               ) : (
                 <>
-                  <b>
-                    <Typed>{there.name}</Typed>
-                  </b>
-                  {amount(there.qty, there.unit) && ` ${amount(there.qty, there.unit)}`} is already on the list, added{" "}
-                  {there.askedBy ? `by ${there.askedBy === d.me?.name ? "you" : there.askedBy} ` : ""}
-                  {S.ago(there.askedAt)}.
+                  {rich(
+                    !there.askedBy
+                      ? "{item} is already on the list, added {when}."
+                      : there.askedBy === d.me?.name
+                        ? "{item} is already on the list, added by you {when}."
+                        : "{item} is already on the list, added by {person} {when}.",
+                    {
+                      item: (
+                        <>
+                          <b>
+                            <Typed>{there.name}</Typed>
+                          </b>
+                          {amount(there.qty, there.unit) && ` ${amount(there.qty, there.unit)}`}
+                        </>
+                      ),
+                      person: there.askedBy,
+                      when: S.ago(there.askedAt),
+                    },
+                  )}
                 </>
               )}
             </span>
@@ -161,20 +179,20 @@ export function AddBox({
                   setDup(null);
                 }}
               >
-                Undo
+                {t("Undo")}
               </button>
             ) : (
               !there.unit && (
                 <button
                   className="plain small"
                   onClick={() => more(there, there.name, 1, "", "")}
-                  aria-label="Add one more"
+                  aria-label={t("Add one more")}
                 >
-                  Add
+                  {t("Add")}
                 </button>
               )
             )}
-            <button className="icon small-icon" aria-label="Dismiss" onClick={() => setDup(null)}>
+            <button className="icon small-icon" aria-label={t("Dismiss")} onClick={() => setDup(null)}>
               <CloseIcon size={16} />
             </button>
           </div>
@@ -187,7 +205,7 @@ export function AddBox({
               <button onClick={() => add(s.name)}>
                 <Typed>{s.name}</Typed>
                 {s.of && <span className="muted"> · {s.of}</span>}
-                {s.onList && <span className="muted"> · on the list</span>}
+                {s.onList && <span className="muted"> · {t("on the list")}</span>}
               </button>
             </li>
           ))}
@@ -252,11 +270,11 @@ export function AddButton({
     ];
   };
   const nearest = (x: number, y: number) => {
-    const [t, b] = insets();
+    const [top, bottom] = insets();
     let best: Spot = "br",
       d = Infinity;
     for (const s of spots) {
-      const [sx, sy] = spotCenter(s, innerWidth, innerHeight, t, b);
+      const [sx, sy] = spotCenter(s, innerWidth, innerHeight, top, bottom);
       const dd = (sx - x) ** 2 + (sy - y) ** 2;
       if (dd < d) {
         d = dd;
@@ -271,8 +289,8 @@ export function AddButton({
     root.toggleAttribute("data-add-in-bar", docked);
     return () => root.removeAttribute("data-add-in-bar");
   }, [docked]);
-  const [t, b] = insets();
-  const [cx, cy] = drag ? [drag.x, drag.y] : spotCenter(spot, innerWidth, innerHeight, t, b);
+  const [top, bottom] = insets();
+  const [cx, cy] = drag ? [drag.x, drag.y] : spotCenter(spot, innerWidth, innerHeight, top, bottom);
   // Above the Undo bar while it shows, when resting at the bottom.
   // Also while a finger only rests on it: slipping away under the finger, it would not get the click.
   const up = !drag?.moved && lift && spot[0] === "b" ? 64 * unitPx() : 0;
@@ -295,8 +313,8 @@ export function AddButton({
     <button
       className={docked && !drag?.moved ? "fab in-bar" : drag ? "fab dragging" : "fab"}
       data-spot={spot}
-      aria-label={`Add an item to ${listName}`}
-      title="Add an item (drag to move)"
+      aria-label={t("Add an item to {listName}", { listName })}
+      title={t("Add an item (drag to move)")}
       style={docked && !drag?.moved ? undefined : { left: cx - FAB / 2, top: cy - FAB / 2 - up }}
       onPointerDown={e => {
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -358,10 +376,10 @@ export function AddSheet({
   onPast: () => void;
 }) {
   return (
-    <Sheet title={`Add to ${list.name}`} onClose={onClose}>
+    <Sheet title={t("Add to {list}", { list: list.name })} onClose={onClose}>
       <AddBox listUid={list.uid} onList={items} known={known} autoFocus onAdded={onAdded} />
       <button className="plain small" onClick={onPast}>
-        History
+        {t("History")}
       </button>
     </Sheet>
   );

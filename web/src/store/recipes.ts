@@ -7,6 +7,7 @@ import { shown } from "./shown.ts";
 import { outcome, put, queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
 import type { ImportedRecipe } from "./imports.ts";
+import { t } from "../words.ts";
 
 export const recipeDraft = (id: string) => load<Record<string, ImportedRecipe>>(DRAFT_KEY, {})[id] ?? null;
 
@@ -100,14 +101,14 @@ export const putMeal = (m: { uid?: string; day: string; recipeUid?: string; text
 /** Take a meal off the plan, with Undo. */
 export const deleteMeal = (m: Meal) => {
   queue("deleteMeal", { mealUid: m.uid });
-  offerUndo(`Removed ${m.text} from the plan`, () => putMeal(m));
+  offerUndo(t("Removed {name} from the plan", { name: m.text }), () => putMeal(m));
 };
 
 /** Delete a recipe, with Undo. */
 export const deleteRecipe = (r: Recipe) => {
   queue("deleteRecipe", { recipeUid: r.uid });
   // without its text, Undo would bring back an empty recipe
-  if (!r.partial) offerUndo(`Deleted ${r.name}`, () => putRecipe(r));
+  if (!r.partial) offerUndo(t("Deleted {name}", { name: r.name }), () => putRecipe(r));
 };
 
 /** Recipes written anew at once, each with all of its text; was: as they were, for Undo. */
@@ -137,10 +138,15 @@ export function renameInRecipes(
     ]);
   void saveRecipes(list.map(x => ({ ...x.recipe, ingredients: x.ingredients })));
   link(x => x.line);
-  offerUndo(`Updated ${list.length === 1 ? list[0]!.recipe.name : `${list.length} recipes`}`, () => {
-    void saveRecipes(list.map(x => x.recipe));
-    link(x => x.link.line);
-  });
+  offerUndo(
+    list.length === 1
+      ? t("Updated {name}", { name: list[0]!.recipe.name })
+      : t("Updated {n} recipes", { n: list.length }),
+    () => {
+      void saveRecipes(list.map(x => x.recipe));
+      link(x => x.link.line);
+    },
+  );
 }
 
 /**

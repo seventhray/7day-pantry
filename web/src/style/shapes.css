@@ -2,6 +2,7 @@
 h1,
 .sheet-title,
 .sheet h2:first-child {
+  hyphens: auto;
   font-family: var(--serif);
   font-weight: 700;
   letter-spacing: -0.01em;

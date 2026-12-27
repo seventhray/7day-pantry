@@ -23,11 +23,13 @@ import { direct, sealedCall } from "./calls.ts";
 import { meIn, shown } from "./shown.ts";
 import { clearHousehold } from "./clear.ts";
 import { arrived, deadInvite, inviteFrom, joinFromLink, settled } from "./join.ts";
+import { t, w, many, together, original } from "../words.ts";
+import { heard } from "../heard.ts";
 
 /** This device alone: the person's others stay as they are. */
 export const signOutHere = async () => {
-  if (!app.keeper) return "No connection.";
-  if (!(await reached()) || !app.keeper) return "No connection.";
+  if (!app.keeper) return t("No connection.");
+  if (!(await reached()) || !app.keeper) return t("No connection.");
   app.leaving = true;
   save(LEAVING_KEY, app.keeper.me.home);
   try {
@@ -43,10 +45,10 @@ export const signOutHere = async () => {
     if (/^timeout/.test(m)) {
       console.info("[list] reconnect: no answer to signing out");
       connect();
-      return "The server isn't responding. This device will sign out when the connection is restored.";
+      return t("The server isn't responding. This device will sign out when the connection is restored.");
     }
     save(LEAVING_KEY, "");
-    return /^(no connection|not up to date)/.test(m) ? "No connection." : `${m[0]?.toUpperCase()}${m.slice(1)}.`;
+    return /^(no connection|not up to date)/.test(m) ? t("No connection.") : heard(m);
   }
 };
 
@@ -75,7 +77,7 @@ export const leaveForInvite = (
   return (app.going ??= leaveNow(alone, anyway)
     .catch(e => {
       events.broke(e);
-      return "Something went wrong. Nothing was changed.";
+      return t("Something went wrong. Nothing was changed.");
     })
     .then(e => (overError = e))
     .finally(() => {
@@ -87,33 +89,34 @@ export const leaveForInvite = (
 /** Why it did not happen, until it is read: the question is drawn anew after the try. */
 export let overError = "";
 
-export const NO_COPY =
-  "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?";
+export const NO_COPY = w(
+  "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?",
+);
 
 async function leaveNow(alone: boolean, anyway: boolean): Promise<string> {
   const code = cleanSecret(joinFromLink());
   bump();
-  if (!(await reached()) || !app.keeper) return "No connection.";
+  if (!(await reached()) || !app.keeper) return t("No connection.");
   if (!code || !(await inviteFrom(code)))
     return app.state === "online"
-      ? "This invite has expired. Ask for a new one. Nothing was changed."
-      : "No connection.";
+      ? t("This invite has expired. Ask for a new one. Nothing was changed.")
+      : t("No connection.");
   const end = Date.now() + 8000;
   while (app.outbox.length && !isFull() && Date.now() < end) await new Promise(r => setTimeout(r, 100));
   if (app.outbox.length)
     return noRoom()
-      ? "Some changes haven't synced, because your household has no storage left."
+      ? t("Some changes haven't synced, because your household has no storage left.")
       : dayFull()
-        ? "Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow."
-        : "Some changes haven't synced yet. Try again in a moment.";
-  if (!app.keeper) return "No connection.";
+        ? t("Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow.")
+        : t("Some changes haven't synced yet. Try again in a moment.");
+  if (!app.keeper) return t("No connection.");
   const old = app.keeper,
-    name = meIn(shown())?.name || "Me";
+    name = meIn(shown())?.name || t("Me");
   app.settling++;
   try {
     // One copy at a time: the one there is may be the last of another household.
     if (alone && behindHome() && behindHome() !== old.me.home)
-      return "Your previous household is still on this device. Restore or delete it first.";
+      return t("Your previous household is still on this device. Restore or delete it first.");
     if (alone && !(await keepBehind(old)) && !anyway) return NO_COPY;
     try {
       await old.switchTo({ code, name, label: phoneKind() }, alone);
@@ -128,12 +131,12 @@ async function leaveNow(alone: boolean, anyway: boolean): Promise<string> {
       }
       if (alone) await dropBehind();
       return /^(no connection|not up to date|not connected)/i.test(m)
-        ? "No connection."
-        : `${m[0]?.toUpperCase()}${m.slice(1)}. Nothing was changed.`;
+        ? t("No connection.")
+        : together(heard(m), t("Nothing was changed."));
     }
     before = name;
     const e = await goOver(old);
-    if (/expired/.test(e)) deadInvite(code);
+    if (/expired/.test(original(e) || e)) deadInvite(code);
     return e;
   } finally {
     app.settling--;
@@ -144,7 +147,7 @@ async function leaveNow(alone: boolean, anyway: boolean): Promise<string> {
 /** The server has this device in the other household. */
 async function goOver(old: Keeper): Promise<string> {
   const to = old.me.next;
-  if (!to) return "Something went wrong. Try again.";
+  if (!to) return t("Something went wrong. Try again.");
   // Only a copy of the household being left goes once the other one lets this device in. One of an earlier household
   // stays, and is offered.
   const ours = !!behindHome() && behindHome() === old.me.home;
@@ -163,7 +166,11 @@ async function goOver(old: Keeper): Promise<string> {
     }
   } // let in: what was left behind is not needed any more
   if (lost)
-    app.notice = `${lost === 1 ? "A change" : `${lost} changes`} made in your previous household couldn't be saved.`;
+    app.notice = many(
+      lost,
+      "A change made in your previous household couldn't be saved.",
+      "{n} changes made in your previous household couldn't be saved.",
+    );
   return e;
 }
 
@@ -174,7 +181,7 @@ export function goOn(old: Keeper) {
   app.going = goOver(old)
     .catch(e => {
       events.broke(e);
-      return "Something went wrong. Try again.";
+      return t("Something went wrong. Try again.");
     })
     .finally(() => {
       app.going = null;
@@ -204,14 +211,14 @@ export let restoring: Promise<string> | null = null;
 
 async function bringBack(): Promise<string> {
   bump();
-  if (!(await reached()) || !app.conn) return "No connection.";
+  if (!(await reached()) || !app.conn) return t("No connection.");
   let old: Keeper | null;
   try {
     old = await Keeper.load(behindStore, events);
   } catch {
-    return NO_STORAGE;
+    return t(NO_STORAGE);
   }
-  if (!old?.home.phones().length) return "There's nothing to restore.";
+  if (!old?.home.phones().length) return t("There's nothing to restore.");
   // Out of the one this device is in now. Where others are in it and it is one of them, they are told, as with any
   // leaving.
   if (app.keeper?.standing === "current" && !aloneHere() && (app.cache.people?.length ?? 0) > 1) {
@@ -233,13 +240,13 @@ async function bringBack(): Promise<string> {
   try {
     await old.keepIn(homeStore);
   } catch {
-    return NO_STORAGE;
+    return t(NO_STORAGE);
   }
-  const name = old.home.people().find(p => p.account === old!.account)?.name || "Me",
+  const name = old.home.people().find(p => p.account === old!.account)?.name || t("Me"),
     here = await Keeper.load(homeStore, events),
     e = here
       ? await settled(() => Keeper.again(wire(), homeStore, events, here, { name, label: phoneKind() }))
-      : "There's nothing to restore.";
+      : t("There's nothing to restore.");
   if (!e) await dropBehind();
   return e;
 }
@@ -275,7 +282,7 @@ export const leaveHousehold = async () => {
         });
   app.leaving = false;
   if (!e) await clearHousehold(false, !app.keeper || app.plight === "no key");
-  else if (e !== "No connection.") save(LEAVING_KEY, ""); // refused; with no answer, the server's lists will tell
+  else if (e !== t("No connection.")) save(LEAVING_KEY, ""); // refused; with no answer, the server's lists will tell
   return e;
 };
 
@@ -311,10 +318,10 @@ async function movedOn(): Promise<boolean> {
  */
 export const putHouseholdBack = async () => {
   const old = app.keeper;
-  if (!old) return "There's nothing to restore.";
+  if (!old) return t("There's nothing to restore.");
   if (await movedOn()) return "";
   const was = app.cache.household?.id;
   if (was) save(BEFORE_KEY, was);
-  const me = old.home.people().find(p => p.account === old.account)?.name || "Me";
+  const me = old.home.people().find(p => p.account === old.account)?.name || t("Me");
   return settled(() => Keeper.again(wire(), homeStore, events, old, { name: me, label: phoneKind() }));
 };

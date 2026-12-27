@@ -24,6 +24,8 @@ function filesOf(html: string) {
     all: new Set([...first, ...all]),
   };
 }
+/** "es" of a language's file (web/src/languages, named by vite.config.ts), "" of any other. */
+const languageOf = (path: string) => /^\/assets\/language-([a-z]+)-/.exec(path)?.[1] ?? "";
 /**
  * Is this what the page asked for? A server in the middle of an update, or a page somebody puts in between, answers
  * "all is well" with HTML for a script.
@@ -66,6 +68,14 @@ async function savePage(html: string, res: Response): Promise<void> {
   const cache = await caches.open(CACHE),
     { needed, all } = filesOf(html),
     before = await cache.match(PAGE).then(p => p?.text());
+  // The texts in the device's language, and in one that was picked, are needed too: with no signal the app would be in
+  // English.
+  const has = [...all].map(languageOf),
+    speaks = new Set((await cache.keys()).map(q => languageOf(new URL(q.url).pathname)));
+  speaks.add(
+    navigator.languages.map(l => l.split("-")[0]!.toLowerCase()).find(l => l === "en" || has.includes(l)) ?? "",
+  );
+  for (const f of all) if (languageOf(f) && speaks.has(languageOf(f))) needed.push(f);
   if (!(await Promise.all(needed.map(f => fetched(cache, f)))).every(Boolean)) return;
   // The version before is the last one that was another: every start saves the page, mostly the same one.
   if (before && before !== html)

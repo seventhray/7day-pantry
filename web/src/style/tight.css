@@ -58,6 +58,14 @@
 [data-fit="tight"] .select-row {
   flex-wrap: wrap;
 }
+/* The arrows stay beside the dates, which take a second line instead. */
+[data-fit="tight"] .week-nav {
+  flex-wrap: nowrap;
+}
+[data-fit="tight"] .week-nav .go-to {
+  flex: 0 1 auto;
+  min-width: 0;
+}
 [data-fit="tight"] .week-nav b {
   min-width: 0;
   flex: 1;

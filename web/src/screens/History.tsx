@@ -9,6 +9,8 @@ import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import { ItemPlaces } from "./EditItem.tsx";
 import { Sheet } from "./Sheet.tsx";
+import { t, many } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /**
  * History: every name the household has entered that is not on this list now, with when and where it was last
@@ -21,9 +23,9 @@ const pastDay = (at: number) => {
   const a = new Date(at),
     days = daysAgo(at);
   return days <= 0
-    ? "Today"
+    ? t("Today")
     : days === 1
-      ? "Yesterday"
+      ? t("Yesterday")
       : days < 7
         ? weekday(a)
         : a.getFullYear() === new Date().getFullYear()
@@ -32,7 +34,9 @@ const pastDay = (at: number) => {
 };
 
 const addedLine = (k: { count: number; lastAt: number }) =>
-  k.count > 1 ? `Added ${k.count} times, last ${day(k.lastAt)}` : `Added ${day(k.lastAt)}`;
+  k.count > 1
+    ? many(k.count, "Added {n} time, last {date}", "Added {n} times, last {date}", { date: day(k.lastAt) })
+    : t("Added {date}", { date: day(k.lastAt) });
 
 type PastOrder = "recent" | "often" | "name";
 
@@ -82,19 +86,19 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
     else groups.push({ label, rows: [k] });
   }
   const about = (k: (typeof past)[number]) =>
-    `${addedLine(k)} · ${k.bought ? `Bought ${boughtLine(d, k.bought)}` : "Not bought yet"}`;
+    `${addedLine(k)} · ${k.bought ? t("Bought {what}", { what: boughtLine(d, k.bought) }) : t("Not bought yet")}`;
   const add = (name: string) => {
     S.addItem(list.uid, name, 1, "", "");
     setAdded(a => [...a, name]);
   };
   return (
     <>
-      <Sheet title="History" onClose={onClose}>
+      <Sheet title={t("History")} onClose={onClose}>
         <p className="visually-hidden" role="status">
-          {added.length > 0 && `Added ${added[added.length - 1]}`}
+          {added.length > 0 && t("Added {x}", { x: added[added.length - 1] })}
         </p>
         {d.known.length === 0 ? (
-          <p className="muted">Items added to a list will appear here.</p>
+          <p className="muted">{t("Items added to a list will appear here.")}</p>
         ) : (
           <>
             <input
@@ -103,16 +107,16 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
                 setQ(e.target.value);
                 setMax(PAST_PAGE);
               }}
-              placeholder="Search history"
-              aria-label="Search history"
+              placeholder={t("Search history")}
+              aria-label={t("Search history")}
               autoComplete="off"
             />
-            <div className="chipwrap" role="group" aria-label="Order">
+            <div className="chipwrap" role="group" aria-label={t("Order")}>
               {(
                 [
-                  ["recent", "Recent"],
-                  ["often", "Most added"],
-                  ["name", "A to Z"],
+                  ["recent", t("Recent")],
+                  ["often", t("Most added")],
+                  ["name", t("A to Z")],
                 ] as const
               ).map(([v, label]) => (
                 <button
@@ -133,7 +137,7 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
                     {g.rows.map(k => (
                       <li key={k.key}>
                         <div className="spread">
-                          <button className="past-name" title="Edit" onClick={() => setOpen(k.name)}>
+                          <button className="past-name" title={t("Edit")} onClick={() => setOpen(k.name)}>
                             <b>
                               <Typed>{k.name}</Typed>
                             </b>
@@ -141,10 +145,10 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
                           </button>
                           <button
                             className="plain small"
-                            aria-label={`Add ${k.name} to ${list.name}`}
+                            aria-label={t("Add {name} to {list}", { name: k.name, list: list.name })}
                             onClick={() => add(k.name)}
                           >
-                            Add
+                            {t("Add")}
                           </button>
                         </div>
                       </li>
@@ -155,12 +159,14 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
             </div>
             {hits.length === 0 && (
               <p className="muted">
-                {typed ? `Nothing in the history matches "${q.trim()}".` : "Everything you've entered is on the list."}
+                {typed
+                  ? t('Nothing in the history matches "{q}".', { q: q.trim() })
+                  : t("Everything you've entered is on the list.")}
               </p>
             )}
             {hits.length > max && (
               <button className="plain small" onClick={() => setMax(max + PAST_PAGE)}>
-                Show more ({hits.length - max})
+                {t("Show more ({n})", { n: hits.length - max })}
               </button>
             )}
           </>
@@ -213,24 +219,26 @@ function HistoryItem({
   };
   return (
     <Sheet
-      title="Item"
+      title={t("Item")}
       onClose={() => {
         save();
         onClose();
       }}
     >
       <label>
-        Name
+        {t("Name")}
         <input value={text} onChange={e => setText(e.target.value)} maxLength={80} />
       </label>
       {joins && (
         <p className="muted small-note" role="status">
-          You already have <Typed>{to.name}</Typed>. The two become one, with the products and purchases of both.
+          {rich("You already have {name}. The two become one, with the products and purchases of both.", {
+            name: <Typed>{to.name}</Typed>,
+          })}
         </p>
       )}
       {text.trim() === name && (
-        <button className="primary" onClick={onAdd} aria-label={`Add to ${list.name}`}>
-          Add
+        <button className="primary" onClick={onAdd} aria-label={t("Add to {list}", { list: list.name })}>
+          {t("Add")}
         </button>
       )}
       <ItemPlaces
@@ -240,22 +248,21 @@ function HistoryItem({
         sectionUid={known?.sectionUid ?? ""}
         onSection={uid => S.setKnownSection(name, uid)}
       />
-      <h3>Purchases</h3>
+      <h3>{t("Purchases")}</h3>
       {known && <p className="muted">{addedLine(known)}</p>}
       {past === "asking" ? (
         <p className="muted" role="status">
-          Loading…
+          {t("Loading…")}
         </p>
       ) : past === null ? (
-        <p className="muted">Connect to the internet to see these.</p>
+        <p className="muted">{t("Connect to the internet to see these.")}</p>
       ) : past.length === 0 ? (
-        <p className="muted">None recorded yet.</p>
+        <p className="muted">{t("None recorded yet.")}</p>
       ) : (
         <ul className="plainlist purchases">
           {past.map((b, i) => (
             <li key={i} className="muted">
-              {boughtLine(d, b)}
-              {b.by && `, added by ${b.by}`}
+              {b.by ? t("{what}, added by {person}", { what: boughtLine(d, b), person: b.by }) : boughtLine(d, b)}
             </li>
           ))}
         </ul>
@@ -266,9 +273,9 @@ function HistoryItem({
           S.forgetItem(name);
           onClose();
         }}
-        aria-label="Forget this item"
+        aria-label={t("Forget this item")}
       >
-        Forget
+        {t("Forget")}
       </button>
     </Sheet>
   );

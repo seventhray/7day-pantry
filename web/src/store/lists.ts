@@ -1,9 +1,12 @@
 // Lists, items, and what the household remembers of them.
-import type { ForRecipe, Item } from "../overlay.ts";
+import { type ForRecipe, type Item, namesOf } from "../overlay.ts";
 import { LIST_KEY, app, bump, n, newId } from "./base.ts";
 import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
+import { sectionIn } from "../../../shared/speech.ts";
+import { keyOf } from "../parse.ts";
+import { t, many } from "../words.ts";
 
 export const currentListUid = () => {
   try {
@@ -23,10 +26,24 @@ export const setCurrentList = (uid: string) => {
 };
 
 export const addItem = (listUid: string, name: string, qty: number, note: string, unit = "") => {
-  const itemUid = newId();
+  const itemUid = newId(),
+    section = newSection(name, unit);
   queue("addItemWithUnit", { listUid, itemUid, name, qty, note, unit });
+  if (section) setSection(itemUid, section);
   return itemUid;
 };
+/**
+ * The section for a name the household has never used, by the words of the language in use. The household's rules guess
+ * from English words, as they are the same on every device, whatever its language.
+ */
+function newSection(name: string, unit: string): string {
+  const d = shown(),
+    key = keyOf(name),
+    guess = sectionIn(name);
+  if (!guess || namesOf(d).some(k => keyOf(k) === key)) return "";
+  const canned = (unit === "can" || unit === "jar") && (guess === "Produce" || guess === "Meat & Seafood");
+  return d.sections.find(s => s.name === (canned ? "Pantry" : guess))?.uid ?? "";
+}
 
 /**
  * More of an item the list has already, asked for with the +. Its popup is gone by then, so what the item is now is said
@@ -127,7 +144,7 @@ export const setPaid = (
 /** Remove an item, keeping it for six seconds so it can be put back. */
 export function removeItem(item: Item) {
   queue("deleteItem", { itemUid: item.uid });
-  offerUndo(`Removed ${item.name}`, () => {
+  offerUndo(t("Removed {name}", { name: item.name }), () => {
     putBack(item);
   });
 }
@@ -146,14 +163,17 @@ function putBack(x: Item, listUid = x.listUid) {
   return itemUid;
 }
 
-const many = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
-
 /** Several items at once, from Select on the list. One Undo puts them all back. */
 export function removeItems(items: Item[]) {
   for (const x of items) queue("deleteItem", { itemUid: x.uid });
-  offerUndo(items.length === 1 ? `Removed ${items[0].name}` : `Removed ${many(items.length)}`, () => {
-    for (const x of items) putBack(x);
-  });
+  offerUndo(
+    items.length === 1
+      ? t("Removed {name}", { name: items[0].name })
+      : many(items.length, "Removed {n} item", "Removed {n} items"),
+    () => {
+      for (const x of items) putBack(x);
+    },
+  );
 }
 
 export function moveItems(items: Item[], listUid: string, listName: string) {
@@ -166,7 +186,7 @@ export function moveItems(items: Item[], listUid: string, listName: string) {
     queue("deleteItem", { itemUid: x.uid });
     return putBack(x, listUid);
   });
-  offerUndo(`Moved ${many(items.length)} to ${listName}`, () => {
+  offerUndo(many(items.length, "Moved {n} item to {list}", "Moved {n} items to {list}", { list: listName }), () => {
     plan.forEach(({ x, had }, i) => {
       if (had) {
         editItem(had.uid, had.name, had.qty, had.note, 2 | 4);

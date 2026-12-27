@@ -13,6 +13,7 @@ import { report, watchErrors } from "./crash.ts";
 import { copyLinks } from "./link-copy.ts";
 import { mindTranslation } from "./translated.ts";
 import { Safe } from "./screens/Crash.tsx";
+import { t, wordsReady } from "./words.ts";
 
 const quiet = forWidgets();
 watchErrors(!quiet);
@@ -21,11 +22,12 @@ applyTheme();
 copyLinks();
 mindTranslation();
 
+await wordsReady();
 const root = createRoot(document.getElementById("root")!);
 if (DEMO) {
   root.render(
     <main className="welcome">
-      <p role="status">Opening the demo…</p>
+      <p role="status">{t("Opening the demo…")}</p>
     </main>,
   );
   await openDemo().catch(e => report("error", e));

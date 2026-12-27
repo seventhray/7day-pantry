@@ -13,11 +13,12 @@ import {
   recategorized,
   sameCategory,
 } from "../../../shared/categories.ts";
+import { t, many } from "../words.ts";
 
 type Recipe = S.Recipe;
 /** Stands for the recipes with none: a name never has a comma. */
 const NONE = ",";
-const count = (n: number) => `${n} ${n === 1 ? "recipe" : "recipes"}`;
+const count = (n: number) => many(n, "{n} recipe", "{n} recipes");
 let last = ""; // the one picked, for as long as the app is open: another tab and back is the same shelf
 
 /** Which category is picked ('' for all), and the recipes in it. One that is gone meanwhile counts as not picked. */
@@ -62,12 +63,17 @@ export function CategoryBar({ of, onEdit }: { of: ReturnType<typeof useCategory>
   );
   return (
     <div className="storebar recipe-cats">
-      <div className="chips fade" role="group" aria-label="Category" ref={row}>
-        {chip("", "All")}
+      <div className="chips fade" role="group" aria-label={t("Category")} ref={row}>
+        {chip("", t("All"))}
         {of.all.map(c => chip(c.name, c.name))}
-        {of.none > 0 && chip(NONE, "Uncategorized")}
+        {of.none > 0 && chip(NONE, t("Uncategorized"))}
       </div>
-      <button className="icon small-icon" aria-label="Edit categories" title="Edit categories" onClick={onEdit}>
+      <button
+        className="icon small-icon"
+        aria-label={t("Edit categories")}
+        title={t("Edit categories")}
+        onClick={onEdit}
+      >
         <ViewIcon size={20} />
       </button>
     </div>
@@ -89,10 +95,18 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
       });
     S.changeRecipes(
       next,
-      to ? `Renamed ${from}` : `Deleted ${from}`,
+      to ? t("Renamed {from}", { from }) : t("Deleted {from}", { from }),
       has.filter(r => next.some(x => x.uid === r.uid)),
     );
-    setNote(next.length < has.length ? `${count(has.length - next.length)} had no room for the longer name.` : "");
+    setNote(
+      next.length < has.length
+        ? many(
+            has.length - next.length,
+            "{n} recipe had no room for the longer name.",
+            "{n} recipes had no room for the longer name.",
+          )
+        : "",
+    );
   };
   const rename = (from: string, typed: string) => {
     const to = categoryName(typed),
@@ -100,16 +114,21 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
     if (!to || to === from) return setTurn(turn + 1);
     if (!other) return change(from, to);
     setAsk({
-      text: `${other.name} already exists. Move the ${count(all.find(c => c.name === from)?.count ?? 0)} in ${from} there?`,
-      yes: "Move",
+      text: many(
+        all.find(c => c.name === from)?.count ?? 0,
+        "{other} already exists. Move the {n} recipe in {from} there?",
+        "{other} already exists. Move the {n} recipes in {from} there?",
+        { other: other.name, from },
+      ),
+      yes: t("Move"),
       onYes: () => change(from, other.name),
     });
   };
   return (
-    <Sheet title="Categories" onClose={onClose}>
+    <Sheet title={t("Categories")} onClose={onClose}>
       {waits && (
         <p className="muted" role="status">
-          You can edit categories once all recipes have loaded.
+          {t("You can edit categories once all recipes have loaded.")}
         </p>
       )}
       {note && (
@@ -117,7 +136,7 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
           {note}
         </p>
       )}
-      {!all.length && <p className="muted">No categories yet. Add them when you edit a recipe.</p>}
+      {!all.length && <p className="muted">{t("No categories yet. Add them when you edit a recipe.")}</p>}
       <ul className="plainlist cat-list">
         {all.map(c => (
           <li key={`${c.name} ${turn}`} className="listrow">
@@ -128,7 +147,7 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
             ) : (
               <RenameField
                 value={c.name}
-                label={`Name of the category ${c.name}`}
+                label={t("Name of the category {name}", { name: c.name })}
                 most={60}
                 onSave={v => rename(c.name, v)}
               />
@@ -137,12 +156,17 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
             <button
               className="icon small-icon"
               disabled={waits}
-              aria-label={`Delete ${c.name}`}
-              title="Delete"
+              aria-label={t("Delete {name}", { name: c.name })}
+              title={t("Delete")}
               onClick={() =>
                 setAsk({
-                  text: `Delete ${c.name}? It will be removed from ${count(c.count)}. The recipes themselves stay.`,
-                  yes: "Delete",
+                  text: many(
+                    c.count,
+                    "Delete {name}? It will be removed from {n} recipe. The recipes themselves stay.",
+                    "Delete {name}? It will be removed from {n} recipes. The recipes themselves stay.",
+                    { name: c.name },
+                  ),
+                  yes: t("Delete"),
                   onYes: () => change(c.name, ""),
                 })
               }
@@ -200,8 +224,8 @@ export function CategoryPicker({
   };
   const add = () => put(withTyped(tags, typed, all), typed.split(",").map(categoryName).filter(Boolean), "");
   return (
-    <div className="cat-pick" role="group" aria-label="Categories">
-      <span className="cat-title">Categories</span>
+    <div className="cat-pick" role="group" aria-label={t("Categories")}>
+      <span className="cat-title">{t("Categories")}</span>
       {shown.length > 0 && (
         <div className="chipwrap">
           {shown.map(c => (
@@ -232,8 +256,8 @@ export function CategoryPicker({
             }
           }}
           maxLength={60}
-          placeholder="New category"
-          aria-label="New category"
+          placeholder={t("New category")}
+          aria-label={t("New category")}
           autoComplete="off"
         />
         <button
@@ -241,14 +265,14 @@ export function CategoryPicker({
           className="primary small"
           disabled={!typed.trim()}
           onClick={add}
-          aria-label="Add category"
+          aria-label={t("Add category")}
         >
-          Add
+          {t("Add")}
         </button>
       </div>
       {full && (
         <p className="error" role="alert">
-          This recipe has no room for another category.
+          {t("This recipe has no room for another category.")}
         </p>
       )}
     </div>

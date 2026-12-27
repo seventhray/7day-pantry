@@ -1,4 +1,5 @@
-// Another country's household: its own stores, euros, metric measures. The phone is set to German.
+// Another country's household: its own stores, euros, metric measures. The phone is set to German, and the app to
+// English in Settings: the German texts have their own test (tests/languages.test.ts).
 //   npm run test:region      (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
@@ -26,6 +27,7 @@ p.on("pageerror", e => console.log("page error:", e instanceof Error ? e.message
 await p.evaluateOnNewDocument(
   `Object.defineProperty(navigator, "language", { get: () => "de-DE" }); Object.defineProperty(navigator, "languages", { get: () => ["de-DE"] });`,
 );
+await p.evaluateOnNewDocument(`localStorage.setItem("list.language", "en")`);
 // Some systems have Chromium without its other languages, so --lang alone may not do.
 await (await p.createCDPSession()).send("Emulation.setLocaleOverride", { locale: "de-DE" });
 const text = async (q: Page = p) => (await q.evaluate(() => document.body.innerText)).replace(/[\u00a0\u202f]/g, " ");
@@ -210,7 +212,7 @@ check(
 );
 await browser.close();
 
-// The demo as a device in another country shows it. The app's words are English everywhere, so its days are too.
+// The demo as a device in another country shows it, in English. The days are in the language of the app's texts.
 const inPage = (q: Page, expression: string) => q.evaluate(expression) as Promise<any>;
 async function demo(lang: string, zone: string, f: (q: Page, errors: string[]) => Promise<void>) {
   const b = await puppeteer.launch({
@@ -228,7 +230,7 @@ async function demo(lang: string, zone: string, f: (q: Page, errors: string[]) =
       `Object.defineProperty(navigator, "language", { get: () => "${lang}" }); Object.defineProperty(navigator, "languages", { get: () => ["${lang}"] });`,
     );
     await (await q.createCDPSession()).send("Emulation.setLocaleOverride", { locale: lang });
-    await q.goto(`${APP}/demo`);
+    await q.goto(`${APP}/demo?lang=en`);
     await q.waitForSelector(".row .price");
     await f(q, errors);
   } finally {

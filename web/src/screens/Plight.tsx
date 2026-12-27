@@ -5,6 +5,10 @@ import { isUnopened } from "../../../shared/out.ts";
 import * as S from "../store.ts";
 import { ConfirmSheet, type Ask } from "./Sheet.tsx";
 import { Wordmark } from "./Wordmark.tsx";
+import { t, many, together } from "../words.ts";
+import { rich } from "./rich.tsx";
+import { Careful } from "./fields.tsx";
+import { heard } from "../heard.ts";
 
 /**
  * An invite opened on a device that is in a household already (nothing happened, and a person who had started one by
@@ -28,7 +32,7 @@ export function InvitedElsewhere() {
       on = false;
     };
   }, [code, d.sealed, d.synced, d.state]);
-  if (error && !from) return <ConfirmSheet text={error} yes="OK" onYes={S.dropInvite} onClose={S.dropInvite} />;
+  if (error && !from) return <ConfirmSheet text={error} yes={t("OK")} onYes={S.dropInvite} onClose={S.dropInvite} />;
   if (!from || !d.sealed) return null;
   const people = d.people ?? [],
     alone = people.length < 2,
@@ -42,10 +46,10 @@ export function InvitedElsewhere() {
       <ConfirmSheet
         text={
           from.here
-            ? "You're already in this household."
-            : "This device is already signed in. Sign out first to use this code."
+            ? t("You're already in this household.")
+            : t("This device is already signed in. Sign out first to use this code.")
         }
-        yes="OK"
+        yes={t("OK")}
         onYes={over}
         onClose={over}
       />
@@ -53,33 +57,44 @@ export function InvitedElsewhere() {
   if (stuck)
     return (
       <ConfirmSheet
-        text={`${from.from} invited you to join their household, ${from.home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again.`}
-        yes="OK"
+        text={t(
+          "{from} invited you to join their household, {home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again.",
+          { from: from.from, home: from.home },
+        )}
+        yes={t("OK")}
         onYes={over}
         onClose={over}
       />
     );
   // What else ends with this household, or on this device, where it applies.
-  const lost = [
+  const lost = together(
     alone
-      ? "You're its only member, so it will be permanently deleted."
-      : "It will be deleted from this device. Other members keep it.",
-    d.others?.length ? "Your other devices will be signed out." : "",
-    d.account?.recoveryAt ? "Your recovery code will stop working." : "",
+      ? t("You're its only member, so it will be permanently deleted.")
+      : t("It will be deleted from this device. Other members keep it."),
+    d.others?.length ? t("Your other devices will be signed out.") : "",
+    d.account?.recoveryAt ? t("Your recovery code will stop working.") : "",
     d.scans.length
-      ? `${d.scans.length} ${d.scans.length === 1 ? "receipt" : "receipts"} not finished yet will be lost.`
+      ? many(
+          d.scans.length,
+          "{n} receipt not finished yet will be lost.",
+          "{n} receipts not finished yet will be lost.",
+        )
       : "",
-    alone && d.recipes?.length ? "To keep your recipes, cancel and export them first." : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    alone && d.recipes?.length ? t("To keep your recipes, cancel and export them first.") : "",
+  );
   return (
     <ConfirmSheet
       text={
-        error ||
-        `${from.from} invited you to join their household, ${from.home}. You can only be in one, so you'll leave the one you're in now. ${lost}`
+        (error && heard(error)) ||
+        together(
+          t(
+            "{from} invited you to join their household, {home}. You can only be in one, so you'll leave the one you're in now.",
+            { from: from.from, home: from.home },
+          ),
+          lost,
+        )
       }
-      yes="Leave and join"
+      yes={t("Leave and join")}
       onYes={() => void S.leaveForInvite(alone, error === S.NO_COPY)}
       onClose={() => {
         if (!S.isGoing()) over();
@@ -125,24 +140,28 @@ export function Plight({
       {what === "removed" && (
         <>
           <p role="alert">
-            {status || "You were removed from the household."} When you continue, its data will be deleted from this
-            device.
+            <Careful>
+              {together(
+                status || t("You were removed from the household."),
+                t("When you continue, its data will be deleted from this device."),
+              )}
+            </Careful>
           </p>
           <button className="primary" disabled={busy} onClick={() => void run(S.forgetHousehold)}>
-            Continue
+            {t("Continue")}
           </button>
-          {invited && <p className="muted small-note">Your new invite will be filled in for you.</p>}
+          {invited && <p className="muted small-note">{t("Your new invite will be filled in for you.")}</p>}
         </>
       )}
       {what === "gone" && (
         <>
           <p role="alert">
             {isUnopened(status)
-              ? `${status} Your lists, recipes and meals are still on this device.`
-              : "Your household is no longer on the server. Everything in it is still on this device."}
+              ? t("{status} Your lists, recipes and meals are still on this device.", { status })
+              : t("Your household is no longer on the server. Everything in it is still on this device.")}
           </p>
           <p className="muted">
-            One person restores it, then invites the others again. Check first that nobody else has restored it.
+            {t("One person restores it, then invites the others again. Check first that nobody else has restored it.")}
           </p>
           {invited && (
             <button
@@ -150,13 +169,15 @@ export function Plight({
               disabled={busy || !online}
               onClick={() =>
                 setAsk({
-                  text: "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data.",
-                  yes: "Join",
+                  text: t(
+                    "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data.",
+                  ),
+                  yes: t("Join"),
                   onYes: () => void run(S.forgetHousehold),
                 })
               }
             >
-              Join with the invite
+              {t("Join with the invite")}
             </button>
           )}
           <button
@@ -164,20 +185,20 @@ export function Plight({
             disabled={busy || !online}
             onClick={() => void run(S.putHouseholdBack)}
           >
-            {busy ? "Restoring…" : "Restore household"}
+            {busy ? t("Restoring…") : t("Restore household")}
           </button>
           <button
             className="plain"
             disabled={busy}
             onClick={() =>
               setAsk({
-                text: "Start over? The household will be deleted from this device. It may have the only copy.",
-                yes: "Delete",
+                text: t("Start over? The household will be deleted from this device. It may have the only copy."),
+                yes: t("Delete"),
                 onYes: () => void run(S.forgetHousehold),
               })
             }
           >
-            Start over
+            {t("Start over")}
           </button>
         </>
       )}
@@ -185,7 +206,7 @@ export function Plight({
         (rec !== null ? (
           <>
             <label>
-              Recovery code
+              {t("Recovery code")}
               <input
                 value={rec}
                 onChange={e => setRec(e.target.value.toUpperCase())}
@@ -193,7 +214,7 @@ export function Plight({
                 autoComplete="off"
                 autoFocus
                 maxLength={34}
-                placeholder="ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+                placeholder={t("ABCD-EFGH-JKLM-NPQR-STUV-WXYZ")}
               />
             </label>
             <button
@@ -201,47 +222,53 @@ export function Plight({
               disabled={!online || busy || !S.wholeRecovery(rec)}
               onClick={() => void run(() => S.recover(rec))}
             >
-              Sign in
+              {t("Sign in")}
             </button>
             <button className="plain" onClick={() => setRec(null)}>
-              Back
+              {t("Back")}
             </button>
           </>
         ) : (
           <>
-            <p role="alert">{why || "This device doesn't have the household's key, so it can't open the household."}</p>
+            <p role="alert">
+              {why || t("This device doesn't have the household's key, so it can't open the household.")}
+            </p>
             <LeftBehind online={online} />
             {held > 0 && (
               <p className="muted">
-                {held} {held === 1 ? "change" : "changes"} on this device {held === 1 ? "hasn't" : "haven't"} synced
-                yet. {held === 1 ? "It" : "They"} will sync when you're back in the household.
+                {many(
+                  held,
+                  "{n} change on this device hasn't synced yet. It will sync when you're back in the household.",
+                  "{n} changes on this device haven't synced yet. They will sync when you're back in the household.",
+                )}
               </p>
             )}
             <p className="muted">
-              {d.cameByInvite ? (
-                "To try again, remove this device, then open a new invite."
-              ) : (
-                <>
-                  Enter your recovery code to restore them. If you don't have one, remove this device and sign in again
-                  {alone ? " with an invite" : " with a code from another of your devices, or an invite"}.
-                </>
-              )}
+              {d.cameByInvite
+                ? t("To try again, remove this device, then open a new invite.")
+                : alone
+                  ? t(
+                      "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with an invite.",
+                    )
+                  : t(
+                      "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with a code from another of your devices, or an invite.",
+                    )}
             </p>
             {invited && !alone ? (
               <button className="primary" disabled={!online || busy} onClick={() => void run(S.leaveHousehold)}>
-                Join with the invite
+                {t("Join with the invite")}
               </button>
             ) : (
               byDevice &&
               !alone && (
                 <button className="primary" disabled={!online || busy} onClick={() => void run(S.leaveHousehold)}>
-                  Enter a new code
+                  {t("Enter a new code")}
                 </button>
               )
             )}
             {!d.cameByInvite && (
               <button className={(invited || byDevice) && !alone ? "plain" : "primary"} onClick={() => setRec("")}>
-                Recovery code
+                {t("Recovery code")}
               </button>
             )}
             <button
@@ -250,14 +277,18 @@ export function Plight({
               onClick={() =>
                 setAsk({
                   text: alone
-                    ? "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead."
-                    : "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite.",
-                  yes: "Remove",
+                    ? t(
+                        "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead.",
+                      )
+                    : t(
+                        "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite.",
+                      ),
+                  yes: t("Remove"),
                   onYes: () => void run(S.leaveHousehold),
                 })
               }
             >
-              Remove this device
+              {t("Remove this device")}
             </button>
           </>
         ))}
@@ -268,7 +299,7 @@ export function Plight({
       )}
       {!online && (
         <p className="muted" role="status">
-          Connecting…
+          {t("Connecting…")}
         </p>
       )}
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
@@ -295,7 +326,7 @@ export function LeftBehind({
   return (
     <div className="hint behind" role="note">
       <span>
-        Your previous household is still on this device.
+        {t("Your previous household is still on this device.")}
         {error && (
           <b className="error" role="alert">
             {" "}
@@ -309,27 +340,30 @@ export function LeftBehind({
         onClick={() =>
           inside
             ? setAsk({
-                text: `Restore your previous household? You'll leave the one you're in now.${(d.people?.length ?? 0) < 2 ? " You're its only member, so it will be permanently deleted." : ""}`,
-                yes: "Restore",
+                text: together(
+                  t("Restore your previous household? You'll leave the one you're in now."),
+                  (d.people?.length ?? 0) < 2 && t("You're its only member, so it will be permanently deleted."),
+                ),
+                yes: t("Restore"),
                 onYes: back,
               })
             : back()
         }
       >
-        {d.restoring ? "Restoring…" : "Restore"}
+        {d.restoring ? t("Restoring…") : t("Restore")}
       </button>
       <button
         className="plain small"
         disabled={d.restoring}
         onClick={() =>
           setAsk({
-            text: "Delete your previous household from this device? This device has the only copy.",
-            yes: "Delete",
+            text: t("Delete your previous household from this device? This device has the only copy."),
+            yes: t("Delete"),
             onYes: () => void S.discardPrevious(),
           })
         }
       >
-        Delete
+        {t("Delete")}
       </button>
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
     </div>

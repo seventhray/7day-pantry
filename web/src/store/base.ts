@@ -4,6 +4,7 @@ import { DEMO } from "../demo-apart.ts";
 import type { Op, Region, Snapshot } from "../overlay.ts";
 import type { DbConnection } from "../module_bindings/index.ts";
 import type { Keeper } from "../../../shared/keeper.ts";
+import { w } from "../words.ts";
 
 export const DB = DEMO
   ? "demo"
@@ -182,7 +183,13 @@ export const idOf = (op: Op) => String(op.args.changeId);
 
 export const phoneKind = () => {
   const u = navigator.userAgent;
-  return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android device" : "Computer";
+  return /iPhone/.test(u)
+    ? "iPhone"
+    : /iPad/.test(u)
+      ? "iPad"
+      : /Android/.test(u)
+        ? w("Android device")
+        : w("Computer");
 };
 
 let changePending = false;

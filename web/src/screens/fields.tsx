@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import * as S from "../store.ts";
 import { GripIcon } from "./icons.tsx";
+import { t, original } from "../words.ts";
 
 /**
  * What somebody typed: a name or a note, in any language and direction. It keeps its own order beside English words and
@@ -39,7 +40,7 @@ export function Reorder<T extends { uid: string; name: string }>({
     const uids = rows.map(r => r.uid);
     const [u] = uids.splice(i, 1);
     uids.splice(j, 0, u);
-    setSaid(`${rows[i].name}, ${j + 1} of ${rows.length}`);
+    setSaid(t("{name}, {place} of {n}", { name: rows[i].name, place: j + 1, n: rows.length }));
     onOrder(uids);
   };
   const target = drag ? Math.max(0, Math.min(rows.length - 1, drag.i + Math.round(drag.dy / drag.h))) : -1;
@@ -63,8 +64,8 @@ export function Reorder<T extends { uid: string; name: string }>({
             >
               <button
                 className="handle"
-                aria-label={`Move ${r.name}`}
-                title="Drag to reorder, or tap for Move up and Move down"
+                aria-label={t("Move {recipe}", { recipe: r.name })}
+                title={t("Drag to reorder, or tap for Move up and Move down")}
                 aria-expanded={open === r.uid}
                 onClick={() => {
                   if (!dragged.current) setOpen(open === r.uid ? "" : r.uid);
@@ -106,10 +107,10 @@ export function Reorder<T extends { uid: string; name: string }>({
               {open === r.uid && (
                 <div className="inline move-buttons">
                   <button className="plain small" disabled={i === 0} onClick={() => to(i, i - 1)}>
-                    Move up
+                    {t("Move up")}
                   </button>
                   <button className="plain small" disabled={i === rows.length - 1} onClick={() => to(i, i + 1)}>
-                    Move down
+                    {t("Move down")}
                   </button>
                 </div>
               )}
@@ -185,7 +186,7 @@ export function Choice<T extends string>({
 }
 
 export const listName = (d: ReturnType<typeof S.useList>, uid: string) =>
-  d.lists.find(l => l.uid === uid)?.name ?? "the list";
+  d.lists.find(l => l.uid === uid)?.name ?? t("the list");
 
 /** One box for all of a list's: ticked when they all are, with a dash when some are. */
 export function TickAll({ count, picked, onAll }: { count: number; picked: number; onAll: (on: boolean) => void }) {
@@ -197,12 +198,25 @@ export function TickAll({ count, picked, onAll }: { count: number; picked: numbe
   return (
     <div className="spread">
       <label className="tick all">
-        <input ref={box} type="checkbox" checked={all} onChange={() => onAll(!all)} aria-label="Check all" />
-        All
+        <input ref={box} type="checkbox" checked={all} onChange={() => onAll(!all)} aria-label={t("Check all")} />
+        {t("All")}
       </label>
-      <span className="muted small-note">
-        {picked} of {count} checked
-      </span>
+      <span className="muted small-note">{t("{picked} of {count} checked", { picked, count })}</span>
     </div>
+  );
+}
+
+/** A text on what is deleted, encrypted or shared: translated, it has its English below, since a wrong word would do harm. */
+export function Careful({ children }: { children: string }) {
+  const english = original(children);
+  return (
+    <>
+      {children}
+      {english && english !== children && (
+        <span className="in-english" lang="en" dir="ltr">
+          {english}
+        </span>
+      )}
+    </>
   );
 }

@@ -11,9 +11,11 @@ import type { DbConnection } from "../module_bindings/index.ts";
 import { report as reportError } from "../crash.ts";
 import { DB, app, bump, idOf, load, n, save, serverChanged } from "./base.ts";
 import { disk } from "./storage.ts";
+import { t, w } from "../words.ts";
+import { heard } from "../heard.ts";
 
-export const NEWER = "A new version is available. Close and reopen the app to update.";
-export const NO_STORAGE = "This device's storage isn't responding. Close and reopen the app.";
+export const NEWER = w("A new version is available. Close and reopen the app to update.");
+export const NO_STORAGE = w("This device's storage isn't responding. Close and reopen the app.");
 export const homeStore = DEMO ? demoHome() : homeDisk(`list:${DB}`);
 
 /** The household it was left for: when that one has let this phone in, the copy goes. */
@@ -174,13 +176,15 @@ export function roomAgain() {
 }
 
 const TOLD = {
-  "went back": "Some changes were missing on the server. This device restored them.",
-  unsure: "Some changes were missing on the server, and not all of them could be restored. Check your lists.",
-  "back again":
+  "went back": w("Some changes were missing on the server. This device restored them."),
+  unsure: w("Some changes were missing on the server, and not all of them could be restored. Check your lists."),
+  "back again": w(
     "Some changes were missing on the server. Someone who was removed may be back in the household. An admin should remove them again under Household.",
-  unreadable: "A change from another device couldn't be read.",
-  split:
+  ),
+  unreadable: w("A change from another device couldn't be read."),
+  split: w(
     "Your household's devices are out of sync. Changes made on one may be missing on another. Report it with Send feedback.",
+  ),
 };
 
 export const events: Events = {
@@ -192,7 +196,7 @@ export const events: Events = {
     for (const o of list) if (o.fault) console.warn("[list] a rule broke");
   },
   tell: what => {
-    app.notice = TOLD[what];
+    app.notice = t(TOLD[what]);
     bump();
   },
   broke: e => {
@@ -202,27 +206,27 @@ export const events: Events = {
 };
 
 export const wire = () => wireOf(app.conn, app.identityHex);
-const LEFT_HERE = "Some of your household's data is still on this device. Close and reopen the app to delete it.";
+const LEFT_HERE = w("Some of your household's data is still on this device. Close and reopen the app to delete it.");
 
 export function troubleNow(): string {
   if (noRoom() && app.keeper?.standing === "current")
-    return "Your household has no storage left. New recipes stay on this device until you delete some.";
+    return t("Your household has no storage left. New recipes stay on this device until you delete some.");
   if (dayFull() && app.keeper?.standing === "current")
-    return "Your household reached today's sync limit. New changes stay on this device and sync tomorrow.";
+    return t("Your household reached today's sync limit. New changes stay on this device and sync tomorrow.");
   switch (app.keeper?.standing) {
     case "no key":
-      return "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite.";
+      return t(
+        "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite.",
+      );
     case "old app":
-      return NEWER;
+      return t(NEWER);
     case "clock":
-      return "Not syncing. Check this device's date and time.";
+      return t("Not syncing. Check this device's date and time.");
     case "stopped":
-      return `Not syncing: ${app.keeper.why}.`;
+      return heard(`Not syncing: ${app.keeper.why}`);
     case "out":
-      return app.keeper.why
-        ? `${app.keeper.why[0]!.toUpperCase()}${app.keeper.why.slice(1).replace("has ended", "has expired")}.`
-        : "";
+      return app.keeper.why ? heard(app.keeper.why.replace("has ended", "has expired")) : "";
     default:
-      return !app.keeper && disk.owed() ? LEFT_HERE : "";
+      return !app.keeper && disk.owed() ? t(LEFT_HERE) : "";
   }
 }

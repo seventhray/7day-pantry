@@ -128,5 +128,18 @@ export default defineConfig({
     proxy: { "/v1": { target: "http://127.0.0.1:3011", ws: true } },
   },
   // Hidden source maps: deploy.sh keeps them off the site, for reading error reports (scripts/errors.ts).
-  build: { outDir: "dist", target: "es2022", sourcemap: "hidden" },
+  build: {
+    outDir: "dist",
+    target: "es2022",
+    sourcemap: "hidden",
+    // A language's texts (src/languages) say which they are: the service worker keeps the one in use.
+    rollupOptions: {
+      output: {
+        chunkFileNames: c =>
+          c.facadeModuleId?.includes("/src/languages/")
+            ? "assets/language-[name]-[hash].js"
+            : "assets/[name]-[hash].js",
+      },
+    },
+  },
 });

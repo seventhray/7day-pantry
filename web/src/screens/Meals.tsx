@@ -2,7 +2,7 @@
 import { useRef, useLayoutEffect, useState, useEffect, useMemo } from "react";
 import { Typed } from "./fields.tsx";
 import { loose } from "../format.ts";
-import { weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
+import { titled, weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
 import { mealsCalendar } from "../../../shared/calendar.ts";
 import { useToday, dayKey, dayName } from "../days.ts";
 import { isIos } from "../device.ts";
@@ -11,6 +11,8 @@ import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
 import { RecipeView, AddIngredients } from "./RecipeView.tsx";
 import { Sheet, useBack } from "./Sheet.tsx";
+import { t, many } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 const TURN = 60; // pixels a finger has to travel to change the days
 
@@ -125,7 +127,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const show = (k: string) => setFrom(k === today ? "" : k),
     turn = (by: 1 | -1) => show(dayKey(new Date(y, m - 1, date + 7 * by)));
   const keys = days.map(dayKey),
-    span = from ? `${shortDate(days[0])} to ${shortDate(days[6])}` : "Next week";
+    span = from ? t("{from} to {to}", { from: shortDate(days[0]), to: shortDate(days[6]) }) : t("Next week");
   const meals = (d.meals ?? []).filter(m => keys.includes(m.day)).sort((a, b) => a.addedAt - b.addedAt);
   const needNow = needFor && ((d.recipes ?? []).find(r => r.uid === needFor.recipe.uid) ?? needFor.recipe),
     needText = needNow?.ingredients;
@@ -145,39 +147,42 @@ export function MealPlan({ listUid }: { listUid: string }) {
   return (
     <section className="page meals">
       <div className="meals-head">
-        <h1 className="page-title">Meals</h1>
+        <h1 className="page-title">{t("Meals")}</h1>
         {from && (
           <button className="plain small" onClick={() => setFrom("")}>
-            Today
+            {t("Today")}
           </button>
         )}
       </div>
       {placing && (
         <div className="hint" role="status">
           <span>
-            Choose a day for{" "}
-            <b>
-              <Typed>{placing.name}</Typed>
-            </b>
+            {rich("Choose a day for {placing}", {
+              placing: (
+                <b>
+                  <Typed>{placing.name}</Typed>
+                </b>
+              ),
+            })}
           </span>
           <button className="plain small" onClick={noDay}>
-            Cancel
+            {t("Cancel")}
           </button>
         </div>
       )}
       <div className="week-nav">
-        <button className="icon small-icon" aria-label="7 days before" onClick={() => turn(-1)}>
+        <button className="icon small-icon" aria-label={t("7 days before")} onClick={() => turn(-1)}>
           <BackIcon size={18} />
         </button>
         <button
           className="chip go-to"
           aria-haspopup="dialog"
-          aria-label={`${span}, go to a day`}
+          aria-label={t("{span}, go to a day", { span })}
           onClick={() => setMonth(true)}
         >
           <CalendarIcon size={16} /> <b>{span}</b>
         </button>
-        <button className="icon small-icon flip" aria-label="7 days after" onClick={() => turn(1)}>
+        <button className="icon small-icon flip" aria-label={t("7 days after")} onClick={() => turn(1)}>
           <BackIcon size={18} />
         </button>
       </div>
@@ -196,18 +201,22 @@ export function MealPlan({ listUid }: { listUid: string }) {
               >
                 <div className="day-head">
                   <h3 aria-level={2}>
-                    {its} <span className="muted">{shortDate(day)}</span>
+                    {titled(its)} <span className="muted">{shortDate(day)}</span>
                     {k === today && (
                       <>
                         {" "}
-                        <span className="today-tag">Today</span>
+                        <span className="today-tag">{t("Today")}</span>
                       </>
                     )}
                   </h3>
                   {adding !== k && (
                     <button
                       className="plain small with-icon"
-                      aria-label={`Add ${placing ? placing.name : "a meal"} on ${its}`}
+                      aria-label={
+                        placing
+                          ? t("Add {recipe} on {day}", { recipe: placing.name, day: its })
+                          : t("Add a meal on {day}", { day: its })
+                      }
                       onClick={() => {
                         if (!placing) return setAdding(k);
                         S.putMeal({ day: k, recipeUid: placing.uid, text: placing.name });
@@ -215,7 +224,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                         planned(placing, toPlan!.times);
                       }}
                     >
-                      <PlusIcon size={14} /> Add
+                      <PlusIcon size={14} /> {t("Add")}
                     </button>
                   )}
                 </div>
@@ -234,7 +243,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                       {!placing && (
                         <button
                           className="icon small-icon"
-                          aria-label={`Remove ${m.text} from the plan`}
+                          aria-label={t("Remove {name} from the plan", { name: m.text })}
                           onClick={() => S.deleteMeal(m)}
                         >
                           <CloseIcon size={16} />
@@ -260,24 +269,24 @@ export function MealPlan({ listUid }: { listUid: string }) {
       </div>
       {withRecipes.length > 0 && !placing && (
         <button className="primary week-shop" disabled={waitFor > 0} onClick={() => setShopping(true)}>
-          Add to shopping list ({withRecipes.length} {withRecipes.length === 1 ? "recipe" : "recipes"})
+          {many(withRecipes.length, "Add to shopping list ({n} recipe)", "Add to shopping list ({n} recipes)")}
         </button>
       )}
       {waitFor > 0 && (
         <p className="muted" role="status">
-          {waitFor} {waitFor === 1 ? "recipe hasn't" : "recipes haven't"} downloaded yet.
+          {many(waitFor, "{n} recipe hasn't downloaded yet.", "{n} recipes haven't downloaded yet.")}
         </p>
       )}
       {earlier ? (
         <p className="muted" role="status">
-          {d.state !== "offline" ? "Loading…" : "Connect to the internet to see earlier days."}
+          {d.state !== "offline" ? t("Loading…") : t("Connect to the internet to see earlier days.")}
         </p>
       ) : (
         meals.length === 0 &&
-        !placing && <p className="muted">No meals planned. Tap Add on a day, or Add to meal plan on a recipe.</p>
+        !placing && <p className="muted">{t("No meals planned. Tap Add on a day, or Add to meal plan on a recipe.")}</p>
       )}
       <button className="plain small with-icon to-calendar" onClick={() => setCalendar(true)}>
-        <OpenIcon size={16} /> Calendar link
+        <OpenIcon size={16} /> {t("Calendar link")}
       </button>
       {month && (
         <MonthSheet
@@ -295,17 +304,21 @@ export function MealPlan({ listUid }: { listUid: string }) {
       {viewing && recipeOf(viewing) && (
         <Sheet title={viewing.text} onClose={() => setViewing(null)}>
           <RecipeView recipe={recipeOf(viewing)!} listUid={listUid} />
-          <button className="plain small" onClick={() => S.showRecipe(viewing.recipeUid)} aria-label="Open in Recipes">
-            Open
+          <button
+            className="plain small"
+            onClick={() => S.showRecipe(viewing.recipeUid)}
+            aria-label={t("Open in Recipes")}
+          >
+            {t("Open")}
           </button>
         </Sheet>
       )}
       {needFor && (
-        <Sheet title={`For ${needFor.recipe.name}`} onClose={() => setNeedFor(null)}>
-          <h3>Add to the shopping list?</h3>
+        <Sheet title={t("For {recipe}", { recipe: needFor.recipe.name })} onClose={() => setNeedFor(null)}>
+          <h3>{t("Add to the shopping list?")}</h3>
           {!needText ? (
             <p className="muted" role="status">
-              {needNow?.partial ? "Loading…" : "This recipe lists no ingredients."}
+              {needNow?.partial ? t("Loading…") : t("This recipe lists no ingredients.")}
             </p>
           ) : (
             <AddIngredients
@@ -367,13 +380,13 @@ function MonthSheet({
     if (earlier) S.showMeals(`${at}-01`);
   }, [at, earlier, d.mealsFrom, d.state]);
   return (
-    <Sheet title="Go to a day" onClose={onClose}>
+    <Sheet title={t("Go to a day")} onClose={onClose}>
       <div className="week-nav">
-        <button className="icon small-icon" aria-label="Month before" onClick={() => turn(-1)}>
+        <button className="icon small-icon" aria-label={t("Month before")} onClick={() => turn(-1)}>
           <BackIcon size={18} />
         </button>
         <b role="status">{monthYear(days[0])}</b>
-        <button className="icon small-icon flip" aria-label="Month after" onClick={() => turn(1)}>
+        <button className="icon small-icon flip" aria-label={t("Month after")} onClick={() => turn(1)}>
           <BackIcon size={18} />
         </button>
       </div>
@@ -399,7 +412,7 @@ function MonthSheet({
                 .join(" ")}
               style={i ? undefined : { gridColumnStart: lead + 1 }}
               aria-current={k === today ? "date" : undefined}
-              aria-label={`${longDay(day)}${n ? `, ${n} ${n === 1 ? "meal" : "meals"}` : ""}`}
+              aria-label={`${longDay(day)}${n ? `, ${many(n, "{n} meal", "{n} meals")}` : ""}`}
               onClick={() => onPick(k)}
             >
               {i + 1}
@@ -409,7 +422,7 @@ function MonthSheet({
       </div>
       {earlier && (
         <p className="muted" role="status">
-          {d.state !== "offline" ? "Loading…" : "Connect to the internet to see earlier days."}
+          {d.state !== "offline" ? t("Loading…") : t("Connect to the internet to see earlier days.")}
         </p>
       )}
     </Sheet>
@@ -444,8 +457,8 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
         autoFocus
         value={text}
         onChange={e => setText(e.target.value)}
-        placeholder="Recipe or meal name"
-        aria-label="Meal"
+        placeholder={t("Recipe or meal name")}
+        aria-label={t("Meal")}
         maxLength={160}
         onKeyDown={e => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing) {
@@ -465,12 +478,12 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
         ))}
         {text.trim() && !hits.some(r => loose(r.name) === q) && (
           <li>
-            <button onClick={words}>Add “{text.trim()}”</button>
+            <button onClick={words}>{t("Add “{text}”", { text: text.trim() })}</button>
           </li>
         )}
       </ul>
       <button className="plain small" onClick={() => onDone()}>
-        Cancel
+        {t("Cancel")}
       </button>
     </div>
   );
@@ -517,7 +530,7 @@ function WeekShop({
     };
   });
   return (
-    <Sheet title="Add to shopping list" onClose={onClose}>
+    <Sheet title={t("Add to shopping list")} onClose={onClose}>
       <AddIngredients groups={groups} listUid={listUid} />
     </Sheet>
   );
@@ -542,50 +555,52 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(address);
-      setSaid("Copied.");
+      setSaid(t("Copied."));
     } catch {
-      setSaid("Couldn't copy. Press and hold the link instead.");
+      setSaid(t("Couldn't copy. Press and hold the link instead."));
     }
   };
   const add = (some: S.Meal[]) => {
     saveFile(new File([mealsCalendar(some)], some.length === 1 ? "meal.ics" : "meals.ics", { type: "text/calendar" }));
     setSaid(
-      `Saved. Open the file to add ${some.length === 1 ? some[0].text : `${some.length} meals`} to your calendar.`,
+      some.length === 1
+        ? t("Saved. Open the file to add {meal} to your calendar.", { meal: some[0].text })
+        : t("Saved. Open the file to add {n} meals to your calendar.", { n: some.length }),
     );
   };
   return (
-    <Sheet title="Calendar" onClose={onClose}>
+    <Sheet title={t("Calendar")} onClose={onClose}>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-      <h3>Link your meal plan to your calendar</h3>
+      <h3>{t("Link your meal plan to your calendar")}</h3>
       {token ? (
         <>
-          <p className="muted">Copy the link below to add it to your calendar app.</p>
+          <p className="muted">{t("Copy the link below to add it to your calendar app.")}</p>
           <p className="mono calendar-link">{address}</p>
           <div className="inline wrap">
-            <button className="primary small" onClick={copy} aria-label="Copy the link">
-              Copy
+            <button className="primary small" onClick={copy} aria-label={t("Copy the link")}>
+              {t("Copy")}
             </button>
             {isIos && (
               <a
                 className="plain small with-icon"
                 href={address.replace(/^https?:/, "webcal:")}
-                aria-label="Subscribe in this device's calendar"
+                aria-label={t("Subscribe in this device's calendar")}
               >
-                Subscribe <OpenIcon size={14} />
+                {t("Subscribe")} <OpenIcon size={14} />
               </a>
             )}
             {d.iOwn && (
-              <button className="plain small" onClick={() => setSure("replace")} aria-label="Replace the link">
-                Replace
+              <button className="plain small" onClick={() => setSure("replace")} aria-label={t("Replace the link")}>
+                {t("Replace")}
               </button>
             )}
             {d.iOwn && (
-              <button className="plain small" onClick={() => setSure("off")} aria-label="Turn off the link">
-                Turn off
+              <button className="plain small" onClick={() => setSure("off")} aria-label={t("Turn off the link")}>
+                {t("Turn off")}
               </button>
             )}
           </div>
@@ -593,55 +608,59 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
             <div className="hint" role="alert">
               <span>
                 {sure === "replace"
-                  ? "The old link will stop working. Everyone who uses it has to add the new one."
-                  : "The plan will stop updating in every calendar that uses the link."}
+                  ? t("The old link will stop working. Everyone who uses it has to add the new one.")
+                  : t("The plan will stop updating in every calendar that uses the link.")}
               </span>
               <button
                 className="plain small danger-text"
                 onClick={() => void act(sure === "replace")}
-                aria-label={sure === "replace" ? "Yes, replace it" : "Yes, turn it off"}
+                aria-label={sure === "replace" ? t("Yes, replace it") : t("Yes, turn it off")}
               >
-                Yes
+                {t("Yes")}
               </button>
               <button className="plain small" onClick={() => setSure("")}>
-                Cancel
+                {t("Cancel")}
               </button>
             </div>
           )}
-          <p className="muted small-note">Anyone with the link can see the meal plan.</p>
+          <p className="muted small-note">{t("Anyone with the link can see the meal plan.")}</p>
           <details className="help-more">
-            <summary>Where to add it</summary>
+            <summary>{t("Where to add it")}</summary>
             <p>
-              <b>Google Calendar:</b> at calendar.google.com on a computer, the + beside Other calendars, From URL.
+              <b>{t("Google Calendar:")}</b>{" "}
+              {t("at calendar.google.com on a computer, the + beside Other calendars, From URL.")}
             </p>
             <p>
-              <b>iPhone:</b> open this page on the iPhone and tap Subscribe.
+              <b>{t("iPhone:")}</b> {t("open this page on the iPhone and tap Subscribe.")}
             </p>
             <p>
-              <b>Outlook:</b> Add calendar, Subscribe from web.
+              <b>{t("Outlook:")}</b> {t("Add calendar, Subscribe from web.")}
             </p>
             <p>
-              <b>Proton Calendar:</b> at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears
-              in the mobile app too.
+              <b>{t("Proton Calendar:")}</b>{" "}
+              {t(
+                "at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears in the mobile app too.",
+              )}
             </p>
           </details>
         </>
       ) : d.iOwn ? (
         <>
           <p className="muted">
-            7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar
-            events and shared recipes are not encrypted.
+            {t(
+              "7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar events and shared recipes are not encrypted.",
+            )}
           </p>
-          <button className="primary small" onClick={() => void act(true)} aria-label="Create a link">
-            Create
+          <button className="primary small" onClick={() => void act(true)} aria-label={t("Create a link")}>
+            {t("Create")}
           </button>
         </>
       ) : (
-        <p className="muted">An admin can create a calendar link here.</p>
+        <p className="muted">{t("An admin can create a calendar link here.")}</p>
       )}
       {meals.length > 0 && (
         <>
-          <p className="muted">Or save meals as a calendar file. It won't update when the plan changes.</p>
+          <p className="muted">{t("Or save meals as a calendar file. It won't update when the plan changes.")}</p>
           <ul className="plainlist">
             {[...meals]
               .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
@@ -650,8 +669,12 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
                   <span>
                     <Typed>{m.text}</Typed> <span className="muted">{dayName(m.day)}</span>
                   </span>
-                  <button className="plain small" aria-label={`Add ${m.text} to a calendar`} onClick={() => add([m])}>
-                    Add
+                  <button
+                    className="plain small"
+                    aria-label={t("Add {name} to a calendar", { name: m.text })}
+                    onClick={() => add([m])}
+                  >
+                    {t("Add")}
                   </button>
                 </li>
               ))}
@@ -659,10 +682,10 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
           {meals.length > 1 && (
             <button
               className="plain small"
-              aria-label={`Add all ${meals.length} to a calendar`}
+              aria-label={t("Add all {n} to a calendar", { n: meals.length })}
               onClick={() => add(meals)}
             >
-              Add all
+              {t("Add all")}
             </button>
           )}
         </>

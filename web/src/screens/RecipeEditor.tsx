@@ -4,6 +4,7 @@ import { categoriesIn } from "../../../shared/categories.ts";
 import * as S from "../store.ts";
 import { withTyped, CategoryPicker } from "./Categories.tsx";
 import type { Recipe } from "./Recipes.tsx";
+import { t } from "../words.ts";
 
 const blank = (): S.ImportedRecipe => ({
   name: "",
@@ -54,7 +55,7 @@ export function RecipeEditor({ recipe, onDone }: { recipe?: Recipe; onDone: (uid
     >
       {restored && (
         <div className="hint" role="status">
-          <span>Your unsaved changes were restored.</span>
+          <span>{t("Your unsaved changes were restored.")}</span>
           <button
             type="button"
             className="plain small"
@@ -65,45 +66,45 @@ export function RecipeEditor({ recipe, onDone }: { recipe?: Recipe; onDone: (uid
               setRestored(false);
             }}
           >
-            Discard
+            {t("Discard")}
           </button>
         </div>
       )}
       <label>
-        Name
+        {t("Name")}
         <input value={r.name} onChange={set("name")} maxLength={160} required autoFocus={!recipe} />
       </label>
       <label>
-        Servings
-        <input value={r.servings} onChange={set("servings")} maxLength={60} placeholder="4 servings" />
+        {t("Servings")}
+        <input value={r.servings} onChange={set("servings")} maxLength={60} placeholder={t("4 servings")} />
       </label>
       <CategoryPicker tags={r.tags} typed={typed} onChange={(tags, t) => put({ ...r, tags }, t)} />
       <div className="recipe-parts">
         <label>
-          Ingredients, one a line
+          {t("Ingredients, one a line")}
           <textarea
             value={r.ingredients}
             onChange={set("ingredients")}
             rows={8}
-            placeholder={"2 cups flour\n1 cup milk"}
+            placeholder={t("2 cups flour\n1 cup milk")}
           />
         </label>
         <label>
-          Directions, one step a line
+          {t("Directions, one step a line")}
           <textarea value={r.steps} onChange={set("steps")} rows={8} />
         </label>
       </div>
       <label>
-        Notes
+        {t("Notes")}
         <textarea value={r.notes} onChange={set("notes")} rows={3} />
       </label>
       <label>
-        Where it's from
-        <input value={r.source} onChange={set("source")} maxLength={600} placeholder="Optional" />
+        {t("Where it's from")}
+        <input value={r.source} onChange={set("source")} maxLength={600} placeholder={t("Optional")} />
       </label>
       <div className="foot">
-        <button className="primary" disabled={!r.name.trim()} aria-label="Save recipe">
-          Save
+        <button className="primary" disabled={!r.name.trim()} aria-label={t("Save recipe")}>
+          {t("Save")}
         </button>
         <button
           type="button"
@@ -113,7 +114,7 @@ export function RecipeEditor({ recipe, onDone }: { recipe?: Recipe; onDone: (uid
             onDone();
           }}
         >
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>

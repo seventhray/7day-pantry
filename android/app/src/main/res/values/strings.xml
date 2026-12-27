@@ -1,5 +1,6 @@
 <resources>
     <string name="name">7day Pantry</string>
+    <string name="language">en</string>
     <string name="offline">Couldn\'t connect.</string>
     <string name="again">Try again</string>
     <string name="no_webview">7day Pantry needs Android System WebView. Turn it on in Settings, under Apps.</string>
@@ -21,7 +22,7 @@
     <string name="today">Today</string>
     <string name="ticked">Checked off</string>
     <string name="unticked">Not checked off</string>
-    <!-- No plurals here: Android would pick the form by the device's language, and these words are English. -->
+    <!-- No plurals here: Android would pick the form by the device's language, and these words are English on a device in a language that has none of its own. -->
     <string name="one_left">1 item</string><string name="left">%d items</string>
     <!-- The previews in the widget picker -->
     <string name="p_list">Groceries</string><string name="p_produce">Produce</string><string name="p_bananas">Bananas ×6</string><string name="p_spinach">Baby spinach</string><string name="p_dairy">Dairy &amp; Eggs</string><string name="p_milk">Whole milk</string><string name="p_yogurt">Greek yogurt</string>

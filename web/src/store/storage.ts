@@ -6,6 +6,7 @@ import { DEMO } from "../demo-apart.ts";
 import { demoDisk } from "../demo.ts";
 import { openDisk } from "../disk.ts";
 import { CACHE_KEY, DB, OUTBOX_KEY, app, bump, idOf, newId, save } from "./base.ts";
+import { t } from "../words.ts";
 
 export const disk = DEMO ? demoDisk() : openDisk(`list:${DB}`);
 export const TAB_NOTES = `${OUTBOX_KEY}.${newId()}`; // this tab's own notes, so tabs never write over each other's
@@ -39,7 +40,7 @@ export function keepOps(ops: Op[]) {
     () => {
       if (!noted && ops.some(op => unsaved.has(idOf(op)))) {
         // Said out loud: these changes would be lost if the app closed.
-        app.notice = "Device storage is full. Keep the app open until your changes are saved.";
+        app.notice = t("Device storage is full. Keep the app open until your changes are saved.");
         bump();
       }
       return false;

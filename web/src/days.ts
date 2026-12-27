@@ -1,6 +1,7 @@
 // Days of the meal plan.
 import { useState, useEffect } from "react";
 import { weekday } from "./locale.ts";
+import { t } from "./words.ts";
 
 /** A local calendar day as YYYY-MM-DD. */
 export const dayKey = (d: Date) =>
@@ -31,8 +32,8 @@ export function useToday() {
 export function dayName(key: string) {
   const today = dayKey(new Date()),
     tomorrow = dayKey(addDays(new Date(), 1));
-  if (key === today) return "Today";
-  if (key === tomorrow) return "Tomorrow";
+  if (key === today) return t("Today");
+  if (key === tomorrow) return t("Tomorrow");
   const [y, m, d] = key.split("-").map(Number);
   return weekday(new Date(y, m - 1, d));
 }

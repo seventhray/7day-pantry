@@ -1,6 +1,7 @@
-// How this device's region writes things. The app's words are English, so its days and months are too, in the region's
-// order: a German device gets "Saturday 26 Dec" and "3,49 €".
+// How this device's region writes things. Days and months are in the language of the app's texts, in the region's order:
+// a German device whose app is in English gets "Saturday 26 Dec" and "3,49 €".
 import { REGIONS } from "../../shared/money.ts";
+import { language } from "./words.ts";
 
 type Said = Intl.Locale & {
   getTimeZones?: () => string[] | undefined;
@@ -35,15 +36,20 @@ const REGION = said.region ?? regionHere();
 const known = (l: string) => new Intl.DateTimeFormat(l).resolvedOptions().locale === l;
 /** English as that region writes it. Where there is none, 26 Dec, as in most of the world. */
 const ENGLISH = known(`en-${REGION}`) ? `en-${REGION}` : "en-001";
+/** The language of the texts, as that region writes it. */
+const here = () =>
+  language === "en" ? ENGLISH : known(`${language}-${REGION}`) ? `${language}-${REGION}` : (language as string);
 /** Numbers as the region writes them, in the digits the rest of the page has. */
 const NUMBERS = ["Latn", "Cyrl", "Grek"].includes(said.maximize().script ?? "")
   ? new Intl.Locale(said.baseName, { region: REGION, numberingSystem: "latn" }).toString()
   : ENGLISH;
 const CLOCK = new Intl.DateTimeFormat(navigator.language, { hour: "numeric" }).resolvedOptions().hourCycle;
 
-const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) => new Date(at).toLocaleDateString(ENGLISH, o);
+const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) => new Date(at).toLocaleDateString(here(), o);
 /** "Saturday" */ export const weekday = date({ weekday: "long" });
 /** "Sat" */ export const shortWeekday = date({ weekday: "short" });
+/** A day as a title: "Mercredi", where a language writes "mercredi" in a sentence. */
+export const titled = (s: string) => s.replace(/^\p{L}/u, c => c.toLocaleUpperCase(language));
 /** "26 Dec" */ export const shortDate = date({ month: "short", day: "numeric" });
 /** "26 Dec 2026" */ export const shortDateYear = date({ month: "short", day: "numeric", year: "numeric" });
 /** "26 December 2026" */ export const fullDate = date({ month: "long", day: "numeric", year: "numeric" });
@@ -53,7 +59,7 @@ const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) => new Date(
 /** "December 2026" */ export const monthYear = date({ month: "long", year: "numeric" });
 /** "14:05" or "2:05 PM" */
 export const clock = (at: Date | number) =>
-  new Date(at).toLocaleTimeString(ENGLISH, { hour: "numeric", minute: "2-digit", hourCycle: CLOCK });
+  new Date(at).toLocaleTimeString(here(), { hour: "numeric", minute: "2-digit", hourCycle: CLOCK });
 
 /** "1,500" */
 export const number = (n: number) => n.toLocaleString(NUMBERS);
@@ -64,6 +70,10 @@ export const plainNumber = (n: number, digits = 2) =>
 export const fixedNumber = (n: number, digits: number) =>
   n.toLocaleString(NUMBERS, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 export { NUMBERS };
+
+/** "name, source and notes" */
+export const listOf = (parts: string[]) =>
+  new Intl.ListFormat(language === "en" ? "en-GB" : language, { type: "conjunction" }).format(parts);
 
 /** Names in the order the device's language has them. */
 export const IN_ORDER = new Intl.Collator(navigator.language, { numeric: true });

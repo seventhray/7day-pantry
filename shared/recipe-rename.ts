@@ -1,6 +1,7 @@
 // An item on the list was called something else, and the recipe it is for can say so too: "2 lb chicken breast, cubed"
 // is then "2 lb chicken thighs, cubed". Only the name changes. The amount, the cut and the remarks stay the recipe's.
-import { AFTER, ALL_HOW, A_KIND, AT_END, HOW, LEAD, LIKE, ingredientItem } from "./ingredients.ts";
+import { ingredientItem, linePatterns } from "./ingredients.ts";
+import { forSpeech } from "./speech.ts";
 import { FOODS, singular } from "./foods.ts";
 import { itemFor, keyOf, matchName } from "./purchase.ts";
 
@@ -11,6 +12,11 @@ const plainly = (name: string) =>
     .filter(Boolean)
     .map(singular)
     .join(" ");
+
+/** "butter or margarine". */
+const OR_AND = forSpeech(
+  s => new RegExp(String.raw`(\s+(?:or|and${s ? `|${s.times.to}|${s.times.and}` : ""})\s+)`, "iu"),
+);
 
 /** The same name but for its capitals, or for one and many. */
 export const sameName = (a: string, b: string) => plainly(a) === plainly(b);
@@ -26,8 +32,8 @@ const FOOD_WORDS = new Set(FOODS.flatMap(x => x.names.flatMap(n => n.split(" ").
 export const plainWord = (word: string, texts: string[]) =>
   !!word &&
   (FOOD_WORDS.has(singular(word)) ||
-    A_KIND.test(word) ||
-    HOW.test(`${word} `) ||
+    linePatterns().A_KIND.test(word) ||
+    linePatterns().HOW.test(`${word} `) ||
     texts.some(t => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, "u").test(t)));
 
 /**
@@ -35,6 +41,7 @@ export const plainWord = (word: string, texts: string[]) =>
  * without a capital, so "Chicken thighs" goes into the line as "chicken thighs" and "Kerrygold butter" as it is.
  */
 export function renameIn(line: string, item: string, to: string, usual: (word: string) => boolean): string {
+  const { AFTER, ALL_HOW, A_KIND, AT_END, HOW, LEAD, LIKE } = linePatterns();
   let at = LEAD.exec(line)![0].length,
     like = -1; // where the words on what it is like begin
   for (let m; (m = HOW.exec(line.slice(at)) ?? LIKE.exec(line.slice(at))); at += m[0].length)
@@ -63,7 +70,7 @@ export function renameIn(line: string, item: string, to: string, usual: (word: s
   if (/^\P{L}*\p{Ll}/u.test(name) && !/.\p{Lu}/u.test(to) && usual(to.split(/[^\p{L}]/u)[0]!.toLowerCase()))
     to = to[0]!.toLowerCase() + to.slice(1);
   // "butter or margarine": only what the item is.
-  const parts = aside ? [name] : name.split(/(\s+(?:or|and)\s+)/i),
+  const parts = aside ? [name] : name.split(OR_AND()),
     mine = parts.length > 1 ? parts.findIndex((p, i) => i % 2 === 0 && matchName(p, [item])) : -1;
   if (mine >= 0) parts[mine] = to;
   return lead + (mine >= 0 ? parts.join("") : to + aside) + rest.slice(aside ? end : name.length);

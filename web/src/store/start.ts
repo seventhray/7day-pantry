@@ -33,6 +33,7 @@ import { askPrice } from "./products.ts";
 import { putMeal, putRecipe } from "./recipes.ts";
 import { createHousehold } from "./join.ts";
 import { startBack } from "./tabs.ts";
+import { t } from "../words.ts";
 
 /**
  * Read the saved copy and the waiting changes, before the first render. Notes in localStorage (from before 2026-12-22,
@@ -116,9 +117,9 @@ export async function restore() {
         fillRecipes();
       },
       e => {
-        if ((e as Error)?.name === "NewerRules") app.blocked = NEWER;
+        if ((e as Error)?.name === "NewerRules") app.blocked = t(NEWER);
         else {
-          app.blocked = NO_STORAGE;
+          app.blocked = t(NO_STORAGE);
           events.broke(e);
         }
       },

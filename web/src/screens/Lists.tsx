@@ -6,6 +6,8 @@ import * as S from "../store.ts";
 import { RenameField, Reorder, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { AddStoreForm, StoreSheet } from "./Stores.tsx";
+import { t } from "../words.ts";
+import { sectionName } from "../section-names.ts";
 
 /** The lists: their names, the store each is for, and a new one. At the top of Settings. */
 export function ListsSettings({ onClose }: { onClose: () => void }) {
@@ -14,17 +16,21 @@ export function ListsSettings({ onClose }: { onClose: () => void }) {
     stores = [...d.stores].sort((a, b) => a.position - b.position);
   return (
     <>
-      <h3>Lists</h3>
+      <h3>{t("Lists")}</h3>
       <ul className="plainlist">
         {d.lists.map(l => (
           <li key={l.uid} className="listrow">
-            <RenameField value={l.name} label={`Name of the list ${l.name}`} onSave={v => S.renameList(l.uid, v)} />
+            <RenameField
+              value={l.name}
+              label={t("Name of the list {list}", { list: l.name })}
+              onSave={v => S.renameList(l.uid, v)}
+            />
             <select
-              aria-label={`Store for ${l.name}`}
+              aria-label={t("Store for {list}", { list: l.name })}
               value={l.storeUid}
               onChange={e => S.setListStore(l.uid, e.target.value)}
             >
-              <option value="">Any store</option>
+              <option value="">{t("list/Any store")}</option>
               {stores.map(st => (
                 <option key={st.uid} value={st.uid}>
                   {st.name}
@@ -44,9 +50,9 @@ export function ListsSettings({ onClose }: { onClose: () => void }) {
           }
         }}
       >
-        <input value={name} onChange={e => setName(e.target.value)} placeholder="New list" maxLength={40} />
+        <input value={name} onChange={e => setName(e.target.value)} placeholder={t("New list")} maxLength={40} />
         <button className="primary small" disabled={!name.trim()}>
-          Add
+          {t("Add")}
         </button>
       </form>
     </>
@@ -65,8 +71,8 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
   const [newSection, setNewSection] = useState("");
   const [editing, setEditing] = useState(""); // the store whose sheet is open
   return (
-    <Sheet title="Stores" onClose={onClose}>
-      <p className="muted small-note">Drag or tap a handle to change the store order.</p>
+    <Sheet title={t("Stores")} onClose={onClose}>
+      <p className="muted small-note">{t("Drag or tap a handle to change the store order.")}</p>
       <Reorder rows={stores} onOrder={S.setStoreOrder}>
         {st => (
           <>
@@ -76,16 +82,25 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
               </b>
               {domainOf(st) && <span className="muted">{domainOf(st)}</span>}
             </span>
-            <button className="plain small" aria-label={`Edit ${st.name}`} onClick={() => setEditing(st.uid)}>
-              Edit
+            <button
+              className="plain small"
+              aria-label={t("Edit {store}", { store: st.name })}
+              onClick={() => setEditing(st.uid)}
+            >
+              {t("Edit")}
             </button>
           </>
         )}
       </Reorder>
       <AddStoreForm />
-      <h3>Aisle order</h3>
-      <select aria-label="Aisle order for" value={orderFor} onChange={e => setOrderFor(e.target.value)}>
-        <option value="">Usual order</option>
+      <h3>{t("Aisle order")}</h3>
+      <select
+        className="whole"
+        aria-label={t("Aisle order for")}
+        value={orderFor}
+        onChange={e => setOrderFor(e.target.value)}
+      >
+        <option value="">{t("Usual order")}</option>
         {stores.map(st => (
           <option key={st.uid} value={st.uid}>
             {st.name}
@@ -93,7 +108,7 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
         ))}
       </select>
       <Reorder rows={ordered} onOrder={uids => S.setSectionOrder(orderFor, uids)}>
-        {sec => <span className="grow">{sec.name}</span>}
+        {sec => <span className="grow">{sectionName(sec.name)}</span>}
       </Reorder>
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
       <form
@@ -109,11 +124,11 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
         <input
           value={newSection}
           onChange={e => setNewSection(e.target.value)}
-          placeholder="New section"
+          placeholder={t("New section")}
           maxLength={40}
         />
         <button className="primary small" disabled={!newSection.trim()}>
-          Add
+          {t("Add")}
         </button>
       </form>
       {editing && d.stores.some(s => s.uid === editing) && (
@@ -126,7 +141,7 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
 export function NewListSheet({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState("");
   return (
-    <Sheet title="New list" onClose={onClose}>
+    <Sheet title={t("New list")} onClose={onClose}>
       <form
         className="inline"
         onSubmit={e => {
@@ -140,16 +155,16 @@ export function NewListSheet({ onClose }: { onClose: () => void }) {
         <input
           value={name}
           onChange={e => setName(e.target.value)}
-          placeholder="Shopping"
+          placeholder={t("Shopping")}
           maxLength={40}
           autoFocus
-          aria-label="List name"
+          aria-label={t("List name")}
         />
         <button className="primary small" disabled={!name.trim()}>
-          Add
+          {t("Add")}
         </button>
       </form>
-      <p className="muted">Lists are shared with everyone in the household. Rename them in Settings.</p>
+      <p className="muted">{t("Lists are shared with everyone in the household. Rename them in Settings.")}</p>
     </Sheet>
   );
 }

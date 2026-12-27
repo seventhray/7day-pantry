@@ -25,6 +25,17 @@ How the app's buttons, messages, Help and policies are written.
 
 A small thing that can be undone isn't asked about first. It happens, and the message has Undo.
 
+## Other languages
+
+A new text is written in English and translated in the same change: `node scripts/words.ts` says what is missing.
+
+- Spanish says "tú" and uses words understood across Latin America. French says "vous". German says "du".
+- Buttons and messages name the same thing the same way everywhere: a household is always "hogar", "foyer" or "Haushalt".
+- A whole sentence is one text. Sentences put together from pieces come out wrong in another word order.
+- A number goes through `many`, and a name, date or price through `{…}`.
+- An English word with two meanings says which in front: "section/Household".
+- Dates, prices and measures inside a text come from the app, never from the translation.
+
 ## Privacy, deletion and rules
 
 These say exactly what happens: which data, who gets it, how many days or devices, and what stays. "We delete a household after 12 months" is

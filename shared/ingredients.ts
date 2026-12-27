@@ -3,8 +3,9 @@
 // Lines that are headings ("For the sauce:") or not things to buy ("water", "salt and pepper to taste") come back null
 // or marked pantry, for the recipe sheet to leave unticked.
 
-const NUM = String.raw`(?:\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+\s*[½⅓⅔¼¾⅛⅜⅝⅞])`;
-const RANGE = String.raw`${NUM}(?:\s+${NUM})?(?:\s*(?:-|–|to|or)\s*${NUM})?`;
+import { either, forSpeech } from "./speech.ts";
+
+const NUM = String.raw`(?:\d+\s*[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])`;
 const UNITS = [
   "cups?",
   "c\\.?",
@@ -77,40 +78,70 @@ const UNITS = [
   "leaves",
   "leaf",
 ];
-const UNIT = String.raw`(?:${UNITS.join("|")})(?![a-z])`;
 const ONE_SIZE = String.raw`(?:small|medium|large|extra[- ]large|jumbo|heaping|level|scant|rounded|generous|big|whole)`;
-const SIZE = String.raw`${ONE_SIZE}(?:(?:\s+to\s+|\s+or\s+|\s*[-–/]\s*)${ONE_SIZE})?`;
-const PREP = String.raw`(?:chopped|finely|roughly|coarsely|thinly|freshly|diced|minced|sliced|grated|shredded|melted|softened|beaten|cooked|uncooked|peeled|crushed|halved|quartered|cubed|trimmed|rinsed|drained|divided|packed|lightly|firmly|sifted|toasted|room[- ]temperature)`;
+const PREP =
+  "chopped|finely|roughly|coarsely|thinly|freshly|diced|minced|sliced|grated|shredded|melted|softened|beaten|cooked|uncooked|peeled|crushed|halved|quartered|cubed|trimmed|rinsed|drained|divided|packed|lightly|firmly|sifted|toasted|room[- ]temperature";
 /** What an ingredient is like, said before its name: with a comma after it, the name is still to come. */
-const KIND = String.raw`(?:boneless|skinless|bone-in|skin-on|fresh|frozen|ripe|raw|dried|lean|organic|unsalted|salted|firm|cold|warm|hot)`;
-export const HOW = new RegExp(String.raw`^(?:${SIZE}|${PREP}),?\s+`, "i");
-export const LIKE = new RegExp(String.raw`^${KIND},?\s+`, "i");
-export const A_KIND = new RegExp(String.raw`\b${KIND}(?![\w-])`, "i");
-export const ALL_HOW = new RegExp(String.raw`^\s*(?:${PREP}\s*)*$`, "i");
-/** An amount after the name: "chicken breast 2 lb". */
-export const AT_END = new RegExp(String.raw`\s+(?:[-–:x×]\s*)?${RANGE}\s*${UNIT}\s*$`, "i");
-const BEFORE_NAME = new RegExp(
-  String.raw`^((?:(?:${SIZE}|${PREP}|${KIND}),?\s+)*(?:${SIZE}|${PREP}|${KIND})),\s+(?=\p{L})`,
-  "iu",
-);
-/** What comes after the name: "; or to taste". */
-export const AFTER =
-  /\s*[,;].*$|\b(?:to taste|as needed|for serving|for garnish|optional|or more|plus more.*|if desired)\b.*$/i;
-export const LEAD = new RegExp(
-  String.raw`^(?:about\s+|approx(?:imately|\.)?\s+|~\s*)?(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?\s+)?(?:of\s+)?(?:\(\s*[^)]*\)\s*)?`,
-  "i",
-);
+const KIND =
+  "boneless|skinless|bone-in|skin-on|fresh|frozen|ripe|raw|dried|lean|organic|unsalted|salted|firm|cold|warm|hot";
 const PANTRY =
-  /^(water|ice|ice water|salt|pepper|salt and pepper|kosher salt|black pepper|salt & pepper|cooking spray|nonstick spray|oil for frying)$/i;
+  "water|ice|ice water|salt|pepper|salt and pepper|kosher salt|black pepper|salt & pepper|cooking spray|nonstick spray|oil for frying";
+
+/** The words of a line that aren't its ingredient's name, in English and in the language in use. */
+export const linePatterns = forSpeech(s => {
+  const r = s?.recipe,
+    flags = r ? "iu" : "i",
+    // Letters with accents are letters too: "2 cœurs" is no "2 c".
+    END = r ? String.raw`(?!\p{L})` : "(?![a-z])",
+    to = either("to|or", s?.times.to),
+    RANGE = String.raw`${NUM}(?:\s+${NUM})?(?:\s*(?:-|–|${to})\s*${NUM})?`,
+    UNIT = `(?:${either(UNITS.join("|"), r && Object.values(r.units).join("|"))})${END}`,
+    size = r ? `(?:${ONE_SIZE}|(?:${r.size})${END})` : ONE_SIZE,
+    SIZE = String.raw`${size}(?:(?:\s+to\s+|\s+or\s+|\s*[-–/]\s*)${size})?`,
+    prep = `(?:${either(PREP, r?.prep)})`,
+    kind = `(?:${either(KIND, r?.kind)})`,
+    about = String.raw`(?:about\s+|approx(?:imately|\.)?\s+|~\s*${r ? String.raw`|(?:${r.about})\s+` : ""})?`;
+  return {
+    /** The amount before the name. */
+    LEAD: new RegExp(
+      String.raw`^${about}(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?\s+)?(?:${either(String.raw`of\s+`, r?.of)})?(?:\(\s*[^)]*\)\s*)?`,
+      flags,
+    ),
+    HOW: new RegExp(String.raw`^(?:${SIZE}|${prep}),?\s+`, flags),
+    LIKE: new RegExp(String.raw`^${kind},?\s+`, flags),
+    A_KIND: r
+      ? new RegExp(String.raw`(?<!\p{L})${kind}(?![\p{L}\p{N}-])`, "iu")
+      : new RegExp(String.raw`\b${kind}(?![\w-])`, "i"),
+    ALL_HOW: new RegExp(String.raw`^\s*(?:${prep}\s*)*$`, flags),
+    /** An amount after the name: "chicken breast 2 lb". */
+    AT_END: new RegExp(String.raw`\s+(?:[-–:x×]\s*)?${RANGE}\s*${UNIT}\s*$`, flags),
+    BEFORE_NAME: new RegExp(
+      String.raw`^((?:(?:${SIZE}|${prep}|${kind}),?\s+)*(?:${SIZE}|${prep}|${kind})),\s+(?=\p{L})`,
+      "iu",
+    ),
+    /** What comes after the name: "; or to taste". */
+    AFTER: r
+      ? new RegExp(
+          String.raw`\s*[,;].*$|(?<!\p{L})(?:to taste|as needed|for serving|for garnish|optional|${r.aside})(?!\p{L}).*$`,
+          "iu",
+        )
+      : /\s*[,;].*$|\b(?:to taste|as needed|for serving|for garnish|optional|or more|plus more.*|if desired)\b.*$/i,
+    /** What is done to it, where the language says it after the name: "ajo picado". */
+    DONE: r?.prepAfter ? new RegExp(String.raw`(?:\s+(?:${r.prepAfter}))+$`, "iu") : null,
+    PANTRY: new RegExp(`^(?:${either(PANTRY, r?.pantry)})$`, flags),
+    HEADING: r ? new RegExp(`^(?:for the|${r.heading})(?!\\p{L})`, "iu") : /^for the\b/i,
+  };
+});
 
 /** The item an ingredient line asks to buy, or null for a heading or an empty line. */
 export function ingredientItem(raw: string): { name: string; note: string; pantry: boolean } | null {
   const lineText = String(raw ?? "")
     .replace(/\s+/g, " ")
     .trim();
-  if (!lineText || /:$/.test(lineText) || /^for the\b/i.test(lineText)) return null;
+  const { LEAD, HOW, BEFORE_NAME, AFTER, DONE, PANTRY, HEADING } = linePatterns();
+  if (!lineText || /:$/.test(lineText) || HEADING.test(lineText)) return null;
   let s = lineText.replace(LEAD, "");
-  for (let i = 0; i < 3; i++) s = s.replace(new RegExp(String.raw`^(?:${SIZE}|${PREP})\s+`, "i"), "");
+  for (let i = 0; i < 3; i++) s = s.replace(HOW, m => (/,\s+$/.test(m) ? m : ""));
   s = s
     .replace(/\([^)]*\)/g, " ") // (15 oz), (optional)
     .replace(BEFORE_NAME, (_, like: string) => `${like.replace(/,/g, "")} `) // "boneless, skinless chicken" is chicken
@@ -118,6 +149,7 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[.:]$/, "");
+  if (DONE) s = s.replace(DONE, "") || s;
   if (!s || (/^\d/.test(s) && s.length < 3)) return null;
   const name = (s[0].toUpperCase() + s.slice(1)).slice(0, 80);
   return { name, note: lineText.slice(0, 200), pantry: PANTRY.test(s) };

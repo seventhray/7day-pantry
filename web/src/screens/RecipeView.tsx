@@ -14,6 +14,8 @@ import { listName, TickAll, Typed } from "./fields.tsx";
 import { MinusIcon, PlusIcon, OpenIcon } from "./icons.tsx";
 import type { Recipe } from "./Recipes.tsx";
 import { WithTimes } from "./Timers.tsx";
+import { t, many, w } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 /**
  * Adding ingredients to a list: each line is the household's own item when one fits by name (shared/
@@ -84,8 +86,8 @@ export function AddIngredients({
     S.linkRecipes(links);
     setAdded(
       n
-        ? `Updated ${listName(d, target)}: ${n} ${n === 1 ? "item" : "items"}.`
-        : `${listName(d, target)} already has all the ingredients.`,
+        ? many(n, "Updated {list}: {n} item.", "Updated {list}: {n} items.", { list: listName(d, target) })
+        : t("{list} already has all the ingredients.", { list: listName(d, target) }),
     );
     setTicked(new Set());
     onDone?.();
@@ -106,13 +108,13 @@ export function AddIngredients({
             <div className="ing-head-row">
               <h3>{g.title}</h3>
               {g.onTimes && (
-                <div className="stepper scale" role="group" aria-label={`Times to cook ${g.title}`}>
-                  <span>Cook</span>
-                  <button onClick={() => g.onTimes!((g.times ?? 1) - 1)} aria-label="Fewer times">
+                <div className="stepper scale" role="group" aria-label={t("Times to cook {title}", { title: g.title })}>
+                  <span>{t("Cook")}</span>
+                  <button onClick={() => g.onTimes!((g.times ?? 1) - 1)} aria-label={t("Fewer times")}>
                     <MinusIcon size={16} />
                   </button>
                   <b>×{g.times ?? 1}</b>
-                  <button onClick={() => g.onTimes!((g.times ?? 1) + 1)} aria-label="More times">
+                  <button onClick={() => g.onTimes!((g.times ?? 1) + 1)} aria-label={t("More times")}>
                     <PlusIcon size={16} />
                   </button>
                 </div>
@@ -140,7 +142,7 @@ export function AddIngredients({
                       {scaleLine(r.line, r.factor)}
                       {has ? (
                         <span className="item-tag there" id={`${id}${r.id}`}>
-                          On the list{as && `: ${as}`}
+                          {as ? t("On the list: {as}", { as }) : t("On the list")}
                         </span>
                       ) : (
                         as && <span className="item-tag">{as}</span>
@@ -159,7 +161,7 @@ export function AddIngredients({
       ))}
       {!ask && planned.length > 0 && (
         <div className="goes-on">
-          <h3>Goes on {listName(d, target)}</h3>
+          <h3>{t("Goes on {list}", { list: listName(d, target) })}</h3>
           <ul className="plainlist">
             {planned.map(p => (
               <li key={p.key}>
@@ -170,9 +172,9 @@ export function AddIngredients({
                 <span className="muted">
                   {p.existing
                     ? p.unchanged
-                      ? " · the list has enough"
-                      : ` · now ${shown(p.existing.qty, p.existing.unit)}`
-                    : " · new"}
+                      ? ` · ${t("the list has enough")}`
+                      : ` · ${t("now {amount}", { amount: shown(p.existing.qty, p.existing.unit) })}`
+                    : ` · ${t("new")}`}
                 </span>
               </li>
             ))}
@@ -180,7 +182,7 @@ export function AddIngredients({
         </div>
       )}
       {d.lists.length > 1 && (
-        <div className="chipwrap" role="group" aria-label="Add to which list">
+        <div className="chipwrap" role="group" aria-label={t("Add to which list")}>
           {d.lists.map(l => (
             <button
               key={l.uid}
@@ -206,16 +208,17 @@ export function AddIngredients({
           className="primary"
           disabled={!planned.some(p => !p.unchanged)}
           onClick={add}
-          aria-label={`Add ${planned.filter(p => !p.unchanged).length || ""} to ${listName(d, target)}`.replace(
-            "  ",
-            " ",
-          )}
+          aria-label={
+            planned.some(p => !p.unchanged)
+              ? t("Add {n} to {list}", { n: planned.filter(p => !p.unchanged).length, list: listName(d, target) })
+              : t("Add to {list}", { list: listName(d, target) })
+          }
         >
-          Add {planned.filter(p => !p.unchanged).length || ""}
+          {planned.some(p => !p.unchanged) ? t("Add {n}", { n: planned.filter(p => !p.unchanged).length }) : t("Add")}
         </button>
         {ask && (
           <button className="plain" onClick={() => onDone?.()}>
-            Skip
+            {t("Skip")}
           </button>
         )}
       </div>
@@ -274,7 +277,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
             </a>
           </>
         ) : recipe.source ? (
-          ` · From ${recipe.source}`
+          ` · ${t("From {source}", { source: recipe.source })}`
         ) : (
           ""
         )}
@@ -287,11 +290,11 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
             scrollTo(0, 0);
           }}
         >
-          Add to meal plan
+          {t("Add to meal plan")}
         </button>
         {lines.length > 0 && (
           <button className={picking ? "chip on" : "chip"} aria-expanded={picking} onClick={() => setPicking(!picking)}>
-            Add to list
+            {t("Add to list")}
           </button>
         )}
       </div>
@@ -299,16 +302,19 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
         <div>
           <div className="ing-head-row">
             <h3 aria-level={2} ref={under}>
-              Ingredients
+              {t("Ingredients")}
             </h3>
             {lines.length > 0 && (
-              <div className="stepper scale" role="group" aria-label={base ? "Servings" : "Amount"}>
-                <span>{base ? "Servings" : "Amount"}</span>
-                <button onClick={() => setServes(Math.max(step, serves - step))} aria-label="Less">
+              <div className="stepper scale" role="group" aria-label={base ? t("Servings") : t("Amount")}>
+                <span>{base ? t("Servings") : t("Amount")}</span>
+                <button onClick={() => setServes(Math.max(step, serves - step))} aria-label={t("Less")}>
                   <MinusIcon size={16} />
                 </button>
                 <b>{base ? serves : `×${serves}`}</b>
-                <button onClick={() => setServes(Math.min(base ? base * 10 : 10, serves + step))} aria-label="More">
+                <button
+                  onClick={() => setServes(Math.min(base ? base * 10 : 10, serves + step))}
+                  aria-label={t("More")}
+                >
                   <PlusIcon size={16} />
                 </button>
               </div>
@@ -316,19 +322,19 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           </div>
           {cost.total.size > 0 && (
             <p className="muted recipe-cost">
-              {cost.all ? "About" : "At least"} <b>{sums(cost.total)}</b>
+              {rich(cost.all ? w("About {price}") : w("At least {price}"), { price: <b>{sums(cost.total)}</b> })}
               {base > 0 &&
-                ` · ${sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)])))} a serving`}
+                ` · ${t("{price} a serving", { price: sums(new Map([...cost.total].map(([c, n]) => [c, Math.round(n / serves)]))) })}`}
             </p>
           )}
           {missing ? (
             <p className="muted" role="status">
               {d.state !== "offline"
-                ? "Loading…"
-                : "This recipe hasn't downloaded yet. Connect to the internet to load it."}
+                ? t("Loading…")
+                : t("This recipe hasn't downloaded yet. Connect to the internet to load it.")}
             </p>
           ) : (
-            lines.length === 0 && <p className="muted">None listed.</p>
+            lines.length === 0 && <p className="muted">{t("None listed.")}</p>
           )}
           {!picking && (
             <ul className="ingredients reading">
@@ -377,7 +383,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
         <div>
           {steps.length > 0 && (
             <>
-              <h3 aria-level={2}>Directions</h3>
+              <h3 aria-level={2}>{t("Directions")}</h3>
               <ol className="steps-list">
                 {steps.map((s, i) =>
                   /:$/.test(s) ? (
@@ -389,7 +395,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                       {/* Under the words and as large as they are: a time among them is a button of its own. */}
                       <button
                         className="step-done"
-                        aria-label={`Step ${stepNo} done`}
+                        aria-label={t("Step {stepNo} done", { stepNo })}
                         aria-pressed={crossed.steps.includes(i)}
                         onClick={cross("steps", i)}
                       />
@@ -404,7 +410,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           )}
           {recipe.notes && (
             <>
-              <h3 aria-level={2}>Notes</h3>
+              <h3 aria-level={2}>{t("Notes")}</h3>
               {recipe.notes.split("\n").map((n, i) => (
                 <p key={i} className="recipe-note">
                   <WithTimes text={n} recipe={recipe.uid} place={`note ${i}`} />
@@ -414,7 +420,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
           )}
         </div>
       </div>
-      <p className="muted small-note">Added by {recipe.addedBy || "someone"}.</p>
+      <p className="muted small-note">{rich("Added by {addedBy}.", { addedBy: recipe.addedBy || "someone" })}</p>
     </div>
   );
 }

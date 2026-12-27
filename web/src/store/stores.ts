@@ -6,6 +6,7 @@ import { DB, bump, newId } from "./base.ts";
 import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
+import { t } from "../words.ts";
 
 export const setStorePrice = (name: string, storeUid: string, cents: number) =>
   queue("setStorePrice", { name, storeUid, cents });
@@ -74,7 +75,12 @@ const putBack = (o: StorePrice, name: string) => {
 /** Remove a price or product at a store, with Undo. name is the item's name, which the offer is kept under. */
 export const removeOffer = (o: StorePrice, name: string, storeName: string) => {
   queue("removeOffer", { offerUid: o.uid });
-  offerUndo(`Removed ${o.product || "the price"} at ${storeName}`, () => putBack(o, name));
+  offerUndo(
+    o.product
+      ? t("Removed {name} at {store}", { name: o.product, store: storeName })
+      : t("Removed the price at {store}", { store: storeName }),
+    () => putBack(o, name),
+  );
 };
 /**
  * A link took over what a receipt had, and its page then told another size or barcode: the receipt's product is as it was,
@@ -116,7 +122,7 @@ export const mergeOffers = (a: StorePrice, b: StorePrice, name: string, right?: 
   });
   if (code && code !== keep.code) setOfferCode(keep.uid, code);
   queue("removeOffer", { offerUid: other.uid });
-  offerUndo("Products merged", () => {
+  offerUndo(t("Products merged"), () => {
     putBack(keep, name);
     putBack(other, name);
   });

@@ -1,3 +1,4 @@
+import { w } from "./words.ts";
 // The app's colors from three choices: a color theme, a brightness and an accent, which can be any color at all.
 // Vibrant is the look the app came with: neutral greys and full colors. "muted" is warmer and calmer, and "faded" goes
 // further that way: weak colors and softer text. Material tints the greys with the accent, as Android's own apps do.
@@ -294,13 +295,13 @@ export type Accent = { light: string; dark: string; quiet?: { light: string; dar
  */
 export const ACCENTS: Record<string, Accent & { label: string }> = {
   // quiet: the app's own violet
-  violet: { label: "Violet", light: "#6342bd", dark: "#b9a2eb", quiet: { light: "#5c4299", dark: "#bea9e3" } },
-  olive: { label: "Olive", light: "#556b2f", dark: "#a9c27e" },
-  magenta: { label: "Magenta", light: "#b0005f", dark: "#ff85bd" },
-  orange: { label: "Orange", light: "#9a4700", dark: "#ff9a3d" },
-  blue: { label: "Cherenkov blue", light: "#1e3ba8", dark: "#a9c4ff" },
-  green: { label: "Green", light: "#00703c", dark: "#6fdc9c" },
-  slate: { label: "Slate", light: "#3d4a57", dark: "#a8b5c2" },
+  violet: { label: w("Violet"), light: "#6342bd", dark: "#b9a2eb", quiet: { light: "#5c4299", dark: "#bea9e3" } },
+  olive: { label: w("Olive"), light: "#556b2f", dark: "#a9c27e" },
+  magenta: { label: w("Magenta"), light: "#b0005f", dark: "#ff85bd" },
+  orange: { label: w("Orange"), light: "#9a4700", dark: "#ff9a3d" },
+  blue: { label: w("Cherenkov blue"), light: "#1e3ba8", dark: "#a9c4ff" },
+  green: { label: w("Green"), light: "#00703c", dark: "#6fdc9c" },
+  slate: { label: w("Slate"), light: "#3d4a57", dark: "#a8b5c2" },
 };
 /**
  * A color with a meaning, in the accent's company: its hue leans up to 12 degrees toward the accent's, and beside a

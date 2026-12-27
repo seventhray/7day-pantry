@@ -7,6 +7,8 @@ import { AndroidTest } from "./AndroidTest.tsx";
 import { Features } from "./Features.tsx";
 import { LeftBehind } from "./Plight.tsx";
 import { Wordmark } from "./Wordmark.tsx";
+import { t, demoLink } from "../words.ts";
+import { rich } from "./rich.tsx";
 
 export function Welcome({
   status,
@@ -61,9 +63,9 @@ export function Welcome({
       className={visitor ? "primary" : "plain"}
       disabled={!ready || !!code}
       onClick={() => run(() => S.createHousehold(name))}
-      aria-label="Start a new household"
+      aria-label={t("Start a new household")}
     >
-      New household
+      {t("New household")}
     </button>
   );
   if (isIos && !installed() && !skipInstall)
@@ -72,9 +74,9 @@ export function Welcome({
     return (
       <main className="welcome">
         <Wordmark />
-        <p className="muted">Enter your recovery code to sign in on this device.</p>
+        <p className="muted">{t("Enter your recovery code to sign in on this device.")}</p>
         <label>
-          Recovery code
+          {t("Recovery code")}
           <input
             value={rec}
             onChange={e => setRec(e.target.value.toUpperCase())}
@@ -82,7 +84,7 @@ export function Welcome({
             autoComplete="off"
             autoFocus
             maxLength={34}
-            placeholder="ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+            placeholder={t("ABCD-EFGH-JKLM-NPQR-STUV-WXYZ")}
           />
         </label>
         <button
@@ -90,10 +92,10 @@ export function Welcome({
           disabled={!online || busy || !S.wholeRecovery(rec)}
           onClick={() => run(() => S.recover(rec))}
         >
-          Sign in
+          {t("Sign in")}
         </button>
         <button className="plain" onClick={() => setRecovering(false)}>
-          Back
+          {t("Back")}
         </button>
         {(error || status) && (
           <p className="error" role="alert">
@@ -102,7 +104,7 @@ export function Welcome({
         )}
         {!online && (
           <p className="muted" role="status">
-            {failed ? "No connection." : "Connecting…"}
+            {failed ? t("No connection.") : t("Connecting…")}
           </p>
         )}
       </main>
@@ -114,22 +116,22 @@ export function Welcome({
       <p className="muted">
         {own ? (
           <>
-            Sign in as <b>{from!.from}</b>, in <b>{from!.home}</b>. Only do this on a device you trust. Your household
-            stays on it until you sign out.
+            {rich(
+              "Sign in as {from}, in {home}. Only do this on a device you trust. Your household stays on it until you sign out.",
+              { from: <b>{from!.from}</b>, home: <b>{from!.home}</b> },
+            )}
           </>
         ) : from ? (
-          <>
-            {from.from} invited you to join <b>{from.home}</b>.
-          </>
+          <>{rich("{from} invited you to join {home}.", { from: from.from, home: <b>{from.home}</b> })}</>
         ) : lost && !code ? (
-          "This link is incomplete. Ask for a new one, or enter the code."
+          t("This link is incomplete. Ask for a new one, or enter the code.")
         ) : (
-          "Grocery List and Meal Planner"
+          t("Grocery List and Meal Planner")
         )}
       </p>
       {!own && (
         <label>
-          Your first name
+          {t("Your first name")}
           <input
             value={name}
             onChange={e => setName(e.target.value)}
@@ -141,13 +143,13 @@ export function Welcome({
       )}
       {visitor && !own && start}
       <label>
-        {visitor ? "Have a code?" : "Code"}
+        {visitor ? t("Have a code?") : t("Code")}
         <input
           value={code}
           onChange={e => setCode(S.codeFrom(e.target.value))}
           autoCapitalize="characters"
           autoComplete="off"
-          placeholder="From an invite or your other device"
+          placeholder={t("From an invite or your other device")}
         />
       </label>
       {/* A copied link or code pastes straight in: the clipboard is shared with Safari, storage is not. */}
@@ -161,14 +163,14 @@ export function Welcome({
               /* refused */
             }
           }}
-          aria-label="Paste the code or link"
+          aria-label={t("Paste the code or link")}
         >
-          Paste
+          {t("Paste")}
         </button>
       )}
       {own ? (
         <button className="primary" disabled={!online || busy} onClick={() => run(() => S.signInWith(code))}>
-          Sign in
+          {t("Sign in")}
         </button>
       ) : (
         (code || !visitor) && (
@@ -177,30 +179,30 @@ export function Welcome({
             disabled={!ready || !S.wholeCode(code)}
             onClick={() => run(() => S.joinHousehold(code, name))}
           >
-            Join
+            {t("Join")}
           </button>
         )
       )}
       {!visitor && !code && start}
       {!own && (
-        <button className="plain small" onClick={() => setRecovering(true)} aria-label="I have a recovery code">
-          Recovery code
+        <button className="plain small" onClick={() => setRecovering(true)} aria-label={t("I have a recovery code")}>
+          {t("Recovery code")}
         </button>
       )}
       {!code && (
         <p className="muted small-note">
-          Already have an account? On your other device, open More, then Household, and tap Add a device.
+          {t("Already have an account? On your other device, open More, then Household, and tap Add a device.")}
         </p>
       )}
       {visitor && (
-        <a className="primary outline" href="/demo">
-          Try the demo
+        <a className="primary outline" href={demoLink()}>
+          {t("Try the demo")}
         </a>
       )}
       {visitor && offersBeta && <AndroidTest />}
       {visitor && <Features />}
       <p className="muted small-note about-links">
-        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy">{t("Privacy policy")}</a>
       </p>
       {(error || status) && (
         <p className="error" role="alert">
@@ -209,7 +211,7 @@ export function Welcome({
       )}
       {!online && (
         <p className="muted" role="status">
-          {failed ? "No connection." : "Connecting…"}
+          {failed ? t("No connection.") : t("Connecting…")}
         </p>
       )}
     </main>
@@ -220,28 +222,20 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <main className="welcome">
-      <h1>First, add 7day Pantry to your Home Screen</h1>
-      <p className="muted">Add 7day Pantry to your Home Screen before creating or joining a household.</p>
+      <h1>{t("First, add 7day Pantry to your Home Screen")}</h1>
+      <p className="muted">{t("Add 7day Pantry to your Home Screen before creating or joining a household.")}</p>
       <ol className="steps">
-        {code && (
-          <li>
-            Tap <b>Copy</b> below. The app may ask for the code.
-          </li>
-        )}
+        {code && <li>{rich("Tap {copy} below. The app may ask for the code.", { copy: <b>{t("Copy")}</b> })}</li>}
+        <li>{rich("Tap the {share} button at the bottom of Safari.", { share: <b>{t("Share")}</b> })}</li>
         <li>
-          Tap the <b>Share</b> button at the bottom of Safari.
+          {rich("Scroll down and tap {home}, then {add}.", {
+            home: <b>{t("Add to Home Screen")}</b>,
+            add: <b>{t("Add")}</b>,
+          })}
         </li>
         <li>
-          Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.
-        </li>
-        <li>
-          Open <b>7day Pantry</b> from your home screen.
-          {code && (
-            <>
-              {" "}
-              If the code isn't filled in, tap <b>Paste</b>.
-            </>
-          )}
+          {rich("Open {app} from your home screen.", { app: <b>7day Pantry</b> })}
+          {code && <> {rich("If the code isn't filled in, tap {paste}.", { paste: <b>{t("Paste")}</b> })}</>}
         </li>
       </ol>
       {code && <p className="join-code">{S.showCode(code)}</p>}
@@ -255,20 +249,20 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
             );
           }}
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("Copied") : t("Copy")}
         </button>
       )}
       <button className="plain" onClick={onSkip}>
-        Continue in Safari
+        {t("Continue in Safari")}
       </button>
       {!code && (
-        <a className="primary outline" href="/demo">
-          Try the demo
+        <a className="primary outline" href={demoLink()}>
+          {t("Try the demo")}
         </a>
       )}
       {!code && <Features />}
       <p className="muted small-note">
-        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy">{t("Privacy policy")}</a>
       </p>
     </main>
   );

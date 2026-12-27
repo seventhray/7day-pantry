@@ -43,6 +43,7 @@ export const KEPT: Record<string, Until> = {
   "list.theme": "device",
   "list.groupBy": "device",
   "list.hint.": "device",
+  "list.language": "device",
   "list.priceMode": "device",
   "list.reader": "device",
   "list.recipeSort": "device",

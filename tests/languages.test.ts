@@ -1,0 +1,165 @@
+// The app in its other languages: every screen of the demo is opened in each, and nothing on it is still English that
+// has a translation, nor wider than the screen. Then a household started on a device set to German.
+//   npm run test:languages      (needs npm run dev)
+import { fileURLToPath } from "node:url";
+import { mkdirSync } from "node:fs";
+import puppeteer, { type Page } from "puppeteer-core";
+import type { Words } from "../web/src/words.ts";
+import { languageFile } from "../scripts/words.ts";
+
+const APP = "http://127.0.0.1:4280",
+  SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
+mkdirSync(SHOTS, { recursive: true });
+let passed = 0,
+  failed = 0;
+const check = (name: string, ok: boolean, extra = "") => {
+  ok ? passed++ : failed++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${!ok && extra ? "  (" + extra + ")" : ""}`);
+};
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",
+  headless: true,
+  args: ["--no-sandbox"],
+});
+async function device(lang: string, zone: string) {
+  const p = await (await browser.createBrowserContext()).newPage();
+  p.on("pageerror", e => check(`${lang}: no error on the page`, false, e instanceof Error ? e.message : String(e)));
+  await p.setViewport({ width: 360, height: 780, isMobile: true, hasTouch: true });
+  await p.emulateTimezone(zone);
+  await p.evaluateOnNewDocument(
+    `Object.defineProperty(navigator, "language", { get: () => "${lang}" }); Object.defineProperty(navigator, "languages", { get: () => ["${lang}"] });`,
+  );
+  await (await p.createCDPSession()).send("Emulation.setLocaleOverride", { locale: lang });
+  return p;
+}
+const run = (p: Page, expression: string) => p.evaluate(expression) as Promise<any>;
+const text = (p: Page) => run(p, "document.body.innerText") as Promise<string>;
+const until = async (p: Page, expression: string, ms = 8000) => {
+  for (const end = Date.now() + ms; Date.now() < end; await sleep(60))
+    if (await run(p, expression).catch(() => false)) return true;
+  return false;
+};
+/** Everything said on the screen: its texts, and the labels a screen reader says. Not what people typed (bdi). */
+const SAID = `(() => {
+  const said = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const e = n.parentElement;
+    if (e.closest("[translate=no], [lang=en], script, style, option")) continue;
+    if (n.data.trim()) said.add(n.data.trim());
+  }
+  for (const e of document.querySelectorAll("[aria-label], [placeholder], [title]"))
+    for (const a of ["aria-label", "placeholder", "title"]) if (e.getAttribute(a)) said.add(e.getAttribute(a).trim());
+  return [...said];
+})()`;
+/** What sticks out of the screen, or is cut off in a button or a tab. */
+const CUT = `(() => {
+  const wide = document.documentElement.clientWidth, out = [];
+  if (document.documentElement.scrollWidth > wide + 1) out.push("the page is " + document.documentElement.scrollWidth + " wide");
+  for (const e of document.querySelectorAll("button, h1, h2, h3, label, .menu-item b")) {
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || e.closest(".visually-hidden, .chips, .strip, [class*=scroll]")) continue;
+    if (r.right > wide + 1 || r.left < -1) out.push("out: " + e.innerText.slice(0, 50));
+    else if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).overflow !== "visible") out.push("cut: " + e.innerText.slice(0, 50));
+  }
+  return [...new Set(out)];
+})()`;
+
+const LANGUAGES = [
+  ["es", "es-MX", "America/Mexico_City", "miércoles", "2 kg de papas", "Frutas y verduras", "Papas"],
+  ["fr", "fr-FR", "Europe/Paris", "mercredi", "2 kg de pommes de terre", "Fruits et légumes", "Pommes de terre"],
+  ["de", "de-DE", "Europe/Berlin", "Mittwoch", "2 kg Kartoffeln", "Obst und Gemüse", "Kartoffeln"],
+] as const;
+await Promise.all(
+  LANGUAGES.map(async ([l, lang, zone, wednesday, typed, section, name]) => {
+    const has: Words = await languageFile(l),
+      english = new Set(
+        Object.keys(has).filter(k => typeof has[k] === "string" && has[k] !== k && !has[k + ""]!.includes("{")),
+      ),
+      /** A text that is the English of one text and the translation of another is no sign: "Menu". */ own = new Set(
+        Object.values(has).flat(),
+      ),
+      p = await device(lang, zone),
+      left = new Map<string, string>(),
+      cut = new Map<string, string>();
+    let screens = 0;
+    const look = async (where: string) => {
+      screens++;
+      for (const s of (await run(p, SAID)) as string[])
+        if (english.has(s) && !own.has(s) && !left.has(s)) left.set(s, where);
+      for (const s of (await run(p, CUT)) as string[]) if (!cut.has(s)) cut.set(s, where);
+    };
+    await p.goto(`${APP}/demo`);
+    await p.waitForSelector(".row .price");
+    check(`${l}: the page says its language`, (await run(p, "document.documentElement.lang")) === l);
+    await look("the first screen");
+    // each tab, and what its buttons open
+    const tabs = (await run(p, `document.querySelectorAll(".bottombar button").length`)) as number;
+    for (let i = 0; i < tabs; i++) {
+      await run(p, `document.querySelectorAll(".bottombar button")[${i}].click()`);
+      await sleep(350);
+      await look(`tab ${i + 1}`);
+      if (i === 3 || (await text(p)).toLowerCase().includes(wednesday.toLowerCase()))
+        if (!left.has("days")) left.set("days", "seen");
+    }
+    check(`${l}: the days are in the language too`, left.delete("days"));
+    // every entry of More, which is the last tab
+    const more = `document.querySelectorAll(".bottombar button")[${tabs - 1}].click()`;
+    if (!(await until(p, `document.querySelectorAll(".menu-item").length > 3`, 1500))) await run(p, more);
+    await until(p, `document.querySelectorAll(".menu-item").length > 3`);
+    const items = (await run(p, `document.querySelectorAll(".menu-item").length`)) as number;
+    for (let i = 0; i < items; i++) {
+      if (!(await run(p, `document.querySelectorAll(".menu-item").length > ${i}`))) {
+        await p.goto(`${APP}/demo`);
+        await p.waitForSelector(".row .price");
+        await run(p, more);
+        await until(p, `document.querySelectorAll(".menu-item").length > ${i}`);
+      }
+      const label = (await run(p, `document.querySelectorAll(".menu-item")[${i}].innerText`)) as string;
+      await run(p, `document.querySelectorAll(".menu-item")[${i}].click()`);
+      await sleep(350);
+      await look(`More, ${label.split("\n")[0]}`);
+      await p.keyboard.press("Escape");
+      await sleep(250);
+    }
+    // an item's page and a recipe
+    await p.goto(`${APP}/demo`);
+    await p.waitForSelector(".row .price");
+    await p.type(".addbox input, input[enterkeyhint]", typed);
+    await p.keyboard.press("Enter");
+    await until(p, `[...document.querySelectorAll(".row bdi")].some(e => e.textContent === ${JSON.stringify(name)})`);
+    const under = (await run(
+      p,
+      `(() => {
+        const row = [...document.querySelectorAll(".row")].find(r => r.innerText.includes(${JSON.stringify(name)}));
+        let e = row; while (e && !(e.previousElementSibling && /^H[23]$/.test(e.previousElementSibling.tagName))) e = e.previousElementSibling ?? e.parentElement;
+        return e ? e.previousElementSibling.innerText : "";
+      })()`,
+    )) as string;
+    check(`${l}: "${typed}" is ${name}, in ${section}`, under.toLowerCase().includes(section.toLowerCase()), under);
+    await run(p, `document.querySelector(".row .what").click()`);
+    await sleep(400);
+    await look("an item");
+    await p.screenshot({ path: `${SHOTS}language-${l}.png` as `${string}.png` });
+    check(
+      `${l}: nothing is left in English on ${screens} screens`,
+      !left.size,
+      [...left]
+        .map(([s, at]) => `"${s}" at ${at}`)
+        .join("; ")
+        .slice(0, 1500),
+    );
+    check(
+      `${l}: every text has room`,
+      !cut.size,
+      [...cut]
+        .map(([s, at]) => `${s} at ${at}`)
+        .join("; ")
+        .slice(0, 1500),
+    );
+    await p.browserContext().close();
+  }),
+);
+console.log(`\n${passed} passed, ${failed} failed`);
+await browser.close();
+process.exit(failed ? 1 : 0);

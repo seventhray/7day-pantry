@@ -267,9 +267,10 @@ again. The devices send what the copy lacks: each keeps its last 500 changes for
 
 ### In other countries
 
-The app's words are English. How it writes the rest depends on the device, in one file (`web/src/locale.ts`):
+How the app writes days, numbers and prices depends on the device, in one file (`web/src/locale.ts`):
 
-- **Days and months** are in English, in the order and with the clock of the region in the device's language: 26 Dec and 14:05 in Germany.
+- **Days and months** are in the language of the app's texts, in the order and with the clock of the region in the device's language: 26 Dec and
+  14:05 for English in Germany.
 - **Numbers and prices** are written as that region does ("3,49 €"), always in the digits 0 to 9. Digits typed in other scripts are read too
   (`shared/digits.ts`).
 - **Currency and units** of a new household follow the device's clock, and its language only when the browser doesn't tell which country a clock
@@ -279,9 +280,26 @@ The app's words are English. How it writes the rest depends on the device, in on
   leaves it alone. `web/src/translated.ts` lets React and such a browser work on the same page.
 - **Styles** say start and end, not left and right, so they also fit a language written from the right.
 
+### In other languages
+
+The app is in English, Spanish, French and German. It takes the first of these in the device's list, unless another is picked in Settings.
+
+- **Texts** are written in English in the code: `t("Delete {name}?", { name })`, and `many(n, "{n} item", "{n} items")` for a number
+  (`web/src/words.ts`). The English is the key in a language's file (`web/src/languages/`), which is loaded only when it is in use. The service
+  worker keeps it for a start without a signal.
+- **Translations are automatic.** `node scripts/words.ts` lists what a language lacks, and `tests/words.test.ts` fails until each has every text.
+  A text about deletion, recovery, encryption or sharing also shows its English (`Careful` in `web/src/screens/fields.tsx`). The privacy policy is
+  in English only.
+- **What people type** is read by the language in use (`shared/speech.ts`): units, the words of an ingredient line, times in directions, and which
+  section a food belongs to. The words of each language stand at the end of its file. English is always read too.
+- **The household's rules stay the same in every language.** They run on every member's device and must come to the same answer, so they know English
+  words only. A device with another language sends the section it found along with the new item. Sections are stored under their English names, and
+  shown in the reader's language until someone renames them.
+- **Not translated**: receipts are read with English words, and the store list has no words for a language's own store types.
+
 ## Not there yet
 
-- Other languages. Item names can be in any script, but sections, units and ingredients are read as English.
+- Languages other than those four, and receipts in Spanish, French and German.
 - A security review by people who do that for a living.
 - An app that doesn't come from the server each time it is updated, which end-to-end encryption in a web page can't get around.
 - One person in several households at a time.

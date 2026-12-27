@@ -17,6 +17,8 @@ import { shown } from "./shown.ts";
 import { verify } from "./start.ts";
 import { pickedStore } from "./stores.ts";
 import { oneTab, setTab, showRecipe, startTrip, trip, wantAdd } from "./tabs.ts";
+import { t } from "../words.ts";
+import { sectionName } from "../section-names.ts";
 
 type Kind = "shop" | "meals" | "cook";
 type Act = { id: string; /** The line's. */ uid: string; on: boolean } & (
@@ -85,8 +87,8 @@ function shopping(d: ReturnType<typeof shown>) {
   });
   const lines: Line[] = inSections([...here, ...gray], d.sections, store)
     .filter(g => g.items.length)
-    .flatMap(g => [{ h: g.sec.name }, ...g.items.map(line)]);
-  if (cart.length) lines.push({ h: "In the cart" }, ...cart.map(line));
+    .flatMap(g => [{ h: sectionName(g.sec.name) }, ...g.items.map(line)]);
+  if (cart.length) lines.push({ h: t("In the cart") }, ...cart.map(line));
   return { name: [list.name, store?.name].filter(Boolean).join(" · "), lines: lines.slice(0, MOST) };
 }
 
@@ -135,15 +137,19 @@ function cooking(d: ReturnType<typeof shown>) {
               : { uid: lineOf(r), part: "steps", line: i, n: ++n, name: l, done: done.steps.includes(i) },
           )
       : [],
-    ringing = timers().map(t => ({ t: isOver(t) ? `${t.label}, over` : t.label, ends: t.ends, left: t.left }));
+    ringing = timers().map(x => ({
+      t: isOver(x) ? t("{timer}, over", { timer: x.label }) : x.label,
+      ends: x.ends,
+      left: x.left,
+    }));
   return {
     uid: r.uid,
     name: r.name,
     lines: [
       ...ringing,
-      ...(ingredients.length ? [{ h: "Ingredients" }, ...ingredients] : []),
-      ...(steps.length ? [{ h: "Directions" }, ...steps] : []),
-      ...(r.notes ? [{ h: "Notes" }, ...r.notes.split("\n").map((name): Line => ({ name }))] : []),
+      ...(ingredients.length ? [{ h: t("Ingredients") }, ...ingredients] : []),
+      ...(steps.length ? [{ h: t("Directions") }, ...steps] : []),
+      ...(r.notes ? [{ h: t("Notes") }, ...r.notes.split("\n").map((name): Line => ({ name }))] : []),
     ].slice(0, MOST),
   };
 }

@@ -11,6 +11,9 @@ import { listName, TickAll } from "./fields.tsx";
 import { ImportIcon, CameraIcon } from "./icons.tsx";
 import { ImportRecipes } from "./ImportRecipes.tsx";
 import { Sheet } from "./Sheet.tsx";
+import { t, many, w } from "../words.ts";
+import { rich } from "./rich.tsx";
+import { heard } from "../heard.ts";
 
 const onList = (d: ReturnType<typeof S.useList>, listUid: string) =>
   new Set(d.items.filter(x => x.listUid === listUid && !x.checked).map(x => x.key));
@@ -21,7 +24,13 @@ const onList = (d: ReturnType<typeof S.useList>, listUid: string) =>
  */
 type ImportKind = "recipes" | "list";
 
-const importTitle = (kind: ImportKind) => (kind === "recipes" ? "Import recipes" : "Import shopping lists");
+const importTitle = (kind: ImportKind) => (kind === "recipes" ? t("Import recipes") : t("Import shopping lists"));
+
+const READING: Record<string, string> = {
+  text: w("Reading the text…"),
+  file: w("Reading the file…"),
+  page: w("Reading the page…"),
+};
 
 export function ImportSheet({
   kind,
@@ -63,7 +72,7 @@ export function ImportSheet({
     // A picture is the one thing here that only the server can read.
     if (!S.isPicture(f)) void read("file", f, f.name, "file");
     else if (has("pictures")) setPicture(f);
-    else setError("This server can't read pictures. Paste the text instead.");
+    else setError(t("This server can't read pictures. Paste the text instead."));
   };
   if (result)
     return (
@@ -83,10 +92,10 @@ export function ImportSheet({
         <div className="reading" role="status">
           <p>
             {wait.ahead > 0
-              ? `Waiting: ${wait.ahead} to read before yours.`
+              ? t("Waiting: {ahead} to read before yours.", { ahead: wait.ahead })
               : busy === "picture"
-                ? "Reading the picture. This takes about a minute."
-                : `Reading the ${busy}…`}
+                ? t("Reading the picture. This takes about a minute.")
+                : t(READING[busy] ?? "")}
           </p>
           {busy === "picture" && (
             <>
@@ -103,12 +112,12 @@ export function ImportSheet({
               setBusy("");
             }}
           >
-            Cancel
+            {t("Cancel")}
           </button>
         </div>
       ) : (
         <>
-          <p className="muted">Nothing is added until you choose what to keep.</p>
+          <p className="muted">{t("Nothing is added until you choose what to keep.")}</p>
           {error && (
             <p className="error" role="alert">
               {error}
@@ -116,49 +125,50 @@ export function ImportSheet({
           )}
           {recipes && (
             <>
-              <h3>Recipe link</h3>
+              <h3>{t("Recipe link")}</h3>
               <div className="inline">
                 <input
                   value={link}
                   onChange={e => setLink(e.target.value)}
                   inputMode="url"
-                  placeholder="https://…"
-                  aria-label="Recipe link"
+                  placeholder={t("https://…")}
+                  aria-label={t("Recipe link")}
                 />
                 <button
                   className="primary small"
                   disabled={!linkOf(link)}
                   onClick={() => read("link", link.trim(), "", "page")}
-                  aria-label="Read the link"
+                  aria-label={t("Read the link")}
                 >
-                  Read
+                  {t("Read")}
                 </button>
               </div>
             </>
           )}
-          <h3>Paste text</h3>
+          <h3>{t("Paste text")}</h3>
           <textarea
             value={text}
             onChange={e => setText(e.target.value)}
             rows={5}
-            aria-label="Text to import"
-            placeholder={recipes ? "Recipe" : "One item per line"}
+            aria-label={t("Text to import")}
+            placeholder={recipes ? t("Recipe") : t("One item per line")}
           />
           <button
             className="primary small"
             disabled={!text.trim()}
             onClick={() => read("text", text, "", "text")}
-            aria-label="Read the text"
+            aria-label={t("Read the text")}
           >
-            Read
+            {t("Read")}
           </button>
-          <h3>{has("pictures") ? "File or screenshot" : "File"}</h3>
-          {recipes && <p className="muted small-note">Most recipe file formats are accepted.</p>}
+          <h3>{has("pictures") ? t("File or screenshot") : t("File")}</h3>
+          {recipes && <p className="muted small-note">{t("Most recipe file formats are accepted.")}</p>}
           {picture && (
             <div className="hint" role="alert">
               <span>
-                This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not
-                saved.
+                {t(
+                  "This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not saved.",
+                )}
               </span>
               <button
                 className="plain small"
@@ -167,26 +177,26 @@ export function ImportSheet({
                   void read("file", picture, "", "picture");
                 }}
               >
-                Send
+                {t("Send")}
               </button>
               <button className="plain small" onClick={() => setPicture(null)}>
-                Cancel
+                {t("Cancel")}
               </button>
             </div>
           )}
           <div className="inline wrap">
             <label className="file-button primary small with-icon">
-              <ImportIcon size={16} /> Choose file
-              <input type="file" onChange={pick} aria-label="Choose a file to import" />
+              <ImportIcon size={16} /> {t("Choose file")}
+              <input type="file" onChange={pick} aria-label={t("Choose a file to import")} />
             </label>
             {has("pictures") && (
               <label className="file-button primary small with-icon">
-                <CameraIcon size={16} /> Choose photo
+                <CameraIcon size={16} /> {t("Choose photo")}
                 <input
                   type="file"
                   accept="image/*"
                   onChange={pick}
-                  aria-label="Choose a screenshot or photo to import"
+                  aria-label={t("Choose a screenshot or photo to import")}
                 />
               </label>
             )}
@@ -194,25 +204,29 @@ export function ImportSheet({
           <details className="help-more">
             {recipes ? (
               <>
-                <summary>Where to find your recipes</summary>
+                <summary>{t("Where to find your recipes")}</summary>
                 <p>
-                  <b>Recipe apps:</b> look for Export or Backup in the app, often in its settings, and choose the file
-                  it saves.
+                  <b>{t("Recipe apps:")}</b>{" "}
+                  {t("look for Export or Backup in the app, often in its settings, and choose the file it saves.")}
                 </p>
                 <p>
-                  <b>Recipe sites:</b> copy the page's link. If a site blocks it, paste the recipe's text
-                  {has("pictures") && " or use a screenshot"}.
+                  <b>{t("Recipe sites:")}</b>{" "}
+                  {has("pictures")
+                    ? t("copy the page's link. If a site blocks it, paste the recipe's text or use a screenshot.")
+                    : t("copy the page's link. If a site blocks it, paste the recipe's text.")}
                 </p>
               </>
             ) : (
               <>
-                <summary>Where to find your lists</summary>
+                <summary>{t("Where to find your lists")}</summary>
                 <p>
-                  <b>Other apps:</b> share or copy the list as text and paste it here
-                  {has("pictures") && ", or take a screenshot"}.
+                  <b>{t("Other apps:")}</b>{" "}
+                  {has("pictures")
+                    ? t("share or copy the list as text and paste it here, or take a screenshot.")
+                    : t("share or copy the list as text and paste it here.")}
                 </p>
                 <p>
-                  <b>Files:</b> CSV lists and text files.
+                  <b>{t("Files:")}</b> {t("CSV lists and text files.")}
                 </p>
               </>
             )}
@@ -259,7 +273,7 @@ function ImportReview({
         S.addItem(target, x.entry.name, x.entry.qty, x.entry.note, x.entry.unit);
         n++;
       }
-    setMessage(`Added ${n} ${n === 1 ? "item" : "items"} to ${listName(d, target)}.`);
+    setMessage(many(n, "Added {n} item to {list}.", "Added {n} items to {list}.", { list: listName(d, target) }));
     setPickedItems(new Set());
   };
   // A recipe read as a list (no headings, or a screenshot taken for a list): keep its lines as a recipe instead.
@@ -268,8 +282,8 @@ function ImportReview({
     [asRecipe, setAsRecipe] = useState<string | null>(wanted ? "" : null);
   const keepAsRecipe = () => {
     S.putRecipe({
-      name: (asRecipe ?? "").trim() || "Imported recipe",
-      source: "Import",
+      name: (asRecipe ?? "").trim() || t("Imported recipe"),
+      source: t("Import"),
       servings: "",
       ingredients: items.map(x => x.text).join("\n"),
       steps: "",
@@ -278,7 +292,7 @@ function ImportReview({
     });
     setAsRecipe(null);
     setPickedItems(new Set());
-    setMessage("Saved to the recipe box. Its ingredients are not on any list.");
+    setMessage(t("Saved to the recipe box. Its ingredients are not on any list."));
   };
   const nothing = !items.length && !result.recipes.length;
   const nameIt = (
@@ -287,41 +301,52 @@ function ImportReview({
         autoFocus={!wanted}
         value={asRecipe ?? ""}
         onChange={e => setAsRecipe(e.target.value)}
-        placeholder="Recipe name"
-        aria-label="Recipe name"
+        placeholder={t("Recipe name")}
+        aria-label={t("Recipe name")}
         maxLength={160}
         onKeyDown={e => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing) keepAsRecipe();
         }}
       />
-      <button className="primary small" onClick={keepAsRecipe} aria-label="Save recipe">
-        Save
+      <button className="primary small" onClick={keepAsRecipe} aria-label={t("Save recipe")}>
+        {t("Save")}
       </button>
     </div>
   );
   return (
     <Sheet title={importTitle(kind)} onBack={onBack} onClose={onClose}>
-      {result.note && <p className={nothing ? "error" : "muted"}>{result.note}</p>}
-      {nothing && !result.note && <p className="muted">No items or recipes found.</p>}
+      {result.note && <p className={nothing ? "error" : "muted"}>{heard(result.note)}</p>}
+      {nothing && !result.note && <p className="muted">{t("No items or recipes found.")}</p>}
       {!!result.skipped && (
         <p className="muted">
-          Skipped {result.skipped} unreadable {result.skipped === 1 ? "recipe" : "recipes"}.
+          {many(result.skipped, "Skipped {n} unreadable recipe.", "Skipped {n} unreadable recipes.")}
         </p>
       )}
       {!!result.left && (
         <p className="muted">
-          Left out {number(result.left)}{" "}
-          {result.recipes.length ? (result.left === 1 ? "recipe" : "recipes") : result.left === 1 ? "item" : "items"}.
-          The maximum is {number(result.recipes.length ? MAX_RECIPES : MAX_ITEMS)}.
+          {result.recipes.length
+            ? many(
+                result.left,
+                "Left out {left} recipe. The maximum is {most}.",
+                "Left out {left} recipes. The maximum is {most}.",
+                { left: number(result.left), most: number(MAX_RECIPES) },
+              )
+            : many(
+                result.left,
+                "Left out {left} item. The maximum is {most}.",
+                "Left out {left} items. The maximum is {most}.",
+                { left: number(result.left), most: number(MAX_ITEMS) },
+              )}
         </p>
       )}
       {!!result.cut?.length && (
         <p className="muted">
-          Too long, cut short:{" "}
           {result.cut.length > 4
-            ? `${result.cut.slice(0, 3).join(", ")} and ${result.cut.length - 3} more`
-            : result.cut.join(", ")}
-          .
+            ? t("Too long, cut short: {names} and {n} more.", {
+                names: result.cut.slice(0, 3).join(", "),
+                n: result.cut.length - 3,
+              })
+            : t("Too long, cut short: {names}.", { names: result.cut.join(", ") })}
         </p>
       )}
       {message && (
@@ -331,14 +356,14 @@ function ImportReview({
       )}
       {wanted && items.length > 0 && asRecipe !== null && (
         <>
-          <p className="muted">This looks like a list. To save it as a recipe, name it.</p>
+          <p className="muted">{t("This looks like a list. To save it as a recipe, name it.")}</p>
           {nameIt}
         </>
       )}
       {items.length > 0 && (
         <section className="part">
-          <h3>Items ({items.length})</h3>
-          <p className="muted small-note">Crossed-off items and those already on the list start unchecked.</p>
+          <h3>{t("Items ({n})", { n: items.length })}</h3>
+          <p className="muted small-note">{t("Crossed-off items and those already on the list start unchecked.")}</p>
           <TickAll
             count={items.length}
             picked={pickedItems.size}
@@ -357,7 +382,7 @@ function ImportReview({
                   <span className={x.done ? "muted" : ""}>
                     {x.text}
                     {have.has(called(d.also, d.known, x.entry.name).key) && (
-                      <span className="muted"> · on the list</span>
+                      <span className="muted"> · {t("on the list")}</span>
                     )}
                   </span>
                 </label>
@@ -365,7 +390,7 @@ function ImportReview({
             ))}
           </ul>
           {d.lists.length > 1 && (
-            <div className="chipwrap" role="group" aria-label="Add to which list">
+            <div className="chipwrap" role="group" aria-label={t("Add to which list")}>
               {d.lists.map(l => (
                 <button
                   key={l.uid}
@@ -383,22 +408,22 @@ function ImportReview({
               className="primary"
               disabled={!pickedItems.size}
               onClick={addItems}
-              aria-label={`Add ${pickedItems.size} to ${listName(d, target)}`}
+              aria-label={t("Add {size} to {list}", { size: pickedItems.size, list: listName(d, target) })}
             >
-              Add {pickedItems.size}
+              {t("Add {size}", { size: pickedItems.size })}
             </button>
           </div>
           {!result.recipes.length &&
             (asRecipe === null ? (
               <button className="plain" onClick={() => setAsRecipe("")}>
-                Save as recipe
+                {t("Save as recipe")}
               </button>
             ) : (
               !wanted && nameIt
             ))}
           {message.startsWith("Saved to the recipe box") && (
-            <button className="plain" onClick={onRecipes} aria-label="Open recipes">
-              Open
+            <button className="plain" onClick={onRecipes} aria-label={t("Open recipes")}>
+              {t("Open")}
             </button>
           )}
         </section>

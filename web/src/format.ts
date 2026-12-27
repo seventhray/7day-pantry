@@ -3,7 +3,9 @@ import { CURRENCIES, formatMoney, plainMoney, parseMoney } from "../../shared/mo
 import { formatSize, formatUnitPrice, type Pack, type Size, type unitPrice } from "../../shared/sizes.ts";
 import { fullDate, fixedNumber, NUMBERS, plainNumber, shortDate, shortDateYear } from "./locale.ts";
 import { plainDigits } from "../../shared/digits.ts";
+import { YEAR } from "../../shared/unopened.ts";
 import { keyOf } from "./parse.ts";
+import { language, many, t } from "./words.ts";
 import * as S from "./store.ts";
 
 // ---- the list
@@ -24,13 +26,16 @@ export const day = (at: number) => {
     now = new Date(),
     days = daysAgo(at);
   return days <= 0
-    ? "today"
+    ? t("today")
     : days === 1
-      ? "yesterday"
+      ? t("yesterday")
       : a.getFullYear() === now.getFullYear()
         ? shortDate(a)
         : shortDateYear(a);
 };
+
+/** "30 days", "12 months": how long a household may stay unopened. */
+export const inWords = (days: number) => (days === YEAR ? t("12 months") : many(days, "{n} day", "{n} days"));
 
 /** A day written as 2027-01-31, in full. */
 export const longDate = (day: string) => fullDate(new Date(`${day}T00:00`));
@@ -78,7 +83,7 @@ export const hint = { seen: S.hintSeen, see: S.seeHint };
 /** "Euro (EUR)" */
 export const currencyName = (c: string) => {
   try {
-    const n = new Intl.DisplayNames("en", { type: "currency" }).of(c);
+    const n = new Intl.DisplayNames(language, { type: "currency" }).of(c);
     return n && n !== c ? `${n} (${c})` : c;
   } catch {
     return c;
@@ -86,7 +91,7 @@ export const currencyName = (c: string) => {
 };
 /** Every currency, by its name. */
 export const currencies = () =>
-  CURRENCIES.map(code => ({ code, name: currencyName(code) })).sort((a, b) => a.name.localeCompare(b.name, "en"));
+  CURRENCIES.map(code => ({ code, name: currencyName(code) })).sort((a, b) => a.name.localeCompare(b.name, language));
 
 const LETTERS: Record<string, string> = { ß: "ss", æ: "ae", œ: "oe", ø: "o", ł: "l", đ: "d", ı: "i" };
 /** A text to search in or for: "creme brulee" finds Crème Brûlée. */

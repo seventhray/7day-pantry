@@ -45,8 +45,8 @@ with axe in light and dark, set the text wider, and go through it by Tab.
 | 2.5.4 Shaking and tilting | Not used. |
 | 2.5.7 Dragging | Stores move by Move up and Move down, colors by a tap or by typing, the + by a menu in Settings. test:a11y, tests/ui.test.ts |
 | 2.5.8 Size of controls | 24 px or more. axe |
-| 3.1.1 Language | English, marked. axe |
-| 3.1.2 Parts in other languages | The app has none. What people type can't be marked. |
+| 3.1.1 Language | English, Spanish, French or German, marked as the one in use. axe, `languages` |
+| 3.1.2 Parts in other languages | English shown below a translated text is marked as English. What people type can't be marked. |
 | 3.2.1, 3.2.2 No surprises | Neither the focus nor typing opens or sends anything. Read in the code |
 | 3.2.3, 3.2.4, 3.2.6 The same everywhere | The tabs and Help keep their places, and the same thing has the same name. |
 | 3.3.1 Errors | In words, and read aloud. test:a11y-more |

@@ -1,6 +1,8 @@
 // Product pages: searched for and read through the gateway, and the price asked for on coming back from one.
 import { app, bump, signedIn } from "./base.ts";
 import { currencyAt } from "./region.ts";
+import { t } from "../words.ts";
+import { heard } from "../heard.ts";
 
 /**
  * A store page opened from the list: a product's page (its link and name) or a search (url ""). Coming back asks its
@@ -87,8 +89,10 @@ export async function findProducts(
       headers: signedIn(),
     });
     const body = await r.json().catch(() => ({}));
-    return r.ok ? { hits: body.hits ?? [], error: "" } : { hits: [], error: body.error ?? "Search failed." };
+    return r.ok
+      ? { hits: body.hits ?? [], error: "" }
+      : { hits: [], error: body.error ? heard(body.error) : t("Search failed.") };
   } catch {
-    return { hits: [], error: "No connection." };
+    return { hits: [], error: t("No connection.") };
   }
 }
