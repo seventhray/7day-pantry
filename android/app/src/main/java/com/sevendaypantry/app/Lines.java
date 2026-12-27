@@ -38,13 +38,13 @@ final class Lines {
             if (!l.has("uid") || l.optBoolean("away") || Kept.done(taps, l)) continue;
             left++; if (next.isEmpty() && "steps".equals(l.optString("part"))) next = l.optInt("n") + ". " + l.getString("name");
         }
-        short_ = timer != null ? timer.getString("t") : !shop ? next : left == 0 ? c.getString(R.string.nothing) : c.getResources().getQuantityString(R.plurals.left, left, left);
+        short_ = timer != null ? timer.getString("t") : !shop ? next : left == 0 ? c.getString(R.string.nothing) : left == 1 ? c.getString(R.string.one_left) : c.getString(R.string.left, left);
         if (all.isEmpty()) none = c.getString(shop ? R.string.nothing : R.string.loading);
     }
 
     /** Seven days from today on, by the device's clock: the page may have said it yesterday. */
     private void meals(Context c, JSONArray meals) throws JSONException {
-        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", Locale.getDefault());
+        SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US), name = new SimpleDateFormat("EEE", Locale.ENGLISH);
         Calendar day = Calendar.getInstance();
         for (int d = 0; d < 7; d++, day.add(Calendar.DATE, 1)) {
             String of = key.format(day.getTime()), label = d == 0 ? c.getString(R.string.today) : name.format(day.getTime()); boolean first = true;

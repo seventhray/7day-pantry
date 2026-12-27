@@ -2,6 +2,9 @@
 // already is shown with what it is like, to skip, merge, rename or add. The match can be changed, and any recipe
 // matched by hand.
 import { memo, useEffect, useMemo, useState } from "react";
+import { Typed } from "./fields.tsx";
+import { loose } from "../format.ts";
+import { IN_ORDER } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
 import { DownIcon } from "./icons.tsx";
@@ -269,7 +272,9 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
       c = choice[i] ?? {};
     const about = (
       <span>
-        <b>{r.name}</b>
+        <b>
+          <Typed>{r.name}</Typed>
+        </b>
         <span className="muted"> · {count(lineCount(r.ingredients), "ingredient")}</span>
       </span>
     );
@@ -303,7 +308,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
         {about}
         <button className="receipt-pick" disabled={!!saving} onClick={() => setPicking(i)}>
           <span>
-            Like: {t.name}
+            Like: <Typed>{t.name}</Typed>
             <small className="muted">{why(i)}</small>
           </span>
           <DownIcon size={16} />
@@ -578,11 +583,11 @@ function RecipePicker({
   onClose: () => void;
 }) {
   const [q, setQ] = useState(""),
-    typed = q.trim().toLowerCase(),
+    typed = loose(q),
     PAGE = 60;
   const fit = box
-    .filter(r => (typed ? r.name.toLowerCase().includes(typed) : !like.includes(r)))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .filter(r => (typed ? loose(r.name).includes(typed) : !like.includes(r)))
+    .sort((a, b) => IN_ORDER.compare(a.name, b.name));
   const list = (title: string, rs: Recipe[]) =>
     rs.length > 0 && (
       <section aria-label={title}>
@@ -591,7 +596,9 @@ function RecipePicker({
           {rs.slice(0, PAGE).map(r => (
             <li key={r.uid}>
               <button className="past-name" onClick={() => onPick(r.uid)}>
-                <b>{r.name}</b>
+                <b>
+                  <Typed>{r.name}</Typed>
+                </b>
               </button>
             </li>
           ))}
@@ -601,7 +608,9 @@ function RecipePicker({
     );
   return (
     <Sheet title="Pick a recipe" onClose={onClose} close="Cancel">
-      <p className="muted small-note">{recipe.name}</p>
+      <p className="muted small-note">
+        <Typed>{recipe.name}</Typed>
+      </p>
       <input
         value={q}
         onChange={e => setQ(e.target.value)}

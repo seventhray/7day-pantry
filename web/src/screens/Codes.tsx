@@ -1,5 +1,6 @@
 // The recovery code, and the code that adds a device.
 import QRCode from "qrcode";
+import { clock } from "../locale.ts";
 import { useState, useEffect } from "react";
 import * as S from "../store.ts";
 
@@ -140,8 +141,7 @@ export function AddDevice({ onError }: { onError: (e: string) => void }) {
         Code <b>{S.showCode(made.code)}</b>
       </p>
       <p className="muted small-note">
-        Expires at {new Date(made.until).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Can be
-        used once. Anyone with this code can sign in as you.
+        Expires at {clock(made.until)}. Can be used once. Anyone with this code can sign in as you.
       </p>
       <button
         className="plain small"

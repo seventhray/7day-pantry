@@ -11,6 +11,7 @@ import {
   saysOnly,
   type Ocr,
   type Receipt,
+  dateIn,
 } from "../shared/receipt-ocr.ts";
 import { readReceiptOcr, tidy } from "../gateway/receipts.ts";
 import { digitsOf, usualTax } from "../shared/money.ts";
@@ -1294,6 +1295,31 @@ check(
     listed(r),
   );
 }
+
+// Dates: 3/4 depends on the country, 26/12 doesn't
+for (const [row, us, elsewhere] of [
+  ["12/26/2026 14:05", "2026-12-26", "2026-12-26"],
+  ["26/12/2026 14:05", "2026-12-26", "2026-12-26"],
+  ["03/04/26", "2026-03-04", "2026-04-03"],
+  ["03.04.2026 18:22 Bon 1234", "2026-04-03", "2026-04-03"],
+  ["DATE 3-4-26", "2026-03-04", "2026-04-03"],
+  ["26 Dec 2026", "2026-12-26", "2026-12-26"],
+  ["26DEC26 09:14", "2026-12-26", "2026-12-26"],
+  ["December 26, 2026", "2026-12-26", "2026-12-26"],
+  ["2026/12/26", "2026-12-26", "2026-12-26"],
+  ["2026年12月26日(土)", "2026-12-26", "2026-12-26"],
+  // No dates: a phone number, prices, products
+  ["TEL 01.42.10.22.33", "", ""],
+  ["1 MARINARA 24 OZ 2.99", "", ""],
+  ["2 MAY 24.99", "", ""],
+  ["1.25.10", "", ""],
+  ["45/99/2026", "", ""],
+] as const)
+  check(
+    `the date in "${row}"`,
+    dateIn(row) === us && dateIn(row, false) === elsewhere,
+    `${dateIn(row)} ${dateIn(row, false)}`,
+  );
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

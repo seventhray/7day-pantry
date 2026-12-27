@@ -11,6 +11,7 @@ import "./style.css";
 import { applyTheme } from "./theme.ts";
 import { report, watchErrors } from "./crash.ts";
 import { copyLinks } from "./link-copy.ts";
+import { mindTranslation } from "./translated.ts";
 import { Safe } from "./screens/Crash.tsx";
 
 const quiet = forWidgets();
@@ -18,6 +19,7 @@ watchErrors(!quiet);
 
 applyTheme();
 copyLinks();
+mindTranslation();
 
 const root = createRoot(document.getElementById("root")!);
 if (DEMO) {

@@ -1,11 +1,11 @@
 // The household: its people, devices, invites and codes.
 import QRCode from "qrcode";
+import { weekday, clock, dayAndDate } from "../locale.ts";
 import { useState, useEffect, useRef } from "react";
 import { inWords } from "../../../shared/unopened.ts";
-import { shortDay } from "../format.ts";
 import * as S from "../store.ts";
 import { RecoveryCode, AddDevice } from "./Codes.tsx";
-import { RenameField } from "./fields.tsx";
+import { RenameField, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 
 export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?: "recovery" }) {
@@ -28,8 +28,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
     mine = d.account?.accountId;
   const owners = people.filter(p => p.owner).length,
     joining = !d.home?.joinOff && !d.home?.deleteAt && (d.home?.codeUntil ?? 0) > Date.now();
-  const clock = (at: number) =>
-    `${new Date(at).toLocaleDateString(undefined, { weekday: "long" })} at ${new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+  const when = (at: number) => `${weekday(at)} at ${clock(at)}`;
   const today = Math.floor(Date.now() / 86_400_000),
     quiet = people.filter(p => p.owner).every(p => p.day && today - p.day > 30),
     unready = d.unready.filter(p => !p.ready);
@@ -139,7 +138,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
           <p className="code">
             Code <b>{S.showCode(d.household?.code ?? "")}</b>
           </p>
-          <p className="muted small-note">Expires {clock(d.home!.codeUntil)}.</p>
+          <p className="muted small-note">Expires {when(d.home!.codeUntil)}.</p>
           {"share" in navigator && (
             <button
               className="plain"
@@ -203,7 +202,9 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
           {d.account?.recoveryAt ? (
             <>
               <div className="recovery-row">
-                <b>{d.me?.name}</b>
+                <b>
+                  <Typed>{d.me?.name}</Typed>
+                </b>
                 {/* Only its fingerprint is kept, so there is nothing to show but that there is one. */}
                 <span>
                   <span className="mono" aria-label="Hidden code">
@@ -211,7 +212,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
                       .fill("••••")
                       .join("-")}
                   </span>
-                  <span className="muted">Created {shortDay(d.account.recoveryAt)}</span>
+                  <span className="muted">Created {dayAndDate(d.account.recoveryAt)}</span>
                 </span>
                 <button
                   className="plain small danger-text"
@@ -257,7 +258,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
                   <span className="muted">
                     {d.others && !d.others.includes(p.identityHex)
                       ? "Not signed in yet"
-                      : `Added ${shortDay(p.addedAt)}`}
+                      : `Added ${dayAndDate(p.addedAt)}`}
                   </span>
                 </span>
                 <button

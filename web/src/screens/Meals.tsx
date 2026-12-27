@@ -1,7 +1,10 @@
 // The meal plan: a week, a day's meals, shopping for them, and the calendar link.
 import { useRef, useLayoutEffect, useState, useEffect, useMemo } from "react";
+import { Typed } from "./fields.tsx";
+import { loose } from "../format.ts";
+import { weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
 import { mealsCalendar } from "../../../shared/calendar.ts";
-import { useToday, dayKey, shortDate, weekStart, dayName } from "../days.ts";
+import { useToday, dayKey, dayName } from "../days.ts";
 import { isIos } from "../device.ts";
 import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
@@ -152,7 +155,10 @@ export function MealPlan({ listUid }: { listUid: string }) {
       {placing && (
         <div className="hint" role="status">
           <span>
-            Choose a day for <b>{placing.name}</b>
+            Choose a day for{" "}
+            <b>
+              <Typed>{placing.name}</Typed>
+            </b>
           </span>
           <button className="plain small" onClick={noDay}>
             Cancel
@@ -180,7 +186,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
           {days.map((day, i) => {
             const k = keys[i],
               mine = meals.filter(m => m.day === k),
-              weekday = day.toLocaleDateString(undefined, { weekday: "long" });
+              its = weekday(day);
             return (
               <li
                 key={k}
@@ -190,7 +196,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
               >
                 <div className="day-head">
                   <h3 aria-level={2}>
-                    {weekday} <span className="muted">{shortDate(day)}</span>
+                    {its} <span className="muted">{shortDate(day)}</span>
                     {k === today && (
                       <>
                         {" "}
@@ -201,7 +207,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                   {adding !== k && (
                     <button
                       className="plain small with-icon"
-                      aria-label={`Add ${placing ? placing.name : "a meal"} on ${weekday}`}
+                      aria-label={`Add ${placing ? placing.name : "a meal"} on ${its}`}
                       onClick={() => {
                         if (!placing) return setAdding(k);
                         S.putMeal({ day: k, recipeUid: placing.uid, text: placing.name });
@@ -218,10 +224,12 @@ export function MealPlan({ listUid }: { listUid: string }) {
                     <li key={m.uid} className="meal">
                       {recipeOf(m) && !placing ? (
                         <button className="meal-name link" onClick={() => setViewing(m)}>
-                          {m.text}
+                          <Typed>{m.text}</Typed>
                         </button>
                       ) : (
-                        <span className="meal-name">{m.text}</span>
+                        <span className="meal-name">
+                          <Typed>{m.text}</Typed>
+                        </span>
                       )}
                       {!placing && (
                         <button
@@ -364,7 +372,7 @@ function MonthSheet({
         <button className="icon small-icon" aria-label="Month before" onClick={() => turn(-1)}>
           <BackIcon size={18} />
         </button>
-        <b role="status">{days[0].toLocaleDateString(undefined, { month: "long", year: "numeric" })}</b>
+        <b role="status">{monthYear(days[0])}</b>
         <button className="icon small-icon flip" aria-label="Month after" onClick={() => turn(1)}>
           <BackIcon size={18} />
         </button>
@@ -372,7 +380,7 @@ function MonthSheet({
       <div className="week month" {...swipe}>
         {Array.from({ length: 7 }, (_, i) => (
           <span key={i} className="muted" aria-hidden="true">
-            {new Date(2023, 0, 1 + first + i).toLocaleDateString(undefined, { weekday: "short" })}
+            {shortWeekday(new Date(2023, 0, 1 + first + i))}
           </span>
         ))}
         {days.map((day, i) => {
@@ -391,7 +399,7 @@ function MonthSheet({
                 .join(" ")}
               style={i ? undefined : { gridColumnStart: lead + 1 }}
               aria-current={k === today ? "date" : undefined}
-              aria-label={`${day.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}${n ? `, ${n} ${n === 1 ? "meal" : "meals"}` : ""}`}
+              aria-label={`${longDay(day)}${n ? `, ${n} ${n === 1 ? "meal" : "meals"}` : ""}`}
               onClick={() => onPick(k)}
             >
               {i + 1}
@@ -411,13 +419,13 @@ function MonthSheet({
 /** Adding a meal: type to find a recipe, or keep the words as they are. */
 function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; onDone: (planned?: S.Recipe) => void }) {
   const [text, setText] = useState("");
-  const q = text.trim().toLowerCase();
+  const q = loose(text);
   const hits = useMemo(
     () =>
       q
         ? [
-            ...recipes.filter(r => r.name.toLowerCase().includes(q)),
-            ...recipes.filter(r => !r.name.toLowerCase().includes(q) && r.tags.toLowerCase().includes(q)),
+            ...recipes.filter(r => loose(r.name).includes(q)),
+            ...recipes.filter(r => !loose(r.name).includes(q) && loose(r.tags).includes(q)),
           ].slice(0, 6)
         : [...recipes].sort((a, b) => b.at - a.at).slice(0, 6),
     [q, recipes],
@@ -440,8 +448,8 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
         aria-label="Meal"
         maxLength={160}
         onKeyDown={e => {
-          if (e.key === "Enter") {
-            const exact = hits.find(r => r.name.toLowerCase() === q);
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+            const exact = hits.find(r => loose(r.name) === q);
             exact ? pick(exact) : words();
           }
           if (e.key === "Escape") onDone();
@@ -450,10 +458,12 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
       <ul className="plainlist hits">
         {hits.map(r => (
           <li key={r.uid}>
-            <button onClick={() => pick(r)}>{r.name}</button>
+            <button onClick={() => pick(r)}>
+              <Typed>{r.name}</Typed>
+            </button>
           </li>
         ))}
-        {text.trim() && !hits.some(r => r.name.toLowerCase() === q) && (
+        {text.trim() && !hits.some(r => loose(r.name) === q) && (
           <li>
             <button onClick={words}>Add “{text.trim()}”</button>
           </li>
@@ -638,7 +648,7 @@ function CalendarSheet({ meals, onClose }: { meals: S.Meal[]; onClose: () => voi
               .map(m => (
                 <li key={m.uid} className="spread">
                   <span>
-                    {m.text} <span className="muted">{dayName(m.day)}</span>
+                    <Typed>{m.text}</Typed> <span className="muted">{dayName(m.day)}</span>
                   </span>
                   <button className="plain small" aria-label={`Add ${m.text} to a calendar`} onClick={() => add([m])}>
                     Add

@@ -1,3 +1,4 @@
+import { plainDigits } from "../../shared/digits.ts";
 import { MAX_QTY } from "../../shared/totals.ts";
 // Units and forms the add box understands, by every way of writing them, to the one the list shows.
 const UNIT_WORDS: Record<string, string> = {
@@ -107,6 +108,7 @@ export function amount(qty: number, raw: string): string {
 export function parseEntry(text: string): { name: string; qty: number; unit: string; note: string } {
   let s = String(text ?? "")
     .normalize("NFC")
+    .replace(/^[\p{Nd}٫]+|[\p{Nd}٫]+(?=\s*[a-z]*\.?$)/giu, n => plainDigits(n).replace("٫", "."))
     .replace(/\s+/g, " ")
     .trim();
   let note = "",

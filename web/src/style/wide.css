@@ -25,7 +25,7 @@
   min-width: calc(var(--u) * 320);
 }
 [data-wide] .page > .to-calendar {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 [data-wide] .recipes {
   grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 340), 1fr));

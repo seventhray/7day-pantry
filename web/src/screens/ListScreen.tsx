@@ -1,5 +1,7 @@
 // The main screen: the list under its tabs, and every sheet that opens over it.
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from "react";
+import { Typed } from "./fields.tsx";
+import { dayAndDate } from "../locale.ts";
 import { RECENT_MS } from "../../../shared/recent.ts";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { lastMeasured } from "../../../shared/totals.ts";
@@ -8,7 +10,7 @@ import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
 import { USAGE_FROM } from "../extras.ts";
-import { longDate, shortDay, hint } from "../format.ts";
+import { longDate, hint } from "../format.ts";
 import { useLinger, useWakeLock, useRowAnchor, useBars } from "../hooks.ts";
 import { lookup, forStore, inSections, walkingOrder, pickOffer, estimate } from "../overlay.ts";
 import { amount } from "../parse.ts";
@@ -309,7 +311,7 @@ export function ListScreen() {
                   aria-pressed={l.uid === current?.uid}
                   onClick={() => S.setCurrentList(l.uid)}
                 >
-                  {l.name}
+                  <Typed>{l.name}</Typed>
                 </button>
               ))}
               {/* Labeled, so it isn't read as adding an item. */}
@@ -332,7 +334,7 @@ export function ListScreen() {
           </header>
           {onList && current && (
             <h1 className="visually-hidden">
-              {one ? "Lists" : tab === "shop" ? "Shop" : "Plan"}: {current.name}
+              {one ? "Lists" : tab === "shop" ? "Shop" : "Plan"}: <Typed>{current.name}</Typed>
             </h1>
           )}
           {current && (
@@ -354,7 +356,7 @@ export function ListScreen() {
                     aria-pressed={st.uid === store?.uid}
                     onClick={() => S.pickStore(current.uid, st.uid)}
                   >
-                    {st.name}
+                    <Typed>{st.name}</Typed>
                   </button>
                 ))}
                 <button
@@ -406,7 +408,7 @@ export function ListScreen() {
           {!!d.home?.deleteAt && (
             <div className="notice" role="alert">
               <span>
-                This household will be deleted on {shortDay(d.home.deleteAt)}.
+                This household will be deleted on {dayAndDate(d.home.deleteAt)}.
                 {d.home.deleteBy && ` ${d.home.deleteBy} asked for it.`}
               </span>
               {d.iOwn && (
@@ -828,7 +830,9 @@ export function ListScreen() {
           <ul className="plainlist checkout-left">
             {incoming.map(x => (
               <li key={x.uid}>
-                <b>{x.name}</b>
+                <b>
+                  <Typed>{x.name}</Typed>
+                </b>
                 {amount(x.qty, x.unit) && <span className="qty"> {amount(x.qty, x.unit)}</span>}
                 <span className="muted">
                   {" "}

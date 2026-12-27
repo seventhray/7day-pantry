@@ -1,5 +1,6 @@
 // The More menu, and its smaller pages: help, feedback, about, view.
 import { useState } from "react";
+import { longDate } from "../format.ts";
 import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { has } from "../extras.ts";
 import * as S from "../store.ts";
@@ -345,13 +346,7 @@ export function AboutSheet({ onClose }: { onClose: () => void }) {
         <Logo />
       </div>
       <p className="muted">
-        Version {__APP_VERSION__} ({__APP_COMMIT__}), updated{" "}
-        {new Date(__APP_BUILT__ + "T12:00:00").toLocaleDateString(undefined, {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-        .
+        Version {__APP_VERSION__} ({__APP_COMMIT__}), updated {longDate(__APP_BUILT__)}.
       </p>
       {sealed ? (
         <>

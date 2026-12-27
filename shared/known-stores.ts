@@ -25,18 +25,23 @@ for (const [name, site] of KNOWN_STORES) {
 ALL.sort((a, b) => b.key.length - a.key.length);
 
 /** Where prices are in it, of the countries the list has */
-const COUNTRY: Record<string, string> = { USD: "us", CAD: "ca", GBP: "gb", EUR: "ie", AUD: "au", NZD: "nz", ZAR: "za" };
-/** A few stores for what was typed: their names, or a word in them, start with it. Those where the household is come first. */
-export function suggestStores(typed: string, currency = "USD", max = 6): [name: string, site: string][] {
+const COUNTRY: Record<string, string> = { USD: "us", CAD: "ca", GBP: "gb", AUD: "au", NZD: "nz", ZAR: "za" };
+/**
+ * A few stores for what was typed: their names, or a word in them, start with it. Those where the household is come
+ * first. A chain of several countries, none of them this one, comes without a website: Aldi's in Ireland is no help in
+ * Germany.
+ */
+export function suggestStores(typed: string, currency = "USD", region = "", max = 6): [name: string, site: string][] {
   const q = plainStore(typed),
-    country = COUNTRY[currency] ?? "";
+    country = COUNTRY[currency] ?? (currency === "EUR" && region === "IE" ? "ie" : "");
+  const site = (k: Known) => k.where.get(country) || (k.where.size === 1 ? [...k.where.values()][0]! : "");
   if (!q) return [];
   const rank = (k: Known) =>
     (k.where.has(country) ? 0 : 8) + (k.key.startsWith(q) ? 0 : 4) + (k.ours ? 0 : 2) + (k.local ? 1 : 0);
   return ALL.filter(k => k.key.startsWith(q) || k.name.split(" ").some(w => plainStore(w).startsWith(q)))
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"))
     .slice(0, max)
-    .map(k => [k.name, k.where.get(country) || [...k.where.values()].find(Boolean) || ""]);
+    .map(k => [k.name, site(k)]);
 }
 
 /** Its name begins a longer one of its own shops ("Tesco Express"), and is no ordinary word ("House", "Paul"). */

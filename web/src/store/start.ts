@@ -1,5 +1,6 @@
 // Starting the app: what the device holds, the connection, and what is looked after while it is open.
 import type { Op, Snapshot } from "../overlay.ts";
+import { demoRegion } from "./region.ts";
 import { Keeper } from "../../../shared/keeper.ts";
 import { fill } from "../demo.ts";
 import {
@@ -136,7 +137,11 @@ export async function openDemo() {
   const e = await createHousehold("Alex");
   if (e) throw new Error(e);
   app.welcome = false;
-  fill({ addItem, addList, addStore, setStorePrice, putOffer, putRecipe, putMeal }, app.cache.lists[0]!.uid);
+  fill(
+    { addItem, addList, addStore, setStorePrice, putOffer, putRecipe, putMeal },
+    app.cache.lists[0]!.uid,
+    demoRegion().measures === "metric",
+  );
   for (const end = Date.now() + 15_000; app.outbox.length && Date.now() < end;)
     await new Promise(r => setTimeout(r, 30));
 }

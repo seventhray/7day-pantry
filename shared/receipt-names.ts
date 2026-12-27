@@ -18,7 +18,7 @@ import {
   type Ocr,
 } from "./receipt-ocr.ts";
 import { elsewhere } from "./known-stores.ts";
-import { digitsOf, minorOf, usualTax } from "./money.ts";
+import { digitsOf, minorOf, monthFirst, usualTax } from "./money.ts";
 import type { Meant, Reader } from "./product-words.ts";
 import { boughtOnce } from "./receipt-goods.ts";
 import { byPrice, type Priced } from "./receipt-prices.ts";
@@ -227,7 +227,8 @@ export function readRows(
     /** Stores whose prices are in another. */ money?: ReadonlyMap<string, string>;
   },
 ): { raw: RawReceipt; currency: string } {
-  const read = (c: string) => parseOcr(ocr, stores, { digits: digitsOf(c), usual: usualTax(c) }),
+  const read = (c: string) =>
+      parseOcr(ocr, stores, { digits: digitsOf(c), usual: usualTax(c), monthFirst: monthFirst(c) }),
     raw = read(currency);
   const other =
     currencyOf(raw.store, money) ??

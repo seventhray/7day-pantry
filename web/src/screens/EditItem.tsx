@@ -1,9 +1,10 @@
 // One item's details: amount, note, section, where to buy it, its other names.
 import { useMemo, useState } from "react";
+import { Typed } from "./fields.tsx";
+import { shortDate } from "../locale.ts";
 import { itemTwins } from "../../../shared/item-match.ts";
-import { formatSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
-import { plain, readPrice, money } from "../format.ts";
+import { plain, readPrice, money, sizeText, loose } from "../format.ts";
 import { called, walkingOrder, estimate } from "../overlay.ts";
 import { keyOf, normalUnit, MAX_AMOUNT, commonUnits } from "../parse.ts";
 import * as S from "../store.ts";
@@ -35,17 +36,17 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
     close = () => swap("");
   // To merge: what the typed letters fit, and before that what is much like this item.
   const twins = useMemo(() => (adding === "merge" ? itemTwins(d.known) : []), [adding, d.known]);
-  const typed = keyOf(text),
+  const typed = loose(text),
     others = d.known.filter(x => keyOf(x.name) !== itemKey),
     fit =
       adding !== "merge"
         ? []
         : typed
           ? others
-              .filter(x => keyOf(x.name).includes(typed))
+              .filter(x => loose(x.name).includes(typed))
               .sort(
                 (a, b) =>
-                  Number(keyOf(b.name).startsWith(typed)) - Number(keyOf(a.name).startsWith(typed)) ||
+                  Number(loose(b.name).startsWith(typed)) - Number(loose(a.name).startsWith(typed)) ||
                   b.count - a.count,
               )
               .slice(0, 8)
@@ -84,7 +85,7 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
       <div className="chipwrap also">
         {mine.map(a => (
           <span key={a.key} className="chip small also-name">
-            {a.name}
+            <Typed>{a.name}</Typed>
             <button aria-label={`Remove ${a.name}`} onClick={() => S.setAlso(name, a.name, false)}>
               <CloseIcon size={14} />
             </button>
@@ -119,7 +120,7 @@ function AlsoCalled({ name, itemKey }: { name: string; itemKey: string }) {
           <div className="chipwrap names" role="group" aria-label={`Merge into ${name}`}>
             {fit.map(x => (
               <button key={x.name} className="chip small" onClick={() => askMerge(x.name)}>
-                {x.name}
+                <Typed>{x.name}</Typed>
               </button>
             ))}
           </div>
@@ -225,7 +226,7 @@ export function ItemPlaces({
                     aria-label={`Show ${st.name}`}
                     onClick={() => setOpen([...open, st.uid])}
                   >
-                    <PlusIcon size={14} /> {st.name}
+                    <PlusIcon size={14} /> <Typed>{st.name}</Typed>
                   </button>
                 ))}
               </div>
@@ -243,7 +244,7 @@ export function ItemPlaces({
                   aria-pressed={!!mark}
                   onClick={() => (mark ? S.unlinkOption(mark.uid) : S.markNotSold(name, st.uid))}
                 >
-                  {st.name}
+                  <Typed>{st.name}</Typed>
                 </button>
               );
             })}
@@ -370,7 +371,7 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
         <>
           <label>
             {many
-              ? `Price ${size && size.unit !== "" ? `for ${formatSize(size)}` : "each"}${live.checked && boughtAt ? ` at ${boughtAt.name}` : ""}`
+              ? `Price ${size && size.unit !== "" ? `for ${sizeText(size)}` : "each"}${live.checked && boughtAt ? ` at ${boughtAt.name}` : ""}`
               : live.checked && boughtAt
                 ? `Paid at ${boughtAt.name}`
                 : live.checked
@@ -399,7 +400,7 @@ export function EditSheet({ item, store, onClose }: { item: Item; store?: Store;
             price.trim() !== plain(last.price, priceStore) && (
               <button className="plain small suggest" onClick={() => setPrice(plain(last.price, priceStore))}>
                 Use {money(last.price, last.storeUid)}, paid {lastStore ? `at ${lastStore.name} ` : ""}on{" "}
-                {new Date(last.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                {shortDate(last.at)}
               </button>
             )}
         </>

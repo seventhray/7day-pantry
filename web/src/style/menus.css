@@ -40,7 +40,7 @@
 .chips.fade {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  padding-right: calc(var(--u) * 28);
+  padding-inline-end: calc(var(--u) * 28);
 }
 .storebar {
   display: flex;
@@ -82,7 +82,8 @@ a.menu-item {
   border: 1px solid var(--line);
   border-width: 1px 0;
   color: var(--ink-2);
-  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 4);
+  padding-block: calc(var(--u) * 6);
+  padding-inline: calc(var(--u) * 4) 0;
   margin: calc(var(--u) * 6) 0;
   font-size: max(0.85rem, 11px);
 }
@@ -92,7 +93,7 @@ a.menu-item {
   padding-top: calc(var(--u) * 12);
 }
 .android-test .inline {
-  margin-left: calc(var(--u) * -12); /* the words of the links under the text */
+  margin-inline-start: calc(var(--u) * -12); /* the words of the links under the text */
 }
 .empty {
   text-align: center;
@@ -110,7 +111,8 @@ a.menu-item {
   font-size: max(0.9rem, 11px);
   border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--bg));
   border-width: 1px 0;
-  padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 4);
+  padding-block: calc(var(--u) * 8);
+  padding-inline: calc(var(--u) * 4) 0;
   margin: calc(var(--u) * 6) 0;
 }
 .notice .small-icon {
@@ -152,7 +154,7 @@ a.menu-item {
 }
 .help ul {
   margin: 0 0 calc(var(--u) * 14);
-  padding-left: calc(var(--u) * 18);
+  padding-inline-start: calc(var(--u) * 18);
   display: grid;
   gap: calc(var(--u) * 7);
   line-height: 1.45;
@@ -199,7 +201,7 @@ a.menu-item {
   letter-spacing: 0.05em;
 }
 .offer-head span {
-  padding-left: 2px;
+  padding-inline-start: 2px;
 }
 .remove-offer {
   justify-self: end;

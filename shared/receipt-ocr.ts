@@ -334,8 +334,33 @@ function marksOf(digits: number): Marks {
   return m;
 }
 const CODE = /\b(\d{4,14})\b/;
-const DATE = /\b(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})\b/;
-const ISO = /\b(20\d{2})-(\d{2})-(\d{2})\b/;
+const DATE =
+  /\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2}|[0-4]\d)\b|(?<![\d.,])(\d{1,2})\.(\d{1,2})\.(20\d{2}|[2-4]\d)(?![\d,]|\.\d)/;
+const ISO = /\b(20\d{2})([-/.])(\d{1,2})\2(\d{1,2})\b|(20\d{2})年\s?(\d{1,2})月\s?(\d{1,2})日/;
+/** "26 Dec 2026", "26DEC26" and "Dec 26, 2026" */
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December".split("|"),
+  A_MONTH = `(${MONTHS.map(m => `${m}|${m.slice(0, 3)}`).join("|")}|Sept)`,
+  DAY_MONTH = new RegExp(`\\b(\\d{1,2})[ -]?${A_MONTH}\\.?[ ,-]*(20\\d{2}|[2-4]\\d)(?![\\d\\p{L}]|[.,]\\d)`, "iu"),
+  MONTH_DAY = new RegExp(`(?<!\\p{L})${A_MONTH}\\.? ?(\\d{1,2}),? ?(20\\d{2})(?![\\d\\p{L}]|[.,]\\d)`, "iu");
+/** The date in a row, as 2026-12-26, or "". 3/4 is March 4 or the third of April; 26/12 can be only one of the two. */
+export function dateIn(row: string, monthFirst = true): string {
+  const say = (y: string | undefined, m: number, d: number) =>
+    m >= 1 && m <= 12 && d >= 1 && d <= 31
+      ? `${y!.length === 2 ? `20${y}` : y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+      : "";
+  const month = (s: string) => MONTHS.findIndex(m => m.slice(0, 3).toLowerCase() === s.slice(0, 3).toLowerCase()) + 1;
+  const iso = row.match(ISO);
+  if (iso) return say(iso[1] ?? iso[5], Number(iso[3] ?? iso[6]), Number(iso[4] ?? iso[7]));
+  const n = row.match(DATE);
+  if (n) {
+    const [a, b, y] = n[1] ? [Number(n[1]), Number(n[2]), n[3]] : [Number(n[4]), Number(n[5]), n[6]],
+      first = a > 12 ? false : b > 12 ? true : monthFirst && !!n[1];
+    return first ? say(y, a, b) : say(y, b, a);
+  }
+  const dm = row.match(DAY_MONTH),
+    md = row.match(MONTH_DAY);
+  return dm ? say(dm[3], month(dm[2]!), Number(dm[1])) : md ? say(md[3], month(md[1]!), Number(md[2])) : "";
+}
 // Rows that are not products. Matched on whole words, so "TAXI" or "TOTALLY" are not caught.
 /** Some of Aldi's: "Goods: 10.84". */
 const GOODS = /^\W*GOODS\W*\d/i;
@@ -442,6 +467,7 @@ function parseRows(
   stores: string[],
   digits: number,
   usual: Taxed,
+  monthFirst: boolean,
   /** "You save 0.49-" is taken off, or is off already; so are savings under a "Regular price". */ takesOff: boolean,
 ): RawReceipt & { proof: Proof } {
   const { end: MONEY_END, all: AMOUNTS, qty: QTY, lost: LOST, deal: DEAL, weight: WEIGHT } = marksOf(digits),
@@ -532,17 +558,7 @@ function parseRows(
     const row = whole(line),
       above = wordsBefore;
     wordsBefore = "";
-    if (!date) {
-      const iso = row.match(ISO),
-        d = row.match(DATE);
-      if (iso) date = `${iso[1]}-${iso[2]}-${iso[3]}`;
-      else if (d) {
-        const [mo, da] = [Number(d[1]), Number(d[2])];
-        const yr = d[3].length === 2 ? 2000 + Number(d[3]) : Number(d[3]);
-        if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31)
-          date = `${yr}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
-      }
-    }
+    date ||= dateIn(row, monthFirst);
     const money = row.match(MONEY_END);
     const amount = money ? num(money[2]) : 0;
     const negative = !!money && (money[1] === "-" || money[3] === "-" || amount < 0);
@@ -960,18 +976,28 @@ function storeOf(rows: string[], stores: string[]): string {
  * Pairing by position alone put every price of a curled receipt one row down. With nothing to tell them apart, the
  * flattest wins.
  */
-export function parseOcr(ocr: Ocr, stores: string[] = [], { digits = 2, usual = "added" as Taxed } = {}): RawReceipt {
-  const as = readAs(ocr, stores, digits, usual),
+export function parseOcr(
+  ocr: Ocr,
+  stores: string[] = [],
+  { digits = 2, usual = "added" as Taxed, monthFirst = true } = {},
+): RawReceipt {
+  const as = readAs(ocr, stores, digits, usual, monthFirst),
     lines = digits === 2 ? signed(ocr.lines, ocr.width) : ocr.lines;
   if (lines === ocr.lines) return as.read;
   // Prices with their signs put back count only where the receipt agrees with itself better for it.
-  const other = readAs({ ...ocr, lines }, stores, digits, usual);
+  const other = readAs({ ...ocr, lines }, stores, digits, usual, monthFirst);
   return other.score > as.score ? other.read : as.read;
 }
 const FAINT = 0.75,
   plainOf = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "");
 /** The best way to read these lines as a receipt, and how well it agrees with its own sums. */
-function readAs(ocr: Ocr, stores: string[], digits: number, usual: Taxed): { read: RawReceipt; score: number } {
+function readAs(
+  ocr: Ocr,
+  stores: string[],
+  digits: number,
+  usual: Taxed,
+  monthFirst: boolean,
+): { read: RawReceipt; score: number } {
   const MONEY_END = marksOf(digits).end;
   const boxes: Box[] = ocr.lines
     .map(l => ({ ...l, text: digits === 2 ? whole(l.text.trim()) : l.text.trim() }))
@@ -1028,7 +1054,7 @@ function readAs(ocr: Ocr, stores: string[], digits: number, usual: Taxed): { rea
       if (seen.has(key)) continue;
       seen.add(key);
       for (const takesOff of rows.some(r => SAVED.test(r) || FULL.test(r) || PAY.test(r)) ? [false, true] : [false]) {
-        const r = parseRows(rows, stores, digits, usual, takesOff),
+        const r = parseRows(rows, stores, digits, usual, monthFirst, takesOff),
           p = r.proof,
           sum = sumOf(r.lines) - cents(p.off),
           paid = cents(r.total) - cents(p.rounding),

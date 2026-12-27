@@ -1,5 +1,7 @@
 // Adding items: the box, and the button that floats over the list.
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from "react";
+import { Typed } from "./fields.tsx";
+import { loose } from "../format.ts";
 import { setSpot, spots, useSpot, type Spot } from "../add-spot.ts";
 import { heightOf } from "../hooks.ts";
 import { useTimers } from "../timers.ts";
@@ -35,7 +37,8 @@ export function AddBox({
   const input = useRef<HTMLInputElement>(null);
   const d = S.useList();
   const entry = parseEntry(text);
-  const typed = keyOf(entry.name);
+  const typed = keyOf(entry.name),
+    like = loose(entry.name);
   const suggestions = useMemo(() => {
     if (!typed) return [];
     const have = new Set(onList.map(x => x.key));
@@ -45,10 +48,9 @@ export function AddBox({
       return k ? [{ ...k, name: a.name, of: k.name }] : [];
     });
     return [...known.map(k => ({ ...k, of: "" })), ...others]
-      .filter(k => keyOf(k.name).includes(typed) && keyOf(k.name) !== typed)
+      .filter(k => loose(k.name).includes(like) && keyOf(k.name) !== typed)
       .sort(
-        (a, b) =>
-          Number(keyOf(b.name).startsWith(typed)) - Number(keyOf(a.name).startsWith(typed)) || b.count - a.count,
+        (a, b) => Number(loose(b.name).startsWith(like)) - Number(loose(a.name).startsWith(like)) || b.count - a.count,
       )
       .slice(0, 5)
       .map(k => ({ ...k, onList: have.has(keyOf(k.of || k.name)) }));
@@ -132,12 +134,17 @@ export function AddBox({
             <span>
               {dup.was ? (
                 <>
-                  <b>{there.name}</b> was already on the list. It is now {much(there.qty, there.unit)}, and was{" "}
+                  <b>
+                    <Typed>{there.name}</Typed>
+                  </b>{" "}
+                  was already on the list. It is now {much(there.qty, there.unit)}, and was{" "}
                   {much(dup.was.qty, dup.was.unit)}.
                 </>
               ) : (
                 <>
-                  <b>{there.name}</b>
+                  <b>
+                    <Typed>{there.name}</Typed>
+                  </b>
                   {amount(there.qty, there.unit) && ` ${amount(there.qty, there.unit)}`} is already on the list, added{" "}
                   {there.askedBy ? `by ${there.askedBy === d.me?.name ? "you" : there.askedBy} ` : ""}
                   {S.ago(there.askedAt)}.
@@ -178,7 +185,7 @@ export function AddBox({
           {suggestions.map(s => (
             <li key={s.name}>
               <button onClick={() => add(s.name)}>
-                {s.name}
+                <Typed>{s.name}</Typed>
                 {s.of && <span className="muted"> · {s.of}</span>}
                 {s.onList && <span className="muted"> · on the list</span>}
               </button>

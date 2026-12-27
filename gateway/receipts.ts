@@ -9,6 +9,7 @@
 
 // The OCR path (below) comes first; readReceipt is its fallback.
 import { oneEach, type Ocr, type RawReceipt, type Receipt } from "../shared/receipt-ocr.ts";
+import { monthFirst } from "../shared/money.ts";
 import { composeReceipt, currencyOf, readRows, tidy, type Taught } from "../shared/receipt-names.ts";
 import { LLM, LLM_MODEL, OCR } from "./settings.ts";
 export { tidy };
@@ -48,6 +49,7 @@ const SCHEMA = {
 const PROMPT = (
   items: string[],
   stores: string[],
+  currency: string,
 ) => `This is a photo of a shopping receipt. It may be in any language. Amounts are in its own currency: 3,49 is 3.49.
 
 First, in transcript, copy every line of the receipt from top to bottom exactly as printed, one per line, missing none.
@@ -67,7 +69,7 @@ For each product give:
   else "" and 0.
 
 Do not list subtotal, tax, total, payment, change, loyalty, or coupon lines as products.
-store: the store's name as printed. date: the purchase date as YYYY-MM-DD, or "" if unreadable.
+store: the store's name as printed. date: the purchase date as YYYY-MM-DD, or "" if unreadable.${monthFirst(currency) ? "" : " Dates are printed day first: 03/04/26 is 2026-04-03."}
 subtotal: the subtotal before tax in dollars, or 0. total: the receipt's total in dollars, or 0.
 Use only what the photo shows. If a number is unreadable, use 0.
 
@@ -105,7 +107,7 @@ export async function readReceipt(
               type: "image_url",
               image_url: { url: `data:image/jpeg;base64,${Buffer.from(image).toString("base64")}` },
             },
-            { type: "text", text: PROMPT(items, stores) },
+            { type: "text", text: PROMPT(items, stores, currency) },
           ],
         },
       ],

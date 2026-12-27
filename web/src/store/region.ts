@@ -2,6 +2,7 @@
 import type { Region } from "../overlay.ts";
 import { currencyOfRegion, storeCurrency } from "../../../shared/money.ts";
 import { domainOf } from "../../../shared/stores.ts";
+import { regionHere } from "../locale.ts";
 import { HOME_REGION, app } from "./base.ts";
 import { direct, sealedCall } from "./calls.ts";
 
@@ -17,13 +18,15 @@ export function currencyAt(storeUid = ""): string {
 
 export const region = (): Region => app.cache.region ?? HOME_REGION;
 
-/** The phone's own region, for a household it starts. */
+/** What people pay with and measure in where the device is, for a household it starts. */
 export function phoneRegion(): Region {
-  let code = "US";
-  try {
-    code = new Intl.Locale(navigator.language).maximize().region ?? "US";
-  } catch {
-    /* the usual */
-  }
+  const code = regionHere();
   return { currency: currencyOfRegion(code) || "USD", measures: ["US", "LR", "MM"].includes(code) ? "us" : "metric" };
 }
+
+/** The demo's prices are those of a US store. They are believable in these currencies too, and in no others. */
+const LIKE_DOLLARS = new Set(["EUR", "GBP", "CAD", "AUD", "NZD", "CHF"]);
+export const demoRegion = (): Region => {
+  const here = phoneRegion();
+  return LIKE_DOLLARS.has(here.currency) ? here : HOME_REGION;
+};

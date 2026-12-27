@@ -1,8 +1,9 @@
 // One item in a list, and the bar for several picked at once.
 import { useState, useRef } from "react";
-import { unitPrice, formatSize } from "../../../shared/sizes.ts";
+import { Typed } from "./fields.tsx";
+import { unitPrice } from "../../../shared/sizes.ts";
 import { weighed } from "../../../shared/totals.ts";
-import { about, perUnit, money } from "../format.ts";
+import { about, perUnit, money, sizeText } from "../format.ts";
 import type { List, Section } from "../overlay.ts";
 import { amount } from "../parse.ts";
 import * as S from "../store.ts";
@@ -59,7 +60,7 @@ export function SelectBar({
                 finish();
               }}
             >
-              {l.name}
+              <Typed>{l.name}</Typed>
             </button>
           ))}
         </div>
@@ -170,7 +171,7 @@ export function MergeSheet({ items, onDone, onClose }: { items: Item[]; onDone: 
             aria-pressed={x === keep}
             onClick={() => setKey(x.key)}
           >
-            {x.name}
+            <Typed>{x.name}</Typed>
           </button>
         ))}
       </div>
@@ -251,8 +252,7 @@ export function Row({
   // the last paid here.
   const o = pick?.offer,
     byPound = !!o && !o.pack && o.sizeQty === 1 && o.sizeUnit === "lb" && S.region().measures === "us";
-  const priceSize =
-      o && !byPound ? formatSize(o.sizeQty > 0 ? { qty: o.sizeQty, unit: o.sizeUnit } : null, o.pack) : "",
+  const priceSize = o && !byPound ? sizeText(o.sizeQty > 0 ? { qty: o.sizeQty, unit: o.sizeUnit } : null, o.pack) : "",
     per = o && !byPound ? about(o, perUnit(pick!.per, o.storeUid, pick!.pound)) : "";
   // A package of something weighed costs that only once: the next one weighs something else.
   const was =
@@ -429,7 +429,9 @@ export function Row({
           )}
           <span className="name">
             <span>
-              <span className="what">{item.name}</span>
+              <span className="what">
+                <Typed>{item.name}</Typed>
+              </span>
               {amount(item.qty, item.unit) && (
                 <>
                   {" "}
@@ -448,7 +450,11 @@ export function Row({
               ) : null}
               {fresh && <span className="new-tag">New</span>}
             </span>
-            {item.note && <span className="note">{item.note}</span>}
+            {item.note && (
+              <span className="note">
+                <Typed>{item.note}</Typed>
+              </span>
+            )}
             {/* The store with the best price is by the price; the item's own one where there is none */}
             {!item.checked && !o && (away || (only && only.uid !== store?.uid)) && (
               <span className="note store">{away || only!.name}</span>
@@ -481,7 +487,7 @@ export function Row({
             )}
             {item.checked && boughtAt && (
               <span className="note paid">
-                {boughtAt.name}
+                <Typed>{boughtAt.name}</Typed>
                 {typeof total === "number" ? `, ${item.price < 0 ? "about " : ""}${money(total, item.boughtAt)}` : ""}
               </span>
             )}

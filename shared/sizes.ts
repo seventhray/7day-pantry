@@ -1,5 +1,6 @@
 // Package sizes: read from product names or typed, and turned into a common measure so prices can be compared by value.
 // Weight and volume share ounces (a fluid ounce of milk weighs about an ounce); counts share "each".
+import { plainDigits } from "./digits.ts";
 
 const OZ: Record<string, number> = {
   oz: 1,
@@ -125,7 +126,7 @@ function guess(count: number, m: Size, word: string): "each" | "total" {
  * Null when there is none.
  */
 export function readSize(text: string): { size: Size; pack: Pack | null } | null {
-  const s = plainNumbers(String(text ?? "").toLowerCase())
+  const s = plainNumbers(plainDigits(String(text ?? "")).toLowerCase())
     .replace(/\bhalf[-\s]gal(lon)?s?\b/g, "0.5 gal")
     .replace(/(\d+)\s*\/\s*(\d+)/g, (_, a, b) => String(Number(a) / Number(b)))
     .replace(/(\d+(?:\.\d+)?)\s*dozen\b/g, (_, n) => `${Number(n) * 12} ct`)
@@ -223,16 +224,16 @@ export function unitPrice(
   return b && cents >= 0 ? { family: b.family, cents: cents / b.amount, volume: b.volume } : null;
 }
 
-/** "64 oz", "1.5 lb", "12 ct". */
-export const formatSize = (s: Size | null, pack?: Pack | null): string =>
+/** "64 oz", "1.5 lb", "12 ct". say writes a number as the region does. */
+export const formatSize = (s: Size | null, pack?: Pack | null, say: (n: number) => string = String): string =>
   !s || !(s.qty > 0)
     ? ""
     : !pack || !(pack.count > 1)
-      ? `${+s.qty.toFixed(2)} ${s.unit}`
+      ? `${say(+s.qty.toFixed(2))} ${s.unit}`
       : // "4 × 6.5 oz", or "12 ct, 18 oz"
         pack.how === "each"
-        ? `${pack.count} × ${formatSize(printedOf(s, pack))}`
-        : `${pack.count} ct, ${formatSize(s)}`;
+        ? `${pack.count} × ${formatSize(printedOf(s, pack), null, say)}`
+        : `${pack.count} ct, ${formatSize(s, null, say)}`;
 
 /**
  * "6.2¢/oz", "$1.25/ea", "$3.49/lb" with pound; in metric "3,98 €/kg" and "1,09 €/L". money writes a sum in the price's
@@ -244,11 +245,12 @@ export function formatUnitPrice(
   money: (minor: number) => string,
   cent: boolean,
   pound = false,
+  say: (n: number, digits: number) => string = (n, digits) => n.toFixed(digits),
 ): string {
   if (!u) return "";
   const metric = measures === "metric" && u.family === "oz",
     lb = pound && !metric && u.family === "oz" && !u.volume,
     per = lb ? "lb" : u.family === "each" ? "ea" : !metric ? "oz" : u.volume ? "L" : "kg";
   const c = u.cents * (lb ? OZ.lb : metric ? (u.volume ? OZ.L : OZ.kg) : 1);
-  return cent && c < 100 ? `${c < 10 ? c.toFixed(1) : Math.round(c)}¢/${per}` : `${money(Math.round(c))}/${per}`;
+  return cent && c < 100 ? `${c < 10 ? say(c, 1) : Math.round(c)}¢/${per}` : `${money(Math.round(c))}/${per}`;
 }

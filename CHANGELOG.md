@@ -5,6 +5,26 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.15.0, December 26, 2026
+
+New:
+
+- Settings has the currency of every country.
+- A new household starts with the currency and units of the country the device is in. The language of the device no longer decides. Firefox
+  doesn't say where the device is, so there it still does.
+- The demo shows euros, pounds, Swiss francs, or Canadian, Australian or New Zealand dollars in the countries that use them.
+- A search finds names with accents, however you type them: "creme brulee" finds Crème Brûlée.
+- Names in Arabic or Hebrew keep their own direction beside English words and numbers.
+
+Fixed:
+
+- On a device set to another language, days and months were in that language and everything else was in English. They are now in English, in the
+  order your country uses: 26 Dec in Germany, Dec 26 in the US. The Meals widget does the same from version 1.1.1 of the Android app on.
+- Dates on receipts from outside the US were missing or wrong. 3/4 is now read as April 3 there, and dates like 26.12.2026 and 26 Dec 2026 are
+  read too.
+- The app stopped, or kept showing old numbers, while a browser translated the page.
+- A suggested store could come with the website of another country.
+
 ## 1.14.0, December 26, 2026
 
 New:

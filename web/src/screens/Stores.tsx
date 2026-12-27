@@ -1,9 +1,10 @@
 // Adding a store, and its details.
 import { useState } from "react";
-import { storeCurrency, CURRENCIES } from "../../../shared/money.ts";
+import { regionHere } from "../locale.ts";
+import { storeCurrency } from "../../../shared/money.ts";
 import { siteOf, domainOf, learnSearch, goodSearch, searchLink } from "../../../shared/stores.ts";
 import { suggestStores } from "../../../shared/known-stores.ts";
-import { currencyName } from "../format.ts";
+import { currencies, currencyName } from "../format.ts";
 import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
@@ -24,7 +25,7 @@ export function AddStoreForm({ onAdded }: { onAdded?: (uid: string) => void }) {
     setWeb("");
     onAdded?.(uid);
   };
-  const hits = suggestStores(name, S.currencyAt()).filter(([n]) => !have.has(keyOf(n)));
+  const hits = suggestStores(name, S.currencyAt(), regionHere()).filter(([n]) => !have.has(keyOf(n)));
   return (
     <form
       className="add-store"
@@ -165,9 +166,9 @@ export function StoreSheet({ store, onClose }: { store: Store; onClose: () => vo
         Currency
         <select value={currency} onChange={e => setCurrency(e.target.value)}>
           <option value="">{currencyName(storeCurrency("", site, S.currencyAt()))} (automatic)</option>
-          {CURRENCIES.map(c => (
-            <option key={c} value={c}>
-              {currencyName(c)}
+          {currencies().map(c => (
+            <option key={c.code} value={c.code}>
+              {c.name}
             </option>
           ))}
         </select>

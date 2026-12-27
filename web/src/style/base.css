@@ -38,6 +38,14 @@ input {
   border-radius: var(--radius);
   background: var(--surface);
 }
+/* What is typed runs in its own direction, also in an Arabic or Hebrew line under an English label. */
+input,
+textarea,
+.ingredients li,
+.steps-list li,
+.recipe-notes {
+  unicode-bidi: plaintext;
+}
 input,
 textarea {
   caret-color: var(--focus);
@@ -155,11 +163,11 @@ h2 > .wordmark {
   display: grid;
   gap: calc(var(--u) * 8);
   margin: 0;
-  padding-left: calc(var(--u) * 20);
+  padding-inline-start: calc(var(--u) * 20);
   line-height: 1.4;
 }
 .steps {
-  padding-left: calc(var(--u) * 20);
+  padding-inline-start: calc(var(--u) * 20);
   line-height: 1.6;
 }
 
@@ -229,14 +237,13 @@ header {
   border-radius: var(--card-radius);
   background: var(--bg);
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   z-index: 3;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
 }
 .suggest button {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: calc(var(--u) * 12);
   border-radius: var(--small-radius);
 }
@@ -260,7 +267,7 @@ header {
   align-items: center;
   gap: calc(var(--u) * 14);
   padding: calc(var(--u) * 14) calc(var(--u) * 4);
-  text-align: left;
+  text-align: start;
   min-height: calc(var(--u) * 56);
 }
 .box {

@@ -241,25 +241,26 @@ const MEALS: [number, string][] = [
 export function fill(
   app: Pick<typeof S, "addItem" | "addList" | "addStore" | "setStorePrice" | "putOffer" | "putRecipe" | "putMeal">,
   listUid: string,
+  /** Meat is weighed and priced by the kilo, and not by the pound. */ metric = false,
 ) {
   const a = app.addStore("Green Market"),
     b = app.addStore("Corner Grocer");
   for (const [qty, unit, name, note, at, bt] of ITEMS) {
-    app.addItem(listUid, name, qty, note, unit);
-    // Meat is priced by the pound
+    const meat = unit === "lb";
+    app.addItem(listUid, name, meat && metric ? 1 : qty, note, meat && metric ? "kg" : unit);
     for (const [store, cents] of [
       [a, at],
       [b, bt],
     ] as const)
-      if (unit === "lb")
+      if (meat)
         app.putOffer({
           name,
           storeUid: store,
           product: "",
           url: "",
-          cents,
+          cents: metric ? cents * 2 + 51 : cents, // 7.49 a kilo, 3.49 a pound
           sizeQty: 1,
-          sizeUnit: "lb",
+          sizeUnit: metric ? "kg" : "lb",
           source: "receipt",
         });
       else app.setStorePrice(name, store, cents);

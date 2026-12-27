@@ -3,7 +3,7 @@ import { useState } from "react";
 import { domainOf } from "../../../shared/stores.ts";
 import { walkingOrder } from "../overlay.ts";
 import * as S from "../store.ts";
-import { RenameField, Reorder } from "./fields.tsx";
+import { RenameField, Reorder, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { AddStoreForm, StoreSheet } from "./Stores.tsx";
 
@@ -71,7 +71,9 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
         {st => (
           <>
             <span className="store-line">
-              <b>{st.name}</b>
+              <b>
+                <Typed>{st.name}</Typed>
+              </b>
               {domainOf(st) && <span className="muted">{domainOf(st)}</span>}
             </span>
             <button className="plain small" aria-label={`Edit ${st.name}`} onClick={() => setEditing(st.uid)}>

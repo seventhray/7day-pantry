@@ -30,7 +30,7 @@
 /* An item from a recipe has a small book by its name; the item's sheet says which recipe, and which ingredient. */
 .check .for {
   display: inline-flex;
-  margin-left: 0.4em;
+  margin-inline-start: 0.4em;
   color: var(--muted);
   vertical-align: -0.1em;
 }
@@ -50,9 +50,8 @@
   align-items: flex-start;
 }
 .for-recipes button {
-  text-align: left;
-  padding-left: 0;
-  padding-right: 0;
+  text-align: start;
+  padding-inline: 0;
 }
 .for-recipes button .ico {
   flex: none;
@@ -89,7 +88,7 @@
   text-decoration: none;
 } /* the checked box and the grey say it */
 .check.open {
-  padding-left: calc(var(--u) * 6);
+  padding-inline-start: calc(var(--u) * 6);
 }
 /* In the cart: one line an item, whatever the rest of the list is (data-rows on the section) */
 .cart h2 {
@@ -139,16 +138,16 @@
 } /* one figure there: what the line comes to */
 [data-rows="compact"] .check .note.price {
   flex: 0 0 auto;
-  margin-left: auto;
-  text-align: right;
+  margin-inline-start: auto;
+  text-align: end;
   font-variant-numeric: lining-nums tabular-nums;
 }
 /* Prices end at one line down the list: a row without a product link leaves the room the link would take. */
 [data-rows="compact"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
-  padding-right: calc(var(--u) * 42);
+  padding-inline-end: calc(var(--u) * 42);
 }
 [data-rows="compact"][data-fit="tight"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
-  padding-right: calc(var(--u) * 22 + 12px);
+  padding-inline-end: calc(var(--u) * 22 + 12px);
 }
 [data-rows="compact"] .check .note.store,
 [data-rows="compact"] .check .note .more {

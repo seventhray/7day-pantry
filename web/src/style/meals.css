@@ -11,7 +11,7 @@
   position: relative;
   cursor: pointer;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: calc(var(--u) * 12) calc(var(--u) * 14);
   border-radius: var(--radius);
   background: var(--surface);
@@ -145,11 +145,11 @@
 .month-day.has::after {
   content: "";
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   bottom: calc(var(--u) * 6);
   width: calc(var(--u) * 6);
   height: calc(var(--u) * 6);
-  margin-left: calc(var(--u) * -3);
+  margin-inline-start: calc(var(--u) * -3);
   border-radius: 50%;
   background: var(--accent);
 }
@@ -185,7 +185,8 @@
 .day {
   border-bottom: 1px solid var(--line);
   box-shadow: 0 -1px 0 var(--line);
-  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 4);
+  padding-block: calc(var(--u) * 6);
+  padding-inline: calc(var(--u) * 4) 0;
 }
 /* A recipe is looking for its day: a tap anywhere on one is a tap on its Add. */
 .day.place {
@@ -243,7 +244,7 @@
   font-family: var(--serif);
   font-size: 1.05rem;
   font-weight: 500;
-  text-align: left;
+  text-align: start;
 }
 .meal-name.link {
   color: var(--ink);
@@ -265,8 +266,8 @@
 }
 .ingredients.reading {
   display: block;
-  text-align: left;
-  padding-left: 1.2em;
+  text-align: start;
+  padding-inline-start: 1.2em;
   margin: calc(var(--u) * 4) 0 calc(var(--u) * 8);
 }
 .ingredients.reading li {
@@ -278,7 +279,7 @@
   gap: calc(var(--u) * 12);
   width: 100%;
   padding: calc(var(--u) * 6) 0;
-  text-align: left;
+  text-align: start;
   line-height: inherit;
 }
 .ingredients.reading li.ing-head {
@@ -314,7 +315,7 @@
 }
 .ingredients.reading li.ing-head {
   list-style: none;
-  margin-left: -1.2em;
+  margin-inline-start: -1.2em;
 }
 .steps-list li.done::marker {
   color: var(--muted);
@@ -342,7 +343,7 @@
 
 /* Ingredients matched to the household's items, scaling, what goes on the list */
 .item-tag {
-  margin-left: calc(var(--u) * 8);
+  margin-inline-start: calc(var(--u) * 8);
   padding: 1px calc(var(--u) * 7);
   border-radius: var(--small-radius);
   font-size: max(0.72rem, 11px);

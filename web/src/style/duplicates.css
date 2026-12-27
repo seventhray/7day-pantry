@@ -39,8 +39,7 @@ h4 {
   gap: calc(var(--u) * 6);
 }
 .dupe-do .chip {
-  padding-left: 0;
-  padding-right: 0;
+  padding-inline: 0;
   min-height: calc(var(--u) * 36);
   text-align: center;
 }
@@ -64,7 +63,7 @@ h4 {
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  text-align: left;
+  text-align: start;
 }
 .keep-name {
   font-size: max(0.85rem, 11px);
@@ -93,7 +92,7 @@ h4 {
   flex-direction: column;
   align-items: flex-start;
   gap: calc(var(--u) * 3);
-  text-align: left;
+  text-align: start;
   padding: calc(var(--u) * 8);
   border: 1px solid var(--control-line);
   border-radius: var(--radius);

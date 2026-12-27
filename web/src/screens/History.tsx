@@ -1,7 +1,9 @@
 // What was bought before, and one item's own history.
 import { useState, useMemo, useEffect } from "react";
+import { Typed } from "./fields.tsx";
+import { weekday, month, monthYear, IN_ORDER } from "../locale.ts";
 import { boughtLine } from "../bought.ts";
-import { daysAgo, day } from "../format.ts";
+import { daysAgo, day, loose } from "../format.ts";
 import { called } from "../overlay.ts";
 import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
@@ -23,11 +25,10 @@ const pastDay = (at: number) => {
     : days === 1
       ? "Yesterday"
       : days < 7
-        ? a.toLocaleDateString(undefined, { weekday: "long" })
-        : a.toLocaleDateString(undefined, {
-            month: "long",
-            ...(a.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }),
-          });
+        ? weekday(a)
+        : a.getFullYear() === new Date().getFullYear()
+          ? month(a)
+          : monthYear(a);
 };
 
 const addedLine = (k: { count: number; lastAt: number }) =>
@@ -58,15 +59,19 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
       .filter(k => !onList.has(k.key))
       .sort((a, b) =>
         order === "name"
-          ? a.name.localeCompare(b.name)
+          ? IN_ORDER.compare(a.name, b.name)
           : order === "often"
             ? b.count - a.count || b.lastAt - a.lastAt
             : b.at - a.at,
       );
   }, [d.known, d.items, d.lastBought, order, list.uid]);
-  const typed = keyOf(q),
+  const typed = loose(q),
     hits = typed
-      ? past.filter(k => k.key.includes(typed) || (d.also ?? []).some(a => a.target === k.key && a.key.includes(typed)))
+      ? past.filter(
+          k =>
+            loose(k.key).includes(typed) ||
+            (d.also ?? []).some(a => a.target === k.key && loose(a.key).includes(typed)),
+        )
       : past;
   // By date, items stand under the day they were last added or bought.
   const groups: { label: string; rows: typeof past }[] = [];
@@ -129,7 +134,9 @@ export function PastSheet({ list, onClose }: { list: S.List; onClose: () => void
                       <li key={k.key}>
                         <div className="spread">
                           <button className="past-name" title="Edit" onClick={() => setOpen(k.name)}>
-                            <b>{k.name}</b>
+                            <b>
+                              <Typed>{k.name}</Typed>
+                            </b>
                             <span className="muted">{about(k)}</span>
                           </button>
                           <button
@@ -218,7 +225,7 @@ function HistoryItem({
       </label>
       {joins && (
         <p className="muted small-note" role="status">
-          You already have {to.name}. The two become one, with the products and purchases of both.
+          You already have <Typed>{to.name}</Typed>. The two become one, with the products and purchases of both.
         </p>
       )}
       {text.trim() === name && (

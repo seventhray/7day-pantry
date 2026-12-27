@@ -47,7 +47,7 @@
 }
 .menu-item {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: calc(var(--u) * 16) calc(var(--u) * 8);
   font-size: 1rem;
   border-bottom: 1px solid var(--line);
@@ -58,15 +58,16 @@
 }
 .undo {
   position: fixed;
-  left: 12px;
-  right: 12px;
+  inset-inline-start: 12px;
+  inset-inline-end: 12px;
   bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom));
   max-width: calc(var(--u) * 616);
   margin: 0 auto;
   background: var(--ink);
   color: var(--bg);
   border-radius: var(--card-radius);
-  padding: calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 10) calc(var(--u) * 16);
+  padding-block: calc(var(--u) * 10);
+  padding-inline: calc(var(--u) * 16) calc(var(--u) * 10);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -88,7 +89,7 @@ main:has(> .undo.over) .sheet {
 .suggest {
   display: block;
   margin: calc(var(--u) * -4) 0 calc(var(--u) * 6);
-  text-align: left;
+  text-align: start;
 }
 .hit-price {
   color: var(--accent);
@@ -128,10 +129,10 @@ main:has(> .undo.over) .sheet {
 }
 .store-price {
   width: calc(var(--u) * 92);
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: calc(var(--u) * 6) calc(var(--u) * 8);
   font-size: max(0.9rem, 11px);
-  text-align: right;
+  text-align: end;
 }
 .store-actions > span {
   flex-basis: 100%;

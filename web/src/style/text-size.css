@@ -89,8 +89,7 @@
 /* Few words fit across the screen (theme.ts counts them): large text, a narrow phone, or both. What sat side by side
   goes one under the other, and side margins give way to the words. */
 [data-fit="tight"] .list {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline: 8px;
 }
 [data-fit="tight"] .sheet {
   --pad: 12px;

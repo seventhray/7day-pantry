@@ -41,8 +41,7 @@
   gap: calc(var(--u) * 10);
 }
 [data-fit="tight"] .row .edit {
-  padding-left: 6px;
-  padding-right: 6px;
+  padding-inline: 6px;
 }
 [data-fit="tight"] .name,
 [data-fit="tight"] .meal-name,
@@ -121,7 +120,7 @@
   flex-wrap: wrap;
 }
 [data-fit="tight"] .day-head > button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 /* Bars that stay on the screen take from the list, so their words grow half as fast. */
 [data-fit="tight"] .tripbar {

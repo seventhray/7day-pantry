@@ -1,5 +1,7 @@
 // Items and recipes saved twice: More, Import and Sort. Nothing is joined by itself; each pair is kept or merged here.
 import { useEffect, useMemo, useState } from "react";
+import { Typed } from "./fields.tsx";
+import { shortDateYear } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
 import { MergeParts } from "./ImportRecipes.tsx";
@@ -11,8 +13,7 @@ import { merge, type Takes } from "../merge.ts";
 type Recipe = NonNullable<ReturnType<typeof S.useList>["recipes"]>[number];
 type Kind = "items" | "recipes";
 type Pair = { a: Recipe; b: Recipe; found: Found<Recipe> };
-const day = (ms: number) =>
-  new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+const day = (ms: number) => shortDateYear(ms);
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 export function DuplicatesSheet({ onBack, onClose }: { onBack?: () => void; onClose: () => void }) {
@@ -190,7 +191,9 @@ function ItemPair({
     from = to === a.name ? b.name : a.name; // the one used more, at first
   const line = (x: Item) => (
     <div>
-      <b>{x.name}</b>
+      <b>
+        <Typed>{x.name}</Typed>
+      </b>
       <span className="muted">
         {" "}
         ·{" "}
@@ -263,7 +266,9 @@ function RecipePair({
     [names, setNames] = useState<[string, string]>([a.name, b.name]);
   const line = (r: Recipe) => (
     <div>
-      <b>{r.name}</b>
+      <b>
+        <Typed>{r.name}</Typed>
+      </b>
       <span className="muted">
         {" "}
         · {count(r.ingredients ? r.ingredients.split("\n").length : 0, "ingredient")} · added {day(r.addedAt)}

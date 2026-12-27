@@ -1,5 +1,8 @@
 // The recipe box: search, sort, export.
 import { useState, useMemo, useEffect } from "react";
+import { Typed } from "./fields.tsx";
+import { loose } from "../format.ts";
+import { IN_ORDER } from "../locale.ts";
 import { dayKey } from "../days.ts";
 import { type ExportKind, exportFile, toText } from "../exports.ts";
 import { has } from "../extras.ts";
@@ -15,7 +18,7 @@ export type Recipe = S.Recipe;
 
 /** The recipe box: search, the recipes, and one open recipe (or its editor). */
 /** A screen of the Recipes tab: a title and what goes under it. */
-function Page({ title, children }: { title: string; children: React.ReactNode }) {
+function Page({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="page">
       <h1 className="page-title">{title}</h1>
@@ -54,14 +57,12 @@ const recipeSort = (): string => {
 /** A name from its first letter or number on: "🍓 Soft oat bars" is under S. */
 const letters = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "") || name;
 
-const IN_ORDER = new Intl.Collator(undefined, { numeric: true });
-
 /** What a search looks through, made once for each recipe as it is now. */
 const searched = new WeakMap<Recipe, string>();
 
 const wordsOf = (r: Recipe) => {
   let s = searched.get(r);
-  if (s === undefined) searched.set(r, (s = `${r.name} ${r.tags} ${r.ingredients}`.toLowerCase()));
+  if (s === undefined) searched.set(r, (s = loose(`${r.name} ${r.tags} ${r.ingredients}`)));
   return s;
 };
 
@@ -129,7 +130,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
   const cat = useCategory(recipes),
     [cats, setCats] = useState(false),
     some = !!q.trim() || !!cat.at;
-  const shown = q.trim() ? cat.shown.filter(r => wordsOf(r).includes(q.trim().toLowerCase())) : cat.shown;
+  const shown = q.trim() ? cat.shown.filter(r => wordsOf(r).includes(loose(q))) : cat.shown;
   const loading = recipes.filter(r => r.partial).length;
   const current = open && open !== "new" ? recipes.find(r => r.uid === open) : undefined;
   useBack(!!open, () => setOpen(null));
@@ -160,7 +161,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
   }
   if (current) {
     return (
-      <Page title={current.name}>
+      <Page title={<Typed>{current.name}</Typed>}>
         <div className="recipe-top">
           <button className="plain small with-icon back" onClick={() => setOpen(null)}>
             <BackIcon size={16} /> All recipes
@@ -242,7 +243,9 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
           {shown.map(r => (
             <li key={r.uid}>
               <button className="recipe-row" onClick={() => setOpen(r.uid)}>
-                <b>{r.name}</b>
+                <b>
+                  <Typed>{r.name}</Typed>
+                </b>
                 <span className="muted">
                   {[
                     r.servings,

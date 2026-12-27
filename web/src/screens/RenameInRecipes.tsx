@@ -1,5 +1,6 @@
 // An item on the list has a new name: whether the recipes it is for say so too.
 import { useState } from "react";
+import { Typed } from "./fields.tsx";
 import { ingredientItem } from "../../../shared/ingredients.ts";
 import { plainWord, type Renamed, renamedRecipe } from "../../../shared/recipe-rename.ts";
 import { called, namesOf, type ForRecipe, type Item, type Snapshot } from "../overlay.ts";
@@ -52,10 +53,14 @@ export function RenameInRecipes({
                   checked={!off.includes(r.uid)}
                   onChange={() => setOff(off.includes(r.uid) ? off.filter(u => u !== r.uid) : [...off, r.uid])}
                 />
-                <b>{r.name}</b>
+                <b>
+                  <Typed>{r.name}</Typed>
+                </b>
               </label>
             ) : (
-              <b>{r.name}</b>
+              <b>
+                <Typed>{r.name}</Typed>
+              </b>
             )}
             {lines.map((l, i) => (
               <dl key={i}>

@@ -34,7 +34,7 @@
 }
 /* In the shopping bar, whose right end is kept free for it (AddButton in AddBox.tsx). */
 .fab.in-bar {
-  right: max(calc(var(--u) * 16), calc(50vw - var(--page) / 2 + var(--u) * 16));
+  inset-inline-end: max(calc(var(--u) * 16), calc(50vw - var(--page) / 2 + var(--u) * 16));
   bottom: calc(var(--bar, 64px) + (var(--trip, 68px) - var(--u) * 56) / 2);
   box-shadow: none;
 }

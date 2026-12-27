@@ -4,6 +4,12 @@ import * as S from "../store.ts";
 import { GripIcon } from "./icons.tsx";
 
 /**
+ * What somebody typed: a name or a note, in any language and direction. It keeps its own order beside English words and
+ * numbers, and a browser that translates the page leaves it as it is.
+ */
+export const Typed = ({ children }: { children: React.ReactNode }) => <bdi translate="no">{children}</bdi>;
+
+/**
  * A list put in order by dragging each row's handle. The row follows the finger; letting go saves the new order.
  * Without dragging: a tap on the handle shows Move up and Move down, and the handle takes the arrow keys, one place a
  * press. Where the row went is said aloud.

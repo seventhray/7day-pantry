@@ -8,6 +8,7 @@ How the app's buttons, messages, Help and policies are written.
 - Say who does what: "The server read this receipt." Speak to the reader as "you".
 - Short, but whole: a sentence keeps its verb and its small words. "There's no invite code right now" is better than "Not invited yet".
 - State the fact. Leave out reassurance, praise and advertising.
+- Dates, times and numbers come from `web/src/locale.ts`, which writes them as the reader's country does.
 - One thought in a sentence. No long dashes, and no arrows: "Open More, then Household, and tap Add a device."
 
 ## Parts of the screen

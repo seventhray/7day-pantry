@@ -2,16 +2,15 @@
 import { useState, useMemo, useEffect, useId, useRef } from "react";
 import { linkOf } from "../../../shared/links.ts";
 import { itemFor, type ListItem, type Pack, plan, scaleLine, servingsOf } from "../../../shared/purchase.ts";
-import { formatMoney } from "../../../shared/money.ts";
 import { crossedOff, noteCooking, setCrossed } from "../cooking.ts";
 import { recipeCost } from "../costs.ts";
-import { sums } from "../format.ts";
+import { sums, moneyIn } from "../format.ts";
 import { useWakeLock } from "../hooks.ts";
 import { called, namesOf } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
 import * as S from "../store.ts";
 import { loadTheme } from "../theme.ts";
-import { listName, TickAll } from "./fields.tsx";
+import { listName, TickAll, Typed } from "./fields.tsx";
 import { MinusIcon, PlusIcon, OpenIcon } from "./icons.tsx";
 import type { Recipe } from "./Recipes.tsx";
 import { WithTimes } from "./Timers.tsx";
@@ -164,7 +163,10 @@ export function AddIngredients({
           <ul className="plainlist">
             {planned.map(p => (
               <li key={p.key}>
-                <b>{p.name}</b> {shown(p.qty, p.unit)}
+                <b>
+                  <Typed>{p.name}</Typed>
+                </b>{" "}
+                {shown(p.qty, p.unit)}
                 <span className="muted">
                   {p.existing
                     ? p.unchanged
@@ -189,7 +191,7 @@ export function AddIngredients({
                 setAdded("");
               }}
             >
-              {l.name}
+              <Typed>{l.name}</Typed>
             </button>
           ))}
         </div>
@@ -338,13 +340,13 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                     <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
                       <span className="ing-what">
                         <span>{scaleLine(l, factor)}</span>
-                        {it.matched && !it.same && <span className="item-tag">{it.name}</span>}
+                        {it.matched && !it.same && (
+                          <span className="item-tag">
+                            <Typed>{it.name}</Typed>
+                          </span>
+                        )}
                       </span>
-                      {price && (
-                        <span className="ing-price">
-                          {formatMoney(price.minor, price.currency, price.currency !== S.currencyAt())}
-                        </span>
-                      )}
+                      {price && <span className="ing-price">{moneyIn(price.minor, price.currency)}</span>}
                     </button>
                   </li>
                 ) : (

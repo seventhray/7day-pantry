@@ -3,11 +3,11 @@ import { Keeper } from "../../../shared/keeper.ts";
 import { INVITE, RECOVERY, cleanSecret, isSecret } from "../../../shared/seal.ts";
 import { DEMO } from "../demo-apart.ts";
 import { DEVICE_MS } from "../../../shared/home.ts";
-import { HOME_REGION, INVITE_KEY, app, bump, load, newId, phoneKind, save, serverChanged } from "./base.ts";
+import { INVITE_KEY, app, bump, load, newId, phoneKind, save, serverChanged } from "./base.ts";
 import { events, homeStore, sealedOn, wire } from "./household.ts";
 import { connect, reached } from "./connection.ts";
 import { direct, sealedCall } from "./calls.ts";
-import { phoneRegion, setRegion } from "./region.ts";
+import { demoRegion, phoneRegion, setRegion } from "./region.ts";
 import { clearHousehold } from "./clear.ts";
 
 /**
@@ -160,7 +160,7 @@ export const createHousehold = async (memberName: string) => {
   if (!readableStart)
     return settled(
       async () => {
-        const here = DEMO ? HOME_REGION : phoneRegion();
+        const here = DEMO ? demoRegion() : phoneRegion();
         return Keeper.start(wire(), homeStore, events, {
           name: memberName,
           label: phoneKind(),

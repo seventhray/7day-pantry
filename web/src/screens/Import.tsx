@@ -1,5 +1,6 @@
 // Importing recipes and lists: from text, a link, a file or a picture, then what to keep.
 import { useState, useRef, useEffect } from "react";
+import { number } from "../locale.ts";
 import { MAX_RECIPES, MAX_ITEMS } from "../../../shared/import-limits.ts";
 import { linkOf } from "../../../shared/links.ts";
 import { has } from "../extras.ts";
@@ -290,7 +291,7 @@ function ImportReview({
         aria-label="Recipe name"
         maxLength={160}
         onKeyDown={e => {
-          if (e.key === "Enter") keepAsRecipe();
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) keepAsRecipe();
         }}
       />
       <button className="primary small" onClick={keepAsRecipe} aria-label="Save recipe">
@@ -309,9 +310,9 @@ function ImportReview({
       )}
       {!!result.left && (
         <p className="muted">
-          Left out {result.left.toLocaleString()}{" "}
+          Left out {number(result.left)}{" "}
           {result.recipes.length ? (result.left === 1 ? "recipe" : "recipes") : result.left === 1 ? "item" : "items"}.
-          The maximum is {(result.recipes.length ? MAX_RECIPES : MAX_ITEMS).toLocaleString()}.
+          The maximum is {number(result.recipes.length ? MAX_RECIPES : MAX_ITEMS)}.
         </p>
       )}
       {!!result.cut?.length && (

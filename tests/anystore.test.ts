@@ -119,6 +119,15 @@ is(
   ["Whole Foods", "H-E-B", "Trader Joe's", 0, 0],
 );
 is(
+  "…and in Germany no website of another country's Aldi, but the only one Asda has",
+  [suggestStores("aldi", "EUR", "DE")[0], suggestStores("aldi", "EUR", "IE")[0], suggestStores("asda", "EUR", "DE")[0]],
+  [
+    ["Aldi", ""],
+    ["Aldi", "aldi.ie"],
+    ["Asda", "asda.com"],
+  ],
+);
+is(
   "…those where the household is first, each with its website there",
   [suggestStores("aldi", "GBP")[0], suggestStores("target", "AUD")[0], suggestStores("wool", "NZD")[0]],
   [

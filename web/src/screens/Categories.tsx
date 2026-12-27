@@ -2,7 +2,7 @@
 // them, and the part of a recipe's form that ticks them. What they are is in shared/categories.ts.
 import { useEffect, useRef, useState } from "react";
 import * as S from "../store.ts";
-import { RenameField } from "./fields.tsx";
+import { RenameField, Typed } from "./fields.tsx";
 import { ConfirmSheet, Sheet } from "./Sheet.tsx";
 import { TrashIcon, ViewIcon } from "./icons.tsx";
 import {
@@ -122,7 +122,9 @@ export function CategorySheet({ recipes, onClose }: { recipes: Recipe[]; onClose
         {all.map(c => (
           <li key={`${c.name} ${turn}`} className="listrow">
             {waits ? (
-              <span className="grow">{c.name}</span>
+              <span className="grow">
+                <Typed>{c.name}</Typed>
+              </span>
             ) : (
               <RenameField
                 value={c.name}
@@ -224,7 +226,7 @@ export function CategoryPicker({
           value={typed}
           onChange={e => onChange(tags, e.target.value)}
           onKeyDown={e => {
-            if (e.key === "Enter") {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
               e.preventDefault();
               add();
             }

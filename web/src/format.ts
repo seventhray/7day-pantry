@@ -1,6 +1,9 @@
 // Dates and prices as the screens show them.
-import { formatMoney, plainMoney, parseMoney } from "../../shared/money.ts";
-import { unitPrice, formatUnitPrice } from "../../shared/sizes.ts";
+import { CURRENCIES, formatMoney, plainMoney, parseMoney } from "../../shared/money.ts";
+import { formatSize, formatUnitPrice, type Pack, type Size, type unitPrice } from "../../shared/sizes.ts";
+import { fullDate, fixedNumber, NUMBERS, plainNumber, shortDate, shortDateYear } from "./locale.ts";
+import { plainDigits } from "../../shared/digits.ts";
+import { keyOf } from "./parse.ts";
 import * as S from "./store.ts";
 
 // ---- the list
@@ -24,32 +27,29 @@ export const day = (at: number) => {
     ? "today"
     : days === 1
       ? "yesterday"
-      : a.toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-          ...(a.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }),
-        });
+      : a.getFullYear() === now.getFullYear()
+        ? shortDate(a)
+        : shortDateYear(a);
 };
 
 /** A day written as 2027-01-31, in full. */
-export const longDate = (day: string) =>
-  new Date(`${day}T00:00`).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-export const shortDay = (at: number) =>
-  new Date(at).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+export const longDate = (day: string) => fullDate(new Date(`${day}T00:00`));
 
-/** A price as this phone writes it, in the currency of the store it is from; without a store, the household's. */
-export const money = (minor: number, storeUid = "") => {
-  const c = S.currencyAt(storeUid);
-  return formatMoney(minor, c, c !== S.currencyAt());
-};
+/** A price in a currency, as this device's region writes it. */
+export const moneyIn = (minor: number, currency: string) =>
+  formatMoney(minor, currency, currency !== S.currencyAt(), NUMBERS);
+/** In the currency of the store it is from; without a store, the household's. */
+export const money = (minor: number, storeUid = "") => moneyIn(minor, S.currencyAt(storeUid));
 
 /** Sums in several currencies stand side by side: nothing here knows a rate. */
-export const sums = (m: Map<string, number>) =>
-  m.size ? [...m].map(([c, n]) => formatMoney(n, c, c !== S.currencyAt())).join(" + ") : money(0);
+export const sums = (m: Map<string, number>) => (m.size ? [...m].map(([c, n]) => moneyIn(n, c)).join(" + ") : money(0));
 
-export const plain = (minor: number, storeUid = "") => plainMoney(minor, S.currencyAt(storeUid));
+export const plain = (minor: number, storeUid = "") => plainMoney(minor, S.currencyAt(storeUid), NUMBERS);
 
 export const readPrice = (text: string, storeUid = "") => parseMoney(text, S.currencyAt(storeUid));
+
+/** What was typed as an amount: 1.24 or 1,24. NaN when it is no number. */
+export const typedNumber = (text: string) => Number(plainDigits(text).replace(/[,٫]/, "."));
 
 const CENT = new Set(["USD", "CAD", "AUD", "NZD"]);
 
@@ -60,16 +60,43 @@ export const perUnit = (
   u: ReturnType<typeof unitPrice>,
   storeUid: string,
   /** By the pound, as meat and produce are priced. */ pound = false,
-) => formatUnitPrice(u, S.region().measures, n => money(n, storeUid), CENT.has(S.currencyAt(storeUid)), pound);
+) =>
+  formatUnitPrice(
+    u,
+    S.region().measures,
+    n => money(n, storeUid),
+    CENT.has(S.currencyAt(storeUid)),
+    pound,
+    fixedNumber,
+  );
+
+/** "1.5 lb", "4 × 6.5 oz" */
+export const sizeText = (s: Size | null, pack?: Pack | null) => formatSize(s, pack, plainNumber);
 
 export const hint = { seen: S.hintSeen, see: S.seeHint };
 
-/** "Euro (EUR)", in the phone's language. */
+/** "Euro (EUR)" */
 export const currencyName = (c: string) => {
   try {
-    const n = new Intl.DisplayNames(undefined, { type: "currency" }).of(c);
+    const n = new Intl.DisplayNames("en", { type: "currency" }).of(c);
     return n && n !== c ? `${n} (${c})` : c;
   } catch {
     return c;
   }
+};
+/** Every currency, by its name. */
+export const currencies = () =>
+  CURRENCIES.map(code => ({ code, name: currencyName(code) })).sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+const LETTERS: Record<string, string> = { ß: "ss", æ: "ae", œ: "oe", ø: "o", ł: "l", đ: "d", ı: "i" };
+/** A text to search in or for: "creme brulee" finds Crème Brûlée. */
+export const loose = (s: string) => {
+  const t = keyOf(s);
+  return /^[\x20-\x7e]*$/.test(t)
+    ? t
+    : t
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .normalize("NFC")
+        .replace(/[ßæœøłđı]/g, c => LETTERS[c]!);
 };

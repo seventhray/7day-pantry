@@ -21,7 +21,7 @@
   white-space: nowrap;
   font-size: max(0.85rem, 11px);
   min-width: 5.6em;
-  text-align: right;
+  text-align: end;
 }
 .cat-list button:disabled {
   opacity: 0.4;

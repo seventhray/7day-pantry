@@ -20,6 +20,7 @@ const browser = await puppeteer.launch({
   env: { ...process.env, LANGUAGE: "de_DE", LANG: "de_DE.UTF-8" },
 });
 const p = await browser.newPage();
+await p.emulateTimezone("Europe/Berlin");
 await p.setViewport({ width: 390, height: 780, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 p.on("pageerror", e => console.log("page error:", e instanceof Error ? e.message : e));
 await p.evaluateOnNewDocument(
@@ -34,6 +35,10 @@ const until = async (f: (s: string) => boolean, ms = 6000) => {
     if (f(await text())) return true;
     await sleep(80);
   }
+  return false;
+};
+const until2 = async (q: Page, expression: string, ms = 5000) => {
+  for (const end = Date.now() + ms; Date.now() < end; await sleep(80)) if (await q.evaluate(expression)) return true;
   return false;
 };
 const press = (l: string, sel = "button") =>
@@ -204,5 +209,148 @@ check(
   ),
 );
 await browser.close();
+
+// The demo as a device in another country shows it. The app's words are English everywhere, so its days are too.
+const inPage = (q: Page, expression: string) => q.evaluate(expression) as Promise<any>;
+async function demo(lang: string, zone: string, f: (q: Page, errors: string[]) => Promise<void>) {
+  const b = await puppeteer.launch({
+    executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",
+    headless: true,
+    args: ["--no-sandbox"],
+  });
+  try {
+    const q = await b.newPage(),
+      errors: string[] = [];
+    q.on("pageerror", e => errors.push(e instanceof Error ? e.message : String(e)));
+    await q.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await q.emulateTimezone(zone);
+    await q.evaluateOnNewDocument(
+      `Object.defineProperty(navigator, "language", { get: () => "${lang}" }); Object.defineProperty(navigator, "languages", { get: () => ["${lang}"] });`,
+    );
+    await (await q.createCDPSession()).send("Emulation.setLocaleOverride", { locale: lang });
+    await q.goto(`${APP}/demo`);
+    await q.waitForSelector(".row .price");
+    await f(q, errors);
+  } finally {
+    await b.close();
+  }
+}
+const tab = async (q: Page, name: string) => {
+  await inPage(
+    q,
+    `[...document.querySelectorAll(".bottombar button")].find(b => b.innerText.replace(/[«»]/g, "").trim() === "${name}").click()`,
+  );
+  await sleep(400);
+};
+const DAY = /(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day/g;
+/** Which way round today's date is, in the plan. */
+const today = (q: Page) =>
+  inPage(q, `document.querySelector(".days .day .muted, .day .muted").innerText.trim()`) as Promise<string>;
+
+await Promise.all([
+  demo("de-DE", "Europe/Berlin", async q => {
+    const list = await text(q);
+    check(
+      "the demo in Germany: euros and kilos",
+      /7,49 €\/kg/.test(list) && !/\$|\blb\b/.test(list),
+      list.slice(0, 500),
+    );
+    await tab(q, "Meals");
+    const meals = await text(q);
+    check("…and English days, the date before the month", (meals.match(DAY) ?? []).length >= 7, meals.slice(0, 300));
+    check("…as 26 Dec", /^\d{1,2} [A-Z][a-z]{2,3}$/.test(await today(q)), await today(q));
+  }),
+  demo("en-US", "Europe/Berlin", async q => {
+    check(
+      "a device in Berlin set to English (US) starts in euros",
+      (await text(q)).includes("€"),
+      (await text(q)).slice(0, 300),
+    );
+    await tab(q, "Meals");
+    check("…with dates as its language writes them", /^[A-Z][a-z]{2} \d{1,2}$/.test(await today(q)), await today(q));
+  }),
+  demo("es-MX", "America/Los_Angeles", async q =>
+    check(
+      "a device in California set to Spanish starts in dollars and pounds",
+      /\$3\.49\/lb/.test(await text(q)),
+      (await text(q)).slice(0, 500),
+    ),
+  ),
+  demo("ar-EG", "Africa/Cairo", async q => {
+    const list = await text(q);
+    await tab(q, "Meals");
+    const meals = await text(q);
+    check(
+      "a device set to Arabic has one kind of digits, and English days",
+      !/[٠-٩\u200f]/.test(list + meals) && (meals.match(DAY) ?? []).length >= 7,
+      (list + meals).slice(0, 600),
+    );
+    await tab(q, "Plan");
+    await q.type("input[aria-label='Add an item']", "٢ حليب 3%");
+    await q.keyboard.press("Enter");
+    check(
+      "a name typed in Arabic runs its own way beside an English line",
+      await until2(
+        q,
+        `[...document.querySelectorAll(".row .what bdi")].some(e => e.textContent === "حليب 3%" && e.closest(".row").innerText.includes("×2"))`,
+      ),
+      (await text(q)).slice(-400),
+    );
+  }),
+  // A browser's page translation puts <font> elements where the texts were. That stopped the app before 1.15.0.
+  demo("de-DE", "Europe/Berlin", async (q, errors) => {
+    await inPage(
+      q,
+      `(() => {
+        const off = n => n.parentElement?.closest("[translate=no], script, style, textarea, font");
+        const one = t => {
+          if (!/\\p{L}{2}/u.test(t.data) || off(t)) return;
+          const a = document.createElement("font");
+          a.appendChild(document.createElement("font")).textContent = "«" + t.data + "»";
+          t.replaceWith(a);
+        };
+        const all = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); l.forEach(one); };
+        all(document.body);
+        new MutationObserver(ms => {
+          for (const m of ms) for (const n of m.type === "characterData" ? [m.target] : m.addedNodes)
+            if (n.isConnected) n.nodeType === 3 ? one(n) : n.nodeType === 1 && n.tagName !== "FONT" && all(n);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      })()`,
+    );
+    const of = (sel: string) =>
+      inPage(q, `document.querySelector(${JSON.stringify(sel)})?.innerText ?? ""`) as Promise<string>;
+    check(
+      "a translated page keeps the names people typed",
+      (await of(".row .what")) === "Bananas" && /«/.test(await text(q)),
+      await of(".row .what"),
+    );
+    await tab(q, "Shop");
+    const before = await of(".tripbar");
+    await inPage(q, `document.querySelector(".row .check").click()`);
+    await sleep(500);
+    const after = await of(".tripbar");
+    check("…its numbers move on", /10 items/.test(before) && /9 items/.test(after), `${before} | ${after}`);
+    for (let i = 0; i < 2; i++) {
+      await tab(q, "Recipes");
+      for (const typed of ["tacos", "zzz", ""]) {
+        await q.click("input[aria-label='Search recipes']", { count: 3 });
+        typed ? await q.type("input[aria-label='Search recipes']", typed) : await q.keyboard.press("Backspace");
+        await sleep(150);
+      }
+      await inPage(q, `document.querySelector(".recipe-row, .recipes button")?.click()`);
+      await sleep(300);
+      await tab(q, "Meals");
+      await tab(q, "Plan");
+      await inPage(
+        q,
+        `[...document.querySelectorAll("button")].find(b => b.innerText.includes("Hardware store")).click()`,
+      );
+      await sleep(250);
+      await inPage(q, `[...document.querySelectorAll("button")].find(b => b.innerText.includes("Groceries")).click()`);
+      await sleep(250);
+    }
+    check("…and nothing in it breaks", errors.length === 0 && !!(await of(".bottombar")), errors.join(" | "));
+  }),
+]);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

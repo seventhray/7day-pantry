@@ -762,7 +762,7 @@ try {
   );
   check(
     "…its ingredients lined up on the left",
-    await ann.$eval(".ingredients.reading li", e => getComputedStyle(e).textAlign === "left"),
+    await ann.$eval(".ingredients.reading li", e => ["left", "start"].includes(getComputedStyle(e).textAlign)),
   );
   await ann.evaluate(() => ([...document.querySelectorAll(".steps-list .step-done")][0] as HTMLElement).click());
   check("tapping a step crosses it off while cooking", !!(await ann.$(".steps-list .step.done")));

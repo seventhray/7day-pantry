@@ -27,7 +27,7 @@
   min-width: 0;
   display: grid;
   gap: 1px;
-  text-align: left;
+  text-align: start;
   line-height: 1.25;
   padding: calc(var(--u) * 7) 0;
   min-height: calc(var(--u) * 42);

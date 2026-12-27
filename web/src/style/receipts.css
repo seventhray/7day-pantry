@@ -48,11 +48,11 @@
   width: 100%;
 }
 .receipt-each.weighed > input {
-  padding-right: 2.1em;
+  padding-inline-end: 2.1em;
 }
 .receipt-each > span {
   position: absolute;
-  right: 0.5em;
+  inset-inline-end: 0.5em;
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
@@ -64,7 +64,7 @@
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--u) * 6);
-  text-align: left;
+  text-align: start;
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
@@ -191,7 +191,7 @@
   min-height: calc(var(--u) * 40);
 }
 .receipt-row input {
-  text-align: right;
+  text-align: end;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .receipt-head {
@@ -206,8 +206,8 @@
   color: var(--muted);
 }
 .receipt-head span:not(:first-child) {
-  text-align: right;
-  padding-right: calc(var(--u) * 6);
+  text-align: end;
+  padding-inline-end: calc(var(--u) * 6);
 }
 .receipt-as {
   font-size: max(0.8rem, 11px);
@@ -228,8 +228,7 @@
 }
 .receipt-total ~ .primary {
   flex: 0 1 auto;
-  padding-left: calc(var(--u) * 20);
-  padding-right: calc(var(--u) * 20);
+  padding-inline: calc(var(--u) * 20);
 }
 .add-line {
   align-self: flex-start;

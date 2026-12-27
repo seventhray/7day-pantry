@@ -1,10 +1,11 @@
 // An item at a store: products, prices and sizes.
 import { useState, useRef, useEffect } from "react";
+import { Typed } from "./fields.tsx";
 import { otherBarcode, sameProduct, sizesAgree, type Sized } from "../../../shared/same-product.ts";
-import { formatSize, readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
+import { readSize, unitPrice, asPack, printedOf, parseSize } from "../../../shared/sizes.ts";
 import { searchLink, readPastedLink, domainOf, readsPrice } from "../../../shared/stores.ts";
 import { has } from "../extras.ts";
-import { money, plain, readPrice, about, perUnit } from "../format.ts";
+import { money, plain, readPrice, about, perUnit, sizeText } from "../format.ts";
 import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
@@ -129,7 +130,7 @@ export function StoreOption({
           aria-label={`Buy at ${store.name}`}
           onClick={() => (here ? S.unlinkOption(option!.uid) : S.linkOption(name, store.uid, "", ""))}
         >
-          {here && <CheckIcon size={14} />} {store.name}
+          {here && <CheckIcon size={14} />} <Typed>{store.name}</Typed>
         </button>
         <span>
           {search && (
@@ -163,10 +164,12 @@ export function StoreOption({
               rel="noreferrer"
               onClick={() => S.noteOpened(name, store.uid, option.product, option.url)}
             >
-              {option.product} <OpenIcon size={13} />
+              <Typed>{option.product}</Typed> <OpenIcon size={13} />
             </a>
           ) : (
-            <span className="muted">{option.product}</span>
+            <span className="muted">
+              <Typed>{option.product}</Typed>
+            </span>
           )}
           <button
             className="plain small"
@@ -242,7 +245,7 @@ export function StoreOption({
                   setSizes(null);
                 }}
               >
-                {[formatSize({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack), o.price >= 0 && money(o.price, store.uid)]
+                {[sizeText({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack), o.price >= 0 && money(o.price, store.uid)]
                   .filter(Boolean)
                   .join(", ")}
               </button>
@@ -291,7 +294,7 @@ export function StoreOption({
       )}
       {reading && (
         <p className="muted small-note" role="status">
-          Reading the price from {store.name}'s page…
+          Reading the price from <Typed>{store.name}</Typed>'s page…
         </p>
       )}
       {error && (
@@ -368,12 +371,12 @@ function OfferRow({
 }) {
   const [price, setPrice] = useState(offer && offer.price >= 0 ? plain(offer.price, store.uid) : "");
   const [size, setSize] = useState(
-    offer ? formatSize(offer.sizeQty > 0 ? { qty: offer.sizeQty, unit: offer.sizeUnit } : null, offer.pack) : "",
+    offer ? sizeText(offer.sizeQty > 0 ? { qty: offer.sizeQty, unit: offer.sizeUnit } : null, offer.pack) : "",
   );
   // A size or price set elsewhere (a found product, another phone) shows here unless this field is being typed in.
   const whole = offer && offer.sizeQty > 0 ? { qty: offer.sizeQty, unit: offer.sizeUnit } : null,
     pack = offer?.pack ?? null,
-    shownSize = formatSize(whole, pack);
+    shownSize = sizeText(whole, pack);
   const shownPrice = offer && offer.price >= 0 ? plain(offer.price, store.uid) : "";
   const editing = useRef(false);
   useEffect(() => {
@@ -433,7 +436,7 @@ function OfferRow({
   };
   const what = first ? "" : `${offer?.product || "another size"} `;
   const blur = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) (e.target as HTMLInputElement).blur();
   };
   return (
     <div className="offer">
@@ -447,7 +450,7 @@ function OfferRow({
               rel="noreferrer"
               onClick={() => S.noteOpened(name, store.uid, offer.product, offer.url)}
             >
-              {offer.product} <OpenIcon size={13} />
+              <Typed>{offer.product}</Typed> <OpenIcon size={13} />
             </a>
           ) : (
             offer.product
@@ -517,9 +520,9 @@ function OfferRow({
         <span />
       )}
       {pack && whole && (
-        <div className="offer-pack" role="group" aria-label={`What ${formatSize(printedOf(whole, pack))} is`}>
+        <div className="offer-pack" role="group" aria-label={`What ${sizeText(printedOf(whole, pack))} is`}>
           <span className="muted">
-            {pack.count} in it. {formatSize(printedOf(whole, pack))} is
+            {pack.count} in it. {sizeText(printedOf(whole, pack))} is
           </span>
           <button
             className={pack.how === "each" ? "chip small on" : "chip small"}
@@ -642,7 +645,7 @@ export function AskPrice({ ask }: { ask: S.Opened }) {
   const offers = d.storePrices.filter(p => p.key === key && p.storeUid === st.uid);
   const o = offers.find(x => x.url === ask.url);
   const sz = o?.sizeQty ? { qty: o.sizeQty, unit: o.sizeUnit } : parseSize(ask.product);
-  const what = [ask.product || ask.name, sz ? formatSize(sz) : ""].filter(Boolean).join(", ");
+  const what = [ask.product || ask.name, sz ? sizeText(sz) : ""].filter(Boolean).join(", ");
   const cents = readPrice(price, st.uid) || -1;
   const save = () => {
     if (cents < 0) return;
@@ -680,7 +683,9 @@ export function AskPrice({ ask }: { ask: S.Opened }) {
       }}
     >
       <label>
-        Price at {st.name} for {what}?
+        <span>
+          Price at <Typed>{st.name}</Typed> for {what}?
+        </span>
         <span className="inline">
           <input
             value={price}

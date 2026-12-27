@@ -1,10 +1,9 @@
 // Settings: lists, tabs, region, error reports.
 import { useState } from "react";
-import { CURRENCIES } from "../../../shared/money.ts";
 import { SPOT_NAMES, setSpot, useSpot, type Spot } from "../add-spot.ts";
 import { mayReport, setMayReport } from "../crash.ts";
 import { has } from "../extras.ts";
-import { currencyName } from "../format.ts";
+import { currencies } from "../format.ts";
 import * as S from "../store.ts";
 import { useTheme } from "./Appearance.tsx";
 import { ListsSettings } from "./Lists.tsx";
@@ -26,9 +25,9 @@ function RegionSettings() {
         aria-label="Currency"
         onChange={e => set({ currency: e.target.value })}
       >
-        {CURRENCIES.map(c => (
-          <option key={c} value={c}>
-            {currencyName(c)}
+        {currencies().map(c => (
+          <option key={c.code} value={c.code}>
+            {c.name}
           </option>
         ))}
       </select>

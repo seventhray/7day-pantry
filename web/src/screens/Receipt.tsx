@@ -1,5 +1,7 @@
 // Scanning a receipt, and checking what was read before it is saved.
 import { useState, useMemo, useEffect, useLayoutEffect } from "react";
+import { Typed } from "./fields.tsx";
+import { fixedNumber, plainNumber, dayAndDate } from "../locale.ts";
 import { MAX_PRICE } from "../../../shared/money.ts";
 import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
 import { textKey, plainName, likeness } from "../../../shared/receipt-ocr.ts";
@@ -9,7 +11,7 @@ import { parseSize, readSize } from "../../../shared/sizes.ts";
 import { priceFits } from "../../../shared/totals.ts";
 import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
-import { money, plain, readPrice, shortDay } from "../format.ts";
+import { money, plain, readPrice, typedNumber, longDate } from "../format.ts";
 import { useFoot } from "../hooks.ts";
 import { type Op, called, isProduct, receiptOffer, sameSize } from "../overlay.ts";
 import { keyOf, MAX_AMOUNT } from "../parse.ts";
@@ -128,11 +130,11 @@ function sinceTotals(x: Draft & { price?: string }): Draft {
   if (x.price === undefined) return x;
   const { price, ...rest } = x,
     weight = weightOf(x.l),
-    qty = weight?.qty ?? Math.max(1, Math.round(Number(x.qty)) || 1),
+    qty = weight?.qty ?? Math.max(1, Math.round(typedNumber(x.qty)) || 1),
     total = readPrice(price);
   return {
     ...rest,
-    qty: String(qty),
+    qty: plainNumber(qty, 4),
     ...(total === x.l.total ? {} : { each: total ? plain(Math.round(total / qty)) : "" }),
   };
 }
@@ -142,7 +144,7 @@ function HereNote({ scan }: { scan: Scan }) {
   const said = !S.phoneReads()
     ? ""
     : scan.ms
-      ? `Read on this device in ${(scan.ms / 1000).toFixed(1)} s. The photo wasn't sent.`
+      ? `Read on this device in ${fixedNumber(scan.ms / 1000, 1)} s. The photo wasn't sent.`
       : BY_SERVER[scan.byServer ?? ""];
   return said ? (
     <p className="muted small-note" role="status">
@@ -215,7 +217,7 @@ export function ReceiptSheet({
     ); // taken off the list meanwhile
     const read = rc.lines.map((l, i): Draft => {
       if (old[i]?.touched) return { ...old[i], l: { ...old[i].l, total: l.total, each: l.each, discount: l.discount } };
-      const fields = { l, name: l.match || l.name, qty: String(weightOf(l)?.qty ?? l.qty), touched: false };
+      const fields = { l, name: l.match || l.name, qty: plainNumber(weightOf(l)?.qty ?? l.qty, 4), touched: false };
       if (l.fee) return { ...fields, choice: "skip" };
       const k = called(d.also, d.known, l.match || l.name).key,
         on = items.filter(x => x.key === k).sort(rank)[0],
@@ -276,7 +278,7 @@ export function ReceiptSheet({
   // The line's total is what the receipt prints and what its sums confirm. The price of one follows from it, also when
   // the quantity is put right, until the person writes a price of one: then the total follows from that.
   const qtyOf = (x: Draft) => {
-      const n = Number(x.qty.replace(",", ".")),
+      const n = typedNumber(x.qty),
         weight = weightOf(x.l);
       return Math.min(MAX_AMOUNT, weight ? (n > 0 ? n : weight.qty) : Math.max(1, Math.round(n) || 1));
     },
@@ -645,13 +647,13 @@ export function ReceiptSheet({
           </label>
           <p className="muted small-note" role="status">
             Read as {receipt.store || "an unnamed store"}
-            {receipt.date ? `, ${receipt.date}` : ""}. {receipt.lines.length} lines.
+            {receipt.date ? `, ${longDate(receipt.date)}` : ""}. {receipt.lines.length} lines.
             {naming && (scan!.waits === "signal" ? " New names will load when you're online." : " Matching names…")}
           </p>
           <HereNote scan={scan!} />
           {again && (
             <p className="error" role="status">
-              This receipt was confirmed on {shortDay(again.at)}
+              This receipt was confirmed on {dayAndDate(again.at)}
               {again.by ? ` by ${again.by}` : ""}. Confirming it again records it twice.
             </p>
           )}
@@ -687,7 +689,9 @@ export function ReceiptSheet({
                       aria-haspopup="dialog"
                       onClick={() => setPicking(i)}
                     >
-                      <span>{shownAs(x)}</span>
+                      <span>
+                        <Typed>{shownAs(x)}</Typed>
+                      </span>
                       <DownIcon size={16} />
                     </button>
                     <input
@@ -946,7 +950,9 @@ function ItemPicker({
                         className="past-name"
                         onClick={() => onPick({ choice: h.choice, name: h.name, meant: h.choice === "new" })}
                       >
-                        <b>{h.name}</b>
+                        <b>
+                          <Typed>{h.name}</Typed>
+                        </b>
                       </button>
                     </li>
                   ))}

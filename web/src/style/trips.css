@@ -1,8 +1,7 @@
 /* The bottom bar and shopping trips. */
 .bottombar {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   z-index: 5;
   display: flex;
@@ -47,8 +46,7 @@
 } /* the tab is not told by its color alone */
 .tripbar {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: var(--bar, 64px);
   z-index: 5;
   min-height: calc(var(--u) * 60);
@@ -65,7 +63,7 @@
 }
 [data-add-in-bar] .tripbar {
   min-height: calc(var(--u) * 68);
-  padding-right: calc(var(--u) * 84);
+  padding-inline-end: calc(var(--u) * 84);
 }
 .tripbar b {
   font-size: 1.15rem;
@@ -129,7 +127,7 @@
   box-shadow: inset 3px 0 0 var(--fresh);
 }
 .new-tag {
-  margin-left: calc(var(--u) * 8);
+  margin-inline-start: calc(var(--u) * 8);
   padding: 1px calc(var(--u) * 6);
   border-radius: var(--small-radius);
   font-size: max(0.7rem, 11px);

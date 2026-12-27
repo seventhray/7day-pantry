@@ -8,8 +8,8 @@ android {
         minSdk 24
         targetSdk 36
         // Play takes no versionCode twice: raise both for every upload.
-        versionCode 6
-        versionName '1.1.0'
+        versionCode 7
+        versionName '1.1.1'
         resValue 'string', 'site', 'https://7daypantry.com'
         resValue 'string', 'host', '7daypantry.com'
     }

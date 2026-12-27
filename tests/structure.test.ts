@@ -141,6 +141,25 @@ for (const f of fs.readdirSync(path.join(root, "web/src/style"))) {
 }
 check("every corner in the app is one of four, or round", shapes.length === 0, shapes.join("; "));
 
+// Every region: a date or number is written by locale.ts, and a layout says start and end, so it also fits a language
+// written from the right.
+const fixed: string[] = [];
+for (const file of [...uses.keys()].filter(f => f.startsWith("web/src/") && f !== "web/src/locale.ts"))
+  for (const [found] of fs
+    .readFileSync(path.join(root, file), "utf8")
+    .matchAll(/toLocale(?:Date|Time)?String\(|new Intl\.(?:NumberFormat|DateTimeFormat|Collator)\(/g))
+    fixed.push(`${file}: ${found}`);
+check("dates and numbers are written in one place", fixed.length === 0, fixed.join("; "));
+const sided: string[] = [];
+for (const f of fs.readdirSync(path.join(root, "web/src/style")))
+  for (const [found] of fs
+    .readFileSync(path.join(root, "web/src/style", f), "utf8")
+    .matchAll(
+      /(?:margin|padding|border)-(?:left|right)[^;]*;|\n\s*(?:left|right): (?!50%)[^;]+;|text-align: (?:left|right)/g,
+    ))
+    sided.push(`${f}: ${found.trim()}`);
+check("the layout says start and end, not left and right", sided.length === 0, sided.join("; "));
+
 // Suites run side by side, and two that listen at the same port only pass by luck. 4280 and 4291 are npm run dev's.
 const ports = new Map<string, Set<string>>();
 for (const f of fs.readdirSync(path.join(root, "tests")).filter(f => f.endsWith(".test.ts")))

@@ -1,5 +1,6 @@
 // A shopping trip: the bar with its total, and Done shopping.
 import { useState, useEffect } from "react";
+import { Typed } from "./fields.tsx";
 import { sums } from "../format.ts";
 import { amount } from "../parse.ts";
 import * as S from "../store.ts";
@@ -186,7 +187,9 @@ export function CheckoutSheet({
           <ul className="plainlist checkout-left">
             {left.map(x => (
               <li key={x.uid}>
-                <b>{x.name}</b>
+                <b>
+                  <Typed>{x.name}</Typed>
+                </b>
                 {amount(x.qty, x.unit) && <span className="qty"> {amount(x.qty, x.unit)}</span>}
                 {recent(x) && (
                   <span className="muted">

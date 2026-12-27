@@ -27,8 +27,7 @@
 }
 .selectbar {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: var(--bar, 64px);
   z-index: 6;
   max-width: var(--page);
@@ -88,12 +87,13 @@
 
 /* Done shopping check (release roadmap 1) */
 .checkout-checks li {
-  padding: calc(var(--u) * 6) 0 calc(var(--u) * 6) calc(var(--u) * 26);
+  padding-block: calc(var(--u) * 6);
+  padding-inline: calc(var(--u) * 26) 0;
   position: relative;
 }
 .checkout-checks li::before {
   position: absolute;
-  left: 2px;
+  inset-inline-start: 2px;
   font-weight: 700;
 }
 .checkout-checks li.ok::before {
@@ -126,7 +126,8 @@
   justify-content: space-between;
   gap: calc(var(--u) * 8);
   margin: calc(var(--u) * 6) 0;
-  padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 12);
+  padding-block: calc(var(--u) * 8);
+  padding-inline: calc(var(--u) * 12) calc(var(--u) * 6);
   border-radius: var(--card-radius);
   background: color-mix(in srgb, var(--fresh) 14%, var(--bg));
   border: 1px solid color-mix(in srgb, var(--fresh) 40%, var(--bg));

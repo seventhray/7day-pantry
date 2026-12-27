@@ -1,5 +1,6 @@
 // Days of the meal plan.
 import { useState, useEffect } from "react";
+import { weekday } from "./locale.ts";
 
 /** A local calendar day as YYYY-MM-DD. */
 export const dayKey = (d: Date) =>
@@ -33,23 +34,5 @@ export function dayName(key: string) {
   if (key === today) return "Today";
   if (key === tomorrow) return "Tomorrow";
   const [y, m, d] = key.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "long" });
-}
-
-export const shortDate = (d: Date) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-
-/** The day the device's region starts its week on, as Date.getDay() counts: 0 is Sunday. */
-export function weekStart(): number {
-  try {
-    const l = new Intl.Locale(navigator.language) as Intl.Locale & {
-      getWeekInfo?: () => { firstDay: number };
-      weekInfo?: { firstDay: number };
-    };
-    const first = (l.getWeekInfo?.() ?? l.weekInfo)?.firstDay;
-    if (first) return first % 7;
-    // Firefox does not say
-    return ["US", "CA", "MX", "BR", "JP", "KR", "IL", "IN", "ZA"].includes(l.maximize().region ?? "") ? 0 : 1;
-  } catch {
-    return 0;
-  }
+  return weekday(new Date(y, m - 1, d));
 }

@@ -265,6 +265,20 @@ again. The devices send what the copy lacks: each keeps its last 500 changes for
 - **Colors** come from three choices: brightness, color theme and accent (`web/src/colors.ts`). Text keeps 4.5:1 in all of them.
 - **Accessibility:** WCAG 2.2 AA, requirement by requirement in [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md). Everything works by keyboard, and rows can be moved without dragging.
 
+### In other countries
+
+The app's words are English. How it writes the rest depends on the device, in one file (`web/src/locale.ts`):
+
+- **Days and months** are in English, in the order and with the clock of the region in the device's language: 26 Dec and 14:05 in Germany.
+- **Numbers and prices** are written as that region does ("3,49 €"), always in the digits 0 to 9. Digits typed in other scripts are read too
+  (`shared/digits.ts`).
+- **Currency and units** of a new household follow the device's clock, and its language only when the browser doesn't tell which country a clock
+  belongs to.
+- **Dates on receipts** are read by the receipt's currency, since 3/4 is March 4 in the US and April 3 in most other places.
+- **What people type** stands in `Typed` (`web/src/screens/fields.tsx`): it keeps its own direction, and a browser that translates the page
+  leaves it alone. `web/src/translated.ts` lets React and such a browser work on the same page.
+- **Styles** say start and end, not left and right, so they also fit a language written from the right.
+
 ## Not there yet
 
 - Other languages. Item names can be in any script, but sections, units and ingredients are read as English.

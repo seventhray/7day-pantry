@@ -1,5 +1,7 @@
 // Money in any currency, and sizes in either system (shared/money.ts, shared/sizes.ts). npx tsx tests/money.test.ts
 import {
+  CURRENCIES,
+  currencyOfRegion,
   currencyOfSite,
   digitsOf,
   formatMoney,
@@ -9,7 +11,7 @@ import {
   priceIn,
   storeCurrency,
 } from "../shared/money.ts";
-import { baseOf, formatUnitPrice, parseSize, unitPrice } from "../shared/sizes.ts";
+import { baseOf, formatSize, formatUnitPrice, parseSize, unitPrice } from "../shared/sizes.ts";
 import { amount, parseEntry } from "../web/src/parse.ts";
 
 let passed = 0,
@@ -98,7 +100,39 @@ is(
   [minorOf(3.49, "EUR"), minorOf("3.49", "USD"), minorOf(300, "JPY"), minorOf("x", "USD"), minorOf(19.99, "USD")],
   [349, 349, 300, -1, 1999],
 );
-is("digits", ["USD", "JPY", "KWD"].map(digitsOf), [2, 0, 3]);
+is("digits", ["USD", "JPY", "KWD", "TND", "XOF", "KES"].map(digitsOf), [2, 0, 3, 3, 0, 2]);
+is(
+  "every region has its currency",
+  [CURRENCIES.length > 150, ...["US", "de", "TZ", "CO", "PS", "SN"].map(currencyOfRegion), currencyOfRegion("AQ")],
+  [true, "USD", "EUR", "TZS", "COP", "ILS", "XOF", ""],
+);
+is(
+  "a website's ending tells the currency, but for those used everywhere",
+  ["rewe.de", "x.co.tz", "shop.co", "store.me", "x.io", "coles.com.au"].map(currencyOfSite),
+  ["EUR", "TZS", "", "", "", "AUD"],
+);
+is(
+  "digits of other scripts",
+  [parseMoney("٣٫٤٩", "USD"), parseMoney("۳٬۵۰۰", "IRR"), parseMoney("३.४९", "INR"), parseMoney("３.４９", "USD")],
+  [349, 3500, 349, 349],
+);
+is(
+  "…in an entry, where a name keeps its own",
+  [parseEntry("٢ حليب"), parseEntry("نوع ٣ أرز")].map(e => [e.qty, e.name]),
+  [
+    [2, "حليب"],
+    [1, "نوع ٣ أرز"],
+  ],
+);
+is(
+  "a size as the region writes it, read back the same",
+  [
+    formatSize({ qty: 1.5, unit: "kg" }, null, n => String(n).replace(".", ",")),
+    parseSize("1,5 kg")?.qty,
+    parseSize("0,25 L")?.qty,
+  ],
+  ["1,5 kg", 1.5, 0.25],
+);
 
 is(
   "metric sizes",
