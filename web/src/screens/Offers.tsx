@@ -10,7 +10,7 @@ import { keyOf } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
 import { CheckIcon, OpenIcon, PlusIcon, CloseIcon } from "./icons.tsx";
-import { t } from "../words.ts";
+import { apart, commas, t } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 /** Nothing says that these are two sizes. */
@@ -247,9 +247,10 @@ export function StoreOption({
                   setSizes(null);
                 }}
               >
-                {[sizeText({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack), o.price >= 0 && money(o.price, store.uid)]
-                  .filter(Boolean)
-                  .join(", ")}
+                {commas(
+                  sizeText({ qty: o.sizeQty, unit: o.sizeUnit }, o.pack),
+                  o.price >= 0 && money(o.price, store.uid),
+                )}
               </button>
             ))}
           </div>
@@ -479,7 +480,7 @@ function OfferRow({
       <input
         className="offer-size"
         value={size}
-        placeholder={S.region().measures === "metric" ? "500 g" : "64 oz"}
+        placeholder={apart(S.region().measures === "metric" ? "500 g" : "64 oz")}
         aria-label={
           what
             ? t("Size for {product} at {store}", { product: what, store: store.name })
@@ -664,7 +665,7 @@ export function AskPrice({ ask }: { ask: S.Opened }) {
   const offers = d.storePrices.filter(p => p.key === key && p.storeUid === st.uid);
   const o = offers.find(x => x.url === ask.url);
   const sz = o?.sizeQty ? { qty: o.sizeQty, unit: o.sizeUnit } : parseSize(ask.product);
-  const what = [ask.product || ask.name, sz ? sizeText(sz) : ""].filter(Boolean).join(", ");
+  const what = commas(ask.product || ask.name, sz && sizeText(sz));
   const cents = readPrice(price, st.uid) || -1;
   const save = () => {
     if (cents < 0) return;

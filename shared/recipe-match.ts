@@ -3,6 +3,7 @@
  * a recipe has besides: its ingredients and the page it is from. Nothing is decided here for good: the import page
  * shows what was found and the person says what to do with it.
  */
+import { unmarked } from "./letters.ts";
 import { likeness } from "./receipt-ocr.ts";
 import { ingredientItem } from "./ingredients.ts";
 import { saying } from "./same-words.ts";
@@ -12,12 +13,10 @@ export type Dish = { name: string; source: string; ingredients: string };
 const PRAISE =
   /\b(?:the|a|an|my|our|best|easy|easiest|simple|quick|perfect|perfectly|favou?rite|homemade|classic|copycat|authentic|traditional|ultimate|famous|amazing|delicious|super|really|ever|recipe|recipes|style|version|how to make|from scratch)\b/gi;
 export const dishName = (n: string) =>
-  n
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
+  unmarked(n.normalize("NFKC"))
     .replace(/\([^)]*\)/g, " ")
     .replace(PRAISE, " ")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()
     .toLowerCase();
 /** A page's address without what tracks a visitor, or "" when it has none or it is only a site's front page. */
@@ -62,11 +61,8 @@ function read(d: Dish): Read {
     if (!it) continue;
     lines.add(saying(l));
     if (it.pantry) continue; // salt and water are in everything
-    const ws = it.name
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/\p{M}/gu, "")
-      .split(/[^\p{L}\p{N}]+/u)
+    const ws = unmarked(it.name.toLowerCase().normalize("NFKC"))
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
       .filter(w => w && !SMALL.has(w))
       .map(one);
     if (ws.length) items.set(ws.join(" "), { head: ws.at(-1)!, words: new Set(ws) });

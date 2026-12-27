@@ -12,7 +12,7 @@ import type { Item } from "../store.ts";
 import { unitPx } from "../theme.ts";
 import { CloseIcon, PlusIcon } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
-import { t } from "../words.ts";
+import { along, t } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 /** onAdded: it is in the popup of the +, which closes once something was added. The name is to be said aloud. */
@@ -162,7 +162,7 @@ export function AddBox({
                           {amount(there.qty, there.unit) && ` ${amount(there.qty, there.unit)}`}
                         </>
                       ),
-                      person: there.askedBy,
+                      person: <Typed>{there.askedBy}</Typed>,
                       when: S.ago(there.askedAt),
                     },
                   )}
@@ -204,7 +204,12 @@ export function AddBox({
             <li key={s.name}>
               <button onClick={() => add(s.name)}>
                 <Typed>{s.name}</Typed>
-                {s.of && <span className="muted"> · {s.of}</span>}
+                {s.of && (
+                  <span className="muted">
+                    {" "}
+                    · <Typed>{s.of}</Typed>
+                  </span>
+                )}
                 {s.onList && <span className="muted"> · {t("on the list")}</span>}
               </button>
             </li>
@@ -224,7 +229,9 @@ const fabSize = () => Math.round(56 * unitPx());
 /** A spot's center on the screen now, in pixels. */
 function spotCenter(s: Spot, w: number, h: number, insetTop: number, insetBottom: number): [number, number] {
   const FAB = fabSize();
-  const x = s[1] === "l" ? EDGE + FAB / 2 : s[1] === "r" ? w - EDGE - FAB / 2 : w / 2;
+  // "l" is where a line starts: the right, where the page is mirrored.
+  const side = s[1] === "c" ? 0 : (s[1] === "l" ? -1 : 1) * along,
+    x = w / 2 + side * (w / 2 - EDGE - FAB / 2);
   const y = s[0] === "t" ? insetTop + 72 * unitPx() + FAB / 2 : s[0] === "b" ? h - insetBottom - EDGE - FAB / 2 : h / 2;
   return [x, y];
 }
@@ -297,7 +304,7 @@ export function AddButton({
   const move = (e: React.KeyboardEvent) => {
     const col = { l: 0, c: 1, r: 2 }[spot[1] as "l" | "c" | "r"],
       row = { t: 0, m: 1, b: 2 }[spot[0] as "t" | "m" | "b"];
-    const dc = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0,
+    const dc = e.key === "ArrowLeft" ? -along : e.key === "ArrowRight" ? along : 0,
       dr = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
     if (!dc && !dr) return;
     e.preventDefault();

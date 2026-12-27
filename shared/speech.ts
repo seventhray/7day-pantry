@@ -4,6 +4,8 @@
 //
 // Only a device has a language. The household's rules (home.ts) never read any of this: they give the same answer on
 // every device, whatever its language.
+import { unmarked } from "./letters.ts";
+
 export type Speech = {
   /** The app's own units: how one is written, how more are, then other ways people write it. */
   units: Record<string, readonly string[]>;
@@ -63,13 +65,11 @@ export const either = (english: string, own?: string) => (own ? `${own}|${englis
 
 /** A name as the words below are compared with it: lower case, without accents, with a space at both ends. */
 const said = (s: string) =>
-  ` ${s
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
+  ` ${unmarked(s)
     .replace(/ß/g, "ss")
     .replace(/œ/gi, "oe")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()} `;
 const sectionWords = forSpeech(s => ({
   words: Object.entries(s?.sections ?? {}).flatMap(([section, words]) =>

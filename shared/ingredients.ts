@@ -3,6 +3,7 @@
 // Lines that are headings ("For the sauce:") or not things to buy ("water", "salt and pepper to taste") come back null
 // or marked pantry, for the recipe sheet to leave unticked.
 
+import { inPlainDigits } from "./digits.ts";
 import { either, forSpeech } from "./speech.ts";
 
 const NUM = String.raw`(?:\d+\s*[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])`;
@@ -92,7 +93,7 @@ export const linePatterns = forSpeech(s => {
   const r = s?.recipe,
     flags = r ? "iu" : "i",
     // Letters with accents are letters too: "2 cœurs" is no "2 c".
-    END = r ? String.raw`(?!\p{L})` : "(?![a-z])",
+    END = r ? String.raw`(?![\p{L}\p{M}])` : "(?![a-z])",
     to = either("to|or", s?.times.to),
     RANGE = String.raw`${NUM}(?:\s+${NUM})?(?:\s*(?:-|–|${to})\s*${NUM})?`,
     UNIT = `(?:${either(UNITS.join("|"), r && Object.values(r.units).join("|"))})${END}`,
@@ -110,7 +111,7 @@ export const linePatterns = forSpeech(s => {
     HOW: new RegExp(String.raw`^(?:${SIZE}|${prep}),?\s+`, flags),
     LIKE: new RegExp(String.raw`^${kind},?\s+`, flags),
     A_KIND: r
-      ? new RegExp(String.raw`(?<!\p{L})${kind}(?![\p{L}\p{N}-])`, "iu")
+      ? new RegExp(String.raw`(?<![\p{L}\p{M}])${kind}(?![\p{L}\p{M}\p{N}-])`, "iu")
       : new RegExp(String.raw`\b${kind}(?![\w-])`, "i"),
     ALL_HOW: new RegExp(String.raw`^\s*(?:${prep}\s*)*$`, flags),
     /** An amount after the name: "chicken breast 2 lb". */
@@ -122,14 +123,14 @@ export const linePatterns = forSpeech(s => {
     /** What comes after the name: "; or to taste". */
     AFTER: r
       ? new RegExp(
-          String.raw`\s*[,;].*$|(?<!\p{L})(?:to taste|as needed|for serving|for garnish|optional|${r.aside})(?!\p{L}).*$`,
+          String.raw`\s*[,;].*$|(?<![\p{L}\p{M}])(?:to taste|as needed|for serving|for garnish|optional|${r.aside})(?![\p{L}\p{M}]).*$`,
           "iu",
         )
       : /\s*[,;].*$|\b(?:to taste|as needed|for serving|for garnish|optional|or more|plus more.*|if desired)\b.*$/i,
     /** What is done to it, where the language says it after the name: "ajo picado". */
     DONE: r?.prepAfter ? new RegExp(String.raw`(?:\s+(?:${r.prepAfter}))+$`, "iu") : null,
     PANTRY: new RegExp(`^(?:${either(PANTRY, r?.pantry)})$`, flags),
-    HEADING: r ? new RegExp(`^(?:for the|${r.heading})(?!\\p{L})`, "iu") : /^for the\b/i,
+    HEADING: r ? new RegExp(`^(?:for the|${r.heading})(?![\\p{L}\\p{M}])`, "iu") : /^for the\b/i,
   };
 });
 
@@ -140,7 +141,7 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
     .trim();
   const { LEAD, HOW, BEFORE_NAME, AFTER, DONE, PANTRY, HEADING } = linePatterns();
   if (!lineText || /:$/.test(lineText) || HEADING.test(lineText)) return null;
-  let s = lineText.replace(LEAD, "");
+  let s = lineText.slice(LEAD.exec(inPlainDigits(lineText))?.[0].length ?? 0);
   for (let i = 0; i < 3; i++) s = s.replace(HOW, m => (/,\s+$/.test(m) ? m : ""));
   s = s
     .replace(/\([^)]*\)/g, " ") // (15 oz), (optional)

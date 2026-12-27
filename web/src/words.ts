@@ -2,22 +2,20 @@
 // them in its own words, found by the English one. A text without one stays English. tests/words.test.ts checks that no
 // file lacks any.
 import { DEMO } from "./demo-apart.ts";
-import { speak, type Speech } from "../../shared/speech.ts";
+import { speak } from "../../shared/speech.ts";
+import { LANGUAGES, ownOf, type Language } from "./languages.ts";
+import { bestLanguage, fromTheRight, MADE_UP } from "./which-language.ts";
 
-/** In their own names, as people look for them. */
-export const LANGUAGES = { en: "English", es: "Español", fr: "Français", de: "Deutsch" } as const;
-export type Language = keyof typeof LANGUAGES;
-/** A text, or its two forms: for one, and for more. */
-export type Words = Record<string, string | readonly [string, string]>;
+/** Which form of a text a number takes, in a language's own way of counting. */
+export type Forms = (n: number) => number;
+/** A text, or its forms for a number: two in Spanish, six in Arabic. */
+export type Words = Record<string, string | readonly string[]>;
 
-const FILES: Record<Exclude<Language, "en">, () => Promise<{ default: Words; speech: Speech }>> = {
-  es: () => import("./languages/es.ts"),
-  fr: () => import("./languages/fr.ts"),
-  de: () => import("./languages/de.ts"),
-};
 const KEY = "list.language",
-  WAIT_MS = 8000;
-const isOurs = (l: unknown): l is Language => typeof l === "string" && Object.hasOwn(LANGUAGES, l);
+  WAIT_MS = 8000,
+  CODES = LANGUAGES.map(l => l.code);
+const isOurs = (l: unknown): l is Language =>
+  CODES.includes(l as Language) || (l === MADE_UP && !!(import.meta as { env?: { DEV?: boolean } }).env?.DEV);
 
 /** The language picked in Settings, or "" for the device's. The demo keeps nothing: its address says it. */
 export const pickedLanguage = (): Language | "" => {
@@ -29,26 +27,32 @@ export const pickedLanguage = (): Language | "" => {
   }
 };
 /** The first of the device's languages the app has. */
-export const deviceLanguage = (): Language =>
-  (navigator.languages ?? [navigator.language]).map(l => l.split("-")[0]!.toLowerCase()).find(isOurs) ?? "en";
+export const deviceLanguage = (): Language => bestLanguage(navigator.languages ?? [navigator.language], CODES) ?? "en";
 
 /** The language on the screen. Only wordsReady() sets it: with another one the app starts anew. */
 export let language: Language = "en";
+/** 1 where the page runs from left to right, -1 where it is mirrored: for what a finger does, and for what slides. */
+export let along: 1 | -1 = 1;
 let words: Words = {},
-  forms = new Intl.PluralRules("en");
+  form: Forms = n => (n === 1 ? 0 : 1);
 
 /** Before the first screen is drawn. Without the language's file (no connection, never fetched) the app is English. */
 export async function wordsReady(l: Language = pickedLanguage() || deviceLanguage()) {
   if (l !== "en")
     try {
-      const file = await Promise.race([
-        FILES[l](),
-        new Promise<never>((_, no) => setTimeout(no, WAIT_MS, new Error("took too long"))),
-      ]);
-      words = file.default;
-      speak(file.speech);
+      const own = ownOf(l)!,
+        [texts, reads] = await Promise.race([
+          Promise.all([own.texts(), own.speech?.()]),
+          new Promise<never>((_, no) => setTimeout(no, WAIT_MS, new Error("took too long"))),
+        ]);
+      words = texts.default;
+      form = texts.form;
+      speak(reads?.speech ?? null);
       language = l;
-      forms = new Intl.PluralRules(l);
+      if (fromTheRight(l)) {
+        along = -1;
+        document.documentElement.dir = "rtl";
+      }
     } catch (e) {
       console.warn(`no words for ${l}`, e);
     }
@@ -69,12 +73,15 @@ export function pickLanguage(l: Language | "") {
 }
 
 export type Put = Record<string, string | number>;
-const fill = (s: string, put?: Put) => (put ? s.replace(/\{(\w+)\}/g, (all, k) => String(put[k] ?? all)) : s);
+const fill = (s: string, put?: Put, own: (s: string | number) => string = String) =>
+  put ? s.replace(/\{(\w+)\}/g, (all, k) => (put[k] === undefined ? all : own(put[k]!))) : s;
+/** A name, a price or an amount keeps its own order in a line that runs from the right: "$3.49/lb" (Unicode's FSI, PDI). */
+export const apart = (s: string | number) => (along > 0 || s === "" ? String(s) : `\u2068${s}\u2069`);
 /** A text whose English has two meanings says which before a slash: "section/Household". */
 const plainly = (english: string) => english.replace(/^\w+\/(?=\S)/, "");
-const found = (english: string, one = false) => {
+const found = (english: string, n?: number) => {
   const w = Object.hasOwn(words, english) ? words[english]! : plainly(english);
-  return typeof w === "string" ? w : w[one ? 0 : 1];
+  return typeof w === "string" ? w : ((n === undefined ? undefined : w[form(n)]) ?? w.at(-1)!);
 };
 
 /** What was said last in another language, with its English (original()). */
@@ -87,28 +94,36 @@ function said(words: string, english: string) {
 }
 
 /** A text of the app in the language in use. {name} in it is put in from `put`. */
-export const t = (english: string, put?: Put) => said(fill(found(english), put), fill(plainly(english), put));
+export const t = (english: string, put?: Put) => said(fill(found(english), put, apart), fill(plainly(english), put));
 /** A text about a number: "1 item" or "5 items". {n} is the number. */
 export function many(n: number, one: string, more: string, put?: Put) {
   const all = { n, ...put },
     english = fill(n === 1 ? one : more, all);
-  return Object.hasOwn(words, more) ? said(fill(found(more, forms.select(n) === "one"), all), english) : english;
+  return Object.hasOwn(words, more) ? said(fill(found(more, n), all, apart), english) : english;
 }
 /** Marks a text that is kept in English and goes through t() where it is shown. */
 export const w = <T extends string>(english: T): T => english;
 /** Marks a text about a number, for one and for more: many(n, ...pair("{n} egg", "{n} eggs")). */
 export const pair = (one: string, more: string) => [one, more] as const;
-/** Sentences one after the other, without the ones that don't apply. */
-export function together(...sentences: (string | false | null | undefined)[]) {
+type Maybe = string | false | null | undefined;
+const joined = (by: string, parts: Maybe[]) =>
+  parts.filter((s): s is string => !!s).reduce((a, b) => (a ? fill(found(by), { a, b }) : b), "");
+/** Sentences one after the other, without the ones that don't apply. Japanese has no space between them. */
+export function together(...sentences: Maybe[]) {
   const here = sentences.filter((s): s is string => !!s);
-  return said(here.join(" "), here.map(s => originals.get(s) ?? s).join(" "));
+  return said(joined(w("sentences/{a} {b}"), here), here.map(s => originals.get(s) ?? s).join(" "));
 }
+/** Things one after the other: "milk, eggs, bread". Arabic has ، between them. (listOf in locale.ts says "and".) */
+export const commas = (...things: Maybe[]) =>
+  joined(w("things/{a}, {b}"), along > 0 ? things : things.map(s => s && apart(s)));
 /**
  * The English of a text just said, or "" in English. It is shown with the ones a wrong word would do harm in: what is
  * deleted, encrypted or shared (Careful in screens/fields.tsx).
  */
 export const original = (said: string) => originals.get(said) ?? "";
 /** A label in the middle of a sentence. German nouns keep their capital. */
-export const inSentence = (s: string) => (language === "de" ? s : s.toLowerCase());
+export const inSentence = (s: string) => (/^de\b/.test(language) ? s : s.toLocaleLowerCase(language));
+/** A text at the start of a line: "about $5" as "About $5", "mercredi" as "Mercredi". */
+export const titled = (s: string) => s.replace(/^\p{L}/u, c => c.toLocaleUpperCase(language));
 /** For texts with parts of the page in them (screens/rich.tsx). */
 export const parts = (english: string) => found(english).split(/\{(\w+)\}/);

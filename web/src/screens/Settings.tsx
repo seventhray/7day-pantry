@@ -8,7 +8,8 @@ import * as S from "../store.ts";
 import { useTheme } from "./Appearance.tsx";
 import { ListsSettings } from "./Lists.tsx";
 import { Sheet } from "./Sheet.tsx";
-import { t, language, LANGUAGES, pickedLanguage, pickLanguage, type Language } from "../words.ts";
+import { LANGUAGES, type Language } from "../languages.ts";
+import { t, language, pickedLanguage, pickLanguage } from "../words.ts";
 import { Careful } from "./fields.tsx";
 
 /** The household's currency and measures. */
@@ -73,8 +74,8 @@ function LanguageSettings() {
         onChange={e => pickLanguage(e.target.value as Language | "")}
       >
         <option value="">{t("System")}</option>
-        {Object.entries(LANGUAGES).map(([l, name]) => (
-          <option key={l} value={l} lang={l}>
+        {LANGUAGES.map(({ code, name }) => (
+          <option key={code} value={code} lang={code}>
             {name}
           </option>
         ))}

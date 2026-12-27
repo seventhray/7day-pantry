@@ -1,6 +1,6 @@
 // The recipe box: search, sort, export.
 import { useState, useMemo, useEffect } from "react";
-import { Typed } from "./fields.tsx";
+import { Dots, Typed, Written } from "./fields.tsx";
 import { loose } from "../format.ts";
 import { IN_ORDER } from "../locale.ts";
 import { dayKey } from "../days.ts";
@@ -221,12 +221,15 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
         </p>
       )}
       <div className="recipe-find">
-        <input
-          value={q}
-          onChange={e => setQ(e.target.value)}
-          placeholder={t("Search recipes")}
-          aria-label={t("Search recipes")}
-        />
+        {/* Never narrower than its hint: in a longer language the sorting goes under it. */}
+        <span className="as-wide" data-says={t("Search recipes")}>
+          <input
+            value={q}
+            onChange={e => setQ(e.target.value)}
+            placeholder={t("Search recipes")}
+            aria-label={t("Search recipes")}
+          />
+        </span>
         {recipes.length > 1 && (
           <select value={order} onChange={e => setSort(e.target.value)} aria-label={t("Sort recipes")}>
             {SORTS.map(([v, label]) => (
@@ -255,15 +258,14 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
                   <Typed>{r.name}</Typed>
                 </b>
                 <span className="muted">
-                  {[
-                    r.servings,
-                    r.partial && !r.ingredients
-                      ? ""
-                      : many(r.ingredients ? r.ingredients.split("\n").length : 0, "{n} ingredient", "{n} ingredients"),
-                    r.tags,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  <Dots
+                    of={[
+                      r.servings && <Written>{r.servings}</Written>,
+                      (!r.partial || !!r.ingredients) &&
+                        many(r.ingredients ? r.ingredients.split("\n").length : 0, "{n} ingredient", "{n} ingredients"),
+                      r.tags && <Typed>{r.tags}</Typed>,
+                    ]}
+                  />
                 </span>
               </button>
             </li>

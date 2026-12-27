@@ -48,21 +48,28 @@
 }
 .recipe-find {
   display: flex;
+  flex-wrap: wrap;
   gap: calc(var(--u) * 8);
 }
-.recipe-find input {
-  flex: 1 1 0;
-  min-width: 0;
+/* A field that is never narrower than its hint: the hint is there a second time, unseen and without height. */
+.as-wide {
+  flex: 999 1 0;
+  min-width: min-content;
+}
+.as-wide::before {
+  content: attr(data-says);
+  display: block;
+  height: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  padding-inline: calc(var(--u) * 15);
 }
 .recipe-find select {
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   width: auto;
-  max-width: 56%;
+  max-width: 100%;
   field-sizing: content;
   text-overflow: ellipsis;
-}
-[data-fit="tight"] .recipe-find {
-  flex-wrap: wrap;
 }
 [data-fit="tight"] .recipe-find > * {
   flex: 1 1 100%;

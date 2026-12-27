@@ -10,7 +10,7 @@ import * as S from "../store.ts";
 import type { Store } from "../store.ts";
 import { PlusIcon, OpenIcon } from "./icons.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
-import { t } from "../words.ts";
+import { commas, t } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 /** Name a store and, if it has one, pick its website (for search links and Find product). */
@@ -216,7 +216,7 @@ export function AddStoreSheet({ onClose }: { onClose: () => void }) {
     <Sheet title={t("Add a store")} onClose={onClose}>
       <AddStoreForm onAdded={uid => setAdded(a => [...a, uid])} />
       <p className="muted" role="status">
-        {names.length > 0 && t("Added {names}.", { names: names.join(", ") })}
+        {names.length > 0 && t("Added {names}.", { names: commas(...names) })}
       </p>
       <p className="muted small-note">
         {t("Stores with website links can be searched for matching products and prices.")}

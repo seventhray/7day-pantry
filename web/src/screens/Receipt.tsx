@@ -1,6 +1,6 @@
 // Scanning a receipt, and checking what was read before it is saved.
 import { useState, useMemo, useEffect, useLayoutEffect } from "react";
-import { Typed, Careful } from "./fields.tsx";
+import { Dots, Typed, Careful } from "./fields.tsx";
 import { fixedNumber, plainNumber, dayAndDate } from "../locale.ts";
 import { MAX_PRICE } from "../../../shared/money.ts";
 import { countedIn, IGNORED, receiptPrint } from "../../../shared/receipt-names.ts";
@@ -20,7 +20,7 @@ import type { Item } from "../store.ts";
 import { CameraIcon, DownIcon, PlusIcon } from "./icons.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { sortedStores } from "./Stores.tsx";
-import { t, many, w, together } from "../words.ts";
+import { commas, t, many, w, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { heard } from "../heard.ts";
 
@@ -245,7 +245,7 @@ export function ReceiptSheet({
   useLayoutEffect(() => {
     if (!receipt) return;
     // The store: one whose name the receipt's store name contains (or the other way round), else the list's store.
-    const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
     const guess =
       stores.find(
         s =>
@@ -744,7 +744,7 @@ export function ReceiptSheet({
               return (
                 <li key={i} className={x.choice === "skip" ? "receipt-line ignored" : "receipt-line"}>
                   <div className="receipt-as muted">
-                    {byHand ? t("Added by hand") : x.l.text}
+                    {byHand ? t("Added by hand") : <Typed>{x.l.text}</Typed>}
                     {x.l.code ? <span className="mono"> {x.l.code}</span> : null}
                     {qtyOf(x) !== 1 && priceOf(x) > 0 ? ` · ${t("{price} total", { price: inStore(priceOf(x)) })}` : ""}
                     {x.l.size ? ` · ${x.l.size}` : ""}
@@ -814,11 +814,7 @@ export function ReceiptSheet({
                       >
                         {t("Same for {n} more", { n: alike(i).length })}
                       </button>
-                      <span className="muted">
-                        {alike(i)
-                          .map(j => plainName(drafts[j].l.text))
-                          .join(", ")}
-                      </span>
+                      <span className="muted">{commas(...alike(i).map(j => plainName(drafts[j].l.text)))}</span>
                     </div>
                   )}
                 </li>
@@ -1000,8 +996,7 @@ function ItemPicker({
   return (
     <Sheet title={t("Pick an item")} onClose={onClose} close={t("Cancel")}>
       <p className="muted small-note">
-        {printed}
-        {price && ` · ${price}`}
+        <Dots of={[<Typed key="printed">{printed}</Typed>, price]} />
       </p>
       <input
         value={q}

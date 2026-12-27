@@ -41,7 +41,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (hex
   const hue = hexOfHsv({ h: at.h, s: 1, v: 1 }),
     says = (n: number) => `${Math.round(n * 100)}%`;
   return (
-    <div className="picker">
+    <div className="picker" dir="ltr">
       <div
         ref={square}
         className="picker-square"

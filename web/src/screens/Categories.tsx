@@ -13,7 +13,7 @@ import {
   recategorized,
   sameCategory,
 } from "../../../shared/categories.ts";
-import { t, many } from "../words.ts";
+import { along, t, many } from "../words.ts";
 
 type Recipe = S.Recipe;
 /** Stands for the recipes with none: a name never has a comma. */
@@ -49,7 +49,9 @@ export function CategoryBar({ of, onEdit }: { of: ReturnType<typeof useCategory>
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const on = row.current?.querySelector<HTMLElement>(".on");
-    if (on && row.current) row.current.scrollLeft = on.offsetLeft - 60;
+    if (!on || !row.current) return;
+    row.current.scrollLeft =
+      along > 0 ? on.offsetLeft - 60 : on.offsetLeft + on.offsetWidth - row.current.clientWidth + 60;
   }, []); // the one picked before may be far along
   const chip = (v: string, label: string) => (
     <button
@@ -58,7 +60,7 @@ export function CategoryBar({ of, onEdit }: { of: ReturnType<typeof useCategory>
       aria-pressed={of.at === v}
       onClick={() => of.pick(of.at === v ? "" : v)}
     >
-      {label}
+      {v && v !== NONE ? <Typed>{label}</Typed> : label}
     </button>
   );
   return (
@@ -240,7 +242,7 @@ export function CategoryPicker({
                   : put(categoryLine([...on, c]), [c], typed)
               }
             >
-              {c}
+              <Typed>{c}</Typed>
             </button>
           ))}
         </div>

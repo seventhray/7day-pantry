@@ -6,6 +6,7 @@ import * as S from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import * as T from "../timers.ts";
 import { CloseIcon, PauseIcon, PlayIcon, TimerIcon } from "./icons.tsx";
+import { Written } from "./fields.tsx";
 import { t } from "../words.ts";
 
 /** The screen stays on for a timer that ends within this time: longer ones are not waited for beside the phone. */
@@ -60,7 +61,9 @@ export function Timers({ onOpen }: { onOpen: (recipeUid: string) => void }) {
                 setTimeout(() => document.getElementById(`time ${x.id}`)?.scrollIntoView({ block: "center" }), 100);
               }}
             />
-            <span className="timer-what">{x.label}</span>
+            <span className="timer-what">
+              <Written>{x.label}</Written>
+            </span>
             <b role="timer">
               {over ? `+${clock(now - x.ends)}` : clock(Math.ceil((x.ends ? x.ends - now : x.left) / 1000) * 1000)}
             </b>

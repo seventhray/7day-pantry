@@ -39,7 +39,9 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
           )}
         </Careful>
       </p>
-      <p className="join-code">{shown}</p>
+      <p className="join-code" dir="ltr">
+        {shown}
+      </p>
       <div className="inline wrap">
         <button
           className="primary small"
@@ -146,7 +148,7 @@ export function AddDevice({ onError }: { onError: (e: string) => void }) {
         })}
       </p>
       {qr && <img className="qr" src={qr} alt={t("QR code for your other device")} />}
-      <p className="code">
+      <p className="code" dir="ltr">
         {t("Code")} <b>{S.showCode(made.code)}</b>
       </p>
       <p className="muted small-note">

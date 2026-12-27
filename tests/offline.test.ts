@@ -366,7 +366,7 @@ try {
       old = (await files())[0] ?? "",
       nw = http.createServer((q, r) => {
         const at = new URL(q.url ?? "/", APP).pathname,
-          f = path.join(dist, at === "/" ? "index.html" : at === "/assets/language-de-NEWNEW22.js" ? old : at);
+          f = path.join(dist, at === "/" ? "index.html" : at === "/assets/language-de.NEW-EW22.js" ? old : at);
         if (!fs.existsSync(f)) {
           r.writeHead(404);
           return void r.end();
@@ -381,14 +381,14 @@ try {
                 : "application/octet-stream",
         });
         r.end(
-          at === "/" ? fs.readFileSync(f, "utf8").replace(old, "/assets/language-de-NEWNEW22.js") : fs.readFileSync(f),
+          at === "/" ? fs.readFileSync(f, "utf8").replace(old, "/assets/language-de.NEW-EW22.js") : fs.readFileSync(f),
         );
       });
     await new Promise<void>(r => nw.listen(4281, "127.0.0.1", r));
     await p.reload().catch(() => {});
     await tab("Mahlzeiten");
     let kept = false;
-    for (let i = 0; i < 40 && !kept; i++, await sleep(100)) kept = (await files()).some(f => /NEWNEW22/.test(f));
+    for (let i = 0; i < 40 && !kept; i++, await sleep(100)) kept = (await files()).some(f => /NEW-EW22/.test(f));
     check("…and its file of a new version comes with it", !!old && kept, `${old} ${(await files()).join()}`);
     nw.closeAllConnections();
     await new Promise(r => nw.close(r));

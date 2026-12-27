@@ -37,19 +37,22 @@ const known = (l: string) => new Intl.DateTimeFormat(l).resolvedOptions().locale
 /** English as that region writes it. Where there is none, 26 Dec, as in most of the world. */
 const ENGLISH = known(`en-${REGION}`) ? `en-${REGION}` : "en-001";
 /** The language of the texts, as that region writes it. */
-const here = () =>
-  language === "en" ? ENGLISH : known(`${language}-${REGION}`) ? `${language}-${REGION}` : (language as string);
+const here = () => {
+  const there = new Intl.Locale(language, { region: REGION }).toString();
+  return language === "en" ? ENGLISH : known(there) ? there : (language as string);
+};
 /** Numbers as the region writes them, in the digits the rest of the page has. */
 const NUMBERS = ["Latn", "Cyrl", "Grek"].includes(said.maximize().script ?? "")
   ? new Intl.Locale(said.baseName, { region: REGION, numberingSystem: "latn" }).toString()
   : ENGLISH;
 const CLOCK = new Intl.DateTimeFormat(navigator.language, { hour: "numeric" }).resolvedOptions().hourCycle;
 
-const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) => new Date(at).toLocaleDateString(here(), o);
+/** The months and years are the ones the app's calendar shows, and the digits the ones its numbers have. */
+const COMMON = { calendar: "gregory", numberingSystem: "latn" } as const;
+const date = (o: Intl.DateTimeFormatOptions) => (at: Date | number) =>
+  new Date(at).toLocaleDateString(here(), { ...o, ...COMMON });
 /** "Saturday" */ export const weekday = date({ weekday: "long" });
 /** "Sat" */ export const shortWeekday = date({ weekday: "short" });
-/** A day as a title: "Mercredi", where a language writes "mercredi" in a sentence. */
-export const titled = (s: string) => s.replace(/^\p{L}/u, c => c.toLocaleUpperCase(language));
 /** "26 Dec" */ export const shortDate = date({ month: "short", day: "numeric" });
 /** "26 Dec 2026" */ export const shortDateYear = date({ month: "short", day: "numeric", year: "numeric" });
 /** "26 December 2026" */ export const fullDate = date({ month: "long", day: "numeric", year: "numeric" });
@@ -59,7 +62,7 @@ export const titled = (s: string) => s.replace(/^\p{L}/u, c => c.toLocaleUpperCa
 /** "December 2026" */ export const monthYear = date({ month: "long", year: "numeric" });
 /** "14:05" or "2:05 PM" */
 export const clock = (at: Date | number) =>
-  new Date(at).toLocaleTimeString(here(), { hour: "numeric", minute: "2-digit", hourCycle: CLOCK });
+  new Date(at).toLocaleTimeString(here(), { hour: "numeric", minute: "2-digit", hourCycle: CLOCK, ...COMMON });
 
 /** "1,500" */
 export const number = (n: number) => n.toLocaleString(NUMBERS);

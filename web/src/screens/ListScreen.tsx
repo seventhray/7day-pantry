@@ -1,6 +1,6 @@
 // The main screen: the list under its tabs, and every sheet that opens over it.
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from "react";
-import { Typed, Careful } from "./fields.tsx";
+import { Dots, Typed, Careful } from "./fields.tsx";
 import { dayAndDate } from "../locale.ts";
 import { RECENT_MS } from "../../../shared/recent.ts";
 import { unitPrice } from "../../../shared/sizes.ts";
@@ -39,7 +39,7 @@ import { useBack, Sheet } from "./Sheet.tsx";
 import { sortedStores, AddStoreSheet } from "./Stores.tsx";
 import { Timers } from "./Timers.tsx";
 import { TripBar, CheckoutSheet } from "./Trip.tsx";
-import { t, many, original, together } from "../words.ts";
+import { along, commas, t, many, original, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { sectionName } from "../section-names.ts";
 
@@ -180,12 +180,7 @@ export function ListScreen() {
       option,
       only,
       named,
-      away: gone
-        ? stores
-            .filter(s => mine.some(o => o.storeUid === s.uid))
-            .map(s => s.name)
-            .join(", ")
-        : undefined,
+      away: gone ? commas(...stores.filter(s => mine.some(o => o.storeUid === s.uid)).map(s => s.name)) : undefined,
       pick: pick && {
         ...pick,
         last: !!by,
@@ -296,7 +291,7 @@ export function ListScreen() {
     tabWas.current = tab;
     if (was === tab || !page.current?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const order = ["list", "shop", "meals", "recipes"],
-      from = order.indexOf(tab) > order.indexOf(was) ? 24 : -24;
+      from = (order.indexOf(tab) > order.indexOf(was) ? 24 : -24) * along;
     for (const el of page.current.children)
       if (getComputedStyle(el).position !== "fixed")
         el.animate([{ opacity: 0, transform: `translateX(${from}px)` }, {}], {
@@ -397,10 +392,11 @@ export function ListScreen() {
               <span>
                 <b>{many(incoming.length, "{n} item added while shopping", "{n} items added while shopping")}</b>
                 <span className="incoming-names">
-                  {incoming
-                    .slice(0, 4)
-                    .map(x => x.name)
-                    .join(" · ")}
+                  <Dots
+                    of={incoming.slice(0, 4).map(x => (
+                      <Typed key={x.uid}>{x.name}</Typed>
+                    ))}
+                  />
                   {incoming.length > 4 ? " …" : ""}
                 </span>
               </span>
@@ -430,10 +426,11 @@ export function ListScreen() {
           {came && (
             <div className="hint arrivals" role="status">
               <span>
-                {d.arrivals.map(a => a.text).join(" ")}{" "}
-                {d.iOwn || d.arrivals.some(a => (original(a.text) || a.text).startsWith("New sign-in"))
-                  ? t("Don't recognize this? Remove it under More, Household.")
-                  : ""}
+                {together(
+                  ...d.arrivals.map(a => a.text),
+                  (d.iOwn || d.arrivals.some(a => (original(a.text) || a.text).startsWith("New sign-in"))) &&
+                    t("Don't recognize this? Remove it under More, Household."),
+                )}
               </span>
               <button className="plain small" onClick={S.seeArrivals}>
                 {t("OK")}
@@ -854,7 +851,7 @@ export function ListScreen() {
                 {amount(x.qty, x.unit) && <span className="qty"> {amount(x.qty, x.unit)}</span>}
                 <span className="muted">
                   {" "}
-                  · {x.askedBy || t("someone")}, {S.ago(x.askedAt)}
+                  · {commas(x.askedBy || t("someone"), S.ago(x.askedAt))}
                   {d.sections.find(s => s.uid === x.sectionUid)
                     ? ` · ${sectionName(d.sections.find(s => s.uid === x.sectionUid)!.name)}`
                     : ""}

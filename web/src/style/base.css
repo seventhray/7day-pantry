@@ -25,6 +25,9 @@ button {
   padding: 0;
   cursor: pointer;
 }
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
 ::placeholder {
   color: var(--muted);
   opacity: 1;
@@ -38,12 +41,12 @@ input {
   border-radius: var(--radius);
   background: var(--surface);
 }
-/* What is typed runs in its own direction, also in an Arabic or Hebrew line under an English label. */
+/* What is typed runs in its own direction, also in an Arabic or Hebrew line under an English label. Beside other words
+  on a line that is <bdi> (screens/fields.tsx). */
 input,
 textarea,
-.ingredients li,
-.steps-list li,
-.recipe-notes {
+.step,
+.recipe-note {
   unicode-bidi: plaintext;
 }
 input,
@@ -374,7 +377,7 @@ header {
 @keyframes slide {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(calc(24px * var(--along)));
   }
 }
 /* The title row, with Done, stays at the top however far the sheet is scrolled. Sticky distances count from

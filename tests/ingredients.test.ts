@@ -3,6 +3,9 @@ import { ingredientItem } from "../shared/ingredients.ts";
 let failed = 0,
   passed = 0;
 const cases: [string, string | null, boolean?][] = [
+  ["٢ كوب أرز", "كوب أرز"], // the unit needs the language's own words (web/src/languages)
+  ["२ cups चावल", "चावल"],
+  ["٥٠٠ g طحين", "طحين"],
   ["2 cups all-purpose flour, sifted", "All-purpose flour"],
   ["1 ½ cups milk", "Milk"],
   ["1 1/2 tsp. baking powder", "Baking powder"],

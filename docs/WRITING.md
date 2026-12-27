@@ -27,14 +27,38 @@ A small thing that can be undone isn't asked about first. It happens, and the me
 
 ## Other languages
 
-A new text is written in English and translated in the same change: `node scripts/words.ts` says what is missing.
+Each language has a file in gettext's format, `web/src/languages/es.po`, which translation programs and sites such as Poedit and Weblate can
+open. A new text is written in English in the code. `node scripts/words.ts --write` puts it into every file, and it is translated in the same
+change.
 
 - Spanish says "tú" and uses words understood across Latin America. French says "vous". German says "du".
 - Buttons and messages name the same thing the same way everywhere: a household is always "hogar", "foyer" or "Haushalt".
 - A whole sentence is one text. Sentences put together from pieces come out wrong in another word order.
 - A number goes through `many`, and a name, date or price through `{…}`.
+- Several things in a row go through `commas`, sentences in a row through `together`, and "a, b and c" through `listOf`. Languages differ in what
+  stands between them.
 - An English word with two meanings says which in front: "section/Household".
 - Dates, prices and measures inside a text come from the app, never from the translation.
+- A price or an amount beside other words goes through `apart`, and what somebody typed stands in `Typed` or `Written`. Without that, "$3.49/lb"
+  falls apart in Arabic.
+- Room for a text is made by the layout. A text may be 40 percent longer than its English.
+
+`npm run test:made-up` shows what was forgotten. It walks through the app in a language made up from the English, with accents, brackets around
+each text, six plural forms and the page mirrored. To look at it yourself, open `http://localhost:4280/demo?lang=ar-XB` in development.
+
+### Adding a language
+
+1. `node scripts/words.ts --new pt-BR` writes `web/src/languages/pt-BR.po` with every text and the language's plural forms. Without a region the
+   file is for every country with that language, and with one it is for that country first.
+2. Translate it. A plural text has a line for each form, and a comment above the text says what can't be seen in the English. A text marked
+   `fuzzy` or left empty shows in English.
+3. Add a line for it to `web/src/languages.ts`. Settings, the files kept for a start without a signal and the tests go by that list.
+4. For amounts, foods and times typed in the language, add its words in a file such as `web/src/languages/es.ts`. This part can come later. Until
+   then the app reads English ones.
+5. Add it to the list in `tests/languages.test.ts`.
+
+A language written from right to left needs nothing more: the page is mirrored by itself. Where the English says left or right, the translation
+says the opposite.
 
 ## Privacy, deletion and rules
 

@@ -36,11 +36,15 @@
   display: grid;
   place-items: center;
 }
-/* Chip rows that scroll fade at the right edge, so a cut-off chip reads as "there's more". */
+/* Chip rows that scroll fade at their end, so a cut-off chip reads as "there's more". */
 .chips.fade {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   padding-inline-end: calc(var(--u) * 28);
+}
+[dir="rtl"] .chips.fade {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
 }
 .storebar {
   display: flex;

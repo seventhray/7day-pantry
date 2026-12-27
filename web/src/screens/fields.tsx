@@ -1,5 +1,5 @@
 // Small inputs that several screens use.
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import * as S from "../store.ts";
 import { GripIcon } from "./icons.tsx";
 import { t, original } from "../words.ts";
@@ -9,6 +9,19 @@ import { t, original } from "../words.ts";
  * numbers, and a browser that translates the page leaves it as it is.
  */
 export const Typed = ({ children }: { children: React.ReactNode }) => <bdi translate="no">{children}</bdi>;
+/** What a recipe says, in its own direction too. A browser may translate it: it is there to be read. */
+export const Written = ({ children }: { children: React.ReactNode }) => <bdi className="own">{children}</bdi>;
+/** The parts of one line, with a dot between the ones there are. */
+export const Dots = ({ of }: { of: React.ReactNode[] }) => (
+  <>
+    {of.filter(Boolean).map((part, i) => (
+      <Fragment key={i}>
+        {i > 0 && " · "}
+        <bdi>{part}</bdi>
+      </Fragment>
+    ))}
+  </>
+);
 
 /**
  * A list put in order by dragging each row's handle. The row follows the finger; letting go saves the new order.

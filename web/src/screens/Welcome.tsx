@@ -238,7 +238,11 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
           {code && <> {rich("If the code isn't filled in, tap {paste}.", { paste: <b>{t("Paste")}</b> })}</>}
         </li>
       </ol>
-      {code && <p className="join-code">{S.showCode(code)}</p>}
+      {code && (
+        <p className="join-code" dir="ltr">
+          {S.showCode(code)}
+        </p>
+      )}
       {code && (
         <button
           className="primary"

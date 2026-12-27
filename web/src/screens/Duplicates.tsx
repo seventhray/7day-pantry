@@ -1,6 +1,6 @@
 // Items and recipes saved twice: More, Import and Sort. Nothing is joined by itself; each pair is kept or merged here.
 import { useEffect, useMemo, useState } from "react";
-import { Typed } from "./fields.tsx";
+import { Dots, Typed } from "./fields.tsx";
 import { shortDateYear } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
@@ -201,12 +201,12 @@ function ItemPair({
       <span className="muted">
         {" "}
         ·{" "}
-        {[
-          many(x.count, "added {n} time", "added {n} times"),
-          on.has(keyOf(x.name)) && t("on {list}", { list: on.get(keyOf(x.name)) || t("the list") }),
-        ]
-          .filter(Boolean)
-          .join(" · ")}
+        <Dots
+          of={[
+            many(x.count, "added {n} time", "added {n} times"),
+            on.has(keyOf(x.name)) && t("on {list}", { list: on.get(keyOf(x.name)) || t("the list") }),
+          ]}
+        />
       </span>
     </div>
   );

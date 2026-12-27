@@ -1,3 +1,5 @@
+import { unmarked } from "./letters.ts";
+
 /**
  * Items the household likely has twice under two names: "Egg" and "Eggs", "Tortilla chips" and "Chips, tortilla",
  * "Brocoli" and "Broccoli", "Baby carrots" and "Carrots". Only found, never joined: the person says which are one.
@@ -18,12 +20,9 @@ const one = (w: string) =>
         ? w.slice(0, -1)
         : w;
 const wordsOf = (n: string) =>
-  n
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
+  unmarked(n.toLowerCase().normalize("NFKC"))
     .replace(/['’]/g, "")
-    .split(/[^\p{L}\p{N}]+/u)
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter(w => w && !SMALL.has(w))
     .map(one);
 

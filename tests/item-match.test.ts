@@ -16,6 +16,7 @@ for (const [a, b, how] of [
   ["Half & half", "Half and half", "same"],
   ["Dish soap", "Dishsoap", "same"],
   ["Jalapeño", "Jalapenos", "same"],
+  ["हरी मिर्च", "मिर्च हरी", "same"],
   ["Brocoli", "Broccoli", "typo"],
   ["Mozzarella", "Mozzerella", "typo"],
   ["Carrots", "Baby carrots", "more"],
@@ -30,6 +31,7 @@ for (const [a, b] of [
   ["Corn", "Cork"],
   ["Batteries AA 8", "Batteries AA 4"],
   ["Lime", "Lemon"],
+  ["दाल", "दूल"], // only the vowel differs
 ] as const)
   check(`${a} and ${b} are two items`, twin(a, b) === "", twin(a, b));
 check("the surest come first", twin("Carrots", "Baby carrots", "Egg", "Eggs").startsWith("same: Egg / Eggs"));

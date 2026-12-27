@@ -20,6 +20,21 @@ check(
   dishName("The Best Easy Homemade Parsnip Stew Recipe (Serves 8)") === "parsnip stew",
   dishName("The Best Easy Homemade Parsnip Stew Recipe (Serves 8)"),
 );
+for (const [name, is] of [
+  ["दाल मखनी", "दाल मखनी"],
+  ["ผัดไทย", "ผัดไทย"],
+  ["Crème Brûlée", "creme brulee"],
+  ["Борщ с курицей и йогуртом", "борщ с курицей и йогуртом"],
+  ["Ёлка", "елка"],
+  ["كُبَّة", "كبة"],
+  ["김치찌개", "김치찌개"],
+  ["がんもどき", "がんもどき"],
+])
+  check(`accents go and vowels stay: ${name}`, dishName(name!) === is!.normalize("NFC"), dishName(name!));
+check(
+  "two dishes in Hindi that only differ in a vowel are two",
+  !recipeMatcher([dish("दाल", "1 कप दाल")]).like(dish("दिल", "1 कप दिल"))[0],
+);
 check("the same recipe again is the same", how(dish("Parsnip Stew", stew), dish("Parsnip Stew", stew)) === "same");
 check("…even a very short one", how(dish("Toast", "Bread\nButter"), dish("Toast", "Bread\nButter")) === "same");
 check(

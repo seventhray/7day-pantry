@@ -3,11 +3,12 @@
 
 type P = { size?: number; label?: string };
 
-function Svg({ size = 20, label, children }: P & { children: React.ReactNode }) {
+/** sided: it points along the line, and turns around with a page that is mirrored. */
+function Svg({ size = 20, label, sided, children }: P & { sided?: boolean; children: React.ReactNode }) {
   return (
     // Counted in the layout's unit (style/theme.css, --u), so icons keep in proportion to the text beside them.
     <svg
-      className="ico"
+      className={sided ? "ico sided" : "ico"}
       width={size}
       height={size}
       style={{ width: `calc(var(--u) * ${size})`, height: `calc(var(--u) * ${size})` }}
@@ -160,7 +161,7 @@ export const GearIcon = (p: P) => (
   </Svg>
 );
 export const BackIcon = (p: P) => (
-  <Svg {...p}>
+  <Svg {...p} sided>
     <path d="M15 5l-7 7 7 7" />
   </Svg>
 );
@@ -183,7 +184,7 @@ export const CopiesIcon = (p: P) => (
   </Svg>
 );
 export const ListIcon = (p: P) => (
-  <Svg {...p}>
+  <Svg {...p} sided>
     <path d="M9 6h11M9 12h11M9 18h11" />
     <path d="M4 6h.01M4 12h.01M4 18h.01" />
   </Svg>
@@ -195,7 +196,7 @@ export const CalendarIcon = (p: P) => (
   </Svg>
 );
 export const MessageIcon = (p: P) => (
-  <Svg {...p}>
+  <Svg {...p} sided>
     <path d="M4 5h16v11H9l-5 4z" />
   </Svg>
 );

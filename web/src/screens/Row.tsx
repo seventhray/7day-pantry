@@ -10,7 +10,7 @@ import * as S from "../store.ts";
 import type { Item, Store } from "../store.ts";
 import { CheckIcon, TrashIcon, BookIcon, OpenIcon, MoreIcon } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
-import { t } from "../words.ts";
+import { along, apart, commas, t } from "../words.ts";
 import { sectionName } from "../section-names.ts";
 
 /**
@@ -275,7 +275,7 @@ export function Row({
   const priceNote = o
     ? was
       ? t("{price} last time", { price: `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}` })
-      : `${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}`
+      : apart(`${money(o.price, o.storeUid)}${byPound ? "/lb" : ""}`)
     : item.price >= 0
       ? money(item.price, item.boughtAt)
       : lastPrice >= 0
@@ -284,7 +284,7 @@ export function Row({
   const shown = o?.product ? o : (named ?? undefined);
   const product = shown?.product || option?.product || "";
   const productUrl = shown?.product ? shown.url : (option?.url ?? "");
-  const [dx, setDx] = useState(0);
+  const [dx, setDx] = useState(0); // toward the end of the line: right, or left in a language written from the right
   // Swiped off (as in AnyList): the row slides out the side it went, then its space closes, then it leaves the list.
   const [gone, setGone] = useState<"" | "out" | "closing">("");
   const li = useRef<HTMLLIElement>(null);
@@ -331,7 +331,7 @@ export function Row({
   const move = (e: React.PointerEvent) => {
     const s = g.current;
     if (!s.on) return;
-    const mx = e.clientX - s.x,
+    const mx = (e.clientX - s.x) * along,
       my = e.clientY - s.y;
     if (Math.abs(mx) > 10 || Math.abs(my) > 10) unpress();
     if (!s.decided && (Math.abs(mx) > 10 || Math.abs(my) > 10)) {
@@ -356,7 +356,7 @@ export function Row({
     s.on = false;
     if (s.horizontal) {
       s.swiped = true;
-      const moved = e.clientX - s.x;
+      const moved = (e.clientX - s.x) * along;
       // a short buzz where phones allow it (Android)
       if (Math.abs(moved) > SWIPE && !(open && moved > 0)) navigator.vibrate?.(12);
       setTimeout(() => {
@@ -420,7 +420,10 @@ export function Row({
       </div>
       <div
         className="row-inner"
-        style={{ transform: dx ? `translateX(${dx}px)` : undefined, transition: dx && !gone ? "none" : undefined }}
+        style={{
+          transform: dx ? `translateX(${dx * along}px)` : undefined,
+          transition: dx && !gone ? "none" : undefined,
+        }}
       >
         <button
           className={open && !selecting ? "check open" : "check"}
@@ -453,8 +456,8 @@ export function Row({
                 <span
                   className="for"
                   role="img"
-                  aria-label={t("For {recipes}", { recipes: item.recipes.map(r => r.name).join(", ") })}
-                  title={item.recipes.map(r => r.name).join(", ")}
+                  aria-label={t("For {recipes}", { recipes: commas(...item.recipes.map(r => r.name)) })}
+                  title={commas(...item.recipes.map(r => r.name))}
                 >
                   <BookIcon size={14} />
                 </span>

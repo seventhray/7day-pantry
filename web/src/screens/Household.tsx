@@ -7,7 +7,7 @@ import * as S from "../store.ts";
 import { RecoveryCode, AddDevice } from "./Codes.tsx";
 import { RenameField, Typed, Careful } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
-import { t, many, together } from "../words.ts";
+import { commas, t, many, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { inWords } from "../format.ts";
 
@@ -37,14 +37,14 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
     unready = d.unready.filter(p => !p.ready),
     ready = d.unready.filter(p => p.ready),
     whose = (list: typeof unready) =>
-      list
-        .map(p =>
+      commas(
+        ...list.map(p =>
           t("{person}'s {device}", {
             person: people.find(x => x.accountId === p.accountId)?.name ?? t("someone"),
             device: p.label ? t(p.label) : t("device"),
           }),
-        )
-        .join(", ");
+        ),
+      );
   const encrypt = async () => {
     setMoved(0);
     const e = await S.encryptHousehold(setMoved);
@@ -161,7 +161,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
         <>
           <p className="muted">{t("Scan with a camera to join. On iPhone, add the app to the home screen first.")}</p>
           {qr && <img className="qr" src={qr} alt={t("Join QR code")} />}
-          <p className="code">
+          <p className="code" dir="ltr">
             {t("Code")} <b>{S.showCode(d.household?.code ?? "")}</b>
           </p>
           <p className="muted small-note">{t("Expires {when}.", { when: when(d.home!.codeUntil) })}</p>

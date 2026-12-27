@@ -2,7 +2,7 @@
 // and falls back to the saved page. The app's script and style files never change under one name, so they are served
 // from the phone once saved. The list itself comes from IndexedDB and the connection. Built to /sw.js by
 // vite.config.ts; checked with the worker's own types (tsconfig.sw.json).
-export {};
+import { bestLanguage } from "./which-language.ts";
 declare const self: ServiceWorkerGlobalScope;
 const CACHE = "list-v1";
 const PAGE = "/",
@@ -24,8 +24,14 @@ function filesOf(html: string) {
     all: new Set([...first, ...all]),
   };
 }
-/** "es" of a language's file (web/src/languages, named by vite.config.ts), "" of any other. */
-const languageOf = (path: string) => /^\/assets\/language-([a-z]+)-/.exec(path)?.[1] ?? "";
+/**
+ * "pt-BR" of a language's file (web/src/languages, named by vite.config.ts), "" of any other. Until 1.16.0 they were
+ * called language-es-<hash>.js, and a device may still have one.
+ */
+const languageOf = (path: string) => {
+  const m = /^\/assets\/language-(?:([A-Za-z-]+)\.[\w-]+\.js$|([a-z]{2})-)/.exec(path);
+  return m?.[1] ?? m?.[2] ?? "";
+};
 /**
  * Is this what the page asked for? A server in the middle of an update, or a page somebody puts in between, answers
  * "all is well" with HTML for a script.
@@ -72,9 +78,7 @@ async function savePage(html: string, res: Response): Promise<void> {
   // English.
   const has = [...all].map(languageOf),
     speaks = new Set((await cache.keys()).map(q => languageOf(new URL(q.url).pathname)));
-  speaks.add(
-    navigator.languages.map(l => l.split("-")[0]!.toLowerCase()).find(l => l === "en" || has.includes(l)) ?? "",
-  );
+  speaks.add(bestLanguage(navigator.languages, ["en", ...has.filter(Boolean)]) ?? "");
   for (const f of all) if (languageOf(f) && speaks.has(languageOf(f))) needed.push(f);
   if (!(await Promise.all(needed.map(f => fetched(cache, f)))).every(Boolean)) return;
   // The version before is the last one that was another: every start saves the page, mostly the same one.

@@ -1,5 +1,6 @@
 // An item on the list was called something else, and the recipe it is for can say so too: "2 lb chicken breast, cubed"
 // is then "2 lb chicken thighs, cubed". Only the name changes. The amount, the cut and the remarks stay the recipe's.
+import { inPlainDigits } from "./digits.ts";
 import { ingredientItem, linePatterns } from "./ingredients.ts";
 import { forSpeech } from "./speech.ts";
 import { FOODS, singular } from "./foods.ts";
@@ -8,7 +9,7 @@ import { itemFor, keyOf, matchName } from "./purchase.ts";
 const plainly = (name: string) =>
   name
     .toLowerCase()
-    .split(/[^\p{L}\p{N}%]+/u)
+    .split(/[^\p{L}\p{M}\p{N}%]+/u)
     .filter(Boolean)
     .map(singular)
     .join(" ");
@@ -42,7 +43,7 @@ export const plainWord = (word: string, texts: string[]) =>
  */
 export function renameIn(line: string, item: string, to: string, usual: (word: string) => boolean): string {
   const { AFTER, ALL_HOW, A_KIND, AT_END, HOW, LEAD, LIKE } = linePatterns();
-  let at = LEAD.exec(line)![0].length,
+  let at = LEAD.exec(inPlainDigits(line))![0].length,
     like = -1; // where the words on what it is like begin
   for (let m; (m = HOW.exec(line.slice(at)) ?? LIKE.exec(line.slice(at))); at += m[0].length)
     if (like < 0 && LIKE.test(m[0])) like = at;

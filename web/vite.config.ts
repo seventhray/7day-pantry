@@ -1,10 +1,12 @@
 import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
+import { build, defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { manifestFor } from "../shared/manifest.ts";
 import { readerFiles } from "../shared/reader-files.ts";
+import { scriptOf } from "../scripts/po.ts";
+import { MADE_UP } from "./src/which-language.ts";
 import { licensesPage } from "./licenses/page.ts";
 import { execSync } from "node:child_process";
 
@@ -67,13 +69,42 @@ function serviceWorker(): Plugin {
     name: "service-worker",
     apply: "build",
     async generateBundle() {
-      const { code } = await transformWithEsbuild(readFileSync(src, "utf8"), src, {
-        target: "es2022",
-        format: "esm",
-        sourcemap: false,
+      const made = await build({
+        configFile: false,
+        logLevel: "silent",
+        build: {
+          write: false,
+          minify: false,
+          target: "es2022",
+          rollupOptions: { input: src, output: { format: "iife" } },
+        },
       });
-      this.emitFile({ type: "asset", fileName: "sw.js", source: code.replace(/^export\s*\{\s*\};?\s*$/m, "") });
+      const code = "output" in made ? made.output[0].code : "";
+      if (!code) this.error("no service worker was built");
+      this.emitFile({ type: "asset", fileName: "sw.js", source: code });
     },
+  };
+}
+
+// A language's texts (src/languages/*.po) as a script. In development there is one more language, made up from the
+// English, which shows what was forgotten: a text that isn't translated, one that has no room, a side that isn't
+// mirrored (scripts/made-up.ts).
+function languages(): Plugin {
+  let trying = false;
+  return {
+    name: "languages",
+    configResolved(c) {
+      trying = c.command === "serve";
+    },
+    resolveId: id => (trying && id.split("?")[0]!.endsWith(`/languages/${MADE_UP}.po`) ? `\0${MADE_UP}.po` : null),
+    async load(id) {
+      if (id !== `\0${MADE_UP}.po`) return null;
+      const { madeUp } = (await import(new URL("../scripts/made-up.ts", import.meta.url).href)) as {
+        madeUp: () => string;
+      };
+      return scriptOf(madeUp());
+    },
+    transform: (code, id) => (/^[^\0].*\.po$/.test(id) ? { code: scriptOf(code), map: null } : null),
   };
 }
 
@@ -106,7 +137,7 @@ export default defineConfig({
   resolve: { alias: { "spacetimedb/server": fileURLToPath(new URL("../shared/local-db.ts", import.meta.url)) } },
   worker: { format: "es" },
   optimizeDeps: { exclude: ["onnxruntime-web"] },
-  plugins: [react(), manifest(), serviceWorker(), appFiles()],
+  plugins: [react(), languages(), manifest(), serviceWorker(), appFiles()],
   define: {
     __ORT_VERSION__: JSON.stringify(ort),
     __APP_VERSION__: JSON.stringify(version),
@@ -137,7 +168,7 @@ export default defineConfig({
       output: {
         chunkFileNames: c =>
           c.facadeModuleId?.includes("/src/languages/")
-            ? "assets/language-[name]-[hash].js"
+            ? "assets/language-[name].[hash].js"
             : "assets/[name]-[hash].js",
       },
     },

@@ -6,7 +6,7 @@ import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
-import { t, many } from "../words.ts";
+import { commas, many, t, titled } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 /** The trip's running total, above the tabs: in the cart, about what is left, and how many have no price yet. */
@@ -66,15 +66,13 @@ export function TripBar({
     : storeName
       ? t("Nothing left at {store}", { store: storeName })
       : t("Nothing left");
-  const more = [
+  const more = commas(
       sum.left.size ? t("about {price}", { price: sums(sum.left) }) : "",
       sum.unpriced ? t("{n} with no price", { n: sum.unpriced }) : "",
       sum.others ? t("{n} for other stores", { n: sum.others }) : "",
       sum.hidden ? t("{n} not shown", { n: sum.hidden }) : "",
-    ]
-      .filter(Boolean)
-      .join(", "),
-    rest = [open, more].filter(Boolean).join(", ");
+    ),
+    rest = commas(open, more);
   if (thin)
     return (
       <p className="tripbar thin" role="status" aria-label={t("Cart total")}>
@@ -92,7 +90,7 @@ export function TripBar({
           <span>
             <b>{open}</b>
           </span>
-          {more && <span className="muted">{`${more[0]!.toUpperCase()}${more.slice(1)}`}</span>}
+          {more && <span className="muted">{titled(more)}</span>}
         </div>
       </div>
     );

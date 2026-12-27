@@ -27,7 +27,7 @@ After a change in `server/`, run `npm run publish:dev`, and `npm run generate` i
 
 - A test.
 - `npm run format`, and `npm run typecheck` passes.
-- Text in the app is written as docs/WRITING.md says.
+- Text in the app is written as docs/WRITING.md says. It also says how to correct a translation or add a language.
 - The suites it touches pass. All of them run on GitHub with each pull request.
 - For the household's rules: what DESIGN.md says under "When you change a rule". A rule that comes out differently on two devices takes
   households apart.

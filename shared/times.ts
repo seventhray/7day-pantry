@@ -1,5 +1,6 @@
 // The times in a recipe's directions: "simmer for 20 minutes". A tap on one starts a timer (web/src/timers.ts).
 
+import { inPlainDigits } from "./digits.ts";
 import { either, forSpeech, speech } from "./speech.ts";
 
 const WORDS: Record<string, number> = {
@@ -98,8 +99,9 @@ const isNone = (amount: string, unit: "h" | "m" | "s") =>
 export type Time = { /** Where it is in the text. */ at: number; end: number; ms: number };
 
 /** The times in a text, in order. Of "8 to 10 minutes" it is the 8: then it is time to look. */
-export function timesIn(text: string): Time[] {
-  const found: Time[] = [];
+export function timesIn(line: string): Time[] {
+  const text = inPlainDigits(line),
+    found: Time[] = [];
   const { TIME, ON, unitOf, whole: wholeTime, isHalf } = patterns();
   TIME.lastIndex = 0;
   for (let m; (m = TIME.exec(text));) {

@@ -5,6 +5,21 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.17.0, December 27, 2026
+
+New:
+
+- The app is ready for more languages: ones written from right to left, ones with several plural forms, and ones that differ by country. The
+  translations are in a format that translation programs can open. docs/WRITING.md says how to add a language.
+- An amount typed or pasted in the digits of another script is read in recipes too.
+- Recipes in Arabic or Hebrew keep their own direction.
+
+Fixed:
+
+- Names in Hindi, Thai and similar scripts lost their vowels when the app compared them, so different foods could count as the same.
+- In Spanish, French and German one line of the recipe import was still in English.
+- In Spanish and French the hint in the recipe search was cut off on small phones.
+
 ## 1.16.0, December 26, 2026
 
 New:

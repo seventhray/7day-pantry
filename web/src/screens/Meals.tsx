@@ -2,7 +2,7 @@
 import { useRef, useLayoutEffect, useState, useEffect, useMemo } from "react";
 import { Typed } from "./fields.tsx";
 import { loose } from "../format.ts";
-import { titled, weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
+import { weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
 import { mealsCalendar } from "../../../shared/calendar.ts";
 import { useToday, dayKey, dayName } from "../days.ts";
 import { isIos } from "../device.ts";
@@ -11,13 +11,14 @@ import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
 import { RecipeView, AddIngredients } from "./RecipeView.tsx";
 import { Sheet, useBack } from "./Sheet.tsx";
-import { t, many } from "../words.ts";
+import { along, t, many, titled } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 const TURN = 60; // pixels a finger has to travel to change the days
 
 /**
- * A finger across the days changes them: left for the seven after, right for the seven before. The days go along with
+ * A finger across the days changes them: left for the seven after, right for the seven before, and the other way round
+ * where the page is mirrored. The days go along with
  * the finger, and go back if it is lifted too soon. Up and down stays the page's (touch-action, style/meals.css). off: a meal
  * is being typed, which would be lost. now: the first day shown.
  */
@@ -43,14 +44,14 @@ function useDaysSwipe(off: boolean, turn: (by: 1 | -1) => void, now: string) {
     }, 0); // the click that follows the lift opens nothing
     if (lifted && Math.abs(dx) > TURN) {
       put(0);
-      turn(dx < 0 ? 1 : -1);
+      turn(dx * along < 0 ? 1 : -1);
     } else back(lifted ? dx : 0);
   };
   // Later days come in from the right, earlier ones from the left, by a swipe or a button. As the tabs do (App.tsx).
   const was = useRef(now);
   useLayoutEffect(() => {
     if (was.current === now) return;
-    const from = now > was.current ? 28 : -28;
+    const from = (now > was.current ? 28 : -28) * along;
     was.current = now;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       box.current?.animate([{ opacity: 0, transform: `translateX(${from}px)` }, {}], {

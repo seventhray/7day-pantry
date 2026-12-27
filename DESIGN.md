@@ -277,21 +277,34 @@ How the app writes days, numbers and prices depends on the device, in one file (
   belongs to.
 - **Dates on receipts** are read by the receipt's currency, since 3/4 is March 4 in the US and April 3 in most other places.
 - **What people type** stands in `Typed` (`web/src/screens/fields.tsx`): it keeps its own direction, and a browser that translates the page
-  leaves it alone. `web/src/translated.ts` lets React and such a browser work on the same page.
+  leaves it alone. `web/src/translated.ts` lets React and such a browser work on the same page. A recipe's text stands in `Written`, which such a
+  browser does translate.
 - **Styles** say start and end, not left and right, so they also fit a language written from the right.
+- **Names are compared** without accents in Latin, Greek, Arabic and Hebrew letters. In other scripts, such as Hindi and Thai, the marks are
+  vowels and stay (`shared/letters.ts`).
 
 ### In other languages
 
-The app is in English, Spanish, French and German. It takes the first of these in the device's list, unless another is picked in Settings.
+The app is in English, Spanish, French and German. It takes the first of these in the device's list, unless another is picked in Settings. A
+language may have a file for one country, such as `pt-BR`: a device gets its own country's file if there is one, else another in the same language
+and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) says how to add one.
 
 - **Texts** are written in English in the code: `t("Delete {name}?", { name })`, and `many(n, "{n} item", "{n} items")` for a number
-  (`web/src/words.ts`). The English is the key in a language's file (`web/src/languages/`), which is loaded only when it is in use. The service
-  worker keeps it for a start without a signal.
+  (`web/src/words.ts`). The English is the key in a language's file (`web/src/languages/es.po`), which is loaded only when it is in use. The
+  service worker keeps it for a start without a signal. The files are in gettext's format, and `scripts/po.ts` reads and writes them. They become
+  part of the app when it is built.
+- **Plural forms** follow the rule at the top of each file: two in Spanish, three in Polish, six in Arabic. `tests/words.test.ts` compares the
+  rules with the browser's own.
+- **From right to left** the whole page is mirrored: `dir="rtl"`, with `along` (`web/src/words.ts`) and `--along` as -1 for swipes, motions and
+  arrows. Prices and amounts are kept in one piece (`apart`).
+- **A made-up language** finds what no translator would see. `scripts/made-up.ts` makes it from the English, with longer texts, accents, six
+  plural forms and a mirrored page. `npm run test:made-up` presses each button of the demo in it, and fails on a text that isn't in the files or has
+  no room. It is not in the app people get.
 - **Translations are automatic.** `node scripts/words.ts` lists what a language lacks, and `tests/words.test.ts` fails until each has every text.
   A text about deletion, recovery, encryption or sharing also shows its English (`Careful` in `web/src/screens/fields.tsx`). The privacy policy is
   in English only.
 - **What people type** is read by the language in use (`shared/speech.ts`): units, the words of an ingredient line, times in directions, and which
-  section a food belongs to. The words of each language stand at the end of its file. English is always read too.
+  section a food belongs to. The words of each language have a file of their own (`web/src/languages/es.ts`). English is always read too.
 - **The household's rules stay the same in every language.** They run on every member's device and must come to the same answer, so they know English
   words only. A device with another language sends the section it found along with the new item. Sections are stored under their English names, and
   shown in the reader's language until someone renames them.
@@ -300,6 +313,8 @@ The app is in English, Spanish, French and German. It takes the first of these i
 ## Not there yet
 
 - Languages other than those four, and receipts in Spanish, French and German.
+- For languages to come: Chinese, Japanese and Thai are written without spaces, and the app matches names word by word. Turkish has an i without
+  a dot, and the app takes it for another letter.
 - A security review by people who do that for a living.
 - An app that doesn't come from the server each time it is updated, which end-to-end encryption in a web page can't get around.
 - One person in several households at a time.

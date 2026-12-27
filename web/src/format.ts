@@ -5,7 +5,7 @@ import { fullDate, fixedNumber, NUMBERS, plainNumber, shortDate, shortDateYear }
 import { plainDigits } from "../../shared/digits.ts";
 import { YEAR } from "../../shared/unopened.ts";
 import { keyOf } from "./parse.ts";
-import { language, many, t } from "./words.ts";
+import { apart, language, many, t } from "./words.ts";
 import * as S from "./store.ts";
 
 // ---- the list
@@ -42,7 +42,7 @@ export const longDate = (day: string) => fullDate(new Date(`${day}T00:00`));
 
 /** A price in a currency, as this device's region writes it. */
 export const moneyIn = (minor: number, currency: string) =>
-  formatMoney(minor, currency, currency !== S.currencyAt(), NUMBERS);
+  apart(formatMoney(minor, currency, currency !== S.currencyAt(), NUMBERS));
 /** In the currency of the store it is from; without a store, the household's. */
 export const money = (minor: number, storeUid = "") => moneyIn(minor, S.currencyAt(storeUid));
 
@@ -59,24 +59,26 @@ export const typedNumber = (text: string) => Number(plainDigits(text).replace(/[
 const CENT = new Set(["USD", "CAD", "AUD", "NZD"]);
 
 /** A price for the amount, marked while it rests on a guess of what a pack's measure means. */
-export const about = (o: S.StorePrice, per: string) => (per && o.pack && !o.pack.sure ? `~${per}` : per);
+export const about = (o: S.StorePrice, per: string) => (per && o.pack && !o.pack.sure ? apart(`~${per}`) : per);
 
 export const perUnit = (
   u: ReturnType<typeof unitPrice>,
   storeUid: string,
   /** By the pound, as meat and produce are priced. */ pound = false,
 ) =>
-  formatUnitPrice(
-    u,
-    S.region().measures,
-    n => money(n, storeUid),
-    CENT.has(S.currencyAt(storeUid)),
-    pound,
-    fixedNumber,
+  apart(
+    formatUnitPrice(
+      u,
+      S.region().measures,
+      n => money(n, storeUid),
+      CENT.has(S.currencyAt(storeUid)),
+      pound,
+      fixedNumber,
+    ),
   );
 
 /** "1.5 lb", "4 × 6.5 oz" */
-export const sizeText = (s: Size | null, pack?: Pack | null) => formatSize(s, pack, plainNumber);
+export const sizeText = (s: Size | null, pack?: Pack | null) => apart(formatSize(s, pack, plainNumber));
 
 export const hint = { seen: S.hintSeen, see: S.seeHint };
 

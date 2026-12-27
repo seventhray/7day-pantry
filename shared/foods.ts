@@ -3,6 +3,7 @@
 // (SR Legacy, in the public domain), under the number of each food there. A cup known by its spoons is 16 tablespoons
 // or 48 teaspoons, a head of garlic ten cloves, and one of a juice what a fruit gives. Peel and bone are left out, so what is bought weighs a little more.
 
+import { unmarked } from "./letters.ts";
 import { speech, type Speech } from "./speech.ts";
 
 export type Food = {
@@ -332,11 +333,8 @@ const englishSingular = (w: string) =>
         : w;
 const SMALL = new Set(["of", "and", "the", "a", "an"]);
 const wordsOf = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+  unmarked(s.toLowerCase())
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()
     .split(" ")
     .filter(w => w && !SMALL.has(w))

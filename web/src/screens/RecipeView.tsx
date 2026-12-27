@@ -10,7 +10,7 @@ import { called, namesOf } from "../overlay.ts";
 import { keyOf, amount } from "../parse.ts";
 import * as S from "../store.ts";
 import { loadTheme } from "../theme.ts";
-import { listName, TickAll, Typed } from "./fields.tsx";
+import { Dots, listName, TickAll, Typed, Written } from "./fields.tsx";
 import { MinusIcon, PlusIcon, OpenIcon } from "./icons.tsx";
 import type { Recipe } from "./Recipes.tsx";
 import { WithTimes } from "./Timers.tsx";
@@ -135,24 +135,28 @@ export function AddIngredients({
                       type="checkbox"
                       checked={ticked.has(r.id)}
                       onChange={() => toggle(r.id)}
-                      aria-label={r.line}
+                      aria-label={scaleLine(r.line, r.factor)}
                       aria-describedby={has ? `${id}${r.id}` : undefined}
                     />
                     <span>
-                      {scaleLine(r.line, r.factor)}
+                      <Written>{scaleLine(r.line, r.factor)}</Written>
                       {has ? (
                         <span className="item-tag there" id={`${id}${r.id}`}>
                           {as ? t("On the list: {as}", { as }) : t("On the list")}
                         </span>
                       ) : (
-                        as && <span className="item-tag">{as}</span>
+                        as && (
+                          <span className="item-tag">
+                            <Typed>{as}</Typed>
+                          </span>
+                        )
                       )}
                     </span>
                   </label>
                 </li>
               ) : (
                 <li key={r.id} className="ing-head">
-                  {r.line}
+                  <Written>{r.line}</Written>
                 </li>
               );
             })}
@@ -267,20 +271,19 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
   return (
     <div className="recipe">
       <p className="muted recipe-meta">
-        {[recipe.servings, recipe.tags].filter(Boolean).join(" · ")}
-        {page ? (
-          <>
-            {" "}
-            {recipe.servings || recipe.tags ? "· " : ""}
-            <a className="plain-link" href={page.href} target="_blank" rel="noreferrer">
-              {page.hostname.replace(/^www\./, "")} <OpenIcon size={13} />
-            </a>
-          </>
-        ) : recipe.source ? (
-          ` · ${t("From {source}", { source: recipe.source })}`
-        ) : (
-          ""
-        )}
+        <Dots
+          of={[
+            recipe.servings && <Written>{recipe.servings}</Written>,
+            recipe.tags && <Typed>{recipe.tags}</Typed>,
+            page ? (
+              <a className="plain-link" href={page.href} target="_blank" rel="noreferrer">
+                {page.hostname.replace(/^www\./, "")} <OpenIcon size={13} />
+              </a>
+            ) : (
+              recipe.source && t("From {source}", { source: recipe.source })
+            ),
+          ]}
+        />
       </p>
       <div className="inline wrap recipe-do">
         <button
@@ -345,7 +348,9 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                   <li key={i} className={crossed.ingredients.includes(i) ? "done" : undefined}>
                     <button aria-pressed={crossed.ingredients.includes(i)} onClick={cross("ingredients", i)}>
                       <span className="ing-what">
-                        <span>{scaleLine(l, factor)}</span>
+                        <span>
+                          <Written>{scaleLine(l, factor)}</Written>
+                        </span>
                         {it.matched && !it.same && (
                           <span className="item-tag">
                             <Typed>{it.name}</Typed>
@@ -357,7 +362,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                   </li>
                 ) : (
                   <li key={i} className="ing-head">
-                    {l}
+                    <Written>{l}</Written>
                   </li>
                 );
               })}
@@ -388,7 +393,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                 {steps.map((s, i) =>
                   /:$/.test(s) ? (
                     <li key={i} className="ing-head">
-                      {s}
+                      <Written>{s}</Written>
                     </li>
                   ) : (
                     <li key={i} value={++stepNo} className={crossed.steps.includes(i) ? "done" : undefined}>
@@ -399,7 +404,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
                         aria-pressed={crossed.steps.includes(i)}
                         onClick={cross("steps", i)}
                       />
-                      <div className={crossed.steps.includes(i) ? "step done" : "step"}>
+                      <div className={crossed.steps.includes(i) ? "own step done" : "own step"}>
                         <WithTimes text={s} recipe={recipe.uid} place={`step ${i}`} />
                       </div>
                     </li>
@@ -412,7 +417,7 @@ export function RecipeView({ recipe, listUid }: { recipe: Recipe; listUid: strin
             <>
               <h3 aria-level={2}>{t("Notes")}</h3>
               {recipe.notes.split("\n").map((n, i) => (
-                <p key={i} className="recipe-note">
+                <p key={i} className="own recipe-note">
                   <WithTimes text={n} recipe={recipe.uid} place={`note ${i}`} />
                 </p>
               ))}

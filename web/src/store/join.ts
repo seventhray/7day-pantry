@@ -83,8 +83,7 @@ export async function arrived(k: Keeper): Promise<string> {
     if (app.keeper !== k) return t("Something went wrong. Try again.");
     if (k.standing === "current" && app.cache.household) return "";
     if (k.standing === "clock") return t("Check this device's date and time, then try again.");
-    if (k.standing === "stopped" || (k.standing === "out" && k.why))
-      return `${k.why[0]!.toUpperCase()}${k.why.slice(1)}.`;
+    if (k.standing === "stopped" || (k.standing === "out" && k.why)) return heard(k.why);
     await new Promise(r => setTimeout(r, 60));
   }
   return t("No connection.");

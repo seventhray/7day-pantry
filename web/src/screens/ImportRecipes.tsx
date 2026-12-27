@@ -12,7 +12,7 @@ import { recipeMatcher, type Found } from "../../../shared/recipe-match.ts";
 import { changed, differing, merge, newCategories, type Part, type Take, type Takes } from "../merge.ts";
 import { mended } from "../repair.ts";
 import { categoryLine } from "../../../shared/categories.ts";
-import { t, many, w, inSentence } from "../words.ts";
+import { commas, inSentence, many, t, together, w } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 type Recipe = NonNullable<ReturnType<typeof S.useList>["recipes"]>[number];
@@ -221,7 +221,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
       setSaving({ done: p.saved, failed: p.failed, of: list.length });
     });
     setMessage(
-      [
+      together(
         last.saved
           ? many(last.saved, "Saved {n} recipe to the recipe box.", "Saved {n} recipes to the recipe box.")
           : "",
@@ -231,9 +231,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
           : "",
         last.failed ? many(last.failed, "{n} recipe not saved.", "{n} recipes not saved.") : "",
         last.queued ? many(last.queued, "{n} recipe waiting to sync.", "{n} recipes waiting to sync.") : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
+      ),
     );
     setBefore(was);
     setChoice({});
@@ -253,7 +251,7 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
       a = auto![i]!;
     if (!like?.recipe) return "";
     if (a.group === "mend" && !choice[i]?.uid) return t("Cut short in the recipe box, will be repaired");
-    const cats = files(i).join(", ");
+    const cats = commas(...files(i));
     if (a.group === "same" || !like.found) {
       const parts = differing(like.recipe, r).map(x => inSentence(t(PART[x.part])));
       return cats
@@ -468,10 +466,10 @@ export function ImportRecipes({ recipes, onRecipes }: { recipes: S.ImportedRecip
           {others && (
             <p className="muted small-note" role="status">
               {[
-                added && `${added} to add`,
-                plan.merged && `${plan.merged} to merge`,
-                plan.filed && `${plan.filed} to categorize`,
-                skipped && `${skipped} skipped`,
+                added && t("{n} to add", { n: added }),
+                plan.merged && t("{n} to merge", { n: plan.merged }),
+                plan.filed && t("{n} to categorize", { n: plan.filed }),
+                skipped && t("{n} skipped", { n: skipped }),
               ]
                 .filter(Boolean)
                 .join(" · ")}

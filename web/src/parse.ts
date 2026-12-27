@@ -1,6 +1,7 @@
 import { plainDigits } from "../../shared/digits.ts";
 import { either, forSpeech, speech } from "../../shared/speech.ts";
 import { MAX_QTY } from "../../shared/totals.ts";
+import { apart } from "./words.ts";
 // Units and forms the add box understands, by every way of writing them, to the one the list shows.
 const UNIT_WORDS: Record<string, string> = {
   lb: "lb",
@@ -108,18 +109,18 @@ export function normalUnit(unit: string): string {
 /** How a quantity and unit read on the list: "×2", "2 lb", "3 cans", "1 bag". */
 export function amount(qty: number, raw: string): string {
   const unit = normalUnit(raw);
-  if (!unit) return qty > 1 ? `×${qty}` : "";
-  if (speech?.units[unit]) return `${qty} ${unitName(unit, qty)}`;
-  if (/s$/i.test(unit)) return `${qty} ${unit}`; // already plural, or a word like "glass"
-  if (qty === 1 || MEASURES.has(unit) || !/^[a-z]+$/.test(unit)) return `${qty} ${unit}`;
-  return `${qty} ${PLURAL[unit] ?? unit + "s"}`;
+  if (!unit) return qty > 1 ? apart(`×${qty}`) : "";
+  if (speech?.units[unit]) return apart(`${qty} ${unitName(unit, qty)}`);
+  if (/s$/i.test(unit)) return apart(`${qty} ${unit}`); // already plural, or a word like "glass"
+  if (qty === 1 || MEASURES.has(unit) || !/^[a-z]+$/.test(unit)) return apart(`${qty} ${unit}`);
+  return apart(`${qty} ${PLURAL[unit] ?? unit + "s"}`);
 }
 
 /** "2 lb of chicken". */
 const LEAD_UNIT = forSpeech(
   s =>
     new RegExp(
-      String.raw`^(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}+\.?)\s+(?:${either(String.raw`of\s+`, s?.recipe.of)})?(.+)$`,
+      String.raw`^(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}[\p{L}\p{M}]*\.?)\s+(?:${either(String.raw`of\s+`, s?.recipe.of)})?(.+)$`,
       s ? "iu" : "u",
     ),
 );
@@ -147,9 +148,9 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
   const VULGAR: Record<string, string> = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅛": "1/8" };
   s = s.replace(/(\d?)\s*([½⅓⅔¼¾⅛])/g, (_, d: string, c: string) => `${d ? `${d} ` : " "}${VULGAR[c]}`).trim();
   const part = s.match(/^(?:(\d{1,3})\s+)?([1-9])\/([2-8])(?!\d)\s*(.*)$/),
-    back = part ? null : s.match(/^(.*\D)\s+(?:(\d{1,3})\s+)?([1-9])\/([2-8])\s*(\p{L}+\.?)$/u);
+    back = part ? null : s.match(/^(.*\D)\s+(?:(\d{1,3})\s+)?([1-9])\/([2-8])\s*(\p{L}[\p{L}\p{M}]*\.?)$/u);
   if (part?.[4] && !/^(?:inch|in\b|")/i.test(part[4])) {
-    const word = part[4].match(/^(\p{L}+\.?)\s+(\S.*)$/u),
+    const word = part[4].match(/^(\p{L}[\p{L}\p{M}]*\.?)\s+(\S.*)$/u),
       n = Number(part[1] ?? 0) + Number(part[2]) / Number(part[3]);
     if (word && unitWord(word[1]!)) s = `${Math.round(n * 1000) / 1000} ${part[4]}`;
     else {
@@ -160,7 +161,7 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
     s = `${back[1]!.trim()} ${Math.round((Number(back[2] ?? 0) + Number(back[3]) / Number(back[4])) * 1000) / 1000} ${back[5]}`;
   let qty = 1;
   const leadUnit = s.match(LEAD_UNIT());
-  const trailUnit = s.match(/^(.+?)\s+(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}+\.?)$/u);
+  const trailUnit = s.match(/^(.+?)\s+(\d{1,4}(?:[.,]\d{1,3})?)\s*(\p{L}[\p{L}\p{M}]*\.?)$/u);
   const measured = (n: string, u: string) => {
     const x = Number(n.replace(",", ".")),
       [times, small] = SMALLER[u] ?? [1, u];

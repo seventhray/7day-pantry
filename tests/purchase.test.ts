@@ -77,6 +77,10 @@ eq("1½ lb is 24 oz", amountOf("1½ lb ground beef").n, 24);
 eq("2 to 3 onions buys for 3", amountOf("2 to 3 onions").n, 3);
 eq("scaling the text: 2 cups at 1.5", scaleLine("2 cups flour", 1.5), "3 cups flour");
 eq("…and 1 egg at a half", scaleLine("1 egg", 0.5), "½ egg");
+eq("…in the digits it is written in", scaleLine("٢ كوب أرز", 2), "٤ كوب أرز");
+eq("…with a comma of that script", scaleLine("١٫٥ كوب أرز", 2), "٣ كوب أرز");
+eq("an amount in other digits is read", amountOf("२ cups चावल").n, 16);
+eq("…and what a recipe serves", servingsOf("يكفي ٦"), 6);
 eq("…and 1/3 cup at 2", scaleLine("1/3 cup milk", 2), "⅔ cup milk");
 eq("servings from words", [servingsOf("4 servings"), servingsOf("Serves 6"), servingsOf("")], [4, 6, 0]);
 

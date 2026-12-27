@@ -1,0 +1,28 @@
+/// <reference path="./po.d.ts" />
+// The languages of the app. This is the one list of them: Settings, the service worker's files and the tests go by it.
+// docs/WRITING.md says how to add one.
+import type { Speech } from "../../shared/speech.ts";
+import { MADE_UP } from "./which-language.ts";
+import type { Forms, Words } from "./words.ts";
+
+type Own = {
+  /** In the language itself, as people look for it. */ name: string;
+  texts: () => Promise<{ default: Words; form: Forms }>;
+  /** Its words for amounts, foods and times (shared/speech.ts). Without them the app reads those in English. */
+  speech?: () => Promise<{ speech: Speech }>;
+};
+export const OTHERS = {
+  es: { name: "Español", texts: () => import("./languages/es.po"), speech: () => import("./languages/es.ts") },
+  fr: { name: "Français", texts: () => import("./languages/fr.po"), speech: () => import("./languages/fr.ts") },
+  de: { name: "Deutsch", texts: () => import("./languages/de.po"), speech: () => import("./languages/de.ts") },
+} satisfies Record<string, Own>;
+
+export type Language = "en" | keyof typeof OTHERS;
+export const LANGUAGES = [
+  { code: "en" as Language, name: "English" },
+  ...Object.entries<Own>(OTHERS).map(([code, { name }]) => ({ code: code as Language, name })),
+];
+export const ownOf = (l: string): Own | undefined =>
+  l === MADE_UP
+    ? { name: l, texts: () => import(/* @vite-ignore */ `/src/languages/${MADE_UP}.po?import`) }
+    : (OTHERS as Record<string, Own>)[l];

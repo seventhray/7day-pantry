@@ -832,7 +832,7 @@ export function cooklang(text: string, file = ""): Found {
     if (title.length) ingredients.push(title[0]!);
     const said = rest
       .replace(
-        /([@#~])([?&]?)(?:([^@#~{}\n]{0,80})\{([^{}\n]*)\}|([\p{L}\d][\p{L}\d'’-]*))(?:\(([^()\n]*)\))?/gu,
+        /([@#~])([?&]?)(?:([^@#~{}\n]{0,80})\{([^{}\n]*)\}|([\p{L}\d][\p{L}\p{M}\d'’-]*))(?:\(([^()\n]*)\))?/gu,
         (
           whole,
           sign: string,

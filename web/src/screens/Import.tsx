@@ -11,7 +11,7 @@ import { listName, TickAll } from "./fields.tsx";
 import { ImportIcon, CameraIcon } from "./icons.tsx";
 import { ImportRecipes } from "./ImportRecipes.tsx";
 import { Sheet } from "./Sheet.tsx";
-import { t, many, w } from "../words.ts";
+import { commas, t, many, w } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { heard } from "../heard.ts";
 
@@ -343,10 +343,10 @@ function ImportReview({
         <p className="muted">
           {result.cut.length > 4
             ? t("Too long, cut short: {names} and {n} more.", {
-                names: result.cut.slice(0, 3).join(", "),
+                names: commas(...result.cut.slice(0, 3)),
                 n: result.cut.length - 3,
               })
-            : t("Too long, cut short: {names}.", { names: result.cut.join(", ") })}
+            : t("Too long, cut short: {names}.", { names: commas(...result.cut) })}
         </p>
       )}
       {message && (

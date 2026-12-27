@@ -7,7 +7,7 @@ import { saying } from "../../shared/same-words.ts";
  * The letters and digits alone: for names and addresses. Amounts are compared by saying, which keeps 1.5 and 15 apart.
  */
 export const letters = (s: string) =>
-  [...s.normalize("NFKC").toLowerCase()].filter(c => /[\p{L}\p{N}]/u.test(c)).join("");
+  [...s.normalize("NFKC").toLowerCase()].filter(c => /[\p{L}\p{M}\p{N}]/u.test(c)).join("");
 const cut = (l: string) => l.length >= 396 && l.length <= 400;
 type Texts = { ingredients: string; steps: string; notes: string };
 

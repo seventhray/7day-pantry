@@ -3,8 +3,10 @@
 // scaled, becomes what to buy, together with what the list already has: eggs by the dozen, garlic by the head, a
 // product's own package size when a store gave one, weights in lb or oz, cans and bunches as they are. A cup of flour
 // or a pinch of spice is one package, or nothing more when the list already has it. List quantities are whole numbers.
+import { unmarked } from "./letters.ts";
 import { MAX_QTY, addLine } from "./totals.ts";
 import { sameKind, singular } from "./foods.ts";
+import { digitsAs, inPlainDigits } from "./digits.ts";
 import { ingredientItem } from "./ingredients.ts";
 import { either, forSpeech, speech } from "./speech.ts";
 
@@ -43,7 +45,7 @@ const AMOUNT = forSpeech(
 const OWN_UNITS = forSpeech(s =>
   Object.entries(s?.recipe.units ?? {}).map(
     ([unit, p]) =>
-      [unit, new RegExp(String.raw`^(?:${p})\.?(?!\p{L})\s*(?:${s!.recipe.of || "(?!)"})?`, "iu")] as const,
+      [unit, new RegExp(String.raw`^(?:${p})\.?(?![\p{L}\p{M}])\s*(?:${s!.recipe.of || "(?!)"})?`, "iu")] as const,
   ),
 );
 /** "de" in "500 g de harina". */
@@ -220,7 +222,7 @@ export function amountOf(
   const text = String(line ?? "")
     .replace(/\s+/g, " ")
     .trim();
-  const m = text.match(AMOUNT());
+  const m = inPlainDigits(text).match(AMOUNT());
   if (!m) return { n: 1, family: "count", unit: "", rest: text };
   const n = num(low ? m[1] : (m[2] ?? m[1])); // a range ("2 to 3") buys for the larger
   const after = text.slice(m[0].length).replace(/^-(?=[a-z])/i, " "), // "a 14-oz can"
@@ -268,15 +270,15 @@ const nice = (x: number) => {
 /** The line with its amount scaled: "2 cups flour" at 1.5 is "3 cups flour"; "1 egg" at 0.5 is "½ egg". */
 export function scaleLine(line: string, factor: number): string {
   if (factor === 1) return line;
-  const m = String(line).match(AMOUNT());
+  const m = inPlainDigits(String(line)).match(AMOUNT());
   if (!m) return line;
   const lead = m[0].match(new RegExp(ABOUT(), "iu"))![0];
   const scaled = nice(num(m[1]) * factor) + (m[2] ? `-${nice(num(m[2]) * factor)}` : "");
-  return lead + scaled + line.slice(m[0].length);
+  return lead + digitsAs(line.slice(0, m[0].length), scaled) + line.slice(m[0].length);
 }
 /** The number a recipe serves, from "4 servings", "Serves 6", "Makes 12 cookies"; 0 when it doesn't say. */
 export function servingsOf(s: string): number {
-  const m = String(s ?? "").match(/(\d+)/);
+  const m = inPlainDigits(String(s ?? "")).match(/(\d+)/);
   return m ? Number(m[1]) : 0;
 }
 
@@ -299,11 +301,8 @@ const STOP = new Set([
   "skinless",
 ]);
 const words = (s: string) =>
-  String(s ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+  unmarked(String(s ?? "").toLowerCase())
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()
     .split(" ")
     .filter(w => w && !STOP.has(w))
