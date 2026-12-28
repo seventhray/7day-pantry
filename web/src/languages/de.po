@@ -91,7 +91,7 @@ msgid "Tomorrow"
 msgstr "Morgen"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Bananas"
 msgstr "Bananen"
 
@@ -116,7 +116,7 @@ msgid "Chicken thighs"
 msgstr "Hähnchenschenkel"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Whole milk"
 msgstr "Vollmilch"
 
@@ -129,12 +129,12 @@ msgid "plain"
 msgstr "natur"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Sourdough bread"
 msgstr "Sauerteigbrot"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Olive oil"
 msgstr "Olivenöl"
 
@@ -798,6 +798,97 @@ msgstr "Der Link konnte nicht kopiert werden. Versuche es noch einmal."
 msgid "Opening the demo…"
 msgstr "Demo wird geöffnet…"
 
+#: screens/Access.tsx
+msgid "Language"
+msgstr "Sprache"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "System"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "Übersetzungen sind automatisch und können Fehler enthalten."
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "Übersetzung verbessern"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "Weitere Bonsprache"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "Keine"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "Dieses Gerät liest auch Bons in dieser Sprache. Der Download umfasst {size} MB."
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "Textgröße: {value} %"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "für Pfannkuchen"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "geschnitten"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "Karotten"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "Eier"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "Textgröße"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "Text kleiner"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} Prozent"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "Text größer"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "100 % ist die Größe des Systems."
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "Zum Anwenden neu starten"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "Position der Taste +"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "Sprache und Bedienungshilfen"
+
 #: screens/AddBox.tsx
 #, python-brace-format
 msgid "{name} is now {now}, and was {before}"
@@ -933,61 +1024,6 @@ msgstr "Das ist eine Demo. Änderungen werden nicht gespeichert."
 #: screens/App.tsx
 msgid "Exit"
 msgstr "Beenden"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "Text size: {value}%"
-msgstr "Textgröße: {value} %"
-
-#: screens/Appearance.tsx
-msgid "Reset"
-msgstr "Zurücksetzen"
-
-#: screens/Appearance.tsx
-msgid "for pancakes"
-msgstr "für Pfannkuchen"
-
-#: screens/Appearance.tsx
-msgid "sliced"
-msgstr "geschnitten"
-
-#: screens/Appearance.tsx
-msgid "Carrots"
-msgstr "Karotten"
-
-#: screens/Appearance.tsx
-msgid "Eggs"
-msgstr "Eier"
-
-#: screens/Appearance.tsx
-msgid "Text size"
-msgstr "Textgröße"
-
-#: screens/Appearance.tsx
-msgid "Smaller text"
-msgstr "Text kleiner"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "{value} percent"
-msgstr "{value} Prozent"
-
-#: screens/Appearance.tsx
-msgid "Larger text"
-msgstr "Text größer"
-
-#: screens/Appearance.tsx
-msgid "100% is system default."
-msgstr "100 % ist die Größe des Systems."
-
-#: screens/Appearance.tsx
-msgid "Restart to apply"
-msgstr "Zum Anwenden neu starten"
-
-#: screens/Appearance.tsx
-#: screens/Settings.tsx
-msgid "System"
-msgstr "System"
 
 #: screens/Appearance.tsx
 msgid "Light"
@@ -3032,6 +3068,10 @@ msgid "Type an item in the box above."
 msgstr "Gib oben einen Artikel ein."
 
 #: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "Tippe auf die Taste +, um einen Artikel hinzuzufügen."
+
+#: screens/ListScreen.tsx
 #, python-brace-format
 msgid "{n} item not shown. Show all stores"
 msgid_plural "{n} items not shown. Show all stores"
@@ -3426,17 +3466,17 @@ msgid "Members, devices, recovery"
 msgstr "Mitglieder, Geräte, Wiederherstellung"
 
 #: screens/Menu.tsx
-#, python-brace-format
-msgid "Text {n}%"
-msgstr "Text {n} %"
-
-#: screens/Menu.tsx
 msgid "Compact items"
 msgstr "Kompakte Ansicht"
 
 #: screens/Menu.tsx
 msgid "Spacious items"
 msgstr "Geräumige Ansicht"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "Text {n} %"
 
 #: screens/Menu.tsx
 msgid "Help"
@@ -4999,33 +5039,6 @@ msgid "Takes effect for entire household. Override store currencies in Store set
 msgstr "Gilt für den ganzen Haushalt. Die Währung eines Geschäfts änderst du unter Geschäfte."
 
 #: screens/Settings.tsx
-msgid "Language"
-msgstr "Sprache"
-
-#: screens/Settings.tsx
-msgid "Translations are automatic and may contain mistakes."
-msgstr "Übersetzungen sind automatisch und können Fehler enthalten."
-
-#: screens/Settings.tsx
-#: screens/Wording.tsx
-msgid "Improve a translation"
-msgstr "Übersetzung verbessern"
-
-#: screens/Settings.tsx
-msgid "Additional receipt language"
-msgstr "Weitere Bonsprache"
-
-#: screens/Settings.tsx
-msgctxt "language"
-msgid "None"
-msgstr "Keine"
-
-#: screens/Settings.tsx
-#, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "Dieses Gerät liest auch Bons in dieser Sprache. Der Download umfasst {size} MB."
-
-#: screens/Settings.tsx
 msgid "Combine Plan and Shop tabs?"
 msgstr "Tabs Planen und Einkauf zusammenlegen?"
 
@@ -5044,10 +5057,6 @@ msgstr "Bildschirm anlassen"
 #: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "Gilt in Einkauf, in Rezepte und solange ein Timer läuft."
-
-#: screens/Settings.tsx
-msgid "+ button position"
-msgstr "Position der Taste +"
 
 #: screens/Settings.tsx
 msgid "Send error reports"

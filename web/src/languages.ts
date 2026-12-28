@@ -1,5 +1,5 @@
 /// <reference path="./po.d.ts" />
-// The languages of the app. This is the one list of them: Settings, the service worker's files and the tests go by it.
+// The languages of the app. This is the one list of them: the screen to pick one, the service worker's files and the tests go by it.
 // docs/WRITING.md says how to add one.
 import type { Speech } from "../../shared/speech.ts";
 import { MADE_UP } from "./which-language.ts";

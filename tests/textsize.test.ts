@@ -494,6 +494,7 @@ for (const [width, height] of [
           "Stores",
           "Household",
           "Appearance",
+          "Language and Accessibility",
           "Import and Sort",
           "Help",
           "Send feedback",
@@ -568,7 +569,7 @@ check("a phone that had Large text keeps about that size", Math.abs((await root(
 await tab("More");
 await sleep(250);
 check("the menu says the size", (await text()).includes("Text 120%"));
-await press("Appearance", ".menu-item");
+await press("Language and Accessibility", ".menu-item");
 await sleep(350);
 await p.evaluate(() => document.querySelector(".text-size")!.scrollIntoView({ block: "center" }));
 await sleep(100);
@@ -679,7 +680,7 @@ await sleep(250);
 check("closed without it, the app keeps the size it had", Math.abs((await root()) - 20.4) < 0.1, String(await root()));
 await tab("More");
 await sleep(250);
-await press("Appearance", ".menu-item");
+await press("Language and Accessibility", ".menu-item");
 await sleep(300);
 check("…and still offers the restart", (await restart()) && (await shown()) === 130);
 const again = async () => {
@@ -691,7 +692,7 @@ await again();
 check("restarted, the app has the size", Math.abs((await root()) - 22.1) < 0.1, String(await root()));
 await tab("More");
 await sleep(250);
-await press("Appearance", ".menu-item");
+await press("Language and Accessibility", ".menu-item");
 await sleep(300);
 check("…with nothing left to apply", !(await restart()));
 await press("Done");
@@ -721,7 +722,7 @@ for (const [from, to] of [
   await until(s => s.includes("Bananas"));
   await tab("More");
   await sleep(250);
-  await press("Appearance", ".menu-item");
+  await press("Language and Accessibility", ".menu-item");
   await sleep(300);
   for (let i = 0; i < Math.abs(to - from) / 5; i++) await press(to > from ? "Larger text" : "Smaller text");
   await sleep(150);

@@ -119,6 +119,26 @@ check(
   await until(ann, s => s.includes("Groceries") && s.includes("Nothing to buy")),
 );
 await ann.screenshot({ path: SHOTS + "1-empty.png" });
+{
+  const barTo = (l: string) =>
+    ann.evaluate(
+      l => ([...document.querySelectorAll(".bottombar button")].find(b => b.textContent === l) as HTMLElement).click(),
+      l,
+    );
+  const box = () => ann.$("input[aria-label='Add an item']");
+  const plan = (await text(ann)).includes("Type an item in the box above.") && !!(await box());
+  await barTo("Shop");
+  check(
+    "an empty list names what is there to add with: the box in Plan, the + button in Shop",
+    plan &&
+      (await until(ann, s => s.includes("Tap the + button to add an item.") && !s.includes("box above"))) &&
+      !(await box()) &&
+      !!(await ann.$("button.fab")),
+    (await text(ann)).slice(0, 300),
+  );
+  await barTo("Plan");
+  await until(ann, s => s.includes("box above"));
+}
 
 // The household sheet shows a QR code and the code
 await menu(ann, "Household");
@@ -385,6 +405,9 @@ await menu(bob, "Appearance");
 await until(bob, s => s.includes("Brightness"));
 await clickText(bob, "Dark");
 await bob.click("button[aria-label=Magenta]");
+await clickText(bob, "Done");
+await menu(bob, "Language and Accessibility");
+await until(bob, s => s.includes("Text size"));
 for (let i = 0; i < 4; i++) await bob.click("button[aria-label='Larger text']"); // 5% each
 const look = await bob.evaluate(() => ({
   mode: document.documentElement.dataset.mode,
@@ -742,16 +765,23 @@ check("this phone keeps the spot", (await fab()).spot === "bc");
 await ann.focus("button.fab");
 await ann.keyboard.press("ArrowRight");
 check("arrow keys move it too", (await fab()).spot === "br");
-await menu(ann, "Settings");
+await menu(ann, "Language and Accessibility");
 await until(ann, s => s.includes("+ button position"));
+check(
+  "Language and Accessibility has the languages, text size and + button, in that order",
+  /^Language and Accessibility\s*Done\s*Language[\s\S]*Additional receipt language[\s\S]*Text size: 100%[\s\S]*\+ button position/.test(
+    await ann.$eval(".sheet", e => (e as HTMLElement).innerText),
+  ),
+  await ann.$eval(".sheet", e => (e as HTMLElement).innerText.slice(0, 600)),
+);
 await ann.$eval("select[aria-label='+ button position']", e => e.scrollIntoView({ block: "center" }));
 await ann.screenshot({ path: SHOTS + "11-fab-settings.png" });
 await ann.select("select[aria-label='+ button position']", "tl");
 await clickText(ann, "Done");
 await until(ann, s => !s.includes("+ button position"));
 f = await fab();
-check("…and so does Settings, without dragging", f.spot === "tl" && f.x < 60, JSON.stringify(f));
-await menu(ann, "Settings");
+check("…and so does its setting, without dragging", f.spot === "tl" && f.x < 60, JSON.stringify(f));
+await menu(ann, "Language and Accessibility");
 await until(ann, s => s.includes("+ button position"));
 await ann.select("select[aria-label='+ button position']", "br");
 await clickText(ann, "Done");
@@ -1846,7 +1876,10 @@ check(
     /^Settings\s*Done\s*Lists[\s\S]*Combine Plan and Shop tabs\?[\s\S]*Keep the screen on[\s\S]*Currency[\s\S]*Units of measure[\s\S]*Takes effect for entire household\. Override store currencies in Store settings\./.test(
       (document.querySelector(".sheet") as HTMLElement).innerText,
     ),
-  )) && !/Find duplicates|Test features|First day of the week/.test(await text(bob)),
+  )) &&
+    !/Find duplicates|Test features|First day of the week|Text size|button position|receipt language/.test(
+      await text(bob),
+    ),
   (await text(bob)).slice(0, 400),
 );
 await bob.screenshot({ path: SHOTS + "32-settings.png" });

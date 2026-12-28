@@ -1,4 +1,4 @@
-// Settings, Language: better wordings for the app's translation. Machines made it, and the people who use it hear what is off.
+// Language and Accessibility, Improve a translation: better wordings for the app's translation. Machines made it, and the people who use it hear what is off.
 import { useState } from "react";
 import { folded } from "../../../shared/letters.ts";
 import { fits, partsOf } from "../../../shared/wording.ts";

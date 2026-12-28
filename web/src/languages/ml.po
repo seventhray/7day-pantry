@@ -91,7 +91,7 @@ msgid "Tomorrow"
 msgstr "നാളെ"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Bananas"
 msgstr "വാഴപ്പഴം"
 
@@ -116,7 +116,7 @@ msgid "Chicken thighs"
 msgstr "ചിക്കൻ തുട"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Whole milk"
 msgstr "പാൽ"
 
@@ -129,12 +129,12 @@ msgid "plain"
 msgstr "മധുരമില്ലാത്തത്"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Sourdough bread"
 msgstr "സോർഡോ ബ്രെഡ്"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Olive oil"
 msgstr "ഒലിവ് ഓയിൽ"
 
@@ -798,6 +798,97 @@ msgstr "ലിങ്ക് പകർത്താനായില്ല. വീണ
 msgid "Opening the demo…"
 msgstr "ഡെമോ തുറക്കുന്നു…"
 
+#: screens/Access.tsx
+msgid "Language"
+msgstr "ഭാഷ"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "സിസ്റ്റം"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "വിവർത്തനങ്ങൾ യന്ത്രം ചെയ്തതാണ്, തെറ്റുകൾ ഉണ്ടാകാം."
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "വിവർത്തനം മെച്ചപ്പെടുത്തുക"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "ബില്ലിനുള്ള അധിക ഭാഷ"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "ഒന്നുമില്ല"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "ഈ ഉപകരണം ഈ ഭാഷയിലുള്ള ബില്ലുകളും വായിക്കും. ഡൗൺലോഡ് {size} MB ആണ്."
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "അക്ഷരവലുപ്പം: {value}%"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "റീസെറ്റ്"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "പാൻകേക്കിന്"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "അരിഞ്ഞത്"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "കാരറ്റ്"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "മുട്ട"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "അക്ഷരവലുപ്പം"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "ചെറിയ അക്ഷരം"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} ശതമാനം"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "വലിയ അക്ഷരം"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "100% ആണ് സിസ്റ്റത്തിന്റെ സാധാരണ വലുപ്പം."
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "നടപ്പാക്കാൻ വീണ്ടും തുറക്കുക"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "+ ബട്ടണിന്റെ സ്ഥാനം"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "ഭാഷ, ഉപയോഗസഹായി"
+
 #: screens/AddBox.tsx
 #, python-brace-format
 msgid "{name} is now {now}, and was {before}"
@@ -933,61 +1024,6 @@ msgstr "ഇത് ഡെമോയാണ്. മാറ്റങ്ങൾ സേ�
 #: screens/App.tsx
 msgid "Exit"
 msgstr "പുറത്തുകടക്കുക"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "Text size: {value}%"
-msgstr "അക്ഷരവലുപ്പം: {value}%"
-
-#: screens/Appearance.tsx
-msgid "Reset"
-msgstr "റീസെറ്റ്"
-
-#: screens/Appearance.tsx
-msgid "for pancakes"
-msgstr "പാൻകേക്കിന്"
-
-#: screens/Appearance.tsx
-msgid "sliced"
-msgstr "അരിഞ്ഞത്"
-
-#: screens/Appearance.tsx
-msgid "Carrots"
-msgstr "കാരറ്റ്"
-
-#: screens/Appearance.tsx
-msgid "Eggs"
-msgstr "മുട്ട"
-
-#: screens/Appearance.tsx
-msgid "Text size"
-msgstr "അക്ഷരവലുപ്പം"
-
-#: screens/Appearance.tsx
-msgid "Smaller text"
-msgstr "ചെറിയ അക്ഷരം"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "{value} percent"
-msgstr "{value} ശതമാനം"
-
-#: screens/Appearance.tsx
-msgid "Larger text"
-msgstr "വലിയ അക്ഷരം"
-
-#: screens/Appearance.tsx
-msgid "100% is system default."
-msgstr "100% ആണ് സിസ്റ്റത്തിന്റെ സാധാരണ വലുപ്പം."
-
-#: screens/Appearance.tsx
-msgid "Restart to apply"
-msgstr "നടപ്പാക്കാൻ വീണ്ടും തുറക്കുക"
-
-#: screens/Appearance.tsx
-#: screens/Settings.tsx
-msgid "System"
-msgstr "സിസ്റ്റം"
 
 #: screens/Appearance.tsx
 msgid "Light"
@@ -3032,6 +3068,10 @@ msgid "Type an item in the box above."
 msgstr "മുകളിലെ ബോക്സിൽ ഒരിനം ടൈപ്പ് ചെയ്യുക."
 
 #: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "ഇനം ചേർക്കാൻ + ബട്ടണിൽ ടാപ്പ് ചെയ്യുക."
+
+#: screens/ListScreen.tsx
 #, python-brace-format
 msgid "{n} item not shown. Show all stores"
 msgid_plural "{n} items not shown. Show all stores"
@@ -3426,17 +3466,17 @@ msgid "Members, devices, recovery"
 msgstr "അംഗങ്ങൾ, ഉപകരണങ്ങൾ, റിക്കവറി"
 
 #: screens/Menu.tsx
-#, python-brace-format
-msgid "Text {n}%"
-msgstr "അക്ഷരങ്ങൾ {n}%"
-
-#: screens/Menu.tsx
 msgid "Compact items"
 msgstr "ഒതുക്കമുള്ള ഇനങ്ങൾ"
 
 #: screens/Menu.tsx
 msgid "Spacious items"
 msgstr "വിശാലമായ ഇനങ്ങൾ"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "അക്ഷരങ്ങൾ {n}%"
 
 #: screens/Menu.tsx
 msgid "Help"
@@ -4999,33 +5039,6 @@ msgid "Takes effect for entire household. Override store currencies in Store set
 msgstr "മുഴുവൻ കുടുംബത്തിനും ബാധകമാകും. ഒരു കടയുടെ കറൻസി മാത്രം മാറ്റാൻ കടയുടെ ക്രമീകരണം ഉപയോഗിക്കുക."
 
 #: screens/Settings.tsx
-msgid "Language"
-msgstr "ഭാഷ"
-
-#: screens/Settings.tsx
-msgid "Translations are automatic and may contain mistakes."
-msgstr "വിവർത്തനങ്ങൾ യന്ത്രം ചെയ്തതാണ്, തെറ്റുകൾ ഉണ്ടാകാം."
-
-#: screens/Settings.tsx
-#: screens/Wording.tsx
-msgid "Improve a translation"
-msgstr "വിവർത്തനം മെച്ചപ്പെടുത്തുക"
-
-#: screens/Settings.tsx
-msgid "Additional receipt language"
-msgstr "ബില്ലിനുള്ള അധിക ഭാഷ"
-
-#: screens/Settings.tsx
-msgctxt "language"
-msgid "None"
-msgstr "ഒന്നുമില്ല"
-
-#: screens/Settings.tsx
-#, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "ഈ ഉപകരണം ഈ ഭാഷയിലുള്ള ബില്ലുകളും വായിക്കും. ഡൗൺലോഡ് {size} MB ആണ്."
-
-#: screens/Settings.tsx
 msgid "Combine Plan and Shop tabs?"
 msgstr "പ്ലാൻ, ഷോപ്പ് ടാബുകൾ ഒന്നാക്കണോ?"
 
@@ -5044,10 +5057,6 @@ msgstr "സ്ക്രീൻ ഓണാക്കി വയ്ക്കുക"
 #: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "ഷോപ്പിലും റെസിപ്പിയിലും ടൈമർ ഓടുമ്പോഴും ബാധകമാകും."
-
-#: screens/Settings.tsx
-msgid "+ button position"
-msgstr "+ ബട്ടണിന്റെ സ്ഥാനം"
 
 #: screens/Settings.tsx
 msgid "Send error reports"

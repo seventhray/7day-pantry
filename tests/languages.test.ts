@@ -206,10 +206,10 @@ await Promise.all(
       ),
     has: Words = languageFile("es").words,
     says = (k: string) => has[k] as string,
-    toSettings = async () => {
+    toLanguage = async () => {
       await run(p, `[...document.querySelectorAll(".bottombar button")].at(-1).click()`);
       await until(p, `document.querySelectorAll(".menu-item").length > 3`);
-      await press(says("Settings"));
+      await press(says("Language and Accessibility"));
       await until(p, `document.body.innerText.includes(${JSON.stringify(says("Improve a translation"))})`);
     };
   await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("New household"))} && !b.disabled)`); // prettier-ignore
@@ -217,10 +217,10 @@ await Promise.all(
   await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("Later"))})`); // prettier-ignore
   await press(says("Later"));
   await until(p, `!!document.querySelector(".bottombar")`);
-  await toSettings();
+  await toLanguage();
   await press(says("Improve a translation"));
   await until(p, `!!document.querySelector(".sheet input")`);
-  await p.type(".sheet input", says("Send error reports"));
+  await p.type(".sheet input", says("Text size"));
   await run(p, `document.querySelector(".sheet .menu-item").click()`);
   await until(p, `!!document.querySelector(".sheet textarea")`);
   await p.type(".sheet textarea", "YA ");
@@ -229,7 +229,7 @@ await Promise.all(
   await sleep(300);
   await p.reload();
   await until(p, `!!document.querySelector(".bottombar")`);
-  await toSettings();
+  await toLanguage();
   check(
     "a better wording is on the device at once and after a start, and goes out without a sign-in",
     (await text(p)).includes("YA ") &&

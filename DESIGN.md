@@ -140,7 +140,7 @@ The device finds the text in the photo with two small models (PP-OCRv6, `web/src
 further on made-up receipt lines, faint and badly printed ones among them. It knows Latin letters, Chinese and Japanese. A device in a
 language with other letters also gets the reader for those (PP-OCRv5, `shared/reader-files.ts`). There is one for Arabic, Cyrillic,
 Devanagari, Greek, Korean, Tamil, Telugu and Thai. The one for Malayalam was trained for this app, from the first one. Another can be picked
-in Settings, because an iPhone tells the app only its first language. The device tries a few lines of each receipt first, and reads the
+in Language and Accessibility, because an iPhone tells the app only its first language. The device tries a few lines of each receipt first, and reads the
 whole of it if a fifth of the letters are its own. The server's reader works the same way (`ocr/server.py`). `shared/receipt-ocr.ts` puts
 the words back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in
 order. The receipt's own sums confirm the result. Chains print a sale, a deal ("1 @ 2 FOR 6.00") or a coupon in ways of their own. Where the
@@ -311,7 +311,7 @@ one, else another in the same language and script (`web/src/which-language.ts`).
   `node scripts/translate.ts` fills in what is missing with a language model and never writes over what is there.
   A text about deletion, recovery, encryption or sharing also shows its English (`Careful` in `web/src/screens/fields.tsx`). The privacy policy is
   in English only.
-- **People can suggest a better wording** in Settings, under Language (`web/src/screens/Wording.tsx`). The texts the app said last come first in the
+- **People can suggest a better wording** in Language and Accessibility (`web/src/screens/Wording.tsx`). The texts the app said last come first in the
   list. A suggestion shows on that device at once and goes to the server (`gateway/wording.ts`) with the language, the English text and a mark that
   lets one device count once for a text. It sends no account, device or household. A suggestion has to keep the parts in braces
   (`shared/wording.ts`). The server keeps it until it has been reviewed, 12 months at most. `node scripts/wording.ts` shows what came in and

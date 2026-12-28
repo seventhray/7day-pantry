@@ -20,6 +20,7 @@ import { loadTheme } from "../theme.ts";
 import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
 import { AndroidTest } from "./AndroidTest.tsx";
 import { Columns } from "./Columns.tsx";
+import { AccessSheet } from "./Access.tsx";
 import { PhoneSheet } from "./Appearance.tsx";
 import { type SheetName, BottomBar } from "./BottomBar.tsx";
 import { EditSheet } from "./EditItem.tsx";
@@ -643,7 +644,11 @@ export function ListScreen() {
           {here.length === 0 && (
             <div className="empty">
               <p>{store ? t("Nothing to buy at {store}.", { store: store.name }) : t("Nothing to buy.")}</p>
-              {!store && items.length === 0 && <p className="muted">{t("Type an item in the box above.")}</p>}
+              {!store && items.length === 0 && (
+                <p className="muted">
+                  {planning ? t("Type an item in the box above.") : t("Tap the + button to add an item.")}
+                </p>
+              )}
             </div>
           )}
           <Columns view={`${tab}|${current?.uid}|${store?.uid}`}>
@@ -773,6 +778,7 @@ export function ListScreen() {
       )}
       {sheet === "menu" && <MenuSheet onPick={setSheet} onClose={() => setSheet(null)} />}
       {sheet === "phone" && <PhoneSheet onClose={() => setSheet(null)} />}
+      {sheet === "access" && <AccessSheet onClose={() => setSheet(null)} />}
       {sheet === "help" && <HelpSheet onClose={() => setSheet(null)} />}
       {sheet === "feedback" && <FeedbackSheet onClose={() => setSheet(null)} />}
       {sheet === "about" && <AboutSheet onClose={() => setSheet(null)} />}

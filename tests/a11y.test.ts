@@ -134,6 +134,7 @@ for (const [open, name] of [
   ["Stores", "Stores"],
   ["Import and Sort", "Import and Sort"],
   ["Appearance", "Appearance"],
+  ["Language and Accessibility", "Language and Accessibility"],
   ["Help", "Help"],
   ["Send feedback", "Send feedback"],
 ]) {
@@ -413,7 +414,15 @@ await sleep(400);
 await large("Recipes");
 await tab(b, "Plan");
 await sleep(300);
-for (const n of ["Household", "Settings", "Stores", "Import and Sort", "Appearance", "Send feedback"]) {
+for (const n of [
+  "Household",
+  "Settings",
+  "Stores",
+  "Import and Sort",
+  "Appearance",
+  "Language and Accessibility",
+  "Send feedback",
+]) {
   await tab(b, "More");
   await b.waitForSelector(".menu-item");
   if (n === "Household") await large("More");

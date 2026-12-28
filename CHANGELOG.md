@@ -5,6 +5,17 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.20.0, December 27, 2026
+
+Changed:
+
+- More has a new page, Language and Accessibility. It has the app's language, the additional receipt language, text size and the position of the
+  + button. They were in Settings and Appearance.
+
+Fixed:
+
+- An empty list in Shop said to type in a box that is only in Plan. It names the + button now.
+
 ## 1.19.1, December 27, 2026
 
 Fixed:

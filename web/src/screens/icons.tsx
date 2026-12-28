@@ -160,6 +160,12 @@ export const GearIcon = (p: P) => (
     <circle cx="12" cy="12" r="6.2" />
   </Svg>
 );
+export const GlobeIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c5 5.4 5 12.6 0 18M12 3c-5 5.4-5 12.6 0 18" />
+  </Svg>
+);
 export const BackIcon = (p: P) => (
   <Svg {...p} sided>
     <path d="M15 5l-7 7 7 7" />

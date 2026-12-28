@@ -3,6 +3,7 @@ import { useState } from "react";
 import { longDate } from "../format.ts";
 import { offersBeta, BETA_GROUP, BETA_JOIN } from "../beta.ts";
 import { has } from "../extras.ts";
+import { LANGUAGES } from "../languages.ts";
 import * as S from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { BRIGHT } from "./Appearance.tsx";
@@ -11,6 +12,7 @@ import { DuplicatesSheet } from "./Duplicates.tsx";
 import { Choice } from "./fields.tsx";
 import {
   GearIcon,
+  GlobeIcon,
   StoreIcon,
   ImportIcon,
   PeopleIcon,
@@ -26,7 +28,7 @@ import {
 import { ImportSheet } from "./Import.tsx";
 import { Sheet } from "./Sheet.tsx";
 import { Logo } from "./Wordmark.tsx";
-import { t } from "../words.ts";
+import { language, t } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 // ---- the menu and its sheets
@@ -41,12 +43,15 @@ export function MenuSheet({ onPick, onClose }: { onPick: (s: SheetName) => void;
     [
       "phone",
       t("Appearance"),
-      [
-        t(BRIGHT[now.mode]),
-        t("Text {n}%", { n: now.text }),
-        now.rows === "compact" ? t("Compact items") : t("Spacious items"),
-      ].join(" · "),
+      [t(BRIGHT[now.mode]), now.rows === "compact" ? t("Compact items") : t("Spacious items")].join(" · "),
       <PhoneIcon />,
+    ],
+    [
+      "access",
+      t("Language and Accessibility"),
+      // its own name: who can't read the rest finds it by that and the globe
+      [LANGUAGES.find(l => l.code === language)?.name, t("Text {n}%", { n: now.text })].filter(Boolean).join(" · "),
+      <GlobeIcon />,
     ],
     ["help", t("Help"), "", <HelpIcon />],
     ["feedback", t("Send feedback"), t("Issues and suggestions"), <MessageIcon />],

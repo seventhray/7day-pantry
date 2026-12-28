@@ -95,13 +95,15 @@ async function reads(languages: string[], photo: string, script: Script, wants: 
     await press("More");
     await p.waitForSelector(".menu-item");
     await p.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>(".menu-item")].find(b => /^Settings/.test(b.innerText))!.click(),
+      [...document.querySelectorAll<HTMLElement>(".menu-item")]
+        .find(b => /^Language and Accessibility/.test(b.innerText))!
+        .click(),
     );
     await p.waitForSelector(its);
     const before = await p.$eval(its, s => (s as HTMLSelectElement).value);
     await p.select(its, script);
     check(
-      `${languages[0]}: Settings has no other language for receipts, and one can be picked`,
+      `${languages[0]}: no other language for receipts is set, and one can be picked`,
       before === "" && (await until(s => /The download is \d+ MB/.test(s))),
       before,
     );

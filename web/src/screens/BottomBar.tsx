@@ -16,6 +16,7 @@ export type SheetName =
   | "store"
   | "receipt"
   | "phone"
+  | "access"
   | "help"
   | "about"
   | "newlist"
@@ -41,7 +42,8 @@ export function BottomBar({
   onSheet: (s: SheetName | null) => void;
 }) {
   const more =
-    !!sheet && ["menu", "settings", "lists", "household", "phone", "help", "feedback", "about"].includes(sheet);
+    !!sheet &&
+    ["menu", "settings", "lists", "household", "phone", "access", "help", "feedback", "about"].includes(sheet);
   const go = (t: S.Tab) => () => {
     onSheet(null);
     S.setTab(t);

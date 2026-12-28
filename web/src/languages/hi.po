@@ -92,7 +92,7 @@ msgid "Tomorrow"
 msgstr "कल"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Bananas"
 msgstr "केले"
 
@@ -117,7 +117,7 @@ msgid "Chicken thighs"
 msgstr "चिकन थाई"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Whole milk"
 msgstr "फुल क्रीम दूध"
 
@@ -130,12 +130,12 @@ msgid "plain"
 msgstr "सादा"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Sourdough bread"
 msgstr "सोर्डू ब्रेड"
 
 #: demo.ts
-#: screens/Appearance.tsx
+#: screens/Access.tsx
 msgid "Olive oil"
 msgstr "ज़ैतून का तेल"
 
@@ -799,6 +799,97 @@ msgstr "लिंक कॉपी नहीं हो सका। फिर स
 msgid "Opening the demo…"
 msgstr "डेमो खुल रहा है…"
 
+#: screens/Access.tsx
+msgid "Language"
+msgstr "भाषा"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "सिस्टम"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "अनुवाद मशीन से किए गए हैं और उनमें गलतियाँ हो सकती हैं।"
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "अनुवाद सुधारें"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "रसीदों की दूसरी भाषा"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "कोई नहीं"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "यह डिवाइस इस भाषा की रसीदें भी पढ़ता है। डाउनलोड {size} MB का है।"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "टेक्स्ट का साइज़: {value}%"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "रीसेट करें"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "पैनकेक के लिए"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "कटी हुई"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "गाजर"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "अंडे"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "टेक्स्ट का साइज़"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "छोटा टेक्स्ट"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} प्रतिशत"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "बड़ा टेक्स्ट"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "100% सिस्टम डिफ़ॉल्ट है।"
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "लागू करने के लिए रीस्टार्ट करें"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "+ बटन की स्थिति"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "भाषा और सुलभता"
+
 #: screens/AddBox.tsx
 #, python-brace-format
 msgid "{name} is now {now}, and was {before}"
@@ -934,61 +1025,6 @@ msgstr "यह एक डेमो है। बदलाव सेव नही
 #: screens/App.tsx
 msgid "Exit"
 msgstr "बाहर निकलें"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "Text size: {value}%"
-msgstr "टेक्स्ट का साइज़: {value}%"
-
-#: screens/Appearance.tsx
-msgid "Reset"
-msgstr "रीसेट करें"
-
-#: screens/Appearance.tsx
-msgid "for pancakes"
-msgstr "पैनकेक के लिए"
-
-#: screens/Appearance.tsx
-msgid "sliced"
-msgstr "कटी हुई"
-
-#: screens/Appearance.tsx
-msgid "Carrots"
-msgstr "गाजर"
-
-#: screens/Appearance.tsx
-msgid "Eggs"
-msgstr "अंडे"
-
-#: screens/Appearance.tsx
-msgid "Text size"
-msgstr "टेक्स्ट का साइज़"
-
-#: screens/Appearance.tsx
-msgid "Smaller text"
-msgstr "छोटा टेक्स्ट"
-
-#: screens/Appearance.tsx
-#, python-brace-format
-msgid "{value} percent"
-msgstr "{value} प्रतिशत"
-
-#: screens/Appearance.tsx
-msgid "Larger text"
-msgstr "बड़ा टेक्स्ट"
-
-#: screens/Appearance.tsx
-msgid "100% is system default."
-msgstr "100% सिस्टम डिफ़ॉल्ट है।"
-
-#: screens/Appearance.tsx
-msgid "Restart to apply"
-msgstr "लागू करने के लिए रीस्टार्ट करें"
-
-#: screens/Appearance.tsx
-#: screens/Settings.tsx
-msgid "System"
-msgstr "सिस्टम"
 
 #: screens/Appearance.tsx
 msgid "Light"
@@ -3033,6 +3069,10 @@ msgid "Type an item in the box above."
 msgstr "ऊपर दिए गए बॉक्स में आइटम टाइप करें।"
 
 #: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "आइटम जोड़ने के लिए + बटन पर टैप करें।"
+
+#: screens/ListScreen.tsx
 #, python-brace-format
 msgid "{n} item not shown. Show all stores"
 msgid_plural "{n} items not shown. Show all stores"
@@ -3427,17 +3467,17 @@ msgid "Members, devices, recovery"
 msgstr "सदस्य, डिवाइस, रिकवरी"
 
 #: screens/Menu.tsx
-#, python-brace-format
-msgid "Text {n}%"
-msgstr "टेक्स्ट {n}%"
-
-#: screens/Menu.tsx
 msgid "Compact items"
 msgstr "आइटम पास-पास"
 
 #: screens/Menu.tsx
 msgid "Spacious items"
 msgstr "आइटम खुले-खुले"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "टेक्स्ट {n}%"
 
 #: screens/Menu.tsx
 msgid "Help"
@@ -5000,33 +5040,6 @@ msgid "Takes effect for entire household. Override store currencies in Store set
 msgstr "यह पूरे परिवार पर लागू होता है। किसी दुकान की सेटिंग में उसकी अलग मुद्रा चुनी जा सकती है।"
 
 #: screens/Settings.tsx
-msgid "Language"
-msgstr "भाषा"
-
-#: screens/Settings.tsx
-msgid "Translations are automatic and may contain mistakes."
-msgstr "अनुवाद मशीन से किए गए हैं और उनमें गलतियाँ हो सकती हैं।"
-
-#: screens/Settings.tsx
-#: screens/Wording.tsx
-msgid "Improve a translation"
-msgstr "अनुवाद सुधारें"
-
-#: screens/Settings.tsx
-msgid "Additional receipt language"
-msgstr "रसीदों की दूसरी भाषा"
-
-#: screens/Settings.tsx
-msgctxt "language"
-msgid "None"
-msgstr "कोई नहीं"
-
-#: screens/Settings.tsx
-#, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "यह डिवाइस इस भाषा की रसीदें भी पढ़ता है। डाउनलोड {size} MB का है।"
-
-#: screens/Settings.tsx
 msgid "Combine Plan and Shop tabs?"
 msgstr "'प्लान' और 'खरीदारी' टैब एक साथ"
 
@@ -5045,10 +5058,6 @@ msgstr "स्क्रीन चालू रखें"
 #: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "यह 'खरीदारी' में, 'रेसिपी' में और टाइमर चलते समय लागू होता है।"
-
-#: screens/Settings.tsx
-msgid "+ button position"
-msgstr "+ बटन की स्थिति"
 
 #: screens/Settings.tsx
 msgid "Send error reports"

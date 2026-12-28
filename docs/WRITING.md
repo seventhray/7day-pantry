@@ -50,7 +50,7 @@ each text, six plural forms and the page mirrored. To look at it yourself, open 
 
 ### Better wordings from the people who use it
 
-Settings has "Improve a translation" in every language but English. What people send waits on the server.
+Language and Accessibility has "Improve a translation" in every language but English. What people send waits on the server.
 
 1. `ssh server 'cd shopping-list && node scripts/wording.ts --json' > suggested.json`
 2. `node scripts/wording.ts suggested.json` lists each suggestion with a number, the English, what the app says now, and how many devices sent it.
@@ -66,7 +66,7 @@ Settings has "Improve a translation" in every language but English. What people 
    Correct them there before the rest is translated. `--from file.json` takes translations made elsewhere. Neither writes over a text that is there. A
    plural text has a line for each form, and a comment above the text says what can't be seen in the English. A text marked `fuzzy` or left empty
    shows in English.
-3. Add a line for it to `web/src/languages.ts`. Settings, the files kept for a start without a signal and the tests go by that list.
+3. Add a line for it to `web/src/languages.ts`. The app's choice of languages, the files kept for a start without a signal and the tests go by that list.
 4. For amounts, foods and times typed in the language, add its words in a file such as `web/src/languages/es.ts`. This part can come later. Until
    then the app reads English ones.
 5. Add it to the list in `tests/languages.test.ts`.
