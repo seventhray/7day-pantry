@@ -3452,7 +3452,7 @@ msgstr "പ്രശ്നങ്ങളും നിർദ്ദേശങ്ങ�
 
 #: screens/Menu.tsx
 msgid "About"
-msgstr "ആപ്പിനെക്കുറിച്ച്"
+msgstr "വിവരങ്ങൾ"
 
 #: screens/Menu.tsx
 msgid "Version and privacy"

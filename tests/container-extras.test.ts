@@ -108,10 +108,12 @@ for (const [script, photo, wants] of [
     asking(`http://receipts:8897/ocr?script=${script}`, ', { method: "POST", body: Buffer.concat(parts) }'),
     fs.readFileSync(path.join(root, "tests/fixtures", photo)),
   );
+  // the answer spells other letters as \u041c: only its reading as JSON has them
+  const says = own.startsWith("200") ? JSON.stringify(JSON.parse(own.slice(4))) : own;
   check(
     `…and one in ${script} letters`,
-    wants.every(w => own.includes(w)),
-    own,
+    wants.every(w => says.includes(w)),
+    says,
   );
 }
 let found = "";

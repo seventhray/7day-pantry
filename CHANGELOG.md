@@ -5,6 +5,13 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.19.1, December 27, 2026
+
+Fixed:
+
+- On a narrow screen or in a wide font, a long page heading pushed "Done" off the screen, as in Malayalam, French, German and Portuguese. The
+  heading takes a second line now.
+
 ## 1.19.0, December 27, 2026
 
 New:

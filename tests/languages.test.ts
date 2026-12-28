@@ -74,6 +74,18 @@ const CUT = `(() => {
   return [...new Set(out)];
 })()`;
 
+/** Is Done pushed off by a page's heading, on a narrow screen with a font half as wide again? Devices have their own. */
+const PUSHED = `(() => {
+  const h = document.querySelector(".sheet h2"), title = h?.querySelector("span"), page = h?.parentElement;
+  if (!h || !page) return false;
+  const size = parseFloat(getComputedStyle(title).fontSize);
+  page.style.width = "300px";
+  title.style.fontSize = size * 1.5 + "px";
+  const off = h.querySelector("button").getBoundingClientRect().right > page.getBoundingClientRect().right;
+  page.style.width = title.style.fontSize = "";
+  return off;
+})()`;
+
 const LANGUAGES = [
   ["es", "es-MX", "America/Mexico_City", "miércoles", "2 kg de papas", "Frutas y verduras", "Papas"],
   ["fr", "fr-FR", "Europe/Paris", "mercredi", "2 kg de pommes de terre", "Fruits et légumes", "Pommes de terre"],
@@ -94,7 +106,8 @@ await Promise.all(
       ),
       p = await device(lang, zone),
       left = new Map<string, string>(),
-      cut = new Map<string, string>();
+      cut = new Map<string, string>(),
+      pushed: string[] = [];
     let screens = 0;
     const look = async (where: string) => {
       screens++;
@@ -132,9 +145,11 @@ await Promise.all(
       await run(p, `document.querySelectorAll(".menu-item")[${i}].click()`);
       await sleep(350);
       await look(`More, ${label.split("\n")[0]}`);
+      if (await run(p, PUSHED)) pushed.push(label.split("\n")[0]!);
       await p.keyboard.press("Escape");
       await sleep(250);
     }
+    check(`${l}: a page's heading leaves room for Done in a wide font`, !pushed.length, pushed.join(", "));
     // an item's page and a recipe
     await p.goto(`${APP}/demo`);
     await p.waitForSelector(".row .price");

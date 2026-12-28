@@ -12,7 +12,13 @@ h1,
   font-size: calc(0.65rem + 11.05px);
   line-height: calc(1.2 * var(--tall));
 }
+/* A long heading breaks before Done leaves the screen: how wide it is depends on the device's font. */
+.sheet h2:first-child > span:not(.wordmark) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .sheet h2:first-child button {
+  flex: none;
   font-size: 1rem;
 }
 .name {
