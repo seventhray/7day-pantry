@@ -137,14 +137,15 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 ## Receipts
 
 The device finds the text in the photo with two small models (PP-OCRv6, `web/src/ocr.worker.ts`). The one that reads the letters was trained
-further on made-up receipt lines, faint and badly printed ones among them. It knows Latin letters, Chinese and Japanese. A device in a language
-with other letters also gets the reader for those (PP-OCRv5, `shared/reader-files.ts`). There is one for Arabic, Cyrillic, Devanagari, Greek,
-Korean, Tamil, Telugu and Thai. It tries a few lines of each receipt first, and reads the whole of it if a fifth of the letters are its own. The
-server's reader works the same way (`ocr/server.py`). `shared/receipt-ocr.ts` puts the words
-back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in order. The
-receipt's own sums confirm the result. Chains print a sale, a deal ("1 @ 2 FOR 6.00") or a coupon in ways of their own. Where the same
-words mean "taken off" at one store and "off already" at another, both are tried and the sums decide. A discount on the whole receipt is
-kept apart from its lines.
+further on made-up receipt lines, faint and badly printed ones among them. It knows Latin letters, Chinese and Japanese. A device in a
+language with other letters also gets the reader for those (PP-OCRv5, `shared/reader-files.ts`). There is one for Arabic, Cyrillic,
+Devanagari, Greek, Korean, Tamil, Telugu and Thai. The one for Malayalam was trained for this app, from the first one. Another can be picked
+in Settings, because an iPhone tells the app only its first language. The device tries a few lines of each receipt first, and reads the
+whole of it if a fifth of the letters are its own. The server's reader works the same way (`ocr/server.py`). `shared/receipt-ocr.ts` puts
+the words back into rows: it lays the paper flat along the slant of each word, then matches the column of prices to the rows of words, in
+order. The receipt's own sums confirm the result. Chains print a sale, a deal ("1 @ 2 FOR 6.00") or a coupon in ways of their own. Where the
+same words mean "taken off" at one store and "off already" at another, both are tried and the sums decide. A discount on the whole receipt
+is kept apart from its lines.
 
 Small print is read twice when the sums don't agree, the second time larger. The reading that holds together better is the one that counts.
 
@@ -291,9 +292,9 @@ How the app writes days, numbers and prices depends on the device, in one file (
 
 ### In other languages
 
-The app is in English, Spanish, French and German. It takes the first of these in the device's list, unless another is picked in Settings. A
-language may have a file for one country, such as `pt-BR`: a device gets its own country's file if there is one, else another in the same language
-and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) says how to add one.
+The app is in English, Spanish, French, German, Italian, Brazilian Portuguese, Hindi and Malayalam. It takes the first of these in the device's list,
+unless another is picked in Settings. A language may have a file for one country, such as `pt-BR`: a device gets its own country's file if there is
+one, else another in the same language and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) says how to add one.
 
 - **Texts** are written in English in the code: `t("Delete {name}?", { name })`, and `many(n, "{n} item", "{n} items")` for a number
   (`web/src/words.ts`). The English is the key in a language's file (`web/src/languages/es.po`), which is loaded only when it is in use. The
@@ -307,11 +308,17 @@ and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) say
   plural forms and a mirrored page. `npm run test:made-up` presses each button of the demo in it, and fails on a text that isn't in the files or has
   no room. Its numbers have Arabic digits, so a 0 to 9 the app wrote itself fails too. It is not in the app people get.
 - **Translations are automatic.** `node scripts/words.ts` lists what a language lacks, and `tests/words.test.ts` fails until each has every text.
+  `node scripts/translate.ts` fills in what is missing with a language model and never writes over what is there.
   A text about deletion, recovery, encryption or sharing also shows its English (`Careful` in `web/src/screens/fields.tsx`). The privacy policy is
   in English only.
+- **People can suggest a better wording** in Settings, under Language (`web/src/screens/Wording.tsx`). The texts the app said last come first in the
+  list. A suggestion shows on that device at once and goes to the server (`gateway/wording.ts`) with the language, the English text and a mark that
+  lets one device count once for a text. It sends no account, device or household. A suggestion has to keep the parts in braces
+  (`shared/wording.ts`). The server keeps it until it has been reviewed, 12 months at most. `node scripts/wording.ts` shows what came in and
+  puts what was accepted into the language's file.
 - **What people type** is read by the language in use (`shared/speech.ts`): units, the words of an ingredient line, times in directions, the
   headings of a pasted recipe, and which section a food belongs to. The words of each language have a file of their own
-  (`web/src/languages/es.ts`). English is always read too. `tests/any-language.test.ts` tries it with Japanese, Russian, Arabic, Hindi,
+  (`web/src/languages/es.ts`). English is always read too, and amounts in words where people write them so: "അര കിലോ" is half a kilo. `tests/any-language.test.ts` tries it with Japanese, Russian, Arabic, Hindi,
   Swahili, Turkish and Chinese, whose amounts, units and endings are built in other ways.
 - **The household's rules stay the same in every language.** They run on every member's device and must come to the same answer, so they know English
   words only. A device with another language sends the section it found along with the new item. Sections are stored under their English names, and
@@ -321,8 +328,8 @@ and script (`web/src/which-language.ts`). [docs/WRITING.md](docs/WRITING.md) say
 
 ## Not there yet
 
-- Translations into languages other than those four, and the short forms of products on receipts in any language but English.
-- Receipts in letters that no small reader exists for: Hebrew, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Sinhala, Georgian, Armenian,
+- Translations into languages other than those five, and the short forms of products on receipts in any language but English.
+- Receipts in letters that no small reader exists for: Hebrew, Bengali, Gujarati, Gurmukhi, Kannada, Sinhala, Georgian, Armenian,
   Ethiopic, Khmer, Lao and Burmese. The prices on them are read. Persian digits are read poorly.
 - Dates on receipts with the month in words of another language, or by another calendar than the Gregorian and the Thai one.
 - A security review by people who do that for a living.

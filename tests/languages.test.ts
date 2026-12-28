@@ -78,6 +78,10 @@ const LANGUAGES = [
   ["es", "es-MX", "America/Mexico_City", "miércoles", "2 kg de papas", "Frutas y verduras", "Papas"],
   ["fr", "fr-FR", "Europe/Paris", "mercredi", "2 kg de pommes de terre", "Fruits et légumes", "Pommes de terre"],
   ["de", "de-DE", "Europe/Berlin", "Mittwoch", "2 kg Kartoffeln", "Obst und Gemüse", "Kartoffeln"],
+  ["it", "it-IT", "Europe/Rome", "mercoledì", "2 kg di patate", "Frutta e verdura", "Patate"],
+  ["pt-BR", "pt-BR", "America/Sao_Paulo", "quarta-feira", "2 kg de batatas", "Hortifrúti", "Batatas"],
+  ["hi", "hi-IN", "Asia/Kolkata", "बुधवार", "आधा किलो टमाटर", "फल और सब्ज़ियाँ", "टमाटर"],
+  ["ml", "ml-IN", "Asia/Kolkata", "ബുധൻ", "അര കിലോ തക്കാളി", "പഴം, പച്ചക്കറി", "തക്കാളി"],
 ] as const;
 await Promise.all(
   LANGUAGES.map(async ([l, lang, zone, wednesday, typed, section, name]) => {
@@ -169,6 +173,57 @@ await Promise.all(
     await p.browserContext().close();
   }),
 );
+// A better wording: found by what the screen says, seen at once, sent without a sign-in, and there after a start
+{
+  const p = await device("es-MX", "America/Mexico_City"),
+    sent: string[] = [];
+  p.on("request", r => {
+    if (r.url().endsWith("/api/wording") && r.method() === "POST")
+      sent.push(`${r.headers()["authorization"] ?? "no sign-in"} ${r.postData()}`);
+  });
+  await p.goto(APP);
+  await until(p, `!!document.querySelector("input[autocomplete=given-name]")`);
+  await p.type("input[autocomplete=given-name]", "Ana");
+  const press = (l: string) =>
+      run(
+        p,
+        `[...document.querySelectorAll("button")].filter(b => (b.querySelector("b") ?? b).textContent.trim() === ${JSON.stringify(l)}).pop()?.click()`,
+      ),
+    has: Words = languageFile("es").words,
+    says = (k: string) => has[k] as string,
+    toSettings = async () => {
+      await run(p, `[...document.querySelectorAll(".bottombar button")].at(-1).click()`);
+      await until(p, `document.querySelectorAll(".menu-item").length > 3`);
+      await press(says("Settings"));
+      await until(p, `document.body.innerText.includes(${JSON.stringify(says("Improve a translation"))})`);
+    };
+  await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("New household"))} && !b.disabled)`); // prettier-ignore
+  await press(says("New household"));
+  await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("Later"))})`); // prettier-ignore
+  await press(says("Later"));
+  await until(p, `!!document.querySelector(".bottombar")`);
+  await toSettings();
+  await press(says("Improve a translation"));
+  await until(p, `!!document.querySelector(".sheet input")`);
+  await p.type(".sheet input", says("Send error reports"));
+  await run(p, `document.querySelector(".sheet .menu-item").click()`);
+  await until(p, `!!document.querySelector(".sheet textarea")`);
+  await p.type(".sheet textarea", "YA ");
+  await press(says("Send"));
+  await until(p, `document.body.innerText.includes(${JSON.stringify(says("This device shows your wording now. Everyone else gets it after a review."))})`); // prettier-ignore
+  await sleep(300);
+  await p.reload();
+  await until(p, `!!document.querySelector(".bottombar")`);
+  await toSettings();
+  check(
+    "a better wording is on the device at once and after a start, and goes out without a sign-in",
+    (await text(p)).includes("YA ") &&
+      sent.length === 1 &&
+      sent[0]!.startsWith('no sign-in {"wordings":[{"language":"es"'),
+    sent.join(" | "),
+  );
+  await p.browserContext().close();
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 await browser.close();
 process.exit(failed ? 1 : 0);

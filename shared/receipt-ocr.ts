@@ -306,10 +306,16 @@ const median = (a: number[]) => {
 
 /** Words in any script, whole: \b knows only a to z. */
 const said = (words: string) => new RegExp(`(?<![\\p{L}\\p{M}])(?:${words})(?![\\p{L}\\p{M}])`, "iu");
-/** A price in a currency with this many digits after its point: 3.48, 3,48, 1.234,56, or 398 where there are none. */
+/**
+ * A price in a currency with this many digits after its point: 3.48, 3,48, 1.234,56, or 398 where there are none.
+ * India's thousands are followed by pairs: 1,24,500.00.
+ */
 const amountOf = (digits: number) =>
-  digits ? `(?:\\d{1,3}(?:[.,' ]\\d{3})+|\\d{1,6})[.,]\\d{${digits}}` : "(?:\\d{1,3}(?:[.,]\\d{3})+|\\d{1,7})";
-const SIGN = "(?:US|CA|AU|C|A|R)?[$€£¥￥₩₹₺₫₱฿₪]|EUR|GBP|USD|CAD|AUD|NZD|CHF|kr|zł|Kč|Ft|lei|Rp|RM",
+  digits
+    ? `(?:\\d{1,3}(?:[.,' ]\\d{3})+|\\d{1,2}(?:,\\d\\d)+,\\d{3}|\\d{1,6})[.,]\\d{${digits}}`
+    : "(?:\\d{1,3}(?:[.,]\\d{3})+|\\d{1,7})";
+const SIGN =
+    "(?:US|CA|AU|C|A|R)?(?!¢)\\p{Sc}|(?<!\\p{L})(?:EUR|GBP|USD|CAD|AUD|NZD|CHF|INR|kr|zł|Kč|Ft|lei|Rp|RM|R[Ss]\\.?|രൂപ|രൂ\\.?|रु\\.?|ரூ\\.?|రూ\\.?)",
   // What some stores print after a price, for its tax: "N", "FT", "F1", "T F", "t F", or a letter read as a number.
   FLAGS = "[A-Z*#※軽%]{1,2}|[A-Z]\\d|(?:[ABFNRST]|[LT]?t)\\s?[FNT]{1,3}",
   FLAG = `(?:\\s?(?:${FLAGS})|\\s\\d)?`;
@@ -384,16 +390,16 @@ export function dateIn(printed: string, monthFirst = true): string {
 /** Some of Aldi's: "Goods: 10.84". */
 const GOODS = /^\W*GOODS\W*\d/i;
 const SUBTOTAL = said(
-  "[SŠ]UB[\\s-]?TOTALE?|SUBTL|SUBT[O0]T\\p{L}?|SOUS[\\s-]?TOTAL|ZWISCHENSUMME|TUSSENTOTAAL|DELSUMMA?|DELTOTAL|MELLANSUMMA|SUMA PARCIAL|MEZISOU[CČ]ET|SUMA CZ[EĘ][SŚ]CIOWA|MEDZIS[UÚ][CČ]ET|ARA TOPLAM|ПОДЫТОГ|ПРОМІЖНА СУМА|МЕЖДИННА СУМА|ΜΕΡΙΚΟ ΣΥΝΟΛΟ|المجموع الفرعي|المجموع قبل الضريبة|جمع جزء|소계|小計|小计|ยอดรวมย่อย|รวมย่อย|उप-?योग|TẠM TÍNH",
+  "[SŠ]UB[\\s-]?TOTALE?|SUBTL|SUBT[O0]T\\p{L}?|SOUS[\\s-]?TOTAL|ZWISCHENSUMME|TUSSENTOTAAL|DELSUMMA?|DELTOTAL|MELLANSUMMA|SUMA PARCIAL|MEZISOU[CČ]ET|SUMA CZ[EĘ][SŚ]CIOWA|MEDZIS[UÚ][CČ]ET|ARA TOPLAM|ПОДЫТОГ|ПРОМІЖНА СУМА|МЕЖДИННА СУМА|ΜΕΡΙΚΟ ΣΥΝΟΛΟ|المجموع الفرعي|المجموع قبل الضريبة|جمع جزء|소계|小計|小计|ยอดรวมย่อย|รวมย่อย|उप-?योग|ഉപ-? ?(?:മൊത്തം|ആകെ)|TẠM TÍNH",
 );
 const TOTAL = said(
-  "TOTAL|BALANCE DUE|BALANCE TO PAY|AMOUNT DUE|TOTALE|TOTAAL|TOTALT|SUMME|GESAMT(?:SUMME|BETRAG)?|ZU ZAHLEN|TE BETALEN|[AÀ] PAYER|A PAGAR|ATT BETALA|SUMA|RAZEM|DO ZAP[LŁ]ATY|CELKEM|YHTEENS[AÄ]|TOPLAM|SPOLU|[OÖ]SSZESEN|FIZETEND[OŐ]|UKUPNO|ZA PLA[CČ]ILO|SKUPAJ|KOP[AĀ]|KOKKU|I ALT|[AÅ] BETALE|SAMTALS|JUMLAH|T[OỔ]NG (?:C[OỘ]NG|TI[EỀ]N)|THANH TO[AÁ]N|ИТОГО?|ВСЕГО|К ОПЛАТЕ|СУМА|УСЬОГО|РАЗОМ|ДО СПЛАТИ|ОБЩА СУМА|УКУПНО|УКУПАН ИЗНОС|ЗА УПЛАТУ|ΣΥΝΟΛΟ|ΠΛΗΡΩΤΕΟ|סה[\"״']?כ(?: לתשלום)?|לתשלום|المجموع|المجموع الكلي|[اإ]جمالي|ال[اإ]جمالي|المبلغ المستحق|جمع|جمع ک[لُ]+|(?:مبلغ )?قابل پرداخت|합계|총액|총합계|결제금액|받을금액|รวม|รวมทั้งสิ้น|รวมเงิน|ยอดรวม|ยอดสุทธิ|สุทธิ|कुल|कुल (?:राशि|योग)|योग|மொத்தம்|మొత్తం|合計|合计|总计|總計|应付|應付",
+  "TOTAL|BALANCE DUE|BALANCE TO PAY|AMOUNT DUE|(?:NET|BILL) (?:AMOUNT|AMT|PAYABLE)|(?:AMOUNT|AMT) PAYABLE|TOTALE|TOTAAL|TOTALT|SUMME|GESAMT(?:SUMME|BETRAG)?|ZU ZAHLEN|TE BETALEN|[AÀ] PAYER|A PAGAR|ATT BETALA|SUMA|RAZEM|DO ZAP[LŁ]ATY|CELKEM|YHTEENS[AÄ]|TOPLAM|SPOLU|[OÖ]SSZESEN|FIZETEND[OŐ]|UKUPNO|ZA PLA[CČ]ILO|SKUPAJ|KOP[AĀ]|KOKKU|I ALT|[AÅ] BETALE|SAMTALS|JUMLAH|T[OỔ]NG (?:C[OỘ]NG|TI[EỀ]N)|THANH TO[AÁ]N|ИТОГО?|ВСЕГО|К ОПЛАТЕ|СУМА|УСЬОГО|РАЗОМ|ДО СПЛАТИ|ОБЩА СУМА|УКУПНО|УКУПАН ИЗНОС|ЗА УПЛАТУ|ΣΥΝΟΛΟ|ΠΛΗΡΩΤΕΟ|סה[\"״']?כ(?: לתשלום)?|לתשלום|المجموع|المجموع الكلي|[اإ]جمالي|ال[اإ]جمالي|المبلغ المستحق|جمع|جمع ک[لُ]+|(?:مبلغ )?قابل پرداخت|합계|총액|총합계|결제금액|받을금액|รวม|รวมทั้งสิ้น|รวมเงิน|ยอดรวม|ยอดสุทธิ|สุทธิ|कुल|कुल (?:राशि|योग)|योग|மொத்தம்|మొత్తం|(?:ആകെ|മൊത്തം)(?: തുക| വില)?|അടയ്ക്കേണ്ട തുക|合計|合计|总计|總計|应付|應付",
 );
 const INCLUDING = said(
   "INCL|INKL|INC|INCLUDING|INCLUS|INCLUSO|INCLUIDO|INCLU[IÍ]DOS?|TTC|COMPRIS|ENTHALTEN|HERAV|VARAV|WAARVAN|DI CUI|内税|税込",
 );
 const TAX = said(
-  "TAX(?:ES|ABLE)?|SALES TAX|HST|GST|PST|QST|VAT|TVA|TPS|TVQ|MWST|MW ST|UST|IVA|I\\.V\\.A|BTW|MOMS|MVA|ALV|DPH|PTU|[AÁ]FA|KDV|PDV|DDV|PVM|IGV|ISV|IPI|ICMS|PPN|SST|CGST|SGST|IGST|IMPUESTOS?|THU[EẾ]|ПДВ|ДДС|ΦΠΑ|Φ\\.Π\\.Α|מע[\"״']?מ|ضريبة(?: القيمة المضافة)?|الضريبة|مالیات|부가세|부가가치세|ภาษี(?:มูลค่าเพิ่ม)?|कर|जीएसटी|IMPOSTOS?|IMPOSTA|NDS|НДС|消費税|外税|内税|税",
+  "TAX(?:ES|ABLE)?|SALES TAX|HST|GST|PST|QST|VAT|TVA|TPS|TVQ|MWST|MW ST|UST|IVA|I\\.V\\.A|BTW|MOMS|MVA|ALV|DPH|PTU|[AÁ]FA|KDV|PDV|DDV|PVM|IGV|ISV|IPI|ICMS|PPN|SST|CGST|SGST|IGST|IMPUESTOS?|THU[EẾ]|ПДВ|ДДС|ΦΠΑ|Φ\\.Π\\.Α|מע[\"״']?מ|ضريبة(?: القيمة المضافة)?|الضريبة|مالیات|부가세|부가가치세|ภาษี(?:มูลค่าเพิ่ม)?|कर|जीएसटी|നികുതി|ജി\\.?എസ്\\.?ടി\\.?|വാറ്റ്|IMPOSTOS?|IMPOSTA|NDS|НДС|消費税|外税|内税|税",
 );
 const ROUNDING = said(
   "ROUND(?:ING|ED)?|RUNDUNG|ARRONDI|AFRONDING|[OÖ]RESAVRUNDNING|AVRUNDNING|REDONDEO|ARROTONDAMENTO|ZAOKR\\p{L}*",
@@ -432,7 +438,7 @@ const NOT_PRODUCT =
   /\b(TEND|TENDER|CHANGE|CASH|VISA|MASTERCARD|MC|AMEX|DEBIT|CREDIT|EBT|BALANCE|ITEMS SOLD|SAVINGS|YOU SAVED|TOTAL SAVINGS|REWARDS?|POINTS|APPROVED|AUTH|REF|TERMINAL|(?<!\p{L} )(?:CHIP|BAR)|CHIP (?:READ|CARD|USED)|CARD|R[UÜ]CKGELD|KARTE|CARTE|TARJETA|EFECTIVO|CONTANT)\b/iu;
 /** What was paid and how, and the change, in other languages. No product is called so. */
 const PAID = said(
-  "CONTANTI|RESTO|WISSELGELD|PINNEN|DINHEIRO|TROCO|GOT[OÓ]WKA|RESZTA|HOTOVOS[TŤ]|K[AÄ]TEINEN|KORTTI|KONTANTT?|KASSZA|K[EÉ]SZP[EÉ]NZ|VISSZAJ[AÁ]R[OÓ]|NAK[IİI]T|PARA [UÜ]ST[UÜ]|KRED[IİI] KARTI|TI[EỀ]N (?:M[AẶ]T|TH[UỪ]A)|TUNAI|KEMBALI(?:AN)?|ESP[EÈ]CES|RENDU|GEGEBEN|НАЛИЧНЫ(?:МИ|Е)|БЕЗНАЛИЧНЫ(?:МИ|Е)|СДАЧА|КАРТОЙ|ГОТІВКА|РЕШТА|КАРТКА|В БРОЙ|РЕСТО|ГОТОВИНА|ПОВРАЋАЈ|ΜΕΤΡΗΤΑ|ΡΕΣΤΑ|מזומן|עודף|אשראי|ΚΑΡΤΑ|نقد[اًيی]*|بطاقة|الباقي|المدفوع|نقدی|کارت|현금|신용카드|카드|거스름돈|받은금액|เงินสด|เงินทอน|บัตรเครดิต|नकद|கொடுத்தது|నగదు|現金|现金|お釣り|お預り|找零|找零錢",
+  "CONTANTI|RESTO|WISSELGELD|PINNEN|DINHEIRO|TROCO|GOT[OÓ]WKA|RESZTA|HOTOVOS[TŤ]|K[AÄ]TEINEN|KORTTI|KONTANTT?|KASSZA|K[EÉ]SZP[EÉ]NZ|VISSZAJ[AÁ]R[OÓ]|NAK[IİI]T|PARA [UÜ]ST[UÜ]|KRED[IİI] KARTI|TI[EỀ]N (?:M[AẶ]T|TH[UỪ]A)|TUNAI|KEMBALI(?:AN)?|ESP[EÈ]CES|RENDU|GEGEBEN|НАЛИЧНЫ(?:МИ|Е)|БЕЗНАЛИЧНЫ(?:МИ|Е)|СДАЧА|КАРТОЙ|ГОТІВКА|РЕШТА|КАРТКА|В БРОЙ|РЕСТО|ГОТОВИНА|ПОВРАЋАЈ|ΜΕΤΡΗΤΑ|ΡΕΣΤΑ|מזומן|עודף|אשראי|ΚΑΡΤΑ|نقد[اًيی]*|بطاقة|الباقي|المدفوع|نقدی|کارت|현금|신용카드|카드|거스름돈|받은금액|เงินสด|เงินทอน|บัตรเครดิต|नकद|கொடுத்தது|నగదు|പണം|ബാക്കി|കാർഡ്|നൽകിയ തുക|നൽകിയത്|現金|现金|お釣り|お預り|找零|找零錢",
 );
 /**
  * Letters enough for a name: two. And enough for a word beside an amount: three, or two of a script with short words.
@@ -440,7 +446,8 @@ const PAID = said(
  */
 const OTHER = "[^\\P{L}\\p{sc=Latin}\\p{sc=Cyrl}\\p{sc=Grek}]",
   ONE = "(?![円元年月日個个])\\p{sc=Han}",
-  NAME = "\\p{L}\\p{M}*\\p{L}",
+  /** In India's scripts and Thai most vowels are marks: "പാ" is two letters to a reader. */
+  NAME = `\\p{L}\\p{M}*\\p{L}|${OTHER}\\p{M}|\\p{M}${OTHER}`,
   WORD = `\\p{L}\\p{M}*\\p{L}\\p{M}*\\p{L}|${OTHER}\\p{M}*${OTHER}`,
   ANY = { name: new RegExp(NAME, "u"), word: new RegExp(WORD, "u") },
   CHINESE = { name: new RegExp(`${NAME}|${ONE}`, "u"), word: new RegExp(`${WORD}|${ONE}`, "u") };
@@ -829,7 +836,15 @@ function parseRows(
         pendingText = "";
         continue;
       } // a lone number: nothing to name
-      add(text, amount);
+      const table = inColumns(text, amount, digits),
+        cells = table && hasName(table.name) ? table : null;
+      add(cells?.name ?? text, amount);
+      const its = lines[lines.length - 1];
+      if (cells && !after && its) {
+        if (cells.weight) weigh(its, cells);
+        else if (cells.qty > 1) Object.assign(its, { qty: cells.qty, each: cells.per });
+        proof.agree++;
+      }
       continue;
     }
     const under = headingOf(row);
@@ -884,8 +899,33 @@ const whole = (row: string) =>
     .replace(/^(\W*)((?:S ?U ?B ?)?T ?O ?T ?A ?L)(?=\s|$)/i, (_, at: string, w: string) => at + w.replace(/ /g, ""))
     .replace(/(\d) ?\. (?=\d\d(?:\s?[A-Z]{1,2})?$)|(\d) \.(?=\d\d(?:\s?[A-Z]{1,2})?$)/, "$1$2.")
     .replace(/(\d):(?=\d\d\s?(?![AP]M)[A-Z]{1,2}$)/, "$1.")
+    .replace(/(\d)(\.\d\d)?\s?\/\s?[-–—=]{1,2}$/u, (_, n: string, rest = ".00") => n + rest) // India's "245/-"
     .replace(NO_POINT, ".")
     .replace(NO_ZERO, (_, at: string, minus: string) => `${at}${minus}0`);
+/**
+ * "MATTA RICE 5KG  2  245.00  490.00": a table with the quantity, the price for one and the amount. The first two are no
+ * part of the name where they make the third. A quantity with three digits after the point is a weight.
+ */
+function inColumns(text: string, amount: number, digits: number) {
+  const tail = text.match(new RegExp(`(?:\\s+(?:${SIGN})?\\s?\\d{1,6}(?:[.,]\\d{1,3})?){2,4}$`, "u")),
+    cells = tail?.[0].trim().split(/\s+/) ?? [],
+    number = (c: string) => Number(c.replace(/^\D+/, "").replace(",", ".")),
+    price = new RegExp(`[.,]\\d{${digits}}$`);
+  if (!tail || !digits) return null;
+  for (let j = cells.length - 1; j >= 0; j--)
+    for (let i = cells.length - 1; i >= 0; i--) {
+      const [qty, per] = [number(cells[i]!), number(cells[j]!)];
+      if (i === j || !price.test(cells[j]!) || !(qty > 0) || Math.abs(qty * per - amount) > 0.011) continue;
+      // Any price before them is the usual one, or the one printed on the pack.
+      let first = Math.min(i, j);
+      while (first && price.test(cells[first - 1]!)) first--;
+      const name = [text.slice(0, tail.index).trim(), ...cells.slice(0, first)].join(" ");
+      return /[.,]\d{3}$/.test(cells[i]!)
+        ? { name, qty: 1, per, weight: `${qty} kg`, price: amount }
+        : { name, qty: Number.isInteger(qty) ? qty : 1, per, weight: "", price: amount };
+    }
+  return null;
+}
 /** Where every price has its dollar sign, one without it has it read as a digit: 86.99 for $6.99; and "$5 49". */
 function signed(lines: Ocr["lines"], width: number): Ocr["lines"] {
   const right = lines.filter(l => (l.box[0] + l.box[2]) / 2 > width / 2),

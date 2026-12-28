@@ -2,24 +2,22 @@
 // household. The photo leaves the phone only when this can't read it, and only after a yes.
 import { holds, readRows } from "../../shared/receipt-names.ts";
 import { largerSide, type Ask, type Read, type Told, type Why } from "../../shared/ocr-steps.ts";
-import { MODEL, readerFiles, scriptFiles, scriptFor } from "../../shared/reader-files.ts";
+import { MODEL, megabytes, readerFiles, scriptFiles, type Script } from "../../shared/reader-files.ts";
 import { bring } from "./bring.ts";
 import { report } from "./crash.ts";
-import { language } from "./words.ts";
+import { receiptScript } from "./receipt-script.ts";
 
 const at = (f: string) => `/ocr-models/${f}`,
   MODELS = { find: at(MODEL.find), read: at(MODEL.read), chars: at(MODEL.chars) },
   FILES = readerFiles(__ORT_VERSION__).map(at),
   STORE = "ocr-models";
-/** A reader for another script, where the app or the device is in a language that has one: about 8 MB more. */
-const SCRIPT = scriptFor([language, ...navigator.languages]),
-  ALSO = SCRIPT && {
-    script: SCRIPT,
-    read: at(scriptFiles(SCRIPT).read),
-    chars: at(scriptFiles(SCRIPT).chars),
-  };
+/** The reader for another script, if this device has one. */
+const other = () => {
+  const script = receiptScript();
+  return script && { script, read: at(scriptFiles(script).read), chars: at(scriptFiles(script).chars) };
+};
 /** What there is to download on this device. */
-export const READER_MB = SCRIPT ? (SCRIPT === "Kore" ? 59 : 53) : 45;
+export const readerMb = () => megabytes(receiptScript());
 /** Longest side the first model gets; how long reading may take; how long its memory is kept for another receipt. */
 const SIDE = 1600,
   READ_MS = 15_000,
@@ -65,22 +63,28 @@ const brought = (files: string[]) =>
   });
 /** The reader's files on their way to the device, once. */
 const reader = brought(FILES),
-  alsoReader = ALSO && brought([ALSO.read, ALSO.chars]);
+  others = new Map<Script, typeof reader>();
+function bringOther(o: NonNullable<ReturnType<typeof other>>) {
+  if (!others.has(o.script)) others.set(o.script, brought([o.read, o.chars]));
+  return others.get(o.script)!();
+}
 
-/** Files of a reader before this one. */
-let tidied = false;
-async function tidy() {
-  if (tidied) return;
-  tidied = true;
+/** Files of a reader before this one, or for a script that is no longer picked. */
+let tidied: Script | "" | null = null;
+async function tidy(also: ReturnType<typeof other>) {
+  if (tidied === (also?.script ?? "")) return;
+  tidied = also?.script ?? "";
+  for (const s of others.keys()) if (s !== tidied) others.delete(s);
   const store = await caches.open(STORE);
   for (const r of await store.keys()) {
     const { pathname } = new URL(r.url);
-    if (pathname.startsWith("/ocr-models/") && ![...FILES, ALSO?.read, ALSO?.chars].includes(pathname))
+    if (pathname.startsWith("/ocr-models/") && ![...FILES, also?.read, also?.chars].includes(pathname))
       await store.delete(r);
   }
 }
 
 let worker: Worker | null = null,
+  has: Script | null = null, // the other script that the worker has the reader for
   idle: ReturnType<typeof setTimeout> | undefined,
   line: Promise<unknown> = Promise.resolve();
 const stop = () => {
@@ -101,9 +105,13 @@ export function readOnPhone(
       const own = await reader();
       if (own !== "here") return own;
       // A server without the other one, or a device without room for it, still reads what it can.
-      const also = (await alsoReader?.()) ?? "absent";
-      if (also === "fetching") return also;
-      void tidy().catch(() => {});
+      const second = other(),
+        came = second ? await bringOther(second) : "absent";
+      if (came === "fetching") return came;
+      void tidy(second).catch(() => {});
+      const also = second && came === "here" ? second : null;
+      if (has !== (also?.script ?? null)) stop();
+      has = also?.script ?? null;
       if (signal.aborted) return "failed";
       clearTimeout(idle);
       const w = (worker ??= new Worker(new URL("./ocr.worker.ts", import.meta.url), { type: "module" })),
@@ -133,7 +141,7 @@ export function readOnPhone(
           };
           w.postMessage({
             photo,
-            models: { ...MODELS, ...(ALSO && also === "here" ? { also: ALSO } : {}) },
+            models: { ...MODELS, ...(also ? { also } : {}) },
             side,
             ...(turn === undefined ? {} : { turn }),
           } satisfies Ask);

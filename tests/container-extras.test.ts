@@ -100,6 +100,7 @@ check(
 for (const [script, photo, wants] of [
   ["cyrillic", "receipt-ru.jpg", ["МОЛОКО", "495,79"]],
   ["arabic", "receipt-ar.jpg", ["خبز أبيض", "70.70"]],
+  ["ml", "receipt-ml.jpg", ["മട്ട അരി", "930.50"]],
 ] as const) {
   const own = inside(
     "pantry",

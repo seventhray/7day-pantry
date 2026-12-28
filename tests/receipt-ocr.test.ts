@@ -1321,5 +1321,47 @@ for (const [row, us, elsewhere] of [
     `${dateIn(row)} ${dateIn(row, false)}`,
   );
 
+// Signs, prices and tables of other countries: a sign is no part of a name, and a name loses nothing to one
+{
+  const at = (cells: string[], y: number) =>
+      cells.map((text, i) => {
+        const x = cells.length === 1 ? 20 : i === cells.length - 1 ? 520 : 20 + (i ? 200 + i * 80 : 0);
+        return { text, conf: 0.99, box: [x, y, x + (i ? 60 : 200), y + 24] as [number, number, number, number] };
+      }),
+    lines = (rows: string[][]) =>
+      parseOcr({ width: 620, height: 900, lines: rows.flatMap((r, i) => at(r, 20 + i * 34)) }, [], {
+        usual: "included",
+      });
+  for (const [name, price, wants, costs] of [
+    ["EGGS FARM", "3.48", "EGGS FARM", 3.48],
+    ["DURIAN ICECRM", "16.99", "DURIAN ICECRM", 16.99],
+    ["BASMATI RICE", "Rs.245.00", "BASMATI RICE", 245],
+    ["BASMATI RICE", "Rs. 1,245.00", "BASMATI RICE", 1245],
+    ["BASMATI RICE", "₹1,24,500.00", "BASMATI RICE", 124500],
+    ["BASMATI RICE", "245/-", "BASMATI RICE", 245],
+    ["Хлеб", "62.40 ₽", "Хлеб", 62.4],
+  ] as const) {
+    const l = lines([["SHOP"], [name, price], ["BREAD", "20.00"]]).lines[0];
+    check(`"${name}  ${price}"`, l?.text === wants && l.price === costs, `${l?.text} ${l?.price}`);
+  }
+  const r = lines([
+    ["LULU HYPERMARKET"],
+    ["Item", "Qty", "Rate", "Amount"],
+    ["MATTA RICE 5KG", "1", "245.00", "245.00"],
+    ["COCONUT OIL 1L", "2", "210.00", "420.00"],
+    ["BANANA NENDRAN", "1.250", "60.00", "75.00"],
+    ["SOAP 4", "3", "35.00", "99.00"],
+    ["Net Amount", "839.00"],
+    ["Cash", "1000.00"],
+    ["Balance", "161.00"],
+  ]);
+  check(
+    "a table's quantity and rate are read where they make the amount, and stay in the name where they don't",
+    r.total === 839 &&
+      r.lines.map(l => [l.text, l.price, l.qty, l.each, l.weight, l.perWeight].join("|")).join("; ") ===
+        "MATTA RICE 5KG|245|1|0||0; COCONUT OIL 1L|420|2|210||0; BANANA NENDRAN|75|1|0|1.25 kg|60; SOAP 4 3 35.00|99|1|0||0",
+    `${r.total} ${r.lines.map(l => [l.text, l.price, l.qty, l.each, l.weight, l.perWeight].join("|")).join("; ")}`,
+  );
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

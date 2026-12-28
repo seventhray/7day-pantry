@@ -5,6 +5,8 @@ RUN pip install --no-cache-dir rapidocr==3.10.1 onnxruntime==1.32.0 python-bidi=
  && pip uninstall -y opencv-python \
  && pip install --no-cache-dir opencv-python-headless==5.1.0.95
 COPY server.py /app/server.py
+ARG MODELS=https://7daypantry.com/ocr-models
+ADD --chmod=644 ${MODELS}/ml-r1/read.onnx /app/ml.onnx
 # Read a line with every reader, so their models are downloaded into the image.
 RUN cd /app && python -c "import server; server.fetch()"
 RUN useradd -r -u 10001 ocr

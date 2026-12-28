@@ -1,5 +1,5 @@
-// Receipts in Russian and Arabic (tests/fixtures/, drawn for this) read on the device, by the built app with the real models:
-// a device in such a language brings one more reader, and each receipt goes to the one it is for. Needs the development
+// Receipts in Russian, Arabic and Malayalam (tests/fixtures/, drawn for this) read on the device, by the built app with the real models:
+// a device in such a language, or with one picked in Settings, brings one more reader, and each receipt goes to the one it is for. Needs the development
 // database, and the models (skipped without).
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { MODEL, scriptFiles } from "../shared/reader-files.ts";
+import { MODEL, scriptFiles, type Script } from "../shared/reader-files.ts";
 import { canStart, later } from "./phones.ts";
 
 let passed = 0,
@@ -19,7 +19,10 @@ const check = (name: string, ok: boolean, detail = "") => {
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const file = (f: string) => fileURLToPath(new URL(f, import.meta.url)),
   models = process.env.LIST_MODELS ?? file("../.tools/ocr-models");
-const needed = [...Object.values(MODEL), ...(["Cyrl", "Arab"] as const).flatMap(s => Object.values(scriptFiles(s)))];
+const needed = [
+  ...Object.values(MODEL),
+  ...(["Cyrl", "Arab", "Mlym"] as const).flatMap(s => Object.values(scriptFiles(s))),
+];
 if (!needed.every(f => fs.existsSync(path.join(models, f)))) {
   console.log(`no models in ${models}: skipped`);
   process.exit(0);
@@ -54,7 +57,7 @@ const browser = await puppeteer.launch({
   protocolTimeout: 180000,
 });
 
-async function reads(languages: string[], photo: string, script: string, wants: string[], lines: number) {
+async function reads(languages: string[], photo: string, script: Script, wants: string[], lines: number, pick = false) {
   const p = await (await browser.createBrowserContext()).newPage(),
     sent: string[] = [];
   p.on("request", r => {
@@ -87,6 +90,24 @@ async function reads(languages: string[], photo: string, script: string, wants: 
   await press("Start a new household");
   await later(p);
   await until(s => s.includes("Groceries"));
+  if (pick) {
+    const its = "select[aria-label='Additional receipt language']";
+    await press("More");
+    await p.waitForSelector(".menu-item");
+    await p.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".menu-item")].find(b => /^Settings/.test(b.innerText))!.click(),
+    );
+    await p.waitForSelector(its);
+    const before = await p.$eval(its, s => (s as HTMLSelectElement).value);
+    await p.select(its, script);
+    check(
+      `${languages[0]}: Settings has no other language for receipts, and one can be picked`,
+      before === "" && (await until(s => /The download is \d+ MB/.test(s))),
+      before,
+    );
+    await press("Done");
+    await press("List");
+  }
   await press("Scan receipt");
   await p.waitForSelector("input[aria-label='Receipt photo']");
   await ((await p.$("input[aria-label='Receipt photo']")) as any).uploadFile(file(`./fixtures/${photo}`));
@@ -104,20 +125,34 @@ async function reads(languages: string[], photo: string, script: string, wants: 
     `${wants.filter(w => !said.includes(w)).join(" | ")} not in: ${said.slice(0, 900)}`,
   );
   const has = await p.evaluate(async () =>
-    (await (await caches.open("ocr-models")).keys()).map(r => new URL(r.url).pathname).filter(f => /\/v5\//.test(f)),
+    (await (await caches.open("ocr-models")).keys())
+      .map(r => new URL(r.url).pathname)
+      .filter(f => /^\/ocr-models\/(?!v6s|ort-)/.test(f)),
   );
   check(
     `${languages[0]}: it brought the ${script} reader and no other`,
-    has.sort().join() === `/ocr-models/v5/${script}.json,/ocr-models/v5/${script}.onnx`,
+    has.sort().join() ===
+      Object.values(scriptFiles(script))
+        .map(f => `/ocr-models/${f}`)
+        .sort()
+        .join(),
     has.join(),
   );
   await p.browserContext().close();
 }
 try {
   await Promise.all([
-    reads(["ru-RU", "ru"], "receipt-ru.jpg", "cyrillic", ["Сыр российский 200г", "Хлеб бородинский", "495.79"], 5),
-    reads(["ar-EG", "ar"], "receipt-ar.jpg", "arabic", ["خبز أبيض", "70.70"], 4),
-    reads(["uk", "en"], "receipt.jpg", "cyrillic", ["Bananas"], 7),
+    reads(["ru-RU", "ru"], "receipt-ru.jpg", "Cyrl", ["Сыр российский 200г", "Хлеб бородинский", "495.79"], 5),
+    reads(["ar-EG", "ar"], "receipt-ar.jpg", "Arab", ["خبز أبيض", "70.70"], 4),
+    reads(["uk", "en"], "receipt.jpg", "Cyrl", ["Bananas"], 7),
+    reads(
+      ["en-US"],
+      "receipt-ml.jpg",
+      "Mlym",
+      ["മട്ട അരി 5kg", "വെളിച്ചെണ്ണ 1l", "മല്ലിപ്പൊടി", "Amul butter", "930.50"],
+      9,
+      true,
+    ),
   ]);
 } finally {
   await browser.close();

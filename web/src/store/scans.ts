@@ -9,6 +9,7 @@ import { report as reportError } from "../crash.ts";
 import { DEMO } from "../demo-apart.ts";
 import { has } from "../extras.ts";
 import { readOnPhone } from "../phone-ocr.ts";
+import { receiptScript } from "../receipt-script.ts";
 import { DB, app, bump, idOf, load, myToken, save } from "./base.ts";
 import { disk } from "./storage.ts";
 import { knownReadable } from "./household.ts";
@@ -79,6 +80,7 @@ export const scans = keepScans({
   household: () => app.cache.household?.id ?? "",
   sealed: () => !knownReadable(),
   currency: () => currencyAt(),
+  script: receiptScript,
   broke: e => {
     console.warn("[list] receipt:", e);
     reportError("error", e);

@@ -11,7 +11,7 @@ import {
 } from "../../../shared/shared-prices.ts";
 import { markFor } from "../../../shared/shared-names.ts";
 import { bump, load, save } from "./base.ts";
-import { dailyList, secretOf } from "./daily-list.ts";
+import { dailyList, secretOf, sendApart } from "./daily-list.ts";
 
 const MAY = "list.prices",
   SECRET = "list.prices.secret",
@@ -53,15 +53,7 @@ export async function sendPrices() {
     for (;;) {
       const next = load<Waiting[]>(WAITING, []).find(w => w.at <= Date.now());
       if (!next || !sharesPrices()) return;
-      const r = await fetch(ADDRESS, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        body: JSON.stringify({ price: next.line }),
-      });
-      // 400: this server won't take it, now or later
-      if (!r.ok && r.status !== 400) return;
+      if (!(await sendApart(ADDRESS, { price: next.line }))) return;
       const done = JSON.stringify(next);
       save(
         WAITING,

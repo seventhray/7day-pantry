@@ -55,7 +55,7 @@ export function wordsInCode() {
   return { all, loose };
 }
 
-const fileOf = (l: string) => fileURLToPath(new URL(`../web/src/languages/${l}.po`, import.meta.url));
+export const fileOf = (l: string) => fileURLToPath(new URL(`../web/src/languages/${l}.po`, import.meta.url));
 const poOf = (l: string) => readPo(readFileSync(fileOf(l), "utf8"));
 /** A language's texts as the app has them, and which form a number takes. */
 export function languageFile(l: string) {

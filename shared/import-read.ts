@@ -15,8 +15,8 @@ import { MAX_ITEMS, MAX_RECIPES } from "./import-limits.ts";
 import { nameFirst } from "./ingredients.ts";
 import { UNSPACED, WORD_END } from "./letters.ts";
 import * as Files from "./recipe-files.ts";
-import { inPlainDigits, METRIC_SIGNS } from "./signs.ts";
-import { either, forSpeech, speech } from "./speech.ts";
+import { METRIC_SIGNS } from "./signs.ts";
+import { either, forSpeech, inFigures, speech } from "./speech.ts";
 
 const MB = 1024 * 1024,
   MAX_ROWS = 20_000;
@@ -419,7 +419,11 @@ const pageWords = forSpeech(s => {
     ingredients: heading("ingredients?|you(?:'|’)ll need|what you need", own?.ingredients),
     steps: heading("directions?|instructions?|method|steps|preparation|how to make(?: it)?|to make", own?.steps),
     notes: new RegExp(String.raw`^(?:[#*\s]*)(?:${either("notes?|tips?", own?.notes)})\s*[:：]?$`, "iu"),
-    serves: says(SERVES, own?.serves),
+    // "Serves 4", and "4 servings" by itself on a line
+    serves: new RegExp(
+      String.raw`^(?:(?:${either(SERVES, own?.serves)})${WORD_END}\s*[:：]?\s*(?=.)|(?=\p{Nd}[\p{Nd}\s–-]*(?:${either(SERVES, own?.serves)})${WORD_END}\s*$))(.+)$`,
+      "iu",
+    ),
     name: names("title|name|recipe(?: name)?"),
     source: names("from|source|original url|url", own?.source),
     top: new RegExp(
@@ -435,7 +439,7 @@ const pageWords = forSpeech(s => {
   };
 });
 const isMeasured = (l: string) => {
-  const plain = inPlainDigits(l);
+  const plain = inFigures(l);
   return (
     pageWords().measured.test(plain) || ((!!speech || /[^\0-\u024f]/.test(plain)) && !!nameFirst(unmark(l).trim()))
   );

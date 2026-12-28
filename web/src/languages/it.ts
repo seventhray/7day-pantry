@@ -1,0 +1,145 @@
+import type { Speech } from "../../../shared/speech.ts";
+
+export const speech: Speech = {
+  units: {
+    lb: ["lb", "lb", "libbra", "libbre"],
+    oz: ["oz", "oz", "oncia", "once"],
+    kg: ["kg", "kg", "chilo", "chili", "kilo", "chilogrammo", "chilogrammi"],
+    g: ["g", "g", "gr", "grammo", "grammi"],
+    L: ["L", "L", "litro", "litri"],
+    mL: ["ml", "ml", "millilitro", "millilitri"],
+    gal: ["gal", "gal", "gallone", "galloni"],
+    dozen: ["dozzina", "dozzine"],
+    ct: ["pz.", "pz.", "pz", "pezzo", "pezzi"],
+    pack: ["confezione", "confezioni", "conf", "pacco", "pacchi", "pacchetto", "pacchetti"],
+    bag: ["sacchetto", "sacchetti", "busta", "buste", "sacco", "sacchi"],
+    box: ["scatola", "scatole"],
+    can: ["lattina", "lattine", "barattolo", "barattoli"],
+    bottle: ["bottiglia", "bottiglie"],
+    jar: ["vasetto", "vasetti", "vaso", "vasi"],
+    bunch: ["mazzo", "mazzi", "mazzetto", "mazzetti"],
+    loaf: ["pagnotta", "pagnotte", "filone", "filoni"],
+    carton: ["cartone", "cartoni", "brick"],
+    head: ["cespo", "cespi", "testa", "teste"],
+    case: ["cassa", "casse"],
+    roll: ["rotolo", "rotoli"],
+  },
+  head: "first",
+  sections: {
+    Produce:
+      "frutta,verdura,ortaggi,insalata,lattuga,rucola,spinaci,bietola,cavolo,cavolfiore,broccoli,verza,radicchio,pomodoro,pomodori,pomodorini,cetriolo,peperone,peperoni,peperoncino,cipolla,cipollotto,scalogno,porro,aglio,carota,barbabietola,ravanello,rapa,sedano,finocchio,patata,patate dolci,zucca,zucchina,zucchine,melanzana,carciofo,asparago,asparagi,fungo,funghi,champignon,fagiolini,piselli freschi,fave,mela,pera,banana,arancia,arance,mandarino,clementina,limone,lime,pompelmo,uva,fragola,fragole,lampone,lamponi,mirtillo,mirtilli,mora,ciliegia,ciliegie,prugna,pesca,pesche,albicocca,melone,anguria,ananas,mango,kiwi,avocado,melagrana,fico,fichi,cachi,cocco,castagna,prezzemolo,basilico,menta,rosmarino,salvia,timo,erba cipollina,zenzero,coriandolo fresco,tofu",
+    Bakery:
+      "pane,panino,panini,baguette,focaccia,ciabatta,grissini,piadina,tortilla,cornetto,cornetti,brioche,muffin,ciambella,torta,crostata,plumcake,pancarrè,panettone,pandoro",
+    "Meat & Seafood":
+      "carne,pollo,tacchino,manzo,vitello,maiale,agnello,coniglio,anatra,bistecca,fettina,costata,cotoletta,costine,lonza,arrosto,petto di pollo,cosce di pollo,ali di pollo,polpette,hamburger,salsiccia,salsicce,macinato,pancetta,guanciale,pesce,salmone,merluzzo,nasello,orata,branzino,trota,tonno fresco,gamberi,gamberetti,scampi,cozze,vongole,calamari,polpo,seppia",
+    Deli: "prosciutto,salame,mortadella,bresaola,speck,affettato,affettati,wurstel,olive sfuse,hummus",
+    "Dairy & Eggs":
+      "latte,yogurt,formaggio,burro,margarina,panna,panna acida,uovo,uova,mozzarella,parmigiano,grana,pecorino,ricotta,mascarpone,gorgonzola,stracchino,crescenza,scamorza,provola,feta,kefir,latte di mandorla,latte di avena,latte di soia,bevanda di soia",
+    Frozen: "gelato,ghiaccio,ghiaccioli,pizza,bastoncini di pesce,sorbetto",
+    Pantry:
+      "riso,pasta,spaghetti,penne,fusilli,rigatoni,lasagne,tagliatelle,gnocchi,couscous,cous cous,quinoa,farro,orzo,polenta,avena,fiocchi di avena,cereali,muesli,farina,zucchero,sale,pepe,spezie,cannella,cumino,origano,paprika,curcuma,curry,alloro,vaniglia,lievito,bicarbonato,olio,aceto,salsa,sugo,maionese,senape,ketchup,brodo,dado,zuppa,passata,passata di pomodoro,polpa di pomodoro,pelati,concentrato di pomodoro,pesto,lenticchie,ceci,fagioli,piselli,tonno,sardine,acciughe,alici,latte di cocco,latte condensato,miele,marmellata,confettura,burro di arachidi,crema di nocciole,sciroppo,cacao,gelatina,pangrattato,olive,capperi,noci,mandorle,nocciole,pinoli,semi,uvetta,datteri,fette biscottate",
+    Snacks:
+      "biscotto,biscotti,patatine,cracker,taralli,popcorn,cioccolato,cioccolata,cioccolatini,caramella,caramelle,gomme,barretta,barrette,arachidi,pistacchi,anacardi,merendina,merendine,torrone",
+    Drinks:
+      "acqua,succo,spremuta,aranciata,cola,bibita,limonata,tè,tisana,camomilla,caffè,birra,vino,prosecco,spumante,amaro,grappa,rum,vodka,gin,whisky,aperitivo,cialde",
+    Household:
+      "carta igienica,carta da cucina,carta assorbente,tovaglioli,scottex,detersivo,ammorbidente,candeggina,detergente,sgrassatore,pastiglie lavastoviglie,brillantante,spugna,spugne,panno,panni,sacchi della spazzatura,sacchetti della spazzatura,carta stagnola,alluminio,pellicola,carta forno,candela,candele,pile,lampadina,lampadine,fiammiferi,scopa,guanti,insetticida",
+    "Personal Care":
+      "shampoo,balsamo,bagnoschiuma,docciaschiuma,sapone,deodorante,dentifricio,spazzolino,filo interdentale,collutorio,crema idratante,crema mani,crema solare,rasoio,lamette,schiuma da barba,assorbenti,tamponi,fazzoletti,cotone,cotton fioc,cerotti,vitamine,ibuprofene,paracetamolo,aspirina,trucco",
+    Baby: "pannolini,pannolino,salviettine,omogeneizzato,omogeneizzati,latte in polvere,biberon,ciuccio",
+    Pets: "crocchette,cibo per cani,cibo per gatti,lettiera,croccantini",
+  },
+  anywhere: {
+    Pantry: " (?:in scatola|sottolio|sottaceto) ",
+    Frozen: " surgelat[oaie] | congelat[oaie] ",
+    Baby: " (?:per|da) (?:neonat[oi]|bebe|bambini) ",
+    Pets: " (?:per|da) (?:can[ei]|gatt[oi]) ",
+  },
+  ends: [
+    ["(?<=[cg])he", "a"],
+    ["(?<=[cg])hi", "o"],
+    ["i", "o"],
+    ["e", "a"],
+  ],
+  recipe: {
+    units: {
+      tbsp: "cucchia[io](?:\\s+da\\s+(?:tavola|minestra))?",
+      tsp: "cucchiain[io](?:\\s+da\\s+(?:tè|caffè))?",
+      cups: "tazz[ae]",
+      oz: "once|oncia",
+      lb: "libbr[ae]",
+      g: "gramm[io]|gr",
+      kg: "chil[io]|kil[io]",
+      ml: "millilitr[io]",
+      cl: "centilitr[io]|cl",
+      dl: "decilitr[io]|dl",
+      l: "litr[io]",
+      pinch: "pizzic(?:o|hi)|pres[ae]",
+      dash: "spruzz(?:o|at[ae])|goccio|filo",
+      handful: "manciat[ae]|pugn[io]",
+      sprigs: "ramett[io]|ram[io]",
+      cloves: "spicch(?:io|i)",
+      slices: "fett[ae]|fettin[ae]",
+      pieces: "pezz[io]|pz\\.?",
+      cans: "scatolett[ae]|lattin[ae]|barattol[io]",
+      jars: "vasett[io]",
+      bottles: "bottigli[ae]",
+      packages: "confezion[ei]|pacchett[io]|bustin[ae]",
+      boxes: "scatol[ae]",
+      bags: "sacchett[io]|bust[ae]",
+      bunches: "mazzett[io]|mazz[io]|ciuff[io]",
+      heads: "cesp[io]",
+      cartons: "cartone|cartoni|brick",
+      dozen: "dozzin[ae]",
+      leaves: "fogli[ae]|foglioline",
+      drops: "gocc(?:e|ia)",
+    },
+    about: "circa|ca\\.?|un[oa]?",
+    of: "di\\s+|d['’]\\s*",
+    size: "piccol[oaie]|medi[oa]?|medie|grand[ei]|colm[oaie]|ras[oaie]",
+    prep: "finemente",
+    prepAfter:
+      "(?:finemente\\s+|appena\\s+|già\\s+)?(?:tritat|tagliat|affettat|sbucciat|pelat(?=[oae]\\b)|lavat|scolat|sbattut|ammorbidit|spremut|schiacciat|grattugiat|cott|lessat|sgocciolat)[oaie](?:\\s+finemente)?|fus[oaie]|a\\s+(?:dadini|cubetti|fette|fettine|rondelle|pezzi|pezzetti|striscioline|julienne|metà|spicchi|temperatura\\s+ambiente)|piccol[oaie]|medi[oae]|grand[ei]",
+    kind: "fresc(?:o|a|hi|he)|surgelat[oaie]|matur[oaie]|crud[oaie]|secc(?:o|a|hi|he)|senza\\s+(?:pelle|osso|sale)|biologic(?:o|a|i|he)|fredd[oaie]|cald[oaie]|tiepid[oaie]",
+    aside:
+      "q\\.?\\s*b\\.?|quanto\\s+basta|a\\s+piacere|facoltativ[oaie]|per\\s+(?:servire|decorare|guarnire|friggere|ungere|la\\s+teglia)",
+    pantry:
+      "acqua(?:\\s+(?:fredda|calda|tiepida))?|ghiaccio|sale|pepe|sale\\s+e\\s+pepe|pepe\\s+nero|sale\\s+(?:grosso|fino)",
+    heading: "per\\s+(?:il|lo|la|i|gli|le|l['’])",
+  },
+  page: {
+    ingredients: "ingredienti|cosa serve|occorrente",
+    steps: "preparazione|procedimento|istruzioni|esecuzione|come si fa",
+    notes: "note|nota|consigli|consiglio",
+    serves: "per|porzioni|dosi per|persone",
+    top: "tempo|preparazione|cottura|totale|difficoltà",
+    source: "fonte|da",
+    categories: "categori[ae]|etichett[ae]",
+  },
+  columns: {
+    item: "articol[oi]|prodott[oi]|nome|ingredient[ei]|aliment[oi]",
+    qty: "quantità|q\\.?tà|numero",
+    unit: "unità|misura",
+    note: "not[ae]|comment[oi]|descrizione",
+    done: "comprato|acquistato|fatto|preso",
+  },
+  times: {
+    hour: "or[ae]",
+    minute: "minut[oi]|min",
+    second: "second[oi]|sec",
+    to: "a|o",
+    and: "e",
+    half: "e\\s+mezz[ao]",
+    quarter: "e\\s+un\\s+quarto",
+    numbers: {
+      un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
+      dodici: 12, quindici: 15, venti: 20, venticinque: 25, trenta: 30, quaranta: 40, quarantacinque: 45, cinquanta: 50,
+      sessanta: 60, novanta: 90,
+    }, // prettier-ignore
+    words: {
+      "(?:una\\s+)?mezz['’]?\\s?ora": 30,
+      "(?:un\\s+)?quarto\\s+d['’]\\s?ora": 15,
+      "tre\\s+quarti\\s+d['’]\\s?ora": 45,
+    },
+  },
+};

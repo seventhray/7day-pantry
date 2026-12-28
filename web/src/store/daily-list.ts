@@ -1,4 +1,5 @@
-// A list the server makes for everyone, on this device: from its storage at once, and a new one when that is a day old.
+// A list the server makes for everyone, on this device: from its storage at once, and a new one when that is a day old. And
+// what this device adds to one, sent without a sign-in or anything that says whose it is.
 import { load, save } from "./base.ts";
 
 const DAY = 86_400_000;
@@ -26,6 +27,17 @@ export function dailyList<T>(address: string, name: string, fetched: string, tak
       /* no connection: the one from before does */
     }
   };
+}
+/** Whether that is done with: taken, or never to be taken by this server (400). */
+export async function sendApart(address: string, body: unknown): Promise<boolean> {
+  const r = await fetch(address, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    body: JSON.stringify(body),
+  });
+  return r.ok || r.status === 400;
 }
 /** A secret of this device, never sent: its marks are made from it. */
 export function secretOf(key: string): string {

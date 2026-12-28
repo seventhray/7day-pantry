@@ -25,6 +25,7 @@ import { direct } from "./calls.ts";
 import { readsReceipts, scans } from "./scans.ts";
 import { beginAsking, loadNames } from "./shared-names.ts";
 import { loadPrices, sendPrices } from "./shared-prices.ts";
+import { sendWordings } from "./wording.ts";
 import { mergeOps, send } from "./outbox.ts";
 import { clearHousehold, tidyUp } from "./clear.ts";
 import { addItem, addList } from "./lists.ts";
@@ -234,6 +235,7 @@ export function start(quiet = false) {
     if (!readsReceipts()) return;
     void loadNames();
     void loadPrices();
+    void sendWordings();
   };
   setTimeout(names, 3000);
   setInterval(() => void sendPrices(), jitter(600_000));

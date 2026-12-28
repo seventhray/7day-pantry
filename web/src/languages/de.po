@@ -2036,6 +2036,7 @@ msgstr "Link senden"
 #: screens/Import.tsx
 #: screens/Menu.tsx
 #: screens/Receipt.tsx
+#: screens/Wording.tsx
 msgid "Send"
 msgstr "Senden"
 
@@ -5002,8 +5003,27 @@ msgid "Language"
 msgstr "Sprache"
 
 #: screens/Settings.tsx
-msgid "Translations are automatic and may contain mistakes. Report them with Send feedback."
-msgstr "Die Übersetzungen sind automatisch und können Fehler enthalten. Melde sie mit Feedback senden."
+msgid "Translations are automatic and may contain mistakes."
+msgstr "Übersetzungen sind automatisch und können Fehler enthalten."
+
+#: screens/Settings.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "Übersetzung verbessern"
+
+#: screens/Settings.tsx
+msgid "Additional receipt language"
+msgstr "Weitere Bonsprache"
+
+#: screens/Settings.tsx
+msgctxt "language"
+msgid "None"
+msgstr "Keine"
+
+#: screens/Settings.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "Dieses Gerät liest auch Bons in dieser Sprache. Der Download umfasst {size} MB."
 
 #: screens/Settings.tsx
 msgid "Combine Plan and Shop tabs?"
@@ -5413,6 +5433,49 @@ msgstr "Wenn der Code nicht eingetragen ist, tippe auf {paste}."
 #: screens/Welcome.tsx
 msgid "Continue in Safari"
 msgstr "In Safari weitermachen"
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr "Dieses Gerät zeigt deinen Text jetzt. Alle anderen bekommen ihn nach einer Prüfung."
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr "Texte suchen"
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr "Kein Text enthält diese Wörter."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr "Lass {parts} im Text stehen."
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr "Das ist zu lang. Nimm weniger Wörter."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr "Für {n}"
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr "Dein Text"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr "Die App setzt anstelle von {parts} einen Namen oder eine Zahl ein."
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr "Ursprüngliche Übersetzung verwenden"
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
+msgstr "Dein Name, dein Konto und dein Haushalt werden nicht gesendet."
 
 #: screens/Wordmark.tsx
 msgid "7day Pantry"

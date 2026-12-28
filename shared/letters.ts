@@ -24,10 +24,31 @@ const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u"),
   PLAIN = /^[\t\n\r\x20-\x7e]*$/;
 
 /** Marks for direction and joins that nobody sees, which come along when a text is copied. */
-const UNSEEN = /[\u00ad\u061c\u200b\u200d-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
-/** A text without those. The one that Persian writes inside words stays: it shows. */
-export const seen = (s: string) => (PLAIN.test(s) ? s : s.replace(UNSEEN, ""));
+const UNSEEN = /[\u00ad\u061c\u200b\u200d-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,
+  /** After these a join shapes the letters, in Sinhala, Malayalam and others of India. */ SHAPES =
+    /(?<=[\u094d\u09cd\u0ccd\u0d4d\u0dca])\u200d/g;
+/** A text without those. The ones that show stay: Persian's inside words, and India's. */
+export const seen = (s: string) =>
+  PLAIN.test(s)
+    ? s
+    : s
+        .replace(SHAPES, "\ue000")
+        .replace(UNSEEN, "")
+        .replace(/\ue000/g, "\u200d");
 
+/**
+ * Malayalam's letters without a vowel, as older keyboards write them, a letter with two marks, and as one letter; and nta
+ * and au, which have two spellings each.
+ */
+const CHILLU: Record<string, string> = { ണ: "ൺ", ന: "ൻ", ര: "ർ", റ: "ർ", ല: "ൽ", ള: "ൾ", ക: "ൿ" };
+const oneLetter = (s: string) =>
+  /\p{sc=Mlym}/u.test(s)
+    ? s
+        .replace(/([ണനരറലളക])\u0d4d\u200d/g, (_, c: string) => CHILLU[c]!)
+        .replace(/ൻ\u0d4d(?=റ)/g, "ന\u0d4d")
+        .replace(/\u0d4c/g, "\u0d57")
+        .replace(/\u200c/g, "") // between two consonants: typed or not
+    : s;
 const SAME: Record<string, string> = { ı: "i", ς: "σ", ى: "ي", ی: "ي", ې: "ي", ک: "ك", ة: "ه", ہ: "ه", ۀ: "ه", ٱ: "ا" };
 /**
  * A name however it is spelled: "İncir" and "incir", Arabic with its short vowels and without, wide letters and
@@ -36,7 +57,8 @@ const SAME: Record<string, string> = { ı: "i", ς: "σ", ى: "ي", ی: "ي", ې
 export const alike = (s: string): string =>
   PLAIN.test(s)
     ? s.toLowerCase()
-    : seen(s)
+    : oneLetter(s)
+        .replace(UNSEEN, "")
         .normalize("NFKC")
         .toLowerCase()
         .normalize("NFD")
@@ -84,7 +106,10 @@ function cut(run: string): string[] {
 }
 /** The words and numbers of a text, in any script: 低脂肪牛乳 is 低, 脂肪 and 牛乳. */
 export const wordsIn = (s: string): string[] => {
-  const runs = seen(s).match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  const runs =
+    oneLetter(s)
+      .replace(UNSEEN, "")
+      .match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
   return PLAIN.test(s) ? runs : runs.flatMap(r => (RUNS_ON.test(r) ? cut(r) : r));
 };
 

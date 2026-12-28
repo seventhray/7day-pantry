@@ -4,9 +4,9 @@
 // or marked pantry, for the recipe sheet to leave unticked.
 
 import { narrow } from "./digits.ts";
-import { inPlainDigits, METRIC_SIGNS } from "./signs.ts";
+import { METRIC_SIGNS } from "./signs.ts";
 import { capital, UNSPACED, upTo, WORD_END, WORD_GAP, WORD_START } from "./letters.ts";
-import { either, forSpeech, speech } from "./speech.ts";
+import { either, forSpeech, inFigures, speech } from "./speech.ts";
 
 const NUM = String.raw`(?:\d+\s*[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])`;
 const UNITS = [
@@ -108,7 +108,7 @@ export const linePatterns = forSpeech(s => {
   return {
     /** The amount before the name. */
     LEAD: new RegExp(
-      String.raw`^${about}(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?${WORD_GAP})?(?:${either(String.raw`of\s+`, r?.of)})?(?:\(\s*[^)]*\)\s*)?`,
+      String.raw`^\s*${about}(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?${WORD_GAP})?(?:${either(String.raw`of\s+`, r?.of)})?(?:\(\s*[^)]*\)\s*)?`,
       "iu",
     ),
     HOW: new RegExp(String.raw`^(?:${SIZE}|${prep}),?${WORD_GAP}`, "iu"),
@@ -133,6 +133,8 @@ export const linePatterns = forSpeech(s => {
     ),
     /** What is done to it, where the language says it after the name: "ajo picado". */
     DONE: r?.prepAfter ? new RegExp(String.raw`(?:${WORD_GAP}(?:${r.prepAfter}))+$`, "iu") : null,
+    /** The size after a number at the end: "प्याज - 2 मध्यम" */
+    SIZE_LAST: r?.size ? new RegExp(String.raw`(?<=\d)\s+(?:${r.size})\s*$`, "iu") : null,
     PANTRY: new RegExp(`^(?:${either(PANTRY, r?.pantry)})$`, "iu"),
     HEADING: new RegExp(`^(?:for the${r?.heading ? `|${r.heading}` : ""})${WORD_END}`, "iu"),
   };
@@ -145,10 +147,10 @@ const COUNTED =
  * A line whose amount comes last, in its parts, each as long as in the line itself, or null for one that begins with
  * its amount. unit: said before or after the number.
  */
-export function nameFirst(line: string) {
-  const plain = inPlainDigits(line),
-    { NAME_FIRST } = linePatterns(),
-    amountLast = speech?.recipe.amountLast;
+function amountEnds(line: string) {
+  const { NAME_FIRST, SIZE_LAST } = linePatterns(),
+    amountLast = speech?.recipe.amountLast,
+    plain = inFigures(amountLast && SIZE_LAST ? line.replace(SIZE_LAST, "") : line);
   const m = NAME_FIRST.exec(plain),
     fits = m && (m[3] || m[6] || amountLast) ? m : null;
   if (fits) {
@@ -166,6 +168,11 @@ export function nameFirst(line: string) {
   const n = c[3]!.trimEnd();
   return { name: c[1]!, n, unit: c[5]!, inner: (c[6] ?? "").trim(), at: c[1]!.length + c[2]!.length };
 }
+/** The same where the line goes on after a comma: "സവാള 2 എണ്ണം, അരിഞ്ഞത്", "chicken breast 2 lb, diced". */
+export function nameFirst(line: string) {
+  const comma = line.search(/[,，،、]\s/);
+  return amountEnds(line) ?? (comma > 0 ? amountEnds(line.slice(0, comma)) : null);
+}
 /** Such a line with its amount first, as the rest here reads it: "醤油 大さじ2" is "2 大さじ 醤油". */
 export function amountFirst(line: string): string {
   const p = nameFirst(line);
@@ -181,7 +188,7 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
   if (!said || /[:：]$/.test(said) || HEADING.test(said)) return null;
   const last = nameFirst(said),
     lineText = last ? said.slice(0, last.name.length) : said;
-  let s = narrow(lineText.slice(LEAD.exec(inPlainDigits(lineText))?.[0].length ?? 0));
+  let s = narrow(lineText.slice(LEAD.exec(inFigures(lineText))?.[0].length ?? 0));
   for (let i = 0; i < 3; i++) s = s.replace(HOW, m => (/,\s+$/.test(m) ? m : ""));
   s = s
     .replace(/\([^)]*\)/g, " ") // (15 oz), (optional)

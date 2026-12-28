@@ -25,14 +25,15 @@ MAX_SIDE = 2400          # longer photos are scaled down: receipt print stays re
 PORT = int(os.environ.get("OCR_PORT", "8897"))
 
 # RapidOCR's usual reader knows Latin letters, Chinese and Japanese. These know one script more each (shared/reader-files.ts).
-SCRIPTS = ("arabic", "cyrillic", "devanagari", "el", "korean", "ta", "te", "th")
+SCRIPTS = ("arabic", "cyrillic", "devanagari", "el", "korean", "ml", "ta", "te", "th")
+OURS = {"ml": os.path.join(os.path.dirname(os.path.abspath(__file__)), "ml.onnx")}   # trained by 7day Pantry; the others are PaddleOCR's
 engines = {"": RapidOCR()}
 
 
 def engine_for(script: str):
     """The reader of a script, started when it is first asked for."""
     if script not in engines:
-        engines[script] = RapidOCR(params={
+        engines[script] = RapidOCR(params={"Rec.model_path": OURS[script]} if script in OURS else {
             "Rec.ocr_version": OCRVersion.PPOCRV5,
             "Rec.lang_type": LangRec(script),
             "Rec.model_type": ModelType.MOBILE,

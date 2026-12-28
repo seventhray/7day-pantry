@@ -4,7 +4,8 @@
 //
 // Only a device has a language. The household's rules (home.ts) never read any of this: they give the same answer on
 // every device, whatever its language.
-import { folded, headByScript, saysFirst, speakIn, tongueIs, UNSPACED } from "./letters.ts";
+import { folded, headByScript, saysFirst, speakIn, tongueIs, UNSPACED, WORD_END } from "./letters.ts";
+import { inPlainDigits } from "./signs.ts";
 
 export type Speech = {
   /**
@@ -12,6 +13,11 @@ export type Speech = {
    * for a number (forms), those come first, in the order of the language's file: "бутылка", "бутылки", "бутылок".
    */
   units: Record<string, readonly string[]>;
+  /**
+   * Amounts in words, where people write them so: "അര കിലോ" is ½ kg. Patterns, with the figure, which may not be longer
+   * than the word. A whole number counts at the start and the end of a line, a part only before a unit.
+   */
+  amounts?: Record<string, string>;
   /** How many forms a number has, where it isn't two: Plural-Forms in the language's file. */
   forms?: number;
   /** Which word of a name says what the thing is: "zumo de naranja" is a juice by its first, "Apfelsaft" by its last. */
@@ -99,6 +105,43 @@ export function forSpeech<T>(make: (s: Speech | null) => T): () => T {
 /** "english" where there is no other language, else both. */
 export const either = (english: string, own?: string) => (own ? `${own}|${english}` : english);
 
+const amountWords = forSpeech(s => {
+  const units = [
+      ...Object.values(s?.recipe.units ?? {}),
+      ...Object.values(s?.units ?? {})
+        .flat()
+        .map(u => u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    ].filter(Boolean),
+    before = `(?=\\s*(?:${units.join("|")})${WORD_END})`;
+  return Object.entries(s?.amounts ?? {}).flatMap(([p, figure]) => [
+    { is: new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${p})${before}`, "gu"), figure },
+    ...(/^\d+$/.test(figure)
+      ? [
+          {
+            is: new RegExp(`(?<=^\\s*)(?:${p})(?=\\s+\\p{L})|(?<=\\p{L}\\p{M}*[\\s–-]+)(?:${p})(?=\\s*$)`, "gu"),
+            figure,
+          },
+        ]
+      : []),
+  ]);
+});
+/** A line with its amounts in figures, and as long as it was (inPlainDigits): "അര കിലോ" is " ½ കിലോ". */
+export const inFigures = (s: string): string => {
+  let line = inPlainDigits(s);
+  if (speech?.amounts)
+    for (const { is, figure } of amountWords()) line = line.replace(is, w => figure.padStart(w.length));
+  return line;
+};
+
+/** A word without its ending for many: "limões" is "limão". */
+export function oneOf(s: Speech, w: string): string {
+  for (const [from, to] of s.ends) {
+    const one = w.replace(new RegExp(`${from}$`, "u"), to);
+    if (one !== w && one.length > 1) return one;
+  }
+  return w;
+}
+
 const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
 /** A name as the words below are compared with it: lower case, without accents, with a space at both ends. */
 const said = (s: string) =>
@@ -120,9 +163,14 @@ const sectionWords = forSpeech(s => ({
 export function sectionIn(name: string): string {
   if (!speech) return "";
   const n = said(name),
-    { words, anywhere, before, after } = sectionWords();
+    { anywhere } = sectionWords();
   for (const { section, is } of anywhere) if (is.test(n)) return section;
-  const main = speech.until ? `${n.split(new RegExp(speech.until, "u"))[0]!.trimEnd()} ` : n;
+  return byWords(n) || byWords(n.replace(/[^ ]+/g, w => oneOf(speech!, w)));
+}
+function byWords(n: string): string {
+  if (!speech) return "";
+  const { words, before, after } = sectionWords(),
+    main = speech.until ? `${n.split(new RegExp(speech.until, "u"))[0]!.trimEnd()} ` : n;
   let best = "",
     score = 0;
   for (const { section, word } of words)

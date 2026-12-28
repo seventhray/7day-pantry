@@ -16,7 +16,7 @@ Use it at [7daypantry.com](https://7daypantry.com), look around in the [demo](ht
   list as things to buy.
 - **Receipts** read from a photo, on the device where it can.
 - **Offline.** Changes made with no signal are sent when it is back.
-- **English, Spanish, French and German.** All but English are translated automatically. Corrections are welcome
+- **English, Spanish, French, German, Italian, Brazilian Portuguese, Hindi and Malayalam.** All but English are translated automatically. Corrections are welcome
   ([web/src/languages](web/src/languages)), and [docs/WRITING.md](docs/WRITING.md) says how to add a language.
 - **No accounts to sign up for.** A first name, and a link or a code to invite others.
 

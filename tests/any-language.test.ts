@@ -10,7 +10,7 @@ import { alike, atOdds, capital, folded, upTo, wordsIn } from "../shared/letters
 import { amountOf, matchName, scaleLine } from "../shared/purchase.ts";
 import { readSize } from "../shared/read-size.ts";
 import { fromTheRight, inScript } from "../shared/ocr-steps.ts";
-import { scriptFor } from "../shared/reader-files.ts";
+import { scriptAsked, scriptFor } from "../shared/reader-files.ts";
 import { dateIn, matchKnown, parseOcr, plainName } from "../shared/receipt-ocr.ts";
 import { renameIn } from "../shared/recipe-rename.ts";
 import { sectionIn, speak, unitSaid, type Speech } from "../shared/speech.ts";
@@ -66,6 +66,9 @@ all("one name, however it is spelled", alike, {
   Ｍｉｌｋ: "milk",
   "\u200fחלב\u200e": "חלב",
   Crème: "crème",
+  "പാല്\u200d": "പാൽ",
+  തേങ്ങാപ്പാലിൻ്റെ: "തേങ്ങാപ്പാലിന്റെ",
+  യൌവനം: "യൗവനം",
 });
 all("a search leaves out what a reader can do without", folded, {
   "Crème brûlée": "creme brulee",
@@ -380,6 +383,13 @@ for (const [l, text, name, serves, table] of [
     "4 Portionen",
     "Artikel;Menge;Einheit;Erledigt\nMilch;2;L;x",
   ],
+  [
+    "ml",
+    "നാടൻ കോഴിക്കറി\n4 പേർക്ക്\n\nആവശ്യമായ സാധനങ്ങൾ\nചിക്കൻ - 1 കിലോ\nഉപ്പ് - ആവശ്യത്തിന്\n\nതയ്യാറാക്കുന്ന വിധം\nഎല്ലാം വേവിക്കുക.\n\nകുറിപ്പ്\nചൂടോടെ വിളമ്പുക.",
+    "നാടൻ കോഴിക്കറി",
+    "4 പേർക്ക്",
+    "ഇനം;അളവ്;യൂണിറ്റ്;വാങ്ങി\nപാൽ;2;L;x",
+  ],
 ] as const) {
   // prettier-ignore
   speak((await import(`../web/src/languages/${l}.ts`)).speech, l);
@@ -425,6 +435,11 @@ check(
   0,
 );
 speak(null);
+check(
+  "en: servings on a line of their own",
+  readText("Pea soup\n4 servings\n\nIngredients\n2 cups peas\nsalt\n\nDirections\nBoil it all.").recipes[0]?.servings,
+  "4 servings",
+);
 
 // ---- files of older programs
 
@@ -463,6 +478,7 @@ const RECEIPTS: [string, string, [string, string][], string[], number, { digits?
   ["hi", "", [["दूध 1 लीटर", "68.00"], ["आटा", "245.00"], ["कुल", "313.00"]], ["दूध 1 लीटर", "आटा"], 313],
   ["ta", "", [["பால்", "52.00"], ["அரிசி", "310.00"], ["மொத்தம்", "362.00"]], ["பால்", "அரிசி"], 362],
   ["te", "", [["పాలు", "56.00"], ["బియ్యం", "290.00"], ["మొత్తం", "346.00"]], ["పాలు", "బియ్యం"], 346],
+  ["ml", "", [["മാവേലി സ്റ്റോർ", ""], ["മട്ട അരി 5kg", "₹1,245.00"], ["വെളിച്ചെണ്ണ 1L", "210.00"], ["ഉപ്പ്", "22/-"], ["ഉപമൊത്തം", "1,477.00"], ["നികുതി", "73.85"], ["ആകെ തുക", "1,550.85"], ["പണം", "2,000.00"], ["ബാക്കി", "449.15"]], ["മട്ട അരി 5kg", "വെളിച്ചെണ്ണ 1l", "ഉപ്പ്"], 1550.85],
   ["ar", "rtl", [["حليب كامل الدسم", "6.50"], ["خبز أبيض", "3.25"], ["بيض 30 حبة", "18.00"], ["المجموع", "27.75"], ["نقدا", "50.00"]], ["حليب كامل الدسم", "خبز أبيض", "بيض 30 حبة"], 27.75],
   ["ar, in its own digits", "rtl", [["حليب", "٦٫٥٠"], ["خبز", "٣٫٢٥"], ["الإجمالي", "٩٫٧٥"]], ["حليب", "خبز"], 9.75],
   ["he", "rtl", [["חלב 3%", "6.90"], ["לחם אחיד", "7.11"], ["סה\"כ", "14.01"]], ["חלב 3%", "לחם אחיד"], 14.01],
@@ -499,16 +515,16 @@ check(
   ["2026-12-26", "2026-12-26"],
 );
 check("an item by its word on a receipt without spaces", [
-  matchKnown("低脂肪牛乳", ["牛乳", "卵"]), matchKnown("นมสดพาสเจอร์ไรส์", ["นมสด"]), matchKnown("МОЛОКО 3,2%", ["Молоко"]), matchKnown("대파 1단", ["대파"]),
-], ["牛乳", "นมสด", "Молоко", "대파"]); // prettier-ignore
+  matchKnown("低脂肪牛乳", ["牛乳", "卵"]), matchKnown("นมสดพาสเจอร์ไรส์", ["นมสด"]), matchKnown("МОЛОКО 3,2%", ["Молоко"]), matchKnown("대파 1단", ["대파"]), matchKnown("മട്ട അരി 5kg", ["അരി", "അരിപ്പൊടി"]),
+], ["牛乳", "นมสด", "Молоко", "대파", "അരി"]); // prettier-ignore
 check("Arabic, from the left as a reader sees it", ["بيلح 1 لتر", "٠٠٠٢٣", "BANANAS 2.31 lb"].map(fromTheRight), [
   "رتل 1 حليب",
   "٠٠٠٢٣",
   "BANANAS 2.31 lb",
 ]);
 check("which reader a receipt is for", [
-  inScript("Cyrl", ["МОЛОКО 3,2%", "89,99"]), inScript("Cyrl", ["BANANAS", "TOTAL 16.51"]), inScript("Arab", ["GV WHL MLK", "حليب كامل"]), inScript("Kore", ["12.99"]),
-], [true, false, true, false]); // prettier-ignore
+  inScript("Cyrl", ["МОЛОКО 3,2%", "89,99"]), inScript("Cyrl", ["BANANAS", "TOTAL 16.51"]), inScript("Arab", ["GV WHL MLK", "حليب كامل"]), inScript("Kore", ["12.99"]), inScript("Mlym", ["മട്ട അരി MATTA RICE"]),
+], [true, false, true, false, true]); // prettier-ignore
 check(
   "the script of a device's languages",
   [
@@ -520,6 +536,11 @@ check(
     scriptFor(["x-y", "el"]),
   ],
   [null, "Cyrl", null, null, "Arab", "Grek"],
+);
+check(
+  "…and the one the app says, on the server",
+  [scriptAsked("Mlym", "ru"), scriptAsked("", "ru"), scriptAsked("../x"), scriptAsked(undefined, "en-US,uk;q=0.9")],
+  ["Mlym", null, null, "Cyrl"],
 );
 
 // ---- codes, categories and units, typed on other keyboards

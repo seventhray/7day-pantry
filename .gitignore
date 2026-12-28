@@ -30,3 +30,4 @@ backups
 *.keystore
 *.pem
 *.key
+__pycache__/

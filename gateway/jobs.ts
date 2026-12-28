@@ -1,7 +1,7 @@
 import type { ServerResponse, IncomingMessage } from "node:http";
 import { storeCurrency, CURRENCIES } from "../shared/money.ts";
+import { scriptAsked } from "../shared/reader-files.ts";
 import { clean, codesOf } from "../shared/receipt-names.ts";
-import { scriptFor } from "../shared/reader-files.ts";
 import { domainOf } from "../shared/stores.ts";
 import { sql, sender, identityOf } from "./database.ts";
 import { has, NOT_HERE } from "./extras.ts";
@@ -145,13 +145,7 @@ function withoutNames(req: IncomingMessage): HouseholdNames {
   };
 }
 
-/** "uk-UA,uk;q=0.9,en;q=0.8" */
-const scriptOf = (req: IncomingMessage) =>
-  scriptFor(
-    String(req.headers["accept-language"] ?? "")
-      .split(",", 10)
-      .map(l => l.split(";")[0]!.trim()),
-  );
+const scriptOf = (req: IncomingMessage) => scriptAsked(req.headers["x-script"], req.headers["accept-language"]);
 
 export async function receiptStart(req: IncomingMessage, res: ServerResponse) {
   const who = await sender(req, res);

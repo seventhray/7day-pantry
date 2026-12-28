@@ -310,6 +310,7 @@ const OF: Record<Script, RegExp> = {
   Deva: /\p{sc=Deva}/gu,
   Grek: /\p{sc=Grek}/gu,
   Kore: /\p{sc=Hang}/gu,
+  Mlym: /\p{sc=Mlym}/gu,
   Taml: /\p{sc=Taml}/gu,
   Telu: /\p{sc=Telu}/gu,
   Thai: /\p{sc=Thai}/gu,

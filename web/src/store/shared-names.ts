@@ -14,7 +14,7 @@ import {
   type SharedRow,
 } from "../../../shared/shared-names.ts";
 import { bump, load, myToken, save } from "./base.ts";
-import { dailyList, secretOf } from "./daily-list.ts";
+import { dailyList, secretOf, sendApart } from "./daily-list.ts";
 
 const MAY = "list.names",
   SECRET = "list.names.secret",
@@ -55,15 +55,7 @@ export async function sendNames() {
   if (DEMO || sending || !all.length || sharesNames() !== "yes") return;
   sending = true;
   try {
-    const r = await fetch(ADDRESS, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      body: JSON.stringify({ names: all }),
-    });
-    // 400: this server won't take them, now or later
-    if (r.ok || r.status === 400) {
+    if (await sendApart(ADDRESS, { names: all })) {
       const sent = new Set(all.map(c => c.mark + c.name));
       save(
         WAITING,

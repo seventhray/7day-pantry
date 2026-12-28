@@ -1,9 +1,8 @@
 // An item on the list was called something else, and the recipe it is for can say so too: "2 lb chicken breast, cubed"
 // is then "2 lb chicken thighs, cubed". Only the name changes. The amount, the cut and the remarks stay the recipe's.
 import { narrow } from "./digits.ts";
-import { inPlainDigits } from "./signs.ts";
 import { ingredientItem, linePatterns, nameFirst } from "./ingredients.ts";
-import { forSpeech } from "./speech.ts";
+import { forSpeech, inFigures } from "./speech.ts";
 import { FOODS, singular } from "./foods.ts";
 import { itemFor, keyOf, matchName } from "./purchase.ts";
 
@@ -25,7 +24,7 @@ export const sameName = (a: string, b: string) => plainly(a) === plainly(b);
 
 /** A name typed with an amount before it, without the amount. */
 const bare = (name: string) =>
-  /^\d[\d.,/\s]*\s\p{L}/u.test(inPlainDigits(name)) || nameFirst(name) ? (ingredientItem(name)?.name ?? name) : name;
+  /^\d[\d.,/\s]*\s\p{L}/u.test(inFigures(name)) || nameFirst(name) ? (ingredientItem(name)?.name ?? name) : name;
 
 const FOOD_WORDS = new Set(FOODS.flatMap(x => x.names.flatMap(n => n.split(" ").map(singular))));
 /**
@@ -45,7 +44,7 @@ export const plainWord = (word: string, texts: string[]) =>
  */
 export function renameIn(line: string, item: string, to: string, usual: (word: string) => boolean): string {
   const { AFTER, ALL_HOW, A_KIND, AT_END, HOW, LEAD, LIKE } = linePatterns();
-  let at = LEAD.exec(inPlainDigits(line))![0].length,
+  let at = LEAD.exec(inFigures(line))![0].length,
     like = -1; // where the words on what it is like begin
   for (let m; (m = HOW.exec(line.slice(at)) ?? LIKE.exec(line.slice(at))); at += m[0].length)
     if (like < 0 && LIKE.test(m[0])) like = at;
@@ -66,7 +65,7 @@ export function renameIn(line: string, item: string, to: string, usual: (word: s
     else aside = ` ${rest.slice(from, till).trim()}`; // "black (dry) beans"
   }
   const last = nameFirst(line),
-    amount = AT_END.exec(inPlainDigits(rest.slice(0, end)));
+    amount = AT_END.exec(inFigures(rest.slice(0, end)));
   if (last && last.name.length > at) end = last.name.length - at;
   else if (amount) end = amount.index;
   const name = rest.slice(0, end).replace(/[\s.:]+$/, "");

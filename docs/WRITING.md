@@ -31,8 +31,9 @@ Each language has a file in gettext's format, `web/src/languages/es.po`, which t
 open. A new text is written in English in the code. `node scripts/words.ts --write` puts it into every file, and it is translated in the same
 change.
 
-- Spanish says "tú" and uses words understood across Latin America. French says "vous". German says "du".
-- Buttons and messages name the same thing the same way everywhere: a household is always "hogar", "foyer" or "Haushalt".
+- Spanish says "tú" and uses words understood across Latin America. French says "vous". German says "du". Italian says "tu", Brazilian Portuguese
+  "você" and Hindi "आप". Malayalam says "നിങ്ങൾ" and uses the words people say at home: ബിൽ for a receipt, കട for a store, റെസിപ്പി for a recipe.
+- Buttons and messages name the same thing the same way everywhere: a household is always "hogar", "foyer", "Haushalt" or "കുടുംബം".
 - A whole sentence is one text. Sentences put together from pieces come out wrong in another word order.
 - A number goes through `many`, and a name, date or price through `{…}`.
 - Several things in a row go through `commas`, sentences in a row through `together`, and "a, b and c" through `listOf`. Languages differ in what
@@ -47,17 +48,29 @@ change.
 `npm run test:made-up` shows what was forgotten. It walks through the app in a language made up from the English, with accents, brackets around
 each text, six plural forms and the page mirrored. To look at it yourself, open `http://localhost:4280/demo?lang=ar-XB` in development.
 
+### Better wordings from the people who use it
+
+Settings has "Improve a translation" in every language but English. What people send waits on the server.
+
+1. `ssh server 'cd shopping-list && node scripts/wording.ts --json' > suggested.json`
+2. `node scripts/wording.ts suggested.json` lists each suggestion with a number, the English, what the app says now, and how many devices sent it.
+3. `node scripts/wording.ts suggested.json --take 1,4` puts those into the languages' files.
+4. `node scripts/wording.ts --read 1-9` on the server takes out what has been read.
+
 ### Adding a language
 
 1. `node scripts/words.ts --new pt-BR` writes `web/src/languages/pt-BR.po` with every text and the language's plural forms. Without a region the
    file is for every country with that language, and with one it is for that country first.
-2. Translate it. A plural text has a line for each form, and a comment above the text says what can't be seen in the English. A text marked
-   `fuzzy` or left empty shows in English.
+2. Translate it, or let `node scripts/translate.ts pt-BR` do it with a language model (`LIST_LLM`) and read the result, above all what it says on
+   deletion, recovery and encryption. The line `X-Words` at the top of the file has the words that it uses everywhere, such as the one for household.
+   Correct them there before the rest is translated. `--from file.json` takes translations made elsewhere. Neither writes over a text that is there. A
+   plural text has a line for each form, and a comment above the text says what can't be seen in the English. A text marked `fuzzy` or left empty
+   shows in English.
 3. Add a line for it to `web/src/languages.ts`. Settings, the files kept for a start without a signal and the tests go by that list.
 4. For amounts, foods and times typed in the language, add its words in a file such as `web/src/languages/es.ts`. This part can come later. Until
    then the app reads English ones.
 5. Add it to the list in `tests/languages.test.ts`.
-6. For the Android app's widgets, translate `android/app/src/main/res/values/strings.xml` into a folder such as `values-pt-rBR`. `language` in it
+6. For the Android app's widgets, translate `android/app/src/main/res/values/strings.xml` into a folder such as `values-pt`. `language` in it
    is the language's own code. The widgets come with the next version of the Android app.
 
 A language written from right to left needs nothing more: the page is mirrored by itself. Where the English says left or right, the translation
@@ -70,6 +83,7 @@ Digits, calendar, plural forms, line height, fonts and sorting follow from the l
 | --------------------------------- | ------------------------------------------------------------- | -------------------------------- |
 | `forms`                           | a number has other than two forms                             | 1 бутылка, 2 бутылки, 5 бутылок  |
 | `head`                            | the word that says what a thing is comes first                | zumo de naranja                  |
+| `amounts`                         | people write amounts in words                                 | അര കിലോ                          |
 | `joined`                          | words are joined into one                                     | Apfelsaft                        |
 | `before`, `after`                 | short words or endings are attached to a word                 | الحليب                           |
 | `recipe.unitFirst`, `times.unitFirst` | the unit comes before the number                          | 大さじ2, vikombe 2               |

@@ -5,6 +5,32 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.19.0, December 27, 2026
+
+New:
+
+- The app is in Italian, Brazilian Portuguese, Hindi and Malayalam, translated automatically. It reads lists and recipes in these languages, in
+  Hindi and Malayalam with amounts in words too: "आधा किलो टमाटर" is 500 g of tomatoes.
+- Settings has "Improve a translation" under Language. The new wording shows on the device at once. Everyone else gets it after a review.
+- Receipts in Malayalam are read on the device. 7day Pantry trained this reader itself, on made-up receipt lines. It also reads English, so
+  receipts that mix the two are fine.
+- Settings has "Additional receipt language", for a device that is in another language than the receipts. An iPhone only tells an app its first
+  language, so there it has to be picked.
+- Quantities and unit prices on receipts printed as a table, with columns for quantity, rate and amount, are read.
+- Prices written as Rs.245.00, 245/- and ₹1,24,500.00 are read, and "Net Amount" counts as the total.
+
+Fixed:
+
+- Some plurals weren't recognized in other languages, so an item such as "cipolle" got no section.
+- An ingredient with its amount after the name and more after a comma, such as "chicken breast 2 lb, diced", kept the amount in its name.
+- A pasted recipe with "4 servings" on a line of its own lost its servings.
+- A product on a receipt could lose its last letters where they are also a currency's sign: "EGGS FARM" was read as "EGGS FA".
+- A Malayalam name typed on an older keyboard and on a newer one counted as two items.
+- The page stayed blank in a browser that names its language in an unusual way, such as "en-US@posix".
+
+For people who run a server: the receipt reader's container is built again, and `scripts/deploy.sh` downloads 12 MB more. Suggested wordings are kept beside the
+error reports, and `node scripts/wording.ts` shows them.
+
 ## 1.18.0, December 27, 2026
 
 New:

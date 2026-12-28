@@ -229,7 +229,7 @@ async function demo(lang: string, zone: string, f: (q: Page, errors: string[]) =
     await q.evaluateOnNewDocument(
       `Object.defineProperty(navigator, "language", { get: () => "${lang}" }); Object.defineProperty(navigator, "languages", { get: () => ["${lang}"] });`,
     );
-    await (await q.createCDPSession()).send("Emulation.setLocaleOverride", { locale: lang });
+    await (await q.createCDPSession()).send("Emulation.setLocaleOverride", { locale: lang.split("@")[0]! });
     await q.goto(`${APP}/demo?lang=en`);
     await q.waitForSelector(".row .price");
     await f(q, errors);
@@ -270,6 +270,15 @@ await Promise.all([
     );
     await tab(q, "Meals");
     check("…with dates as its language writes them", /^[A-Z][a-z]{2} \d{1,2}$/.test(await today(q)), await today(q));
+  }),
+  // Chromium on a computer without a language says this, which is no language to Intl
+  demo("en-US@posix", "America/New_York", async (q, errors) => {
+    await tab(q, "Meals");
+    check(
+      "a browser that says its language in an odd way gets the app too",
+      !errors.length && ((await text(q)).match(DAY) ?? []).length >= 7,
+      errors.join(" | "),
+    );
   }),
   demo("es-MX", "America/Los_Angeles", async q =>
     check(

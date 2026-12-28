@@ -80,6 +80,7 @@ export function keepScans({
   household,
   sealed,
   currency,
+  script,
   phone,
   compose,
   readLines,
@@ -89,6 +90,7 @@ export function keepScans({
 }: {
   /** The household is encrypted: nothing of a receipt is sent unasked. */ sealed: () => boolean;
   /** All that goes with a photo then: what the household counts in. */ currency: () => string;
+  /** The script it may be in, besides Latin letters. */ script?: () => string | null;
   /** Something here failed that should not. */ broke: (e: unknown) => void;
   disk: ScanDisk;
   /** Read a photo on the phone, or say why not. */ phone: (
@@ -204,7 +206,12 @@ export function keepScans({
     try {
       r = await fetch(sealed() ? `${POST}?rows=1` : POST, {
         method: "POST",
-        headers: { ...auth(), "content-type": "image/jpeg", ...(sealed() ? { "x-currency": currency() } : {}) },
+        headers: {
+          ...auth(),
+          "content-type": "image/jpeg",
+          "x-script": script?.() ?? "",
+          ...(sealed() ? { "x-currency": currency() } : {}),
+        },
         body: photo,
         signal,
       });

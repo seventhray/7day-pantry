@@ -1979,6 +1979,7 @@ msgstr ""
 #: screens/Import.tsx
 #: screens/Menu.tsx
 #: screens/Receipt.tsx
+#: screens/Wording.tsx
 msgid "Send"
 msgstr ""
 
@@ -4943,7 +4944,26 @@ msgid "Language"
 msgstr ""
 
 #: screens/Settings.tsx
-msgid "Translations are automatic and may contain mistakes. Report them with Send feedback."
+msgid "Translations are automatic and may contain mistakes."
+msgstr ""
+
+#: screens/Settings.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr ""
+
+#: screens/Settings.tsx
+msgid "Additional receipt language"
+msgstr ""
+
+#: screens/Settings.tsx
+msgctxt "language"
+msgid "None"
+msgstr ""
+
+#: screens/Settings.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
 msgstr ""
 
 #: screens/Settings.tsx
@@ -5353,6 +5373,49 @@ msgstr ""
 
 #: screens/Welcome.tsx
 msgid "Continue in Safari"
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr ""
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr ""
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr ""
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr ""
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
 msgstr ""
 
 #: screens/Wordmark.tsx

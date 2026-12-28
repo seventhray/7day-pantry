@@ -26,6 +26,7 @@ import { importStart, jobRequest, receiptStart } from "./jobs.ts";
 import { namesRead, startReviews } from "./names-model.ts";
 import { startLooking } from "./numbers.ts";
 import { namesIn, namesOut } from "./names.ts";
+import { wordingIn } from "./wording.ts";
 import { priceIn, pricesList } from "./prices.ts";
 import { productPage, products } from "./products.ts";
 import { ownError, errorReport } from "./reports.ts";
@@ -95,6 +96,11 @@ function route(req: IncomingMessage, res: ServerResponse): unknown {
   if (pathname === "/api/prices" && req.method === "POST")
     return void priceIn(req, res).catch(e => {
       console.error("prices:", why(e));
+      if (!res.headersSent) json(res, 502, { error: "later" });
+    });
+  if (pathname === "/api/wording" && req.method === "POST")
+    return void wordingIn(req, res).catch(e => {
+      console.error("wording:", why(e));
       if (!res.headersSent) json(res, 502, { error: "later" });
     });
   if (pathname === "/api/import" && req.method === "POST")

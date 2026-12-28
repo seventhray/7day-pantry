@@ -15,6 +15,14 @@ export const OTHERS = {
   es: { name: "Español", texts: () => import("./languages/es.po"), speech: () => import("./languages/es.ts") },
   fr: { name: "Français", texts: () => import("./languages/fr.po"), speech: () => import("./languages/fr.ts") },
   de: { name: "Deutsch", texts: () => import("./languages/de.po"), speech: () => import("./languages/de.ts") },
+  it: { name: "Italiano", texts: () => import("./languages/it.po"), speech: () => import("./languages/it.ts") },
+  "pt-BR": {
+    name: "Português (Brasil)",
+    texts: () => import("./languages/pt-BR.po"),
+    speech: () => import("./languages/pt-BR.ts"),
+  },
+  hi: { name: "हिन्दी", texts: () => import("./languages/hi.po"), speech: () => import("./languages/hi.ts") },
+  ml: { name: "മലയാളം", texts: () => import("./languages/ml.po"), speech: () => import("./languages/ml.ts") },
 } satisfies Record<string, Own>;
 
 export type Language = "en" | keyof typeof OTHERS;

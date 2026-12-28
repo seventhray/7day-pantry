@@ -1,0 +1,5919 @@
+# 7day Pantry, the texts of the app. Each has its English (msgid) and its translation (msgstr).
+# Keep every {name} in braces as it is. docs/WRITING.md says how the texts should read.
+msgid ""
+msgstr ""
+"Project-Id-Version: 7day Pantry\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Words: household = परिवार; shopping list = शॉपिंग लिस्ट; item = आइटम; store = दुकान; section (of a store) = सेक्शन; recipe = रेसिपी; ingredient = सामग्री; meal plan = खाने का प्लान; receipt (from a store) = रसीद; recovery code = रिकवरी कोड; invite code = न्योता कोड; device = डिवाइस; backup = बैकअप; sign out = साइन आउट करना; to scan = स्कैन करना; to sync = सिंक करना; server = सर्वर; encrypted = एन्क्रिप्टेड; Settings (the screen) = सेटिंग; price per unit = प्रति इकाई कीमत\n"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom right"
+msgstr "नीचे दाईं ओर"
+
+#: add-spot.ts
+msgid "Bottom middle"
+msgstr "नीचे बीच में"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom left"
+msgstr "नीचे बाईं ओर"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Right side"
+msgstr "दाईं ओर"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Left side"
+msgstr "बाईं ओर"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top right"
+msgstr "ऊपर दाईं ओर"
+
+#: add-spot.ts
+msgid "Top middle"
+msgstr "ऊपर बीच में"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top left"
+msgstr "ऊपर बाईं ओर"
+
+#: bought.ts
+#, python-brace-format
+msgid "{date} at {store}"
+msgstr "{date} {store} में"
+
+#: colors.ts
+msgid "Violet"
+msgstr "बैंगनी"
+
+#: colors.ts
+msgid "Olive"
+msgstr "ज़ैतूनी"
+
+#: colors.ts
+msgid "Magenta"
+msgstr "मैजेंटा"
+
+#: colors.ts
+msgid "Orange"
+msgstr "नारंगी"
+
+#: colors.ts
+msgid "Cherenkov blue"
+msgstr "चेरेन्कोव नीला"
+
+#: colors.ts
+msgid "Green"
+msgstr "हरा"
+
+#: colors.ts
+msgid "Slate"
+msgstr "स्लेट"
+
+#: days.ts
+#: screens/History.tsx
+#: screens/Meals.tsx
+msgid "Today"
+msgstr "आज"
+
+#: days.ts
+msgid "Tomorrow"
+msgstr "कल"
+
+#: demo.ts
+#: screens/Appearance.tsx
+msgid "Bananas"
+msgstr "केले"
+
+#: demo.ts
+msgid "Avocados"
+msgstr "एवोकाडो"
+
+#: demo.ts
+msgid "ripe"
+msgstr "पका हुआ"
+
+#: demo.ts
+msgid "Baby spinach"
+msgstr "बेबी पालक"
+
+#: demo.ts
+msgid "Cherry tomatoes"
+msgstr "चेरी टमाटर"
+
+#: demo.ts
+msgid "Chicken thighs"
+msgstr "चिकन थाई"
+
+#: demo.ts
+#: screens/Appearance.tsx
+msgid "Whole milk"
+msgstr "फुल क्रीम दूध"
+
+#: demo.ts
+msgid "Greek yogurt"
+msgstr "ग्रीक दही"
+
+#: demo.ts
+msgid "plain"
+msgstr "सादा"
+
+#: demo.ts
+#: screens/Appearance.tsx
+msgid "Sourdough bread"
+msgstr "सोर्डू ब्रेड"
+
+#: demo.ts
+#: screens/Appearance.tsx
+msgid "Olive oil"
+msgstr "ज़ैतून का तेल"
+
+#: demo.ts
+msgid "Coffee beans"
+msgstr "कॉफी बीन्स"
+
+#: demo.ts
+msgid "Lemon Chicken with Potatoes"
+msgstr "आलू के साथ लीमन चिकन"
+
+#: demo.ts
+#: screens/RecipeEditor.tsx
+msgid "4 servings"
+msgstr "4 सर्विंग"
+
+#: demo.ts
+msgid "Dinner, Family Favorites"
+msgstr "रात का खाना, परिवार की पसंद"
+
+#: demo.ts
+msgid ""
+"2 lb chicken thighs\n"
+"1 1/2 lb small potatoes, halved\n"
+"2 lemons\n"
+"4 cloves garlic, minced\n"
+"3 tbsp olive oil\n"
+"1 tsp dried oregano\n"
+"Salt and pepper"
+msgstr ""
+"900 ग्राम चिकन थाई\n"
+"700 ग्राम छोटे आलू, दो भागों में कटे हुए\n"
+"2 नींबू\n"
+"4 कलियाँ लहसुन, बारीक कटा हुआ\n"
+"3 बड़े चम्मच ज़ैतून का तेल\n"
+"1 छोटा चम्मच सूखा ऑरिगैनो\n"
+"नमक और काली मिर्च"
+
+#: demo.ts
+msgid ""
+"Heat the oven to 425°F.\n"
+"Toss the potatoes with half of the oil and a pinch of salt on a large sheet pan.\n"
+"Mix the juice of one lemon with the garlic, oregano and the rest of the oil. Coat the chicken.\n"
+"Set the chicken on the potatoes. Slice the other lemon and add it to the pan.\n"
+"Roast for 40 to 45 minutes, until the chicken reaches 175°F."
+msgstr ""
+"ओवन को 220 °C पर गर्म करें।\n"
+"बड़ी ट्रे में आलू को आधे तेल और चुटकी भर नमक के साथ मिलाएँ।\n"
+"एक नींबू का रस, लहसुन, ऑरिगैनो और बाकी तेल मिलाकर चिकन पर लगाएँ।\n"
+"चिकन को आलू के ऊपर रखें। दूसरे नींबू की स्लाइस काटकर ट्रे में डालें।\n"
+"40 से 45 मिनट तक बेक करें, जब तक चिकन 80 °C तक न पहुँच जाए।"
+
+#: demo.ts
+msgid "Leftovers are good in a salad."
+msgstr "बचा हुआ खाना सलाद में भी अच्छा लगता है।"
+
+#: demo.ts
+msgid "Black Bean Tacos"
+msgstr "ब्लैक बीन टैको"
+
+#: demo.ts
+msgid "Dinner, Quick"
+msgstr "रात का खाना, झटपट"
+
+#: demo.ts
+msgid ""
+"2 cans black beans\n"
+"8 corn tortillas\n"
+"1 avocado\n"
+"1 lime\n"
+"1 cup salsa"
+msgstr ""
+"2 टिन ब्लैक बीन्स\n"
+"8 मक्के की टॉर्टिया\n"
+"1 एवोकाडो\n"
+"1 नींबू\n"
+"200 ग्राम साल्सा"
+
+#: demo.ts
+msgid ""
+"Drain the beans and warm them with half of the salsa.\n"
+"Heat the tortillas in a dry pan.\n"
+"Fill them with beans, sliced avocado and the rest of the salsa. Squeeze the lime over the top."
+msgstr ""
+"बीन्स का पानी निकालें और आधे साल्सा के साथ गर्म करें।\n"
+"टॉर्टिया को सूखे तवे पर गर्म करें।\n"
+"इनमें बीन्स, कटा हुआ एवोकाडो और बाकी साल्सा भरें। ऊपर से नींबू निचोड़ें।"
+
+#: demo.ts
+msgid "Tomato Soup"
+msgstr "टमाटर सूप"
+
+#: demo.ts
+msgid "6 servings"
+msgstr "6 सर्विंग"
+
+#: demo.ts
+msgid "Lunch, Soups"
+msgstr "दोपहर का खाना, सूप"
+
+#: demo.ts
+msgid ""
+"2 cans whole tomatoes\n"
+"1 onion, chopped\n"
+"2 tbsp butter\n"
+"2 cups vegetable broth\n"
+"1/2 cup cream"
+msgstr ""
+"2 टिन साबुत टमाटर\n"
+"1 प्याज, कटा हुआ\n"
+"30 ग्राम मक्खन\n"
+"500 मिली सब्ज़ियों का स्टॉक\n"
+"120 मिली क्रीम"
+
+#: demo.ts
+msgid ""
+"Cook the onion in the butter until soft, about 8 minutes.\n"
+"Add the tomatoes and broth. Simmer for 20 minutes.\n"
+"Blend until smooth, then stir in the cream."
+msgstr ""
+"प्याज को मक्खन में नरम होने तक पकाएँ, करीब 8 मिनट।\n"
+"टमाटर और स्टॉक डालें। 20 मिनट तक धीमी आँच पर पकाएँ।\n"
+"बारीक पीस लें, फिर क्रीम मिलाएँ।"
+
+#: demo.ts
+msgid "Vegetable Fried Rice"
+msgstr "वेजिटेबल फ्राइड राइस"
+
+#: demo.ts
+msgid ""
+"3 cups cooked rice\n"
+"2 eggs\n"
+"1 cup frozen peas\n"
+"2 carrots, diced\n"
+"3 tbsp soy sauce\n"
+"1 tbsp vegetable oil"
+msgstr ""
+"500 ग्राम पके हुए चावल\n"
+"2 अंडे\n"
+"150 ग्राम फ्रोज़न मटर\n"
+"2 गाजर, बारीक कटी हुई\n"
+"3 बड़े चम्मच सोया सॉस\n"
+"1 बड़ा चम्मच तेल"
+
+#: demo.ts
+msgid ""
+"Fry the carrots in the oil for 4 minutes. Add the peas.\n"
+"Push the vegetables aside and scramble the eggs in the pan.\n"
+"Add the rice and soy sauce. Stir until everything is hot."
+msgstr ""
+"गाजर को तेल में 4 मिनट तक भूनें। मटर डालें।\n"
+"सब्ज़ियों को एक तरफ़ करें और उसी पैन में अंडे की भुर्जी बनाएँ।\n"
+"चावल और सोया सॉस डालें। सब कुछ गर्म होने तक चलाएँ।"
+
+#: demo.ts
+msgid "Spinach and Feta Omelet"
+msgstr "पालक और फ़ेटा ओमलेट"
+
+#: demo.ts
+msgid "2 servings"
+msgstr "2 सर्विंग"
+
+#: demo.ts
+msgid "Breakfast, Quick"
+msgstr "नाश्ता, झटपट"
+
+#: demo.ts
+msgid ""
+"4 eggs\n"
+"2 cups baby spinach\n"
+"1/2 cup feta cheese\n"
+"1 tbsp butter"
+msgstr ""
+"4 अंडे\n"
+"60 ग्राम पालक\n"
+"75 ग्राम फ़ेटा चीज़\n"
+"1 बड़ा चम्मच मक्खन"
+
+#: demo.ts
+msgid ""
+"Cook the spinach in the butter until it wilts.\n"
+"Pour in the beaten eggs. Cook until almost set.\n"
+"Add the feta and fold."
+msgstr ""
+"पालक को मक्खन में नरम होने तक पकाएँ।\n"
+"फेंटे हुए अंडे डालें। लगभग जमने तक पकाएँ।\n"
+"फ़ेटा डालें और मोड़ दें।"
+
+#: demo.ts
+msgid "Banana Oat Pancakes"
+msgstr "केले और ओट्स के पैनकेक"
+
+#: demo.ts
+msgid "3 servings"
+msgstr "3 सर्विंग"
+
+#: demo.ts
+msgid "Breakfast, Family Favorites"
+msgstr "नाश्ता, परिवार की पसंद"
+
+#: demo.ts
+msgid ""
+"2 bananas\n"
+"2 eggs\n"
+"1 cup rolled oats\n"
+"1/2 cup milk\n"
+"1 tsp cinnamon"
+msgstr ""
+"2 केले\n"
+"2 अंडे\n"
+"90 ग्राम ओट्स\n"
+"120 मिली दूध\n"
+"1 छोटा चम्मच दालचीनी"
+
+#: demo.ts
+msgid ""
+"Blend everything until smooth.\n"
+"Cook small pancakes in a lightly oiled pan, about 2 minutes on each side."
+msgstr ""
+"सब कुछ मिलाकर बारीक पीस लें।\n"
+"हल्के तेल लगे तवे पर छोटे पैनकेक बनाएँ, हर तरफ़ करीब 2 मिनट।"
+
+#: demo.ts
+msgid "Overnight Oats"
+msgstr "रात भर भीगे ओट्स"
+
+#: demo.ts
+msgid "Breakfast"
+msgstr "नाश्ता"
+
+#: demo.ts
+msgid ""
+"1 cup rolled oats\n"
+"1 cup milk\n"
+"1/2 cup Greek yogurt\n"
+"1 tbsp honey"
+msgstr ""
+"90 ग्राम ओट्स\n"
+"240 मिली दूध\n"
+"120 ग्राम ग्रीक दही\n"
+"1 बड़ा चम्मच शहद"
+
+#: demo.ts
+msgid ""
+"Stir everything together in a jar.\n"
+"Chill overnight."
+msgstr ""
+"सब कुछ एक जार में मिलाएँ।\n"
+"रात भर फ्रिज में रखें।"
+
+#: demo.ts
+msgid "Leftovers"
+msgstr "बचा हुआ खाना"
+
+#: demo.ts
+msgid "Pizza night"
+msgstr "पिज़्ज़ा की रात"
+
+#: demo.ts
+msgid "Green Market"
+msgstr "ग्रीन मार्केट"
+
+#: demo.ts
+msgid "Corner Grocer"
+msgstr "नुक्कड़ की दुकान"
+
+#: demo.ts
+msgid "Hardware store"
+msgstr "हार्डवेयर स्टोर"
+
+#: demo.ts
+msgid "Light bulbs"
+msgstr "बल्ब"
+
+#: demo.ts
+msgid "Picture hooks"
+msgstr "तस्वीर टाँगने के हुक"
+
+#: format.ts
+msgid "today"
+msgstr "आज"
+
+#: format.ts
+#: store/view.ts
+msgid "yesterday"
+msgstr "कल"
+
+#: format.ts
+msgid "12 months"
+msgstr "12 महीने"
+
+#: format.ts
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} दिन"
+msgstr[1] "{n} दिन"
+
+#. A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first.
+#: format.ts
+#: parse.ts
+#, python-brace-format
+msgctxt "amount"
+msgid "{n} {unit}"
+msgstr "{n} {unit}"
+
+#: heard.ts
+msgid "This device is already in a household."
+msgstr "यह डिवाइस पहले से ही एक परिवार में है।"
+
+#: heard.ts
+msgid "You are already in this household."
+msgstr "आप पहले से ही इस परिवार में हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "You have {n} devices already: remove one first."
+msgstr "आपके पास पहले से ही {n} डिवाइस हैं: पहले एक हटाएँ।"
+
+#: heard.ts
+msgid "This is your only device here."
+msgstr "यहाँ आपका यही एक डिवाइस है।"
+
+#: heard.ts
+msgid "This is your only device in the household. Leave the household instead."
+msgstr "परिवार में आपका यही एक डिवाइस है। इसे हटाने के लिए परिवार छोड़ें।"
+
+#: heard.ts
+msgid "This device is no longer in the household."
+msgstr "यह डिवाइस अब इस परिवार में नहीं है।"
+
+#: heard.ts
+msgid "This version of the app is no longer supported. Close and reopen the app to update."
+msgstr "ऐप का यह वर्शन अब काम नहीं करता। अपडेट करने के लिए ऐप बंद करके फिर खोलें।"
+
+#: heard.ts
+msgid "This recovery code was used."
+msgstr "यह रिकवरी कोड इस्तेमाल हो चुका है।"
+
+#: heard.ts
+msgid "This recovery code is invalid."
+msgstr "यह रिकवरी कोड मान्य नहीं है।"
+
+#: heard.ts
+msgid "This invite has expired. Ask an admin for a new one."
+msgstr "यह न्योता समाप्त हो चुका है। किसी एडमिन से नया न्योता माँगें।"
+
+#: heard.ts
+msgid "This invite has ended."
+msgstr "यह न्योता अब मान्य नहीं है।"
+
+#: heard.ts
+msgid "This invite has expired."
+msgstr "यह न्योता समाप्त हो चुका है।"
+
+#: heard.ts
+msgid "This code has expired. Ask for a new one, or create one on your other device."
+msgstr "यह कोड समाप्त हो चुका है। एक नया कोड माँगें, या अपने अन्य डिवाइस पर बनाएँ।"
+
+#: heard.ts
+msgid "This code has expired. Create a new one on your other device."
+msgstr "यह कोड समाप्त हो चुका है। अपने अन्य डिवाइस पर एक नया कोड बनाएँ।"
+
+#: heard.ts
+msgid "This code has ended."
+msgstr "यह कोड अब मान्य नहीं है।"
+
+#: heard.ts
+msgid "This device is not ready yet. Close and reopen the app, then try again."
+msgstr "यह डिवाइस अभी तैयार नहीं है। ऐप बंद करके फिर से खोलें, और फिर कोशिश करें।"
+
+#: heard.ts
+msgid "That household is not letting new people join."
+msgstr "उस परिवार में नए सदस्य शामिल नहीं हो सकते।"
+
+#: heard.ts
+msgid "Someone else has joined your household. Open the invite again."
+msgstr "कोई और आपके परिवार में शामिल हो गया है। न्योता फिर से खोलें।"
+
+#: heard.ts
+#, python-brace-format
+msgid "Someone became an admin by themselves: for {n} days the admins before that stay."
+msgstr "कोई खुद एडमिन बना है: {n} दिनों तक पहले के एडमिन बने रहेंगे।"
+
+#: heard.ts
+#, python-brace-format
+msgid "An admin of the household was here in the last {n} days."
+msgstr "परिवार का कोई एडमिन पिछले {n} दिनों में यहाँ था।"
+
+#: heard.ts
+msgid "Promote someone else to admin first."
+msgstr "पहले किसी और को एडमिन बनाएँ।"
+
+#: heard.ts
+msgid "A household needs an admin: promote someone else first."
+msgstr "परिवार को एडमिन की ज़रूरत है: पहले किसी और को एडमिन बनाएँ।"
+
+#: heard.ts
+msgid "Only an admin of the household can do that."
+msgstr "यह काम केवल परिवार का एडमिन ही कर सकता है।"
+
+#: heard.ts
+msgid "Another device is encrypting the household."
+msgstr "कोई दूसरा डिवाइस परिवार को एन्क्रिप्ट कर रहा है।"
+
+#: heard.ts
+msgid "This household is encrypted already."
+msgstr "यह परिवार पहले से एन्क्रिप्ट है।"
+
+#: heard.ts
+msgid "No new households can be created today. Try again tomorrow."
+msgstr "आज कोई नया परिवार नहीं बनाया जा सकता। कल फिर से कोशिश करें।"
+
+#: heard.ts
+msgid "The household has reached today's limit. Its changes will sync tomorrow."
+msgstr "परिवार आज की सीमा तक पहुँच गया है। इसके बदलाव कल सिंक होंगे।"
+
+#: heard.ts
+msgid "That is a lot for one day; try again tomorrow."
+msgstr "यह एक दिन के लिए बहुत ज़्यादा है; कल फिर कोशिश करें।"
+
+#: heard.ts
+msgid "The household has no room left."
+msgstr "परिवार में अब जगह नहीं बची है।"
+
+#: heard.ts
+msgid "The household is too big."
+msgstr "परिवार बहुत बड़ा हो गया है।"
+
+#: heard.ts
+msgid "That is too much for one change."
+msgstr "यह एक बदलाव के लिए बहुत ज़्यादा है।"
+
+#: heard.ts
+#, python-brace-format
+msgid "Feedback is at most {n} characters."
+msgstr "फ़ीडबैक अधिकतम {n} अक्षरों का हो सकता है।"
+
+#: heard.ts
+msgid "Write something first."
+msgstr "पहले कुछ लिखें।"
+
+#: heard.ts
+msgid "That is not a website address."
+msgstr "यह वेबसाइट का पता नहीं है।"
+
+#: heard.ts
+msgid "That search address is not one on the store's website."
+msgstr "यह खोज पता दुकान की वेबसाइट पर नहीं है।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} items."
+msgstr "एक परिवार में अधिकतम {n} आइटम रखे जा सकते हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} lists."
+msgstr "एक परिवार में अधिकतम {n} लिस्ट रखी जा सकती हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} stores."
+msgstr "एक परिवार में अधिकतम {n} दुकानें रखी जा सकती हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} sections."
+msgstr "एक परिवार में अधिकतम {n} सेक्शन रखे जा सकते हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} other names."
+msgstr "एक परिवार में अधिकतम {n} अन्य नाम रखे जा सकते हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "An item has at most {n} other names."
+msgstr "एक आइटम में अधिकतम {n} अन्य नाम हो सकते हैं।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A recipe box holds at most {n} recipes."
+msgstr "एक रेसिपी बॉक्स में अधिकतम {n} रेसिपी रखी जा सकती है।"
+
+#: heard.ts
+#, python-brace-format
+msgid "A name is at most {n} characters."
+msgstr "एक नाम में अधिकतम {n} अक्षर हो सकते हैं।"
+
+#: heard.ts
+msgid "That price is too high."
+msgstr "यह कीमत बहुत अधिक है।"
+
+#: heard.ts
+msgid "That total is too high."
+msgstr "यह कुल राशि बहुत अधिक है।"
+
+#: heard.ts
+msgid "The change did not come back."
+msgstr "सर्वर ने बदलाव की पुष्टि नहीं की।"
+
+#: heard.ts
+msgid "It did not get through."
+msgstr "भेजा नहीं जा सका।"
+
+#: heard.ts
+msgid "Changes are missing on the server."
+msgstr "सर्वर पर कुछ बदलाव नहीं मिले।"
+
+#: heard.ts
+msgid "Not syncing: the server has something that is not from this household."
+msgstr "सिंक बंद है: सर्वर पर कुछ ऐसा है जो इस परिवार का नहीं है।"
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household than the invite."
+msgstr "सिंक बंद है: सर्वर पर इस परिवार की कॉपी न्योते वाली कॉपी से पुरानी है।"
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household."
+msgstr "सिंक बंद है: सर्वर पर इस परिवार की पुरानी कॉपी है।"
+
+#: heard.ts
+msgid "Not syncing: the server has another copy of this household."
+msgstr "सिंक बंद है: सर्वर पर इस परिवार की कोई दूसरी कॉपी है।"
+
+#: heard.ts
+msgid "Not syncing: the server's times don't add up."
+msgstr "सिंक बंद है: सर्वर के समय आपस में मेल नहीं खाते।"
+
+#: heard.ts
+#: screens/Plight.tsx
+msgid "You were removed from the household."
+msgstr "आपको परिवार से हटा दिया गया है।"
+
+#: heard.ts
+msgid "The household was deleted."
+msgstr "परिवार मिटा दिया गया।"
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} days."
+msgstr "सर्वर ने आपका परिवार मिटा दिया, क्योंकि {n} दिनों तक किसी ने ऐप नहीं खोला।"
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} months."
+msgstr "सर्वर ने आपका परिवार मिटा दिया, क्योंकि {n} महीनों तक किसी ने ऐप नहीं खोला।"
+
+#: heard.ts
+msgid "Not available on this server."
+msgstr "इस सर्वर पर उपलब्ध नहीं है।"
+
+#: heard.ts
+msgid "Not available in the demo."
+msgstr "डेमो में उपलब्ध नहीं है।"
+
+#: heard.ts
+msgid "No list or recipe found."
+msgstr "कोई लिस्ट या रेसिपी नहीं मिली।"
+
+#: heard.ts
+msgid "That isn't a link."
+msgstr "यह लिंक नहीं है।"
+
+#: heard.ts
+msgid "Recipe links must start with https://."
+msgstr "रेसिपी के लिंक https:// से शुरू होने चाहिए।"
+
+#: heard.ts
+msgid "That link points inside a private network."
+msgstr "यह लिंक किसी निजी नेटवर्क का है।"
+
+#: heard.ts
+msgid "That site doesn't let tools open its pages. Copy the recipe's text and paste it, or import a screenshot."
+msgstr "यह साइट टूल्स को अपने पेज खोलने नहीं देती। रेसिपी का टेक्स्ट कॉपी करके पेस्ट करें, या स्क्रीनशॉट इंपोर्ट करें।"
+
+#: heard.ts
+msgid "That page has no recipe the list can read. Copy the recipe's text and paste it instead."
+msgstr "इस पेज पर ऐसी कोई रेसिपी नहीं है जिसे ऐप पढ़ सके। रेसिपी का टेक्स्ट कॉपी करके पेस्ट करें।"
+
+#: heard.ts
+msgid "That page could not be read. Copy the recipe's text and paste it instead."
+msgstr "यह पेज पढ़ा नहीं जा सका। रेसिपी का टेक्स्ट कॉपी करके पेस्ट करें।"
+
+#: heard.ts
+msgid "Couldn't read that text."
+msgstr "यह टेक्स्ट पढ़ा नहीं जा सका।"
+
+#: heard.ts
+#: store/imports.ts
+msgid "Couldn't read that file."
+msgstr "यह फ़ाइल पढ़ी नहीं जा सकी।"
+
+#: heard.ts
+msgid "Couldn't read it."
+msgstr "इसे पढ़ा नहीं जा सका।"
+
+#: heard.ts
+msgid "This receipt took too long to read. A long receipt reads faster in two photos, top half and bottom half."
+msgstr "इस रसीद को पढ़ने में बहुत समय लगा। लंबी रसीद दो फ़ोटो में जल्दी पढ़ी जाती है: ऊपर का आधा और नीचे का आधा हिस्सा।"
+
+#: heard.ts
+msgid "The receipt could not be read. Try a sharper, flatter photo in good light."
+msgstr "रसीद पढ़ी नहीं जा सकी। अच्छी रोशनी में, रसीद को सीधा फैलाकर, ज़्यादा साफ़ फ़ोटो लें।"
+
+#: heard.ts
+msgid "Took too long. Try again."
+msgstr "बहुत समय लगा। फिर से कोशिश करें।"
+
+#: heard.ts
+msgid "Couldn't read it. Try a sharper picture."
+msgstr "इसे पढ़ा नहीं जा सका। ज़्यादा साफ़ तस्वीर आज़माएँ।"
+
+#: heard.ts
+msgid "Took too long. Try a smaller file."
+msgstr "बहुत समय लगा। छोटी फ़ाइल आज़माएँ।"
+
+#: heard.ts
+msgid "Couldn't send the receipt."
+msgstr "रसीद भेजी नहीं जा सकी।"
+
+#: heard.ts
+msgid "Couldn't read the receipt."
+msgstr "रसीद पढ़ी नहीं जा सकी।"
+
+#: heard.ts
+msgid "The photo is no longer available. Scan the receipt again."
+msgstr "फ़ोटो अब उपलब्ध नहीं है। रसीद को फिर से स्कैन करें।"
+
+#: heard.ts
+msgid "Busy. Try again in a few minutes."
+msgstr "सर्वर व्यस्त है। कुछ मिनट बाद फिर से कोशिश करें।"
+
+#: heard.ts
+msgid "Several are being read already. Try again soon."
+msgstr "कई रसीदें पहले से पढ़ी जा रही हैं। थोड़ी देर में फिर से कोशिश करें।"
+
+#: heard.ts
+msgid "Too many this hour. Try again later."
+msgstr "इस घंटे में बहुत बार कोशिश हुई। बाद में फिर से कोशिश करें।"
+
+#: heard.ts
+msgid "Too many searches. Try again in a minute."
+msgstr "बहुत ज़्यादा खोजें हुईं। एक मिनट बाद फिर से कोशिश करें।"
+
+#: heard.ts
+#: store/products.ts
+msgid "Search failed."
+msgstr "खोज नहीं हो सकी।"
+
+#: link-copy.ts
+msgid "Link copied"
+msgstr "लिंक कॉपी किया गया"
+
+#: link-copy.ts
+msgid "Couldn't copy the link. Try again."
+msgstr "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।"
+
+#: main.tsx
+msgid "Opening the demo…"
+msgstr "डेमो खुल रहा है…"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{name} is now {now}, and was {before}"
+msgstr "{name} अब {now} है, और पहले {before} था।"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Added {last}"
+msgstr "जोड़ा गया: {last}"
+
+#: screens/AddBox.tsx
+msgid "Add an item"
+msgstr "आइटम जोड़ें"
+
+#: screens/AddBox.tsx
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Lists.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/RecipeView.tsx
+#: screens/Stores.tsx
+#: screens/Welcome.tsx
+msgid "Add"
+msgstr "जोड़ें"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} was already on the list. It is now {now}, and was {before}."
+msgstr "{item} पहले से लिस्ट में था। अब {now} है, पहले {before} था।"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added {when}."
+msgstr "{item} पहले से लिस्ट में है, {when} जोड़ा गया।"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by you {when}."
+msgstr "{item} पहले से लिस्ट में है, आपने {when} जोड़ा था।"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by {person} {when}."
+msgstr "{item} पहले से लिस्ट में है, {person} ने {when} जोड़ा था।"
+
+#: screens/AddBox.tsx
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/ListScreen.tsx
+msgid "Undo"
+msgstr "वापस लें"
+
+#: screens/AddBox.tsx
+msgid "Add one more"
+msgstr "एक और जोड़ें"
+
+#: screens/AddBox.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Dismiss"
+msgstr "बंद करें"
+
+#: screens/AddBox.tsx
+#: screens/Import.tsx
+#: screens/Receipt.tsx
+msgid "on the list"
+msgstr "लिस्ट में"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Add an item to {listName}"
+msgstr "{listName} में आइटम जोड़ें"
+
+#: screens/AddBox.tsx
+msgid "Add an item (drag to move)"
+msgstr "आइटम जोड़ें (जगह बदलने के लिए खींचें)"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add to {list}"
+msgstr "{list} में जोड़ें"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "History"
+msgstr "पुराने आइटम"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+msgid "Help test the Android app."
+msgstr "Android ऐप को टेस्ट करने में मदद करें।"
+
+#: screens/AndroidTest.tsx
+msgid "Use the same Google account for both steps."
+msgstr "दोनों चरणों में एक ही Google खाते का इस्तेमाल करें।"
+
+#: screens/AndroidTest.tsx
+msgid "1. Join group"
+msgstr "1. ग्रुप में शामिल हों"
+
+#: screens/AndroidTest.tsx
+msgid "2. Get app"
+msgstr "2. ऐप डाउनलोड करें"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+#: screens/Offers.tsx
+msgid "Not now"
+msgstr "अभी नहीं"
+
+#: screens/App.tsx
+msgid "Joining…"
+msgstr "जुड़ रहे हैं…"
+
+#: screens/App.tsx
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "रिकवरी कोड"
+
+#: screens/App.tsx
+msgid "This is a demo. Changes aren't saved."
+msgstr "यह एक डेमो है। बदलाव सेव नहीं होते।"
+
+#: screens/App.tsx
+msgid "Exit"
+msgstr "बाहर निकलें"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "टेक्स्ट का साइज़: {value}%"
+
+#: screens/Appearance.tsx
+msgid "Reset"
+msgstr "रीसेट करें"
+
+#: screens/Appearance.tsx
+msgid "for pancakes"
+msgstr "पैनकेक के लिए"
+
+#: screens/Appearance.tsx
+msgid "sliced"
+msgstr "कटी हुई"
+
+#: screens/Appearance.tsx
+msgid "Carrots"
+msgstr "गाजर"
+
+#: screens/Appearance.tsx
+msgid "Eggs"
+msgstr "अंडे"
+
+#: screens/Appearance.tsx
+msgid "Text size"
+msgstr "टेक्स्ट का साइज़"
+
+#: screens/Appearance.tsx
+msgid "Smaller text"
+msgstr "छोटा टेक्स्ट"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} प्रतिशत"
+
+#: screens/Appearance.tsx
+msgid "Larger text"
+msgstr "बड़ा टेक्स्ट"
+
+#: screens/Appearance.tsx
+msgid "100% is system default."
+msgstr "100% सिस्टम डिफ़ॉल्ट है।"
+
+#: screens/Appearance.tsx
+msgid "Restart to apply"
+msgstr "लागू करने के लिए रीस्टार्ट करें"
+
+#: screens/Appearance.tsx
+#: screens/Settings.tsx
+msgid "System"
+msgstr "सिस्टम"
+
+#: screens/Appearance.tsx
+msgid "Light"
+msgstr "लाइट"
+
+#: screens/Appearance.tsx
+msgid "Dark"
+msgstr "डार्क"
+
+#: screens/Appearance.tsx
+msgid "Black"
+msgstr "काला"
+
+#: screens/Appearance.tsx
+msgid "Not a hex code yet."
+msgstr "यह अभी हेक्स कोड नहीं है।"
+
+#: screens/Appearance.tsx
+msgid "Not RGB numbers yet."
+msgstr "ये अभी RGB नंबर नहीं हैं।"
+
+#: screens/Appearance.tsx
+msgid "Brightness"
+msgstr "चमक"
+
+#: screens/Appearance.tsx
+msgid "Color theme"
+msgstr "रंग थीम"
+
+#: screens/Appearance.tsx
+msgid "Vibrant"
+msgstr "चमकीला"
+
+#: screens/Appearance.tsx
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: screens/Appearance.tsx
+msgid "Muted"
+msgstr "हल्का"
+
+#: screens/Appearance.tsx
+msgid "Tinted"
+msgstr "रंगीन"
+
+#: screens/Appearance.tsx
+msgid "Material"
+msgstr "Material"
+
+#: screens/Appearance.tsx
+msgid "Accent color"
+msgstr "मुख्य रंग"
+
+#: screens/Appearance.tsx
+msgid "Custom"
+msgstr "कस्टम"
+
+#: screens/Appearance.tsx
+msgid "Hex"
+msgstr "हेक्स"
+
+#: screens/Appearance.tsx
+msgid "RGB"
+msgstr "RGB"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "Shown as {shown} so text stays readable."
+msgstr "{shown} के रूप में दिखाया गया है, ताकि टेक्स्ट पढ़ा जा सके।"
+
+#: screens/Appearance.tsx
+msgid "User interface"
+msgstr "इंटरफ़ेस"
+
+#: screens/Appearance.tsx
+msgid "Compact"
+msgstr "पास-पास"
+
+#: screens/Appearance.tsx
+msgid "Spacious"
+msgstr "खुला-खुला"
+
+#: screens/Appearance.tsx
+#: screens/Menu.tsx
+msgid "Appearance"
+msgstr "रूप-रंग"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgid "Lists"
+msgstr "लिस्ट"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Plan"
+msgstr "प्लान"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Shop"
+msgstr "खरीदारी"
+
+#: screens/BottomBar.tsx
+#: screens/Meals.tsx
+msgid "Meals"
+msgstr "भोजन"
+
+#: screens/BottomBar.tsx
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/Recipes.tsx
+msgid "Recipes"
+msgstr "रेसिपी"
+
+#: screens/BottomBar.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "More"
+msgstr "और"
+
+#: screens/BottomBar.tsx
+msgid "Sections"
+msgstr "सेक्शन"
+
+#: screens/Categories.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} recipe"
+msgid_plural "{n} recipes"
+msgstr[0] "{n} रेसिपी"
+msgstr[1] "{n} रेसिपी"
+
+#: screens/Categories.tsx
+msgid "Category"
+msgstr "श्रेणी"
+
+#: screens/Categories.tsx
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "All"
+msgstr "सभी"
+
+#: screens/Categories.tsx
+msgid "Uncategorized"
+msgstr "बिना श्रेणी के"
+
+#: screens/Categories.tsx
+msgid "Edit categories"
+msgstr "श्रेणियाँ बदलें"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Renamed {from}"
+msgstr "{from}: नाम बदला गया"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Deleted {from}"
+msgstr "{from} मिटाया गया"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{n} recipe had no room for the longer name."
+msgid_plural "{n} recipes had no room for the longer name."
+msgstr[0] "{n} रेसिपी में लंबे नाम के लिए जगह नहीं थी।"
+msgstr[1] "{n} रेसिपी में लंबे नाम के लिए जगह नहीं थी।"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{other} already exists. Move the {n} recipe in {from} there?"
+msgid_plural "{other} already exists. Move the {n} recipes in {from} there?"
+msgstr[0] "{other} पहले से मौजूद है। {from} की {n} रेसिपी वहाँ ले जाएँ?"
+msgstr[1] "{other} पहले से मौजूद है। {from} की {n} रेसिपी वहाँ ले जाएँ?"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Move"
+msgstr "ले जाएँ"
+
+#: screens/Categories.tsx
+msgid "Categories"
+msgstr "श्रेणियाँ"
+
+#: screens/Categories.tsx
+msgid "You can edit categories once all recipes have loaded."
+msgstr "सभी रेसिपी लोड होने के बाद आप श्रेणियाँ संपादित कर सकते हैं।"
+
+#: screens/Categories.tsx
+msgid "No categories yet. Add them when you edit a recipe."
+msgstr "अभी कोई श्रेणी नहीं है। रेसिपी संपादित करते समय उन्हें जोड़ें।"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Name of the category {name}"
+msgstr "{name} श्रेणी का नाम"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Delete {name}"
+msgstr "{name} मिटाएँ"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#: screens/Recipes.tsx
+msgid "Delete"
+msgstr "मिटाएँ"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Delete {name}? It will be removed from {n} recipe. The recipes themselves stay."
+msgid_plural "Delete {name}? It will be removed from {n} recipes. The recipes themselves stay."
+msgstr[0] "{name} मिटाएँ? यह {n} रेसिपी से हट जाएगा। रेसिपी बनी रहेगी।"
+msgstr[1] "{name} मिटाएँ? यह {n} रेसिपी से हट जाएगा। रेसिपी बनी रहेंगी।"
+
+#: screens/Categories.tsx
+msgid "New category"
+msgstr "नई श्रेणी"
+
+#: screens/Categories.tsx
+msgid "Add category"
+msgstr "श्रेणी जोड़ें"
+
+#: screens/Categories.tsx
+msgid "This recipe has no room for another category."
+msgstr "इस रेसिपी में एक और श्रेणी के लिए जगह नहीं है।"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "अगर आप इस डिवाइस का इस्तेमाल न कर पाएँ, तो इस कोड से साइन इन करें।"
+
+#: screens/Codes.tsx
+msgid "Without it or another signed-in device, households can't be recovered."
+msgstr "इस कोड या साइन इन किए हुए दूसरे डिवाइस के बिना परिवार वापस नहीं लाया जा सकता।"
+
+#: screens/Codes.tsx
+msgid "Without it, someone else in the household has to invite you again."
+msgstr "इसके बिना परिवार के किसी और सदस्य को आपको फिर से न्योता देना होगा।"
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Copied"
+msgstr "कॉपी किया गया"
+
+#: screens/Codes.tsx
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+#: screens/Welcome.tsx
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "7day Pantry recovery code: {code}"
+msgstr "7day Pantry रिकवरी कोड: {code}"
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Share"
+msgstr "शेयर करें"
+
+#: screens/Codes.tsx
+msgid "Save it somewhere it can't be lost or stolen."
+msgstr "इसे ऐसी जगह रखें जहाँ यह खोए नहीं और चोरी न हो।"
+
+#: screens/Codes.tsx
+msgid "Enter the last four characters"
+msgstr "आखिरी चार अक्षर डालें"
+
+#: screens/Codes.tsx
+msgid "Once you've saved it"
+msgstr "सेव कर लेने के बाद"
+
+#: screens/Codes.tsx
+#: screens/Receipt.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Done"
+msgstr "हो गया"
+
+#: screens/Codes.tsx
+msgid "Later"
+msgstr "बाद में"
+
+#: screens/Codes.tsx
+msgid "Your other device is now signed in."
+msgstr "आपका दूसरा डिवाइस अब साइन इन है।"
+
+#: screens/Codes.tsx
+msgid "This code has expired."
+msgstr "यह कोड समाप्त हो चुका है।"
+
+#: screens/Codes.tsx
+msgid "Sign in on another device or in a browser."
+msgstr "किसी अन्य डिवाइस पर या ब्राउज़र में साइन इन करें।"
+
+#: screens/Codes.tsx
+msgid "Add a device"
+msgstr "डिवाइस जोड़ें"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "On the other device, go to {host} and enter this code, or scan the QR code."
+msgstr "दूसरे डिवाइस पर {host} पर जाएँ और यह कोड डालें, या QR कोड स्कैन करें।"
+
+#: screens/Codes.tsx
+msgid "QR code for your other device"
+msgstr "आपके दूसरे डिवाइस के लिए QR कोड"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Welcome.tsx
+msgid "Code"
+msgstr "कोड"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "Expires at {time}. Can be used once. Anyone with this code can sign in as you."
+msgstr "{time} पर समाप्त होगा। इसे एक बार ही इस्तेमाल किया जा सकता है। जिसके पास यह कोड है, वह आपके नाम से साइन इन कर सकता है।"
+
+#: screens/Codes.tsx
+msgid "Turn off this device code"
+msgstr "यह कोड बंद करें"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Meals.tsx
+msgid "Turn off"
+msgstr "बंद करें"
+
+#: screens/ColorPicker.tsx
+msgid "Shade"
+msgstr "गहरापन"
+
+#: screens/ColorPicker.tsx
+#, python-brace-format
+msgid "Strength {strength}, brightness {brightness}"
+msgstr "गहराई {strength}, चमक {brightness}"
+
+#: screens/ColorPicker.tsx
+msgid "Hue"
+msgstr "रंग"
+
+#: screens/Crash.tsx
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
+#: screens/Crash.tsx
+msgid "Changes made on this device are saved."
+msgstr "इस डिवाइस पर किए गए बदलाव सेव हो गए हैं।"
+
+#: screens/Crash.tsx
+msgid "Reload"
+msgstr "रीलोड करें"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Send error reports? They exclude your account and household IDs."
+msgstr "गड़बड़ी की रिपोर्ट भेजें? उनमें आपके खाते और परिवार की आईडी नहीं होती।"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Allow"
+msgstr "अनुमति दें"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+#: screens/Settings.tsx
+msgid "No"
+msgstr "नहीं"
+
+#: screens/Crash.tsx
+msgid "A report is sent automatically."
+msgstr "रिपोर्ट अपने-आप भेजी जाती है।"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} ingredient"
+msgid_plural "{n} ingredients"
+msgstr[0] "{n} सामग्री"
+msgstr[1] "{n} सामग्री"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept both: {a}."
+msgstr "दोनों रखे गए: {a}।"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept {a} and {b}."
+msgstr "{a} और {b} रखे गए।"
+
+#: screens/Duplicates.tsx
+msgid "Duplicates"
+msgstr "डुप्लिकेट"
+
+#: screens/Duplicates.tsx
+msgid "Look for"
+msgstr "इनमें खोजें"
+
+#: screens/Duplicates.tsx
+msgid "Items"
+msgstr "आइटम"
+
+#: screens/Duplicates.tsx
+msgid "Loading the recipes…"
+msgstr "रेसिपी लोड हो रही हैं…"
+
+#: screens/Duplicates.tsx
+msgid "Comparing…"
+msgstr "तुलना हो रही है…"
+
+#: screens/Duplicates.tsx
+msgid "No duplicates found."
+msgstr "कोई डुप्लिकेट नहीं मिला।"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged {from} into {to}."
+msgstr "{from} को {to} में मिलाया गया।"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Show {kept} kept"
+msgstr "रखे गए {kept} दिखाएँ"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {n} time"
+msgid_plural "added {n} times"
+msgstr[0] "{n} बार जोड़ा गया"
+msgstr[1] "{n} बार जोड़ा गया"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "on {list}"
+msgstr "{list} में"
+
+#: screens/Duplicates.tsx
+#: screens/fields.tsx
+msgid "the list"
+msgstr "लिस्ट"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "{name} and {name2}"
+msgstr "{name} और {name2}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "What to do with {name} and {name2}"
+msgstr "{name} और {name2} के साथ क्या करें"
+
+#: screens/Duplicates.tsx
+msgid "Keep both"
+msgstr "दोनों रखें"
+
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Row.tsx
+msgid "Merge"
+msgstr "मिलाएँ"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+msgid "Name to keep"
+msgstr "कौन सा नाम रखें"
+
+#: screens/Duplicates.tsx
+#: screens/ListScreen.tsx
+#: screens/Row.tsx
+msgid "Keep"
+msgstr "रखें"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone."
+msgstr "{from}, {to} का वैकल्पिक नाम बन जाएगा। इसके प्रोडक्ट, कीमतें और खरीदारी वहाँ चली जाएँगी। इसे वापस नहीं लिया जा सकता।"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge into {to}"
+msgstr "{to} में मिलाएँ"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {date}"
+msgstr "{date} को जोड़ा गया"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same name"
+msgstr "समान नाम"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same page"
+msgstr "समान पेज"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{shared} of {n} ingredient the same"
+msgid_plural "{shared} of {n} ingredients the same"
+msgstr[0] "{n} में से {shared} सामग्री एक जैसी"
+msgstr[1] "{n} में से {shared} सामग्री एक जैसी"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged into {whole}."
+msgstr "{whole} में मिलाया गया।"
+
+#: screens/Duplicates.tsx
+msgid "Renamed."
+msgstr "नाम बदला गया।"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: screens/Duplicates.tsx
+msgid "First"
+msgstr "पहला"
+
+#: screens/Duplicates.tsx
+msgid "Second"
+msgstr "दूसरा"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge {name} and {name2}"
+msgstr "{name} और {name2} मिलाएँ"
+
+#: screens/Duplicates.tsx
+msgid "Second name"
+msgstr "दूसरे का नाम"
+
+#: screens/Duplicates.tsx
+msgid "First name"
+msgstr "पहले का नाम"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge {from} into {name}? Its products, prices and purchases move to {name}. This can't be undone."
+msgstr "{from} को {name} में मिलाएँ? इसके प्रोडक्ट, कीमतें और खरीदारी {name} में चली जाएँगी। इसे वापस नहीं लिया जा सकता।"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "{taken} is an alternate name for {name}. Use it for {name2} instead?"
+msgstr "{taken}, {name} का वैकल्पिक नाम है। इसे {name2} के लिए इस्तेमाल करें?"
+
+#: screens/EditItem.tsx
+msgid "Also called"
+msgstr "दूसरे नाम"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "{name} हटाएँ"
+
+#: screens/EditItem.tsx
+msgid "Add alternate name"
+msgstr "वैकल्पिक नाम जोड़ें"
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Name"
+msgstr "नाम"
+
+#: screens/EditItem.tsx
+msgid "Merge with another item"
+msgstr "किसी अन्य आइटम के साथ मिलाएँ"
+
+#: screens/EditItem.tsx
+msgid "Search items"
+msgstr "आइटम खोजें"
+
+#: screens/EditItem.tsx
+msgid "Item to merge"
+msgstr "मिलाने के लिए आइटम"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge into {name}"
+msgstr "{name} में मिलाएँ"
+
+#: screens/EditItem.tsx
+msgid "No items found."
+msgstr "कोई आइटम नहीं मिला।"
+
+#: screens/EditItem.tsx
+msgid "Alternate name"
+msgstr "वैकल्पिक नाम"
+
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Section"
+msgstr "सेक्शन"
+
+#: screens/EditItem.tsx
+msgid "Buy at"
+msgstr "कहाँ से खरीदें"
+
+#: screens/EditItem.tsx
+msgid "Pick the stores that sell this item."
+msgstr "इस आइटम को बेचने वाली दुकानें चुनें।"
+
+#: screens/EditItem.tsx
+msgid "Tap a store to pick it, search it or add a price there."
+msgstr "दुकान चुनने, वहाँ खोजने या कीमत जोड़ने के लिए उस पर टैप करें।"
+
+#: screens/EditItem.tsx
+msgid "Other stores:"
+msgstr "अन्य दुकानें:"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Show {store}"
+msgstr "{store} दिखाएँ"
+
+#: screens/EditItem.tsx
+msgid "Not sold at"
+msgstr "यहाँ नहीं मिलता"
+
+#: screens/EditItem.tsx
+msgid "The item is hidden when you pick one of these stores."
+msgstr "इनमें से कोई दुकान चुनने पर यह आइटम छिप जाता है।"
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/Receipt.tsx
+msgid "Item"
+msgstr "आइटम"
+
+#: screens/EditItem.tsx
+msgid "Quantity"
+msgstr "मात्रा"
+
+#: screens/EditItem.tsx
+msgid "Fewer"
+msgstr "कम करें"
+
+#: screens/EditItem.tsx
+msgid "Unit"
+msgstr "इकाई"
+
+#: screens/EditItem.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Optional"
+msgstr "वैकल्पिक"
+
+#: screens/EditItem.tsx
+msgid "Note"
+msgstr "नोट"
+
+#: screens/EditItem.tsx
+#: screens/Import.tsx
+msgid "Recipe"
+msgstr "रेसिपी"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size} at {store}"
+msgstr "{store} पर {size} की कीमत"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price each at {store}"
+msgstr "{store} में प्रति आइटम कीमत"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size}"
+msgstr "{size} के लिए कीमत"
+
+#: screens/EditItem.tsx
+msgid "Price each"
+msgstr "प्रति आइटम कीमत"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid at {store}"
+msgstr "{store} पर चुकाया"
+
+#: screens/EditItem.tsx
+msgid "Price paid"
+msgstr "चुकाई गई कीमत"
+
+#: screens/EditItem.tsx
+#: screens/Offers.tsx
+msgid "Price"
+msgstr "कीमत"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Optional: {price}"
+msgstr "वैकल्पिक: {price}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all, {discount} off."
+msgstr "कुल {price} चुकाए, {discount} की छूट।"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all, {discount} off."
+msgstr "कुल लगभग {price}, {discount} की छूट।"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all."
+msgstr "कुल {price} चुकाए।"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all."
+msgstr "कुल लगभग {price}।"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid at {store} on {date}"
+msgstr "{date} को {store} पर चुकाई गई कीमत {price} इस्तेमाल करें"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid on {date}"
+msgstr "{date} को चुकाई गई कीमत {price} इस्तेमाल करें"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Added by {addedBy}"
+msgstr "{addedBy} ने जोड़ा"
+
+#: screens/EditItem.tsx
+msgid "Delete item"
+msgstr "आइटम मिटाएँ"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "सुविधाएँ"
+
+#: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "अपने परिवार के साथ शॉपिंग लिस्ट शेयर करें। ये ऑफ़लाइन भी काम करती हैं।"
+
+#: screens/Features.tsx
+msgid "Compare prices between stores, and see the cart total while you shop."
+msgstr "दुकानों की कीमतों की तुलना करें, और खरीदारी करते हुए कार्ट का कुल देखें।"
+
+#: screens/Features.tsx
+msgid "Import recipes from links, pictures and most recipe apps."
+msgstr "लिंक, तस्वीरों और ज़्यादातर रेसिपी ऐप से रेसिपी इंपोर्ट करें।"
+
+#: screens/Features.tsx
+msgid "Import recipes from links and most recipe apps."
+msgstr "लिंक और ज़्यादातर रेसिपी ऐप से रेसिपी इंपोर्ट करें।"
+
+#: screens/Features.tsx
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "भोजन प्लान करें और उसकी सामग्री शॉपिंग लिस्ट में जोड़ें।"
+
+#: screens/Features.tsx
+msgid "Take a photo of a receipt to save the items and prices."
+msgstr "आइटम और कीमतें सेव करने के लिए रसीद की फ़ोटो लें।"
+
+#: screens/Features.tsx
+msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
+msgstr "परिवार का डेटा एंड-टू-एंड एन्क्रिप्ट है। यहाँ न विज्ञापन हैं, न ट्रैकिंग।"
+
+#: screens/History.tsx
+msgid "Yesterday"
+msgstr "कल"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {n} time, last {date}"
+msgid_plural "Added {n} times, last {date}"
+msgstr[0] "{n} बार जोड़ा गया, आखिरी बार {date}"
+msgstr[1] "{n} बार जोड़ा गया, आखिरी बार {date}"
+
+#: screens/History.tsx
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Added {date}"
+msgstr "{date} को जोड़ा गया"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Bought {what}"
+msgstr "खरीदा: {what}"
+
+#: screens/History.tsx
+msgid "Not bought yet"
+msgstr "अभी तक नहीं खरीदा"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {x}"
+msgstr "{x} जोड़ा गया"
+
+#: screens/History.tsx
+msgid "Items added to a list will appear here."
+msgstr "लिस्ट में जोड़े गए आइटम यहाँ दिखेंगे।"
+
+#: screens/History.tsx
+msgid "Search history"
+msgstr "पुराने आइटम में खोजें"
+
+#: screens/History.tsx
+msgid "Order"
+msgstr "क्रम"
+
+#: screens/History.tsx
+msgid "Recent"
+msgstr "हाल के"
+
+#: screens/History.tsx
+msgid "Most added"
+msgstr "सबसे ज़्यादा जोड़े गए"
+
+#: screens/History.tsx
+msgid "A to Z"
+msgstr "A से Z"
+
+#: screens/History.tsx
+#: screens/Lists.tsx
+#: screens/Recipes.tsx
+#: screens/Row.tsx
+msgid "Edit"
+msgstr "बदलें"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Add {name} to {list}"
+msgstr "{name} को {list} में जोड़ें"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Nothing in the history matches \"{q}\"."
+msgstr "पुराने आइटम में \"{q}\" जैसा कुछ नहीं है।"
+
+#: screens/History.tsx
+msgid "Everything you've entered is on the list."
+msgstr "आपका डाला हुआ सब कुछ लिस्ट में है।"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Show more ({n})"
+msgstr "और दिखाएँ ({n})"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "You already have {name}. The two become one, with the products and purchases of both."
+msgstr "{name} आपके पास पहले से है। दोनों एक हो जाएँगे, दोनों के प्रोडक्ट और खरीदारी के साथ।"
+
+#: screens/History.tsx
+msgid "Purchases"
+msgstr "खरीदारी"
+
+#: screens/History.tsx
+#: screens/Meals.tsx
+#: screens/RecipeView.tsx
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+#: screens/History.tsx
+msgid "Connect to the internet to see these."
+msgstr "इन्हें देखने के लिए इंटरनेट से कनेक्ट करें।"
+
+#: screens/History.tsx
+msgid "None recorded yet."
+msgstr "अभी तक कुछ दर्ज नहीं है।"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "{what}, added by {person}"
+msgstr "{what}, {person} ने जोड़ा"
+
+#: screens/History.tsx
+msgid "Forget this item"
+msgstr "इस आइटम को भूल जाएँ"
+
+#: screens/History.tsx
+msgid "Forget"
+msgstr "भूल जाएँ"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{day} at {time}"
+msgstr "{day}, {time}"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{person}'s {device}"
+msgstr "{person} का {device}"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+msgid "someone"
+msgstr "कोई व्यक्ति"
+
+#: screens/Household.tsx
+msgid "device"
+msgstr "डिवाइस"
+
+#: screens/Household.tsx
+msgid "You're the only member. To leave, delete the household."
+msgstr "आप अकेले सदस्य हैं। छोड़ने के लिए परिवार को मिटाएँ।"
+
+#: screens/Household.tsx
+msgid "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
+msgstr "परिवार के एडमिन सिर्फ़ आप हैं। छोड़ने के लिए किसी दूसरे सदस्य को एडमिन बनाएँ, या सभी सदस्यों के लिए परिवार मिटाएँ।"
+
+#: screens/Household.tsx
+#: screens/Menu.tsx
+msgid "Household"
+msgstr "परिवार"
+
+#: screens/Household.tsx
+msgid "Your name"
+msgstr "आपका नाम"
+
+#: screens/Household.tsx
+msgid "People"
+msgstr "लोग"
+
+#: screens/Household.tsx
+msgid "New person"
+msgstr "नया व्यक्ति"
+
+#: screens/Household.tsx
+msgid "Admin"
+msgstr "एडमिन"
+
+#: screens/Household.tsx
+msgid "you"
+msgstr "आप"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Manage {name}"
+msgstr "{name} का प्रबंधन करें"
+
+#: screens/Household.tsx
+msgid "Manage"
+msgstr "प्रबंधित करें"
+
+#: screens/Household.tsx
+msgid "Demote to Member"
+msgstr "सदस्य बनाएँ"
+
+#: screens/Household.tsx
+msgid "Promote to Admin"
+msgstr "एडमिन बनाएँ"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove {name} from the household?"
+msgstr "{name} को परिवार से हटाएँ?"
+
+#: screens/Household.tsx
+msgid "Remove this person from the household?"
+msgstr "इस व्यक्ति को परिवार से हटाएँ?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Their device stops syncing, and the app there is asked to delete its copy."
+msgid_plural "Their {n} devices stop syncing, and the app there is asked to delete its copy."
+msgstr[0] "उनका डिवाइस सिंक होना बंद कर देगा, और उस पर ऐप से अपनी कॉपी मिटाने को कहा जाएगा।"
+msgstr[1] "उनके {n} डिवाइस सिंक होना बंद कर देंगे, और उन पर ऐप से अपनी कॉपी मिटाने को कहा जाएगा।"
+
+#: screens/Household.tsx
+msgid "The invite code will stop working."
+msgstr "न्योता कोड काम करना बंद कर देगा।"
+
+#: screens/Household.tsx
+msgid "If they have the calendar link, replace it under Meals, Calendar."
+msgstr "अगर उनके पास कैलेंडर लिंक है, तो उसे 'भोजन' में 'कैलेंडर' के अंदर बदल दें।"
+
+#: screens/Household.tsx
+#: screens/Offers.tsx
+#: screens/Plight.tsx
+#: screens/Row.tsx
+#: screens/Stores.tsx
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: screens/Household.tsx
+msgid "No admin has opened the app for 30 days."
+msgstr "30 दिनों से किसी एडमिन ने ऐप नहीं खोला है।"
+
+#: screens/Household.tsx
+msgid "Become an admin of the household? Everyone will be notified. The current admins stay admins."
+msgstr "परिवार के एडमिन बनें? सभी को सूचना मिलेगी। मौजूदा एडमिन बने रहेंगे।"
+
+#: screens/Household.tsx
+msgid "Become admin"
+msgstr "एडमिन बनें"
+
+#: screens/Household.tsx
+msgid "Admins can invite and remove people, and delete the household."
+msgstr "एडमिन लोगों को न्योता दे सकते हैं, उन्हें हटा सकते हैं और परिवार मिटा सकते हैं।"
+
+#: screens/Household.tsx
+msgid "Invite a member"
+msgstr "सदस्य को न्योता दें"
+
+#: screens/Household.tsx
+msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
+msgstr "शामिल होने के लिए कैमरे से स्कैन करें। iPhone पर पहले ऐप को होम स्क्रीन पर जोड़ें।"
+
+#: screens/Household.tsx
+msgid "Join QR code"
+msgstr "शामिल होने का QR कोड"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Expires {when}."
+msgstr "{when} समाप्त होगा।"
+
+#: screens/Household.tsx
+msgid "Join our household on 7day Pantry"
+msgstr "7day Pantry पर हमारे परिवार में शामिल हों"
+
+#: screens/Household.tsx
+msgid "Send the link"
+msgstr "लिंक भेजें"
+
+#: screens/Household.tsx
+#: screens/Import.tsx
+#: screens/Menu.tsx
+#: screens/Receipt.tsx
+#: screens/Wording.tsx
+msgid "Send"
+msgstr "भेजें"
+
+#: screens/Household.tsx
+msgid "Nobody can join while the household is being deleted."
+msgstr "जब तक परिवार मिटाया जा रहा है, कोई शामिल नहीं हो सकता।"
+
+#: screens/Household.tsx
+msgid "Invite codes expire after 24 hours."
+msgstr "न्योता कोड 24 घंटे बाद समाप्त हो जाते हैं।"
+
+#: screens/Household.tsx
+msgid "There's no invite code right now. An admin can create one."
+msgstr "अभी कोई न्योता कोड नहीं है। एक एडमिन इसे बना सकता है।"
+
+#: screens/Household.tsx
+msgid "Create invite code"
+msgstr "न्योता कोड बनाएँ"
+
+#: screens/Household.tsx
+msgid "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected."
+msgstr "नया न्योता कोड बनाएँ? पुराने लिंक और कोड काम करना बंद कर देंगे। परिवार में पहले से मौजूद डिवाइसों पर असर नहीं पड़ेगा।"
+
+#: screens/Household.tsx
+msgid "Replace code"
+msgstr "कोड बदलें"
+
+#: screens/Household.tsx
+msgid "Replace the invite code"
+msgstr "न्योता कोड बदलें"
+
+#: screens/Household.tsx
+msgid "Turn off this code"
+msgstr "इस कोड को बंद करें"
+
+#: screens/Household.tsx
+msgid "Hidden code"
+msgstr "छिपा कोड"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Created {date}"
+msgstr "{date} को बनाया गया"
+
+#: screens/Household.tsx
+msgid "Delete the recovery code"
+msgstr "रिकवरी कोड मिटाएँ"
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code you saved will stop working."
+msgstr "अपना रिकवरी कोड मिटाएँ? आपका सेव किया हुआ कोड काम करना बंद कर देगा।"
+
+#: screens/Household.tsx
+msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
+msgstr "रिकवरी कोड सिर्फ़ एक बार दिखाए जाते हैं। अगर आपका कोड खो जाए, तो उसे मिटाकर नया बनाएँ।"
+
+#: screens/Household.tsx
+msgid "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
+msgstr "अगर आप इस डिवाइस का इस्तेमाल न कर पाएँ, तो इस कोड से साइन इन करें। इस कोड या साइन इन किए हुए दूसरे डिवाइस के बिना परिवार वापस नहीं लाया जा सकता।"
+
+#: screens/Household.tsx
+msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
+msgstr "यह डिवाइस खो जाए, तो नए डिवाइस पर इससे साइन इन करें। इसके बिना परिवार के किसी और सदस्य को आपको फिर से न्योता देना होगा।"
+
+#: screens/Household.tsx
+msgid "Create recovery code"
+msgstr "रिकवरी कोड बनाएँ"
+
+#: screens/Household.tsx
+msgid "Other devices"
+msgstr "अन्य डिवाइस"
+
+#: screens/Household.tsx
+msgid "Device"
+msgstr "डिवाइस"
+
+#: screens/Household.tsx
+msgid "Not signed in yet"
+msgstr "अभी तक साइन इन नहीं किया गया"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove this {device}?"
+msgstr "यह {device} हटाएँ?"
+
+#: screens/Household.tsx
+msgid "It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable."
+msgstr "यह सिंक होना बंद कर देगा और इससे अपना डेटा मिटाने को कहा जाएगा। चोरी हुए डिवाइस का डेटा तब भी पढ़ा जा सकता है।"
+
+#: screens/Household.tsx
+msgid "If you don't recognize it, delete your recovery code too."
+msgstr "अगर आप इसे नहीं पहचानते, तो अपना रिकवरी कोड भी मिटाएँ।"
+
+#: screens/Household.tsx
+msgid "Encryption"
+msgstr "एन्क्रिप्शन"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Household data is encrypted. Some features send data the server can read. See the {link} for details."
+msgstr "परिवार का डेटा एन्क्रिप्ट है। कुछ सुविधाएँ ऐसा डेटा भेजती हैं जिसे सर्वर पढ़ सकता है। पूरी जानकारी यहाँ है: {link}।"
+
+#: screens/Household.tsx
+msgid "Privacy Policy"
+msgstr "गोपनीयता नीति"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Encrypting… {n}%"
+msgstr "एन्क्रिप्ट हो रहा है… {n}%"
+
+#: screens/Household.tsx
+msgid "Encrypting"
+msgstr "एन्क्रिप्ट हो रहा है"
+
+#: screens/Household.tsx
+msgid "Keep the app open."
+msgstr "ऐप खुला रखें।"
+
+#: screens/Household.tsx
+msgid "Not encrypted yet: the server can read this household."
+msgstr "अभी एन्क्रिप्ट नहीं है: सर्वर इस परिवार को पढ़ सकता है।"
+
+#: screens/Household.tsx
+msgid "An admin can change that."
+msgstr "एडमिन इसे बदल सकता है।"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Not ready: {devices}. Open the app on it first, or it will have to join again."
+msgstr "तैयार नहीं: {devices}। पहले उस पर ऐप खोलें, वरना उसे फिर से शामिल होना पड़ेगा।"
+
+#: screens/Household.tsx
+msgid "Encrypt the household?"
+msgstr "परिवार को एन्क्रिप्ट करें?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "This device gets the key: {devices}."
+msgid_plural "These {n} devices get the key: {devices}."
+msgstr[0] "इस डिवाइस को कुंजी मिलेगी: {devices}।"
+msgstr[1] "इन {n} डिवाइसों को कुंजी मिलेगी: {devices}।"
+
+#: screens/Household.tsx
+msgid "After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working."
+msgstr "इसके बाद, सभी डिवाइस और रिकवरी कोड खो जाने पर परिवार वापस नहीं लाया जा सकेगा। मौजूदा रिकवरी कोड काम करना बंद कर देंगे।"
+
+#: screens/Household.tsx
+msgid "The calendar link stays on, so the server can still read the meal plan."
+msgstr "कैलेंडर लिंक चालू रहता है, इसलिए सर्वर खाने का प्लान अब भी पढ़ सकता है।"
+
+#: screens/Household.tsx
+msgid "Encrypt"
+msgstr "एन्क्रिप्ट करें"
+
+#: screens/Household.tsx
+msgid "Encrypt household"
+msgstr "परिवार एन्क्रिप्ट करें"
+
+#: screens/Household.tsx
+msgid "Sign out on this device? The household will be deleted from it."
+msgstr "इस डिवाइस पर साइन आउट करें? परिवार इस डिवाइस से मिट जाएगा।"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{n} change not synced yet will be lost."
+msgid_plural "{n} changes not synced yet will be lost."
+msgstr[0] "{n} बदलाव अभी सिंक नहीं हुआ है और खो जाएगा।"
+msgstr[1] "{n} बदलाव अभी सिंक नहीं हुए हैं और खो जाएँगे।"
+
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} receipt not finished yet will be lost."
+msgid_plural "{n} receipts not finished yet will be lost."
+msgstr[0] "{n} रसीद अभी पूरी नहीं हुई है और खो जाएगी।"
+msgstr[1] "{n} रसीदें अभी पूरी नहीं हुई हैं और खो जाएँगी।"
+
+#: screens/Household.tsx
+msgid "Your other devices stay signed in. The invite code will stop working."
+msgstr "आपके अन्य डिवाइस साइन इन रहेंगे। न्योता कोड काम करना बंद कर देगा।"
+
+#: screens/Household.tsx
+msgid "You don't have a recovery code. If your other device can't open the household, it can't be recovered."
+msgstr "आपके पास रिकवरी कोड नहीं है। अगर आपका दूसरा डिवाइस परिवार न खोल पाए, तो उसे वापस नहीं लाया जा सकता।"
+
+#: screens/Household.tsx
+msgid "Sign out"
+msgstr "साइन आउट करें"
+
+#: screens/Household.tsx
+msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
+msgstr "परिवार छोड़ें? आपका खाता और रिकवरी कोड मिटा दिए जाएँगे, और आपके डिवाइसों से अपना डेटा मिटाने को कहा जाएगा। परिवार का डेटा बाकी सदस्यों के पास रहेगा।"
+
+#: screens/Household.tsx
+msgid "Leave"
+msgstr "छोड़ें"
+
+#: screens/Household.tsx
+msgid "Leave household"
+msgstr "परिवार छोड़ें"
+
+#: screens/Household.tsx
+msgid "Keep household"
+msgstr "परिवार रखें"
+
+#: screens/Household.tsx
+msgid "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months."
+msgstr "सभी सदस्यों के लिए परिवार मिटाएँ? सारा डेटा 7 दिन बाद मिटा दिया जाएगा। तब तक कोई भी एडमिन इसे रद्द कर सकता है। एन्क्रिप्ट किए हुए बैकअप 8 महीने तक रखे जाते हैं।"
+
+#: screens/Household.tsx
+msgid "Delete in 7 days"
+msgstr "7 दिन बाद मिटाएँ"
+
+#: screens/Household.tsx
+msgid "Delete household"
+msgstr "परिवार मिटाएँ"
+
+#: screens/Household.tsx
+msgid "Only an admin can delete the household."
+msgstr "परिवार सिर्फ़ एडमिन मिटा सकता है।"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "If no one in this household opens the app for {time}, the household will be deleted."
+msgstr "अगर इस परिवार में कोई {time} तक ऐप नहीं खोलता, तो परिवार मिटा दिया जाएगा।"
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import recipes"
+msgstr "रेसिपी इंपोर्ट करें"
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import shopping lists"
+msgstr "शॉपिंग लिस्ट इंपोर्ट करें"
+
+#: screens/Import.tsx
+msgid "Reading the text…"
+msgstr "टेक्स्ट पढ़ा जा रहा है…"
+
+#: screens/Import.tsx
+msgid "Reading the file…"
+msgstr "फ़ाइल पढ़ी जा रही है…"
+
+#: screens/Import.tsx
+msgid "Reading the page…"
+msgstr "पेज पढ़ा जा रहा है…"
+
+#: screens/Import.tsx
+msgid "This server can't read pictures. Paste the text instead."
+msgstr "यह सर्वर तस्वीरें नहीं पढ़ सकता। इसकी जगह टेक्स्ट पेस्ट करें।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Waiting: {ahead} to read before yours."
+msgstr "इंतज़ार: आपसे पहले {ahead} और।"
+
+#: screens/Import.tsx
+msgid "Reading the picture. This takes about a minute."
+msgstr "तस्वीर पढ़ी जा रही है। इसमें लगभग एक मिनट लगता है।"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: screens/Import.tsx
+msgid "Nothing is added until you choose what to keep."
+msgstr "जब तक आप नहीं चुनते कि क्या रखना है, कुछ नहीं जोड़ा जाता।"
+
+#: screens/Import.tsx
+msgid "Recipe link"
+msgstr "रेसिपी लिंक"
+
+#: screens/Import.tsx
+msgid "https://…"
+msgstr "https://…"
+
+#: screens/Import.tsx
+msgid "Read the link"
+msgstr "लिंक पढ़ें"
+
+#: screens/Import.tsx
+msgid "Read"
+msgstr "पढ़ें"
+
+#: screens/Import.tsx
+msgid "Paste text"
+msgstr "टेक्स्ट पेस्ट करें"
+
+#: screens/Import.tsx
+msgid "Text to import"
+msgstr "इंपोर्ट करने के लिए टेक्स्ट"
+
+#: screens/Import.tsx
+msgid "One item per line"
+msgstr "हर लाइन में एक आइटम"
+
+#: screens/Import.tsx
+msgid "Read the text"
+msgstr "टेक्स्ट पढ़ें"
+
+#: screens/Import.tsx
+msgid "File or screenshot"
+msgstr "फ़ाइल या स्क्रीनशॉट"
+
+#: screens/Import.tsx
+msgid "File"
+msgstr "फ़ाइल"
+
+#: screens/Import.tsx
+msgid "Most recipe file formats are accepted."
+msgstr "ज़्यादातर रेसिपी फ़ाइल फ़ॉर्मेट चलते हैं।"
+
+#: screens/Import.tsx
+msgid "This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not saved."
+msgstr "यह डिवाइस तस्वीरें नहीं पढ़ सकता। इसे सर्वर पर भेजें? तस्वीर बिना एन्क्रिप्शन के भेजी जाएगी और सेव नहीं की जाएगी।"
+
+#: screens/Import.tsx
+msgid "Choose file"
+msgstr "फ़ाइल चुनें"
+
+#: screens/Import.tsx
+msgid "Choose a file to import"
+msgstr "इंपोर्ट करने के लिए फ़ाइल चुनें"
+
+#: screens/Import.tsx
+msgid "Choose photo"
+msgstr "फ़ोटो चुनें"
+
+#: screens/Import.tsx
+msgid "Choose a screenshot or photo to import"
+msgstr "इंपोर्ट करने के लिए स्क्रीनशॉट या फ़ोटो चुनें"
+
+#: screens/Import.tsx
+msgid "Where to find your recipes"
+msgstr "अपनी रेसिपी कहाँ मिलेंगी"
+
+#: screens/Import.tsx
+msgid "Recipe apps:"
+msgstr "रेसिपी ऐप्स:"
+
+#: screens/Import.tsx
+msgid "look for Export or Backup in the app, often in its settings, and choose the file it saves."
+msgstr "ऐप में 'एक्सपोर्ट' या 'बैकअप' खोजें, जो अक्सर सेटिंग में होता है, और उसकी सेव की हुई फ़ाइल चुनें।"
+
+#: screens/Import.tsx
+msgid "Recipe sites:"
+msgstr "रेसिपी साइटें:"
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text or use a screenshot."
+msgstr "पेज का लिंक कॉपी करें। अगर साइट इसे रोके, तो रेसिपी का टेक्स्ट पेस्ट करें या स्क्रीनशॉट लें।"
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text."
+msgstr "पेज का लिंक कॉपी करें। अगर साइट इसे रोके, तो रेसिपी का टेक्स्ट पेस्ट करें।"
+
+#: screens/Import.tsx
+msgid "Where to find your lists"
+msgstr "अपनी लिस्ट कहाँ मिलेंगी"
+
+#: screens/Import.tsx
+msgid "Other apps:"
+msgstr "अन्य ऐप्स:"
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here, or take a screenshot."
+msgstr "लिस्ट को टेक्स्ट के रूप में शेयर या कॉपी करें और यहाँ पेस्ट करें, या स्क्रीनशॉट लें।"
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here."
+msgstr "लिस्ट को टेक्स्ट के रूप में शेयर या कॉपी करें और यहाँ पेस्ट करें।"
+
+#: screens/Import.tsx
+msgid "Files:"
+msgstr "फ़ाइलें:"
+
+#: screens/Import.tsx
+msgid "CSV lists and text files."
+msgstr "CSV लिस्ट और टेक्स्ट फ़ाइलें।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Added {n} item to {list}."
+msgid_plural "Added {n} items to {list}."
+msgstr[0] "{list} में {n} आइटम जोड़ा गया।"
+msgstr[1] "{list} में {n} आइटम जोड़े गए।"
+
+#: screens/Import.tsx
+msgid "Imported recipe"
+msgstr "इंपोर्ट की गई रेसिपी"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "Import"
+msgstr "इंपोर्ट करें"
+
+#: screens/Import.tsx
+msgid "Saved to the recipe box. Its ingredients are not on any list."
+msgstr "रेसिपी बॉक्स में सेव हो गई। इसकी सामग्री किसी लिस्ट में नहीं है।"
+
+#: screens/Import.tsx
+msgid "Recipe name"
+msgstr "रेसिपी का नाम"
+
+#: screens/Import.tsx
+#: screens/RecipeEditor.tsx
+msgid "Save recipe"
+msgstr "रेसिपी सेव करें"
+
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "सेव करें"
+
+#: screens/Import.tsx
+msgid "No items or recipes found."
+msgstr "कोई आइटम या रेसिपी नहीं मिली।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Skipped {n} unreadable recipe."
+msgid_plural "Skipped {n} unreadable recipes."
+msgstr[0] "{n} रेसिपी पढ़ी नहीं जा सकी और छोड़ दी गई।"
+msgstr[1] "{n} रेसिपी पढ़ी नहीं जा सकीं और छोड़ दी गईं।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} recipe. The maximum is {most}."
+msgid_plural "Left out {left} recipes. The maximum is {most}."
+msgstr[0] "{left} रेसिपी छोड़ी गई। अधिकतम {most} है।"
+msgstr[1] "{left} रेसिपी छोड़ी गईं। अधिकतम {most} है।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} item. The maximum is {most}."
+msgid_plural "Left out {left} items. The maximum is {most}."
+msgstr[0] "{left} आइटम छोड़ा गया। अधिकतम {most} है।"
+msgstr[1] "{left} आइटम छोड़े गए। अधिकतम {most} है।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names} and {n} more."
+msgstr "बहुत लंबे, छोटे किए गए: {names} और {n} और।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names}."
+msgstr "बहुत लंबे, छोटे किए गए: {names}।"
+
+#: screens/Import.tsx
+msgid "This looks like a list. To save it as a recipe, name it."
+msgstr "यह लिस्ट लगती है। रेसिपी के रूप में सेव करने के लिए इसे नाम दें।"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Items ({n})"
+msgstr "आइटम ({n})"
+
+#: screens/Import.tsx
+msgid "Crossed-off items and those already on the list start unchecked."
+msgstr "कटे हुए आइटम और जो पहले से लिस्ट में हैं, वे शुरू में चुने हुए नहीं होते।"
+
+#: screens/Import.tsx
+#: screens/RecipeView.tsx
+msgid "Add to which list"
+msgstr "किस लिस्ट में जोड़ें"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size} to {list}"
+msgstr "{size} को {list} में जोड़ें"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size}"
+msgstr "{size} जोड़ें"
+
+#: screens/Import.tsx
+msgid "Save as recipe"
+msgstr "रेसिपी के रूप में सेव करें"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+msgid "Open recipes"
+msgstr "रेसिपी खोलें"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+msgid "Open"
+msgstr "खोलें"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: screens/RenameInRecipes.tsx
+msgid "Skip"
+msgstr "छोड़ें"
+
+#: screens/ImportRecipes.tsx
+msgid "Source"
+msgstr "स्रोत"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+msgid "Servings"
+msgstr "सर्विंग"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Ingredients"
+msgstr "सामग्री"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Directions"
+msgstr "बनाने की विधि"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Notes"
+msgstr "नोट्स"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} recipe to the recipe box."
+msgid_plural "Saved {n} recipes to the recipe box."
+msgstr[0] "{n} रेसिपी, रेसिपी बॉक्स में सेव की गई।"
+msgstr[1] "{n} रेसिपी, रेसिपी बॉक्स में सेव की गईं।"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} merged."
+msgstr "{n} मिलाई गईं।"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe got categories."
+msgid_plural "{n} recipes got categories."
+msgstr[0] "{n} रेसिपी में श्रेणियाँ जोड़ी गईं।"
+msgstr[1] "{n} रेसिपी में श्रेणियाँ जोड़ी गईं।"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe not saved."
+msgid_plural "{n} recipes not saved."
+msgstr[0] "{n} रेसिपी सेव नहीं हुई।"
+msgstr[1] "{n} रेसिपी सेव नहीं हुईं।"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe waiting to sync."
+msgid_plural "{n} recipes waiting to sync."
+msgstr[0] "{n} रेसिपी सिंक होने के इंतज़ार में है।"
+msgstr[1] "{n} रेसिपी सिंक होने के इंतज़ार में हैं।"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe put back as before."
+msgid_plural "{n} recipes put back as before."
+msgstr[0] "{n} रेसिपी पहले जैसी कर दी गई।"
+msgstr[1] "{n} रेसिपी पहले जैसी कर दी गईं।"
+
+#: screens/ImportRecipes.tsx
+msgid "Cut short in the recipe box, will be repaired"
+msgstr "रेसिपी बॉक्स में अधूरी है, ठीक कर दी जाएगी"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New categories: {cats}"
+msgstr "नई श्रेणियाँ: {cats}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Different {parts}"
+msgstr "अलग: {parts}"
+
+#: screens/ImportRecipes.tsx
+msgid "The same"
+msgstr "एक जैसी"
+
+#: screens/ImportRecipes.tsx
+msgid "In this import"
+msgstr "इस इंपोर्ट में"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Match {recipe} to a recipe"
+msgstr "{recipe} को एक रेसिपी से मिलाएँ"
+
+#: screens/ImportRecipes.tsx
+msgid "Match"
+msgstr "मिलाएँ"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Like: {recipe}"
+msgstr "इसके जैसी: {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "What to do with {recipe}"
+msgstr "{recipe} के साथ क्या करें"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New name for {recipe}"
+msgstr "{recipe} के लिए नया नाम"
+
+#: screens/ImportRecipes.tsx
+msgid "Recipe box"
+msgstr "रेसिपी बॉक्स"
+
+#: screens/ImportRecipes.tsx
+msgid "This one"
+msgstr "यह वाली"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Recipes ({n})"
+msgstr "रेसिपी ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "Comparing with the recipe box…"
+msgstr "रेसिपी बॉक्स के साथ तुलना हो रही है…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Add categories to {n} recipe you already have"
+msgid_plural "Add categories to {n} recipes you already have"
+msgstr[0] "आपके पास पहले से मौजूद {n} रेसिपी में श्रेणियाँ जोड़ें"
+msgstr[1] "आपके पास पहले से मौजूद {n} रेसिपी में श्रेणियाँ जोड़ें"
+
+#: screens/ImportRecipes.tsx
+msgid "Possible duplicates"
+msgstr "संभावित डुप्लिकेट"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Possible duplicates ({n})"
+msgstr "संभावित डुप्लिकेट ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "New recipes"
+msgstr "नई रेसिपी"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New ({n})"
+msgstr "नई ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{ticked} of {n} checked"
+msgstr "{n} में से {ticked} चुने गए"
+
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "Check all"
+msgstr "सभी चेक करें"
+
+#: screens/ImportRecipes.tsx
+msgid "None"
+msgstr "कोई नहीं"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Cut short, will be repaired ({n})"
+msgstr "अधूरी, ठीक कर दी जाएँगी ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Already have ({n})"
+msgstr "पहले से मौजूद ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to add"
+msgstr "{n} जोड़नी हैं"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to merge"
+msgstr "{n} मिलानी हैं"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to categorize"
+msgstr "{n} में श्रेणी जोड़नी है"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} skipped"
+msgstr "{n} छोड़ी गईं"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}, {failed} failed…"
+msgstr "{all} में से {n} सेव हुईं, {failed} नहीं हो सकीं…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}…"
+msgstr "{all} में से {n} सेव हुईं…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n} to the recipe box"
+msgstr "{n} को रेसिपी बॉक्स में सेव करें"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n}"
+msgstr "{n} सेव करें"
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing to choose: they fit together."
+msgstr "चुनने को कुछ नहीं: ये एक-दूसरे को पूरा करती हैं।"
+
+#: screens/ImportRecipes.tsx
+msgid "They say the same."
+msgstr "दोनों में एक ही बात है।"
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing more"
+msgstr "और कुछ नहीं"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} line the same"
+msgid_plural "{n} lines the same"
+msgstr[0] "{n} लाइन एक जैसी"
+msgstr[1] "{n} लाइनें एक जैसी"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{part} to keep"
+msgstr "{part} रखने के लिए"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "Less"
+msgstr "कम"
+
+#: screens/ImportRecipes.tsx
+msgid "Both"
+msgstr "दोनों"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} more. Type to find them."
+msgstr "{n} और। खोजने के लिए टाइप करें।"
+
+#: screens/ImportRecipes.tsx
+msgid "Pick a recipe"
+msgstr "एक रेसिपी चुनें"
+
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Search"
+msgstr "खोजें"
+
+#: screens/ImportRecipes.tsx
+msgid "Search your recipes"
+msgstr "अपनी रेसिपी खोजें"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "New recipe"
+msgstr "नई रेसिपी"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+msgid "Like it"
+msgstr "पसंद है"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe matches \"{q}\"."
+msgstr "\"{q}\" जैसी कोई रेसिपी नहीं है।"
+
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgctxt "list"
+msgid "Any store"
+msgstr "कोई भी दुकान"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} change waiting to sync"
+msgid_plural "{n} changes waiting to sync"
+msgstr[0] "{n} बदलाव सिंक होने के इंतज़ार में है"
+msgstr[1] "{n} बदलाव सिंक होने के इंतज़ार में हैं"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Last synced {time}."
+msgstr "आखिरी बार सिंक किया गया: {time}।"
+
+#: screens/ListScreen.tsx
+msgid "Syncing…"
+msgstr "सिंक हो रहा है…"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Saving {n} change…"
+msgid_plural "Saving {n} changes…"
+msgstr[0] "{n} बदलाव सेव हो रहा है…"
+msgstr[1] "{n} बदलाव सेव हो रहे हैं…"
+
+#: screens/ListScreen.tsx
+msgid "Up to date."
+msgstr "सब कुछ अपडेट है।"
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Connecting…"
+msgstr "कनेक्ट हो रहा है…"
+
+#: screens/ListScreen.tsx
+msgid "Offline."
+msgstr "ऑफ़लाइन।"
+
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "नई लिस्ट"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "दुकान"
+
+#: screens/ListScreen.tsx
+msgid "All stores"
+msgstr "सभी दुकानें"
+
+#: screens/ListScreen.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "दुकान जोड़ें"
+
+#: screens/ListScreen.tsx
+msgid "View options"
+msgstr "देखने के विकल्प"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item added while shopping"
+msgid_plural "{n} items added while shopping"
+msgstr[0] "खरीदारी के दौरान {n} आइटम जोड़ा गया"
+msgstr[1] "खरीदारी के दौरान {n} आइटम जोड़े गए"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Review"
+msgstr "देखें"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "This household will be deleted on {date}."
+msgstr "यह परिवार {date} को मिटा दिया जाएगा।"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{person} asked for it."
+msgstr "{person} ने यह माँगा था।"
+
+#: screens/ListScreen.tsx
+msgid "Keep it"
+msgstr "इसे रखें"
+
+#: screens/ListScreen.tsx
+msgid "Don't recognize this? Remove it under More, Household."
+msgstr "इसे नहीं पहचानते? 'और' में 'परिवार' के अंदर इसे हटाएँ।"
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+msgid "OK"
+msgstr "ठीक है"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "रिकवरी कोड नहीं है"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "रिकवरी कोड नहीं है। यह डिवाइस खो गया, तो परिवार वापस नहीं लाया जा सकता।"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "रिकवरी कोड नहीं है। इसके बिना हो सकता है कि आप अपना परिवार फिर न खोल पाएँ।"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "रिकवरी कोड बनाएँ"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "बनाएँ"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code to sign in if you lose access to this device."
+msgstr "रिकवरी कोड बनाएँ, ताकि इस डिवाइस का इस्तेमाल न कर पाने पर आप साइन इन कर सकें।"
+
+#: screens/ListScreen.tsx
+msgid "Create one"
+msgstr "एक बनाएँ"
+
+#: screens/ListScreen.tsx
+msgid "Got it"
+msgstr "समझ गए"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Starting {date}, the server counts households, members and devices each day. The totals have no names or ID numbers. {link}"
+msgstr "{date} से सर्वर हर दिन परिवारों, सदस्यों और डिवाइसों की गिनती करता है। इन संख्याओं में कोई नाम या आईडी नंबर नहीं होता। {link}"
+
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Welcome.tsx
+msgid "Privacy policy"
+msgstr "गोपनीयता नीति"
+
+#: screens/ListScreen.tsx
+msgid "Join group"
+msgstr "ग्रुप में शामिल हों"
+
+#: screens/ListScreen.tsx
+msgid "Joined the group? Get the Android app."
+msgstr "ग्रुप में शामिल हो गए? Android ऐप डाउनलोड करें।"
+
+#: screens/ListScreen.tsx
+msgid "Get app"
+msgstr "ऐप डाउनलोड करें"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
+msgstr "खरीद लेने पर आइटम को दाईं ओर स्वाइप करें। लिस्ट से हटाने के लिए बाईं ओर स्वाइप करें।"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Tap an item to change it. Swipe left to remove it from the list."
+msgstr "बदलने के लिए आइटम पर टैप करें। लिस्ट से हटाने के लिए बाईं ओर स्वाइप करें।"
+
+#: screens/ListScreen.tsx
+msgid "Select"
+msgstr "चुनें"
+
+#: screens/ListScreen.tsx
+msgid "Select none"
+msgstr "कुछ न चुनें"
+
+#: screens/ListScreen.tsx
+msgid "Select all"
+msgstr "सभी चुनें"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Nothing to buy at {store}."
+msgstr "{store} पर खरीदने के लिए कुछ नहीं है।"
+
+#: screens/ListScreen.tsx
+msgid "Nothing to buy."
+msgstr "खरीदने के लिए कुछ नहीं है।"
+
+#: screens/ListScreen.tsx
+msgid "Type an item in the box above."
+msgstr "ऊपर दिए गए बॉक्स में आइटम टाइप करें।"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown. Show all stores"
+msgid_plural "{n} items not shown. Show all stores"
+msgstr[0] "{n} आइटम दिखाया नहीं गया। सभी दुकानें दिखाएँ"
+msgstr[1] "{n} आइटम दिखाए नहीं गए। सभी दुकानें दिखाएँ"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown"
+msgid_plural "{n} items not shown"
+msgstr[0] "{n} आइटम दिखाया नहीं गया"
+msgstr[1] "{n} आइटम दिखाए नहीं गए"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "In the cart ({n})"
+msgstr "कार्ट में ({n})"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Recently bought"
+msgstr "हाल ही में खरीदा गया"
+
+#: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "रसीद स्कैन करें"
+
+#: screens/ListScreen.tsx
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Added {added}"
+msgstr "{added} जोड़ा गया"
+
+#: screens/ListScreen.tsx
+msgid "Added while shopping"
+msgstr "खरीदारी के दौरान जोड़ा गया"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "not sold at {store}"
+msgstr "{store} पर नहीं बिकता"
+
+#: screens/ListScreen.tsx
+msgid "for another store"
+msgstr "किसी दूसरी दुकान के लिए"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Name of the list {list}"
+msgstr "लिस्ट {list} का नाम"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Store for {list}"
+msgstr "{list} के लिए दुकान"
+
+#: screens/Lists.tsx
+#: screens/Menu.tsx
+msgid "Stores"
+msgstr "दुकानें"
+
+#: screens/Lists.tsx
+msgid "Drag or tap a handle to change the store order."
+msgstr "दुकानों का क्रम बदलने के लिए हैंडल को खींचें या उस पर टैप करें।"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Edit {store}"
+msgstr "{store} बदलें"
+
+#: screens/Lists.tsx
+msgid "Aisle order"
+msgstr "दुकान में रास्तों का क्रम"
+
+#: screens/Lists.tsx
+msgid "Aisle order for"
+msgstr "रास्तों का क्रम, दुकान:"
+
+#: screens/Lists.tsx
+msgid "Usual order"
+msgstr "आम क्रम"
+
+#: screens/Lists.tsx
+msgid "New section"
+msgstr "नया सेक्शन"
+
+#: screens/Lists.tsx
+msgid "Shopping"
+msgstr "खरीदारी"
+
+#: screens/Lists.tsx
+msgid "List name"
+msgstr "लिस्ट का नाम"
+
+#: screens/Lists.tsx
+msgid "Lists are shared with everyone in the household. Rename them in Settings."
+msgstr "लिस्ट मेंिवार के सभी लोगों के साथ शेयर होती हैं। आप सेटिंग में उनका नाम बदल सकते हैं।"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{from} to {to}"
+msgstr "{from} से {to} तक"
+
+#: screens/Meals.tsx
+msgid "Next week"
+msgstr "अगला हफ़्ता"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Choose a day for {placing}"
+msgstr "{placing} के लिए दिन चुनें"
+
+#: screens/Meals.tsx
+msgid "7 days before"
+msgstr "7 दिन पहले"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{span}, go to a day"
+msgstr "{span}, किसी दिन पर जाएँ"
+
+#: screens/Meals.tsx
+msgid "7 days after"
+msgstr "7 दिन बाद"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {recipe} on {day}"
+msgstr "{day} को {recipe} जोड़ें"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add a meal on {day}"
+msgstr "{day} को भोजन जोड़ें"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Remove {name} from the plan"
+msgstr "{name} को प्लान से हटाएँ"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add to shopping list ({n} recipe)"
+msgid_plural "Add to shopping list ({n} recipes)"
+msgstr[0] "शॉपिंग लिस्ट में जोड़ें ({n} रेसिपी)"
+msgstr[1] "शॉपिंग लिस्ट में जोड़ें ({n} रेसिपी)"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} recipe hasn't downloaded yet."
+msgid_plural "{n} recipes haven't downloaded yet."
+msgstr[0] "{n} रेसिपी अभी तक डाउनलोड नहीं हुई है।"
+msgstr[1] "{n} रेसिपी अभी तक डाउनलोड नहीं हुई हैं।"
+
+#: screens/Meals.tsx
+msgid "Connect to the internet to see earlier days."
+msgstr "पिछले दिन देखने के लिए इंटरनेट से कनेक्ट करें।"
+
+#: screens/Meals.tsx
+msgid "No meals planned. Tap Add on a day, or Add to meal plan on a recipe."
+msgstr "कोई भोजन प्लान नहीं है। किसी दिन पर 'जोड़ें' पर टैप करें, या रेसिपी में 'खाने के प्लान में जोड़ें' पर।"
+
+#: screens/Meals.tsx
+msgid "Calendar link"
+msgstr "कैलेंडर लिंक"
+
+#: screens/Meals.tsx
+msgid "Open in Recipes"
+msgstr "रेसिपी में खोलें"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "{recipe} के लिए"
+
+#: screens/Meals.tsx
+msgid "Add to the shopping list?"
+msgstr "शॉपिंग लिस्ट में जोड़ें?"
+
+#: screens/Meals.tsx
+msgid "This recipe lists no ingredients."
+msgstr "इस रेसिपी में कोई सामग्री नहीं है।"
+
+#: screens/Meals.tsx
+msgid "Go to a day"
+msgstr "किसी दिन पर जाएँ"
+
+#: screens/Meals.tsx
+msgid "Month before"
+msgstr "पिछला महीना"
+
+#: screens/Meals.tsx
+msgid "Month after"
+msgstr "अगला महीना"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} meal"
+msgid_plural "{n} meals"
+msgstr[0] "{n} भोजन"
+msgstr[1] "{n} भोजन"
+
+#: screens/Meals.tsx
+msgid "Recipe or meal name"
+msgstr "रेसिपी या भोजन का नाम"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "भोजन"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add “{text}”"
+msgstr "“{text}” जोड़ें"
+
+#: screens/Meals.tsx
+msgid "Add to shopping list"
+msgstr "शॉपिंग लिस्ट में जोड़ें"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Copied."
+msgstr "कॉपी किया गया।"
+
+#: screens/Meals.tsx
+msgid "Couldn't copy. Press and hold the link instead."
+msgstr "कॉपी नहीं हो सका। लिंक को दबाकर रखें।"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {meal} to your calendar."
+msgstr "सेव हो गया। {meal} को अपने कैलेंडर में जोड़ने के लिए फ़ाइल खोलें।"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {n} meals to your calendar."
+msgstr "सेव हो गया। {n} भोजन अपने कैलेंडर में जोड़ने के लिए फ़ाइल खोलें।"
+
+#: screens/Meals.tsx
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#: screens/Meals.tsx
+msgid "Link your meal plan to your calendar"
+msgstr "अपने खाने के प्लान को कैलेंडर से लिंक करें"
+
+#: screens/Meals.tsx
+msgid "Copy the link below to add it to your calendar app."
+msgstr "नीचे दिया गया लिंक कॉपी करके अपने कैलेंडर ऐप में जोड़ें।"
+
+#: screens/Meals.tsx
+msgid "Copy the link"
+msgstr "लिंक कॉपी करें"
+
+#: screens/Meals.tsx
+msgid "Subscribe in this device's calendar"
+msgstr "इस डिवाइस के कैलेंडर में सब्सक्राइब करें"
+
+#: screens/Meals.tsx
+msgid "Subscribe"
+msgstr "सब्सक्राइब करें"
+
+#: screens/Meals.tsx
+msgid "Replace the link"
+msgstr "लिंक बदलें"
+
+#: screens/Meals.tsx
+msgid "Replace"
+msgstr "बदलें"
+
+#: screens/Meals.tsx
+msgid "Turn off the link"
+msgstr "लिंक को बंद करें"
+
+#: screens/Meals.tsx
+msgid "The old link will stop working. Everyone who uses it has to add the new one."
+msgstr "पुराना लिंक काम करना बंद कर देगा। जो भी इसका इस्तेमाल करता है, उसे नया लिंक जोड़ना होगा।"
+
+#: screens/Meals.tsx
+msgid "The plan will stop updating in every calendar that uses the link."
+msgstr "इस लिंक का इस्तेमाल करने वाले हर कैलेंडर में प्लान अपडेट होना बंद हो जाएगा।"
+
+#: screens/Meals.tsx
+msgid "Yes, replace it"
+msgstr "हाँ, इसे बदलें"
+
+#: screens/Meals.tsx
+msgid "Yes, turn it off"
+msgstr "हाँ, इसे बंद करें"
+
+#: screens/Meals.tsx
+#: screens/Settings.tsx
+msgid "Yes"
+msgstr "हाँ"
+
+#: screens/Meals.tsx
+msgid "Anyone with the link can see the meal plan."
+msgstr "जिसके पास यह लिंक है, वह खाने का प्लान देख सकता है।"
+
+#: screens/Meals.tsx
+msgid "Where to add it"
+msgstr "इसे कहाँ जोड़ें"
+
+#: screens/Meals.tsx
+msgid "Google Calendar:"
+msgstr "Google Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.google.com on a computer, the + beside Other calendars, From URL."
+msgstr "कंप्यूटर पर calendar.google.com खोलें, 'Other calendars' के पास +, फिर 'From URL'।"
+
+#: screens/Meals.tsx
+msgid "iPhone:"
+msgstr "iPhone:"
+
+#: screens/Meals.tsx
+msgid "open this page on the iPhone and tap Subscribe."
+msgstr "यह पेज iPhone पर खोलें और 'सब्सक्राइब करें' पर टैप करें।"
+
+#: screens/Meals.tsx
+msgid "Outlook:"
+msgstr "Outlook:"
+
+#: screens/Meals.tsx
+msgid "Add calendar, Subscribe from web."
+msgstr "Add calendar, फिर Subscribe from web।"
+
+#: screens/Meals.tsx
+msgid "Proton Calendar:"
+msgstr "Proton Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears in the mobile app too."
+msgstr "calendar.proton.me पर Settings, Calendars, फिर Add calendar from URL। इसके बाद यह मोबाइल ऐप में भी दिखता है।"
+
+#: screens/Meals.tsx
+msgid "7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar events and shared recipes are not encrypted."
+msgstr "7day एक कैलेंडर लिंक बनाएगा, जिसे सब्सक्राइब किया जा सकता है और जो हर दिन प्लान किए गए खाने के साथ अपडेट होता है। कैलेंडर के इवेंट और शेयर की गई रेसिपी एन्क्रिप्ट नहीं होतीं।"
+
+#: screens/Meals.tsx
+msgid "Create a link"
+msgstr "लिंक बनाएँ"
+
+#: screens/Meals.tsx
+msgid "An admin can create a calendar link here."
+msgstr "एक एडमिन यहाँ कैलेंडर लिंक बना सकता है।"
+
+#: screens/Meals.tsx
+msgid "Or save meals as a calendar file. It won't update when the plan changes."
+msgstr "या भोजन को कैलेंडर फ़ाइल के रूप में सेव करें। प्लान बदलने पर यह अपडेट नहीं होगी।"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {name} to a calendar"
+msgstr "{name} को कैलेंडर में जोड़ें"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add all {n} to a calendar"
+msgstr "सभी {n} को कैलेंडर में जोड़ें"
+
+#: screens/Meals.tsx
+msgid "Add all"
+msgstr "सभी जोड़ें"
+
+#: screens/Menu.tsx
+#: screens/Settings.tsx
+msgid "Settings"
+msgstr "सेटिंग"
+
+#: screens/Menu.tsx
+msgid "Lists, tabs, screen, currency, units"
+msgstr "लिस्ट, टैब, स्क्रीन, मुद्रा, इकाइयाँ"
+
+#: screens/Menu.tsx
+msgid "Add or reorder stores, set aisle order"
+msgstr "दुकानें जोड़ें या उनका क्रम बदलें, दुकान में रास्तों का क्रम तय करें"
+
+#: screens/Menu.tsx
+msgid "Import and Sort"
+msgstr "इंपोर्ट और छँटाई"
+
+#: screens/Menu.tsx
+msgid "Recipes, shopping lists, duplicates"
+msgstr "रेसिपी, शॉपिंग लिस्ट, डुप्लिकेट"
+
+#: screens/Menu.tsx
+msgid "Members, devices, recovery"
+msgstr "सदस्य, डिवाइस, रिकवरी"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "टेक्स्ट {n}%"
+
+#: screens/Menu.tsx
+msgid "Compact items"
+msgstr "आइटम पास-पास"
+
+#: screens/Menu.tsx
+msgid "Spacious items"
+msgstr "आइटम खुले-खुले"
+
+#: screens/Menu.tsx
+msgid "Help"
+msgstr "मदद"
+
+#: screens/Menu.tsx
+msgid "Send feedback"
+msgstr "फ़ीडबैक भेजें"
+
+#: screens/Menu.tsx
+msgid "Issues and suggestions"
+msgstr "समस्याएँ और सुझाव"
+
+#: screens/Menu.tsx
+msgid "About"
+msgstr "ऐप के बारे में"
+
+#: screens/Menu.tsx
+msgid "Version and privacy"
+msgstr "वर्शन और गोपनीयता"
+
+#: screens/Menu.tsx
+msgid "Menu"
+msgstr "मेनू"
+
+#: screens/Menu.tsx
+msgid "Android beta"
+msgstr "Android बीटा"
+
+#: screens/Menu.tsx
+msgid "1. Join the group for testers"
+msgstr "1. टेस्ट करने वालों के ग्रुप में शामिल हों"
+
+#: screens/Menu.tsx
+msgid "Get the Android app"
+msgstr "Android ऐप डाउनलोड करें"
+
+#: screens/Menu.tsx
+msgid "2. Once you're in the group"
+msgstr "2. ग्रुप में शामिल होने के बाद"
+
+#: screens/Menu.tsx
+msgid "From a link, text, a file or a photo"
+msgstr "लिंक, टेक्स्ट, फ़ाइल या फ़ोटो से"
+
+#: screens/Menu.tsx
+msgid "From a link, text or a file"
+msgstr "लिंक, टेक्स्ट या फ़ाइल से"
+
+#: screens/Menu.tsx
+msgid "From text, a file or a photo"
+msgstr "टेक्स्ट, फ़ाइल या फ़ोटो से"
+
+#: screens/Menu.tsx
+msgid "From text or a file"
+msgstr "टेक्स्ट या फ़ाइल से"
+
+#: screens/Menu.tsx
+msgid "Find duplicates"
+msgstr "डुप्लिकेट खोजें"
+
+#: screens/Menu.tsx
+msgid "Items or recipes saved twice"
+msgstr "दो बार सेव किए गए आइटम या रेसिपी"
+
+#: screens/Menu.tsx
+msgid "View"
+msgstr "देखें"
+
+#: screens/Menu.tsx
+msgid "Group items"
+msgstr "आइटम को ग्रुप करें"
+
+#: screens/Menu.tsx
+msgid "By section"
+msgstr "सेक्शन के हिसाब से"
+
+#: screens/Menu.tsx
+msgid "By store"
+msgstr "दुकान के हिसाब से"
+
+#: screens/Menu.tsx
+msgid "Group by store to see each item under the store where you buy it."
+msgstr "दुकान के हिसाब से ग्रुप करें, ताकि हर आइटम उस दुकान के नीचे दिखे जहाँ से आप उसे खरीदते हैं।"
+
+#: screens/Menu.tsx
+msgid "Pick All stores to group items by store."
+msgstr "आइटम को दुकान के हिसाब से ग्रुप करने के लिए 'सभी दुकानें' चुनें।"
+
+#: screens/Menu.tsx
+msgid "Compare prices"
+msgstr "कीमतों की तुलना करें"
+
+#: screens/Menu.tsx
+msgid "Lowest price"
+msgstr "सबसे कम कीमत"
+
+#: screens/Menu.tsx
+msgid "Best value"
+msgstr "सबसे किफ़ायती"
+
+#: screens/Menu.tsx
+msgid "Best value compares price per ounce or item."
+msgstr "'सबसे किफ़ायती' प्रति वज़न या प्रति आइटम कीमत की तुलना करता है।"
+
+#: screens/Menu.tsx
+msgid "Store order"
+msgstr "दुकानों का क्रम"
+
+#: screens/Menu.tsx
+msgid "Household order"
+msgstr "परिवार का क्रम"
+
+#: screens/Menu.tsx
+msgid "Most used first"
+msgstr "सबसे ज़्यादा इस्तेमाल वाले पहले"
+
+#: screens/Menu.tsx
+msgid "These settings apply to this device only."
+msgstr "ये सेटिंग्स सिर्फ इस डिवाइस पर लागू होंगी।"
+
+#: screens/Menu.tsx
+msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
+msgstr "आइटम टाइप करें और Enter दबाएँ। शुरुआत में लिखी संख्या या मात्रा से आइटम की मात्रा तय होती है। ब्रैकेट में लिखे शब्द नोट बन जाते हैं।"
+
+#: screens/Menu.tsx
+msgid "Items already on the list aren't added twice. A new amount in the same unit is added to the item."
+msgstr "जो आइटम पहले से लिस्ट में हैं, वे दोबारा नहीं जुड़ते। उसी इकाई में नई मात्रा आइटम में जुड़ जाती है।"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item to edit or delete it. Swipe left to remove it from the list."
+msgstr "आइटम बदलने या मिटाने के लिए उस पर टैप करें। लिस्ट से हटाने के लिए बाईं ओर स्वाइप करें।"
+
+#: screens/Menu.tsx
+msgid "Pick a store at the top to see its items in aisle order. Items for other stores turn gray."
+msgstr "ऊपर कोई दुकान चुनें, तो उसके आइटम दुकान के रास्तों के क्रम में दिखते हैं। दूसरी दुकानों के आइटम धुंधले हो जाते हैं।"
+
+#: screens/Menu.tsx
+msgid "Use Not sold at, on an item's page, to hide the item at those stores."
+msgstr "आइटम के पेज पर 'यहाँ नहीं मिलता' से आप आइटम को उन दुकानों पर छिपा सकते हैं।"
+
+#: screens/Menu.tsx
+msgid "Use Buy at, on an item's page, to set its stores, prices and package sizes. Find sends the item's name to search engines, without your name or IP address."
+msgstr "आइटम के पेज पर 'कहाँ से खरीदें' से उसकी दुकानें, कीमतें और पैकेट के साइज़ तय करें। 'ढूँढें' आइटम का नाम सर्च इंजन को भेजता है, आपके नाम या IP पते के बिना।"
+
+#: screens/Menu.tsx
+msgid "To pick several items, tap Select, or press and hold an item."
+msgstr "कई आइटम चुनने के लिए 'चुनें' पर टैप करें, या किसी आइटम को दबाकर रखें।"
+
+#: screens/Menu.tsx
+msgid "Use Merge to make two items one. It's in Select, and on each item's page."
+msgstr "दो आइटम को एक बनाने के लिए 'मिलाएँ' का इस्तेमाल करें। यह 'चुनें' में और हर आइटम के पेज पर है।"
+
+#: screens/Menu.tsx
+msgid "History shows past items, with dates and prices paid."
+msgstr "'पुराने आइटम' में पहले के आइटम, तारीखें और चुकाई गई कीमतें दिखती हैं।"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item or swipe it right when it's in the cart. Tap it again to put it back."
+msgstr "आइटम कार्ट में रख लेने पर उस पर टैप करें या उसे दाईं ओर स्वाइप करें। वापस रखने के लिए फिर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "The bar above the tabs shows the cart's total and about what is left. Items without a price are counted separately."
+msgstr "टैब के ऊपर की पट्टी कार्ट का कुल और लगभग बाकी रकम दिखाती है। बिना कीमत वाले आइटम अलग से गिने जाते हैं।"
+
+#: screens/Menu.tsx
+msgid "A trip starts when you check off the first item. Tap Done shopping to see if the list is current and what's left. End trip moves the cart to Recently bought."
+msgstr "पहला आइटम चेक करने पर खरीदारी शुरू होती है। लिस्ट अपडेट है या नहीं और क्या बचा है, यह देखने के लिए 'खरीदारी पूरी' पर टैप करें। 'खरीदारी समाप्त करें' कार्ट को 'हाल ही में खरीदा गया' में ले जाता है।"
+
+#: screens/Menu.tsx
+msgid "Use Scan receipt to mark items bought, with the prices paid."
+msgstr "आइटम को चुकाई गई कीमत के साथ खरीदा हुआ दिखाने के लिए 'रसीद स्कैन करें' का इस्तेमाल करें।"
+
+#: screens/Menu.tsx
+msgid "Recipes and Meals"
+msgstr "रेसिपी और भोजन"
+
+#: screens/Menu.tsx
+msgid "Tap an ingredient or a step to cross it off. Servings scales the amounts."
+msgstr "सामग्री या चरण को काटने के लिए उस पर टैप करें। 'सर्विंग' से मात्राएँ बदलती हैं।"
+
+#: screens/Menu.tsx
+msgid "A recipe's cost is for the amounts it uses, at the lowest prices you have. \"At least\" means some ingredients have no price yet."
+msgstr "रेसिपी की लागत उसमें लगने वाली मात्राओं की है, आपकी सबसे कम कीमतों पर। \"कम से कम\" का मतलब है कि कुछ सामग्री की कीमत अभी नहीं है।"
+
+#: screens/Menu.tsx
+msgid "Tap a time in the directions to start a timer. It rings only while the app is open on the screen."
+msgstr "टाइमर शुरू करने के लिए विधि में लिखे समय पर टैप करें। यह तभी बजता है जब ऐप स्क्रीन पर खुला हो।"
+
+#: screens/Menu.tsx
+msgid "Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked."
+msgstr "'लिस्ट में जोड़ें' पहले सामग्री दिखाता है। जो खरीदनी है, उसे चेक करें। जो पहले से लिस्ट में है, उस पर निशान होता है।"
+
+#: screens/Menu.tsx
+msgid "Add to meal plan opens Meals. Tap a day to add the recipe to it."
+msgstr "'खाने के प्लान में जोड़ें' से 'भोजन' खुलता है। रेसिपी जोड़ने के लिए किसी दिन पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
+msgstr "जब आप रेसिपी से किसी आइटम का नाम बदलते हैं, तो ऐप पूछता है कि क्या आप रेसिपी को भी अपडेट करना चाहते हैं।"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Swipe left or right in Meals to see other days."
+msgstr "दूसरे दिन देखने के लिए 'भोजन' में बाईं या दाईं ओर स्वाइप करें।"
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list."
+msgstr "प्लान की हुई रेसिपी की सामग्री लिस्ट में जोड़ने के लिए 'भोजन' में 'शॉपिंग लिस्ट में जोड़ें' पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "Tap the dates in Meals to pick a day from a month."
+msgstr "महीने में से कोई दिन चुनने के लिए 'भोजन' में तारीखों पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Calendar link to see the plan in a calendar app."
+msgstr "कैलेंडर ऐप में प्लान देखने के लिए 'भोजन' में 'कैलेंडर लिंक' पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "Use Export to save recipes as a file."
+msgstr "रेसिपी को फ़ाइल में सेव करने के लिए 'एक्सपोर्ट करें' का इस्तेमाल करें।"
+
+#: screens/Menu.tsx
+msgid "Open More, then Import and Sort, to import recipes and lists or find duplicates."
+msgstr "रेसिपी और लिस्ट इंपोर्ट करने या डुप्लिकेट खोजने के लिए 'और' खोलें, फिर 'इंपोर्ट और छँटाई'।"
+
+#: screens/Menu.tsx
+msgid "Widgets"
+msgstr "विजेट"
+
+#: screens/Menu.tsx
+msgid "Touch and hold the home screen, tap Widgets and find 7day Pantry. Pick Shop, Meals or Cook."
+msgstr "होम स्क्रीन को दबाकर रखें, 'विजेट' पर टैप करें और 7day Pantry ढूँढें। 'खरीदारी', 'भोजन' या 'पकाएँ' चुनें।"
+
+#: screens/Menu.tsx
+msgid "Tap items, ingredients or steps in a widget to check them off."
+msgstr "विजेट में आइटम, सामग्री या चरण पर टैप करके उन्हें चेक करें।"
+
+#: screens/Menu.tsx
+msgid "Touch and hold a widget to resize it."
+msgstr "विजेट का साइज़ बदलने के लिए उसे दबाकर रखें।"
+
+#: screens/Menu.tsx
+msgid "Syncing"
+msgstr "सिंक हो रहा है"
+
+#: screens/Menu.tsx
+msgid "Green: saved."
+msgstr "हरा: सेव हो गया।"
+
+#: screens/Menu.tsx
+msgid "Blue: connecting or saving."
+msgstr "नीला: कनेक्ट या सेव हो रहा है।"
+
+#: screens/Menu.tsx
+msgid "Gray: offline."
+msgstr "ग्रे: ऑफ़लाइन।"
+
+#: screens/Menu.tsx
+msgid "Lists work offline. Changes sync when you're back online."
+msgstr "लिस्ट ऑफ़लाइन भी काम करती हैं। ऑनलाइन आने पर बदलाव सिंक हो जाते हैं।"
+
+#: screens/Menu.tsx
+msgid "Devices and members"
+msgstr "डिवाइस और सदस्य"
+
+#: screens/Menu.tsx
+msgid "To add a device, open More, then Household, and tap Add a device."
+msgstr "डिवाइस जोड़ने के लिए 'और' खोलें, फिर 'परिवार', और 'डिवाइस जोड़ें' पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "To invite a member, open More, then Household, and tap Create invite code."
+msgstr "सदस्य को न्योता देने के लिए 'और' खोलें, फिर 'परिवार', और 'न्योता कोड बनाएँ' पर टैप करें।"
+
+#: screens/Menu.tsx
+msgid "Enter a valid email address."
+msgstr "सही ईमेल पता डालें।"
+
+#: screens/Menu.tsx
+msgid "Feedback sent. Thank you."
+msgstr "फ़ीडबैक भेजा गया। धन्यवाद।"
+
+#: screens/Menu.tsx
+msgid "Report a problem or suggest an improvement"
+msgstr "समस्या बताएँ या सुझाव दें"
+
+#: screens/Menu.tsx
+msgid "What you did, what you expected, and what happened"
+msgstr "आपने क्या किया, आप क्या चाहते थे, और क्या हुआ"
+
+#: screens/Menu.tsx
+msgid "Email address (optional, for replies)"
+msgstr "ईमेल पता (वैकल्पिक, जवाबों के लिए)"
+
+#: screens/Menu.tsx
+msgid "Your first name, the app version, your device type, and your household's and account's ID numbers will be shared with the developer unencrypted. No list data is sent."
+msgstr "आपका पहला नाम, ऐप का वर्शन, आपके डिवाइस का प्रकार, और आपके परिवार और खाते के आईडी नंबर बिना एन्क्रिप्शन के डेवलपर को भेजे जाएँगे। लिस्ट का कोई डेटा नहीं भेजा जाता।"
+
+#: screens/Menu.tsx
+msgid "Sending…"
+msgstr "भेज रहे हैं…"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Version {__APP_VERSION__} ({__APP_COMMIT__}), updated {date}."
+msgstr "वर्शन {__APP_VERSION__} ({__APP_COMMIT__}), अपडेट {date}।"
+
+#: screens/Menu.tsx
+msgid "Your household is end-to-end encrypted. Only its members' devices can read its lists, recipes, meals and prices. There are no ads and no tracking."
+msgstr "आपका परिवार एंड-टू-एंड एन्क्रिप्ट है। इसकी लिस्ट, रेसिपी, खाने का प्लान और कीमतें सिर्फ़ सदस्यों के डिवाइस पढ़ सकते हैं। यहाँ न विज्ञापन हैं, न ट्रैकिंग।"
+
+#: screens/Menu.tsx
+msgid "Some features send the server unencrypted content, such as a product search or a photo you choose to send. The privacy policy lists them, and what information the application can access about your household."
+msgstr "कुछ सुविधाएँ सर्वर को बिना एन्क्रिप्शन की सामग्री भेजती हैं, जैसे किसी प्रोडक्ट की खोज या वह फ़ोटो जिसे आप भेजना चुनते हैं। गोपनीयता नीति में इनकी सूची है, और यह भी कि ऐप आपके परिवार की कौन सी जानकारी देख सकता है।"
+
+#: screens/Menu.tsx
+msgid "This household isn't encrypted, so the server can read its lists. No ads and no tracking. Error reports are only sent if you allow them in Settings."
+msgstr "यह परिवार एन्क्रिप्ट नहीं है, इसलिए सर्वर इसकी लिस्ट पढ़ सकता है। न विज्ञापन, न ट्रैकिंग। गड़बड़ी की रिपोर्ट तभी भेजी जाती है जब आप सेटिंग में इसकी अनुमति देते हैं।"
+
+#: screens/Menu.tsx
+msgid "Product searches go through our server. Receipt photos are read on the server and not kept there."
+msgstr "प्रोडक्ट की खोज हमारे सर्वर से होकर जाती है। रसीद की फ़ोटो सर्वर पर पढ़ी जाती है और वहाँ रखी नहीं जाती।"
+
+#: screens/Menu.tsx
+msgid "Built with SpacetimeDB by Clockwork Labs. Fonts: Inter and EB Garamond."
+msgstr "Clockwork Labs द्वारा SpacetimeDB के साथ बनाया गया। फ़ॉन्ट: Inter और EB Garamond।"
+
+#: screens/Menu.tsx
+msgid "Licenses"
+msgstr "लाइसेंस"
+
+#: screens/Menu.tsx
+msgid "Source code"
+msgstr "सोर्स कोड"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "{store} से खरीदें"
+
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "ढूँढ रहे हैं…"
+
+#: screens/Offers.tsx
+msgid "Find"
+msgstr "ढूँढें"
+
+#: screens/Offers.tsx
+msgid "Paste link"
+msgstr "लिंक पेस्ट करें"
+
+#: screens/Offers.tsx
+msgid "Remove product"
+msgstr "प्रोडक्ट हटाएँ"
+
+#: screens/Offers.tsx
+msgid "Size"
+msgstr "साइज़"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} paid"
+msgstr "{price} चुकाया"
+
+#: screens/Offers.tsx
+msgid "Add another size or product"
+msgstr "दूसरा साइज़ या प्रोडक्ट जोड़ें"
+
+#: screens/Offers.tsx
+msgid "Cancel merging"
+msgstr "मिलाना रद्द करें"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge products at {store}"
+msgstr "{store} में प्रोडक्ट मिलाएँ"
+
+#: screens/Offers.tsx
+msgid "Pick two that are the same product."
+msgstr "ऐसे दो चुनें जो एक ही प्रोडक्ट हों।"
+
+#: screens/Offers.tsx
+msgid "Size of the merged product"
+msgstr "मिलाए गए प्रोडक्ट का साइज़"
+
+#: screens/Offers.tsx
+msgid "These products have different sizes. Which size is right?"
+msgstr "इन प्रोडक्ट के साइज़ अलग हैं। कौन सा साइज़ सही है?"
+
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "कीमत पढ़ने के लिए सर्वर पेज खोलता है।"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Paste a {store} product link"
+msgstr "{store} का प्रोडक्ट लिंक पेस्ट करें"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Product link at {store}"
+msgstr "{store} पर प्रोडक्ट लिंक"
+
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "यह https लिंक नहीं है।"
+
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Product name"
+msgstr "प्रोडक्ट का नाम"
+
+#: screens/Offers.tsx
+msgid "Save link"
+msgstr "लिंक सेव करें"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Reading the price from {store}'s page…"
+msgstr "{store} के पेज से कीमत पढ़ रहे हैं…"
+
+#: screens/Offers.tsx
+msgid "No products found. Try Search, then paste the product's link."
+msgstr "कोई प्रोडक्ट नहीं मिला। 'खोजें' आज़माएँ, फिर प्रोडक्ट का लिंक पेस्ट करें।"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} online"
+msgstr "ऑनलाइन {price}"
+
+#: screens/Offers.tsx
+msgid "another size"
+msgstr "कोई और साइज़"
+
+#: screens/Offers.tsx
+msgid "Usual size"
+msgstr "आम साइज़"
+
+#: screens/Offers.tsx
+msgid "Other size"
+msgstr "अन्य साइज़"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price}/ea"
+msgstr "{price}/नग"
+
+#: screens/Offers.tsx
+msgid "Barcode number, from a receipt"
+msgstr "रसीद से बारकोड नंबर"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size for {product} at {store}"
+msgstr "{store} पर {product} का साइज़"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size at {store}"
+msgstr "{store} पर साइज़"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price for {product} at {store}"
+msgstr "{store} पर {product} की कीमत"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store}"
+msgstr "{store} पर कीमत"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge {product}"
+msgstr "{product} को मिलाएँ"
+
+#: screens/Offers.tsx
+msgid "this price"
+msgstr "यह कीमत"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Remove {product} at {store}"
+msgstr "{store} से {product} हटाएँ"
+
+#: screens/Offers.tsx
+msgid "Remove (Undo appears)"
+msgstr "हटाएँ ('वापस लें' दिखता है)"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "What {size} is"
+msgstr "{size} का मतलब"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{count} in it. {size} is"
+msgstr "इसमें {count} हैं। {size} है"
+
+#: screens/Offers.tsx
+msgid "each"
+msgstr "हर एक"
+
+#: screens/Offers.tsx
+msgid "in all"
+msgstr "कुल"
+
+#: screens/Offers.tsx
+msgid "a guess"
+msgstr "अंदाज़ा"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {what}?"
+msgstr "{store} पर {what} की कीमत?"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {ask}"
+msgstr "{store} पर {ask} की कीमत"
+
+#: screens/Plight.tsx
+msgid "You're already in this household."
+msgstr "आप पहले से इस परिवार में हैं।"
+
+#: screens/Plight.tsx
+msgid "This device is already signed in. Sign out first to use this code."
+msgstr "यह डिवाइस पहले से साइन इन है। यह कोड इस्तेमाल करने के लिए पहले साइन आउट करें।"
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again."
+msgstr "{from} ने आपको अपने परिवार {home} में शामिल होने का न्योता दिया है। आप अपने मौजूदा परिवार के अकेले एडमिन हैं। पहले किसी और को एडमिन बनाएँ, फिर न्योता दोबारा खोलें।"
+
+#: screens/Plight.tsx
+msgid "You're its only member, so it will be permanently deleted."
+msgstr "आप इसके अकेले सदस्य हैं, इसलिए यह हमेशा के लिए मिटा दिया जाएगा।"
+
+#: screens/Plight.tsx
+msgid "It will be deleted from this device. Other members keep it."
+msgstr "यह इस डिवाइस से मिटा दिया जाएगा। बाकी सदस्यों के पास यह बना रहेगा।"
+
+#: screens/Plight.tsx
+msgid "Your other devices will be signed out."
+msgstr "आपके अन्य डिवाइस साइन आउट कर दिए जाएँगे।"
+
+#: screens/Plight.tsx
+msgid "Your recovery code will stop working."
+msgstr "आपका रिकवरी कोड काम करना बंद कर देगा।"
+
+#: screens/Plight.tsx
+msgid "To keep your recipes, cancel and export them first."
+msgstr "अपनी रेसिपी रखने के लिए रद्द करें और पहले उन्हें एक्सपोर्ट करें।"
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You can only be in one, so you'll leave the one you're in now."
+msgstr "{from} ने आपको अपने परिवार {home} में शामिल होने का न्योता दिया है। आप एक ही परिवार में रह सकते हैं, इसलिए आप मौजूदा परिवार छोड़ देंगे।"
+
+#: screens/Plight.tsx
+msgid "Leave and join"
+msgstr "छोड़ें और शामिल हों"
+
+#: screens/Plight.tsx
+msgid "When you continue, its data will be deleted from this device."
+msgstr "आगे बढ़ने पर इसका डेटा इस डिवाइस से मिटा दिया जाएगा।"
+
+#: screens/Plight.tsx
+msgid "Continue"
+msgstr "जारी रखें"
+
+#: screens/Plight.tsx
+msgid "Your new invite will be filled in for you."
+msgstr "आपका नया न्योता अपने-आप भर जाएगा।"
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{status} Your lists, recipes and meals are still on this device."
+msgstr "{status} आपकी लिस्ट, रेसिपी और भोजन अभी भी इस डिवाइस पर हैं।"
+
+#: screens/Plight.tsx
+msgid "Your household is no longer on the server. Everything in it is still on this device."
+msgstr "आपका परिवार अब सर्वर पर नहीं है। उसका सब कुछ अभी भी इस डिवाइस पर है।"
+
+#: screens/Plight.tsx
+msgid "One person restores it, then invites the others again. Check first that nobody else has restored it."
+msgstr "एक व्यक्ति इसे वापस लाता है, फिर बाकी लोगों को दोबारा न्योता देता है। पहले देख लें कि किसी और ने इसे वापस न लाया हो।"
+
+#: screens/Plight.tsx
+msgid "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data."
+msgstr "आपने जो न्योता खोला है, उससे शामिल हों? पुराना परिवार इस डिवाइस से मिटा दिया जाएगा। पक्का कर लें कि जिस परिवार में आप शामिल हो रहे हैं, उसमें पुराने परिवार का डेटा है।"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Join"
+msgstr "शामिल हों"
+
+#: screens/Plight.tsx
+msgid "Join with the invite"
+msgstr "न्योते से शामिल हों"
+
+#: screens/Plight.tsx
+msgid "Restoring…"
+msgstr "वापस लाया जा रहा है…"
+
+#: screens/Plight.tsx
+msgid "Restore household"
+msgstr "परिवार वापस लाएँ"
+
+#: screens/Plight.tsx
+msgid "Start over? The household will be deleted from this device. It may have the only copy."
+msgstr "नए सिरे से शुरू करें? परिवार इस डिवाइस से मिटा दिया जाएगा। हो सकता है कि इसकी अकेली कॉपी यहीं हो।"
+
+#: screens/Plight.tsx
+msgid "Start over"
+msgstr "फिर से शुरू करें"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+msgstr "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+#: screens/Plight.tsx
+#: screens/Sheet.tsx
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+msgid "Back"
+msgstr "वापस जाएँ"
+
+#: screens/Plight.tsx
+msgid "This device doesn't have the household's key, so it can't open the household."
+msgstr "इस डिवाइस के पास परिवार की कुंजी नहीं है, इसलिए यह उसे नहीं खोल सकता।"
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} change on this device hasn't synced yet. It will sync when you're back in the household."
+msgid_plural "{n} changes on this device haven't synced yet. They will sync when you're back in the household."
+msgstr[0] "इस डिवाइस का {n} बदलाव अभी सिंक नहीं हुआ है। परिवार में वापस आने पर यह सिंक हो जाएगा।"
+msgstr[1] "इस डिवाइस के {n} बदलाव अभी सिंक नहीं हुए हैं। परिवार में वापस आने पर ये सिंक हो जाएँगे।"
+
+#: screens/Plight.tsx
+msgid "To try again, remove this device, then open a new invite."
+msgstr "फिर से कोशिश करने के लिए, इस डिवाइस को हटाएँ, फिर एक नया न्योता खोलें।"
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with an invite."
+msgstr "इन्हें वापस लाने के लिए अपना रिकवरी कोड डालें। कोड न हो, तो यह डिवाइस हटाएँ और न्योते से फिर साइन इन करें।"
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with a code from another of your devices, or an invite."
+msgstr "इन्हें वापस लाने के लिए अपना रिकवरी कोड डालें। कोड न हो, तो यह डिवाइस हटाएँ और अपने किसी दूसरे डिवाइस के कोड से या न्योते से फिर साइन इन करें।"
+
+#: screens/Plight.tsx
+msgid "Enter a new code"
+msgstr "एक नया कोड डालें"
+
+#: screens/Plight.tsx
+msgid "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead."
+msgstr "यह डिवाइस हटाएँ? परिवार में यही एक डिवाइस है, इसलिए परिवार हमेशा के लिए मिटा दिया जाएगा। अगर आपके पास रिकवरी कोड है, तो उसका इस्तेमाल करें।"
+
+#: screens/Plight.tsx
+msgid "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite."
+msgstr "यह डिवाइस परिवार से हटाएँ? आपके बाकी डिवाइस साइन इन रहेंगे। आप उनमें से किसी के कोड से या न्योते से फिर साइन इन कर सकते हैं।"
+
+#: screens/Plight.tsx
+msgid "Remove this device"
+msgstr "इस डिवाइस को हटाएँ"
+
+#: screens/Plight.tsx
+msgid "Your previous household is still on this device."
+msgstr "आपका पिछला परिवार अभी भी इस डिवाइस पर है।"
+
+#: screens/Plight.tsx
+msgid "Restore your previous household? You'll leave the one you're in now."
+msgstr "अपना पिछला परिवार वापस लाएँ? आप मौजूदा परिवार छोड़ देंगे।"
+
+#: screens/Plight.tsx
+msgid "Restore"
+msgstr "वापस लाएँ"
+
+#: screens/Plight.tsx
+msgid "Delete your previous household from this device? This device has the only copy."
+msgstr "अपना पिछला परिवार इस डिवाइस से मिटाएँ? इसकी अकेली कॉपी इसी डिवाइस पर है।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{store} receipt"
+msgstr "{store} रसीद"
+
+#: screens/Receipt.tsx
+msgid "Receipt"
+msgstr "रसीद"
+
+#: screens/Receipt.tsx
+msgid "Names for next time"
+msgstr "अगली बार के लिए नाम"
+
+#: screens/Receipt.tsx
+msgid "A change"
+msgstr "बदलाव"
+
+#: screens/Receipt.tsx
+msgid "Receipt partly saved"
+msgstr "रसीद का कुछ हिस्सा सेव हुआ"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} बदलाव"
+msgstr[1] "{n} बदलाव"
+
+#: screens/Receipt.tsx
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: screens/Receipt.tsx
+msgid "Receipt not read"
+msgstr "रसीद नहीं पढ़ी गई"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{receipt} ready"
+msgstr "{receipt} तैयार है"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines"
+msgstr "{n} लाइनें"
+
+#: screens/Receipt.tsx
+msgid "Couldn't read the receipt on this device"
+msgstr "इस डिवाइस पर रसीद पढ़ी नहीं जा सकी।"
+
+#: screens/Receipt.tsx
+msgid "Receipt waiting for a connection"
+msgstr "रसीद कनेक्शन के इंतज़ार में है"
+
+#: screens/Receipt.tsx
+msgid "Downloading the receipt reader…"
+msgstr "रसीद रीडर डाउनलोड हो रहा है…"
+
+#: screens/Receipt.tsx
+msgid "Receipt in queue"
+msgstr "रसीद कतार में है"
+
+#: screens/Receipt.tsx
+msgid "Reading receipt…"
+msgstr "रसीद पढ़ी जा रही है…"
+
+#: screens/Receipt.tsx
+msgid "Review the receipt"
+msgstr "रसीद देखें"
+
+#: screens/Receipt.tsx
+msgid "Show the receipt"
+msgstr "रसीद दिखाएँ"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "The receipt reader ({size} MB) is still downloading."
+msgstr "रसीद रीडर ({size} MB) अभी भी डाउनलोड हो रहा है।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Couldn't download the receipt reader ({size} MB)."
+msgstr "रसीद रीडर ({size} MB) डाउनलोड नहीं हो सका।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Not enough storage on this device for the receipt reader ({size} MB)."
+msgstr "इस डिवाइस पर रसीद रीडर ({size} MB) के लिए काफ़ी स्टोरेज नहीं है।"
+
+#: screens/Receipt.tsx
+msgid "No text found in the photo."
+msgstr "फ़ोटो में कोई टेक्स्ट नहीं मिला।"
+
+#: screens/Receipt.tsx
+msgid "Reading the photo on this device took too long."
+msgstr "इस डिवाइस पर फ़ोटो पढ़ने में बहुत समय लगा।"
+
+#: screens/Receipt.tsx
+msgid "This device had trouble with your last receipts, so it didn't try this one."
+msgstr "इस डिवाइस को आपकी पिछली रसीदों में दिक्कत आई थी, इसलिए इसने इसे पढ़ने की कोशिश नहीं की।"
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device couldn't."
+msgstr "यह रसीद सर्वर ने पढ़ी, क्योंकि यह डिवाइस इसे नहीं पढ़ सका।"
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader was still downloading."
+msgstr "यह रसीद सर्वर ने पढ़ी, क्योंकि रसीद रीडर अभी डाउनलोड हो रहा था।"
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader couldn't be downloaded."
+msgstr "यह रसीद सर्वर ने पढ़ी, क्योंकि रसीद रीडर डाउनलोड नहीं हो सका।"
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device doesn't have enough storage for the receipt reader."
+msgstr "यह रसीद सर्वर ने पढ़ी, क्योंकि इस डिवाइस पर रसीद रीडर के लिए काफ़ी जगह नहीं है।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read on this device in {n} s. The photo wasn't sent."
+msgstr "{n} सेकंड में इस डिवाइस पर पढ़ी गई। फ़ोटो नहीं भेजी गई।"
+
+#: screens/Receipt.tsx
+msgid "the store"
+msgstr "दुकान"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices and sizes."
+msgstr[0] "{store} से खरीदा गया {n} आइटम चेक किया गया, {added} जोड़े गए, कीमत और साइज़ के साथ।"
+msgstr[1] "{store} से खरीदे गए {n} आइटम चेक किए गए, {added} जोड़े गए, कीमत और साइज़ के साथ।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices."
+msgstr[0] "{store} से खरीदा गया {n} आइटम चेक किया गया, {added} जोड़े गए, कीमत के साथ।"
+msgstr[1] "{store} से खरीदे गए {n} आइटम चेक किए गए, {added} जोड़े गए, कीमत के साथ।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, with prices and sizes."
+msgstr[0] "{store} से खरीदा गया {n} आइटम चेक किया गया, कीमत और साइज़ के साथ।"
+msgstr[1] "{store} से खरीदे गए {n} आइटम चेक किए गए, कीमत और साइज़ के साथ।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices."
+msgid_plural "{n} items marked bought at {store}, with prices."
+msgstr[0] "{store} से खरीदा गया {n} आइटम चेक किया गया, कीमत के साथ।"
+msgstr[1] "{store} से खरीदे गए {n} आइटम चेक किए गए, कीमत के साथ।"
+
+#: screens/Receipt.tsx
+msgid "New product"
+msgstr "नया प्रोडक्ट"
+
+#: screens/Receipt.tsx
+msgid "Ignore"
+msgstr "नज़रअंदाज़ करें"
+
+#: screens/Receipt.tsx
+msgid "as another line"
+msgstr "एक और लाइन के रूप में"
+
+#: screens/Receipt.tsx
+msgid "in History"
+msgstr "पुराने आइटम में"
+
+#: screens/Receipt.tsx
+msgid "recently bought"
+msgstr "हाल ही में खरीदा गया"
+
+#: screens/Receipt.tsx
+msgid "Discard this receipt?"
+msgstr "यह रसीद हटाएँ?"
+
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+msgid "Discard"
+msgstr "हटाएँ"
+
+#: screens/Receipt.tsx
+msgid "Scan a receipt"
+msgstr "रसीद स्कैन करें"
+
+#: screens/Receipt.tsx
+msgid "Hide"
+msgstr "छिपाएँ"
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
+msgstr "पूरी रसीद को सीधा फैलाकर अच्छी रोशनी में फ़ोटो लें। फ़ोटो इसी डिवाइस पर पढ़ी जाती है, फिर मिटा दी जाती है।"
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on the server, then deleted."
+msgstr "पूरी रसीद को सीधा फैलाकर अच्छी रोशनी में फ़ोटो लें। फ़ोटो सर्वर पर पढ़ी जाती है, फिर मिटा दी जाती है।"
+
+#: screens/Receipt.tsx
+msgid "Retake"
+msgstr "फिर से फ़ोटो लें"
+
+#: screens/Receipt.tsx
+msgid "Add photo"
+msgstr "फ़ोटो जोड़ें"
+
+#: screens/Receipt.tsx
+msgid "Receipt photo"
+msgstr "रसीद की फ़ोटो"
+
+#: screens/Receipt.tsx
+msgid "This device couldn't read the photo."
+msgstr "यह डिवाइस फ़ोटो नहीं पढ़ सका।"
+
+#: screens/Receipt.tsx
+msgid "Send it to the server? The photo will be sent unencrypted and not saved."
+msgstr "इसे सर्वर पर भेजें? फ़ोटो बिना एन्क्रिप्शन के भेजी जाएगी और सेव नहीं की जाएगी।"
+
+#: screens/Receipt.tsx
+msgid "Try again on this device"
+msgstr "इस डिवाइस पर फिर से कोशिश करें"
+
+#: screens/Receipt.tsx
+msgid "Try again"
+msgstr "फिर से कोशिश करें"
+
+#: screens/Receipt.tsx
+msgid "Cancel the scan"
+msgstr "स्कैन रद्द करें"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Downloading the receipt reader ({size} MB). This only happens once."
+msgstr "रसीद रीडर डाउनलोड हो रहा है ({size} MB)। यह केवल एक बार होता है।"
+
+#: screens/Receipt.tsx
+msgid "Waiting for a connection. The receipt will be read automatically."
+msgstr "कनेक्शन का इंतज़ार है। रसीद अपने-आप पढ़ी जाएगी।"
+
+#: screens/Receipt.tsx
+msgid "Waiting in queue…"
+msgstr "कतार में इंतज़ार हो रहा है…"
+
+#: screens/Receipt.tsx
+msgid "Reading the receipt…"
+msgstr "रसीद पढ़ी जा रही है…"
+
+#: screens/Receipt.tsx
+msgid "You can hide this or close the app. It will continue."
+msgstr "आप इसे छिपा सकते हैं या ऐप बंद कर सकते हैं। पढ़ना जारी रहेगा।"
+
+#: screens/Receipt.tsx
+msgid "Receipt store"
+msgstr "रसीद की दुकान"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}, {date}."
+msgstr "{store}, {date} के रूप में पढ़ा गया।"
+
+#: screens/Receipt.tsx
+msgid "an unnamed store"
+msgstr "बिना नाम की दुकान"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}."
+msgstr "{store} के रूप में पढ़ा गया।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines."
+msgstr "{n} लाइनें।"
+
+#: screens/Receipt.tsx
+msgid "New names will load when you're online."
+msgstr "नए नाम तब लोड होंगे जब आप ऑनलाइन हों।"
+
+#: screens/Receipt.tsx
+msgid "Matching names…"
+msgstr "नाम मिलाए जा रहे हैं…"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date} by {person}. Confirming it again records it twice."
+msgstr "{person} ने {date} को इस रसीद की पुष्टि की थी। फिर से पुष्टि करने पर यह दो बार दर्ज हो जाएगी।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date}. Confirming it again records it twice."
+msgstr "इस रसीद की पुष्टि {date} को हुई थी। फिर से पुष्टि करने पर यह दो बार दर्ज हो जाएगी।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's subtotal is {total}. Check for missing or misread lines."
+msgstr "लाइनों का जोड़ {sum} है। रसीद का सबटोटल {total} है। देखें कि कोई लाइन छूटी या गलत तो नहीं पढ़ी गई।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total} before tax. Check for missing or misread lines."
+msgstr "लाइनों का जोड़ {sum} है। टैक्स से पहले रसीद का कुल {total} है। देखें कि कोई लाइन छूटी या गलत तो नहीं पढ़ी गई।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total}. Check for missing or misread lines."
+msgstr "लाइनों का जोड़ {sum} है। रसीद का कुल {total} है। देखें कि कोई लाइन छूटी या गलत तो नहीं पढ़ी गई।"
+
+#: screens/Receipt.tsx
+msgid "Qty"
+msgstr "मात्रा"
+
+#: screens/Receipt.tsx
+msgid "Unit price"
+msgstr "प्रति इकाई कीमत"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "line {n}"
+msgstr "लाइन {n}"
+
+#: screens/Receipt.tsx
+msgid "Added by hand"
+msgstr "हाथ से जोड़ा गया"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} total"
+msgstr "{price} कुल"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Item for {label}: {name}"
+msgstr "{label} के लिए आइटम: {name}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Weight of {label}, {unit}"
+msgstr "{label} का वज़न, {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Quantity of {label}"
+msgstr "{label} की मात्रा"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}, per {unit}"
+msgstr "{label} की प्रति इकाई कीमत, प्रति {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}"
+msgstr "{label} की प्रति इकाई कीमत"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Name of {label}"
+msgstr "{label} का नाम"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Same for {n} more"
+msgstr "और {n} के लिए भी वही"
+
+#: screens/Receipt.tsx
+msgid "Add a line"
+msgstr "लाइन जोड़ें"
+
+#: screens/Receipt.tsx
+msgid "Line"
+msgstr "लाइन"
+
+#: screens/Receipt.tsx
+#: screens/Settings.tsx
+msgid "Shares the printed text and the corrected name. Anyone can download the list."
+msgstr "रसीद पर छपा टेक्स्ट और सुधारा हुआ नाम शेयर करता है। यह लिस्ट कोई भी डाउनलोड कर सकता है।"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Total {price}"
+msgstr "कुल {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Items {price}"
+msgstr "आइटम {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "discounts {price}"
+msgstr "छूट {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "tax {price}"
+msgstr "टैक्स {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "includes {price} tax"
+msgstr "इसमें {price} टैक्स है"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Includes {price} tax"
+msgstr "इसमें {price} टैक्स है"
+
+#: screens/Receipt.tsx
+msgid "Cancel the receipt"
+msgstr "रसीद रद्द करें"
+
+#: screens/Receipt.tsx
+msgid "Confirm receipt"
+msgstr "रसीद की पुष्टि करें"
+
+#: screens/Receipt.tsx
+msgid "Confirm"
+msgstr "पुष्टि करें"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "One change from this receipt couldn't be saved."
+msgid_plural "{n} changes from this receipt couldn't be saved."
+msgstr[0] "इस रसीद का एक बदलाव सेव नहीं हो सका।"
+msgstr[1] "इस रसीद के {n} बदलाव सेव नहीं हो सके।"
+
+#: screens/Receipt.tsx
+#: screens/Trip.tsx
+msgid "Retry"
+msgstr "फिर से कोशिश करें"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} each"
+msgstr "{price} प्रति नग"
+
+#: screens/Receipt.tsx
+msgid "New on this receipt"
+msgstr "इस रसीद पर नया"
+
+#: screens/Receipt.tsx
+#: screens/RecipeView.tsx
+msgid "On the list"
+msgstr "लिस्ट में"
+
+#: screens/Receipt.tsx
+msgid "Other households' names"
+msgstr "दूसरे परिवारों के दिए नाम"
+
+#: screens/Receipt.tsx
+msgid "Pick an item"
+msgstr "एक आइटम चुनें"
+
+#: screens/Receipt.tsx
+msgid "Search your items"
+msgstr "अपने आइटम खोजें"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "New product: {name}"
+msgstr "नया प्रोडक्ट: {name}"
+
+#: screens/Receipt.tsx
+msgid "No matching items."
+msgstr "मिलता-जुलता कोई आइटम नहीं।"
+
+#: screens/RecipeEditor.tsx
+msgid "Your unsaved changes were restored."
+msgstr "आपके सेव न किए गए बदलाव वापस ला दिए गए।"
+
+#: screens/RecipeEditor.tsx
+msgid "Ingredients, one a line"
+msgstr "सामग्री, हर लाइन में एक"
+
+#: screens/RecipeEditor.tsx
+msgid ""
+"2 cups flour\n"
+"1 cup milk"
+msgstr ""
+"250 ग्राम आटा\n"
+"250 मिली दूध"
+
+#: screens/RecipeEditor.tsx
+msgid "Directions, one step a line"
+msgstr "विधि, हर लाइन में एक चरण"
+
+#: screens/RecipeEditor.tsx
+msgid "Where it's from"
+msgstr "कहाँ से है"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "{list} अपडेट की गई: {n} आइटम।"
+msgstr[1] "{list} अपडेट की गई: {n} आइटम।"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "{list} में पहले से पूरी सामग्री है।"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "{title} कितनी बार बनाना है"
+
+#: screens/RecipeView.tsx
+msgid "Cook"
+msgstr "पकाएँ"
+
+#: screens/RecipeView.tsx
+msgid "Fewer times"
+msgstr "कम बार"
+
+#: screens/RecipeView.tsx
+msgid "More times"
+msgstr "ज़्यादा बार"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "On the list: {as}"
+msgstr "लिस्ट में: {as}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "{list} में जाएगा"
+
+#: screens/RecipeView.tsx
+msgid "the list has enough"
+msgstr "लिस्ट में काफ़ी है"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "अभी {amount}"
+
+#: screens/RecipeView.tsx
+msgid "new"
+msgstr "नया"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "{n} को {list} में जोड़ें"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n}"
+msgstr "{n} जोड़ें"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "From {source}"
+msgstr "{source} से"
+
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "खाने के प्लान में जोड़ें"
+
+#: screens/RecipeView.tsx
+msgid "Add to list"
+msgstr "लिस्ट में जोड़ें"
+
+#: screens/RecipeView.tsx
+msgid "Amount"
+msgstr "मात्रा"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "About {price}"
+msgstr "लगभग {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "At least {price}"
+msgstr "कम से कम {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{price} a serving"
+msgstr "{price} प्रति सर्विंग"
+
+#: screens/RecipeView.tsx
+msgid "This recipe hasn't downloaded yet. Connect to the internet to load it."
+msgstr "यह रेसिपी अभी तक डाउनलोड नहीं हुई है। इसे लोड करने के लिए इंटरनेट से कनेक्ट करें।"
+
+#: screens/RecipeView.tsx
+msgid "None listed."
+msgstr "कुछ नहीं लिखा है।"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Step {stepNo} done"
+msgstr "चरण {stepNo} पूरा हुआ"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Added by {addedBy}."
+msgstr "{addedBy} ने जोड़ा।"
+
+#: screens/Recipes.tsx
+msgid "Name, A to Z"
+msgstr "नाम, A से Z"
+
+#: screens/Recipes.tsx
+msgid "Name, Z to A"
+msgstr "नाम, Z से A"
+
+#: screens/Recipes.tsx
+msgid "Newest first"
+msgstr "नई पहले"
+
+#: screens/Recipes.tsx
+msgid "Oldest first"
+msgstr "पुरानी पहले"
+
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "हाल ही में बनाई गईं"
+
+#: screens/Recipes.tsx
+msgid "Not made lately"
+msgstr "काफ़ी समय से नहीं बनाई गईं"
+
+#: screens/Recipes.tsx
+msgid "Fewest ingredients"
+msgstr "सबसे कम सामग्री"
+
+#: screens/Recipes.tsx
+msgid "Most ingredients"
+msgstr "सबसे ज़्यादा सामग्री"
+
+#: screens/Recipes.tsx
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "सभी रेसिपी"
+
+#: screens/Recipes.tsx
+msgid "Edit recipe"
+msgstr "रेसिपी बदलें"
+
+#: screens/Recipes.tsx
+msgid "Delete recipe"
+msgstr "रेसिपी मिटाएँ"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Export {n}"
+msgstr "{n} एक्सपोर्ट करें"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Loading {loading} of {n} recipes…"
+msgstr "{n} में से {loading} रेसिपी लोड हो रही हैं…"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{loading} of {n} recipes haven't downloaded yet. Connect to the internet to load them."
+msgstr "{n} में से {loading} रेसिपी अभी तक डाउनलोड नहीं हुई हैं। उन्हें लोड करने के लिए इंटरनेट से कनेक्ट करें।"
+
+#: screens/Recipes.tsx
+msgid "Search recipes"
+msgstr "रेसिपी खोजें"
+
+#: screens/Recipes.tsx
+msgid "Sort recipes"
+msgstr "रेसिपी का क्रम बदलें"
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link, a file or a screenshot, or add one by hand."
+msgstr "अभी कोई रेसिपी नहीं है। किसी दूसरे रेसिपी ऐप, रेसिपी के लिंक, फ़ाइल या स्क्रीनशॉट से इंपोर्ट करें, या खुद जोड़ें।"
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
+msgstr "अभी कोई रेसिपी नहीं है। किसी दूसरे रेसिपी ऐप, रेसिपी के लिंक या फ़ाइल से इंपोर्ट करें, या खुद जोड़ें।"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe in {category} matches \"{q}\"."
+msgstr "{category} में \"{q}\" जैसी कोई रेसिपी नहीं है।"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Search for \"{q}\" online"
+msgstr "\"{q}\" ऑनलाइन खोजें"
+
+#: screens/Recipes.tsx
+msgid "Search for recipes online"
+msgstr "रेसिपी ऑनलाइन खोजें"
+
+#: screens/Recipes.tsx
+msgid "Paprika file"
+msgstr "Paprika फ़ाइल"
+
+#: screens/Recipes.tsx
+msgid "Opens in Paprika, Mealie and Tandoor."
+msgstr "Paprika, Mealie और Tandoor में खुलती है।"
+
+#: screens/Recipes.tsx
+msgid "Recipe JSON"
+msgstr "रेसिपी JSON"
+
+#: screens/Recipes.tsx
+msgid "Read by most recipe apps."
+msgstr "ज़्यादातर रेसिपी ऐप इसे पढ़ सकते हैं।"
+
+#: screens/Recipes.tsx
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: screens/Recipes.tsx
+msgid "For reading and printing."
+msgstr "पढ़ने और प्रिंट करने के लिए।"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Shared {name}."
+msgstr "{name} शेयर किया गया।"
+
+#: screens/Recipes.tsx
+msgid "Couldn't share it."
+msgstr "इसे शेयर नहीं किया जा सका।"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Saved {name}."
+msgstr "{name} सेव हो गया।"
+
+#: screens/Recipes.tsx
+msgid "Couldn't copy. Use Save instead."
+msgstr "कॉपी नहीं हो सका। इसकी जगह 'सेव करें' का इस्तेमाल करें।"
+
+#: screens/Recipes.tsx
+msgid "Format"
+msgstr "फ़ॉर्मेट"
+
+#: screens/Recipes.tsx
+msgid "Save file"
+msgstr "फ़ाइल सेव करें"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipes too?"
+msgstr "रेसिपी भी अपडेट करें?"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipe too?"
+msgstr "रेसिपी भी अपडेट करें?"
+
+#: screens/RenameInRecipes.tsx
+msgid "From"
+msgstr "पुराना नाम"
+
+#: screens/RenameInRecipes.tsx
+msgid "To"
+msgstr "नया नाम"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: screens/Row.tsx
+msgid "Selected items"
+msgstr "चुने हुए आइटम"
+
+#: screens/Row.tsx
+msgid "Move to which list"
+msgstr "किस लिस्ट में ले जाएँ"
+
+#: screens/Row.tsx
+msgid "Which section"
+msgstr "कौन सा सेक्शन"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{n} selected"
+msgstr "{n} चुने गए"
+
+#: screens/Row.tsx
+msgid "Back on list"
+msgstr "वापस लिस्ट में"
+
+#: screens/Row.tsx
+msgid "Bought"
+msgstr "खरीदा गया"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "The others become alternate names for {to}. Their products, prices and purchases move there. This can't be undone."
+msgstr "बाकी सब {to} के वैकल्पिक नाम बन जाएँगे। उनके प्रोडक्ट, कीमतें और खरीदारी वहाँ चली जाएँगी। इसे वापस नहीं लिया जा सकता।"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Merge into {keep}"
+msgstr "{keep} में मिलाएँ"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "at {store}"
+msgstr "{store} पर"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{price} last time"
+msgstr "पिछली बार कीमत: {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "For {recipes}"
+msgstr "{recipes} के लिए"
+
+#: screens/Row.tsx
+msgid "New"
+msgstr "नया"
+
+#: screens/Row.tsx
+msgid "total"
+msgstr "कुल"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "लगभग {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Open {product}"
+msgstr "{product} खोलें"
+
+#: screens/Row.tsx
+msgid "Open the product page"
+msgstr "प्रोडक्ट पेज खोलें"
+
+#: screens/Row.tsx
+msgid "Add price"
+msgstr "कीमत जोड़ें"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Edit {item}"
+msgstr "{item} बदलें"
+
+#: screens/Settings.tsx
+#: screens/Stores.tsx
+msgid "Currency"
+msgstr "मुद्रा"
+
+#: screens/Settings.tsx
+msgid "Units of measure"
+msgstr "माप की इकाइयाँ"
+
+#: screens/Settings.tsx
+msgid "US (lb, oz)"
+msgstr "अमेरिकी (lb, oz)"
+
+#: screens/Settings.tsx
+msgid "Metric (kg, L)"
+msgstr "मीट्रिक (kg, L)"
+
+#: screens/Settings.tsx
+msgid "Takes effect for entire household. Override store currencies in Store settings."
+msgstr "यह पूरे परिवार पर लागू होता है। किसी दुकान की सेटिंग में उसकी अलग मुद्रा चुनी जा सकती है।"
+
+#: screens/Settings.tsx
+msgid "Language"
+msgstr "भाषा"
+
+#: screens/Settings.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "अनुवाद मशीन से किए गए हैं और उनमें गलतियाँ हो सकती हैं।"
+
+#: screens/Settings.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "अनुवाद सुधारें"
+
+#: screens/Settings.tsx
+msgid "Additional receipt language"
+msgstr "रसीदों की दूसरी भाषा"
+
+#: screens/Settings.tsx
+msgctxt "language"
+msgid "None"
+msgstr "कोई नहीं"
+
+#: screens/Settings.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "यह डिवाइस इस भाषा की रसीदें भी पढ़ता है। डाउनलोड {size} MB का है।"
+
+#: screens/Settings.tsx
+msgid "Combine Plan and Shop tabs?"
+msgstr "'प्लान' और 'खरीदारी' टैब एक साथ"
+
+#: screens/Settings.tsx
+msgid "On"
+msgstr "चालू"
+
+#: screens/Settings.tsx
+msgid "Off"
+msgstr "बंद"
+
+#: screens/Settings.tsx
+msgid "Keep the screen on"
+msgstr "स्क्रीन चालू रखें"
+
+#: screens/Settings.tsx
+msgid "Takes effect in Shop, in Recipes and while a timer runs."
+msgstr "यह 'खरीदारी' में, 'रेसिपी' में और टाइमर चलते समय लागू होता है।"
+
+#: screens/Settings.tsx
+msgid "+ button position"
+msgstr "+ बटन की स्थिति"
+
+#: screens/Settings.tsx
+msgid "Send error reports"
+msgstr "गड़बड़ी की रिपोर्ट भेजें"
+
+#: screens/Settings.tsx
+msgid "Error reports exclude your account and household IDs."
+msgstr "गड़बड़ी की रिपोर्ट में आपके खाते और परिवार की आईडी नहीं होती।"
+
+#: screens/Settings.tsx
+msgid "Share corrected receipt names"
+msgstr "रसीदों के सुधारे हुए नाम शेयर करें"
+
+#: screens/Settings.tsx
+msgid "Share receipt prices"
+msgstr "रसीदों की कीमतें शेयर करें"
+
+#: screens/Settings.tsx
+msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
+msgstr "प्रोडक्ट के नाम और कीमतें शेयर करता है। यह लिस्ट कोई भी डाउनलोड कर सकता है। आपका नाम, खाता और परिवार नहीं भेजा जाता।"
+
+#: screens/Settings.tsx
+msgid "Suggest product names from receipts"
+msgstr "रसीदों से प्रोडक्ट के नाम सुझाएँ"
+
+#: screens/Settings.tsx
+msgid "Send unidentified receipt lines to the server for product name suggestions."
+msgstr "रसीद की जो लाइनें पहचानी नहीं गईं, उन्हें प्रोडक्ट के नाम के सुझाव के लिए सर्वर पर भेजता है।"
+
+#: screens/Stores.tsx
+msgid "Any store"
+msgstr "कोई भी दुकान"
+
+#: screens/Stores.tsx
+msgid "Store name"
+msgstr "दुकान का नाम"
+
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "सुझाव"
+
+#: screens/Stores.tsx
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: screens/Stores.tsx
+msgid "Store website"
+msgstr "दुकान की वेबसाइट"
+
+#: screens/Stores.tsx
+msgid "That isn't a website address."
+msgstr "यह वेबसाइट का पता नहीं है।"
+
+#: screens/Stores.tsx
+msgid "milk"
+msgstr "दूध"
+
+#: screens/Stores.tsx
+msgid "Search page"
+msgstr "खोज का पेज"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Search for {word} on {site}, then paste that page's address here."
+msgstr "{site} पर {word} खोजें, फिर उस पेज का पता यहाँ पेस्ट करें।"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That page isn't on {site}."
+msgstr "यह पेज {site} पर नहीं है।"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That address doesn't have the word {word} in it."
+msgstr "इस पते में {word} शब्द नहीं है।"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Try a search for {word}"
+msgstr "{word} खोजकर देखें"
+
+#: screens/Stores.tsx
+msgid "Try"
+msgstr "आज़माएँ"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "{currency} (automatic)"
+msgstr "{currency} (अपने-आप)"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Remove {store}? Its product links and prices go with it, for everyone in the household."
+msgstr "{store} हटाएँ? इसके प्रोडक्ट लिंक और कीमतें भी परिवार के सभी लोगों के लिए हट जाएँगी।"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Added {names}."
+msgstr "{names} जोड़े गए।"
+
+#: screens/Stores.tsx
+msgid "Stores with website links can be searched for matching products and prices."
+msgstr "जिन दुकानों का वेबसाइट लिंक है, उनमें मिलते-जुलते प्रोडक्ट और कीमतें खोजी जा सकती हैं।"
+
+#: screens/Timers.tsx
+msgid "Timers ring only while the app is open on the screen."
+msgstr "टाइमर केवल तभी बजेंगे जब ऐप स्क्रीन पर खुला हो।"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Timer: {label}"
+msgstr "टाइमर: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Open recipe: {label}"
+msgstr "रेसिपी खोलें: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Time is up: {label}"
+msgstr "समय पूरा हुआ: {label}"
+
+#: screens/Timers.tsx
+msgid "+1 min"
+msgstr "+1 मिनट"
+
+#: screens/Timers.tsx
+msgid "Stop"
+msgstr "बंद करें"
+
+#: screens/Timers.tsx
+msgid "Pause timer"
+msgstr "टाइमर रोकें"
+
+#: screens/Timers.tsx
+msgid "Resume timer"
+msgstr "टाइमर जारी रखें"
+
+#: screens/Timers.tsx
+msgid "Cancel timer"
+msgstr "टाइमर रद्द करें"
+
+#: screens/Timers.tsx
+msgid "start timer"
+msgstr "टाइमर शुरू करें"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item at {store}"
+msgid_plural "{n} items at {store}"
+msgstr[0] "{store} पर {n} आइटम"
+msgstr[1] "{store} पर {n} आइटम"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} आइटम"
+msgstr[1] "{n} आइटम"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Nothing left at {store}"
+msgstr "{store} पर कुछ बाकी नहीं"
+
+#: screens/Trip.tsx
+msgid "Nothing left"
+msgstr "कुछ बाकी नहीं"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} with no price"
+msgstr "{n} बिना कीमत के"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} for other stores"
+msgstr "{n} अन्य दुकानों के लिए"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} not shown"
+msgstr "{n} दिखाए नहीं गए"
+
+#: screens/Trip.tsx
+msgid "Cart total"
+msgstr "कार्ट का कुल"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "कार्ट में {price} ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} in the cart"
+msgstr "कार्ट में {n}"
+
+#: screens/Trip.tsx
+msgid "List total"
+msgstr "लिस्ट का कुल"
+
+#: screens/Trip.tsx
+msgid "Trip total"
+msgstr "इस खरीदारी का कुल"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n}, {unpriced} with no price)"
+msgstr "कार्ट में {price} ({n}, {unpriced} बिना कीमत के)"
+
+#: screens/Trip.tsx
+msgid "Done shopping"
+msgstr "खरीदारी पूरी"
+
+#: screens/Trip.tsx
+msgid "Done shopping?"
+msgstr "खरीदारी पूरी हुई?"
+
+#: screens/Trip.tsx
+msgid "Checking…"
+msgstr "जाँच रहे हैं…"
+
+#: screens/Trip.tsx
+msgid "List is up to date."
+msgstr "लिस्ट अपडेट है।"
+
+#: screens/Trip.tsx
+msgid "This device doesn't have the latest changes yet."
+msgstr "इस डिवाइस पर अभी सबसे नए बदलाव नहीं हैं।"
+
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+#: store/calls.ts
+#: store/encrypt.ts
+#: store/imports.ts
+#: store/join.ts
+#: store/leave.ts
+#: store/products.ts
+msgid "No connection."
+msgstr "कोई कनेक्शन नहीं।"
+
+#: screens/Trip.tsx
+msgid "All changes saved."
+msgstr "सभी बदलाव सेव हो गए।"
+
+#: screens/Trip.tsx
+msgid "Some changes haven't synced yet."
+msgstr "कुछ बदलाव अभी सिंक नहीं हुए हैं।"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{bought} bought on this trip."
+msgstr "इस खरीदारी में {bought} खरीदे गए।"
+
+#: screens/Trip.tsx
+msgid "End trip"
+msgstr "खरीदारी समाप्त करें"
+
+#: screens/Trip.tsx
+msgid "Keep shopping"
+msgstr "खरीदारी जारी रखें"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Still on the list ({n})"
+msgstr "लिस्ट में अभी बाकी ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when} by {person}"
+msgstr "{person} ने {when} जोड़ा"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when}"
+msgstr "{when} जोड़ा गया"
+
+#: screens/Trip.tsx
+msgid "Everything on the list is checked off."
+msgstr "लिस्ट का हर आइटम चेक हो चुका है।"
+
+#: screens/Welcome.tsx
+msgid "Start a new household"
+msgstr "नया परिवार बनाएँ"
+
+#: screens/Welcome.tsx
+msgid "New household"
+msgstr "नया परिवार"
+
+#: screens/Welcome.tsx
+msgid "Enter your recovery code to sign in on this device."
+msgstr "इस डिवाइस पर साइन इन करने के लिए अपना रिकवरी कोड डालें।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Sign in as {from}, in {home}. Only do this on a device you trust. Your household stays on it until you sign out."
+msgstr "{home} में {from} के नाम से साइन इन करें। ऐसा सिर्फ़ उस डिवाइस पर करें जिस पर आपको भरोसा है। जब तक आप साइन आउट नहीं करते, आपका परिवार उस पर रहेगा।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "{from} invited you to join {home}."
+msgstr "{from} ने आपको {home} में शामिल होने का न्योता दिया है।"
+
+#: screens/Welcome.tsx
+msgid "This link is incomplete. Ask for a new one, or enter the code."
+msgstr "यह लिंक अधूरा है। नया लिंक माँगें या कोड डालें।"
+
+#: screens/Welcome.tsx
+msgid "Grocery List and Meal Planner"
+msgstr "शॉपिंग लिस्ट और खाने का प्लान"
+
+#: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "आपका पहला नाम"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "कोड है?"
+
+#: screens/Welcome.tsx
+msgid "From an invite or your other device"
+msgstr "न्योते या आपके अन्य डिवाइस से"
+
+#: screens/Welcome.tsx
+msgid "Paste the code or link"
+msgstr "कोड या लिंक पेस्ट करें"
+
+#: screens/Welcome.tsx
+msgid "Paste"
+msgstr "पेस्ट करें"
+
+#: screens/Welcome.tsx
+msgid "I have a recovery code"
+msgstr "मेरे पास रिकवरी कोड है"
+
+#: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "पहले से खाता है? अपने दूसरे डिवाइस पर 'और' खोलें, फिर 'परिवार', और 'डिवाइस जोड़ें' पर टैप करें।"
+
+#: screens/Welcome.tsx
+msgid "Try the demo"
+msgstr "डेमो आज़माएँ"
+
+#: screens/Welcome.tsx
+msgid "First, add 7day Pantry to your Home Screen"
+msgstr "पहले, 7day Pantry को होम स्क्रीन पर जोड़ें।"
+
+#: screens/Welcome.tsx
+msgid "Add 7day Pantry to your Home Screen before creating or joining a household."
+msgstr "परिवार बनाने या उसमें शामिल होने से पहले 7day Pantry को अपनी होम स्क्रीन पर जोड़ें।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap {copy} below. The app may ask for the code."
+msgstr "नीचे {copy} पर टैप करें। ऐप कोड माँग सकता है।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap the {share} button at the bottom of Safari."
+msgstr "Safari में सबसे नीचे {share} बटन पर टैप करें।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Scroll down and tap {home}, then {add}."
+msgstr "नीचे स्क्रॉल करें और {home} पर टैप करें, फिर {add} पर।"
+
+#: screens/Welcome.tsx
+msgid "Add to Home Screen"
+msgstr "होम स्क्रीन में जोड़ें"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Open {app} from your home screen."
+msgstr "{app} को अपनी होम स्क्रीन से खोलें।"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "If the code isn't filled in, tap {paste}."
+msgstr "अगर कोड भरा हुआ नहीं है, तो {paste} पर टैप करें।"
+
+#: screens/Welcome.tsx
+msgid "Continue in Safari"
+msgstr "Safari में जारी रखें"
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr "यह डिवाइस अब आपका अनुवाद दिखाता है। बाकी लोगों को यह जाँच के बाद मिलेगा।"
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr "टेक्स्ट खोजें"
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr "ये शब्द किसी टेक्स्ट में नहीं हैं।"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr "टेक्स्ट में {parts} रहने दें।"
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr "यह बहुत लंबा है। कम शब्द लिखें।"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr "{n} के लिए"
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr "आपका अनुवाद"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr "ऐप {parts} की जगह कोई नाम या संख्या रखता है।"
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr "मूल अनुवाद इस्तेमाल करें"
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
+msgstr "आपका नाम, खाता और परिवार नहीं भेजा जाता।"
+
+#: screens/Wordmark.tsx
+msgid "7day Pantry"
+msgstr "7day Pantry"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{name}, {place} of {n}"
+msgstr "{name}, {n} में से {place}"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "Move {recipe}"
+msgstr "{recipe} ले जाएँ"
+
+#: screens/fields.tsx
+msgid "Drag to reorder, or tap for Move up and Move down"
+msgstr "क्रम बदलने के लिए खींचें, या 'ऊपर ले जाएँ' और 'नीचे ले जाएँ' के लिए टैप करें"
+
+#: screens/fields.tsx
+msgid "Move up"
+msgstr "ऊपर ले जाएँ"
+
+#: screens/fields.tsx
+msgid "Move down"
+msgstr "नीचे ले जाएँ"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{picked} of {count} checked"
+msgstr "{count} में से {picked} चुने गए"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Produce"
+msgstr "फल और सब्ज़ियाँ"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Bakery"
+msgstr "बेकरी"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Meat & Seafood"
+msgstr "मांस और मछली"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Deli"
+msgstr "कोल्ड कट्स"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Dairy & Eggs"
+msgstr "दूध और अंडे"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Frozen"
+msgstr "फ्रोज़न"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pantry"
+msgstr "किराना"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Snacks"
+msgstr "स्नैक्स"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Drinks"
+msgstr "ड्रिंक्स"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Household"
+msgstr "घर का सामान"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Personal Care"
+msgstr "निजी देखभाल"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Baby"
+msgstr "शिशु"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pets"
+msgstr "पालतू जानवर"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Other"
+msgstr "अन्य"
+
+#: store/base.ts
+msgid "Android device"
+msgstr "Android डिवाइस"
+
+#: store/base.ts
+msgid "Computer"
+msgstr "कंप्यूटर"
+
+#: store/calls.ts
+msgid "Not done: your household reached today's sync limit. Try again tomorrow."
+msgstr "नहीं हो सका: आपका परिवार आज की सिंक सीमा तक पहुँच गया है। कल फिर से कोशिश करें।"
+
+#: store/calls.ts
+msgid "Not done: your household has no storage left. Delete some recipes."
+msgstr "नहीं हो सका: आपके परिवार के लिए स्टोरेज नहीं बचा है। कुछ रेसिपी मिटाएँ।"
+
+#: store/encrypt.ts
+#: store/leave.ts
+msgid "Some changes haven't synced yet. Try again in a moment."
+msgstr "कुछ बदलाव अभी तक सिंक नहीं हुए हैं। थोड़ी देर में फिर से कोशिश करें।"
+
+#: store/encrypt.ts
+msgid "This device isn't ready yet. Close and reopen the app, then try again."
+msgstr "यह डिवाइस अभी तैयार नहीं है। ऐप बंद करके फिर से खोलें, और फिर कोशिश करें।"
+
+#: store/household.ts
+msgid "A new version is available. Close and reopen the app to update."
+msgstr "नया वर्शन आ गया है। अपडेट करने के लिए ऐप बंद करके फिर खोलें।"
+
+#: store/household.ts
+msgid "This device's storage isn't responding. Close and reopen the app."
+msgstr "इस डिवाइस का स्टोरेज जवाब नहीं दे रहा है। ऐप बंद करके फिर खोलें।"
+
+#: store/household.ts
+msgid "Some changes were missing on the server. This device restored them."
+msgstr "सर्वर पर कुछ बदलाव नहीं मिले। इस डिवाइस ने उन्हें वापस ला दिया।"
+
+#: store/household.ts
+msgid "Some changes were missing on the server, and not all of them could be restored. Check your lists."
+msgstr "सर्वर पर कुछ बदलाव नहीं मिले, और सभी वापस नहीं लाए जा सके। अपनी लिस्ट देख लें।"
+
+#: store/household.ts
+msgid "Some changes were missing on the server. Someone who was removed may be back in the household. An admin should remove them again under Household."
+msgstr "सर्वर पर कुछ बदलाव नहीं मिले। हो सकता है कि हटाया गया कोई व्यक्ति परिवार में वापस आ गया हो। एडमिन उसे 'परिवार' में फिर से हटाए।"
+
+#: store/household.ts
+msgid "A change from another device couldn't be read."
+msgstr "दूसरे डिवाइस का एक बदलाव पढ़ा नहीं जा सका।"
+
+#: store/household.ts
+msgid "Your household's devices are out of sync. Changes made on one may be missing on another. Report it with Send feedback."
+msgstr "आपके परिवार के डिवाइस एक जैसे नहीं हैं। एक पर किए गए बदलाव दूसरे पर नहीं दिख सकते। 'फ़ीडबैक भेजें' से हमें बताएँ।"
+
+#: store/household.ts
+msgid "Some of your household's data is still on this device. Close and reopen the app to delete it."
+msgstr "आपके परिवार का कुछ डेटा अभी इस डिवाइस पर है। उसे मिटाने के लिए ऐप बंद करके फिर खोलें।"
+
+#: store/household.ts
+msgid "Your household has no storage left. New recipes stay on this device until you delete some."
+msgstr "आपके परिवार के लिए स्टोरेज नहीं बचा है। जब तक आप कुछ रेसिपी नहीं मिटाते, नई रेसिपी इसी डिवाइस पर रहेंगी।"
+
+#: store/household.ts
+msgid "Your household reached today's sync limit. New changes stay on this device and sync tomorrow."
+msgstr "आपका परिवार आज की सिंक सीमा तक पहुँच गया है। नए बदलाव इस डिवाइस पर रहेंगे और कल सिंक होंगे।"
+
+#: store/household.ts
+msgid "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite."
+msgstr "परिवार की नई कुंजी का इंतज़ार है। वह तब आती है जब परिवार का कोई दूसरा डिवाइस ऑनलाइन होता है। अगर न आए, तो नया न्योता माँगें।"
+
+#: store/household.ts
+msgid "Not syncing. Check this device's date and time."
+msgstr "सिंक नहीं हो रहा है। इस डिवाइस की तारीख और समय जाँचें।"
+
+#: store/imports.ts
+msgid "The request timed out. Try again."
+msgstr "बहुत समय लगा। फिर से कोशिश करें।"
+
+#: store/imports.ts
+msgid "Reading the file took too long. Try again."
+msgstr "फ़ाइल पढ़ने में बहुत समय लगा। फिर से कोशिश करें।"
+
+#: store/imports.ts
+msgid "Text too long. Import it as a file instead."
+msgstr "टेक्स्ट बहुत लंबा है। इसे फ़ाइल के रूप में इंपोर्ट करें।"
+
+#: store/imports.ts
+msgid "File too large. The maximum size is 60 MB."
+msgstr "फ़ाइल बहुत बड़ी है। अधिकतम साइज़ 60 MB है।"
+
+#: store/imports.ts
+msgid "Couldn't send it."
+msgstr "इसे भेजा नहीं जा सका।"
+
+#: store/imports.ts
+msgid "Couldn't send the file."
+msgstr "फ़ाइल भेजी नहीं जा सकी।"
+
+#: store/join.ts
+#: store/leave.ts
+msgid "Something went wrong. Try again."
+msgstr "कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
+
+#: store/join.ts
+msgid "Check this device's date and time, then try again."
+msgstr "इस डिवाइस की तारीख और समय जाँचें, फिर फिर से कोशिश करें।"
+
+#: store/join.ts
+msgid "The server isn't responding. Try again."
+msgstr "सर्वर जवाब नहीं दे रहा है। फिर से कोशिश करें।"
+
+#: store/join.ts
+msgid "Groceries"
+msgstr "किराना"
+
+#: store/join.ts
+msgid "Home"
+msgstr "घर"
+
+#: store/leave.ts
+msgid "The server isn't responding. This device will sign out when the connection is restored."
+msgstr "सर्वर जवाब नहीं दे रहा है। कनेक्शन वापस आने पर यह डिवाइस साइन आउट हो जाएगा।"
+
+#: store/leave.ts
+msgid "Something went wrong. Nothing was changed."
+msgstr "कुछ गड़बड़ हो गई। कुछ भी नहीं बदला।"
+
+#: store/leave.ts
+msgid "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?"
+msgstr "यह डिवाइस आपके परिवार की कॉपी नहीं रख सकता। अगर दूसरे परिवार में आपको जगह न मिले, तो आपका परिवार वापस नहीं लाया जा सकता। फिर भी शामिल हों?"
+
+#: store/leave.ts
+msgid "This invite has expired. Ask for a new one. Nothing was changed."
+msgstr "यह न्योता समाप्त हो चुका है। नया न्योता माँगें। कुछ भी नहीं बदला।"
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household has no storage left."
+msgstr "कुछ बदलाव सिंक नहीं हुए, क्योंकि आपके परिवार के लिए स्टोरेज नहीं बचा है।"
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow."
+msgstr "कुछ बदलाव सिंक नहीं हुए क्योंकि आपका परिवार आज की सिंक सीमा तक पहुँच गया है। कल फिर से कोशिश करें।"
+
+#: store/leave.ts
+msgid "Me"
+msgstr "मैं"
+
+#: store/leave.ts
+msgid "Your previous household is still on this device. Restore or delete it first."
+msgstr "आपका पिछला परिवार अभी इस डिवाइस पर है। पहले उसे वापस लाएँ या मिटाएँ।"
+
+#: store/leave.ts
+msgid "Nothing was changed."
+msgstr "कुछ भी नहीं बदला।"
+
+#: store/leave.ts
+#, python-brace-format
+msgid "A change made in your previous household couldn't be saved."
+msgid_plural "{n} changes made in your previous household couldn't be saved."
+msgstr[0] "आपके पिछले परिवार में किया गया एक बदलाव सेव नहीं हो सका।"
+msgstr[1] "आपके पिछले परिवार में किए गए {n} बदलाव सेव नहीं हो सके।"
+
+#: store/leave.ts
+msgid "There's nothing to restore."
+msgstr "वापस लाने को कुछ नहीं है।"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {name}"
+msgstr "{name} हटाया गया"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {n} item"
+msgid_plural "Removed {n} items"
+msgstr[0] "{n} आइटम हटाया गया"
+msgstr[1] "{n} आइटम हटाए गए"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Moved {n} item to {list}"
+msgid_plural "Moved {n} items to {list}"
+msgstr[0] "{n} आइटम {list} में ले जाया गया"
+msgstr[1] "{n} आइटम {list} में ले जाए गए"
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "A change made in another household could not be saved."
+msgid_plural "{n} changes made in another household could not be saved."
+msgstr[0] "दूसरे परिवार में किया गया एक बदलाव सेव नहीं हो सका।"
+msgstr[1] "दूसरे परिवार में किए गए {n} बदलाव सेव नहीं हो सके।"
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "Not saved: {why}"
+msgstr "सेव नहीं हुआ: {why}"
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} joined the household."
+msgstr "{name} परिवार में शामिल हुए।"
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} became an admin because no admin had opened the app for 30 days."
+msgstr "{name} एडमिन बन गए, क्योंकि 30 दिनों तक किसी एडमिन ने ऐप नहीं खोला था।"
+
+#: store/people.ts
+#, python-brace-format
+msgid "New sign-in to your account: {device}."
+msgstr "आपके खाते में नया साइन-इन: {device}."
+
+#: store/people.ts
+msgid "New sign-in to your account."
+msgstr "आपके खाते में नया साइन-इन।"
+
+#: store/receipts.ts
+msgid "Couldn't open the photo."
+msgstr "फ़ोटो नहीं खुल सकी।"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Removed {name} from the plan"
+msgstr "{name} को प्लान से हटाया गया"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} मिटाया गया"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {name}"
+msgstr "{name} अपडेट किया गया"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {n} recipes"
+msgstr "{n} रेसिपी अपडेट की गईं"
+
+#: store/storage.ts
+msgid "Device storage is full. Keep the app open until your changes are saved."
+msgstr "डिवाइस का स्टोरेज भरा हुआ है। जब तक आपके बदलाव सेव नहीं हो जाते, ऐप खुला रखें।"
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed {name} at {store}"
+msgstr "{store} से {name} हटाया गया"
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed the price at {store}"
+msgstr "{store} से कीमत हटाई गई"
+
+#: store/stores.ts
+msgid "Products merged"
+msgstr "प्रोडक्ट मिलाए गए"
+
+#: store/update.ts
+msgid "Not syncing: the server has another household in the place of yours."
+msgstr "सिंक बंद है: सर्वर पर आपके परिवार की जगह कोई दूसरा परिवार है।"
+
+#: store/update.ts
+msgid "Not syncing: the server says this household is not encrypted."
+msgstr "सिंक बंद है: सर्वर के अनुसार यह परिवार एन्क्रिप्ट नहीं है।"
+
+#: store/update.ts
+msgid "You're still in your household. To join the other one, open the invite again."
+msgstr "आप अब भी अपने परिवार में हैं। दूसरे परिवार में शामिल होने के लिए न्योता फिर से खोलें।"
+
+#: store/view.ts
+msgid "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost."
+msgstr "यह पता चलने का इंतज़ार है कि आप दूसरे परिवार में शामिल हुए या नहीं। इसके लिए कनेक्शन चाहिए। अभी किए गए बदलाव खो सकते हैं।"
+
+#: store/view.ts
+msgid "never"
+msgstr "कभी नहीं"
+
+#: store/view.ts
+msgid "just now"
+msgstr "अभी अभी"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} मिनट पहले"
+msgstr[1] "{n} मिनट पहले"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} घंटा पहले"
+msgstr[1] "{n} घंटे पहले"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} दिन पहले"
+msgstr[1] "{n} दिन पहले"
+
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "कार्ट में"
+
+#: store/widgets.ts
+#, python-brace-format
+msgid "{timer}, over"
+msgstr "{timer}, समय पूरा"
+
+#. Two sentences, one after the other. Japanese has no space there.
+#: words.ts
+#, python-brace-format
+msgctxt "sentences"
+msgid "{a} {b}"
+msgstr "{a} {b}"
+
+#. Things one after the other: milk, eggs. Arabic has ، there and Japanese 、.
+#: words.ts
+#, python-brace-format
+msgctxt "things"
+msgid "{a}, {b}"
+msgstr "{a}, {b}"

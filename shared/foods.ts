@@ -4,7 +4,7 @@
 // or 48 teaspoons, a head of garlic ten cloves, and one of a juice what a fruit gives. Peel and bone are left out, so what is bought weighs a little more.
 
 import { atOdds, folded, wordsIn } from "./letters.ts";
-import { forSpeech, headOf, speech, type Speech } from "./speech.ts";
+import { forSpeech, headOf, oneOf, speech, type Speech } from "./speech.ts";
 
 export type Food = {
   /** What it is called. The last word says what it is. */ names: string[];
@@ -315,14 +315,7 @@ export const FOODS: Food[] = [
 // ---- which food it is
 
 /** One of it, near enough to compare by: "tomatoes" is "tomato". */
-export const singular = (w: string): string => (speech ? ownSingular(speech, w) : englishSingular(w));
-function ownSingular(s: Speech, w: string) {
-  for (const [from, to] of s.ends) {
-    const one = w.replace(new RegExp(`${from}$`, "u"), to);
-    if (one !== w && one.length > 1) return one;
-  }
-  return w;
-}
+export const singular = (w: string): string => (speech ? oneOf(speech, w) : englishSingular(w));
 const englishSingular = (w: string) =>
   w.length > 3 && /ies$/.test(w)
     ? w.slice(0, -3) + "y"

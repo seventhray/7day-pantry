@@ -16,7 +16,7 @@ import { useFoot } from "../hooks.ts";
 import { type Op, asSpelled, called, isProduct, receiptOffer, sameSize } from "../overlay.ts";
 import { upTo } from "../../../shared/letters.ts";
 import { keyOf, MAX_AMOUNT } from "../parse.ts";
-import { READER_MB } from "../phone-ocr.ts";
+import { readerMb } from "../phone-ocr.ts";
 import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { CameraIcon, DownIcon, PlusIcon } from "./icons.tsx";
@@ -636,7 +636,7 @@ export function ReceiptSheet({
           <p>
             <Careful>
               {together(
-                t(ASKS[scan.byServer ?? ""] ?? w("This device couldn't read the photo."), { size: READER_MB }),
+                t(ASKS[scan.byServer ?? ""] ?? w("This device couldn't read the photo."), { size: readerMb() }),
                 has("receipts") && t("Send it to the server? The photo will be sent unencrypted and not saved."),
               )}
             </Careful>
@@ -666,7 +666,7 @@ export function ReceiptSheet({
         <div className="reading" role="status">
           <p>
             {scan?.waits === "reader"
-              ? t("Downloading the receipt reader ({size} MB). This only happens once.", { size: READER_MB })
+              ? t("Downloading the receipt reader ({size} MB). This only happens once.", { size: readerMb() })
               : scan?.waits === "signal"
                 ? t("Waiting for a connection. The receipt will be read automatically.")
                 : scan?.waits === "turn" || scan?.ahead

@@ -69,7 +69,7 @@ export function licensesPage(assets: string, source: string): string {
     {
       name: "PP-OCR models, by way of RapidOCR",
       kind: "Apache-2.0",
-      note: "They read receipts on your device. Copyright Baidu and the PaddlePaddle Authors, and the RapidOCR Authors. 7day Pantry trained the one that reads Latin letters further, on made-up receipt lines. The ones for other letters are as they were.",
+      note: "They read receipts on your device. Copyright Baidu and the PaddlePaddle Authors, and the RapidOCR Authors. 7day Pantry trained the one that reads Latin letters further, on made-up receipt lines, and made the one for Malayalam from it. The ones for other letters are as they were.",
       texts: [["License", apache]],
     },
     {

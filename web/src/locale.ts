@@ -4,7 +4,7 @@ import { figuresIn, REGION, regionHere, said, writing, type Said } from "./writi
 import { language } from "./words.ts";
 
 export { regionHere };
-const CLOCK = new Intl.DateTimeFormat(navigator.language, { hour: "numeric" }).resolvedOptions().hourCycle;
+const CLOCK = new Intl.DateTimeFormat(said, { hour: "numeric" }).resolvedOptions().hourCycle;
 /** The calendar and the digits of the texts, for a date. */
 const own = () => {
   const { calendar, digits } = writing(language);
@@ -65,7 +65,7 @@ export const listOf = (parts: string[]) =>
 /** Names in the order the app's language has them, or in English the device's: people type them in their own. */
 let order: Intl.Collator | undefined;
 export const inOrder = (a: string, b: string) =>
-  (order ??= new Intl.Collator(language === "en" ? navigator.language : language, { numeric: true })).compare(a, b);
+  (order ??= new Intl.Collator(language === "en" ? said : language, { numeric: true })).compare(a, b);
 
 // Regions whose week doesn't start on Monday, for Firefox, which does not say.
 const SUNDAY =

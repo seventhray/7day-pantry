@@ -4,6 +4,7 @@
 import { DEMO } from "./demo-apart.ts";
 import { capital } from "../../shared/letters.ts";
 import { speak } from "../../shared/speech.ts";
+import { fits } from "../../shared/wording.ts";
 import { figuresIn, numeralsOf } from "./writing.ts";
 import { LANGUAGES, ownOf, type Language } from "./languages.ts";
 import { bestLanguage, fromTheRight, hanOf, MADE_UP, scriptOf } from "./which-language.ts";
@@ -36,7 +37,45 @@ export let language: Language = "en";
 /** 1 where the page runs from left to right, -1 where it is mirrored: for what a finger does, and for what slides. */
 export let along: 1 | -1 = 1;
 let words: Words = {},
+  /** The app's own, without what this device says otherwise. */ official: Words = {},
   form: Forms = n => (n === 1 ? 0 : 1);
+/** The wordings a person here found better, for each language (store/wording.ts). They hold until the app says it so too. */
+const MINE = "list.wording";
+const same = (a: string | readonly string[], b: string | readonly string[]) => JSON.stringify(a) === JSON.stringify(b);
+const mine = (): Record<string, Words> => {
+  try {
+    return (JSON.parse(localStorage.getItem(MINE) ?? "{}") as Record<string, Words> | null) ?? {};
+  } catch {
+    return {};
+  }
+};
+/** One of them, or null for the app's own again. */
+export function setWording(key: string, text: string | string[] | null) {
+  const all = mine(),
+    { [key]: _, ...rest } = all[language] ?? {},
+    now = text === null || same(text, official[key]!) ? rest : { ...rest, [key]: text };
+  words = { ...words, [key]: now[key] ?? official[key]! };
+  try {
+    localStorage.setItem(MINE, JSON.stringify({ ...all, [language]: now }));
+  } catch {
+    /* no room: until the app is closed */
+  }
+}
+export type Text = { key: string; says: string | readonly string[]; changed: boolean };
+/** Every text of the app in the language in use, those said last first. */
+export function textsHere(last: readonly string[] = []): Text[] {
+  const keys = [...new Set([...last.filter(k => Object.hasOwn(official, k)), ...Object.keys(official)])];
+  return keys.map(key => ({ key, says: words[key]!, changed: words[key] !== official[key] }));
+}
+/** The texts said since the app was opened, the last one first. */
+export const saidLately = () => [...lately].reverse();
+const lately = new Set<string>();
+/** A number for each plural form: 1 and 2, or in Polish 1, 2 and 5. 0 only where it has a form of its own. */
+export const numbersOf = (forms: number): number[] =>
+  Array.from({ length: forms }, (_, i) => {
+    for (let n = 1; n < 200; n++) if (form(n) === i) return n;
+    return 0;
+  });
 
 /** Before the first screen is drawn. Without the language's file (no connection, never fetched) the app is English. */
 export async function wordsReady(l: Language = pickedLanguage() || deviceLanguage()) {
@@ -49,7 +88,19 @@ export async function wordsReady(l: Language = pickedLanguage() || deviceLanguag
           Promise.all([own.texts(), own.speech?.()]),
           new Promise<never>((_, no) => setTimeout(no, WAIT_MS, new Error("took too long"))),
         ]);
-      words = texts.default;
+      official = texts.default;
+      words = {
+        ...official,
+        ...Object.fromEntries(
+          Object.entries(mine()[l] ?? {}).filter(
+            ([k, s]) =>
+              Object.hasOwn(official, k) &&
+              Array.isArray(s) === Array.isArray(official[k]) &&
+              fits(k, s) &&
+              !same(s, official[k]!),
+          ),
+        ),
+      };
       form = texts.form;
       speak(reads?.speech ?? null, l, form);
       language = l;
@@ -89,6 +140,10 @@ export const apart = (s: string | number) => (along > 0 || s === "" ? String(s) 
 /** A text whose English has two meanings says which before a slash: "section/Household". */
 const plainly = (english: string) => english.replace(/^\w+\/(?=\S)/, "");
 const found = (english: string, n?: number) => {
+  if (language !== "en") {
+    lately.delete(english);
+    lately.add(english);
+  }
   const w = Object.hasOwn(words, english) ? words[english]! : plainly(english);
   return typeof w === "string" ? w : ((n === undefined ? undefined : w[form(n)]) ?? w.at(-1)!);
 };

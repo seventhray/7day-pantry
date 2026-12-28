@@ -9,8 +9,11 @@ import { useTheme } from "./Appearance.tsx";
 import { ListsSettings } from "./Lists.tsx";
 import { Sheet } from "./Sheet.tsx";
 import { LANGUAGES, type Language } from "../languages.ts";
-import { t, language, pickedLanguage, pickLanguage } from "../words.ts";
+import { t, language, pickedLanguage, pickLanguage, saidLately } from "../words.ts";
+import { WordingSheet } from "./Wording.tsx";
 import { Careful } from "./fields.tsx";
+import { pickReceiptScript, receiptScript, receiptScripts } from "../receipt-script.ts";
+import { megabytes, type Script } from "../../../shared/reader-files.ts";
 
 /** The household's currency and measures. */
 function RegionSettings() {
@@ -63,7 +66,7 @@ function RegionSettings() {
   );
 }
 
-function LanguageSettings() {
+function LanguageSettings({ onImprove }: { onImprove: () => void }) {
   return (
     <>
       <h3>{t("Language")}</h3>
@@ -81,8 +84,44 @@ function LanguageSettings() {
         ))}
       </select>
       {language !== "en" && (
+        <>
+          <p className="muted small-note">{t("Translations are automatic and may contain mistakes.")}</p>
+          <button className="chip small" onClick={onImprove}>
+            {t("Improve a translation")}
+          </button>
+        </>
+      )}
+    </>
+  );
+}
+
+/** Which letters receipts are read in, besides Latin ones. */
+function ReceiptLanguage() {
+  const [script, set] = useState(receiptScript);
+  return (
+    <>
+      <h3>{t("Additional receipt language")}</h3>
+      <select
+        className="whole"
+        value={script ?? ""}
+        aria-label={t("Additional receipt language")}
+        onChange={e => {
+          pickReceiptScript(e.target.value as Script | "");
+          set(receiptScript());
+        }}
+      >
+        <option value="">{t("language/None")}</option>
+        {receiptScripts().map(s => (
+          <option key={s.script} value={s.script}>
+            {s.name}
+          </option>
+        ))}
+      </select>
+      {script && S.phoneReads() && (
         <p className="muted small-note">
-          {t("Translations are automatic and may contain mistakes. Report them with Send feedback.")}
+          {t("This device also reads receipts in this language. The download is {size} MB.", {
+            size: megabytes(script) - megabytes(null),
+          })}
         </p>
       )}
     </>
@@ -91,11 +130,15 @@ function LanguageSettings() {
 
 /** More, Settings: how the app works, on this phone and for the household. How it looks is in Appearance. */
 export function SettingsSheet({ onClose }: { onClose: () => void }) {
+  // Before this sheet says anything itself
+  const [before] = useState(saidLately),
+    [improving, setImproving] = useState(false);
   const d = S.useList();
   const [now, set] = useTheme(),
     [reports, setReports] = useState(mayReport() === "yes"),
     one = S.oneTab(),
     spot = useSpot();
+  if (improving) return <WordingSheet last={before} onBack={() => setImproving(false)} onClose={onClose} />;
   return (
     <Sheet title={t("Settings")} onClose={onClose}>
       <ListsSettings onClose={onClose} />
@@ -143,7 +186,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
           </option>
         ))}
       </select>
-      <LanguageSettings />
+      <LanguageSettings onImprove={() => setImproving(true)} />
       <RegionSettings />
       <h3>{t("Send error reports")}</h3>
       <div className="chipwrap" role="group" aria-label={t("Send error reports")}>
@@ -169,6 +212,7 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
       <p className="muted small-note">
         <Careful>{t("Error reports exclude your account and household IDs.")}</Careful>
       </p>
+      {S.readsReceipts() && <ReceiptLanguage />}
       {S.readsReceipts() && (
         <>
           <h3>{t("Share corrected receipt names")}</h3>
