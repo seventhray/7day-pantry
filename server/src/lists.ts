@@ -1,5 +1,5 @@
 // Lists, their items, and what the household remembers of them.
-import { MAX_QTY, addLine, lastMeasured, priceFits, sizeOf } from "../../shared/totals.ts";
+import { MAX_QTY, addLine, joins, lastMeasured, priceFits, sameOnList, sizeOf, together } from "../../shared/totals.ts";
 import { SenderError, t } from "spacetimedb/server";
 import { CURRENCIES, MAX_PRICE } from "../../shared/money.ts";
 import { spacetimedb } from "./tables.ts";
@@ -364,13 +364,9 @@ export const setListStore = spacetimedb.reducer(
 );
 
 /**
- * Add an item. The same name already on the list is merged: an unchecked one gets the quantity added, a checked one
- * comes back with this quantity. The new uid then names the merged item.
- */
-/**
- * Add an item, or add to the same item already on the list. Amounts in the same unit add up ("2 lb" and "1 lb" make 3
- * lb). A new amount in another unit replaces the old one, being the newer intent; a bare re-add of an item with a unit
- * keeps it.
+ * Add an item, or add to the same item already on the list. Amounts that can be one add up ("2 lb" and "1 lb", "1 L" and
+ * "500 mL": totals.ts). A new amount that can't be added replaces the old one, being the newer intent; a bare re-add of
+ * an item with a unit keeps it. One bought already comes back with this amount. The new uid then names the item there.
  */
 function addItemCore(
   ctx: any,
@@ -395,7 +391,7 @@ function addItemCore(
   if (!l || l.householdId !== m.householdId) return; // the list was removed while this phone was offline
   if (ctx.db.item.uid.find(itemUid) || ctx.db.itemAlias.uid.find(itemUid)) return;
   learn(ctx, m.householdId, n, nowMs(ctx));
-  const same = [...ctx.db.item.listUid.filter(listUid)].find((x: any) => x.key === key);
+  const same: any = sameOnList([...ctx.db.item.listUid.filter(listUid)] as any[], key, u);
   if (same) {
     ctx.db.itemAlias.insert({ uid: itemUid, target: same.uid });
     if (same.checked) recordPurchase(ctx, same);
@@ -416,8 +412,10 @@ function addItemCore(
         priceAt: clientAt,
       };
     else if (u === same.unit) row = { ...same, ...asked, qty: Math.min(MAX_QTY, same.qty + q), qtyAt: clientAt };
-    else if (u) row = { ...same, ...asked, qty: q, qtyAt: clientAt, unit: u, unitAt: clientAt };
-    else row = { ...same };
+    else if (u) {
+      const sum = together(same, { qty: q, unit: u }) ?? { qty: q, unit: u };
+      row = { ...same, ...asked, ...sum, qtyAt: clientAt, unitAt: clientAt };
+    } else row = { ...same };
     // A bought item asked for by another of its names is wanted as that; one still to buy, as both. Another note joins
     // the one there is ("2%", then "whole"); for one that was bought, the new one is what is meant now.
     const wanted = c.said
@@ -639,6 +637,135 @@ export const deleteItem = spacetimedb.reducer(
       dropBeside(ctx, row.uid);
       ctx.db.item.uid.delete(row.uid);
     }
+  },
+);
+
+/** An item just put on a list becomes part of the same one there, where nothing is lost by it. Returns what it is in. */
+function joinThere(ctx: any, row: any, at: bigint): string {
+  const j = joins([...ctx.db.item.listUid.filter(row.listUid)] as any[], row);
+  if (!j) return row.uid;
+  const { into, qty, unit } = j,
+    note = noting(row.note, into.note);
+  for (const r of [...ctx.db.itemRecipe.itemUid.filter(row.uid)]) putRecipeLink(ctx, into, r);
+  dropBeside(ctx, row.uid);
+  ctx.db.item.uid.delete(row.uid);
+  ctx.db.item.uid.update({
+    ...into,
+    qty,
+    qtyAt: at,
+    unit,
+    unitAt: at,
+    ...(note === into.note ? {} : { note, noteAt: at }),
+    askedAt: at,
+    askedBy: row.askedBy,
+  });
+  return into.uid;
+}
+
+/**
+ * Move an item to another list, as it is: bought or not, with its price, receipt and recipes. It stays where it is when
+ * the other list is gone. Where it became part of another, a change still on its way to this one does nothing.
+ */
+export const moveItem = spacetimedb.reducer(
+  { changeId: t.string(), clientAt: t.u64(), itemUid: t.string(), listUid: t.string() },
+  (ctx, { changeId, clientAt, itemUid, listUid }) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, changeId)) return;
+    if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
+    const old = findItem(ctx, m.householdId, itemUid),
+      l = ctx.db.list.uid.find(listUid);
+    if (!old || !l || l.householdId !== m.householdId || old.listUid === listUid) return;
+    const row = { ...old, listUid, ...(old.checked ? {} : { askedAt: clientAt, askedBy: m.name }) };
+    ctx.db.item.uid.update(row);
+    joinThere(ctx, row, clientAt);
+  },
+);
+
+/** Put a removed item back as it was, with what was paid for it. Its recipes follow in linkRecipes. */
+export const restoreItem = spacetimedb.reducer(
+  {
+    changeId: t.string(),
+    clientAt: t.u64(),
+    listUid: t.string(),
+    itemUid: t.string(),
+    name: t.string(),
+    qty: t.u32(),
+    unit: t.string(),
+    note: t.string(),
+    sectionUid: t.string(),
+    checked: t.bool(),
+    checkAt: t.f64(),
+    boughtAt: t.string(),
+    price: t.i32(),
+    total: t.i32(),
+    discount: t.i32(),
+    paidQty: t.f64(),
+    paidUnit: t.string(),
+    sizeQty: t.f64(),
+    sizeUnit: t.string(),
+    currency: t.string(),
+  },
+  (ctx, a) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, a.changeId)) return;
+    const at = clampAt(ctx, a.clientAt);
+    if (at === 0n) return;
+    checkUid(a.itemUid);
+    const c = called(ctx, m.householdId, checkName(a.name)),
+      unit = tidy(a.unit),
+      paidUnit = tidy(a.paidUnit),
+      sizeUnit = tidy(a.sizeUnit);
+    if ([unit, paidUnit, sizeUnit].some(u => u.length > 24)) throw new SenderError("a unit is at most 24 characters");
+    if (
+      ![a.total, a.discount].every(n => Number.isInteger(n) && n >= -1 && n <= MAX_PRICE * 10) ||
+      ![a.paidQty, a.sizeQty].every(n => n >= 0 && n <= MAX_QTY) ||
+      !(Number.isInteger(a.price) && a.price >= -1 && a.price <= MAX_PRICE) ||
+      !(a.checkAt >= 0 && a.checkAt <= Number.MAX_SAFE_INTEGER)
+    )
+      throw new SenderError("that is not a price");
+    if (a.currency && !CURRENCIES.includes(a.currency)) throw new SenderError("an unknown currency");
+    const l = ctx.db.list.uid.find(a.listUid);
+    if (!l || l.householdId !== m.householdId) return;
+    if (ctx.db.item.uid.find(a.itemUid) || ctx.db.itemAlias.uid.find(a.itemUid)) return;
+    if ([...ctx.db.item.householdId.filter(m.householdId)].length >= MAX_ITEMS)
+      throw new SenderError(`a household keeps at most ${MAX_ITEMS} items`);
+    const sec = ctx.db.section.uid.find(a.sectionUid),
+      st = ctx.db.store.uid.find(a.boughtAt),
+      then = BigInt(Math.trunc(a.checkAt));
+    const row = {
+      uid: a.itemUid,
+      householdId: m.householdId,
+      listUid: a.listUid,
+      key: c.key,
+      name: c.name,
+      qty: checkQty(a.qty),
+      note: noting(c.said, checkNote(a.note)),
+      checked: a.checked,
+      addedBy: m.name,
+      addedAt: at,
+      nameAt: at,
+      qtyAt: at,
+      noteAt: at,
+      checkAt: a.checked && then < at ? then : at,
+      sectionUid: sec?.householdId === m.householdId ? a.sectionUid : "",
+      sectionAt: at,
+      boughtAt: a.checked && st?.householdId === m.householdId ? a.boughtAt : "",
+      price: a.price,
+      priceAt: at,
+      unit,
+      unitAt: at,
+      askedAt: at,
+      askedBy: m.name,
+    };
+    ctx.db.item.insert(row);
+    const { total, discount, paidQty: qty, sizeQty, currency } = a;
+    if (total >= 0 || sizeQty > 0 || currency)
+      putPaid(ctx, row, {
+        ...{ total, discount: Math.max(0, discount), qty, unit: paidUnit, sizeQty, sizeUnit, currency },
+        ...{ by: m.name, at },
+      });
+    const into = joinThere(ctx, row, at);
+    if (into !== row.uid) ctx.db.itemAlias.insert({ uid: row.uid, target: into });
   },
 );
 

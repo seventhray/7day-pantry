@@ -5,6 +5,24 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.22.1, December 29, 2026
+
+Changed:
+
+- In Recipes, Import and Export are side by side, each with an icon. "New recipe" is beside the title.
+- Amounts of an item that measure the same thing add up: 1 L and 500 mL are 1500 mL.
+- Every device in the household needs this version.
+
+Fixed:
+
+- An item moved to a list that was just deleted on another device was lost. It now stays on its list.
+- Moving an item onto the same item in another unit replaced its amount. Now the amounts add up, or both items stay.
+- Moving a bought item onto the same item still to buy marked both as bought, and Undo removed both.
+- A bought item that is moved, or put back after Remove, keeps its receipt total and discount.
+- Picking another store ends Select, so an item that is no longer shown can't be removed with the others.
+- "1.000 g" and "1,000 g" are a thousand grams in every language.
+- After a dead connection, waiting changes are sent within seconds of the signal coming back.
+
 ## 1.22.0, December 29, 2026
 
 New:

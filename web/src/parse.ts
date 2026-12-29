@@ -1,7 +1,16 @@
 import { digitsAs, narrow, plainDigits } from "../../shared/digits.ts";
 import { METRIC_SIGNS, metricOf } from "../../shared/signs.ts";
 import { alike, capital, folded, seen, UNSPACED, WORD_END, WORD_GAP } from "../../shared/letters.ts";
-import { asNamed, either, forSpeech, inFigures, saysAmounts, speech, unitSaid } from "../../shared/speech.ts";
+import {
+  asNamed,
+  either,
+  forSpeech,
+  inFigures,
+  saysAmounts,
+  speech,
+  ungrouped,
+  unitSaid,
+} from "../../shared/speech.ts";
 import { MAX_QTY } from "../../shared/totals.ts";
 import { figures } from "./locale.ts";
 import { apart, t, w } from "./words.ts";
@@ -151,7 +160,7 @@ const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
  *   "eggs (large)" has the note "large". A bare number name ("7up") stays a name, and so does "7 Up" (numberName).
  */
 export function parseEntry(text: string): { name: string; qty: number; unit: string; note: string } {
-  const typed = narrow(seen(String(text ?? "")))
+  const typed = ungrouped(narrow(seen(String(text ?? ""))))
     .normalize("NFC")
     .replace(/\s+/g, " ")
     .trim();

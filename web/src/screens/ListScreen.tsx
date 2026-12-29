@@ -113,7 +113,8 @@ export function ListScreen() {
   // Select: Select, or a long press on a row, picks several items to remove, move, check off or file.
   const [sel, setSel] = useState<Set<string> | null>(null);
   const selecting = !!sel && onList && planning;
-  const picked = selecting ? items.filter(x => sel!.has(x.uid)) : [];
+  // Only what can be seen: one the store leaves out is not removed with the others.
+  const picked = selecting ? items.filter(x => sel!.has(x.uid) && (!inPlace(x) || rows.includes(x))) : [];
   const pick = (uid: string) =>
     setSel(s => {
       const t = new Set(s ?? []);
@@ -122,7 +123,7 @@ export function ListScreen() {
     });
   useEffect(() => {
     setSel(null);
-  }, [current?.uid, tab]);
+  }, [current?.uid, tab, store?.uid]);
   useBack(selecting, () => setSel(null));
   useBars(`${tab}|${barOn}|${one}|${selecting}`);
   // Open items grouped by section, in the picked store's walking order; items with no section go last.

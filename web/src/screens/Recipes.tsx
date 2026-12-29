@@ -9,7 +9,7 @@ import { has } from "../extras.ts";
 import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
 import { useCategory, CategoryBar, CategorySheet } from "./Categories.tsx";
-import { BackIcon, PlusIcon, ImportIcon, OpenIcon } from "./icons.tsx";
+import { BackIcon, PlusIcon, ExportIcon, ImportIcon, OpenIcon } from "./icons.tsx";
 import { RecipeEditor } from "./RecipeEditor.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { useBack } from "./Sheet.tsx";
@@ -211,20 +211,24 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
     <Page
       title={t("Recipes")}
       beside={
-        recipes.length > 0 && (
-          <button className="plain small" disabled={loading > 0 || !shown.length} onClick={() => setExporting(shown)}>
-            {some && shown.length ? t("Export {n}", { n: shown.length }) : t("Export")}
-          </button>
-        )
-      }
-    >
-      <div className="inline">
         <button className="primary small with-icon" onClick={() => setOpen("new")}>
           <PlusIcon size={16} /> {t("New recipe")}
         </button>
+      }
+    >
+      <div className="inline recipe-files">
         <button className="plain small with-icon" onClick={onImport}>
           <ImportIcon size={16} /> {t("Import")}
         </button>
+        {recipes.length > 0 && (
+          <button
+            className="plain small with-icon"
+            disabled={loading > 0 || !shown.length}
+            onClick={() => setExporting(shown)}
+          >
+            <ExportIcon size={16} /> {some && shown.length ? t("Export {n}", { n: shown.length }) : t("Export")}
+          </button>
+        )}
       </div>
       {loading > 0 && (
         <p className="muted" role="status">

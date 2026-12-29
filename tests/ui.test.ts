@@ -661,6 +661,34 @@ check("…and the waiting note goes away", noteGone);
 if (!noteGone)
   console.log("BOB OUTBOX:", await waitingOf(bob), "SCREEN:", JSON.stringify((await text(bob)).slice(0, 200)));
 
+// A connection that died without a word: what waits goes over a new one soon after the signal is back.
+{
+  await bob.evaluate(() => {
+    const dead = new WeakSet<WebSocket>(),
+      send = WebSocket.prototype.send;
+    let all = true;
+    WebSocket.prototype.send = function (this: WebSocket, ...a: Parameters<typeof send>) {
+      if (all) dead.add(this);
+      if (!dead.has(this)) send.apply(this, a);
+    };
+    (window as any).signalBack = () => {
+      all = false;
+      window.dispatchEvent(new Event("online"));
+    };
+  });
+  await type(bob, "input[aria-label='Add an item']", "Fennel");
+  await bob.keyboard.press("Enter");
+  await sleep(300);
+  await bob.evaluate(() => (window as any).signalBack());
+  const t = Date.now(),
+    came = await until(ann, s => s.includes("Fennel"), 12000);
+  check("a change on a dead connection gets through within seconds of the signal", came && Date.now() - t < 5500);
+  await bob.evaluate(() => (document.querySelector('button[aria-label="Edit Fennel"]') as HTMLButtonElement).click());
+  await bob.waitForSelector("button.danger");
+  await bob.evaluate(() => (document.querySelector("button.danger") as HTMLButtonElement).click());
+  await until(ann, s => !s.includes("Fennel"));
+}
+
 // A reload opens from the saved copy and stays joined
 await bob.reload();
 check(
@@ -1211,6 +1239,54 @@ check(
 );
 await toList(bob, home);
 await until(bob, s => s.includes("Napkins"));
+// Undo of a move onto the same item in another unit, and Select across stores.
+{
+  const add = async (what: string) => {
+    await type(bob, "input[aria-label='Add an item']", what);
+    await bob.keyboard.press("Enter");
+  };
+  const moveTo = async (n: string, list: string) => {
+    await clickText(bob, "Select");
+    await until(bob, s => s.includes("0 selected"));
+    await tapRow(bob, n);
+    await until(bob, s => s.includes("1 selected"));
+    await clickText(bob, "Move");
+    await bob.evaluate(
+      l =>
+        ([...document.querySelectorAll(".select-pick button")].find(b => b.textContent === l) as HTMLElement).click(),
+      list,
+    );
+  };
+  await toList(bob, "Party");
+  await add("500 mL cider");
+  await until(bob, s => s.includes("Cider"));
+  await toList(bob, home);
+  await add("1 L cider");
+  await until(bob, s => s.includes("Cider"));
+  await toList(bob, "Party");
+  await moveTo("Cider", home);
+  await until(bob, s => s.includes(`Moved 1 item to ${home}`));
+  await toList(bob, home);
+  check("1 L and 500 mL moved together are 1500 mL", await until(bob, s => /Cider[^]{0,12}1,?500 mL/.test(s)));
+  await clickText(bob, "Undo");
+  check("…and Undo gives this list its 1 L back", await until(bob, s => /Cider[^]{0,12}1 L/.test(s)));
+  await toList(bob, "Party");
+  check("…and the other its 500 mL", await until(bob, s => /Cider[^]{0,12}500 mL/.test(s)));
+  await toList(bob, home);
+  await clickText(bob, "Select");
+  await tapRow(bob, "Cider");
+  await until(bob, s => s.includes("1 selected"));
+  await bob.evaluate(() =>
+    (
+      [...document.querySelectorAll("[aria-label='Store'] button")].find(b =>
+        b.textContent?.includes("Aldi"),
+      ) as HTMLElement
+    ).click(),
+  );
+  check("another store starts Select over", await until(bob, s => !s.includes("1 selected")));
+  await bob.evaluate(() => (document.querySelector("[aria-label='Store'] button") as HTMLElement).click());
+  await until(bob, s => s.includes("Cider"));
+}
 // A long press on a row starts Select with that row picked.
 const box = await bob.evaluate(() => {
   const li = [...document.querySelectorAll("li.row")].find(li =>

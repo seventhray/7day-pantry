@@ -93,6 +93,10 @@
 .page-top > button {
   flex: none;
 }
+/* The first one's icon begins where the title and the search do. */
+.recipe-files > button:first-child {
+  padding-inline-start: 0;
+}
 .page .back {
   margin: 0 0 calc(var(--u) * 4);
 }

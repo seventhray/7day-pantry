@@ -86,9 +86,27 @@ export let speech: Speech | null = null;
 /** language: what names are typed in: the app's, or in English the device's. */
 export const speak = (s: Speech | null, language = "en", forms = english) => {
   speech = s;
+  typedIn = language;
   form = forms;
   speakIn(language);
 };
+let typedIn = "en";
+/** What the language puts between thousands: "," in English, "." in German, a space in French. */
+const between = (() => {
+  let of = "",
+    sign = "";
+  return () => {
+    if (of !== typedIn) {
+      of = typedIn;
+      try {
+        sign = new Intl.NumberFormat(of).formatToParts(1234567).find(p => p.type === "group")?.value ?? "";
+      } catch {
+        sign = ","; // a language the device doesn't know
+      }
+    }
+    return sign;
+  };
+})();
 /** One of the app's units as the language says it for a number, or undefined in English and for a unit it lacks. */
 export const unitSaid = (unit: string, n: number): string | undefined =>
   speech?.units[unit]?.[Math.min(form(n), (speech.forms ?? 2) - 1)];
@@ -144,10 +162,53 @@ const measureWords = forSpeech(s =>
     },
   })),
 );
+const thousands = forSpeech(s => {
+  const said = (...units: string[]) =>
+    units
+      .flatMap(u => [
+        s?.recipe.units[u] ?? "",
+        ...(s?.units[u === "ml" ? "mL" : u === "l" ? "L" : u] ?? []).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      ])
+      .filter(Boolean)
+      .map(p => `|${p}`)
+      .join("");
+  return {
+    is: /(?<![\p{L}\p{N}.,/])([1-9]\d{0,2})((?:[.,'’ \u00a0\u202f]\d{3})+)([.,]\d{1,2})?(?![.,/]?\d|\s*\/)/gu,
+    small: new RegExp(`^\\s*(?:g|gr|gms?|grams?|grammes?|ml|millilit(?:er|re)s?${said("g", "ml")})${WORD_END}`, "iu"),
+    large: new RegExp(
+      `^\\s*(?:kgs?|kilos?|kilograms?|l|lit(?:er|re)s?|lbs?|pounds?|oz|ounces?${said("kg", "l", "lb", "oz")})${WORD_END}`,
+      "iu",
+    ),
+  };
+});
+/**
+ * A number without the signs between its thousands, as long as it was: "1.000 g" is " 1000 g". One sign with three
+ * digits after it can also be a decimal one, and then the unit says which, whatever the language: nobody weighs to a
+ * thousandth of a gram ("1.000 g", "1,000 g"), and kilograms are printed to three places ("1,500 kg"). Else, and at the
+ * start of a line only, as a name may have such a number, the sign is what the language makes of it.
+ */
+export const ungrouped = (s: string): string => {
+  if (!/\d[.,'’ \u00a0\u202f]\d{3}/.test(s)) return s;
+  const { is, small, large } = thousands();
+  return s.replace(is, (w, first: string, rest: string, part: string | undefined, at: number) => {
+    const signs = new Set(rest.replace(/\d/g, "")),
+      sign = rest[0]!,
+      after = s.slice(at + w.length),
+      own = between();
+    if (signs.size > 1 || (part && part[0] === sign)) return w;
+    const spaced = sign === " ",
+      sure = !spaced && (!/[.,]/.test(sign) || rest.length > 4 || !!part);
+    // "2 400 g cans": a plain space is one between thousands only where the language has it so.
+    const grouped = spaced
+      ? /\s/.test(own) && small.test(after)
+      : sure || small.test(after) || (!large.test(after) && sign === own && !s.slice(0, at).trim());
+    return grouped ? `${first}${rest.replace(/\D/g, "")}${part ?? ""}`.padStart(w.length) : w;
+  });
+};
 /** Whether amounts are written in the language in a way inFigures changes. */
 export const saysAmounts = () => !!(speech?.amounts || speech?.measures);
 const amounted = (s: string): string => {
-  let line = inPlainDigits(s);
+  let line = ungrouped(inPlainDigits(s));
   if (speech?.amounts)
     for (const { is, figure } of amountWords()) line = line.replace(is, w => figure.padStart(w.length));
   return line;

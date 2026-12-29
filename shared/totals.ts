@@ -11,6 +11,56 @@ export const addLine = (line: string, had = "") =>
   (!had ? line : had.split("; ").includes(line) ? had : `${had}; ${line}`).slice(0, 200);
 export const addQty = (a: number, b: number) => Math.min(MAX_QTY, a + b);
 
+/** Units that are exact multiples of each other. Between these groups, or to any other unit, nothing is worked out. */
+const TOGETHER: Record<string, number>[] = [
+  { g: 1, kg: 1000 },
+  { mL: 1, L: 1000 },
+  { oz: 1, lb: 16 },
+  { "fl oz": 1, pt: 16, qt: 32, gal: 128 },
+];
+/**
+ * Two amounts as one: 1 L and 500 mL are 1500 mL, 500 g and 1500 g are 2000 g. In the larger of the two units where
+ * that comes out whole. null: they can't be one amount (2 packs and 1 L), or not one a list holds.
+ */
+export function together(a: Size, b: Size): Size | null {
+  if (a.unit === b.unit) return { qty: addQty(a.qty, b.qty), unit: a.unit };
+  const u = sizeUnit(a.unit) || a.unit,
+    v = sizeUnit(b.unit) || b.unit,
+    of = TOGETHER.find(x => typeof x[u] === "number" && typeof x[v] === "number");
+  if (!of) return null;
+  const sum = a.qty * of[u]! + b.qty * of[v]!,
+    [small, large] = of[u]! < of[v]! ? [u, v] : [v, u],
+    unit = sum % of[large]! === 0 ? large : small,
+    qty = sum / of[unit]!;
+  return Number.isInteger(qty) && qty <= MAX_QTY ? { qty, unit } : null;
+}
+type Row = { uid: string; listUid: string; key: string; checked: boolean; qty: number; unit: string; price: number };
+const byUid = (a: Row, b: Row) => (a.uid < b.uid ? -1 : 1);
+/**
+ * The item on a list that more of it is added to: one still to buy before one bought, and of several the one whose
+ * amount this can be added to.
+ */
+export function sameOnList<T extends Row>(rows: T[], key: string, unit: string): T | undefined {
+  const rank = (x: T) => (x.checked ? 2 : !unit || together({ qty: 1, unit }, { qty: 1, unit: x.unit }) ? 0 : 1);
+  return rows.filter(x => x.key === key).sort((a, b) => rank(a) - rank(b) || byUid(a, b))[0];
+}
+/**
+ * The item on its list that one just put there becomes part of, and what that comes to. Only where nothing is lost:
+ * both are still to buy, the amounts add up, and no price of its own goes away. A bare "Milk" is any amount of it.
+ */
+export function joins<T extends Row>(rows: T[], x: Row): { into: T; qty: number; unit: string } | null {
+  if (x.checked) return null;
+  const bare = (r: Row) => r.qty === 1 && !r.unit;
+  for (const into of rows
+    .filter(r => r.uid !== x.uid && r.listUid === x.listUid && r.key === x.key && !r.checked)
+    .sort(byUid)) {
+    if (x.price >= 0 && x.price !== into.price) continue;
+    const sum = !!x.unit !== !!into.unit && (bare(x) || bare(into)) ? (bare(x) ? into : x) : together(into, x);
+    if (sum) return { into, qty: sum.qty, unit: sum.unit };
+  }
+  return null;
+}
+
 /**
  * What an amount of something comes to. price is for one package, whose size may be known: 2 lb of a 1 lb package is
  * two. With no size known, a counted item is that many times the price, and a weighed or poured amount was priced as a

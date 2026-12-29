@@ -37,6 +37,21 @@ const minutes = (s: string) =>
     .join("|");
 const section = (s: string) => sectionIn(s) ?? "";
 
+for (const [l, of] of Object.entries<Record<string, string>>({
+  id: { "1.000 g gula": "1000 g Gula", "1,5 kg beras": "1500 g Beras", "1.000 gram gula": "1000 g Gula" },
+  de: { "1.500 kg Mehl": "1500 g Mehl", "1.234,5 g Mehl": "1235 g Mehl", "1'000 g Mehl": "1000 g Mehl" },
+  fr: { "1 000 g farine": "1000 g Farine", "1\u202f000 g farine": "1000 g Farine" },
+  hi: { "1,000 ग्राम चीनी": "1000 g चीनी" },
+})) {
+  await use(l);
+  all(`${l}: thousands`, typed, of);
+}
+await use("id");
+all("id: …in a recipe, and scaled", s => scaleLine(s, 2), {
+  "1.000 g gula": "2000 g gula",
+  "1,5 kg beras": "3 kg beras",
+});
+
 await use("es");
 all("es: what is typed into the add box", typed, {
   "2 kg de papas": "2 kg Papas",

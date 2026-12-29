@@ -4,7 +4,17 @@ import { kindOfSite, siteOf } from "../../shared/stores.ts";
 import { alike, atOdds } from "../../shared/letters.ts";
 import { keyOf } from "./parse.ts";
 import { isWeight, unitPrice, type Pack } from "../../shared/sizes.ts";
-import { addLine, addQty, lastMeasured, lineTotal, priceFits, sizeOf } from "../../shared/totals.ts";
+import {
+  addLine,
+  addQty,
+  joins,
+  lastMeasured,
+  lineTotal,
+  priceFits,
+  sameOnList,
+  sizeOf,
+  together,
+} from "../../shared/totals.ts";
 import { guessSection } from "../../shared/sections.ts";
 import { sameCode, sameProduct, sizesAgree } from "../../shared/same-product.ts";
 
@@ -329,6 +339,16 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
   const alias = new Map<string, string>();
   const me = base.members.find(m => m.identityHex === identityHex)?.name ?? "";
   const find = (uid: string) => items.find(x => x.uid === (alias.get(uid) ?? uid));
+  /** As on the server: part of the same item there, where nothing is lost by it. */
+  const joinThere = (x: Item, at: number) => {
+    const j = joins(items, x);
+    if (!j) return "";
+    const { into, qty, unit } = j;
+    Object.assign(into, { qty, unit, note: noting(x.note, into.note), askedAt: at, askedBy: x.askedBy });
+    for (const r of x.recipes ?? []) into.recipes = withRecipe(into.recipes, r);
+    items.splice(items.indexOf(x), 1);
+    return into.uid;
+  };
   const sectionFor = (name: string) => {
     const k = known.find(x => keyOf(x.name) === keyOf(name));
     if (k?.sectionUid && sections.some(s => s.uid === k.sectionUid)) return k.sectionUid;
@@ -341,7 +361,11 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
       if (items.some(x => x.uid === a.itemUid)) continue; // the server has it already: its answer is on the way
       const c = called(also, known, str(a.name)),
         key = c.key;
-      const same = items.find(x => x.listUid === a.listUid && x.key === key),
+      const same = sameOnList(
+          items.filter(x => x.listUid === a.listUid),
+          key,
+          str(a.unit ?? "").trim(),
+        ),
         bought = !!same?.checked;
       if (same) {
         alias.set(str(a.itemUid), same.uid);
@@ -363,8 +387,7 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
           same.askedAt = at;
           same.askedBy = me;
         } else if (u) {
-          same.qty = n(a.qty);
-          same.unit = u;
+          Object.assign(same, together(same, { qty: n(a.qty), unit: u }) ?? { qty: n(a.qty), unit: u });
           same.askedAt = at;
           same.askedBy = me;
         }
@@ -445,6 +468,47 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
             ? withRecipe(x.recipes, { uid: l.recipeUid, name: l.name, line: l.line })
             : (x.recipes ?? []).filter(r => r.uid !== l.recipeUid);
       }
+    } else if (reducer === "moveItem") {
+      const x = find(str(a.itemUid));
+      if (x && x.listUid !== a.listUid && lists.some(l => l.uid === a.listUid)) {
+        x.listUid = str(a.listUid);
+        if (!x.checked) Object.assign(x, { askedAt: at, askedBy: me });
+        joinThere(x, at);
+      }
+    } else if (reducer === "restoreItem") {
+      if (items.some(x => x.uid === a.itemUid) || !lists.some(l => l.uid === a.listUid)) continue;
+      const c = called(also, known, str(a.name)),
+        x: Item = {
+          uid: str(a.itemUid),
+          listUid: str(a.listUid),
+          key: c.key,
+          name: c.name,
+          qty: n(a.qty),
+          note: noting(c.said, str(a.note)),
+          checked: !!a.checked,
+          addedBy: me,
+          addedAt: at,
+          askedAt: at,
+          askedBy: me,
+          checkAt: a.checked ? Math.min(at, n(a.checkAt)) : at,
+          sectionUid: str(a.sectionUid),
+          boughtAt: str(a.boughtAt),
+          price: n(a.price),
+          unit: str(a.unit).trim(),
+        };
+      items.push(x);
+      if (n(a.total) >= 0 || n(a.sizeQty) > 0 || a.currency)
+        putPaid(x.uid, {
+          total: n(a.total),
+          discount: n(a.discount),
+          qty: n(a.paidQty),
+          unit: str(a.paidUnit),
+          sizeQty: n(a.sizeQty),
+          sizeUnit: str(a.sizeUnit),
+          currency: str(a.currency),
+        });
+      const into = joinThere(x, at);
+      if (into) alias.set(x.uid, into);
     } else if (reducer === "deleteItem") {
       const x = find(str(a.itemUid));
       if (x) items.splice(items.indexOf(x), 1);

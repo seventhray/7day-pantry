@@ -103,6 +103,9 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 
 - **An item is known by its name.** History has every name the household has used, with its section, stores, products and prices. Another
   name can lead to the same item (`also_called`).
+- **Moving an item** to another list (`moveItem`) keeps the item itself, with its price, receipt and recipes. It becomes part of the same item
+  there only where nothing is lost: both still to buy, amounts that add up, no price of its own (`joins` in shared/totals.ts). If the other list
+  is gone, it stays.
 - **What a line on the list costs** is worked out in one place (`shared/totals.ts`): the package's size against the amount wanted, else
   the price times the quantity. A price with no size, of something that is weighed, is a package's. Weight and volume are never worked
   out from one another.

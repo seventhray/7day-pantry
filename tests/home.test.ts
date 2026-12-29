@@ -18,6 +18,7 @@ import {
 } from "../shared/home.ts";
 import { codeKeys, keysFrom, newKeys, newSecret, sign, type Keys } from "../shared/seal.ts";
 import { outOf } from "../shared/chain.ts";
+import { applyOps, type Snapshot } from "../web/src/overlay.ts";
 
 const URI = process.env.LIST_URI ?? "ws://127.0.0.1:3011",
   DB = process.env.LIST_DB ?? "shopping-dev",
@@ -128,6 +129,33 @@ const MADE: [number, () => [string, Record<string, unknown>]][] = [
     ],
   ],
   [2, () => ["deleteItem", { itemUid: some(items) }]],
+  [4, () => ["moveItem", { itemUid: some(items), listUid: some(lists) }]],
+  [
+    3,
+    () => [
+      "restoreItem",
+      {
+        listUid: some(lists),
+        itemUid: made(items),
+        name: pick(NAMES),
+        qty: 1 + rnd(9),
+        unit: pick(UNITS),
+        note: pick(["", "ripe"]),
+        sectionUid: some(sections),
+        checked: rnd(2) > 0,
+        checkAt: Date.now() - rnd(1000),
+        boughtAt: rnd(2) ? some(stores) : "",
+        price: rnd(900) - 1,
+        total: rnd(900) - 1,
+        discount: rnd(100),
+        paidQty: rnd(4),
+        paidUnit: pick(UNITS),
+        sizeQty: rnd(3),
+        sizeUnit: pick(UNITS),
+        currency: pick(["USD", "EUR", "", "XXX"]),
+      },
+    ],
+  ],
   [2, () => ["clearChecked", { listUid: some(lists) }]],
   [3, () => ["setPrice", { itemUid: some(items), cents: rnd(900) - 1 }]],
   [
@@ -965,11 +993,146 @@ check(
     6: "8e6ffd317cf3b331",
     7: "8e6ffd317cf3b331",
     8: "8e6ffd317cf3b331",
+    9: "8e6ffd317cf3b331",
   } as Record<number, string>;
   check(
     "a fixed log comes out as it always has under these rules",
     OUTCOME[RULES] === h.digest,
     `rules ${RULES}: ${h.digest}, ${words.length} words`,
+  );
+}
+
+// Items moved between lists, by the household's rules and as a device shows them before those answer
+{
+  type Go = [string, Record<string, unknown>];
+  const T0 = 1_800_000_000_000,
+    k = newKeys(),
+    L = "list-0001",
+    P = "list-0002";
+  const after = (...all: Go[]) => {
+    const h = new Home(ID);
+    let i = 0;
+    const g = ([r, a]: Go) =>
+      h.apply(change(h, "aa", k, r, { changeId: `change-${++i}`, clientAt: T0 + i, ...a }, T0 + i * 1000));
+    const start = { home: "Home", listUid: L, currency: "USD", measures: "us", mark: MARK };
+    g(["hello", { ...hello("aa", k, "1", "Ann", "start", undefined, start as any) }]);
+    g(["addStore", { storeUid: "store-001", kind: "aldi", name: "Aldi" }]);
+    g(["addList", { listUid: P, name: "Party" }]);
+    const none: Snapshot = {
+      ...{ household: null, members: [{ identityHex: "me", name: "Ann" }], known: [], sections: [], options: [] },
+      ...{ prices: [], storePrices: [], items: [], stores: [{ uid: "store-001", name: "Aldi", kind: "aldi" }] },
+      lists: [L, P].map((uid, position) => ({ uid, name: uid, position, storeUid: "" })),
+    } as any;
+    all.forEach(g);
+    const shown = applyOps(
+      none,
+      all.map(([reducer, a], j) => ({ reducer, args: { changeId: `c${j}`, clientAt: T0 + 9 + j, ...a } })),
+      "me",
+    );
+    const say = (items: any[], paid: any[]) =>
+      items
+        .map(x => {
+          const p = paid.find(p => p.itemUid === x.uid);
+          return `${x.listUid === L ? "home" : "party"} ${x.qty}${x.unit} ${x.checked ? "bought" : "open"}${x.price >= 0 ? ` at ${x.price}` : ""}${p?.total >= 0 ? ` paid ${p.total} off ${p.discount}` : ""}${x.note ? ` (${x.note})` : ""}`;
+        })
+        .sort()
+        .join(", ");
+    return [say(h.view("my_items"), h.view("my_paid")), say(shown.items, shown.paid ?? [])];
+  };
+  const add = (listUid: string, itemUid: string, qty: number, unit: string, note = ""): Go => [
+      "addItemWithUnit",
+      { listUid, itemUid, name: "Milk", qty, unit, note },
+    ],
+    buy = (itemUid: string): Go => ["checkItemAt", { itemUid, checked: true, storeUid: "store-001" }],
+    move = (itemUid: string, listUid: string): Go => ["moveItem", { itemUid, listUid }],
+    A = "item-aaaa",
+    B = "item-bbbb";
+  const is = (name: string, all: Go[], want: string) => {
+    const [rules, device] = after(...all);
+    check(name, rules === want && device === want, `rules: ${rules}\n      device: ${device}\n      wanted: ${want}`);
+  };
+  is(
+    "an item moved to a list deleted meanwhile stays",
+    [add(L, A, 1, "L"), ["deleteList", { listUid: P }], move(A, P)],
+    "home 1L open",
+  );
+  is(
+    "1 L and 500 mL moved together are 1500 mL",
+    [add(L, A, 1, "L"), add(P, B, 500, "mL"), move(B, L)],
+    "home 1500mL open",
+  );
+  is(
+    "…and 500 g with 1500 g 2 kg, once one is in kg",
+    [add(L, A, 1, "kg"), add(P, B, 1000, "g"), move(B, L)],
+    "home 2kg open",
+  );
+  is(
+    "what can't be added up stays two items",
+    [add(L, A, 1, "L"), add(P, B, 2, "pack"), move(B, L)],
+    "home 1L open, home 2pack open",
+  );
+  is(
+    "a bare name is any amount of it",
+    [add(L, A, 1, ""), add(P, B, 2, "L", "whole"), move(B, L)],
+    "home 2L open (whole)",
+  );
+  is(
+    "open to a list where it was bought",
+    [add(L, A, 1, "L"), buy(A), add(P, B, 2, "L"), move(B, L)],
+    "home 1L bought, home 2L open",
+  );
+  is(
+    "bought to a list where it is still open",
+    [add(L, A, 1, "L"), add(P, B, 2, "L"), buy(B), move(B, L)],
+    "home 1L open, home 2L bought",
+  );
+  is(
+    "…and back again",
+    [add(L, A, 1, "L"), add(P, B, 2, "L"), buy(B), move(B, L), move(B, P)],
+    "home 1L open, party 2L bought",
+  );
+  is(
+    "bought to a list where it was bought",
+    [add(L, A, 1, "L"), buy(A), add(P, B, 2, "L"), buy(B), move(B, L)],
+    "home 1L bought, home 2L bought",
+  );
+  const paid: Go[] = [
+    add(P, B, 2, ""),
+    buy(B),
+    ["setPrice", { itemUid: B, cents: 300 }],
+    ["setPaid", { itemUid: B, total: 500, discount: 100, qty: 2, unit: "", currency: "USD" }],
+  ];
+  is("what was paid moves along", [...paid, move(B, L)], "home 2 bought at 300 paid 500 off 100");
+  const back = {
+    listUid: P,
+    itemUid: "item-cccc",
+    name: "Milk",
+    qty: 2,
+    unit: "",
+    note: "",
+    sectionUid: "",
+    checked: true,
+  };
+  const was = {
+    checkAt: T0 + 5,
+    boughtAt: "store-001",
+    price: 300,
+    total: 500,
+    discount: 100,
+    paidQty: 2,
+    paidUnit: "",
+  };
+  const rest = { sizeQty: 0, sizeUnit: "", currency: "USD" };
+  is(
+    "…and comes back with an item removed by mistake, beside one added since",
+    [...paid, ["deleteItem", { itemUid: B }], add(P, A, 1, ""), ["restoreItem", { ...back, ...was, ...rest }]],
+    "party 1 open, party 2 bought at 300 paid 500 off 100",
+  );
+  is("1 L added to 500 mL on a list is 1500 mL", [add(L, A, 500, "mL"), add(L, B, 1, "L")], "home 1500mL open");
+  is(
+    "a price of its own isn't lost in another",
+    [add(L, A, 1, ""), add(P, B, 1, ""), ["setPrice", { itemUid: B, cents: 250 }], move(B, L)],
+    "home 1 open, home 1 open at 250",
   );
 }
 

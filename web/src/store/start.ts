@@ -213,6 +213,24 @@ export async function verify(again = false): Promise<{ reached: boolean; saved: 
 
 let hiddenAt = 0;
 
+/**
+ * Signal is back, but the connection from before may be dead without saying so, and a change sent on it waits for all of
+ * SEND_TIMEOUT_MS: someone else in the store still sees milk to get. So for a while the first waiting change has less
+ * time, and then goes over a new connection. Sent twice, it counts once.
+ */
+const HURRY_MS = 2500;
+function hurry(rounds = 4) {
+  const first = app.outbox[0] && idOf(app.outbox[0]),
+    gen = app.sendGen;
+  if (!first || !rounds) return;
+  setTimeout(() => {
+    if (!app.outbox[0] || app.sendGen !== gen) return;
+    if (idOf(app.outbox[0]) !== first || !app.sending) return hurry(rounds - 1);
+    console.info("[list] reconnect: online again, and a change got no answer");
+    connect();
+  }, HURRY_MS);
+}
+
 /** quiet: the page has no window (widgets.ts). What only a person at the screen has a use for waits for the next one. */
 export function start(quiet = false) {
   startBack();
@@ -244,6 +262,7 @@ export function start(quiet = false) {
   addEventListener("online", () => {
     retryIfDown(0, "online event");
     void send();
+    hurry();
     names();
   });
   document.addEventListener("visibilitychange", () => {

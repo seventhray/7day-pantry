@@ -7,6 +7,12 @@ const eq = (text: string, want: object) => {
   if (!ok) failed++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${JSON.stringify(text)}${ok ? "" : `  got ${JSON.stringify(got)}`}`);
 };
+// A thousand, by what is measured: the sign may be either.
+eq("1,000 g sugar", { name: "Sugar", qty: 1000, unit: "g", note: "" });
+eq("1.000 g sugar", { name: "Sugar", qty: 1000, unit: "g", note: "" });
+eq("sugar 1,500 ml", { name: "Sugar", qty: 1500, unit: "mL", note: "" });
+eq("1,500 kg beef", { name: "Beef", qty: 1500, unit: "g", note: "" });
+eq("Vitamin D 1,000 IU", { name: "Vitamin D 1,000 IU", qty: 1, unit: "", note: "" });
 eq("milk", { name: "Milk", qty: 1, unit: "", note: "" });
 eq("2 milk", { name: "Milk", qty: 2, unit: "", note: "" });
 eq("2x milk", { name: "Milk", qty: 2, unit: "", note: "" });

@@ -70,6 +70,7 @@ import LoadBoxReducer from "./load_box_reducer";
 import LoadDoneReducer from "./load_done_reducer";
 import LoadRowsReducer from "./load_rows_reducer";
 import LoadStartReducer from "./load_start_reducer";
+import MoveItemReducer from "./move_item_reducer";
 import MovePartReducer from "./move_part_reducer";
 import NameDeviceReducer from "./name_device_reducer";
 import NewCodeReducer from "./new_code_reducer";
@@ -99,6 +100,7 @@ import RenameMemberReducer from "./rename_member_reducer";
 import RenameStoreReducer from "./rename_store_reducer";
 import ReplaceLogReducer from "./replace_log_reducer";
 import ReportSyncReducer from "./report_sync_reducer";
+import RestoreItemReducer from "./restore_item_reducer";
 import SealChangeReducer from "./seal_change_reducer";
 import SeedAccountsReducer from "./seed_accounts_reducer";
 import SeedDefaultsReducer from "./seed_defaults_reducer";
@@ -489,6 +491,7 @@ const reducersSchema = __reducers(
   __reducerSchema("load_done", LoadDoneReducer),
   __reducerSchema("load_rows", LoadRowsReducer),
   __reducerSchema("load_start", LoadStartReducer),
+  __reducerSchema("move_item", MoveItemReducer),
   __reducerSchema("move_part", MovePartReducer),
   __reducerSchema("name_device", NameDeviceReducer),
   __reducerSchema("new_code", NewCodeReducer),
@@ -518,6 +521,7 @@ const reducersSchema = __reducers(
   __reducerSchema("rename_store", RenameStoreReducer),
   __reducerSchema("replace_log", ReplaceLogReducer),
   __reducerSchema("report_sync", ReportSyncReducer),
+  __reducerSchema("restore_item", RestoreItemReducer),
   __reducerSchema("seal_change", SealChangeReducer),
   __reducerSchema("seed_accounts", SeedAccountsReducer),
   __reducerSchema("seed_defaults", SeedDefaultsReducer),

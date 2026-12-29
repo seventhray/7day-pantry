@@ -1613,6 +1613,11 @@ try {
   );
 
   // Chicken: priced by the pound, sold in odd weights, and this receipt doesn't say how much
+  // An amount adds to the one there is: without the chicken of before.
+  await edit(bob, "Chicken");
+  await bob.waitForSelector("button.danger");
+  await bob.evaluate(() => (document.querySelector("button.danger") as HTMLElement).click());
+  await sleep(300);
   await bob.type("input[aria-label='Add an item']", "Chicken 24 oz");
   await bob.keyboard.press("Enter");
   await sleep(300);

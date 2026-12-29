@@ -1,10 +1,11 @@
 // Lists, items, and what the household remembers of them.
-import { type ForRecipe, type Item, asSpelled, namesOf } from "../overlay.ts";
+import { type ForRecipe, type Item, type Paid, asSpelled, namesOf } from "../overlay.ts";
 import { LIST_KEY, app, bump, n, newId } from "./base.ts";
 import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
 import { sectionIn } from "../../../shared/speech.ts";
+import { joins } from "../../../shared/totals.ts";
 import { keyOf } from "../parse.ts";
 import { t, many } from "../words.ts";
 
@@ -145,65 +146,83 @@ export const setPaid = (
 
 /** Remove an item, keeping it for six seconds so it can be put back. */
 export function removeItem(item: Item) {
+  const paid = paidFor(item);
   queue("deleteItem", { itemUid: item.uid });
-  offerUndo(t("Removed {name}", { name: item.name }), () => {
-    putBack(item);
-  });
+  offerUndo(t("Removed {name}", { name: item.name }), () => putBack(item, paid));
 }
 
-/**
- * Put an item back as it was, on a list (its own, or another when moving): name, quantity, note, recipes, section, and
- * bought or not.
- */
-function putBack(x: Item, listUid = x.listUid) {
+/** What was paid for an item, to put back with it. */
+const paidFor = (x: Item) => shown().paid?.find(p => p.itemUid === x.uid);
+
+/** Put a removed item back as it was: amount, note, recipes, section, bought or not, and what was paid. */
+function putBack(x: Item, paid?: Paid) {
   const itemUid = newId();
-  queue("addItemWithUnit", { listUid, itemUid, name: x.name, qty: x.qty, note: x.note, unit: x.unit });
+  queue("restoreItem", {
+    listUid: x.listUid,
+    itemUid,
+    name: x.name,
+    qty: x.qty,
+    unit: x.unit,
+    note: x.note,
+    sectionUid: x.sectionUid,
+    checked: x.checked,
+    checkAt: x.checkAt,
+    boughtAt: x.boughtAt,
+    price: x.price,
+    total: paid?.total ?? -1,
+    discount: paid?.discount ?? 0,
+    paidQty: paid?.qty ?? 0,
+    paidUnit: paid?.unit ?? "",
+    sizeQty: paid?.sizeQty ?? 0,
+    sizeUnit: paid?.sizeUnit ?? "",
+    currency: paid?.currency ?? "",
+  });
   linkRecipes([{ itemUid, recipes: x.recipes ?? [] }]);
-  if (x.sectionUid) queue("setSection", { itemUid, sectionUid: x.sectionUid });
-  if (x.checked) queue("checkItemAt", { itemUid, checked: true, storeUid: x.boughtAt });
-  if (x.checked && x.price >= 0) queue("setPrice", { itemUid, cents: x.price });
-  return itemUid;
 }
 
 /** Several items at once, from Select on the list. One Undo puts them all back. */
 export function removeItems(items: Item[]) {
+  const paid = items.map(paidFor);
   for (const x of items) queue("deleteItem", { itemUid: x.uid });
   offerUndo(
     items.length === 1
       ? t("Removed {name}", { name: items[0].name })
       : many(items.length, "Removed {n} item", "Removed {n} items"),
     () => {
-      for (const x of items) putBack(x);
+      items.forEach((x, i) => putBack(x, paid[i]));
     },
   );
 }
 
 export function moveItems(items: Item[], listUid: string, listName: string) {
-  // The other list merges a same-named open item into its own, and the moved row's id becomes another name for that
-  // item. So Undo never deletes there: an item the list already had goes back to its own quantity and unit; only an
-  // item the move brought is taken off (Undo deleted the other list's Milk).
-  const there = shown().items.filter(y => y.listUid === listUid && !y.checked);
-  const plan = items.map(x => ({ x, had: x.checked ? undefined : there.find(y => y.key === x.key) }));
-  const made = plan.map(({ x }) => {
-    queue("deleteItem", { itemUid: x.uid });
-    return putBack(x, listUid);
+  // An item keeps its place in everything: it is moved, not removed and added. Only one that becomes part of the same
+  // item there is gone, and Undo gives both their own amounts back.
+  const plan = items.map(x => {
+    const joined = joins(shown().items, { ...x, listUid }),
+      paid = paidFor(x);
+    queue("moveItem", { itemUid: x.uid, listUid });
+    return { x, paid, had: joined?.into, unit: joined?.unit };
   });
   offerUndo(many(items.length, "Moved {n} item to {list}", "Moved {n} items to {list}", { list: listName }), () => {
-    plan.forEach(({ x, had }, i) => {
-      if (had) {
-        editItem(had.uid, had.name, had.qty, had.note, 2 | 4);
-        linkRecipes([
-          {
-            itemUid: had.uid,
-            recipes: (x.recipes ?? [])
-              .filter(r => !had.recipes?.some(h => h.uid === r.uid))
-              .map(r => ({ ...r, line: "" })),
-          },
-        ]);
-        if (had.unit !== x.unit) queue("setUnit", { itemUid: had.uid, unit: had.unit });
-      } else queue("deleteItem", { itemUid: made[i] });
-      putBack(x);
-    });
+    for (const { x, paid, had, unit } of plan) {
+      if (!had) {
+        queue("moveItem", { itemUid: x.uid, listUid: x.listUid });
+        continue;
+      }
+      editItem(had.uid, had.name, had.qty, had.note, 2 | 4);
+      if (had.unit !== unit) queue("setUnit", { itemUid: had.uid, unit: had.unit });
+      linkRecipes([
+        {
+          itemUid: had.uid,
+          recipes: (x.recipes ?? [])
+            .filter(r => !had.recipes?.some(h => h.uid === r.uid))
+            .map(r => ({ ...r, line: "" })),
+        },
+      ]);
+      // Not there as part of the other after all, where another device changed that one first: then it is still itself.
+      queue("deleteItem", { itemUid: x.uid });
+      putBack(x, paid);
+    }
   });
 }
 
