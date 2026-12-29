@@ -88,6 +88,7 @@ const MOVES: Record<string, string> = {
   storeSite: "storeUid",
   householdRegion: "householdId",
   section: "uid",
+  sectionIcon: "sectionUid",
   itemOption: "uid",
   purchase: "id",
   itemPaid: "itemUid",

@@ -152,6 +152,18 @@ export const section = table(
   },
 );
 
+// The picture a household picked for a section, by its name in the app (web/src/screens/SectionIcon.tsx). None: the one
+// that fits the section's name. Beside section, as store_site is beside store.
+export const sectionIcon = table(
+  { name: "section_icon" },
+  {
+    sectionUid: t.string().primaryKey(),
+    householdId: t.u64().index("btree"),
+    icon: t.string(),
+    at: t.u64(),
+  },
+);
+
 // A product an item can be bought as at one store: at most one per item name and store. Kept by name, so it is there
 // the next time the item is added.
 export const itemOption = table(
@@ -680,6 +692,7 @@ export const spacetimedb = schema({
   storeSite,
   householdRegion,
   section,
+  sectionIcon,
   itemOption,
   purchase,
   itemPaid,

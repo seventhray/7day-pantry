@@ -196,6 +196,26 @@ export const addSection = spacetimedb.reducer(
 );
 
 /**
+ * A section's picture, by the name the app has for it. The app may come to have more of them: a device that doesn't know
+ * the name draws the usual one.
+ */
+export const setSectionIcon = spacetimedb.reducer(
+  { changeId: t.string(), clientAt: t.u64(), sectionUid: t.string(), icon: t.string() },
+  (ctx, { changeId, clientAt, sectionUid, icon }) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, changeId)) return;
+    if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
+    if (!/^[a-z-]{1,20}$/.test(icon)) throw new SenderError("a bad section icon");
+    const sec = ctx.db.section.uid.find(sectionUid),
+      old = ctx.db.sectionIcon.sectionUid.find(sectionUid);
+    if (!sec || sec.householdId !== m.householdId || (old && clientAt < old.at)) return;
+    const row = { sectionUid, householdId: m.householdId, icon, at: clientAt };
+    if (old) ctx.db.sectionIcon.sectionUid.update(row);
+    else ctx.db.sectionIcon.insert(row);
+  },
+);
+
+/**
  * The walking order of sections, as a JSON array of section uids: a store's own order, or the household's (storeUid
  * '').
  */

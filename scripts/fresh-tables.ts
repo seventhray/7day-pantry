@@ -51,6 +51,7 @@ export const WORDS = [
   "store_site",
   "household_region",
   "section",
+  "section_icon",
   "item_option",
   "purchase",
   "item_paid",

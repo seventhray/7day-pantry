@@ -709,6 +709,39 @@ check(
   "…which can be changed right there, with a way back",
   (await until(ann, s => s.includes("Back"))) && !!(await ann.$("input[aria-label='Name of the list Groceries']")),
 );
+check("…and the only list has no button to delete it", !(await ann.$(".listrow button")));
+await clickText(ann, "Back");
+await until(ann, s => s.includes("New list"));
+await clickText(ann, "New list");
+await ann.waitForSelector(".sheet input");
+await ann.type(".sheet input", "Party");
+await ann.keyboard.press("Enter");
+await until(ann, s => s.startsWith("Party") || s.includes("Party"));
+await sleep(300);
+await ann.click(".list-name");
+await until(ann, s => s.includes("Edit lists"));
+await clickText(ann, "Edit lists");
+await ann.waitForSelector("button[aria-label='Delete Party']");
+await ann.click("button[aria-label='Delete Party']");
+check(
+  "a list can be deleted, and the app asks first",
+  await until(ann, s => s.includes("Delete Party? Items on this list will not be deleted from history.")),
+);
+await ann.click(".confirm .danger-fill");
+check(
+  "…then it is gone, and the one that is left is on screen",
+  await ann
+    .waitForFunction(
+      () =>
+        document.querySelectorAll(".listrow").length === 1 &&
+        document.querySelector(".list-name")?.textContent?.endsWith("Groceries"),
+      { timeout: 5000 },
+    )
+    .then(
+      () => true,
+      () => false,
+    ),
+);
 await clickText(ann, "Back");
 await until(ann, s => s.includes("New list"));
 await clickText(ann, "Done");

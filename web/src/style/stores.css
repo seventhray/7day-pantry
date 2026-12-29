@@ -67,6 +67,16 @@ select {
   background: var(--bg);
   max-width: 45%;
 }
+/* A name has the line to itself, but for its bin. The store is below. */
+@media (max-width: 480px) {
+  .listrow > select {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .listrow:has(> select) {
+    margin-bottom: calc(var(--u) * 12);
+  }
+}
 .hidden-note {
   display: block;
   margin: calc(var(--u) * 8) auto 0;

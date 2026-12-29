@@ -5,6 +5,28 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.22.0, December 29, 2026
+
+New:
+
+- The app is in Dutch, Polish, Turkish and Indonesian, translated automatically. It reads lists and recipes in these languages, with their own
+  units and amounts in words: "1 pond gehakt" is 500 g, "25 dag szynki" is 250 g, and "yarım kilo domates" is 500 g of tomatoes.
+- In Polish an item gets its usual name back after an amount: "2 kg ziemniaków" goes on the list as "Ziemniaki".
+- You can pick the icon of each section. It is in More, Stores, under "Aisle order", and everyone in the household sees it.
+
+- You can delete a list, in Edit lists or in Settings. The items on it go too, and all of them stay in History.
+
+Changed:
+
+- In German "25 dag" counts as 250 g and "1 Pfund" as 500 g.
+
+Fixed:
+
+- In Malayalam the button to import recipes moved to a second line with some fonts.
+
+For people who run a server: the rules number goes from 7 to 8. Devices with an older version ask to be opened again, and a server that has run
+this version can't go back to 1.21.
+
 ## 1.21.0, December 28, 2026
 
 New:

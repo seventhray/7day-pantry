@@ -1227,6 +1227,7 @@ msgid "Name of the category {name}"
 msgstr "{name} श्रेणी का नाम"
 
 #: screens/Categories.tsx
+#: screens/Lists.tsx
 #, python-brace-format
 msgid "Delete {name}"
 msgstr "{name} मिटाएँ"
@@ -1234,6 +1235,7 @@ msgstr "{name} मिटाएँ"
 #: screens/Categories.tsx
 #: screens/EditItem.tsx
 #: screens/Household.tsx
+#: screens/Lists.tsx
 #: screens/Plight.tsx
 #: screens/Recipes.tsx
 msgid "Delete"
@@ -3133,6 +3135,11 @@ msgstr "दुकान जोड़ें"
 
 #: screens/Lists.tsx
 #, python-brace-format
+msgid "Delete {list}? Items on this list will not be deleted from history."
+msgstr "{list} हटाएँ? इस लिस्ट के आइटम पुराने आइटम से नहीं हटेंगे।"
+
+#: screens/Lists.tsx
+#, python-brace-format
 msgid "Name of the list {list}"
 msgstr "लिस्ट {list} का नाम"
 
@@ -3170,6 +3177,10 @@ msgstr "{store} बदलें"
 #: screens/Lists.tsx
 msgid "Aisle order"
 msgstr "दुकान में रास्तों का क्रम"
+
+#: screens/Lists.tsx
+msgid "Tap an icon to change it."
+msgstr "आइकॉन बदलने के लिए उस पर टैप करें।"
 
 #: screens/Lists.tsx
 msgid "Aisle order for"
@@ -3472,8 +3483,8 @@ msgid "Lists, tabs, screen, currency, units"
 msgstr "लिस्ट, टैब, स्क्रीन, मुद्रा, इकाइयाँ"
 
 #: screens/Menu.tsx
-msgid "Add or reorder stores, set aisle order"
-msgstr "दुकानें जोड़ें या उनका क्रम बदलें, दुकान में रास्तों का क्रम तय करें"
+msgid "Order, aisles, icons"
+msgstr "क्रम, सेक्शन, आइकन"
 
 #: screens/Menu.tsx
 msgid "Import and Sort"
@@ -5038,6 +5049,181 @@ msgstr "कीमत जोड़ें"
 #, python-brace-format
 msgid "Edit {item}"
 msgstr "{item} बदलें"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Apple"
+msgstr "सेब"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Carrot"
+msgstr "गाजर"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Leaf"
+msgstr "पत्ता"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Bread"
+msgstr "ब्रेड"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wheat"
+msgstr "गेहूँ"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Fish"
+msgstr "मछली"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Drumstick"
+msgstr "चिकन लेग"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cheese"
+msgstr "चीज़"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Milk"
+msgstr "दूध"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Egg"
+msgstr "अंडा"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Snowflake"
+msgstr "बर्फ़ का फाहा"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Ice cream"
+msgstr "आइसक्रीम"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Jar"
+msgstr "जार"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Can"
+msgstr "डिब्बाबंद"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shaker"
+msgstr "नमकदानी"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pot"
+msgstr "पतीला"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cookie"
+msgstr "बिस्किट"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Candy"
+msgstr "टॉफ़ी"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Glass"
+msgstr "गिलास"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Coffee"
+msgstr "कॉफ़ी"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wine"
+msgstr "वाइन"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Spray bottle"
+msgstr "स्प्रे बोतल"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Soap"
+msgstr "साबुन"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Light bulb"
+msgstr "बल्ब"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Baby bottle"
+msgstr "दूध की बोतल"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Paw"
+msgstr "पंजा"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pill"
+msgstr "गोली"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shirt"
+msgstr "शर्ट"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pencil"
+msgstr "पेंसिल"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Flower"
+msgstr "फूल"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Box"
+msgstr "डिब्बा"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Basket"
+msgstr "टोकरी"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Heart"
+msgstr "दिल"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Star"
+msgstr "तारा"
+
+#: screens/SectionIcon.tsx
+#, python-brace-format
+msgid "Icon for {section}"
+msgstr "{section} का आइकॉन"
 
 #: screens/Settings.tsx
 #: screens/Stores.tsx

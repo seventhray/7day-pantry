@@ -9,7 +9,7 @@ import { headsOf, sameKind, singular } from "./foods.ts";
 import { digitsAs, narrow } from "./digits.ts";
 import { inPlainDigits, METRIC_SIGNS, metricOf } from "./signs.ts";
 import { amountFirst, ingredientItem, nameFirst } from "./ingredients.ts";
-import { either, forSpeech, headOf, inFigures, speech } from "./speech.ts";
+import { either, forSpeech, headOf, inFigures, inOurUnits, saysAmounts, speech } from "./speech.ts";
 
 // ---- amounts
 
@@ -222,10 +222,12 @@ export function amountOf(
   line: string,
   low = false,
 ): { n: number; family: Family; unit: string; rest: string; inner?: string } {
-  const text = amountFirst(
-    String(line ?? "")
-      .replace(/\s+/g, " ")
-      .trim(),
+  const text = inOurUnits(
+    amountFirst(
+      String(line ?? "")
+        .replace(/\s+/g, " ")
+        .trim(),
+    ),
   );
   const m = inFigures(text).match(AMOUNT());
   if (!m) return { n: 1, family: "count", unit: "", rest: text };
@@ -275,7 +277,7 @@ const nice = (x: number) => {
 /** The line with its amount scaled: "2 cups flour" at 1.5 is "3 cups flour"; "1 egg" at 0.5 is "½ egg". */
 export function scaleLine(line: string, factor: number): string {
   if (factor === 1) return line;
-  if (speech?.amounts && inFigures(line) !== inPlainDigits(line)) line = inFigures(line).replace(/\s+/g, " ").trim();
+  if (saysAmounts() && inFigures(line) !== inPlainDigits(line)) line = inFigures(line).replace(/\s+/g, " ").trim();
   const last = nameFirst(line);
   if (last) {
     const n = last.n.match(new RegExp(String.raw`^(${ONE})(?:\D*?(${ONE}))?$`, "u")),

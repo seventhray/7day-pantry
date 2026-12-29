@@ -253,6 +253,7 @@ export const WORDS = [
   "KnownItems",
   "Stores",
   "Sections",
+  "SectionIcons",
   "Options",
   "Prices",
   "StorePrices",

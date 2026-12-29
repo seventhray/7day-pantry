@@ -6,7 +6,7 @@
 import { narrow } from "./digits.ts";
 import { METRIC_SIGNS } from "./signs.ts";
 import { capital, UNSPACED, upTo, WORD_END, WORD_GAP, WORD_START } from "./letters.ts";
-import { either, forSpeech, inFigures, speech } from "./speech.ts";
+import { asNamed, either, forSpeech, inFigures, speech } from "./speech.ts";
 
 const NUM = String.raw`(?:\d+\s*[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?|[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])`;
 const UNITS = [
@@ -188,7 +188,8 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
   if (!said || /[:：]$/.test(said) || HEADING.test(said)) return null;
   const last = nameFirst(said),
     lineText = last ? said.slice(0, last.name.length) : said;
-  let s = narrow(lineText.slice(LEAD.exec(inFigures(lineText))?.[0].length ?? 0));
+  const lead = LEAD.exec(inFigures(lineText))?.[0].length ?? 0;
+  let s = narrow(lineText.slice(lead));
   for (let i = 0; i < 3; i++) s = s.replace(HOW, m => (/,\s+$/.test(m) ? m : ""));
   s = s
     .replace(/\([^)]*\)/g, " ") // (15 oz), (optional)
@@ -198,6 +199,7 @@ export function ingredientItem(raw: string): { name: string; note: string; pantr
     .trim()
     .replace(/[.:]$/, "");
   if (DONE) s = s.replace(DONE, "") || s;
+  if (lead || last) s = asNamed(s);
   if (!s || (/^\d/.test(s) && s.length < 3)) return null;
   return { name: upTo(capital(s), 80), note: upTo(said, 200), pantry: PANTRY.test(s) };
 }

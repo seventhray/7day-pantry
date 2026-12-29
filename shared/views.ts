@@ -12,6 +12,7 @@ export const VIEWS = [
   "my_applied_changes",
   "my_stores",
   "my_sections",
+  "my_section_icons",
   "my_options",
   "my_prices",
   "my_store_prices",

@@ -130,6 +130,7 @@ export const addList = (name: string) => {
 };
 
 export const renameList = (listUid: string, name: string) => queue("renameList", { listUid, name });
+export const deleteList = (listUid: string) => queue("deleteList", { listUid });
 export const setListStore = (listUid: string, storeUid: string) => queue("setListStore", { listUid, storeUid });
 export const setSection = (itemUid: string, sectionUid: string) => queue("setSection", { itemUid, sectionUid });
 export const setPrice = (itemUid: string, cents: number) => queue("setPrice", { itemUid, cents });

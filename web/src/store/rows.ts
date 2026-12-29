@@ -68,6 +68,7 @@ export function fromServer(c: DbConnection): Snapshot {
     (a: any, b: any) => Number(a.at - b.at) || (a.hk < b.hk ? -1 : 1),
   ) as any[])
     links.set(r.itemUid, [...(links.get(r.itemUid) ?? []), { uid: r.recipeUid, name: r.name, line: r.line }]);
+  const icons = new Map([...db.mySectionIcons.iter()].map((x: any): [string, string] => [x.sectionUid, x.icon]));
   const packs = new Map(
     [...db.myOfferPacks.iter()].map((x: any): [string, Pack] => [
       x.offerUid,
@@ -117,7 +118,12 @@ export function fromServer(c: DbConnection): Snapshot {
       sectionOrder: parseOrder(x.sectionOrder),
       uses: x.uses ?? 0,
     })),
-    sections: [...db.mySections.iter()].map((x: any) => ({ uid: x.uid, name: x.name, position: x.position })),
+    sections: [...db.mySections.iter()].map((x: any) => ({
+      uid: x.uid,
+      name: x.name,
+      position: x.position,
+      ...(icons.has(x.uid) ? { icon: icons.get(x.uid) } : {}),
+    })),
     options: [...db.myOptions.iter()].map((o: any) => ({
       uid: o.uid,
       key: o.key,

@@ -104,6 +104,7 @@ export function endNow(ctx: any, id: bigint, why = DELETED) {
   for (const x of [...ctx.db.itemPaid.householdId.filter(id)]) ctx.db.itemPaid.itemUid.delete(x.itemUid);
   for (const x of [...ctx.db.offerPack.householdId.filter(id)]) ctx.db.offerPack.offerUid.delete(x.offerUid);
   for (const x of [...ctx.db.storeSite.householdId.filter(id)]) ctx.db.storeSite.storeUid.delete(x.storeUid);
+  for (const x of [...ctx.db.sectionIcon.householdId.filter(id)]) ctx.db.sectionIcon.sectionUid.delete(x.sectionUid);
   for (const x of [...ctx.db.feedback.householdId.filter(id)]) ctx.db.feedback.id.delete(x.id);
   ctx.db.householdState.householdId.delete(id);
   ctx.db.codeMade.householdId.delete(id);

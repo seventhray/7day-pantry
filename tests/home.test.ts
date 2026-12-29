@@ -73,6 +73,8 @@ const lists: string[] = [],
   meals: string[] = [],
   sections: string[] = [],
   ids: string[] = [];
+/** The first list, which the scenes below add to. */
+let kept = "";
 const some = (a: string[]) => (a.length && rnd(12) ? pick(a) : uid()),
   made = (a: string[]) => {
     const u = uid();
@@ -146,6 +148,7 @@ const MADE: [number, () => [string, Record<string, unknown>]][] = [
   [2, () => ["setSection", { itemUid: some(items), sectionUid: some(sections) }]],
   [1, () => ["addList", { listUid: made(lists), name: pick(["Party", "Camping", ""]) }]],
   [1, () => ["renameList", { listUid: some(lists), name: "List " + rnd(9) }]],
+  [1, () => ["deleteList", { listUid: some(lists.filter(l => l !== kept)) }]],
   [1, () => ["setListStore", { listUid: some(lists), storeUid: some(stores) }]],
   [
     2,
@@ -209,6 +212,7 @@ const MADE: [number, () => [string, Record<string, unknown>]][] = [
   [1, () => ["learnReceipt", { pairs: [{ text: "GV MLK " + rnd(9), name: "Milk" }] }]],
   [1, () => ["noteReceipt", { print: "0123456789abcde" + rnd(9) }]],
   [1, () => ["addSection", { sectionUid: made(sections), name: pick(["Pets", "Garden"]) }]],
+  [1, () => ["setSectionIcon", { sectionUid: some(sections), icon: pick(["leaf", "ice-cream"]) }]],
   [
     1,
     () => ["setSectionOrder", { storeUid: rnd(2) ? some(stores) : "", order: JSON.stringify([...sections].reverse()) }],
@@ -243,6 +247,7 @@ const ann = await connect(),
   join = code(),
   first = uid();
 lists.push(first);
+kept = first;
 for (const p of [ann, bob])
   await new Promise<void>(r =>
     p.c
@@ -959,6 +964,7 @@ check(
     5: "8e6ffd317cf3b331",
     6: "8e6ffd317cf3b331",
     7: "8e6ffd317cf3b331",
+    8: "8e6ffd317cf3b331",
   } as Record<number, string>;
   check(
     "a fixed log comes out as it always has under these rules",

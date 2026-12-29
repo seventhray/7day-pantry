@@ -43,6 +43,30 @@ export const OTHERS = {
     texts: () => import("./languages/pt-BR.po"),
     speech: () => import("./languages/pt-BR.ts"),
   },
+  nl: {
+    flags: "🇳🇱🇧🇪",
+    name: "Nederlands",
+    texts: () => import("./languages/nl.po"),
+    speech: () => import("./languages/nl.ts"),
+  },
+  pl: {
+    flags: "🇵🇱",
+    name: "Polski",
+    texts: () => import("./languages/pl.po"),
+    speech: () => import("./languages/pl.ts"),
+  },
+  tr: {
+    flags: "🇹🇷",
+    name: "Türkçe",
+    texts: () => import("./languages/tr.po"),
+    speech: () => import("./languages/tr.ts"),
+  },
+  id: {
+    flags: "🇮🇩",
+    name: "Bahasa Indonesia",
+    texts: () => import("./languages/id.po"),
+    speech: () => import("./languages/id.ts"),
+  },
   hi: {
     flags: "🇮🇳",
     name: "हिन्दी",

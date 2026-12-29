@@ -403,6 +403,9 @@ export type MySealedKey = __Infer<typeof MySealedKey>;
 export const MySealedTail = __t.object("MySealedTail", {});
 export type MySealedTail = __Infer<typeof MySealedTail>;
 
+export const MySectionIcons = __t.object("MySectionIcons", {});
+export type MySectionIcons = __Infer<typeof MySectionIcons>;
+
 export const MySections = __t.object("MySections", {});
 export type MySections = __Infer<typeof MySections>;
 
@@ -706,6 +709,14 @@ export const Section = __t.object("Section", {
   position: __t.u32(),
 });
 export type Section = __Infer<typeof Section>;
+
+export const SectionIcon = __t.object("SectionIcon", {
+  sectionUid: __t.string(),
+  householdId: __t.u64(),
+  icon: __t.string(),
+  at: __t.u64(),
+});
+export type SectionIcon = __Infer<typeof SectionIcon>;
 
 export const ServerRules = __t.object("ServerRules", {
   id: __t.u32(),

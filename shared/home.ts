@@ -33,8 +33,8 @@ const rules = all as unknown as Record<string, unknown>;
 // 2, 2026-12-23: another device of a person's, and signing one out. 3, the same day: a store's price stays with the
 // store; weight is not volume. 4: a second note joins the first. 5: an invite outlasts a new key made for a recovery
 // code, and nothing else. 6, 2026-12-24: a price with no size. 7, 2026-12-23: the recipes an item is for is not
-// multiplied by a weight, unless it was typed for a pound
-export const RULES = 7;
+// multiplied by a weight, unless it was typed for a pound. 8: a section's icon, and lists can be deleted
+export const RULES = 8;
 /** Every household is number 1 on its own phones. */
 const HOME = 1n,
   READER = new Who("00");

@@ -1226,6 +1226,7 @@ msgid "Name of the category {name}"
 msgstr "Nombre de la categoría {name}"
 
 #: screens/Categories.tsx
+#: screens/Lists.tsx
 #, python-brace-format
 msgid "Delete {name}"
 msgstr "Eliminar {name}"
@@ -1233,6 +1234,7 @@ msgstr "Eliminar {name}"
 #: screens/Categories.tsx
 #: screens/EditItem.tsx
 #: screens/Household.tsx
+#: screens/Lists.tsx
 #: screens/Plight.tsx
 #: screens/Recipes.tsx
 msgid "Delete"
@@ -3132,6 +3134,11 @@ msgstr "Añadir una tienda"
 
 #: screens/Lists.tsx
 #, python-brace-format
+msgid "Delete {list}? Items on this list will not be deleted from history."
+msgstr "¿Eliminar {list}? Los artículos de esta lista no se eliminarán del historial."
+
+#: screens/Lists.tsx
+#, python-brace-format
 msgid "Name of the list {list}"
 msgstr "Nombre de la lista {list}"
 
@@ -3169,6 +3176,10 @@ msgstr "Editar {store}"
 #: screens/Lists.tsx
 msgid "Aisle order"
 msgstr "Orden de los pasillos"
+
+#: screens/Lists.tsx
+msgid "Tap an icon to change it."
+msgstr "Toca un icono para cambiarlo."
 
 #: screens/Lists.tsx
 msgid "Aisle order for"
@@ -3471,8 +3482,8 @@ msgid "Lists, tabs, screen, currency, units"
 msgstr "Listas, pestañas, pantalla, moneda, unidades"
 
 #: screens/Menu.tsx
-msgid "Add or reorder stores, set aisle order"
-msgstr "Añadir u ordenar tiendas, orden de los pasillos"
+msgid "Order, aisles, icons"
+msgstr "Orden, pasillos, iconos"
 
 #: screens/Menu.tsx
 msgid "Import and Sort"
@@ -5037,6 +5048,181 @@ msgstr "Añadir precio"
 #, python-brace-format
 msgid "Edit {item}"
 msgstr "Editar {item}"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Apple"
+msgstr "Manzana"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Carrot"
+msgstr "Zanahoria"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Leaf"
+msgstr "Hoja"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Bread"
+msgstr "Pan"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wheat"
+msgstr "Trigo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Fish"
+msgstr "Pescado"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Drumstick"
+msgstr "Muslo de pollo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cheese"
+msgstr "Queso"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Milk"
+msgstr "Leche"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Egg"
+msgstr "Huevo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Snowflake"
+msgstr "Copo de nieve"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Ice cream"
+msgstr "Helado"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Jar"
+msgstr "Tarro"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Can"
+msgstr "Lata"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shaker"
+msgstr "Salero"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pot"
+msgstr "Olla"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cookie"
+msgstr "Galleta"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Candy"
+msgstr "Caramelo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Glass"
+msgstr "Vaso"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Coffee"
+msgstr "Café"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wine"
+msgstr "Vino"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Spray bottle"
+msgstr "Pulverizador"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Soap"
+msgstr "Jabón"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Light bulb"
+msgstr "Bombilla"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Baby bottle"
+msgstr "Biberón"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Paw"
+msgstr "Huella"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pill"
+msgstr "Pastilla"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shirt"
+msgstr "Camiseta"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pencil"
+msgstr "Lápiz"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Flower"
+msgstr "Flor"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Box"
+msgstr "Caja"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Basket"
+msgstr "Cesta"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Heart"
+msgstr "Corazón"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Star"
+msgstr "Estrella"
+
+#: screens/SectionIcon.tsx
+#, python-brace-format
+msgid "Icon for {section}"
+msgstr "Icono de {section}"
 
 #: screens/Settings.tsx
 #: screens/Stores.tsx

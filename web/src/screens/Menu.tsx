@@ -37,7 +37,7 @@ export function MenuSheet({ onPick, onClose }: { onPick: (s: SheetName) => void;
   const now = loadTheme();
   const entries: [SheetName, string, string, React.ReactNode][] = [
     ["settings", t("Settings"), t("Lists, tabs, screen, currency, units"), <GearIcon />],
-    ["lists", t("Stores"), t("Add or reorder stores, set aisle order"), <StoreIcon />],
+    ["lists", t("Stores"), t("Order, aisles, icons"), <StoreIcon />],
     ["import", t("Import and Sort"), t("Recipes, shopping lists, duplicates"), <ImportIcon />],
     ["household", t("Household"), t("Members, devices, recovery"), <PeopleIcon />],
     [

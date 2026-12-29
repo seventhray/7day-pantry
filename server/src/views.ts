@@ -25,6 +25,7 @@ import {
   receiptName,
   recipe,
   section,
+  sectionIcon,
   spacetimedb,
   store,
   storePrice,
@@ -314,6 +315,15 @@ export const mySections = spacetimedb.view({ name: "my_sections", public: true }
   const m = mine(ctx);
   return m ? [...ctx.db.section.householdId.filter(m.householdId)] : [];
 });
+
+export const mySectionIcons = spacetimedb.view(
+  { name: "my_section_icons", public: true },
+  t.array(sectionIcon.rowType),
+  ctx => {
+    const m = mine(ctx);
+    return m ? [...ctx.db.sectionIcon.householdId.filter(m.householdId)] : [];
+  },
+);
 
 export const myOptions = spacetimedb.view({ name: "my_options", public: true }, t.array(itemOption.rowType), ctx => {
   const m = mine(ctx);

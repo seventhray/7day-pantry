@@ -1,5 +1,6 @@
 // What people type and recipes say in the app's other languages (shared/speech.ts and the words in web/src/languages):
 // amounts, ingredients, times and sections.
+import { languageFile } from "../scripts/words.ts";
 import { ingredientItem } from "../shared/ingredients.ts";
 import { amountOf, scaleLine } from "../shared/purchase.ts";
 import { sectionIn, speak, type Speech } from "../shared/speech.ts";
@@ -17,7 +18,7 @@ const all = (name: string, read: (s: string) => string, of: Record<string, strin
 };
 const use = async (l: string) => {
   const { speech } = (await import(`../web/src/languages/${l}.ts`)) as { speech: Speech };
-  speak(speech);
+  speak(speech, l, languageFile(l).form);
 };
 /** "2 kg Papas" */
 const typed = (s: string) => {
@@ -231,6 +232,222 @@ all("pt-BR: sections", section, {
   "Sorvete de morango": "Frozen",
   "Ração para gatos": "Pets",
   "Pasta de dente": "Personal Care",
+  Zzz: "",
+});
+
+await use("nl");
+all("nl: what is typed into the add box, a pond and an ons too", typed, {
+  "2 kg aardappelen": "2 kg Aardappelen",
+  "3 blikken tomaten": "3 blikken Tomaten",
+  "1 pak melk": "1 pak Melk",
+  "1 pond gehakt": "500 g Gehakt",
+  "2 ons kaas": "200 g Kaas",
+  "anderhalve kilo uien": "1500 g Uien",
+  "gehakt 2 pond": "1000 g Gehakt",
+  "6 eieren": "×6 Eieren",
+  "potje jam": "Potje jam",
+});
+all("nl: ingredients", line, {
+  "900 g kippendijen": "31.75 oz Kippendijen",
+  "4 teentjes knoflook, fijngehakt": "4 clove Knoflook",
+  "3 el olijfolie": "1.5 fl oz Olijfolie",
+  "2 volle eetlepels bloem": "1 fl oz Bloem",
+  "1 theelepel zout": "0.17 fl oz Zout (pantry)",
+  "1 gesnipperde ui": "1 Ui",
+  "2 grote tomaten, in blokjes": "2 Tomaten",
+  "3 ons spekjes": "10.58 oz Spekjes",
+  "ca. 500 g gehakt": "17.64 oz Gehakt",
+  "2 tot 3 wortels": "3 Wortels",
+  "peper en zout naar smaak": "1 Peper en zout (pantry)",
+  "Voor de saus:": "",
+});
+all("nl: a recipe made for more", s => scaleLine(s, 2), {
+  "3 ons spekjes": "600 g spekjes",
+  "1 el azijn": "2 el azijn",
+  "2-3 wortels": "4-6 wortels",
+});
+all("nl: times", minutes, {
+  "Bak 40 tot 45 minuten.": "40 tot 45 minuten=40",
+  "Laat een half uur rusten.": "een half uur=30",
+  "Kook anderhalf uur.": "anderhalf uur=90",
+  "Na drie kwartier": "drie kwartier=45",
+  "1 uur en 15 minuten": "1 uur en 15 minuten=75",
+});
+all("nl: sections", section, {
+  Aardappelen: "Produce",
+  Cherrytomaatjes: "",
+  Trostomaten: "Produce",
+  "Halfvolle melk": "Dairy & Eggs",
+  Eieren: "Dairy & Eggs",
+  Kipfilet: "Meat & Seafood",
+  Volkorenbrood: "Bakery",
+  Sinaasappelsap: "Drinks",
+  "Chocolade met noten": "Snacks",
+  Pindakaas: "Pantry",
+  Vanilleijs: "Frozen",
+  Wasmiddel: "Household",
+  Tandpasta: "Personal Care",
+  Luiers: "Baby",
+  Kattenvoer: "Pets",
+  Zzz: "",
+});
+
+await use("pl");
+all("pl: what is typed into the add box, by the name it has without an amount", typed, {
+  "2 kg ziemniaków": "2 kg Ziemniaki",
+  "25 dag szynki": "250 g Szynka",
+  "1,5 kg mąki pszennej": "1500 g Mąka pszenna",
+  "pół kilo pieczarek": "500 g Pieczarki",
+  "3 puszki kukurydzy": "3 puszki Kukurydza",
+  "10 jajek": "×10 Jajka",
+  "2 butelki wody gazowanej": "2 butelki Woda gazowana",
+  "2 kostki wasabi": "×2 Kostki wasabi",
+  ziemniaków: "Ziemniaków",
+  mleko: "Mleko",
+});
+all("pl: ingredients", line, {
+  "900 g udek z kurczaka": "31.75 oz Udka z kurczaka",
+  "4 ząbki czosnku, posiekane": "4 clove Czosnek",
+  "3 łyżki oliwy": "1.5 fl oz Oliwa",
+  "2 czubate łyżki mąki": "1 fl oz Mąka",
+  "1 łyżeczka soli": "0.17 fl oz Sól (pantry)",
+  "1½ szklanki mleka": "12 fl oz Mleko",
+  "1 duża cebula pokrojona w kostkę": "1 Cebula",
+  "2 liście laurowe": "2 Liście laurowe",
+  "2-3 marchewki": "3 Marchewka",
+  "sól i pieprz do smaku": "1 Sól i pieprz (pantry)",
+  "Na sos:": "",
+});
+all("pl: times", minutes, {
+  "Piecz 40-45 minut.": "40-45 minut=40",
+  "Gotuj od 10 do 15 minut.": "10 do 15 minut=10",
+  "Odstaw na pół godziny.": "pół godziny=30",
+  "Duś półtorej godziny.": "półtorej godziny=90",
+  "1 godzinę i 15 minut": "1 godzinę i 15 minut=75",
+});
+all("pl: sections", section, {
+  Ziemniaki: "Produce",
+  ziemniaków: "Produce",
+  "Świeże pomidory": "Produce",
+  "Mleko 2%": "Dairy & Eggs",
+  "Ser żółty": "Dairy & Eggs",
+  "Pierś z kurczaka": "Meat & Seafood",
+  "Papier toaletowy": "Household",
+  "Sok pomarańczowy": "Drinks",
+  "Chleb razowy": "Bakery",
+  "Makaron pełnoziarnisty": "Pantry",
+  "Tuńczyk w puszce": "Pantry",
+  "Lody waniliowe": "Frozen",
+  "Mrożone maliny": "Frozen",
+  "Pasta do zębów": "Personal Care",
+  Pieluchy: "Baby",
+  "Karma dla kota": "Pets",
+  Zzz: "",
+});
+/** One, a few and many in Polish. */
+all("pl: the unit after a number", s => amount(Number(s), "can"), { 1: "1 puszka", 3: "3 puszki", 5: "5 puszek" });
+
+await use("tr");
+all("tr: what is typed into the add box, amounts in words too", typed, {
+  "2 kg patates": "2 kg Patates",
+  "yarım kilo domates": "500 g Domates",
+  "bir buçuk kilo soğan": "1500 g Soğan",
+  "1 buçuk kilo soğan": "1500 g Soğan",
+  "iki paket süt": "2 paket Süt",
+  "10 yumurta": "×10 Yumurta",
+  "3 adet limon": "3 adet Limon",
+  "İki demet maydanoz": "2 demet Maydanoz",
+  ıspanak: "Ispanak",
+  incir: "İncir",
+});
+all("tr: ingredients", line, {
+  "900 g tavuk but": "31.75 oz Tavuk but",
+  "4 diş sarımsak, ezilmiş": "4 clove Sarımsak",
+  "3 yemek kaşığı zeytinyağı": "1.5 fl oz Zeytinyağı",
+  "1 çay kaşığı tuz": "0.17 fl oz Tuz (pantry)",
+  "1 silme tatlı kaşığı kimyon": "0.17 fl oz Kimyon",
+  "2 su bardağı un": "16 fl oz Un",
+  "1 buçuk su bardağı un": "12 fl oz Un",
+  "yarım çay bardağı süt": "1.69 fl oz Süt",
+  "1 adet orta boy soğan": "1 pieces Soğan",
+  "2 rendelenmiş havuç": "2 Havuç",
+  "2-3 domates": "3 Domates",
+  "Yeteri kadar tuz": "1 Tuz (pantry)",
+  "Sosu için:": "",
+  "Üzeri için": "",
+});
+all("tr: times", minutes, {
+  "40-45 dakika pişirin.": "40-45 dakika=40",
+  "20 ila 25 dakika": "20 ila 25 dakika=20",
+  "Yarım saat dinlendirin.": "Yarım saat=30",
+  "1 buçuk saat pişirin.": "1 buçuk saat=90",
+  "1 saat 15 dakika": "1 saat 15 dakika=75",
+  "Fırında 30 dakikada pişer.": "30 dakikada=30",
+});
+all("tr: sections", section, {
+  Domates: "Produce",
+  DOMATES: "Produce",
+  ISPANAK: "Produce",
+  "Yarım yağlı süt": "Dairy & Eggs",
+  Yumurta: "Dairy & Eggs",
+  "Tavuk göğsü": "Meat & Seafood",
+  "Tuvalet kağıdı": "Household",
+  "Portakal suyu": "Drinks",
+  "Tavuk suyu": "Pantry",
+  "Tam buğday ekmeği": "Bakery",
+  "Domates salçası": "Pantry",
+  "Vanilyalı dondurma": "Frozen",
+  "Diş macunu": "Personal Care",
+  "Bebek bezi": "Baby",
+  "Kedi maması": "Pets",
+  Zzz: "",
+});
+
+await use("id");
+all("id: what is typed into the add box, an ons too", typed, {
+  "2 kg kentang": "2 kg Kentang",
+  "setengah kilo tomat": "500 g Tomat",
+  "3 ons cabai merah": "300 g Cabai merah",
+  "3 kaleng sarden": "3 kaleng Sarden",
+  "dua botol kecap manis": "2 botol Kecap manis",
+  "1 lusin telur": "1 lusin Telur",
+  "12 butir telur": "12 pcs Telur",
+  beras: "Beras",
+});
+all("id: ingredients", line, {
+  "900 gram paha ayam": "31.75 oz Paha ayam",
+  "4 siung bawang putih, cincang halus": "4 clove Bawang putih",
+  "4 siung bawang putih cincang": "4 clove Bawang putih",
+  "3 sdm minyak goreng": "1.5 fl oz Minyak goreng",
+  "1 sendok teh garam": "0.17 fl oz Garam (pantry)",
+  "2 lembar daun salam": "2 slices Daun salam",
+  "1 buah wortel ukuran besar, potong dadu": "1 pieces Wortel",
+  "2-3 buah tomat": "3 pieces Tomat",
+  "garam secukupnya": "1 Garam (pantry)",
+  "Bumbu halus:": "",
+});
+all("id: times", minutes, {
+  "Panggang 40-45 menit.": "40-45 menit=40",
+  "Masak 10 sampai 15 menit.": "10 sampai 15 menit=10",
+  "Diamkan setengah jam.": "setengah jam=30",
+  "Rebus satu setengah jam": "satu setengah jam=90",
+  "1 jam 15 menit": "1 jam 15 menit=75",
+});
+all("id: sections", section, {
+  Kentang: "Produce",
+  "Bawang merah": "Produce",
+  "Bawang goreng": "Pantry",
+  Telur: "Dairy & Eggs",
+  "Susu kental manis": "Pantry",
+  "Dada ayam fillet": "Meat & Seafood",
+  "Tisu toilet": "Household",
+  "Jus jeruk": "Drinks",
+  "Roti tawar": "Bakery",
+  "Mie instan": "Pantry",
+  "Es krim vanila": "Frozen",
+  "Pasta gigi": "Personal Care",
+  "Popok bayi": "Baby",
+  "Makanan kucing": "Pets",
   Zzz: "",
 });
 

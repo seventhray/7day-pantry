@@ -207,6 +207,7 @@ export const MOVED = [
   "storeSite",
   "householdRegion",
   "section",
+  "sectionIcon",
   "itemOption",
   "purchase",
   "itemPaid",

@@ -847,7 +847,37 @@ try {
     await bob.keyboard.press("ArrowUp");
     await sleep(60);
   }
+  // The section's icon, beside its name there: picked by one, and on the other's list too
+  const headed = (p: Page) =>
+    p.evaluate(
+      () =>
+        [...document.querySelectorAll("section.group")]
+          .find(g => g.querySelector("h3")?.textContent === "Pantry")
+          ?.querySelector(".sec-icon path")
+          ?.getAttribute("d") ?? "",
+    );
+  const jar = await headed(ann);
+  await bob.click("button[aria-label='Icon for Pantry']");
+  await bob.waitForSelector(".icon-choices");
+  const choices = await bob.$$eval(".icon-choices button", bs =>
+    bs.map(b => [b.getAttribute("aria-label")!, b.getAttribute("aria-pressed")!]),
+  );
+  check(
+    "a section's icons are offered by name, with the one it has marked",
+    choices.length > 30 &&
+      new Set(choices.map(c => c[0])).size === choices.length &&
+      choices.filter(c => c[1] === "true").join() === "Jar,true",
+    JSON.stringify(choices),
+  );
+  await bob.click(".icon-choices button[aria-label='Star']");
+  check("…a pick closes them", (await until(bob, () => true)) && !(await bob.$(".icon-choices")));
   await click(bob, "Done");
+  let star = "";
+  for (let i = 0; i < 80 && (star === "" || star === jar); i++) {
+    await sleep(100);
+    star = await headed(ann);
+  }
+  check("…and it is on the other phone's list", !!jar && !!star && star !== jar && star === (await headed(bob)));
   const firstSection = () => bob.evaluate(() => document.querySelector("section.group h3")?.textContent);
   check(
     "a store's aisle order puts Pantry first there",

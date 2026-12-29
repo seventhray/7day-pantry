@@ -312,9 +312,61 @@ check(
   rows(cat, "myStores").find(x => x.uid === store("aldi"))?.sectionOrder ===
     JSON.stringify([sec("Frozen"), sec("Produce")]),
 );
+const iconOf = (p: Phone, name: string) => rows(p, "mySectionIcons").find(x => x.sectionUid === sec(name))?.icon;
+await call(ann, "setSectionIcon", { ...change(), sectionUid: sec("Produce"), icon: "carrot" });
+await call(ann, "setSectionIcon", { ...change(), sectionUid: sec("Frozen"), icon: "star" });
+await call(cat, "setSectionIcon", { ...change(), sectionUid: sec("Frozen"), icon: "ice-cream" });
+await call(ann, "setSectionIcon", { changeId: uid(), clientAt: 1n, sectionUid: sec("Frozen"), icon: "box" });
+await settle();
+check(
+  "a section's icon is the household's, and the newest choice stays",
+  iconOf(cat, "Produce") === "carrot" && iconOf(ann, "Frozen") === "ice-cream",
+);
+check(
+  "…with no other text as an icon, and none for a section that isn't theirs",
+  (await call(ann, "setSectionIcon", { ...change(), sectionUid: sec("Produce"), icon: "<b>" })) !== null &&
+    (await call(ann, "setSectionIcon", { ...change(), sectionUid: "not-a-section", icon: "box" })) === null &&
+    (await settle(), rows(ann, "mySectionIcons").length === 2),
+);
 await call(ann, "setListStore", { ...change(), listUid: groceries, storeUid: store("aldi") });
 await settle();
 check("a list is tied to a store", rows(cat, "myLists").find(l => l.uid === groceries)?.storeUid === store("aldi"));
+
+{
+  const party = uid(),
+    late = uid(),
+    lists = () => rows(cat, "myLists").map(l => l.uid),
+    bought = uid();
+  await call(ann, "addList", { ...change(), listUid: party, name: "Party" });
+  for (const [itemUid, name] of [
+    [uid(), "Balloons"],
+    [bought, "Party hats"],
+  ])
+    await call(ann, "addItem", { ...change(), listUid: party, itemUid, name, qty: 1, note: "" });
+  await call(ann, "checkItem", { ...change(), itemUid: bought, checked: true });
+  await settle();
+  const before = items(cat).length;
+  await call(cat, "deleteList", { ...change(), listUid: party });
+  await call(ann, "addItem", { ...change(), listUid: party, itemUid: late, name: "Cake", qty: 1, note: "" });
+  await settle();
+  check(
+    "a list is deleted with its items, and what is added to it later",
+    !lists().includes(party) && items(cat).length === before - 2,
+  );
+  const hats = (await (cat.conn.procedures as any).itemHistory({ key: "party hats" })) as any[];
+  check("…and what was bought from it stays in the history", hats.length === 1, String(hats.length));
+  check(
+    "…as do the names of everything that was on it",
+    ["Balloons", "Party hats"].every(n => rows(cat, "myKnownItems").some(k => k.name === n)),
+  );
+  await call(ann, "addList", { ...change(), listUid: uid(), name: "Another" });
+  await settle();
+  const all = rows(cat, "myLists"),
+    another = all.find(l => l.name === "Another")!.uid;
+  check("a new list comes after the others", new Set(all.map(l => l.position)).size === all.length);
+  await call(ann, "deleteList", { ...change(), listUid: another });
+  await settle();
+}
 
 // Options: one per item name and store, kept by name
 const opt1 = uid();
@@ -1616,6 +1668,7 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
       "item",
       "store",
       "section",
+      "section_icon",
       "recipe",
       "known_item",
       "store_price",

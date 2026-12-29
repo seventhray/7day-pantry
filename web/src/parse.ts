@@ -1,7 +1,7 @@
 import { digitsAs, narrow, plainDigits } from "../../shared/digits.ts";
 import { METRIC_SIGNS, metricOf } from "../../shared/signs.ts";
 import { alike, capital, folded, seen, UNSPACED, WORD_END, WORD_GAP } from "../../shared/letters.ts";
-import { either, forSpeech, inFigures, speech, unitSaid } from "../../shared/speech.ts";
+import { asNamed, either, forSpeech, inFigures, saysAmounts, speech, unitSaid } from "../../shared/speech.ts";
 import { MAX_QTY } from "../../shared/totals.ts";
 import { figures } from "./locale.ts";
 import { apart, t, w } from "./words.ts";
@@ -155,7 +155,7 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
     .normalize("NFC")
     .replace(/\s+/g, " ")
     .trim();
-  let s = (speech?.amounts ? inFigures(typed).replace(/\s+/g, " ").trim() : typed)
+  let s = (saysAmounts() ? inFigures(typed).replace(/\s+/g, " ").trim() : typed)
     .replace(/^[\p{Nd}٫/]+|[\p{Nd}٫/]+(?=\s*(?:\p{L}[\p{L}\p{M}]*\.?)?(?:\s*\([^)]*\))?\s*$)/gu, n =>
       plainDigits(n).replace("٫", "."),
     )
@@ -224,7 +224,7 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
   }
   qty = Math.min(MAX_AMOUNT, Math.max(1, qty || 1));
   // A number that belongs to the name keeps its digits.
-  const own = s === plain ? typed : /\d/.test(typed) ? s : digitsAs(typed, s);
+  const own = s === plain ? typed : asNamed(/\d/.test(typed) ? s : digitsAs(typed, s));
   return { name: capital(own), qty, unit, note };
 }
 

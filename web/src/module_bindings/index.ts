@@ -48,6 +48,7 @@ import CommitSnapshotReducer from "./commit_snapshot_reducer";
 import CreateHouseholdReducer from "./create_household_reducer";
 import DeleteHouseholdReducer from "./delete_household_reducer";
 import DeleteItemReducer from "./delete_item_reducer";
+import DeleteListReducer from "./delete_list_reducer";
 import DeleteMealReducer from "./delete_meal_reducer";
 import DeleteRecipeReducer from "./delete_recipe_reducer";
 import DeleteRecoveryReducer from "./delete_recovery_reducer";
@@ -118,6 +119,7 @@ import SetRecoveryReducer from "./set_recovery_reducer";
 import SetRegionReducer from "./set_region_reducer";
 import SetSealedRecoveryReducer from "./set_sealed_recovery_reducer";
 import SetSectionReducer from "./set_section_reducer";
+import SetSectionIconReducer from "./set_section_icon_reducer";
 import SetSectionOrderReducer from "./set_section_order_reducer";
 import SetStoreOrderReducer from "./set_store_order_reducer";
 import SetStorePriceReducer from "./set_store_price_reducer";
@@ -169,6 +171,7 @@ import MySealedRow from "./my_sealed_table";
 import MySealedCodesRow from "./my_sealed_codes_table";
 import MySealedKeyRow from "./my_sealed_key_table";
 import MySealedTailRow from "./my_sealed_tail_table";
+import MySectionIconsRow from "./my_section_icons_table";
 import MySectionsRow from "./my_sections_table";
 import MyStatusRow from "./my_status_table";
 import MyStorePricesRow from "./my_store_prices_table";
@@ -397,6 +400,13 @@ const tablesSchema = __schema({
     constraints: [
     ],
   }, MySealedTailRow),
+  mySectionIcons: __table({
+    name: 'my_section_icons',
+    indexes: [
+    ],
+    constraints: [
+    ],
+  }, MySectionIconsRow),
   mySections: __table({
     name: 'my_sections',
     indexes: [
@@ -457,6 +467,7 @@ const reducersSchema = __reducers(
   __reducerSchema("create_household", CreateHouseholdReducer),
   __reducerSchema("delete_household", DeleteHouseholdReducer),
   __reducerSchema("delete_item", DeleteItemReducer),
+  __reducerSchema("delete_list", DeleteListReducer),
   __reducerSchema("delete_meal", DeleteMealReducer),
   __reducerSchema("delete_recipe", DeleteRecipeReducer),
   __reducerSchema("delete_recovery", DeleteRecoveryReducer),
@@ -527,6 +538,7 @@ const reducersSchema = __reducers(
   __reducerSchema("set_region", SetRegionReducer),
   __reducerSchema("set_sealed_recovery", SetSealedRecoveryReducer),
   __reducerSchema("set_section", SetSectionReducer),
+  __reducerSchema("set_section_icon", SetSectionIconReducer),
   __reducerSchema("set_section_order", SetSectionOrderReducer),
   __reducerSchema("set_store_order", SetStoreOrderReducer),
   __reducerSchema("set_store_price", SetStorePriceReducer),

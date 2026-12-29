@@ -32,7 +32,8 @@ open. A new text is written in English in the code. `node scripts/words.ts --wri
 change.
 
 - Spanish says "tú" and uses words understood across Latin America. French says "vous". German says "du". Italian says "tu", Brazilian Portuguese
-  "você" and Hindi "आप". Malayalam says "നിങ്ങൾ" and uses the words people say at home: ബിൽ for a receipt, കട for a store, റെസിപ്പി for a recipe.
+  "você" and Hindi "आप". Dutch says "je", Turkish "siz" and Indonesian "Anda". Polish says "Ty" and leaves out forms that tell a man from a woman. Malayalam says "നിങ്ങൾ" and uses the words people say at home: ബിൽ for a receipt, കട for a store, റെസിപ്പി for a recipe.
+- In Turkish and Polish a name would need an ending after some words. The sentence is written so that it needs none: "{store} mağazasında".
 - Buttons and messages name the same thing the same way everywhere: a household is always "hogar", "foyer", "Haushalt" or "കുടുംബം".
 - A whole sentence is one text. Sentences put together from pieces come out wrong in another word order.
 - A number goes through `many`, and a name, date or price through `{…}`.
@@ -84,6 +85,8 @@ Digits, calendar, plural forms, line height, fonts and sorting follow from the l
 | `forms`                           | a number has other than two forms                             | 1 бутылка, 2 бутылки, 5 бутылок  |
 | `head`                            | the word that says what a thing is comes first                | zumo de naranja                  |
 | `amounts`                         | people write amounts in words                                 | അര കിലോ                          |
+| `measures`                        | people use units that the app doesn't have                    | 25 dag, 1 pond                   |
+| `cases`                           | a name has another ending after an amount                     | 2 kg ziemniaków, for ziemniaki   |
 | `joined`                          | words are joined into one                                     | Apfelsaft                        |
 | `before`, `after`                 | short words or endings are attached to a word                 | الحليب                           |
 | `recipe.unitFirst`, `times.unitFirst` | the unit comes before the number                          | 大さじ2, vikombe 2               |

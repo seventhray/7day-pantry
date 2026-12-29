@@ -118,6 +118,7 @@ const snake = (s: string) => s.replace(/_(\w)/g, (_, c: string) => c.toUpperCase
     "my_known_items",
     "my_stores",
     "my_sections",
+    "my_section_icons",
     "my_options",
     "my_prices",
     "my_store_prices",

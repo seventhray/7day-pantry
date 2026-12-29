@@ -24,6 +24,7 @@ export const speech: Speech = {
     case: ["Kasten", "Kästen", "kiste", "kisten"],
     roll: ["Rolle", "Rollen"],
   },
+  measures: { "pfund|pfd\\.?": [500, "g"], "dag|deka": [10, "g"] },
   head: "last",
   joined: true,
   sections: {

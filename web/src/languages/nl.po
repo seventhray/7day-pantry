@@ -1,0 +1,6128 @@
+# 7day Pantry, the texts of the app. Each has its English (msgid) and its translation (msgstr).
+# Keep every {name} in braces as it is. docs/WRITING.md says how the texts should read.
+msgid ""
+msgstr ""
+"Project-Id-Version: 7day Pantry\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Words: household = huishouden; shopping list = boodschappenlijst; item = artikel; store = winkel; section (of a store) = afdeling; recipe = recept; ingredient = ingrediënt; meal plan = maaltijdplan; receipt (from a store) = bon; recovery code = herstelcode; invite code = uitnodigingscode; device = apparaat; admin = beheerder; backup = back-up; sign out = uitloggen; to scan = scannen; to sync = synchroniseren; server = server; encrypted = versleuteld; Settings (the screen) = Instellingen; price per unit = prijs per eenheid\n"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom right"
+msgstr "Rechtsonder"
+
+#: add-spot.ts
+msgid "Bottom middle"
+msgstr "Middenonder"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom left"
+msgstr "Linksonder"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Right side"
+msgstr "Rechterkant"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Left side"
+msgstr "Linkerkant"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top right"
+msgstr "Rechtsboven"
+
+#: add-spot.ts
+msgid "Top middle"
+msgstr "Middenboven"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top left"
+msgstr "Linksboven"
+
+#: bought.ts
+#, python-brace-format
+msgid "{date} at {store}"
+msgstr "{date} bij {store}"
+
+#: colors.ts
+msgid "Violet"
+msgstr "Violet"
+
+#: colors.ts
+msgid "Olive"
+msgstr "Olijfgroen"
+
+#: colors.ts
+msgid "Magenta"
+msgstr "Magenta"
+
+#: colors.ts
+msgid "Orange"
+msgstr "Oranje"
+
+#: colors.ts
+msgid "Cherenkov blue"
+msgstr "Tsjerenkovblauw"
+
+#: colors.ts
+msgid "Green"
+msgstr "Groen"
+
+#: colors.ts
+msgid "Slate"
+msgstr "Leigrijs"
+
+#: days.ts
+#: screens/History.tsx
+#: screens/Meals.tsx
+msgid "Today"
+msgstr "Vandaag"
+
+#: days.ts
+msgid "Tomorrow"
+msgstr "Morgen"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Bananas"
+msgstr "Bananen"
+
+#: demo.ts
+msgid "Avocados"
+msgstr "Avocado's"
+
+#: demo.ts
+msgid "ripe"
+msgstr "rijp"
+
+#: demo.ts
+msgid "Baby spinach"
+msgstr "Babyspinazie"
+
+#: demo.ts
+msgid "Cherry tomatoes"
+msgstr "Kerstomaten"
+
+#: demo.ts
+msgid "Chicken thighs"
+msgstr "Kippendijen"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Whole milk"
+msgstr "Volle melk"
+
+#: demo.ts
+msgid "Greek yogurt"
+msgstr "Griekse yoghurt"
+
+#: demo.ts
+msgid "plain"
+msgstr "naturel"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Sourdough bread"
+msgstr "Zuurdesembrood"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Olive oil"
+msgstr "Olijfolie"
+
+#: demo.ts
+msgid "Coffee beans"
+msgstr "Koffiebonen"
+
+#: demo.ts
+msgid "Lemon Chicken with Potatoes"
+msgstr "Citroenkip met aardappelen"
+
+#: demo.ts
+#: screens/RecipeEditor.tsx
+msgid "4 servings"
+msgstr "4 porties"
+
+#: demo.ts
+msgid "Dinner, Family Favorites"
+msgstr "Avondeten, Favorieten"
+
+#: demo.ts
+msgid ""
+"2 lb chicken thighs\n"
+"1 1/2 lb small potatoes, halved\n"
+"2 lemons\n"
+"4 cloves garlic, minced\n"
+"3 tbsp olive oil\n"
+"1 tsp dried oregano\n"
+"Salt and pepper"
+msgstr ""
+"900 g kippendijen\n"
+"700 g kleine aardappelen, gehalveerd\n"
+"2 citroenen\n"
+"4 teentjes knoflook, fijngehakt\n"
+"3 el olijfolie\n"
+"1 tl gedroogde oregano\n"
+"Peper en zout"
+
+#: demo.ts
+msgid ""
+"Heat the oven to 425°F.\n"
+"Toss the potatoes with half of the oil and a pinch of salt on a large sheet pan.\n"
+"Mix the juice of one lemon with the garlic, oregano and the rest of the oil. Coat the chicken.\n"
+"Set the chicken on the potatoes. Slice the other lemon and add it to the pan.\n"
+"Roast for 40 to 45 minutes, until the chicken reaches 175°F."
+msgstr ""
+"Verwarm de oven voor op 220 °C.\n"
+"Meng de aardappelen op een grote bakplaat met de helft van de olie en een snufje zout.\n"
+"Meng het sap van één citroen met de knoflook, de oregano en de rest van de olie. Bestrijk de kip ermee.\n"
+"Leg de kip op de aardappelen. Snijd de andere citroen in plakjes en leg ze erbij.\n"
+"Rooster 40 tot 45 minuten, tot de kip 80 °C is."
+
+#: demo.ts
+msgid "Leftovers are good in a salad."
+msgstr "Wat overblijft is lekker in een salade."
+
+#: demo.ts
+msgid "Black Bean Tacos"
+msgstr "Taco's met zwarte bonen"
+
+#: demo.ts
+msgid "Dinner, Quick"
+msgstr "Avondeten, Snel"
+
+#: demo.ts
+msgid ""
+"2 cans black beans\n"
+"8 corn tortillas\n"
+"1 avocado\n"
+"1 lime\n"
+"1 cup salsa"
+msgstr ""
+"2 blikken zwarte bonen\n"
+"8 maistortilla's\n"
+"1 avocado\n"
+"1 limoen\n"
+"200 g salsa"
+
+#: demo.ts
+msgid ""
+"Drain the beans and warm them with half of the salsa.\n"
+"Heat the tortillas in a dry pan.\n"
+"Fill them with beans, sliced avocado and the rest of the salsa. Squeeze the lime over the top."
+msgstr ""
+"Laat de bonen uitlekken en verwarm ze met de helft van de salsa.\n"
+"Verwarm de tortilla's in een droge pan.\n"
+"Vul ze met bonen, plakjes avocado en de rest van de salsa. Knijp de limoen erboven uit."
+
+#: demo.ts
+msgid "Tomato Soup"
+msgstr "Tomatensoep"
+
+#: demo.ts
+msgid "6 servings"
+msgstr "6 porties"
+
+#: demo.ts
+msgid "Lunch, Soups"
+msgstr "Lunch, Soepen"
+
+#: demo.ts
+msgid ""
+"2 cans whole tomatoes\n"
+"1 onion, chopped\n"
+"2 tbsp butter\n"
+"2 cups vegetable broth\n"
+"1/2 cup cream"
+msgstr ""
+"2 blikken hele tomaten\n"
+"1 ui, gesnipperd\n"
+"30 g boter\n"
+"500 ml groentebouillon\n"
+"120 ml room"
+
+#: demo.ts
+msgid ""
+"Cook the onion in the butter until soft, about 8 minutes.\n"
+"Add the tomatoes and broth. Simmer for 20 minutes.\n"
+"Blend until smooth, then stir in the cream."
+msgstr ""
+"Fruit de ui in de boter tot hij zacht is, ongeveer 8 minuten.\n"
+"Voeg de tomaten en de bouillon toe. Laat 20 minuten zachtjes koken.\n"
+"Pureer de soep en roer de room erdoor."
+
+#: demo.ts
+msgid "Vegetable Fried Rice"
+msgstr "Gebakken rijst met groente"
+
+#: demo.ts
+msgid ""
+"3 cups cooked rice\n"
+"2 eggs\n"
+"1 cup frozen peas\n"
+"2 carrots, diced\n"
+"3 tbsp soy sauce\n"
+"1 tbsp vegetable oil"
+msgstr ""
+"500 g gekookte rijst\n"
+"2 eieren\n"
+"150 g diepvrieserwten\n"
+"2 wortels, in blokjes\n"
+"3 el sojasaus\n"
+"1 el zonnebloemolie"
+
+#: demo.ts
+msgid ""
+"Fry the carrots in the oil for 4 minutes. Add the peas.\n"
+"Push the vegetables aside and scramble the eggs in the pan.\n"
+"Add the rice and soy sauce. Stir until everything is hot."
+msgstr ""
+"Bak de wortels 4 minuten in de olie. Voeg de erwten toe.\n"
+"Schuif de groente opzij en roerbak de eieren in de pan.\n"
+"Voeg de rijst en de sojasaus toe. Roer tot alles heet is."
+
+#: demo.ts
+msgid "Spinach and Feta Omelet"
+msgstr "Omelet met spinazie en feta"
+
+#: demo.ts
+msgid "2 servings"
+msgstr "2 porties"
+
+#: demo.ts
+msgid "Breakfast, Quick"
+msgstr "Ontbijt, Snel"
+
+#: demo.ts
+msgid ""
+"4 eggs\n"
+"2 cups baby spinach\n"
+"1/2 cup feta cheese\n"
+"1 tbsp butter"
+msgstr ""
+"4 eieren\n"
+"60 g babyspinazie\n"
+"75 g feta\n"
+"1 el boter"
+
+#: demo.ts
+msgid ""
+"Cook the spinach in the butter until it wilts.\n"
+"Pour in the beaten eggs. Cook until almost set.\n"
+"Add the feta and fold."
+msgstr ""
+"Bak de spinazie in de boter tot die geslonken is.\n"
+"Giet de geklopte eieren erbij. Bak tot ze bijna gestold zijn.\n"
+"Voeg de feta toe en klap dubbel."
+
+#: demo.ts
+msgid "Banana Oat Pancakes"
+msgstr "Bananen-havermoutpannenkoekjes"
+
+#: demo.ts
+msgid "3 servings"
+msgstr "3 porties"
+
+#: demo.ts
+msgid "Breakfast, Family Favorites"
+msgstr "Ontbijt, Favorieten"
+
+#: demo.ts
+msgid ""
+"2 bananas\n"
+"2 eggs\n"
+"1 cup rolled oats\n"
+"1/2 cup milk\n"
+"1 tsp cinnamon"
+msgstr ""
+"2 bananen\n"
+"2 eieren\n"
+"90 g havermout\n"
+"120 ml melk\n"
+"1 tl kaneel"
+
+#: demo.ts
+msgid ""
+"Blend everything until smooth.\n"
+"Cook small pancakes in a lightly oiled pan, about 2 minutes on each side."
+msgstr ""
+"Mix alles glad.\n"
+"Bak kleine pannenkoekjes in een licht ingevette pan, ongeveer 2 minuten per kant."
+
+#: demo.ts
+msgid "Overnight Oats"
+msgstr "Overnight oats"
+
+#: demo.ts
+msgid "Breakfast"
+msgstr "Ontbijt"
+
+#: demo.ts
+msgid ""
+"1 cup rolled oats\n"
+"1 cup milk\n"
+"1/2 cup Greek yogurt\n"
+"1 tbsp honey"
+msgstr ""
+"90 g havermout\n"
+"240 ml melk\n"
+"120 g Griekse yoghurt\n"
+"1 el honing"
+
+#: demo.ts
+msgid ""
+"Stir everything together in a jar.\n"
+"Chill overnight."
+msgstr ""
+"Roer alles door elkaar in een pot.\n"
+"Zet een nacht in de koelkast."
+
+#: demo.ts
+msgid "Leftovers"
+msgstr "Restjes"
+
+#: demo.ts
+msgid "Pizza night"
+msgstr "Pizza-avond"
+
+#: demo.ts
+msgid "Green Market"
+msgstr "Groene Markt"
+
+#: demo.ts
+msgid "Corner Grocer"
+msgstr "Buurtwinkel"
+
+#: demo.ts
+msgid "Hardware store"
+msgstr "Bouwmarkt"
+
+#: demo.ts
+msgid "Light bulbs"
+msgstr "Gloeilampen"
+
+#: demo.ts
+msgid "Picture hooks"
+msgstr "Schilderijhaakjes"
+
+#: format.ts
+msgid "today"
+msgstr "vandaag"
+
+#: format.ts
+#: store/view.ts
+msgid "yesterday"
+msgstr "gisteren"
+
+#: format.ts
+msgid "12 months"
+msgstr "12 maanden"
+
+#: format.ts
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} dag"
+msgstr[1] "{n} dagen"
+
+#. A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first.
+#: format.ts
+#: parse.ts
+#, python-brace-format
+msgctxt "amount"
+msgid "{n} {unit}"
+msgstr "{n} {unit}"
+
+#: heard.ts
+msgid "This device is already in a household."
+msgstr "Dit apparaat zit al in een huishouden."
+
+#: heard.ts
+msgid "You are already in this household."
+msgstr "Je zit al in dit huishouden."
+
+#: heard.ts
+#, python-brace-format
+msgid "You have {n} devices already: remove one first."
+msgstr "Je hebt al {n} apparaten. Verwijder er eerst een."
+
+#: heard.ts
+msgid "This is your only device here."
+msgstr "Dit is hier je enige apparaat."
+
+#: heard.ts
+msgid "This is your only device in the household. Leave the household instead."
+msgstr "Dit is je enige apparaat in het huishouden. Verlaat in plaats daarvan het huishouden."
+
+#: heard.ts
+msgid "This device is no longer in the household."
+msgstr "Dit apparaat zit niet meer in het huishouden."
+
+#: heard.ts
+msgid "This version of the app is no longer supported. Close and reopen the app to update."
+msgstr "Deze versie van de app wordt niet meer ondersteund. Sluit de app en open hem opnieuw om bij te werken."
+
+#: heard.ts
+msgid "This recovery code was used."
+msgstr "Deze herstelcode is gebruikt."
+
+#: heard.ts
+msgid "This recovery code is invalid."
+msgstr "Deze herstelcode is ongeldig."
+
+#: heard.ts
+msgid "This invite has expired. Ask an admin for a new one."
+msgstr "Deze uitnodiging is verlopen. Vraag een beheerder om een nieuwe."
+
+#: heard.ts
+msgid "This invite has ended."
+msgstr "Deze uitnodiging is beëindigd."
+
+#: heard.ts
+msgid "This invite has expired."
+msgstr "Deze uitnodiging is verlopen."
+
+#: heard.ts
+msgid "This code has expired. Ask for a new one, or create one on your other device."
+msgstr "Deze code is verlopen. Vraag om een nieuwe of maak er een op je andere apparaat."
+
+#: heard.ts
+msgid "This code has expired. Create a new one on your other device."
+msgstr "Deze code is verlopen. Maak een nieuwe op je andere apparaat."
+
+#: heard.ts
+msgid "This code has ended."
+msgstr "Deze code is beëindigd."
+
+#: heard.ts
+msgid "This device is not ready yet. Close and reopen the app, then try again."
+msgstr "Dit apparaat is nog niet klaar. Sluit de app, open hem opnieuw en probeer het nog eens."
+
+#: heard.ts
+msgid "That household is not letting new people join."
+msgstr "Dat huishouden laat geen nieuwe mensen toe."
+
+#: heard.ts
+msgid "Someone else has joined your household. Open the invite again."
+msgstr "Er is net iemand anders bij je huishouden gekomen. Open de uitnodiging opnieuw."
+
+#: heard.ts
+#, python-brace-format
+msgid "Someone became an admin by themselves: for {n} days the admins before that stay."
+msgstr "Iemand heeft zichzelf beheerder gemaakt. De vorige beheerders blijven dat nog {n} dagen."
+
+#: heard.ts
+#, python-brace-format
+msgid "An admin of the household was here in the last {n} days."
+msgstr "Een beheerder van het huishouden was hier in de afgelopen {n} dagen."
+
+#: heard.ts
+msgid "Promote someone else to admin first."
+msgstr "Maak eerst iemand anders beheerder."
+
+#: heard.ts
+msgid "A household needs an admin: promote someone else first."
+msgstr "Een huishouden heeft een beheerder nodig. Maak eerst iemand anders beheerder."
+
+#: heard.ts
+msgid "Only an admin of the household can do that."
+msgstr "Alleen een beheerder van het huishouden kan dat doen."
+
+#: heard.ts
+msgid "Another device is encrypting the household."
+msgstr "Een ander apparaat is het huishouden aan het versleutelen."
+
+#: heard.ts
+msgid "This household is encrypted already."
+msgstr "Dit huishouden is al versleuteld."
+
+#: heard.ts
+msgid "No new households can be created today. Try again tomorrow."
+msgstr "Er kunnen vandaag geen nieuwe huishoudens meer worden gemaakt. Probeer het morgen opnieuw."
+
+#: heard.ts
+msgid "The household has reached today's limit. Its changes will sync tomorrow."
+msgstr "Het huishouden heeft de limiet van vandaag bereikt. De wijzigingen worden morgen gesynchroniseerd."
+
+#: heard.ts
+msgid "That is a lot for one day; try again tomorrow."
+msgstr "Dat is te veel voor één dag. Probeer het morgen opnieuw."
+
+#: heard.ts
+msgid "The household has no room left."
+msgstr "Het huishouden heeft geen ruimte meer."
+
+#: heard.ts
+msgid "The household is too big."
+msgstr "Het huishouden is te groot."
+
+#: heard.ts
+msgid "That is too much for one change."
+msgstr "Dat is te veel voor één wijziging."
+
+#: heard.ts
+#, python-brace-format
+msgid "Feedback is at most {n} characters."
+msgstr "Feedback mag maximaal {n} tekens lang zijn."
+
+#: heard.ts
+msgid "Write something first."
+msgstr "Schrijf eerst iets."
+
+#: heard.ts
+msgid "That is not a website address."
+msgstr "Dat is geen websiteadres."
+
+#: heard.ts
+msgid "That search address is not one on the store's website."
+msgstr "Dat zoekadres hoort niet bij de website van de winkel."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} items."
+msgstr "Een huishouden kan maximaal {n} artikelen hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} lists."
+msgstr "Een huishouden kan maximaal {n} lijsten hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} stores."
+msgstr "Een huishouden kan maximaal {n} winkels hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} sections."
+msgstr "Een huishouden kan maximaal {n} afdelingen hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} other names."
+msgstr "Een huishouden kan maximaal {n} andere namen hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "An item has at most {n} other names."
+msgstr "Een artikel kan maximaal {n} andere namen hebben."
+
+#: heard.ts
+#, python-brace-format
+msgid "A recipe box holds at most {n} recipes."
+msgstr "In een receptenbox passen maximaal {n} recepten."
+
+#: heard.ts
+#, python-brace-format
+msgid "A name is at most {n} characters."
+msgstr "Een naam mag maximaal {n} tekens lang zijn."
+
+#: heard.ts
+msgid "That price is too high."
+msgstr "Die prijs is te hoog."
+
+#: heard.ts
+msgid "That total is too high."
+msgstr "Dat totaal is te hoog."
+
+#: heard.ts
+msgid "The change did not come back."
+msgstr "De server heeft de wijziging niet bevestigd."
+
+#: heard.ts
+msgid "It did not get through."
+msgstr "Het is niet aangekomen."
+
+#: heard.ts
+msgid "Changes are missing on the server."
+msgstr "Er ontbreken wijzigingen op de server."
+
+#: heard.ts
+msgid "Not syncing: the server has something that is not from this household."
+msgstr "Niet gesynchroniseerd: op de server staat iets dat niet van dit huishouden is."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household than the invite."
+msgstr "Niet gesynchroniseerd: de kopie van dit huishouden op de server is ouder dan de uitnodiging."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household."
+msgstr "Niet gesynchroniseerd: op de server staat een oudere kopie van dit huishouden."
+
+#: heard.ts
+msgid "Not syncing: the server has another copy of this household."
+msgstr "Niet gesynchroniseerd: op de server staat een andere kopie van dit huishouden."
+
+#: heard.ts
+msgid "Not syncing: the server's times don't add up."
+msgstr "Niet gesynchroniseerd: de tijden op de server kloppen niet."
+
+#: heard.ts
+#: screens/Plight.tsx
+msgid "You were removed from the household."
+msgstr "Je bent uit het huishouden verwijderd."
+
+#: heard.ts
+msgid "The household was deleted."
+msgstr "Het huishouden is verwijderd."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} days."
+msgstr "De server heeft je huishouden verwijderd omdat niemand de app {n} dagen heeft geopend."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} months."
+msgstr "De server heeft je huishouden verwijderd omdat niemand de app {n} maanden heeft geopend."
+
+#: heard.ts
+msgid "Not available on this server."
+msgstr "Niet beschikbaar op deze server."
+
+#: heard.ts
+msgid "Not available in the demo."
+msgstr "Niet beschikbaar in de demo."
+
+#: heard.ts
+msgid "No list or recipe found."
+msgstr "Geen lijst of recept gevonden."
+
+#: heard.ts
+msgid "That isn't a link."
+msgstr "Dat is geen link."
+
+#: heard.ts
+msgid "Recipe links must start with https://."
+msgstr "Receptlinks moeten beginnen met https://."
+
+#: heard.ts
+msgid "That link points inside a private network."
+msgstr "Die link verwijst naar een privénetwerk."
+
+#: heard.ts
+msgid "That site doesn't let tools open its pages. Copy the recipe's text and paste it, or import a screenshot."
+msgstr "Die site laat niet toe dat apps de pagina's openen. Kopieer de tekst van het recept en plak die, of importeer een screenshot."
+
+#: heard.ts
+msgid "That page has no recipe the list can read. Copy the recipe's text and paste it instead."
+msgstr "Op die pagina staat geen recept dat kan worden gelezen. Kopieer de tekst van het recept en plak die."
+
+#: heard.ts
+msgid "That page could not be read. Copy the recipe's text and paste it instead."
+msgstr "Die pagina kon niet worden gelezen. Kopieer de tekst van het recept en plak die."
+
+#: heard.ts
+msgid "Couldn't read that text."
+msgstr "Die tekst kon niet worden gelezen."
+
+#: heard.ts
+#: store/imports.ts
+msgid "Couldn't read that file."
+msgstr "Dat bestand kon niet worden gelezen."
+
+#: heard.ts
+msgid "Couldn't read it."
+msgstr "Lezen is niet gelukt."
+
+#: heard.ts
+msgid "This receipt took too long to read. A long receipt reads faster in two photos, top half and bottom half."
+msgstr "Het lezen van deze bon duurde te lang. Een lange bon gaat sneller in twee foto's: de bovenste helft en de onderste helft."
+
+#: heard.ts
+msgid "The receipt could not be read. Try a sharper, flatter photo in good light."
+msgstr "De bon kon niet worden gelezen. Probeer een scherpere foto van de platte bon in goed licht."
+
+#: heard.ts
+msgid "Took too long. Try again."
+msgstr "Het duurde te lang. Probeer het opnieuw."
+
+#: heard.ts
+msgid "Couldn't read it. Try a sharper picture."
+msgstr "Lezen is niet gelukt. Probeer een scherpere afbeelding."
+
+#: heard.ts
+msgid "Took too long. Try a smaller file."
+msgstr "Het duurde te lang. Probeer een kleiner bestand."
+
+#: heard.ts
+msgid "Couldn't send the receipt."
+msgstr "De bon kon niet worden verzonden."
+
+#: heard.ts
+msgid "Couldn't read the receipt."
+msgstr "De bon kon niet worden gelezen."
+
+#: heard.ts
+msgid "The photo is no longer available. Scan the receipt again."
+msgstr "De foto is niet meer beschikbaar. Scan de bon opnieuw."
+
+#: heard.ts
+msgid "Busy. Try again in a few minutes."
+msgstr "Het is druk. Probeer het over een paar minuten opnieuw."
+
+#: heard.ts
+msgid "Several are being read already. Try again soon."
+msgstr "Er worden er al meerdere gelezen. Probeer het straks opnieuw."
+
+#: heard.ts
+msgid "Too many this hour. Try again later."
+msgstr "Te veel in dit uur. Probeer het later opnieuw."
+
+#: heard.ts
+msgid "Too many searches. Try again in a minute."
+msgstr "Te veel zoekopdrachten. Probeer het over een minuut opnieuw."
+
+#: heard.ts
+#: store/products.ts
+msgid "Search failed."
+msgstr "Zoeken is mislukt."
+
+#: link-copy.ts
+msgid "Link copied"
+msgstr "Link gekopieerd"
+
+#: link-copy.ts
+msgid "Couldn't copy the link. Try again."
+msgstr "De link kon niet worden gekopieerd. Probeer het opnieuw."
+
+#: main.tsx
+msgid "Opening the demo…"
+msgstr "De demo wordt geopend…"
+
+#: screens/Access.tsx
+msgid "Language"
+msgstr "Taal"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "Systeem"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "Vertalingen zijn automatisch en kunnen fouten bevatten."
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "Een vertaling verbeteren"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "Extra taal voor bonnen"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "Geen"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "Dit apparaat leest ook bonnen in deze taal. De download is {size} MB."
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "Tekstgrootte: {value}%"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "Herstellen"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "voor pannenkoeken"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "in plakjes"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "Wortels"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "Eieren"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "Kleinere tekst"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} procent"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "Grotere tekst"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "100% is de standaardgrootte van het systeem."
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "Opnieuw starten om toe te passen"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "Plaats van de +-knop"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "Taal en toegankelijkheid"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{name} is now {now}, and was {before}"
+msgstr "{name} is nu {now} en was {before}"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Added {last}"
+msgstr "{last} toegevoegd"
+
+#: screens/AddBox.tsx
+msgid "Add an item"
+msgstr "Artikel toevoegen"
+
+#: screens/AddBox.tsx
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Lists.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/RecipeView.tsx
+#: screens/Stores.tsx
+#: screens/Welcome.tsx
+msgid "Add"
+msgstr "Toevoegen"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} was already on the list. It is now {now}, and was {before}."
+msgstr "{item} stond al op de lijst. Het is nu {now} en was {before}."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added {when}."
+msgstr "{item} staat al op de lijst, {when} toegevoegd."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by you {when}."
+msgstr "{item} staat al op de lijst, {when} door jou toegevoegd."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by {person} {when}."
+msgstr "{item} staat al op de lijst, {when} toegevoegd door {person}."
+
+#: screens/AddBox.tsx
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/ListScreen.tsx
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: screens/AddBox.tsx
+msgid "Add one more"
+msgstr "Nog een toevoegen"
+
+#: screens/AddBox.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Dismiss"
+msgstr "Sluiten"
+
+#: screens/AddBox.tsx
+#: screens/Import.tsx
+#: screens/Receipt.tsx
+msgid "on list"
+msgstr "op lijst"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Add an item to {listName}"
+msgstr "Artikel toevoegen aan {listName}"
+
+#: screens/AddBox.tsx
+msgid "Add an item (drag to move)"
+msgstr "Artikel toevoegen (sleep om te verplaatsen)"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add to {list}"
+msgstr "Toevoegen aan {list}"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "History"
+msgstr "Geschiedenis"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+msgid "Help test the Android app."
+msgstr "Help mee de Android-app te testen."
+
+#: screens/AndroidTest.tsx
+msgid "Use the same Google account for both steps."
+msgstr "Gebruik hetzelfde Google-account voor beide stappen."
+
+#: screens/AndroidTest.tsx
+msgid "1. Join group"
+msgstr "1. Lid worden van de groep"
+
+#: screens/AndroidTest.tsx
+msgid "2. Get app"
+msgstr "2. App downloaden"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+#: screens/Offers.tsx
+msgid "Not now"
+msgstr "Niet nu"
+
+#: screens/App.tsx
+msgid "Joining…"
+msgstr "Deelnemen…"
+
+#: screens/App.tsx
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Herstelcode"
+
+#: screens/App.tsx
+msgid "This is a demo. Changes aren't saved."
+msgstr "Dit is een demo. Wijzigingen worden niet opgeslagen."
+
+#: screens/App.tsx
+msgid "Exit"
+msgstr "Afsluiten"
+
+#: screens/Appearance.tsx
+msgid "Light"
+msgstr "Licht"
+
+#: screens/Appearance.tsx
+msgid "Dark"
+msgstr "Donker"
+
+#: screens/Appearance.tsx
+msgid "Black"
+msgstr "Zwart"
+
+#: screens/Appearance.tsx
+msgid "Not a hex code yet."
+msgstr "Nog geen hexcode."
+
+#: screens/Appearance.tsx
+msgid "Not RGB numbers yet."
+msgstr "Nog geen RGB-getallen."
+
+#: screens/Appearance.tsx
+msgid "Brightness"
+msgstr "Helderheid"
+
+#: screens/Appearance.tsx
+msgid "Color theme"
+msgstr "Kleurthema"
+
+#: screens/Appearance.tsx
+msgid "Vibrant"
+msgstr "Levendig"
+
+#: screens/Appearance.tsx
+msgid "Default"
+msgstr "Standaard"
+
+#: screens/Appearance.tsx
+msgid "Muted"
+msgstr "Gedempt"
+
+#: screens/Appearance.tsx
+msgid "Tinted"
+msgstr "Getint"
+
+#: screens/Appearance.tsx
+msgid "Material"
+msgstr "Material"
+
+#: screens/Appearance.tsx
+msgid "Accent color"
+msgstr "Accentkleur"
+
+#: screens/Appearance.tsx
+msgid "Custom"
+msgstr "Aangepast"
+
+#: screens/Appearance.tsx
+msgid "Hex"
+msgstr "Hex"
+
+#: screens/Appearance.tsx
+msgid "RGB"
+msgstr "RGB"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "Shown as {shown} so text stays readable."
+msgstr "Wordt weergegeven als {shown}, zodat tekst leesbaar blijft."
+
+#: screens/Appearance.tsx
+msgid "User interface"
+msgstr "Gebruikersinterface"
+
+#: screens/Appearance.tsx
+msgid "Compact"
+msgstr "Compact"
+
+#: screens/Appearance.tsx
+msgid "Spacious"
+msgstr "Ruim"
+
+#: screens/Appearance.tsx
+#: screens/Menu.tsx
+msgid "Appearance"
+msgstr "Weergave"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgid "Lists"
+msgstr "Lijsten"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Plan"
+msgstr "Plan"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Shop"
+msgstr "Winkelen"
+
+#: screens/BottomBar.tsx
+#: screens/Meals.tsx
+msgid "Meals"
+msgstr "Maaltijden"
+
+#: screens/BottomBar.tsx
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/Recipes.tsx
+msgid "Recipes"
+msgstr "Recepten"
+
+#: screens/BottomBar.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "More"
+msgstr "Meer"
+
+#: screens/BottomBar.tsx
+msgid "Sections"
+msgstr "Afdelingen"
+
+#: screens/Categories.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} recipe"
+msgid_plural "{n} recipes"
+msgstr[0] "{n} recept"
+msgstr[1] "{n} recepten"
+
+#: screens/Categories.tsx
+msgid "Category"
+msgstr "Categorie"
+
+#: screens/Categories.tsx
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "All"
+msgstr "Alle"
+
+#: screens/Categories.tsx
+msgid "Uncategorized"
+msgstr "Zonder categorie"
+
+#: screens/Categories.tsx
+msgid "Edit categories"
+msgstr "Categorieën bewerken"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Renamed {from}"
+msgstr "Naam van {from} gewijzigd"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Deleted {from}"
+msgstr "{from} verwijderd"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{n} recipe had no room for the longer name."
+msgid_plural "{n} recipes had no room for the longer name."
+msgstr[0] "{n} recept had geen ruimte voor de langere naam."
+msgstr[1] "{n} recepten hadden geen ruimte voor de langere naam."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{other} already exists. Move the {n} recipe in {from} there?"
+msgid_plural "{other} already exists. Move the {n} recipes in {from} there?"
+msgstr[0] "{other} bestaat al. {n} recept uit {from} daarheen verplaatsen?"
+msgstr[1] "{other} bestaat al. {n} recepten uit {from} daarheen verplaatsen?"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Move"
+msgstr "Verplaatsen"
+
+#: screens/Categories.tsx
+msgid "Categories"
+msgstr "Categorieën"
+
+#: screens/Categories.tsx
+msgid "You can edit categories once all recipes have loaded."
+msgstr "Je kunt categorieën bewerken zodra alle recepten geladen zijn."
+
+#: screens/Categories.tsx
+msgid "No categories yet. Add them when you edit a recipe."
+msgstr "Nog geen categorieën. Voeg ze toe wanneer je een recept bewerkt."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Name of the category {name}"
+msgstr "Naam van de categorie {name}"
+
+#: screens/Categories.tsx
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {name}"
+msgstr "{name} verwijderen"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Household.tsx
+#: screens/Lists.tsx
+#: screens/Plight.tsx
+#: screens/Recipes.tsx
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Delete {name}? It will be removed from {n} recipe. The recipes themselves stay."
+msgid_plural "Delete {name}? It will be removed from {n} recipes. The recipes themselves stay."
+msgstr[0] "{name} verwijderen? De categorie wordt bij {n} recept weggehaald. Het recept zelf blijft."
+msgstr[1] "{name} verwijderen? De categorie wordt bij {n} recepten weggehaald. De recepten zelf blijven."
+
+#: screens/Categories.tsx
+msgid "New category"
+msgstr "Nieuwe categorie"
+
+#: screens/Categories.tsx
+msgid "Add category"
+msgstr "Categorie toevoegen"
+
+#: screens/Categories.tsx
+msgid "This recipe has no room for another category."
+msgstr "Dit recept heeft geen ruimte voor nog een categorie."
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Gebruik deze code om in te loggen als je geen toegang meer hebt tot dit apparaat."
+
+#: screens/Codes.tsx
+msgid "Without it or another signed-in device, households can't be recovered."
+msgstr "Zonder de code of een ander ingelogd apparaat kunnen huishoudens niet worden hersteld."
+
+#: screens/Codes.tsx
+msgid "Without it, someone else in the household has to invite you again."
+msgstr "Zonder de code moet iemand anders in het huishouden je opnieuw uitnodigen."
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: screens/Codes.tsx
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+#: screens/Welcome.tsx
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "7day Pantry recovery code: {code}"
+msgstr "Herstelcode voor 7day Pantry: {code}"
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Share"
+msgstr "Delen"
+
+#: screens/Codes.tsx
+msgid "Save it somewhere it can't be lost or stolen."
+msgstr "Bewaar de code op een plek waar hij niet kwijt kan raken of gestolen kan worden."
+
+#: screens/Codes.tsx
+msgid "Enter the last four characters"
+msgstr "Voer de laatste vier tekens in"
+
+#: screens/Codes.tsx
+msgid "Once you've saved it"
+msgstr "Zodra je de code hebt opgeslagen"
+
+#: screens/Codes.tsx
+#: screens/Receipt.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Done"
+msgstr "Klaar"
+
+#: screens/Codes.tsx
+msgid "Later"
+msgstr "Later"
+
+#: screens/Codes.tsx
+msgid "Your other device is now signed in."
+msgstr "Je andere apparaat is nu ingelogd."
+
+#: screens/Codes.tsx
+msgid "This code has expired."
+msgstr "Deze code is verlopen."
+
+#: screens/Codes.tsx
+msgid "Sign in on another device or in a browser."
+msgstr "Log in op een ander apparaat of in een browser."
+
+#: screens/Codes.tsx
+msgid "Add a device"
+msgstr "Apparaat toevoegen"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "On the other device, go to {host} and enter this code, or scan the QR code."
+msgstr "Ga op het andere apparaat naar {host} en voer deze code in, of scan de QR-code."
+
+#: screens/Codes.tsx
+msgid "QR code for your other device"
+msgstr "QR-code voor je andere apparaat"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Welcome.tsx
+msgid "Code"
+msgstr "Code"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "Expires at {time}. Can be used once. Anyone with this code can sign in as you."
+msgstr "Verloopt om {time}. Kan één keer worden gebruikt. Iedereen met deze code kan als jou inloggen."
+
+#: screens/Codes.tsx
+msgid "Turn off this device code"
+msgstr "Deze apparaatcode uitschakelen"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Meals.tsx
+msgid "Turn off"
+msgstr "Uitschakelen"
+
+#: screens/ColorPicker.tsx
+msgid "Shade"
+msgstr "Tint"
+
+#: screens/ColorPicker.tsx
+#, python-brace-format
+msgid "Strength {strength}, brightness {brightness}"
+msgstr "Sterkte {strength}, helderheid {brightness}"
+
+#: screens/ColorPicker.tsx
+msgid "Hue"
+msgstr "Kleurtoon"
+
+#: screens/Crash.tsx
+msgid "Something went wrong"
+msgstr "Er is iets misgegaan"
+
+#: screens/Crash.tsx
+msgid "Changes made on this device are saved."
+msgstr "Wijzigingen op dit apparaat zijn opgeslagen."
+
+#: screens/Crash.tsx
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Send error reports? They exclude your account and household IDs."
+msgstr "Foutrapporten verzenden? De ID's van je account en huishouden staan er niet in."
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Allow"
+msgstr "Toestaan"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+#: screens/Settings.tsx
+msgid "No"
+msgstr "Nee"
+
+#: screens/Crash.tsx
+msgid "A report is sent automatically."
+msgstr "Er wordt automatisch een rapport verzonden."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} ingredient"
+msgid_plural "{n} ingredients"
+msgstr[0] "{n} ingrediënt"
+msgstr[1] "{n} ingrediënten"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept both: {a}."
+msgstr "Allebei behouden: {a}."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept {a} and {b}."
+msgstr "{a} en {b} behouden."
+
+#: screens/Duplicates.tsx
+msgid "Duplicates"
+msgstr "Dubbele"
+
+#: screens/Duplicates.tsx
+msgid "Look for"
+msgstr "Zoeken naar"
+
+#: screens/Duplicates.tsx
+msgid "Items"
+msgstr "Artikelen"
+
+#: screens/Duplicates.tsx
+msgid "Loading the recipes…"
+msgstr "De recepten worden geladen…"
+
+#: screens/Duplicates.tsx
+msgid "Comparing…"
+msgstr "Vergelijken…"
+
+#: screens/Duplicates.tsx
+msgid "No duplicates found."
+msgstr "Niets dubbels gevonden."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged {from} into {to}."
+msgstr "{from} samengevoegd met {to}."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Show {kept} kept"
+msgstr "{kept} behouden paren tonen"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {n} time"
+msgid_plural "added {n} times"
+msgstr[0] "{n} keer toegevoegd"
+msgstr[1] "{n} keer toegevoegd"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "on {list}"
+msgstr "op {list}"
+
+#: screens/Duplicates.tsx
+#: screens/fields.tsx
+msgid "the list"
+msgstr "de lijst"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "{name} and {name2}"
+msgstr "{name} en {name2}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "What to do with {name} and {name2}"
+msgstr "Wat te doen met {name} en {name2}"
+
+#: screens/Duplicates.tsx
+msgid "Keep both"
+msgstr "Allebei behouden"
+
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Row.tsx
+msgid "Merge"
+msgstr "Samenvoegen"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+msgid "Name to keep"
+msgstr "Naam om te behouden"
+
+#: screens/Duplicates.tsx
+#: screens/ListScreen.tsx
+#: screens/Row.tsx
+msgid "Keep"
+msgstr "Behouden"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone."
+msgstr "{from} wordt een alternatieve naam voor {to}. De producten, prijzen en aankopen gaan daarheen. Dit kan niet ongedaan worden gemaakt."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge into {to}"
+msgstr "Samenvoegen met {to}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {date}"
+msgstr "toegevoegd {date}"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same name"
+msgstr "Zelfde naam"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same page"
+msgstr "Zelfde pagina"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{shared} of {n} ingredient the same"
+msgid_plural "{shared} of {n} ingredients the same"
+msgstr[0] "{shared} van {n} ingrediënt hetzelfde"
+msgstr[1] "{shared} van {n} ingrediënten hetzelfde"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged into {whole}."
+msgstr "Samengevoegd met {whole}."
+
+#: screens/Duplicates.tsx
+msgid "Renamed."
+msgstr "Naam gewijzigd."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+#: screens/Duplicates.tsx
+msgid "First"
+msgstr "Eerste"
+
+#: screens/Duplicates.tsx
+msgid "Second"
+msgstr "Tweede"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge {name} and {name2}"
+msgstr "{name} en {name2} samenvoegen"
+
+#: screens/Duplicates.tsx
+msgid "Second name"
+msgstr "Tweede naam"
+
+#: screens/Duplicates.tsx
+msgid "First name"
+msgstr "Eerste naam"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge {from} into {name}? Its products, prices and purchases move to {name}. This can't be undone."
+msgstr "{from} samenvoegen met {name}? De producten, prijzen en aankopen gaan naar {name}. Dit kan niet ongedaan worden gemaakt."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "{taken} is an alternate name for {name}. Use it for {name2} instead?"
+msgstr "{taken} is een alternatieve naam voor {name}. In plaats daarvan voor {name2} gebruiken?"
+
+#: screens/EditItem.tsx
+msgid "Also called"
+msgstr "Heet ook"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "{name} verwijderen"
+
+#: screens/EditItem.tsx
+msgid "Add alternate name"
+msgstr "Alternatieve naam toevoegen"
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Name"
+msgstr "Naam"
+
+#: screens/EditItem.tsx
+msgid "Merge with another item"
+msgstr "Samenvoegen met een ander artikel"
+
+#: screens/EditItem.tsx
+msgid "Search items"
+msgstr "Artikelen zoeken"
+
+#: screens/EditItem.tsx
+msgid "Item to merge"
+msgstr "Artikel om samen te voegen"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge into {name}"
+msgstr "Samenvoegen met {name}"
+
+#: screens/EditItem.tsx
+msgid "No items found."
+msgstr "Geen artikelen gevonden."
+
+#: screens/EditItem.tsx
+msgid "Alternate name"
+msgstr "Alternatieve naam"
+
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Section"
+msgstr "Afdeling"
+
+#: screens/EditItem.tsx
+msgid "Buy at"
+msgstr "Kopen bij"
+
+#: screens/EditItem.tsx
+msgid "Pick the stores that sell this item."
+msgstr "Kies de winkels die dit artikel verkopen."
+
+#: screens/EditItem.tsx
+msgid "Tap a store to pick it, search it or add a price there."
+msgstr "Tik op een winkel om die te kiezen, er te zoeken of een prijs toe te voegen."
+
+#: screens/EditItem.tsx
+msgid "Other stores:"
+msgstr "Andere winkels:"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Show {store}"
+msgstr "{store} tonen"
+
+#: screens/EditItem.tsx
+msgid "Not sold at"
+msgstr "Niet verkocht bij"
+
+#: screens/EditItem.tsx
+msgid "The item is hidden when you pick one of these stores."
+msgstr "Het artikel is verborgen als je een van deze winkels kiest."
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/Receipt.tsx
+msgid "Item"
+msgstr "Artikel"
+
+#: screens/EditItem.tsx
+msgid "Quantity"
+msgstr "Aantal"
+
+#: screens/EditItem.tsx
+msgid "Fewer"
+msgstr "Minder"
+
+#: screens/EditItem.tsx
+msgid "Unit"
+msgstr "Eenheid"
+
+#: screens/EditItem.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Optional"
+msgstr "Optioneel"
+
+#: screens/EditItem.tsx
+msgid "Note"
+msgstr "Notitie"
+
+#: screens/EditItem.tsx
+#: screens/Import.tsx
+msgid "Recipe"
+msgstr "Recept"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size} at {store}"
+msgstr "Prijs voor {size} bij {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price each at {store}"
+msgstr "Prijs per stuk bij {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size}"
+msgstr "Prijs voor {size}"
+
+#: screens/EditItem.tsx
+msgid "Price each"
+msgstr "Prijs per stuk"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid at {store}"
+msgstr "Betaald bij {store}"
+
+#: screens/EditItem.tsx
+msgid "Price paid"
+msgstr "Betaalde prijs"
+
+#: screens/EditItem.tsx
+#: screens/Offers.tsx
+msgid "Price"
+msgstr "Prijs"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Optional: {price}"
+msgstr "Optioneel: {price}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all, {discount} off."
+msgstr "In totaal {price} betaald, {discount} korting."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all, {discount} off."
+msgstr "In totaal ongeveer {price}, {discount} korting."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all."
+msgstr "In totaal {price} betaald."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all."
+msgstr "In totaal ongeveer {price}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid at {store} on {date}"
+msgstr "{price} gebruiken, betaald bij {store} op {date}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid on {date}"
+msgstr "{price} gebruiken, betaald op {date}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Added by {addedBy}"
+msgstr "Toegevoegd door {addedBy}"
+
+#: screens/EditItem.tsx
+msgid "Delete item"
+msgstr "Artikel verwijderen"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Functies"
+
+#: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Deel boodschappenlijstjes met je huishouden. Ze werken ook offline."
+
+#: screens/Features.tsx
+msgid "Compare prices between stores, and see the cart total while you shop."
+msgstr "Vergelijk prijzen tussen winkels en zie het totaal van je winkelwagen tijdens het winkelen."
+
+#: screens/Features.tsx
+msgid "Import recipes from links, pictures and most recipe apps."
+msgstr "Importeer recepten uit links, afbeeldingen en de meeste receptenapps."
+
+#: screens/Features.tsx
+msgid "Import recipes from links and most recipe apps."
+msgstr "Importeer recepten uit links en de meeste receptenapps."
+
+#: screens/Features.tsx
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Plan maaltijden en zet de ingrediënten op een boodschappenlijst."
+
+#: screens/Features.tsx
+msgid "Take a photo of a receipt to save the items and prices."
+msgstr "Maak een foto van een bon om de artikelen en prijzen op te slaan."
+
+#: screens/Features.tsx
+msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
+msgstr "De gegevens van het huishouden zijn end-to-end versleuteld. Er zijn geen advertenties en er is geen tracking."
+
+#: screens/History.tsx
+msgid "Yesterday"
+msgstr "Gisteren"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {n} time, last {date}"
+msgid_plural "Added {n} times, last {date}"
+msgstr[0] "{n} keer toegevoegd, laatst {date}"
+msgstr[1] "{n} keer toegevoegd, laatst {date}"
+
+#: screens/History.tsx
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Added {date}"
+msgstr "Toegevoegd {date}"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Bought {what}"
+msgstr "Gekocht {what}"
+
+#: screens/History.tsx
+msgid "Not bought yet"
+msgstr "Nog niet gekocht"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {x}"
+msgstr "Toegevoegd {x}"
+
+#: screens/History.tsx
+msgid "Items added to a list will appear here."
+msgstr "Artikelen die aan een lijst worden toegevoegd, komen hier te staan."
+
+#: screens/History.tsx
+msgid "Search history"
+msgstr "Zoeken in geschiedenis"
+
+#: screens/History.tsx
+msgid "Order"
+msgstr "Volgorde"
+
+#: screens/History.tsx
+msgid "Recent"
+msgstr "Recent"
+
+#: screens/History.tsx
+msgid "Most added"
+msgstr "Vaakst toegevoegd"
+
+#: screens/History.tsx
+msgid "A to Z"
+msgstr "A tot Z"
+
+#: screens/History.tsx
+#: screens/Lists.tsx
+#: screens/Recipes.tsx
+#: screens/Row.tsx
+msgid "Edit"
+msgstr "Bewerken"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Add {name} to {list}"
+msgstr "{name} toevoegen aan {list}"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Nothing in the history matches \"{q}\"."
+msgstr "Niets in de geschiedenis komt overeen met \"{q}\"."
+
+#: screens/History.tsx
+msgid "Everything you've entered is on the list."
+msgstr "Alles wat je hebt ingevoerd staat op de lijst."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Show more ({n})"
+msgstr "Meer tonen ({n})"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "You already have {name}. The two become one, with the products and purchases of both."
+msgstr "Je hebt {name} al. De twee worden één, met de producten en aankopen van allebei."
+
+#: screens/History.tsx
+msgid "Purchases"
+msgstr "Aankopen"
+
+#: screens/History.tsx
+#: screens/Meals.tsx
+#: screens/RecipeView.tsx
+msgid "Loading…"
+msgstr "Laden…"
+
+#: screens/History.tsx
+msgid "Connect to the internet to see these."
+msgstr "Maak verbinding met internet om deze te zien."
+
+#: screens/History.tsx
+msgid "None recorded yet."
+msgstr "Nog niets vastgelegd."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "{what}, added by {person}"
+msgstr "{what}, toegevoegd door {person}"
+
+#: screens/History.tsx
+msgid "Forget this item"
+msgstr "Dit artikel vergeten"
+
+#: screens/History.tsx
+msgid "Forget"
+msgstr "Vergeten"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{day} at {time}"
+msgstr "{day} om {time}"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{person}'s {device}"
+msgstr "{device} van {person}"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+msgid "someone"
+msgstr "iemand"
+
+#: screens/Household.tsx
+msgid "device"
+msgstr "apparaat"
+
+#: screens/Household.tsx
+msgid "You're the only member. To leave, delete the household."
+msgstr "Je bent het enige lid. Verwijder het huishouden om weg te gaan."
+
+#: screens/Household.tsx
+msgid "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
+msgstr "Je bent de enige beheerder van het huishouden. Maak een ander lid beheerder om weg te gaan, of verwijder het huishouden voor alle leden."
+
+#: screens/Household.tsx
+#: screens/Menu.tsx
+msgid "Household"
+msgstr "Huishouden"
+
+#: screens/Household.tsx
+msgid "Your name"
+msgstr "Je naam"
+
+#: screens/Household.tsx
+msgid "People"
+msgstr "Mensen"
+
+#: screens/Household.tsx
+msgid "New person"
+msgstr "Nieuwe persoon"
+
+#: screens/Household.tsx
+msgid "Admin"
+msgstr "Beheerder"
+
+#: screens/Household.tsx
+msgid "you"
+msgstr "jij"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Manage {name}"
+msgstr "{name} beheren"
+
+#: screens/Household.tsx
+msgid "Manage"
+msgstr "Beheren"
+
+#: screens/Household.tsx
+msgid "Demote to Member"
+msgstr "Gewoon lid maken"
+
+#: screens/Household.tsx
+msgid "Promote to Admin"
+msgstr "Beheerder maken"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove {name} from the household?"
+msgstr "{name} uit het huishouden verwijderen?"
+
+#: screens/Household.tsx
+msgid "Remove this person from the household?"
+msgstr "Deze persoon uit het huishouden verwijderen?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Their device stops syncing, and the app there is asked to delete its copy."
+msgid_plural "Their {n} devices stop syncing, and the app there is asked to delete its copy."
+msgstr[0] "{n} apparaat van deze persoon stopt met synchroniseren, en de app daarop wordt gevraagd zijn kopie te verwijderen."
+msgstr[1] "{n} apparaten van deze persoon stoppen met synchroniseren, en de app daarop wordt gevraagd zijn kopie te verwijderen."
+
+#: screens/Household.tsx
+msgid "The invite code will stop working."
+msgstr "De uitnodigingscode werkt niet meer."
+
+#: screens/Household.tsx
+msgid "If they have the calendar link, replace it under Meals, Calendar."
+msgstr "Heeft deze persoon de agendalink? Vervang die dan bij Maaltijden, Agenda."
+
+#: screens/Household.tsx
+#: screens/Offers.tsx
+#: screens/Plight.tsx
+#: screens/Row.tsx
+#: screens/Stores.tsx
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: screens/Household.tsx
+msgid "No admin has opened the app for 30 days."
+msgstr "Geen enkele beheerder heeft de app in 30 dagen geopend."
+
+#: screens/Household.tsx
+msgid "Become an admin of the household? Everyone will be notified. The current admins stay admins."
+msgstr "Beheerder van het huishouden worden? Iedereen krijgt een melding. De huidige beheerders blijven beheerder."
+
+#: screens/Household.tsx
+msgid "Become admin"
+msgstr "Beheerder worden"
+
+#: screens/Household.tsx
+msgid "Admins can invite and remove people, and delete the household."
+msgstr "Beheerders kunnen mensen uitnodigen en verwijderen, en het huishouden verwijderen."
+
+#: screens/Household.tsx
+msgid "Invite a member"
+msgstr "Lid uitnodigen"
+
+#: screens/Household.tsx
+msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
+msgstr "Scan met een camera om deel te nemen. Zet de app op een iPhone eerst op het beginscherm."
+
+#: screens/Household.tsx
+msgid "Join QR code"
+msgstr "QR-code om deel te nemen"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Expires {when}."
+msgstr "Verloopt {when}."
+
+#: screens/Household.tsx
+msgid "Join our household on 7day Pantry"
+msgstr "Neem deel aan ons huishouden in 7day Pantry"
+
+#: screens/Household.tsx
+msgid "Send the link"
+msgstr "De link versturen"
+
+#: screens/Household.tsx
+#: screens/Import.tsx
+#: screens/Menu.tsx
+#: screens/Receipt.tsx
+#: screens/Wording.tsx
+msgid "Send"
+msgstr "Versturen"
+
+#: screens/Household.tsx
+msgid "Nobody can join while the household is being deleted."
+msgstr "Niemand kan deelnemen terwijl het huishouden wordt verwijderd."
+
+#: screens/Household.tsx
+msgid "Invite codes expire after 24 hours."
+msgstr "Uitnodigingscodes verlopen na 24 uur."
+
+#: screens/Household.tsx
+msgid "There's no invite code right now. An admin can create one."
+msgstr "Er is nu geen uitnodigingscode. Een beheerder kan er een maken."
+
+#: screens/Household.tsx
+msgid "Create invite code"
+msgstr "Uitnodigingscode maken"
+
+#: screens/Household.tsx
+msgid "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected."
+msgstr "Nieuwe uitnodigingscode maken? Eerdere links en codes werken dan niet meer. Voor apparaten die al in het huishouden zitten verandert er niets."
+
+#: screens/Household.tsx
+msgid "Replace code"
+msgstr "Code vervangen"
+
+#: screens/Household.tsx
+msgid "Replace the invite code"
+msgstr "De uitnodigingscode vervangen"
+
+#: screens/Household.tsx
+msgid "Turn off this code"
+msgstr "Deze code uitschakelen"
+
+#: screens/Household.tsx
+msgid "Hidden code"
+msgstr "Verborgen code"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Created {date}"
+msgstr "Gemaakt {date}"
+
+#: screens/Household.tsx
+msgid "Delete the recovery code"
+msgstr "De herstelcode verwijderen"
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code you saved will stop working."
+msgstr "Je herstelcode verwijderen? De code die je hebt opgeslagen werkt dan niet meer."
+
+#: screens/Household.tsx
+msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
+msgstr "Herstelcodes worden maar één keer getoond. Ben je de jouwe kwijt, verwijder hem dan en maak een nieuwe."
+
+#: screens/Household.tsx
+msgid "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
+msgstr "Gebruik deze code om in te loggen als je geen toegang meer hebt tot dit apparaat. Zonder de code of een ander ingelogd apparaat kunnen huishoudens niet worden hersteld."
+
+#: screens/Household.tsx
+msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
+msgstr "Gebruik de code om in te loggen op een nieuw apparaat als je dit kwijtraakt. Zonder de code moet iemand anders in het huishouden je opnieuw uitnodigen."
+
+#: screens/Household.tsx
+msgid "Create recovery code"
+msgstr "Herstelcode maken"
+
+#: screens/Household.tsx
+msgid "Other devices"
+msgstr "Andere apparaten"
+
+#: screens/Household.tsx
+msgid "Device"
+msgstr "Apparaat"
+
+#: screens/Household.tsx
+msgid "Not signed in yet"
+msgstr "Nog niet ingelogd"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove this {device}?"
+msgstr "Dit apparaat verwijderen: {device}?"
+
+#: screens/Household.tsx
+msgid "It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable."
+msgstr "Het stopt met synchroniseren en wordt gevraagd zijn gegevens te verwijderen. Gegevens op een gestolen apparaat kunnen nog leesbaar zijn."
+
+#: screens/Household.tsx
+msgid "If you don't recognize it, delete your recovery code too."
+msgstr "Herken je het niet, verwijder dan ook je herstelcode."
+
+#: screens/Household.tsx
+msgid "Encryption"
+msgstr "Versleuteling"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Household data is encrypted. Some features send data the server can read. See the {link} for details."
+msgstr "De gegevens van het huishouden zijn versleuteld. Sommige functies verzenden gegevens die de server kan lezen. Zie het {link} voor details."
+
+#: screens/Household.tsx
+msgid "Privacy Policy"
+msgstr "Privacybeleid"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Encrypting… {n}%"
+msgstr "Versleutelen… {n}%"
+
+#: screens/Household.tsx
+msgid "Encrypting"
+msgstr "Versleutelen"
+
+#: screens/Household.tsx
+msgid "Keep the app open."
+msgstr "Houd de app open."
+
+#: screens/Household.tsx
+msgid "Not encrypted yet: the server can read this household."
+msgstr "Nog niet versleuteld: de server kan dit huishouden lezen."
+
+#: screens/Household.tsx
+msgid "An admin can change that."
+msgstr "Een beheerder kan dat veranderen."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Not ready: {devices}. Open the app on it first, or it will have to join again."
+msgstr "Niet klaar: {devices}. Open daar eerst de app, anders moet het apparaat opnieuw deelnemen."
+
+#: screens/Household.tsx
+msgid "Encrypt the household?"
+msgstr "Het huishouden versleutelen?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "This device gets the key: {devices}."
+msgid_plural "These {n} devices get the key: {devices}."
+msgstr[0] "Dit {n} apparaat krijgt de sleutel: {devices}."
+msgstr[1] "Deze {n} apparaten krijgen de sleutel: {devices}."
+
+#: screens/Household.tsx
+msgid "After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working."
+msgstr "Hierna kan het huishouden niet worden hersteld als alle apparaten en herstelcodes kwijt zijn. Bestaande herstelcodes werken dan niet meer."
+
+#: screens/Household.tsx
+msgid "The calendar link stays on, so the server can still read the meal plan."
+msgstr "De agendalink blijft aan, dus de server kan het maaltijdplan nog lezen."
+
+#: screens/Household.tsx
+msgid "Encrypt"
+msgstr "Versleutelen"
+
+#: screens/Household.tsx
+msgid "Encrypt household"
+msgstr "Huishouden versleutelen"
+
+#: screens/Household.tsx
+msgid "Sign out on this device? The household will be deleted from it."
+msgstr "Uitloggen op dit apparaat? Het huishouden wordt van het apparaat verwijderd."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{n} change not synced yet will be lost."
+msgid_plural "{n} changes not synced yet will be lost."
+msgstr[0] "{n} wijziging die nog niet is gesynchroniseerd gaat verloren."
+msgstr[1] "{n} wijzigingen die nog niet zijn gesynchroniseerd gaan verloren."
+
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} receipt not finished yet will be lost."
+msgid_plural "{n} receipts not finished yet will be lost."
+msgstr[0] "{n} bon die nog niet klaar is gaat verloren."
+msgstr[1] "{n} bonnen die nog niet klaar zijn gaan verloren."
+
+#: screens/Household.tsx
+msgid "Your other devices stay signed in. The invite code will stop working."
+msgstr "Je andere apparaten blijven ingelogd. De uitnodigingscode werkt niet meer."
+
+#: screens/Household.tsx
+msgid "You don't have a recovery code. If your other device can't open the household, it can't be recovered."
+msgstr "Je hebt geen herstelcode. Als je andere apparaat het huishouden niet kan openen, kan het niet worden hersteld."
+
+#: screens/Household.tsx
+msgid "Sign out"
+msgstr "Uitloggen"
+
+#: screens/Household.tsx
+msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
+msgstr "Het huishouden verlaten? Je account en herstelcode worden verwijderd, en je apparaten worden gevraagd hun gegevens te verwijderen. Andere leden behouden de gegevens van het huishouden."
+
+#: screens/Household.tsx
+msgid "Leave"
+msgstr "Verlaten"
+
+#: screens/Household.tsx
+msgid "Leave household"
+msgstr "Huishouden verlaten"
+
+#: screens/Household.tsx
+msgid "Keep household"
+msgstr "Huishouden behouden"
+
+#: screens/Household.tsx
+msgid "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months."
+msgstr "Het huishouden voor alle leden verwijderen? Alle gegevens worden over 7 dagen verwijderd. Tot dan kan elke beheerder dit annuleren. Versleutelde back-ups worden maximaal 8 maanden bewaard."
+
+#: screens/Household.tsx
+msgid "Delete in 7 days"
+msgstr "Over 7 dagen verwijderen"
+
+#: screens/Household.tsx
+msgid "Delete household"
+msgstr "Huishouden verwijderen"
+
+#: screens/Household.tsx
+msgid "Only an admin can delete the household."
+msgstr "Alleen een beheerder kan het huishouden verwijderen."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "If no one in this household opens the app for {time}, the household will be deleted."
+msgstr "Als niemand in dit huishouden de app gedurende {time} opent, wordt het huishouden verwijderd."
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import recipes"
+msgstr "Recepten importeren"
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import shopping lists"
+msgstr "Boodschappenlijsten importeren"
+
+#: screens/Import.tsx
+msgid "Reading the text…"
+msgstr "De tekst wordt gelezen…"
+
+#: screens/Import.tsx
+msgid "Reading the file…"
+msgstr "Het bestand wordt gelezen…"
+
+#: screens/Import.tsx
+msgid "Reading the page…"
+msgstr "De pagina wordt gelezen…"
+
+#: screens/Import.tsx
+msgid "This server can't read pictures. Paste the text instead."
+msgstr "Deze server kan geen afbeeldingen lezen. Plak in plaats daarvan de tekst."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Waiting: {ahead} to read before yours."
+msgstr "Wachten: nog {ahead} te lezen voor die van jou."
+
+#: screens/Import.tsx
+msgid "Reading the picture. This takes about a minute."
+msgstr "De afbeelding wordt gelezen. Dit duurt ongeveer een minuut."
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: screens/Import.tsx
+msgid "Nothing is added until you choose what to keep."
+msgstr "Er wordt niets toegevoegd tot je kiest wat je wilt behouden."
+
+#: screens/Import.tsx
+msgid "Recipe link"
+msgstr "Receptlink"
+
+#: screens/Import.tsx
+msgid "https://…"
+msgstr "https://…"
+
+#: screens/Import.tsx
+msgid "Read the link"
+msgstr "De link lezen"
+
+#: screens/Import.tsx
+msgid "Read"
+msgstr "Lezen"
+
+#: screens/Import.tsx
+msgid "Paste text"
+msgstr "Tekst plakken"
+
+#: screens/Import.tsx
+msgid "Text to import"
+msgstr "Tekst om te importeren"
+
+#: screens/Import.tsx
+msgid "One item per line"
+msgstr "Eén artikel per regel"
+
+#: screens/Import.tsx
+msgid "Read the text"
+msgstr "De tekst lezen"
+
+#: screens/Import.tsx
+msgid "File or screenshot"
+msgstr "Bestand of screenshot"
+
+#: screens/Import.tsx
+msgid "File"
+msgstr "Bestand"
+
+#: screens/Import.tsx
+msgid "Most recipe file formats are accepted."
+msgstr "De meeste bestandsindelingen voor recepten werken."
+
+#: screens/Import.tsx
+msgid "This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not saved."
+msgstr "Dit apparaat kan geen afbeeldingen lezen. Naar de server verzenden? De afbeelding wordt onversleuteld verzonden en niet opgeslagen."
+
+#: screens/Import.tsx
+msgid "Choose file"
+msgstr "Bestand kiezen"
+
+#: screens/Import.tsx
+msgid "Choose a file to import"
+msgstr "Kies een bestand om te importeren"
+
+#: screens/Import.tsx
+msgid "Choose photo"
+msgstr "Foto kiezen"
+
+#: screens/Import.tsx
+msgid "Choose a screenshot or photo to import"
+msgstr "Kies een screenshot of foto om te importeren"
+
+#: screens/Import.tsx
+msgid "Where to find your recipes"
+msgstr "Waar je je recepten vindt"
+
+#: screens/Import.tsx
+msgid "Recipe apps:"
+msgstr "Receptenapps:"
+
+#: screens/Import.tsx
+msgid "look for Export or Backup in the app, often in its settings, and choose the file it saves."
+msgstr "zoek in de app naar Exporteren of Back-up, vaak bij de instellingen, en kies het bestand dat de app opslaat."
+
+#: screens/Import.tsx
+msgid "Recipe sites:"
+msgstr "Receptensites:"
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text or use a screenshot."
+msgstr "kopieer de link van de pagina. Blokkeert een site dat, plak dan de tekst van het recept of gebruik een screenshot."
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text."
+msgstr "kopieer de link van de pagina. Blokkeert een site dat, plak dan de tekst van het recept."
+
+#: screens/Import.tsx
+msgid "Where to find your lists"
+msgstr "Waar je je lijsten vindt"
+
+#: screens/Import.tsx
+msgid "Other apps:"
+msgstr "Andere apps:"
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here, or take a screenshot."
+msgstr "deel of kopieer de lijst als tekst en plak die hier, of maak een screenshot."
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here."
+msgstr "deel of kopieer de lijst als tekst en plak die hier."
+
+#: screens/Import.tsx
+msgid "Files:"
+msgstr "Bestanden:"
+
+#: screens/Import.tsx
+msgid "CSV lists and text files."
+msgstr "CSV-lijsten en tekstbestanden."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Added {n} item to {list}."
+msgid_plural "Added {n} items to {list}."
+msgstr[0] "{n} artikel toegevoegd aan {list}."
+msgstr[1] "{n} artikelen toegevoegd aan {list}."
+
+#: screens/Import.tsx
+msgid "Imported recipe"
+msgstr "Geïmporteerd recept"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "Import"
+msgstr "Importeren"
+
+#: screens/Import.tsx
+msgid "Saved to the recipe box. Its ingredients are not on any list."
+msgstr "Opgeslagen in de receptenbox. De ingrediënten staan op geen enkele lijst."
+
+#: screens/Import.tsx
+msgid "Recipe name"
+msgstr "Naam van het recept"
+
+#: screens/Import.tsx
+#: screens/RecipeEditor.tsx
+msgid "Save recipe"
+msgstr "Recept opslaan"
+
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "Opslaan"
+
+#: screens/Import.tsx
+msgid "No items or recipes found."
+msgstr "Geen artikelen of recepten gevonden."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Skipped {n} unreadable recipe."
+msgid_plural "Skipped {n} unreadable recipes."
+msgstr[0] "{n} onleesbaar recept overgeslagen."
+msgstr[1] "{n} onleesbare recepten overgeslagen."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} recipe. The maximum is {most}."
+msgid_plural "Left out {left} recipes. The maximum is {most}."
+msgstr[0] "{left} recept weggelaten. Het maximum is {most}."
+msgstr[1] "{left} recepten weggelaten. Het maximum is {most}."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} item. The maximum is {most}."
+msgid_plural "Left out {left} items. The maximum is {most}."
+msgstr[0] "{left} artikel weggelaten. Het maximum is {most}."
+msgstr[1] "{left} artikelen weggelaten. Het maximum is {most}."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names} and {n} more."
+msgstr "Te lang, ingekort: {names} en nog {n}."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names}."
+msgstr "Te lang, ingekort: {names}."
+
+#: screens/Import.tsx
+msgid "This looks like a list. To save it as a recipe, name it."
+msgstr "Dit lijkt een lijst. Geef hem een naam om hem als recept op te slaan."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Items ({n})"
+msgstr "Artikelen ({n})"
+
+#: screens/Import.tsx
+msgid "Crossed-off items and those already on the list start unchecked."
+msgstr "Doorgestreepte artikelen en artikelen die al op de lijst staan, zijn eerst niet aangevinkt."
+
+#: screens/Import.tsx
+#: screens/RecipeView.tsx
+msgid "Add to which list"
+msgstr "Aan welke lijst toevoegen"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size} to {list}"
+msgstr "{size} toevoegen aan {list}"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size}"
+msgstr "{size} toevoegen"
+
+#: screens/Import.tsx
+msgid "Save as recipe"
+msgstr "Opslaan als recept"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+msgid "Open recipes"
+msgstr "Recepten openen"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+msgid "Open"
+msgstr "Openen"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: screens/RenameInRecipes.tsx
+msgid "Skip"
+msgstr "Overslaan"
+
+#: screens/ImportRecipes.tsx
+msgid "Source"
+msgstr "Bron"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+msgid "Servings"
+msgstr "Porties"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Ingredients"
+msgstr "Ingrediënten"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Directions"
+msgstr "Bereiding"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Notes"
+msgstr "Notities"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} recipe to the recipe box."
+msgid_plural "Saved {n} recipes to the recipe box."
+msgstr[0] "{n} recept opgeslagen in de receptenbox."
+msgstr[1] "{n} recepten opgeslagen in de receptenbox."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} merged."
+msgstr "{n} samengevoegd."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe got categories."
+msgid_plural "{n} recipes got categories."
+msgstr[0] "{n} recept heeft categorieën gekregen."
+msgstr[1] "{n} recepten hebben categorieën gekregen."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe not saved."
+msgid_plural "{n} recipes not saved."
+msgstr[0] "{n} recept niet opgeslagen."
+msgstr[1] "{n} recepten niet opgeslagen."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe waiting to sync."
+msgid_plural "{n} recipes waiting to sync."
+msgstr[0] "{n} recept wacht op synchronisatie."
+msgstr[1] "{n} recepten wachten op synchronisatie."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe put back as before."
+msgid_plural "{n} recipes put back as before."
+msgstr[0] "{n} recept teruggezet zoals het was."
+msgstr[1] "{n} recepten teruggezet zoals ze waren."
+
+#: screens/ImportRecipes.tsx
+msgid "Cut short in the recipe box, will be repaired"
+msgstr "Afgekapt in de receptenbox, wordt hersteld"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New categories: {cats}"
+msgstr "Nieuwe categorieën: {cats}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Different {parts}"
+msgstr "Verschillend: {parts}"
+
+#: screens/ImportRecipes.tsx
+msgid "The same"
+msgstr "Hetzelfde"
+
+#: screens/ImportRecipes.tsx
+msgid "In this import"
+msgstr "In deze import"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Match {recipe} to a recipe"
+msgstr "{recipe} aan een recept koppelen"
+
+#: screens/ImportRecipes.tsx
+msgid "Match"
+msgstr "Koppelen"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Like: {recipe}"
+msgstr "Lijkt op: {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "What to do with {recipe}"
+msgstr "Wat te doen met {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New name for {recipe}"
+msgstr "Nieuwe naam voor {recipe}"
+
+#: screens/ImportRecipes.tsx
+msgid "Recipe box"
+msgstr "Receptenbox"
+
+#: screens/ImportRecipes.tsx
+msgid "This one"
+msgstr "Dit recept"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Recipes ({n})"
+msgstr "Recepten ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "Comparing with the recipe box…"
+msgstr "Vergelijken met de receptenbox…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Add categories to {n} recipe you already have"
+msgid_plural "Add categories to {n} recipes you already have"
+msgstr[0] "Categorieën toevoegen aan {n} recept dat je al hebt"
+msgstr[1] "Categorieën toevoegen aan {n} recepten die je al hebt"
+
+#: screens/ImportRecipes.tsx
+msgid "Possible duplicates"
+msgstr "Mogelijk dubbel"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Possible duplicates ({n})"
+msgstr "Mogelijk dubbel ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "New recipes"
+msgstr "Nieuwe recepten"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New ({n})"
+msgstr "Nieuw ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{ticked} of {n} checked"
+msgstr "{ticked} van {n} aangevinkt"
+
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "Check all"
+msgstr "Alles aanvinken"
+
+#: screens/ImportRecipes.tsx
+msgid "None"
+msgstr "Geen"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Cut short, will be repaired ({n})"
+msgstr "Afgekapt, wordt hersteld ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Already have ({n})"
+msgstr "Heb je al ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to add"
+msgstr "{n} toe te voegen"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to merge"
+msgstr "{n} samen te voegen"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to categorize"
+msgstr "{n} met categorieën"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} skipped"
+msgstr "{n} overgeslagen"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}, {failed} failed…"
+msgstr "{n} van {all} opgeslagen, {failed} mislukt…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}…"
+msgstr "{n} van {all} opgeslagen…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n} to the recipe box"
+msgstr "{n} opslaan in de receptenbox"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n}"
+msgstr "{n} opslaan"
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing to choose: they fit together."
+msgstr "Niets te kiezen: ze passen bij elkaar."
+
+#: screens/ImportRecipes.tsx
+msgid "They say the same."
+msgstr "Er staat hetzelfde in."
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing more"
+msgstr "Niets extra"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} line the same"
+msgid_plural "{n} lines the same"
+msgstr[0] "{n} regel hetzelfde"
+msgstr[1] "{n} regels hetzelfde"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{part} to keep"
+msgstr "{part} om te behouden"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "Less"
+msgstr "Minder"
+
+#: screens/ImportRecipes.tsx
+msgid "Both"
+msgstr "Beide"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} more. Type to find them."
+msgstr "Nog {n}. Typ om ze te vinden."
+
+#: screens/ImportRecipes.tsx
+msgid "Pick a recipe"
+msgstr "Kies een recept"
+
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Search"
+msgstr "Zoeken"
+
+#: screens/ImportRecipes.tsx
+msgid "Search your recipes"
+msgstr "Zoeken in je recepten"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "New recipe"
+msgstr "Nieuw recept"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+msgid "Like it"
+msgstr "Lijkt erop"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe matches \"{q}\"."
+msgstr "Geen recept komt overeen met \"{q}\"."
+
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgctxt "list"
+msgid "Any store"
+msgstr "Alle winkels"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} change waiting to sync"
+msgid_plural "{n} changes waiting to sync"
+msgstr[0] "{n} wijziging wacht op synchronisatie"
+msgstr[1] "{n} wijzigingen wachten op synchronisatie"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Last synced {time}."
+msgstr "Laatst gesynchroniseerd {time}."
+
+#: screens/ListScreen.tsx
+msgid "Syncing…"
+msgstr "Synchroniseren…"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Saving {n} change…"
+msgid_plural "Saving {n} changes…"
+msgstr[0] "{n} wijziging opslaan…"
+msgstr[1] "{n} wijzigingen opslaan…"
+
+#: screens/ListScreen.tsx
+msgid "Up to date."
+msgstr "Bijgewerkt."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Connecting…"
+msgstr "Verbinding maken…"
+
+#: screens/ListScreen.tsx
+msgid "Offline."
+msgstr "Offline."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item added while shopping"
+msgid_plural "{n} items added while shopping"
+msgstr[0] "{n} artikel toegevoegd tijdens het winkelen"
+msgstr[1] "{n} artikelen toegevoegd tijdens het winkelen"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Review"
+msgstr "Bekijken"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "This household will be deleted on {date}."
+msgstr "Dit huishouden wordt verwijderd op {date}."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{person} asked for it."
+msgstr "{person} heeft hierom gevraagd."
+
+#: screens/ListScreen.tsx
+msgid "Keep it"
+msgstr "Behouden"
+
+#: screens/ListScreen.tsx
+msgid "Don't recognize this? Remove it under More, Household."
+msgstr "Herken je dit niet? Verwijder het bij Meer, Huishouden."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+msgid "OK"
+msgstr "OK"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Geen herstelcode"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Geen herstelcode. Het huishouden kan niet worden hersteld als dit apparaat kwijtraakt."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Geen herstelcode. Zonder code kun je de toegang tot je huishouden verliezen."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Herstelcode maken"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Maken"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code to sign in if you lose access to this device."
+msgstr "Maak een herstelcode om in te loggen als je geen toegang meer hebt tot dit apparaat."
+
+#: screens/ListScreen.tsx
+msgid "Create one"
+msgstr "Code maken"
+
+#: screens/ListScreen.tsx
+msgid "Got it"
+msgstr "Begrepen"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Starting {date}, the server counts households, members and devices each day. The totals have no names or ID numbers. {link}"
+msgstr "Vanaf {date} telt de server elke dag de huishoudens, leden en apparaten. De totalen bevatten geen namen of ID-nummers. {link}"
+
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Welcome.tsx
+msgid "Privacy policy"
+msgstr "Privacybeleid"
+
+#: screens/ListScreen.tsx
+msgid "Join group"
+msgstr "Lid worden"
+
+#: screens/ListScreen.tsx
+msgid "Joined the group? Get the Android app."
+msgstr "Al lid van de groep? Download de Android-app."
+
+#: screens/ListScreen.tsx
+msgid "Get app"
+msgstr "Downloaden"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
+msgstr "Veeg een artikel naar rechts als het gekocht is. Veeg naar links om het van de lijst te halen."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Tap an item to change it. Swipe left to remove it from the list."
+msgstr "Tik op een artikel om het te wijzigen. Veeg naar links om het van de lijst te halen."
+
+#: screens/ListScreen.tsx
+msgid "Select"
+msgstr "Selecteren"
+
+#: screens/ListScreen.tsx
+msgid "Select none"
+msgstr "Niets selecteren"
+
+#: screens/ListScreen.tsx
+msgid "Select all"
+msgstr "Alles selecteren"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Nothing to buy at {store}."
+msgstr "Niets te kopen bij {store}."
+
+#: screens/ListScreen.tsx
+msgid "Nothing to buy."
+msgstr "Niets te kopen."
+
+#: screens/ListScreen.tsx
+msgid "Type an item in the box above."
+msgstr "Typ een artikel in het vak hierboven."
+
+#: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "Tik op de +-knop om een artikel toe te voegen."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown. Show all stores"
+msgid_plural "{n} items not shown. Show all stores"
+msgstr[0] "{n} artikel niet getoond. Alle winkels tonen"
+msgstr[1] "{n} artikelen niet getoond. Alle winkels tonen"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown"
+msgid_plural "{n} items not shown"
+msgstr[0] "{n} artikel niet getoond"
+msgstr[1] "{n} artikelen niet getoond"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "In the cart ({n})"
+msgstr "In de winkelwagen ({n})"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Recently bought"
+msgstr "Recent gekocht"
+
+#: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "Bon scannen"
+
+#: screens/ListScreen.tsx
+msgid "Clear"
+msgstr "Leegmaken"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Added {added}"
+msgstr "Toegevoegd {added}"
+
+#: screens/ListScreen.tsx
+msgid "Added while shopping"
+msgstr "Toegevoegd tijdens het winkelen"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "not sold at {store}"
+msgstr "niet verkocht bij {store}"
+
+#: screens/ListScreen.tsx
+msgid "for another store"
+msgstr "voor een andere winkel"
+
+#: screens/ListTop.tsx
+msgid "View options"
+msgstr "Weergaveopties"
+
+#: screens/ListTop.tsx
+#: screens/Lists.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} artikel"
+msgstr[1] "{n} artikelen"
+
+#: screens/ListTop.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "Winkel"
+
+#: screens/ListTop.tsx
+msgid "All stores"
+msgstr "Alle winkels"
+
+#: screens/ListTop.tsx
+msgctxt "stores"
+msgid "All"
+msgstr "Alle"
+
+#: screens/ListTop.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "Winkel toevoegen"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {list}? Items on this list will not be deleted from history."
+msgstr "{list} verwijderen? Artikelen op deze lijst worden niet uit de geschiedenis verwijderd."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Name of the list {list}"
+msgstr "Naam van de lijst {list}"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Store for {list}"
+msgstr "Winkel voor {list}"
+
+#: screens/Lists.tsx
+msgid "Empty"
+msgstr "Leeg"
+
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "Nieuwe lijst"
+
+#: screens/Lists.tsx
+msgid "Edit lists"
+msgstr "Lijsten bewerken"
+
+#: screens/Lists.tsx
+#: screens/Menu.tsx
+msgid "Stores"
+msgstr "Winkels"
+
+#: screens/Lists.tsx
+msgid "Drag or tap a handle to change the store order."
+msgstr "Sleep een greep of tik erop om de volgorde van de winkels te wijzigen."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Edit {store}"
+msgstr "{store} bewerken"
+
+#: screens/Lists.tsx
+msgid "Aisle order"
+msgstr "Looproute"
+
+#: screens/Lists.tsx
+msgid "Tap an icon to change it."
+msgstr "Tik op een pictogram om het te wijzigen."
+
+#: screens/Lists.tsx
+msgid "Aisle order for"
+msgstr "Looproute voor"
+
+#: screens/Lists.tsx
+msgid "Usual order"
+msgstr "Gewone volgorde"
+
+#: screens/Lists.tsx
+msgid "New section"
+msgstr "Nieuwe afdeling"
+
+#: screens/Lists.tsx
+msgid "Shopping"
+msgstr "Boodschappen doen"
+
+#: screens/Lists.tsx
+msgid "List name"
+msgstr "Naam van de lijst"
+
+#: screens/Lists.tsx
+msgid "Lists are shared with everyone in the household. Rename them in Settings."
+msgstr "Lijsten worden gedeeld met iedereen in het huishouden. Je kunt de namen wijzigen bij Instellingen."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{from} to {to}"
+msgstr "{from} tot {to}"
+
+#: screens/Meals.tsx
+msgid "This week"
+msgstr "Deze week"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Choose a day for {placing}"
+msgstr "Kies een dag voor {placing}"
+
+#: screens/Meals.tsx
+msgid "7 days before"
+msgstr "7 dagen eerder"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{span}, go to a day"
+msgstr "{span}, ga naar een dag"
+
+#: screens/Meals.tsx
+msgid "7 days after"
+msgstr "7 dagen later"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {recipe} on {day}"
+msgstr "{recipe} toevoegen op {day}"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add a meal on {day}"
+msgstr "Maaltijd toevoegen op {day}"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Remove {name} from the plan"
+msgstr "{name} uit het plan verwijderen"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add to shopping list ({n} recipe)"
+msgid_plural "Add to shopping list ({n} recipes)"
+msgstr[0] "Op de boodschappenlijst zetten ({n} recept)"
+msgstr[1] "Op de boodschappenlijst zetten ({n} recepten)"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} recipe hasn't downloaded yet."
+msgid_plural "{n} recipes haven't downloaded yet."
+msgstr[0] "{n} recept is nog niet gedownload."
+msgstr[1] "{n} recepten zijn nog niet gedownload."
+
+#: screens/Meals.tsx
+msgid "Connect to the internet to see earlier days."
+msgstr "Maak verbinding met internet om eerdere dagen te zien."
+
+#: screens/Meals.tsx
+msgid "No meals planned. Tap Add on a day, or Add to meal plan on a recipe."
+msgstr "Geen maaltijden gepland. Tik bij een dag op Toevoegen of bij een recept op In het maaltijdplan zetten."
+
+#: screens/Meals.tsx
+msgid "Calendar link"
+msgstr "Agendalink"
+
+#: screens/Meals.tsx
+msgid "Open in Recipes"
+msgstr "Openen in Recepten"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "Voor {recipe}"
+
+#: screens/Meals.tsx
+msgid "Add to the shopping list?"
+msgstr "Op de boodschappenlijst zetten?"
+
+#: screens/Meals.tsx
+msgid "This recipe lists no ingredients."
+msgstr "Bij dit recept staan geen ingrediënten."
+
+#: screens/Meals.tsx
+msgid "Go to a day"
+msgstr "Ga naar een dag"
+
+#: screens/Meals.tsx
+msgid "Month before"
+msgstr "Vorige maand"
+
+#: screens/Meals.tsx
+msgid "Month after"
+msgstr "Volgende maand"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} meal"
+msgid_plural "{n} meals"
+msgstr[0] "{n} maaltijd"
+msgstr[1] "{n} maaltijden"
+
+#: screens/Meals.tsx
+msgid "Recipe or meal name"
+msgstr "Naam van recept of maaltijd"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Maaltijd"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add “{text}”"
+msgstr "“{text}” toevoegen"
+
+#: screens/Meals.tsx
+msgid "Add to shopping list"
+msgstr "Op de boodschappenlijst zetten"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Copied."
+msgstr "Gekopieerd."
+
+#: screens/Meals.tsx
+msgid "Couldn't copy. Press and hold the link instead."
+msgstr "Kopiëren is niet gelukt. Houd in plaats daarvan de link ingedrukt."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {meal} to your calendar."
+msgstr "Opgeslagen. Open het bestand om {meal} in je agenda te zetten."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {n} meals to your calendar."
+msgstr "Opgeslagen. Open het bestand om {n} maaltijden in je agenda te zetten."
+
+#: screens/Meals.tsx
+msgid "Calendar"
+msgstr "Agenda"
+
+#: screens/Meals.tsx
+msgid "Link your meal plan to your calendar"
+msgstr "Koppel je maaltijdplan aan je agenda"
+
+#: screens/Meals.tsx
+msgid "Copy the link below to add it to your calendar app."
+msgstr "Kopieer de link hieronder om die aan je agenda-app toe te voegen."
+
+#: screens/Meals.tsx
+msgid "Copy the link"
+msgstr "De link kopiëren"
+
+#: screens/Meals.tsx
+msgid "Subscribe in this device's calendar"
+msgstr "Abonneren in de agenda van dit apparaat"
+
+#: screens/Meals.tsx
+msgid "Subscribe"
+msgstr "Abonneren"
+
+#: screens/Meals.tsx
+msgid "Replace the link"
+msgstr "De link vervangen"
+
+#: screens/Meals.tsx
+msgid "Replace"
+msgstr "Vervangen"
+
+#: screens/Meals.tsx
+msgid "Turn off the link"
+msgstr "De link uitschakelen"
+
+#: screens/Meals.tsx
+msgid "The old link will stop working. Everyone who uses it has to add the new one."
+msgstr "De oude link werkt dan niet meer. Iedereen die hem gebruikt moet de nieuwe toevoegen."
+
+#: screens/Meals.tsx
+msgid "The plan will stop updating in every calendar that uses the link."
+msgstr "Het plan wordt niet meer bijgewerkt in agenda's die de link gebruiken."
+
+#: screens/Meals.tsx
+msgid "Yes, replace it"
+msgstr "Ja, vervangen"
+
+#: screens/Meals.tsx
+msgid "Yes, turn it off"
+msgstr "Ja, uitschakelen"
+
+#: screens/Meals.tsx
+#: screens/Settings.tsx
+msgid "Yes"
+msgstr "Ja"
+
+#: screens/Meals.tsx
+msgid "Anyone with the link can see the meal plan."
+msgstr "Iedereen met de link kan het maaltijdplan zien."
+
+#: screens/Meals.tsx
+msgid "Where to add it"
+msgstr "Waar je de link toevoegt"
+
+#: screens/Meals.tsx
+msgid "Google Calendar:"
+msgstr "Google Agenda:"
+
+#: screens/Meals.tsx
+msgid "at calendar.google.com on a computer, the + beside Other calendars, From URL."
+msgstr "op calendar.google.com op een computer, de + naast Andere agenda's, Via URL."
+
+#: screens/Meals.tsx
+msgid "iPhone:"
+msgstr "iPhone:"
+
+#: screens/Meals.tsx
+msgid "open this page on the iPhone and tap Subscribe."
+msgstr "open deze pagina op de iPhone en tik op Abonneren."
+
+#: screens/Meals.tsx
+msgid "Outlook:"
+msgstr "Outlook:"
+
+#: screens/Meals.tsx
+msgid "Add calendar, Subscribe from web."
+msgstr "Agenda toevoegen, Abonneren via internet."
+
+#: screens/Meals.tsx
+msgid "Proton Calendar:"
+msgstr "Proton Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears in the mobile app too."
+msgstr "op calendar.proton.me, Settings, Calendars, Add calendar from URL. De agenda staat daarna ook in de mobiele app."
+
+#: screens/Meals.tsx
+msgid "7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar events and shared recipes are not encrypted."
+msgstr "7day maakt een agendalink waarop je je kunt abonneren en die elke dag wordt bijgewerkt met de geplande maaltijden. Agenda-items en gedeelde recepten zijn niet versleuteld."
+
+#: screens/Meals.tsx
+msgid "Create a link"
+msgstr "Link maken"
+
+#: screens/Meals.tsx
+msgid "An admin can create a calendar link here."
+msgstr "Een beheerder kan hier een agendalink maken."
+
+#: screens/Meals.tsx
+msgid "Or save meals as a calendar file. It won't update when the plan changes."
+msgstr "Of sla maaltijden op als agendabestand. Dat wordt niet bijgewerkt als het plan verandert."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {name} to a calendar"
+msgstr "{name} in een agenda zetten"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add all {n} to a calendar"
+msgstr "Alle {n} in een agenda zetten"
+
+#: screens/Meals.tsx
+msgid "Add all"
+msgstr "Alles toevoegen"
+
+#: screens/Menu.tsx
+#: screens/Settings.tsx
+msgid "Settings"
+msgstr "Instellingen"
+
+#: screens/Menu.tsx
+msgid "Lists, tabs, screen, currency, units"
+msgstr "Lijsten, tabbladen, scherm, valuta, eenheden"
+
+#: screens/Menu.tsx
+msgid "Order, aisles, icons"
+msgstr "Volgorde, looproute, pictogrammen"
+
+#: screens/Menu.tsx
+msgid "Import and Sort"
+msgstr "Importeren en opruimen"
+
+#: screens/Menu.tsx
+msgid "Recipes, shopping lists, duplicates"
+msgstr "Recepten, boodschappenlijsten, dubbele"
+
+#: screens/Menu.tsx
+msgid "Members, devices, recovery"
+msgstr "Leden, apparaten, herstel"
+
+#: screens/Menu.tsx
+msgid "Compact items"
+msgstr "Compacte artikelen"
+
+#: screens/Menu.tsx
+msgid "Spacious items"
+msgstr "Ruime artikelen"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "Tekst {n}%"
+
+#: screens/Menu.tsx
+msgid "Help"
+msgstr "Help"
+
+#: screens/Menu.tsx
+msgid "Send feedback"
+msgstr "Feedback sturen"
+
+#: screens/Menu.tsx
+msgid "Issues and suggestions"
+msgstr "Problemen en suggesties"
+
+#: screens/Menu.tsx
+msgid "About"
+msgstr "Over"
+
+#: screens/Menu.tsx
+msgid "Version and privacy"
+msgstr "Versie en privacy"
+
+#: screens/Menu.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: screens/Menu.tsx
+msgid "Android beta"
+msgstr "Android-bèta"
+
+#: screens/Menu.tsx
+msgid "1. Join the group for testers"
+msgstr "1. Word lid van de groep voor testers"
+
+#: screens/Menu.tsx
+msgid "Get the Android app"
+msgstr "De Android-app downloaden"
+
+#: screens/Menu.tsx
+msgid "2. Once you're in the group"
+msgstr "2. Zodra je lid bent van de groep"
+
+#: screens/Menu.tsx
+msgid "From a link, text, a file or a photo"
+msgstr "Uit een link, tekst, bestand of foto"
+
+#: screens/Menu.tsx
+msgid "From a link, text or a file"
+msgstr "Uit een link, tekst of bestand"
+
+#: screens/Menu.tsx
+msgid "From text, a file or a photo"
+msgstr "Uit tekst, een bestand of een foto"
+
+#: screens/Menu.tsx
+msgid "From text or a file"
+msgstr "Uit tekst of een bestand"
+
+#: screens/Menu.tsx
+msgid "Find duplicates"
+msgstr "Dubbele zoeken"
+
+#: screens/Menu.tsx
+msgid "Items or recipes saved twice"
+msgstr "Artikelen of recepten die twee keer zijn opgeslagen"
+
+#: screens/Menu.tsx
+msgid "View"
+msgstr "Weergave"
+
+#: screens/Menu.tsx
+msgid "Group items"
+msgstr "Artikelen groeperen"
+
+#: screens/Menu.tsx
+msgid "By section"
+msgstr "Per afdeling"
+
+#: screens/Menu.tsx
+msgid "By store"
+msgstr "Per winkel"
+
+#: screens/Menu.tsx
+msgid "Group by store to see each item under the store where you buy it."
+msgstr "Groepeer per winkel om elk artikel te zien onder de winkel waar je het koopt."
+
+#: screens/Menu.tsx
+msgid "Pick All stores to group items by store."
+msgstr "Kies Alle winkels om artikelen per winkel te groeperen."
+
+#: screens/Menu.tsx
+msgid "Compare prices"
+msgstr "Prijzen vergelijken"
+
+#: screens/Menu.tsx
+msgid "Lowest price"
+msgstr "Laagste prijs"
+
+#: screens/Menu.tsx
+msgid "Best value"
+msgstr "Voordeligst"
+
+#: screens/Menu.tsx
+msgid "Best value compares price per ounce or item."
+msgstr "Voordeligst vergelijkt de prijs per gewicht of per stuk."
+
+#: screens/Menu.tsx
+msgid "Store order"
+msgstr "Volgorde van winkels"
+
+#: screens/Menu.tsx
+msgid "Household order"
+msgstr "Volgorde van het huishouden"
+
+#: screens/Menu.tsx
+msgid "Most used first"
+msgstr "Meest gebruikt eerst"
+
+#: screens/Menu.tsx
+msgid "These settings apply to this device only."
+msgstr "Deze instellingen gelden alleen voor dit apparaat."
+
+#: screens/Menu.tsx
+msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
+msgstr "Typ een artikel en druk op Enter. Een getal of hoeveelheid aan het begin bepaalt het aantal. Woorden tussen haakjes worden een notitie."
+
+#: screens/Menu.tsx
+msgid "Items already on the list aren't added twice. A new amount in the same unit is added to the item."
+msgstr "Artikelen die al op de lijst staan, worden niet twee keer toegevoegd. Een nieuwe hoeveelheid in dezelfde eenheid wordt bij het artikel opgeteld."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item to edit or delete it. Swipe left to remove it from the list."
+msgstr "Tik op een artikel om het te bewerken of te verwijderen. Veeg naar links om het van de lijst te halen."
+
+#: screens/Menu.tsx
+msgid "Pick a store at the top to see its items in aisle order. Items for other stores turn gray."
+msgstr "Kies bovenaan een winkel om de artikelen in de volgorde van de looproute te zien. Artikelen voor andere winkels worden grijs."
+
+#: screens/Menu.tsx
+msgid "Use Not sold at, on an item's page, to hide the item at those stores."
+msgstr "Gebruik Niet verkocht bij op de pagina van een artikel om het bij die winkels te verbergen."
+
+#: screens/Menu.tsx
+msgid "Use Buy at, on an item's page, to set its stores, prices and package sizes. Find sends the item's name to search engines, without your name or IP address."
+msgstr "Gebruik Kopen bij op de pagina van een artikel om de winkels, prijzen en verpakkingsgroottes in te stellen. Opzoeken stuurt de naam van het artikel naar zoekmachines, zonder je naam of IP-adres."
+
+#: screens/Menu.tsx
+msgid "To pick several items, tap Select, or press and hold an item."
+msgstr "Tik op Selecteren of houd een artikel ingedrukt om meerdere artikelen te kiezen."
+
+#: screens/Menu.tsx
+msgid "Use Merge to make two items one. It's in Select, and on each item's page."
+msgstr "Gebruik Samenvoegen om van twee artikelen één te maken. Het staat bij Selecteren en op de pagina van elk artikel."
+
+#: screens/Menu.tsx
+msgid "History shows past items, with dates and prices paid."
+msgstr "Geschiedenis toont eerdere artikelen, met datums en betaalde prijzen."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item or swipe it right when it's in the cart. Tap it again to put it back."
+msgstr "Tik op een artikel of veeg het naar rechts als het in de winkelwagen ligt. Tik er nog eens op om het terug te zetten."
+
+#: screens/Menu.tsx
+msgid "The bar above the tabs shows the cart's total and about what is left. Items without a price are counted separately."
+msgstr "De balk boven de tabbladen toont het totaal van de winkelwagen en ongeveer wat er nog over is. Artikelen zonder prijs worden apart geteld."
+
+#: screens/Menu.tsx
+msgid "A trip starts when you check off the first item. Tap Done shopping to see if the list is current and what's left. End trip moves the cart to Recently bought."
+msgstr "Het winkelen begint als je het eerste artikel afvinkt. Tik op Klaar met winkelen om te zien of de lijst actueel is en wat er nog op staat. Winkelen afsluiten verplaatst de winkelwagen naar Recent gekocht."
+
+#: screens/Menu.tsx
+msgid "Use Scan receipt to mark items bought, with the prices paid."
+msgstr "Gebruik Bon scannen om artikelen als gekocht te markeren, met de betaalde prijzen."
+
+#: screens/Menu.tsx
+msgid "Recipes and Meals"
+msgstr "Recepten en maaltijden"
+
+#: screens/Menu.tsx
+msgid "Tap an ingredient or a step to cross it off. Servings scales the amounts."
+msgstr "Tik op een ingrediënt of een stap om die door te strepen. Porties past de hoeveelheden aan."
+
+#: screens/Menu.tsx
+msgid "A recipe's cost is for the amounts it uses, at the lowest prices you have. \"At least\" means some ingredients have no price yet."
+msgstr "De kosten van een recept gelden voor de hoeveelheden die het gebruikt, tegen de laagste prijzen die je hebt. \"Minstens\" betekent dat sommige ingrediënten nog geen prijs hebben."
+
+#: screens/Menu.tsx
+msgid "Tap a time in the directions to start a timer. It rings only while the app is open on the screen."
+msgstr "Tik op een tijd in de bereiding om een timer te starten. Hij gaat alleen af als de app open is op het scherm."
+
+#: screens/Menu.tsx
+msgid "Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked."
+msgstr "Op de lijst zetten toont eerst de ingrediënten. Vink aan wat je wilt kopen. Wat al op de lijst staat, is gemarkeerd."
+
+#: screens/Menu.tsx
+msgid "Add to meal plan opens Meals. Tap a day to add the recipe to it."
+msgstr "In het maaltijdplan zetten opent Maaltijden. Tik op een dag om het recept daar toe te voegen."
+
+#: screens/Menu.tsx
+msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
+msgstr "Als je de naam wijzigt van een artikel uit een recept, vraagt de app of je het recept ook wilt bijwerken."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Swipe left or right in Meals to see other days."
+msgstr "Veeg in Maaltijden naar links of rechts om andere dagen te zien."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list."
+msgstr "Tik in Maaltijden op Op de boodschappenlijst zetten om de ingrediënten van de geplande recepten aan een lijst toe te voegen."
+
+#: screens/Menu.tsx
+msgid "Tap the dates in Meals to pick a day from a month."
+msgstr "Tik in Maaltijden op de datums om een dag uit een maand te kiezen."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Calendar link to see the plan in a calendar app."
+msgstr "Tik in Maaltijden op Agendalink om het plan in een agenda-app te zien."
+
+#: screens/Menu.tsx
+msgid "Use Export to save recipes as a file."
+msgstr "Gebruik Exporteren om recepten als bestand op te slaan."
+
+#: screens/Menu.tsx
+msgid "Open More, then Import and Sort, to import recipes and lists or find duplicates."
+msgstr "Open Meer en dan Importeren en opruimen om recepten en lijsten te importeren of dubbele te zoeken."
+
+#: screens/Menu.tsx
+msgid "Widgets"
+msgstr "Widgets"
+
+#: screens/Menu.tsx
+msgid "Touch and hold the home screen, tap Widgets and find 7day Pantry. Pick Shop, Meals or Cook."
+msgstr "Houd het startscherm ingedrukt, tik op Widgets en zoek 7day Pantry. Kies Winkelen, Maaltijden of Koken."
+
+#: screens/Menu.tsx
+msgid "Tap items, ingredients or steps in a widget to check them off."
+msgstr "Tik in een widget op artikelen, ingrediënten of stappen om ze af te vinken."
+
+#: screens/Menu.tsx
+msgid "Touch and hold a widget to resize it."
+msgstr "Houd een widget ingedrukt om de grootte te wijzigen."
+
+#: screens/Menu.tsx
+msgid "Syncing"
+msgstr "Synchronisatie"
+
+#: screens/Menu.tsx
+msgid "Green: saved."
+msgstr "Groen: opgeslagen."
+
+#: screens/Menu.tsx
+msgid "Blue: connecting or saving."
+msgstr "Blauw: verbinding maken of opslaan."
+
+#: screens/Menu.tsx
+msgid "Gray: offline."
+msgstr "Grijs: offline."
+
+#: screens/Menu.tsx
+msgid "Lists work offline. Changes sync when you're back online."
+msgstr "Lijsten werken offline. Wijzigingen worden gesynchroniseerd als je weer online bent."
+
+#: screens/Menu.tsx
+msgid "Devices and members"
+msgstr "Apparaten en leden"
+
+#: screens/Menu.tsx
+msgid "To add a device, open More, then Household, and tap Add a device."
+msgstr "Open Meer en dan Huishouden, en tik op Apparaat toevoegen om een apparaat toe te voegen."
+
+#: screens/Menu.tsx
+msgid "To invite a member, open More, then Household, and tap Create invite code."
+msgstr "Open Meer en dan Huishouden, en tik op Uitnodigingscode maken om een lid uit te nodigen."
+
+#: screens/Menu.tsx
+msgid "Enter a valid email address."
+msgstr "Voer een geldig e-mailadres in."
+
+#: screens/Menu.tsx
+msgid "Feedback sent. Thank you."
+msgstr "Feedback verzonden. Bedankt."
+
+#: screens/Menu.tsx
+msgid "Report a problem or suggest an improvement"
+msgstr "Meld een probleem of stel een verbetering voor"
+
+#: screens/Menu.tsx
+msgid "What you did, what you expected, and what happened"
+msgstr "Wat je deed, wat je verwachtte en wat er gebeurde"
+
+#: screens/Menu.tsx
+msgid "Email address (optional, for replies)"
+msgstr "E-mailadres (optioneel, voor een antwoord)"
+
+#: screens/Menu.tsx
+msgid "Your first name, the app version, your device type, and your household's and account's ID numbers will be shared with the developer unencrypted. No list data is sent."
+msgstr "Je voornaam, de appversie, je type apparaat en de ID-nummers van je huishouden en account worden onversleuteld met de ontwikkelaar gedeeld. Er worden geen lijstgegevens verzonden."
+
+#: screens/Menu.tsx
+msgid "Sending…"
+msgstr "Verzenden…"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Version {__APP_VERSION__} ({__APP_COMMIT__}), updated {date}."
+msgstr "Versie {__APP_VERSION__} ({__APP_COMMIT__}), bijgewerkt {date}."
+
+#: screens/Menu.tsx
+msgid "Your household is end-to-end encrypted. Only its members' devices can read its lists, recipes, meals and prices. There are no ads and no tracking."
+msgstr "Je huishouden is end-to-end versleuteld. Alleen de apparaten van de leden kunnen de lijsten, recepten, maaltijden en prijzen lezen. Er zijn geen advertenties en er is geen tracking."
+
+#: screens/Menu.tsx
+msgid "Some features send the server unencrypted content, such as a product search or a photo you choose to send. The privacy policy lists them, and what information the application can access about your household."
+msgstr "Sommige functies sturen onversleutelde inhoud naar de server, zoals een zoekopdracht naar een product of een foto die je zelf verstuurt. In het privacybeleid staat welke dat zijn, en tot welke informatie over je huishouden de app toegang heeft."
+
+#: screens/Menu.tsx
+msgid "This household isn't encrypted, so the server can read its lists. No ads and no tracking. Error reports are only sent if you allow them in Settings."
+msgstr "Dit huishouden is niet versleuteld, dus de server kan de lijsten lezen. Geen advertenties en geen tracking. Foutrapporten worden alleen verzonden als je dat toestaat bij Instellingen."
+
+#: screens/Menu.tsx
+msgid "Product searches go through our server. Receipt photos are read on the server and not kept there."
+msgstr "Zoekopdrachten naar producten lopen via onze server. Foto's van bonnen worden op de server gelezen en daar niet bewaard."
+
+#: screens/Menu.tsx
+msgid "Built with SpacetimeDB by Clockwork Labs. Fonts: Inter and EB Garamond."
+msgstr "Gemaakt met SpacetimeDB van Clockwork Labs. Lettertypen: Inter en EB Garamond."
+
+#: screens/Menu.tsx
+msgid "Licenses"
+msgstr "Licenties"
+
+#: screens/Menu.tsx
+msgid "Source code"
+msgstr "Broncode"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "Kopen bij {store}"
+
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "Opzoeken…"
+
+#: screens/Offers.tsx
+msgid "Find"
+msgstr "Opzoeken"
+
+#: screens/Offers.tsx
+msgid "Paste link"
+msgstr "Link plakken"
+
+#: screens/Offers.tsx
+msgid "Remove product"
+msgstr "Product verwijderen"
+
+#: screens/Offers.tsx
+msgid "Size"
+msgstr "Grootte"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} paid"
+msgstr "{price} betaald"
+
+#: screens/Offers.tsx
+msgid "Add another size or product"
+msgstr "Andere grootte of ander product toevoegen"
+
+#: screens/Offers.tsx
+msgid "Cancel merging"
+msgstr "Samenvoegen annuleren"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge products at {store}"
+msgstr "Producten bij {store} samenvoegen"
+
+#: screens/Offers.tsx
+msgid "Pick two that are the same product."
+msgstr "Kies er twee die hetzelfde product zijn."
+
+#: screens/Offers.tsx
+msgid "Size of the merged product"
+msgstr "Grootte van het samengevoegde product"
+
+#: screens/Offers.tsx
+msgid "These products have different sizes. Which size is right?"
+msgstr "Deze producten hebben verschillende groottes. Welke is juist?"
+
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "De server opent de pagina om de prijs te lezen."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Paste a {store} product link"
+msgstr "Plak een productlink van {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Product link at {store}"
+msgstr "Productlink bij {store}"
+
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "Dat is geen https-link."
+
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Product name"
+msgstr "Naam van het product"
+
+#: screens/Offers.tsx
+msgid "Save link"
+msgstr "Link opslaan"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Reading the price from {store}'s page…"
+msgstr "De prijs wordt gelezen van de pagina van {store}…"
+
+#: screens/Offers.tsx
+msgid "No products found. Try Search, then paste the product's link."
+msgstr "Geen producten gevonden. Probeer Zoeken en plak dan de link van het product."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} online"
+msgstr "{price} online"
+
+#: screens/Offers.tsx
+msgid "another size"
+msgstr "andere grootte"
+
+#: screens/Offers.tsx
+msgid "Usual size"
+msgstr "Gewone grootte"
+
+#: screens/Offers.tsx
+msgid "Other size"
+msgstr "Andere grootte"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price}/ea"
+msgstr "{price}/st"
+
+#: screens/Offers.tsx
+msgid "Barcode number, from a receipt"
+msgstr "Barcodenummer, van een bon"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size for {product} at {store}"
+msgstr "Grootte van {product} bij {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size at {store}"
+msgstr "Grootte bij {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price for {product} at {store}"
+msgstr "Prijs van {product} bij {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store}"
+msgstr "Prijs bij {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge {product}"
+msgstr "{product} samenvoegen"
+
+#: screens/Offers.tsx
+msgid "this price"
+msgstr "deze prijs"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Remove {product} at {store}"
+msgstr "{product} bij {store} verwijderen"
+
+#: screens/Offers.tsx
+msgid "Remove (Undo appears)"
+msgstr "Verwijderen (Ongedaan maken verschijnt)"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "What {size} is"
+msgstr "Wat {size} is"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{count} in it. {size} is"
+msgstr "Er zitten er {count} in. {size} is"
+
+#: screens/Offers.tsx
+msgid "each"
+msgstr "per stuk"
+
+#: screens/Offers.tsx
+msgid "in all"
+msgstr "in totaal"
+
+#: screens/Offers.tsx
+msgid "a guess"
+msgstr "geschat"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {what}?"
+msgstr "Prijs bij {store} voor {what}?"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {ask}"
+msgstr "Prijs bij {store} voor {ask}"
+
+#: screens/Plight.tsx
+msgid "You're already in this household."
+msgstr "Je zit al in dit huishouden."
+
+#: screens/Plight.tsx
+msgid "This device is already signed in. Sign out first to use this code."
+msgstr "Dit apparaat is al ingelogd. Log eerst uit om deze code te gebruiken."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again."
+msgstr "{from} heeft je uitgenodigd voor het huishouden {home}. Je bent de enige beheerder van je huidige huishouden. Maak eerst iemand anders beheerder en open de uitnodiging dan opnieuw."
+
+#: screens/Plight.tsx
+msgid "You're its only member, so it will be permanently deleted."
+msgstr "Je bent het enige lid, dus het wordt definitief verwijderd."
+
+#: screens/Plight.tsx
+msgid "It will be deleted from this device. Other members keep it."
+msgstr "Het wordt van dit apparaat verwijderd. Andere leden behouden het."
+
+#: screens/Plight.tsx
+msgid "Your other devices will be signed out."
+msgstr "Je andere apparaten worden uitgelogd."
+
+#: screens/Plight.tsx
+msgid "Your recovery code will stop working."
+msgstr "Je herstelcode werkt dan niet meer."
+
+#: screens/Plight.tsx
+msgid "To keep your recipes, cancel and export them first."
+msgstr "Wil je je recepten bewaren, annuleer dan en exporteer ze eerst."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You can only be in one, so you'll leave the one you're in now."
+msgstr "{from} heeft je uitgenodigd voor het huishouden {home}. Je kunt maar in één huishouden zitten, dus je verlaat je huidige."
+
+#: screens/Plight.tsx
+msgid "Leave and join"
+msgstr "Verlaten en deelnemen"
+
+#: screens/Plight.tsx
+msgid "When you continue, its data will be deleted from this device."
+msgstr "Als je doorgaat, worden de gegevens ervan van dit apparaat verwijderd."
+
+#: screens/Plight.tsx
+msgid "Continue"
+msgstr "Doorgaan"
+
+#: screens/Plight.tsx
+msgid "Your new invite will be filled in for you."
+msgstr "Je nieuwe uitnodiging wordt voor je ingevuld."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{status} Your lists, recipes and meals are still on this device."
+msgstr "{status} Je lijsten, recepten en maaltijden staan nog op dit apparaat."
+
+#: screens/Plight.tsx
+msgid "Your household is no longer on the server. Everything in it is still on this device."
+msgstr "Je huishouden staat niet meer op de server. Alles erin staat nog op dit apparaat."
+
+#: screens/Plight.tsx
+msgid "One person restores it, then invites the others again. Check first that nobody else has restored it."
+msgstr "Eén persoon herstelt het huishouden en nodigt de anderen dan opnieuw uit. Controleer eerst of niemand anders het al heeft hersteld."
+
+#: screens/Plight.tsx
+msgid "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data."
+msgstr "Deelnemen met de uitnodiging die je hebt geopend? Het oude huishouden wordt van dit apparaat verwijderd. Controleer of het huishouden waaraan je deelneemt de gegevens heeft."
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Join"
+msgstr "Deelnemen"
+
+#: screens/Plight.tsx
+msgid "Join with the invite"
+msgstr "Deelnemen met de uitnodiging"
+
+#: screens/Plight.tsx
+msgid "Restoring…"
+msgstr "Herstellen…"
+
+#: screens/Plight.tsx
+msgid "Restore household"
+msgstr "Huishouden herstellen"
+
+#: screens/Plight.tsx
+msgid "Start over? The household will be deleted from this device. It may have the only copy."
+msgstr "Opnieuw beginnen? Het huishouden wordt van dit apparaat verwijderd. Dit kan de enige kopie zijn."
+
+#: screens/Plight.tsx
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+msgstr "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Sign in"
+msgstr "Inloggen"
+
+#: screens/Plight.tsx
+#: screens/Sheet.tsx
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+msgid "Back"
+msgstr "Terug"
+
+#: screens/Plight.tsx
+msgid "This device doesn't have the household's key, so it can't open the household."
+msgstr "Dit apparaat heeft de sleutel van het huishouden niet, dus het kan het huishouden niet openen."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} change on this device hasn't synced yet. It will sync when you're back in the household."
+msgid_plural "{n} changes on this device haven't synced yet. They will sync when you're back in the household."
+msgstr[0] "{n} wijziging op dit apparaat is nog niet gesynchroniseerd. Dat gebeurt als je weer in het huishouden bent."
+msgstr[1] "{n} wijzigingen op dit apparaat zijn nog niet gesynchroniseerd. Dat gebeurt als je weer in het huishouden bent."
+
+#: screens/Plight.tsx
+msgid "To try again, remove this device, then open a new invite."
+msgstr "Verwijder dit apparaat en open een nieuwe uitnodiging om het opnieuw te proberen."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with an invite."
+msgstr "Voer je herstelcode in om ze te herstellen. Heb je er geen, verwijder dan dit apparaat en log opnieuw in met een uitnodiging."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with a code from another of your devices, or an invite."
+msgstr "Voer je herstelcode in om ze te herstellen. Heb je er geen, verwijder dan dit apparaat en log opnieuw in met een code van een ander apparaat van jou, of met een uitnodiging."
+
+#: screens/Plight.tsx
+msgid "Enter a new code"
+msgstr "Voer een nieuwe code in"
+
+#: screens/Plight.tsx
+msgid "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead."
+msgstr "Dit apparaat verwijderen? Het is het enige in het huishouden, dus het huishouden wordt definitief verwijderd. Heb je een herstelcode, gebruik die dan in plaats hiervan."
+
+#: screens/Plight.tsx
+msgid "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite."
+msgstr "Dit apparaat uit het huishouden verwijderen? Je andere apparaten blijven ingelogd. Je kunt opnieuw inloggen met een code van een daarvan, of met een uitnodiging."
+
+#: screens/Plight.tsx
+msgid "Remove this device"
+msgstr "Dit apparaat verwijderen"
+
+#: screens/Plight.tsx
+msgid "Your previous household is still on this device."
+msgstr "Je vorige huishouden staat nog op dit apparaat."
+
+#: screens/Plight.tsx
+msgid "Restore your previous household? You'll leave the one you're in now."
+msgstr "Je vorige huishouden herstellen? Je verlaat dan je huidige huishouden."
+
+#: screens/Plight.tsx
+msgid "Restore"
+msgstr "Herstellen"
+
+#: screens/Plight.tsx
+msgid "Delete your previous household from this device? This device has the only copy."
+msgstr "Je vorige huishouden van dit apparaat verwijderen? Dit apparaat heeft de enige kopie."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{store} receipt"
+msgstr "Bon van {store}"
+
+#: screens/Receipt.tsx
+msgid "Receipt"
+msgstr "Bon"
+
+#: screens/Receipt.tsx
+msgid "Names for next time"
+msgstr "Namen voor de volgende keer"
+
+#: screens/Receipt.tsx
+msgid "A change"
+msgstr "Een wijziging"
+
+#: screens/Receipt.tsx
+msgid "Receipt partly saved"
+msgstr "Bon deels opgeslagen"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} wijziging"
+msgstr[1] "{n} wijzigingen"
+
+#: screens/Receipt.tsx
+msgid "Show"
+msgstr "Tonen"
+
+#: screens/Receipt.tsx
+msgid "Receipt not read"
+msgstr "Bon niet gelezen"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{receipt} ready"
+msgstr "{receipt} klaar"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines"
+msgstr "{n} regels"
+
+#: screens/Receipt.tsx
+msgid "Couldn't read the receipt on this device"
+msgstr "De bon kon niet op dit apparaat worden gelezen"
+
+#: screens/Receipt.tsx
+msgid "Receipt waiting for a connection"
+msgstr "Bon wacht op verbinding"
+
+#: screens/Receipt.tsx
+msgid "Downloading the receipt reader…"
+msgstr "De bonlezer wordt gedownload…"
+
+#: screens/Receipt.tsx
+msgid "Receipt in queue"
+msgstr "Bon in de wachtrij"
+
+#: screens/Receipt.tsx
+msgid "Reading receipt…"
+msgstr "Bon wordt gelezen…"
+
+#: screens/Receipt.tsx
+msgid "Review the receipt"
+msgstr "De bon controleren"
+
+#: screens/Receipt.tsx
+msgid "Show the receipt"
+msgstr "De bon tonen"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "The receipt reader ({size} MB) is still downloading."
+msgstr "De bonlezer ({size} MB) wordt nog gedownload."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Couldn't download the receipt reader ({size} MB)."
+msgstr "De bonlezer ({size} MB) kon niet worden gedownload."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Not enough storage on this device for the receipt reader ({size} MB)."
+msgstr "Niet genoeg opslagruimte op dit apparaat voor de bonlezer ({size} MB)."
+
+#: screens/Receipt.tsx
+msgid "No text found in the photo."
+msgstr "Geen tekst gevonden op de foto."
+
+#: screens/Receipt.tsx
+msgid "Reading the photo on this device took too long."
+msgstr "Het lezen van de foto op dit apparaat duurde te lang."
+
+#: screens/Receipt.tsx
+msgid "This device had trouble with your last receipts, so it didn't try this one."
+msgstr "Dit apparaat had moeite met je laatste bonnen, dus het heeft deze niet geprobeerd."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device couldn't."
+msgstr "De server heeft deze bon gelezen, omdat dit apparaat het niet kon."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader was still downloading."
+msgstr "De server heeft deze bon gelezen, omdat de bonlezer nog werd gedownload."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader couldn't be downloaded."
+msgstr "De server heeft deze bon gelezen, omdat de bonlezer niet kon worden gedownload."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device doesn't have enough storage for the receipt reader."
+msgstr "De server heeft deze bon gelezen, omdat dit apparaat niet genoeg opslagruimte heeft voor de bonlezer."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read on this device in {n} s. The photo wasn't sent."
+msgstr "Op dit apparaat gelezen in {n} s. De foto is niet verzonden."
+
+#: screens/Receipt.tsx
+msgid "the store"
+msgstr "de winkel"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices and sizes."
+msgstr[0] "{n} artikel als gekocht gemarkeerd bij {store}, {added} toegevoegd, met prijzen en groottes."
+msgstr[1] "{n} artikelen als gekocht gemarkeerd bij {store}, {added} toegevoegd, met prijzen en groottes."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices."
+msgstr[0] "{n} artikel als gekocht gemarkeerd bij {store}, {added} toegevoegd, met prijzen."
+msgstr[1] "{n} artikelen als gekocht gemarkeerd bij {store}, {added} toegevoegd, met prijzen."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, with prices and sizes."
+msgstr[0] "{n} artikel als gekocht gemarkeerd bij {store}, met prijzen en groottes."
+msgstr[1] "{n} artikelen als gekocht gemarkeerd bij {store}, met prijzen en groottes."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices."
+msgid_plural "{n} items marked bought at {store}, with prices."
+msgstr[0] "{n} artikel als gekocht gemarkeerd bij {store}, met prijzen."
+msgstr[1] "{n} artikelen als gekocht gemarkeerd bij {store}, met prijzen."
+
+#: screens/Receipt.tsx
+msgid "New product"
+msgstr "Nieuw product"
+
+#: screens/Receipt.tsx
+msgid "Ignore"
+msgstr "Negeren"
+
+#: screens/Receipt.tsx
+msgid "as another line"
+msgstr "als een andere regel"
+
+#: screens/Receipt.tsx
+msgid "in History"
+msgstr "in Geschiedenis"
+
+#: screens/Receipt.tsx
+msgid "recently bought"
+msgstr "recent gekocht"
+
+#: screens/Receipt.tsx
+msgid "Discard this receipt?"
+msgstr "Deze bon weggooien?"
+
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+msgid "Discard"
+msgstr "Weggooien"
+
+#: screens/Receipt.tsx
+msgid "Scan a receipt"
+msgstr "Bon scannen"
+
+#: screens/Receipt.tsx
+msgid "Hide"
+msgstr "Verbergen"
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
+msgstr "Maak een foto van de hele bon, plat en in goed licht. Hij wordt op dit apparaat gelezen en daarna verwijderd."
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on the server, then deleted."
+msgstr "Maak een foto van de hele bon, plat en in goed licht. Hij wordt op de server gelezen en daarna verwijderd."
+
+#: screens/Receipt.tsx
+msgid "Retake"
+msgstr "Opnieuw maken"
+
+#: screens/Receipt.tsx
+msgid "Add photo"
+msgstr "Foto toevoegen"
+
+#: screens/Receipt.tsx
+msgid "Receipt photo"
+msgstr "Foto van de bon"
+
+#: screens/Receipt.tsx
+msgid "This device couldn't read the photo."
+msgstr "Dit apparaat kon de foto niet lezen."
+
+#: screens/Receipt.tsx
+msgid "Send it to the server? The photo will be sent unencrypted and not saved."
+msgstr "Naar de server verzenden? De foto wordt onversleuteld verzonden en niet opgeslagen."
+
+#: screens/Receipt.tsx
+msgid "Try again on this device"
+msgstr "Opnieuw proberen op dit apparaat"
+
+#: screens/Receipt.tsx
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+#: screens/Receipt.tsx
+msgid "Cancel the scan"
+msgstr "De scan annuleren"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Downloading the receipt reader ({size} MB). This only happens once."
+msgstr "De bonlezer wordt gedownload ({size} MB). Dit gebeurt maar één keer."
+
+#: screens/Receipt.tsx
+msgid "Waiting for a connection. The receipt will be read automatically."
+msgstr "Wachten op verbinding. De bon wordt automatisch gelezen."
+
+#: screens/Receipt.tsx
+msgid "Waiting in queue…"
+msgstr "In de wachtrij…"
+
+#: screens/Receipt.tsx
+msgid "Reading the receipt…"
+msgstr "De bon wordt gelezen…"
+
+#: screens/Receipt.tsx
+msgid "You can hide this or close the app. It will continue."
+msgstr "Je kunt dit verbergen of de app sluiten. Het gaat door."
+
+#: screens/Receipt.tsx
+msgid "Receipt store"
+msgstr "Winkel op de bon"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}, {date}."
+msgstr "Gelezen als {store}, {date}."
+
+#: screens/Receipt.tsx
+msgid "an unnamed store"
+msgstr "een winkel zonder naam"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}."
+msgstr "Gelezen als {store}."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines."
+msgstr "{n} regels."
+
+#: screens/Receipt.tsx
+msgid "New names will load when you're online."
+msgstr "Nieuwe namen worden geladen als je online bent."
+
+#: screens/Receipt.tsx
+msgid "Matching names…"
+msgstr "Namen koppelen…"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date} by {person}. Confirming it again records it twice."
+msgstr "Deze bon is op {date} bevestigd door {person}. Als je hem nog eens bevestigt, wordt hij dubbel vastgelegd."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date}. Confirming it again records it twice."
+msgstr "Deze bon is op {date} bevestigd. Als je hem nog eens bevestigt, wordt hij dubbel vastgelegd."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's subtotal is {total}. Check for missing or misread lines."
+msgstr "De regels zijn samen {sum}. Het subtotaal op de bon is {total}. Controleer of er regels ontbreken of verkeerd zijn gelezen."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total} before tax. Check for missing or misread lines."
+msgstr "De regels zijn samen {sum}. Het totaal op de bon is {total} zonder btw. Controleer of er regels ontbreken of verkeerd zijn gelezen."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total}. Check for missing or misread lines."
+msgstr "De regels zijn samen {sum}. Het totaal op de bon is {total}. Controleer of er regels ontbreken of verkeerd zijn gelezen."
+
+#: screens/Receipt.tsx
+msgid "Qty"
+msgstr "Aantal"
+
+#: screens/Receipt.tsx
+msgid "Unit price"
+msgstr "Prijs per eenheid"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "line {n}"
+msgstr "regel {n}"
+
+#: screens/Receipt.tsx
+msgid "Added by hand"
+msgstr "Handmatig toegevoegd"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} total"
+msgstr "{price} totaal"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Item for {label}: {name}"
+msgstr "Artikel voor {label}: {name}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Weight of {label}, {unit}"
+msgstr "Gewicht van {label}, {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Quantity of {label}"
+msgstr "Aantal van {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}, per {unit}"
+msgstr "Prijs per eenheid van {label}, per {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}"
+msgstr "Prijs per eenheid van {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Name of {label}"
+msgstr "Naam van {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Same for {n} more"
+msgstr "Zelfde voor nog {n}"
+
+#: screens/Receipt.tsx
+msgid "Add a line"
+msgstr "Regel toevoegen"
+
+#: screens/Receipt.tsx
+msgid "Line"
+msgstr "Regel"
+
+#: screens/Receipt.tsx
+#: screens/Settings.tsx
+msgid "Shares the printed text and the corrected name. Anyone can download the list."
+msgstr "Deelt de gedrukte tekst en de verbeterde naam. Iedereen kan de lijst downloaden."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Total {price}"
+msgstr "Totaal {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Items {price}"
+msgstr "Artikelen {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "discounts {price}"
+msgstr "kortingen {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "tax {price}"
+msgstr "btw {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "includes {price} tax"
+msgstr "inclusief {price} btw"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Includes {price} tax"
+msgstr "Inclusief {price} btw"
+
+#: screens/Receipt.tsx
+msgid "Cancel the receipt"
+msgstr "De bon annuleren"
+
+#: screens/Receipt.tsx
+msgid "Confirm receipt"
+msgstr "Bon bevestigen"
+
+#: screens/Receipt.tsx
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "One change from this receipt couldn't be saved."
+msgid_plural "{n} changes from this receipt couldn't be saved."
+msgstr[0] "{n} wijziging van deze bon kon niet worden opgeslagen."
+msgstr[1] "{n} wijzigingen van deze bon konden niet worden opgeslagen."
+
+#: screens/Receipt.tsx
+#: screens/Trip.tsx
+msgid "Retry"
+msgstr "Opnieuw"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} each"
+msgstr "{price} per stuk"
+
+#: screens/Receipt.tsx
+msgid "New on this receipt"
+msgstr "Nieuw op deze bon"
+
+#: screens/Receipt.tsx
+#: screens/RecipeView.tsx
+msgid "On list"
+msgstr "Op lijst"
+
+#: screens/Receipt.tsx
+msgid "Other households' names"
+msgstr "Namen uit andere huishoudens"
+
+#: screens/Receipt.tsx
+msgid "Pick an item"
+msgstr "Kies een artikel"
+
+#: screens/Receipt.tsx
+msgid "Search your items"
+msgstr "Zoeken in je artikelen"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "New product: {name}"
+msgstr "Nieuw product: {name}"
+
+#: screens/Receipt.tsx
+msgid "No matching items."
+msgstr "Geen artikelen gevonden die passen."
+
+#: screens/RecipeEditor.tsx
+msgid "Your unsaved changes were restored."
+msgstr "Je niet-opgeslagen wijzigingen zijn hersteld."
+
+#: screens/RecipeEditor.tsx
+msgid "Ingredients, one a line"
+msgstr "Ingrediënten, één per regel"
+
+#: screens/RecipeEditor.tsx
+msgid ""
+"2 cups flour\n"
+"1 cup milk"
+msgstr ""
+"250 g bloem\n"
+"240 ml melk"
+
+#: screens/RecipeEditor.tsx
+msgid "Directions, one step a line"
+msgstr "Bereiding, één stap per regel"
+
+#: screens/RecipeEditor.tsx
+msgid "Where it's from"
+msgstr "Waar het vandaan komt"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "{list} bijgewerkt: {n} artikel."
+msgstr[1] "{list} bijgewerkt: {n} artikelen."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "Alle ingrediënten staan al op {list}."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "Hoe vaak {title} koken"
+
+#: screens/RecipeView.tsx
+msgid "Cook"
+msgstr "Koken"
+
+#: screens/RecipeView.tsx
+msgid "Fewer times"
+msgstr "Minder keren"
+
+#: screens/RecipeView.tsx
+msgid "More times"
+msgstr "Meer keren"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "On list: {as}"
+msgstr "Op lijst: {as}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "Komt op {list}"
+
+#: screens/RecipeView.tsx
+msgid "the list has enough"
+msgstr "er staat genoeg op de lijst"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "nu {amount}"
+
+#: screens/RecipeView.tsx
+msgid "new"
+msgstr "nieuw"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "{n} op {list} zetten"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n}"
+msgstr "{n} toevoegen"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "From {source}"
+msgstr "Van {source}"
+
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "In het maaltijdplan zetten"
+
+#: screens/RecipeView.tsx
+msgid "Add to list"
+msgstr "Op de lijst zetten"
+
+#: screens/RecipeView.tsx
+msgid "Amount"
+msgstr "Hoeveelheid"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "About {price}"
+msgstr "Ongeveer {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "At least {price}"
+msgstr "Minstens {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{price} a serving"
+msgstr "{price} per portie"
+
+#: screens/RecipeView.tsx
+msgid "This recipe hasn't downloaded yet. Connect to the internet to load it."
+msgstr "Dit recept is nog niet gedownload. Maak verbinding met internet om het te laden."
+
+#: screens/RecipeView.tsx
+msgid "None listed."
+msgstr "Niet vermeld."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Step {stepNo} done"
+msgstr "Stap {stepNo} klaar"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Added by {addedBy}."
+msgstr "Toegevoegd door {addedBy}."
+
+#: screens/Recipes.tsx
+msgid "Name, A to Z"
+msgstr "Naam, A tot Z"
+
+#: screens/Recipes.tsx
+msgid "Name, Z to A"
+msgstr "Naam, Z tot A"
+
+#: screens/Recipes.tsx
+msgid "Newest first"
+msgstr "Nieuwste eerst"
+
+#: screens/Recipes.tsx
+msgid "Oldest first"
+msgstr "Oudste eerst"
+
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "Recent gemaakt"
+
+#: screens/Recipes.tsx
+msgid "Not made lately"
+msgstr "Lang niet gemaakt"
+
+#: screens/Recipes.tsx
+msgid "Fewest ingredients"
+msgstr "Minste ingrediënten"
+
+#: screens/Recipes.tsx
+msgid "Most ingredients"
+msgstr "Meeste ingrediënten"
+
+#: screens/Recipes.tsx
+msgid "Export"
+msgstr "Exporteren"
+
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "Alle recepten"
+
+#: screens/Recipes.tsx
+msgid "Edit recipe"
+msgstr "Recept bewerken"
+
+#: screens/Recipes.tsx
+msgid "Delete recipe"
+msgstr "Recept verwijderen"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Export {n}"
+msgstr "{n} exporteren"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Loading {loading} of {n} recipes…"
+msgstr "{loading} van {n} recepten laden…"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{loading} of {n} recipes haven't downloaded yet. Connect to the internet to load them."
+msgstr "{loading} van {n} recepten zijn nog niet gedownload. Maak verbinding met internet om ze te laden."
+
+#: screens/Recipes.tsx
+msgid "Search recipes"
+msgstr "Zoek recepten"
+
+#: screens/Recipes.tsx
+msgid "Sort recipes"
+msgstr "Recepten sorteren"
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link, a file or a screenshot, or add one by hand."
+msgstr "Nog geen recepten. Importeer ze uit een andere receptenapp, een receptlink, een bestand of een screenshot, of voeg er zelf een toe."
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
+msgstr "Nog geen recepten. Importeer ze uit een andere receptenapp, een receptlink of een bestand, of voeg er zelf een toe."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe in {category} matches \"{q}\"."
+msgstr "Geen recept in {category} komt overeen met \"{q}\"."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Search for \"{q}\" online"
+msgstr "Online zoeken naar \"{q}\""
+
+#: screens/Recipes.tsx
+msgid "Search for recipes online"
+msgstr "Online recepten zoeken"
+
+#: screens/Recipes.tsx
+msgid "Paprika file"
+msgstr "Paprika-bestand"
+
+#: screens/Recipes.tsx
+msgid "Opens in Paprika, Mealie and Tandoor."
+msgstr "Te openen in Paprika, Mealie en Tandoor."
+
+#: screens/Recipes.tsx
+msgid "Recipe JSON"
+msgstr "Recept-JSON"
+
+#: screens/Recipes.tsx
+msgid "Read by most recipe apps."
+msgstr "Te lezen door de meeste receptenapps."
+
+#: screens/Recipes.tsx
+msgid "Text"
+msgstr "Tekst"
+
+#: screens/Recipes.tsx
+msgid "For reading and printing."
+msgstr "Om te lezen en te printen."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Shared {name}."
+msgstr "{name} gedeeld."
+
+#: screens/Recipes.tsx
+msgid "Couldn't share it."
+msgstr "Delen is niet gelukt."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Saved {name}."
+msgstr "{name} opgeslagen."
+
+#: screens/Recipes.tsx
+msgid "Couldn't copy. Use Save instead."
+msgstr "Kopiëren is niet gelukt. Gebruik in plaats daarvan Opslaan."
+
+#: screens/Recipes.tsx
+msgid "Format"
+msgstr "Indeling"
+
+#: screens/Recipes.tsx
+msgid "Save file"
+msgstr "Bestand opslaan"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipes too?"
+msgstr "De recepten ook bijwerken?"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipe too?"
+msgstr "Het recept ook bijwerken?"
+
+#: screens/RenameInRecipes.tsx
+msgid "From"
+msgstr "Van"
+
+#: screens/RenameInRecipes.tsx
+msgid "To"
+msgstr "Naar"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update"
+msgstr "Bijwerken"
+
+#: screens/Row.tsx
+msgid "Selected items"
+msgstr "Geselecteerde artikelen"
+
+#: screens/Row.tsx
+msgid "Move to which list"
+msgstr "Naar welke lijst verplaatsen"
+
+#: screens/Row.tsx
+msgid "Which section"
+msgstr "Welke afdeling"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{n} selected"
+msgstr "{n} geselecteerd"
+
+#: screens/Row.tsx
+msgid "Back on list"
+msgstr "Terug op de lijst"
+
+#: screens/Row.tsx
+msgid "Bought"
+msgstr "Gekocht"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "The others become alternate names for {to}. Their products, prices and purchases move there. This can't be undone."
+msgstr "De andere worden alternatieve namen voor {to}. De producten, prijzen en aankopen gaan daarheen. Dit kan niet ongedaan worden gemaakt."
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Merge into {keep}"
+msgstr "Samenvoegen met {keep}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "at {store}"
+msgstr "bij {store}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{price} last time"
+msgstr "vorige keer {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "For {recipes}"
+msgstr "Voor {recipes}"
+
+#: screens/Row.tsx
+msgid "New"
+msgstr "Nieuw"
+
+#: screens/Row.tsx
+msgid "total"
+msgstr "totaal"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "ongeveer {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Open {product}"
+msgstr "{product} openen"
+
+#: screens/Row.tsx
+msgid "Open the product page"
+msgstr "De productpagina openen"
+
+#: screens/Row.tsx
+msgid "Add price"
+msgstr "Prijs toevoegen"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Edit {item}"
+msgstr "{item} bewerken"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Apple"
+msgstr "Appel"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Carrot"
+msgstr "Wortel"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Leaf"
+msgstr "Blad"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Bread"
+msgstr "Brood"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wheat"
+msgstr "Tarwe"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Fish"
+msgstr "Vis"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Drumstick"
+msgstr "Kippenpoot"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cheese"
+msgstr "Kaas"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Milk"
+msgstr "Melk"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Egg"
+msgstr "Ei"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Snowflake"
+msgstr "Sneeuwvlok"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Ice cream"
+msgstr "IJsje"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Jar"
+msgstr "Pot"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Can"
+msgstr "Blik"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shaker"
+msgstr "Strooier"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pot"
+msgstr "Pan"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cookie"
+msgstr "Koekje"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Candy"
+msgstr "Snoepje"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Glass"
+msgstr "Glas"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Coffee"
+msgstr "Koffie"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wine"
+msgstr "Wijn"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Spray bottle"
+msgstr "Sprayfles"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Soap"
+msgstr "Zeep"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Light bulb"
+msgstr "Gloeilamp"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Baby bottle"
+msgstr "Babyfles"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Paw"
+msgstr "Poot"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pill"
+msgstr "Pil"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shirt"
+msgstr "Shirt"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pencil"
+msgstr "Potlood"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Flower"
+msgstr "Bloem"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Box"
+msgstr "Doos"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Basket"
+msgstr "Mand"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Heart"
+msgstr "Hart"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Star"
+msgstr "Ster"
+
+#: screens/SectionIcon.tsx
+#, python-brace-format
+msgid "Icon for {section}"
+msgstr "Pictogram voor {section}"
+
+#: screens/Settings.tsx
+#: screens/Stores.tsx
+msgid "Currency"
+msgstr "Valuta"
+
+#: screens/Settings.tsx
+msgid "Units of measure"
+msgstr "Maateenheden"
+
+#: screens/Settings.tsx
+msgid "US (lb, oz)"
+msgstr "VS (lb, oz)"
+
+#: screens/Settings.tsx
+msgid "Metric (kg, L)"
+msgstr "Metrisch (kg, L)"
+
+#: screens/Settings.tsx
+msgid "Takes effect for entire household. Override store currencies in Store settings."
+msgstr "Geldt voor het hele huishouden. De valuta van een winkel kun je wijzigen in de winkelinstellingen."
+
+#: screens/Settings.tsx
+msgid "Combine Plan and Shop tabs?"
+msgstr "De tabbladen Plan en Winkelen combineren?"
+
+#: screens/Settings.tsx
+msgid "On"
+msgstr "Aan"
+
+#: screens/Settings.tsx
+msgid "Off"
+msgstr "Uit"
+
+#: screens/Settings.tsx
+msgid "Keep the screen on"
+msgstr "Scherm aan houden"
+
+#: screens/Settings.tsx
+msgid "Takes effect in Shop, in Recipes and while a timer runs."
+msgstr "Werkt in Winkelen, in Recepten en zolang een timer loopt."
+
+#: screens/Settings.tsx
+msgid "Send error reports"
+msgstr "Foutrapporten verzenden"
+
+#: screens/Settings.tsx
+msgid "Error reports exclude your account and household IDs."
+msgstr "In foutrapporten staan de ID's van je account en huishouden niet."
+
+#: screens/Settings.tsx
+msgid "Share corrected receipt names"
+msgstr "Verbeterde bonnamen delen"
+
+#: screens/Settings.tsx
+msgid "Share receipt prices"
+msgstr "Bonprijzen delen"
+
+#: screens/Settings.tsx
+msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
+msgstr "Deelt productnamen en prijzen. Iedereen kan de lijst downloaden. Je naam, account en huishouden worden niet verzonden."
+
+#: screens/Settings.tsx
+msgid "Suggest product names from receipts"
+msgstr "Productnamen voorstellen vanaf bonnen"
+
+#: screens/Settings.tsx
+msgid "Send unidentified receipt lines to the server for product name suggestions."
+msgstr "Niet-herkende bonregels naar de server verzenden voor voorstellen van productnamen."
+
+#: screens/Stores.tsx
+msgid "Any store"
+msgstr "Elke winkel"
+
+#: screens/Stores.tsx
+msgid "Store name"
+msgstr "Naam van de winkel"
+
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: screens/Stores.tsx
+msgid "Website"
+msgstr "Website"
+
+#: screens/Stores.tsx
+msgid "Store website"
+msgstr "Website van de winkel"
+
+#: screens/Stores.tsx
+msgid "That isn't a website address."
+msgstr "Dat is geen websiteadres."
+
+#: screens/Stores.tsx
+msgid "milk"
+msgstr "melk"
+
+#: screens/Stores.tsx
+msgid "Search page"
+msgstr "Zoekpagina"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Search for {word} on {site}, then paste that page's address here."
+msgstr "Zoek naar {word} op {site} en plak hier het adres van die pagina."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That page isn't on {site}."
+msgstr "Die pagina staat niet op {site}."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That address doesn't have the word {word} in it."
+msgstr "In dat adres staat het woord {word} niet."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Try a search for {word}"
+msgstr "Probeer te zoeken naar {word}"
+
+#: screens/Stores.tsx
+msgid "Try"
+msgstr "Proberen"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "{currency} (automatic)"
+msgstr "{currency} (automatisch)"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Remove {store}? Its product links and prices go with it, for everyone in the household."
+msgstr "{store} verwijderen? De productlinks en prijzen verdwijnen mee, voor iedereen in het huishouden."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Added {names}."
+msgstr "{names} toegevoegd."
+
+#: screens/Stores.tsx
+msgid "Stores with website links can be searched for matching products and prices."
+msgstr "In winkels met een websitelink kan worden gezocht naar passende producten en prijzen."
+
+#: screens/Timers.tsx
+msgid "Timers ring only while the app is open on the screen."
+msgstr "Timers gaan alleen af als de app open is op het scherm."
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Timer: {label}"
+msgstr "Timer: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Open recipe: {label}"
+msgstr "Recept openen: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Time is up: {label}"
+msgstr "De tijd is om: {label}"
+
+#: screens/Timers.tsx
+msgid "+1 min"
+msgstr "+1 min"
+
+#: screens/Timers.tsx
+msgid "Stop"
+msgstr "Stoppen"
+
+#: screens/Timers.tsx
+msgid "Pause timer"
+msgstr "Timer pauzeren"
+
+#: screens/Timers.tsx
+msgid "Resume timer"
+msgstr "Timer hervatten"
+
+#: screens/Timers.tsx
+msgid "Cancel timer"
+msgstr "Timer annuleren"
+
+#: screens/Timers.tsx
+msgid "start timer"
+msgstr "timer starten"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item at {store}"
+msgid_plural "{n} items at {store}"
+msgstr[0] "{n} artikel bij {store}"
+msgstr[1] "{n} artikelen bij {store}"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Nothing left at {store}"
+msgstr "Niets meer bij {store}"
+
+#: screens/Trip.tsx
+msgid "Nothing left"
+msgstr "Niets meer"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} with no price"
+msgstr "{n} zonder prijs"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} for other stores"
+msgstr "{n} voor andere winkels"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} not shown"
+msgstr "{n} niet getoond"
+
+#: screens/Trip.tsx
+msgid "Cart total"
+msgstr "Totaal winkelwagen"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} in de winkelwagen ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} in de winkelwagen"
+
+#: screens/Trip.tsx
+msgid "List total"
+msgstr "Totaal van de lijst"
+
+#: screens/Trip.tsx
+msgid "Trip total"
+msgstr "Totaal"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n}, {unpriced} with no price)"
+msgstr "{price} in de winkelwagen ({n}, {unpriced} zonder prijs)"
+
+#: screens/Trip.tsx
+msgid "Done shopping"
+msgstr "Klaar met winkelen"
+
+#: screens/Trip.tsx
+msgid "Done shopping?"
+msgstr "Klaar met winkelen?"
+
+#: screens/Trip.tsx
+msgid "Checking…"
+msgstr "Controleren…"
+
+#: screens/Trip.tsx
+msgid "List is up to date."
+msgstr "De lijst is bijgewerkt."
+
+#: screens/Trip.tsx
+msgid "This device doesn't have the latest changes yet."
+msgstr "Dit apparaat heeft de laatste wijzigingen nog niet."
+
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+#: store/calls.ts
+#: store/encrypt.ts
+#: store/imports.ts
+#: store/join.ts
+#: store/leave.ts
+#: store/products.ts
+msgid "No connection."
+msgstr "Geen verbinding."
+
+#: screens/Trip.tsx
+msgid "All changes saved."
+msgstr "Alle wijzigingen zijn opgeslagen."
+
+#: screens/Trip.tsx
+msgid "Some changes haven't synced yet."
+msgstr "Sommige wijzigingen zijn nog niet gesynchroniseerd."
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{bought} bought on this trip."
+msgstr "{bought} gekocht deze keer."
+
+#: screens/Trip.tsx
+msgid "End trip"
+msgstr "Winkelen afsluiten"
+
+#: screens/Trip.tsx
+msgid "Keep shopping"
+msgstr "Verder winkelen"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Still on the list ({n})"
+msgstr "Nog op de lijst ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when} by {person}"
+msgstr "{when} toegevoegd door {person}"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when}"
+msgstr "{when} toegevoegd"
+
+#: screens/Trip.tsx
+msgid "Everything on the list is checked off."
+msgstr "Alles op de lijst is afgevinkt."
+
+#: screens/Welcome.tsx
+msgid "Start a new household"
+msgstr "Nieuw huishouden beginnen"
+
+#: screens/Welcome.tsx
+msgid "New household"
+msgstr "Nieuw huishouden"
+
+#: screens/Welcome.tsx
+msgid "Enter your recovery code to sign in on this device."
+msgstr "Voer je herstelcode in om op dit apparaat in te loggen."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Sign in as {from}, in {home}. Only do this on a device you trust. Your household stays on it until you sign out."
+msgstr "Inloggen als {from}, in {home}. Doe dit alleen op een apparaat dat je vertrouwt. Je huishouden blijft erop staan tot je uitlogt."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "{from} invited you to join {home}."
+msgstr "{from} heeft je uitgenodigd voor {home}."
+
+#: screens/Welcome.tsx
+msgid "This link is incomplete. Ask for a new one, or enter the code."
+msgstr "Deze link is onvolledig. Vraag om een nieuwe of voer de code in."
+
+#: screens/Welcome.tsx
+msgid "Grocery List and Meal Planner"
+msgstr "Boodschappenlijst en maaltijdplanner"
+
+#: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Je voornaam"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Heb je een code?"
+
+#: screens/Welcome.tsx
+msgid "From an invite or your other device"
+msgstr "Van een uitnodiging of je andere apparaat"
+
+#: screens/Welcome.tsx
+msgid "Paste the code or link"
+msgstr "Plak de code of link"
+
+#: screens/Welcome.tsx
+msgid "Paste"
+msgstr "Plakken"
+
+#: screens/Welcome.tsx
+msgid "I have a recovery code"
+msgstr "Ik heb een herstelcode"
+
+#: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Heb je al een account? Open op je andere apparaat Meer en dan Huishouden, en tik op Apparaat toevoegen."
+
+#: screens/Welcome.tsx
+msgid "Try the demo"
+msgstr "Demo proberen"
+
+#: screens/Welcome.tsx
+msgid "First, add 7day Pantry to your Home Screen"
+msgstr "Zet 7day Pantry eerst op je beginscherm"
+
+#: screens/Welcome.tsx
+msgid "Add 7day Pantry to your Home Screen before creating or joining a household."
+msgstr "Zet 7day Pantry op je beginscherm voordat je een huishouden maakt of eraan deelneemt."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap {copy} below. The app may ask for the code."
+msgstr "Tik hieronder op {copy}. De app kan om de code vragen."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap the {share} button at the bottom of Safari."
+msgstr "Tik onderaan in Safari op de knop {share}."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Scroll down and tap {home}, then {add}."
+msgstr "Scrol omlaag en tik op {home} en dan op {add}."
+
+#: screens/Welcome.tsx
+msgid "Add to Home Screen"
+msgstr "Zet op beginscherm"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Open {app} from your home screen."
+msgstr "Open {app} vanaf je beginscherm."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "If the code isn't filled in, tap {paste}."
+msgstr "Is de code niet ingevuld, tik dan op {paste}."
+
+#: screens/Welcome.tsx
+msgid "Continue in Safari"
+msgstr "Doorgaan in Safari"
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr "Dit apparaat toont nu jouw tekst. Alle anderen krijgen die na een controle."
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr "Teksten zoeken"
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr "In geen enkele tekst staan deze woorden."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr "Laat {parts} in de tekst staan."
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr "Dit is te lang. Gebruik minder woorden."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr "Voor {n}"
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr "Jouw tekst"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr "De app zet een naam of getal op de plaats van {parts}."
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr "De oorspronkelijke vertaling gebruiken"
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
+msgstr "Je naam, account en huishouden worden niet verzonden."
+
+#: screens/Wordmark.tsx
+msgid "7day Pantry"
+msgstr "7day Pantry"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{name}, {place} of {n}"
+msgstr "{name}, {place} van {n}"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "Move {recipe}"
+msgstr "{recipe} verplaatsen"
+
+#: screens/fields.tsx
+msgid "Drag to reorder, or tap for Move up and Move down"
+msgstr "Sleep om te ordenen, of tik voor Omhoog en Omlaag"
+
+#: screens/fields.tsx
+msgid "Move up"
+msgstr "Omhoog"
+
+#: screens/fields.tsx
+msgid "Move down"
+msgstr "Omlaag"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{picked} of {count} checked"
+msgstr "{picked} van {count} aangevinkt"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Produce"
+msgstr "Groente & fruit"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Bakery"
+msgstr "Brood & gebak"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Meat & Seafood"
+msgstr "Vlees & vis"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Deli"
+msgstr "Vleeswaren"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Dairy & Eggs"
+msgstr "Zuivel & eieren"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Frozen"
+msgstr "Diepvries"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pantry"
+msgstr "Voorraadkast"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Snacks"
+msgstr "Snacks"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Drinks"
+msgstr "Dranken"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Household"
+msgstr "Schoonmaak & huis"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Personal Care"
+msgstr "Verzorging"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Baby"
+msgstr "Baby"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pets"
+msgstr "Huisdieren"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Other"
+msgstr "Overig"
+
+#: store/base.ts
+msgid "Android device"
+msgstr "Android-apparaat"
+
+#: store/base.ts
+msgid "Computer"
+msgstr "Computer"
+
+#: store/calls.ts
+msgid "Not done: your household reached today's sync limit. Try again tomorrow."
+msgstr "Niet gedaan: je huishouden heeft de synchronisatielimiet van vandaag bereikt. Probeer het morgen opnieuw."
+
+#: store/calls.ts
+msgid "Not done: your household has no storage left. Delete some recipes."
+msgstr "Niet gedaan: je huishouden heeft geen opslagruimte meer. Verwijder een paar recepten."
+
+#: store/encrypt.ts
+#: store/leave.ts
+msgid "Some changes haven't synced yet. Try again in a moment."
+msgstr "Sommige wijzigingen zijn nog niet gesynchroniseerd. Probeer het zo opnieuw."
+
+#: store/encrypt.ts
+msgid "This device isn't ready yet. Close and reopen the app, then try again."
+msgstr "Dit apparaat is nog niet klaar. Sluit de app, open hem opnieuw en probeer het nog eens."
+
+#: store/household.ts
+msgid "A new version is available. Close and reopen the app to update."
+msgstr "Er is een nieuwe versie. Sluit de app en open hem opnieuw om bij te werken."
+
+#: store/household.ts
+msgid "This device's storage isn't responding. Close and reopen the app."
+msgstr "De opslag van dit apparaat reageert niet. Sluit de app en open hem opnieuw."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. This device restored them."
+msgstr "Er ontbraken wijzigingen op de server. Dit apparaat heeft ze hersteld."
+
+#: store/household.ts
+msgid "Some changes were missing on the server, and not all of them could be restored. Check your lists."
+msgstr "Er ontbraken wijzigingen op de server, en ze konden niet allemaal worden hersteld. Controleer je lijsten."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. Someone who was removed may be back in the household. An admin should remove them again under Household."
+msgstr "Er ontbraken wijzigingen op de server. Iemand die is verwijderd kan weer in het huishouden zitten. Een beheerder moet die persoon opnieuw verwijderen bij Huishouden."
+
+#: store/household.ts
+msgid "A change from another device couldn't be read."
+msgstr "Een wijziging van een ander apparaat kon niet worden gelezen."
+
+#: store/household.ts
+msgid "Your household's devices are out of sync. Changes made on one may be missing on another. Report it with Send feedback."
+msgstr "De apparaten van je huishouden lopen niet gelijk. Wijzigingen op het ene kunnen op het andere ontbreken. Meld het met Feedback sturen."
+
+#: store/household.ts
+msgid "Some of your household's data is still on this device. Close and reopen the app to delete it."
+msgstr "Er staan nog gegevens van je huishouden op dit apparaat. Sluit de app en open hem opnieuw om ze te verwijderen."
+
+#: store/household.ts
+msgid "Your household has no storage left. New recipes stay on this device until you delete some."
+msgstr "Je huishouden heeft geen opslagruimte meer. Nieuwe recepten blijven op dit apparaat tot je er een paar verwijdert."
+
+#: store/household.ts
+msgid "Your household reached today's sync limit. New changes stay on this device and sync tomorrow."
+msgstr "Je huishouden heeft de synchronisatielimiet van vandaag bereikt. Nieuwe wijzigingen blijven op dit apparaat en worden morgen gesynchroniseerd."
+
+#: store/household.ts
+msgid "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite."
+msgstr "Wachten op de nieuwe sleutel van het huishouden. Die komt als een ander apparaat in het huishouden online is. Komt hij niet, vraag dan om een nieuwe uitnodiging."
+
+#: store/household.ts
+msgid "Not syncing. Check this device's date and time."
+msgstr "Niet gesynchroniseerd. Controleer de datum en tijd van dit apparaat."
+
+#: store/imports.ts
+msgid "The request timed out. Try again."
+msgstr "De aanvraag duurde te lang. Probeer het opnieuw."
+
+#: store/imports.ts
+msgid "Reading the file took too long. Try again."
+msgstr "Het lezen van het bestand duurde te lang. Probeer het opnieuw."
+
+#: store/imports.ts
+msgid "Text too long. Import it as a file instead."
+msgstr "De tekst is te lang. Importeer hem als bestand."
+
+#: store/imports.ts
+msgid "File too large. The maximum size is 60 MB."
+msgstr "Het bestand is te groot. De maximale grootte is 60 MB."
+
+#: store/imports.ts
+msgid "Couldn't send it."
+msgstr "Verzenden is niet gelukt."
+
+#: store/imports.ts
+msgid "Couldn't send the file."
+msgstr "Het bestand kon niet worden verzonden."
+
+#: store/join.ts
+#: store/leave.ts
+msgid "Something went wrong. Try again."
+msgstr "Er is iets misgegaan. Probeer het opnieuw."
+
+#: store/join.ts
+msgid "Check this device's date and time, then try again."
+msgstr "Controleer de datum en tijd van dit apparaat en probeer het opnieuw."
+
+#: store/join.ts
+msgid "The server isn't responding. Try again."
+msgstr "De server reageert niet. Probeer het opnieuw."
+
+#: store/join.ts
+msgid "Groceries"
+msgstr "Boodschappen"
+
+#: store/join.ts
+msgid "Home"
+msgstr "Thuis"
+
+#: store/leave.ts
+msgid "The server isn't responding. This device will sign out when the connection is restored."
+msgstr "De server reageert niet. Dit apparaat wordt uitgelogd zodra er weer verbinding is."
+
+#: store/leave.ts
+msgid "Something went wrong. Nothing was changed."
+msgstr "Er is iets misgegaan. Er is niets veranderd."
+
+#: store/leave.ts
+msgid "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?"
+msgstr "Dit apparaat kan geen kopie van je huishouden bewaren. Als het andere huishouden je niet toelaat, kan het jouwe niet worden hersteld. Toch deelnemen?"
+
+#: store/leave.ts
+msgid "This invite has expired. Ask for a new one. Nothing was changed."
+msgstr "Deze uitnodiging is verlopen. Vraag om een nieuwe. Er is niets veranderd."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household has no storage left."
+msgstr "Sommige wijzigingen zijn niet gesynchroniseerd, omdat je huishouden geen opslagruimte meer heeft."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow."
+msgstr "Sommige wijzigingen zijn niet gesynchroniseerd, omdat je huishouden de synchronisatielimiet van vandaag heeft bereikt. Probeer het morgen opnieuw."
+
+#: store/leave.ts
+msgid "Me"
+msgstr "Ik"
+
+#: store/leave.ts
+msgid "Your previous household is still on this device. Restore or delete it first."
+msgstr "Je vorige huishouden staat nog op dit apparaat. Herstel of verwijder dat eerst."
+
+#: store/leave.ts
+msgid "Nothing was changed."
+msgstr "Er is niets veranderd."
+
+#: store/leave.ts
+#, python-brace-format
+msgid "A change made in your previous household couldn't be saved."
+msgid_plural "{n} changes made in your previous household couldn't be saved."
+msgstr[0] "{n} wijziging uit je vorige huishouden kon niet worden opgeslagen."
+msgstr[1] "{n} wijzigingen uit je vorige huishouden konden niet worden opgeslagen."
+
+#: store/leave.ts
+msgid "There's nothing to restore."
+msgstr "Er is niets om te herstellen."
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {name}"
+msgstr "{name} verwijderd"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {n} item"
+msgid_plural "Removed {n} items"
+msgstr[0] "{n} artikel verwijderd"
+msgstr[1] "{n} artikelen verwijderd"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Moved {n} item to {list}"
+msgid_plural "Moved {n} items to {list}"
+msgstr[0] "{n} artikel verplaatst naar {list}"
+msgstr[1] "{n} artikelen verplaatst naar {list}"
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "A change made in another household could not be saved."
+msgid_plural "{n} changes made in another household could not be saved."
+msgstr[0] "{n} wijziging uit een ander huishouden kon niet worden opgeslagen."
+msgstr[1] "{n} wijzigingen uit een ander huishouden konden niet worden opgeslagen."
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "Not saved: {why}"
+msgstr "Niet opgeslagen: {why}"
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} joined the household."
+msgstr "{name} is bij het huishouden gekomen."
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} became an admin because no admin had opened the app for 30 days."
+msgstr "{name} is beheerder geworden, omdat geen enkele beheerder de app in 30 dagen had geopend."
+
+#: store/people.ts
+#, python-brace-format
+msgid "New sign-in to your account: {device}."
+msgstr "Nieuwe login bij je account: {device}."
+
+#: store/people.ts
+msgid "New sign-in to your account."
+msgstr "Nieuwe login bij je account."
+
+#: store/receipts.ts
+msgid "Couldn't open the photo."
+msgstr "De foto kon niet worden geopend."
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Removed {name} from the plan"
+msgstr "{name} uit het plan verwijderd"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} verwijderd"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {name}"
+msgstr "{name} bijgewerkt"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {n} recipes"
+msgstr "{n} recepten bijgewerkt"
+
+#: store/storage.ts
+msgid "Device storage is full. Keep the app open until your changes are saved."
+msgstr "De opslag van het apparaat is vol. Houd de app open tot je wijzigingen zijn opgeslagen."
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed {name} at {store}"
+msgstr "{name} bij {store} verwijderd"
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed the price at {store}"
+msgstr "De prijs bij {store} is verwijderd"
+
+#: store/stores.ts
+msgid "Products merged"
+msgstr "Producten samengevoegd"
+
+#: store/update.ts
+msgid "Not syncing: the server has another household in the place of yours."
+msgstr "Niet gesynchroniseerd: op de server staat een ander huishouden op de plaats van dat van jou."
+
+#: store/update.ts
+msgid "Not syncing: the server says this household is not encrypted."
+msgstr "Niet gesynchroniseerd: volgens de server is dit huishouden niet versleuteld."
+
+#: store/update.ts
+msgid "You're still in your household. To join the other one, open the invite again."
+msgstr "Je zit nog in je eigen huishouden. Open de uitnodiging opnieuw om aan het andere deel te nemen."
+
+#: store/view.ts
+msgid "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost."
+msgstr "Wachten op bericht of je in het andere huishouden zit. Hiervoor is verbinding nodig. Wijzigingen die je nu maakt, kunnen verloren gaan."
+
+#: store/view.ts
+msgid "never"
+msgstr "nooit"
+
+#: store/view.ts
+msgid "just now"
+msgstr "zojuist"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} minuut geleden"
+msgstr[1] "{n} minuten geleden"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} uur geleden"
+msgstr[1] "{n} uur geleden"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} dag geleden"
+msgstr[1] "{n} dagen geleden"
+
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "In de winkelwagen"
+
+#: store/widgets.ts
+#, python-brace-format
+msgid "{timer}, over"
+msgstr "{timer}, afgelopen"
+
+#. Two sentences, one after the other. Japanese has no space there.
+#: words.ts
+#, python-brace-format
+msgctxt "sentences"
+msgid "{a} {b}"
+msgstr "{a} {b}"
+
+#. Things one after the other: milk, eggs. Arabic has ، there and Japanese 、.
+#: words.ts
+#, python-brace-format
+msgctxt "things"
+msgid "{a}, {b}"
+msgstr "{a}, {b}"

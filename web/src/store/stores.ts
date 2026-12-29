@@ -131,6 +131,7 @@ export const mergeOffers = (a: StorePrice, b: StorePrice, name: string, right?: 
 export const addSection = (name: string) => queue("addSection", { sectionUid: newId(), name });
 export const setStoreOrder = (order: string[]) => queue("setStoreOrder", { order: JSON.stringify(order) });
 
+export const setSectionIcon = (sectionUid: string, icon: string) => queue("setSectionIcon", { sectionUid, icon });
 export const setSectionOrder = (storeUid: string, order: string[]) =>
   queue("setSectionOrder", { storeUid, order: JSON.stringify(order) });
 

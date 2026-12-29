@@ -114,6 +114,8 @@ can stop it. If no admin has been there for 30 days, any member can become one.
   price when a person picks it. Nothing is crawled, and a site that refuses is left alone.
 - **Sections** come from a word list (`shared/sections.ts`) until the household moves an item, which always wins.
   Each has an icon (`web/src/screens/SectionIcon.tsx`), and one the household named gets the icon of the section it reads like.
+  A member can pick another for the whole household. It stands in a table of its own (`section_icon`), so that older data needs no change.
+- **Deleting a list** deletes its items from the list. History keeps their names, prices and purchases. The last list stays. What a member adds to it offline goes with it.
 - **The top of the list** (`web/src/screens/ListTop.tsx`): the list's name is the title and opens the lists. The stores below are words,
   with the number of items each would show. A store none of the items has a product or a price at has no number: what can be bought
   anywhere is no reason to go there. That row stays on the screen, with the dot, and the title scrolls away.

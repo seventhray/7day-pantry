@@ -1,0 +1,6128 @@
+# 7day Pantry, the texts of the app. Each has its English (msgid) and its translation (msgstr).
+# Keep every {name} in braces as it is. docs/WRITING.md says how the texts should read.
+msgid ""
+msgstr ""
+"Project-Id-Version: 7day Pantry\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Words: household = hane; shopping list = alışveriş listesi; item = öğe; store = mağaza; section (of a store) = reyon; recipe = tarif; ingredient = malzeme; meal plan = yemek planı; receipt (from a store) = fiş; recovery code = kurtarma kodu; invite code = davet kodu; device = cihaz; admin = yönetici; backup = yedek; sign out = çıkış yapmak; to scan = taramak; to sync = senkronize etmek; server = sunucu; encrypted = şifreli; Settings (the screen) = Ayarlar; price per unit = birim fiyat\n"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+#: add-spot.ts
+msgid "Bottom middle"
+msgstr "Orta alt"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom left"
+msgstr "Sol alt"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Right side"
+msgstr "Sağ kenar"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Left side"
+msgstr "Sol kenar"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top right"
+msgstr "Sağ üst"
+
+#: add-spot.ts
+msgid "Top middle"
+msgstr "Orta üst"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top left"
+msgstr "Sol üst"
+
+#: bought.ts
+#, python-brace-format
+msgid "{date} at {store}"
+msgstr "{date}, {store}"
+
+#: colors.ts
+msgid "Violet"
+msgstr "Mor"
+
+#: colors.ts
+msgid "Olive"
+msgstr "Zeytin yeşili"
+
+#: colors.ts
+msgid "Magenta"
+msgstr "Macenta"
+
+#: colors.ts
+msgid "Orange"
+msgstr "Turuncu"
+
+#: colors.ts
+msgid "Cherenkov blue"
+msgstr "Çerenkov mavisi"
+
+#: colors.ts
+msgid "Green"
+msgstr "Yeşil"
+
+#: colors.ts
+msgid "Slate"
+msgstr "Arduvaz grisi"
+
+#: days.ts
+#: screens/History.tsx
+#: screens/Meals.tsx
+msgid "Today"
+msgstr "Bugün"
+
+#: days.ts
+msgid "Tomorrow"
+msgstr "Yarın"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Bananas"
+msgstr "Muz"
+
+#: demo.ts
+msgid "Avocados"
+msgstr "Avokado"
+
+#: demo.ts
+msgid "ripe"
+msgstr "olgun"
+
+#: demo.ts
+msgid "Baby spinach"
+msgstr "Körpe ıspanak"
+
+#: demo.ts
+msgid "Cherry tomatoes"
+msgstr "Çeri domates"
+
+#: demo.ts
+msgid "Chicken thighs"
+msgstr "Tavuk but"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Whole milk"
+msgstr "Tam yağlı süt"
+
+#: demo.ts
+msgid "Greek yogurt"
+msgstr "Süzme yoğurt"
+
+#: demo.ts
+msgid "plain"
+msgstr "sade"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Sourdough bread"
+msgstr "Ekşi mayalı ekmek"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Olive oil"
+msgstr "Zeytinyağı"
+
+#: demo.ts
+msgid "Coffee beans"
+msgstr "Çekirdek kahve"
+
+#: demo.ts
+msgid "Lemon Chicken with Potatoes"
+msgstr "Patatesli Limonlu Tavuk"
+
+#: demo.ts
+#: screens/RecipeEditor.tsx
+msgid "4 servings"
+msgstr "4 porsiyon"
+
+#: demo.ts
+msgid "Dinner, Family Favorites"
+msgstr "Akşam yemeği, Aile favorileri"
+
+#: demo.ts
+msgid ""
+"2 lb chicken thighs\n"
+"1 1/2 lb small potatoes, halved\n"
+"2 lemons\n"
+"4 cloves garlic, minced\n"
+"3 tbsp olive oil\n"
+"1 tsp dried oregano\n"
+"Salt and pepper"
+msgstr ""
+"900 g tavuk but\n"
+"700 g küçük patates, ikiye bölünmüş\n"
+"2 limon\n"
+"4 diş sarımsak, kıyılmış\n"
+"3 yemek kaşığı zeytinyağı\n"
+"1 çay kaşığı kuru kekik\n"
+"Tuz ve karabiber"
+
+#: demo.ts
+msgid ""
+"Heat the oven to 425°F.\n"
+"Toss the potatoes with half of the oil and a pinch of salt on a large sheet pan.\n"
+"Mix the juice of one lemon with the garlic, oregano and the rest of the oil. Coat the chicken.\n"
+"Set the chicken on the potatoes. Slice the other lemon and add it to the pan.\n"
+"Roast for 40 to 45 minutes, until the chicken reaches 175°F."
+msgstr ""
+"Fırını 220 °C'ye ısıtın.\n"
+"Patatesleri büyük bir tepside yağın yarısı ve bir tutam tuzla karıştırın.\n"
+"Bir limonun suyunu sarımsak, kekik ve kalan yağla karıştırın. Tavuğa sürün.\n"
+"Tavuğu patateslerin üzerine koyun. Diğer limonu dilimleyip tepsiye ekleyin.\n"
+"Tavuğun içi 80 °C olana kadar 40-45 dakika pişirin."
+
+#: demo.ts
+msgid "Leftovers are good in a salad."
+msgstr "Kalanı salatada güzel olur."
+
+#: demo.ts
+msgid "Black Bean Tacos"
+msgstr "Siyah Fasulyeli Taco"
+
+#: demo.ts
+msgid "Dinner, Quick"
+msgstr "Akşam yemeği, Pratik"
+
+#: demo.ts
+msgid ""
+"2 cans black beans\n"
+"8 corn tortillas\n"
+"1 avocado\n"
+"1 lime\n"
+"1 cup salsa"
+msgstr ""
+"2 konserve siyah fasulye\n"
+"8 mısır tortillası\n"
+"1 avokado\n"
+"1 misket limonu\n"
+"200 g salsa sos"
+
+#: demo.ts
+msgid ""
+"Drain the beans and warm them with half of the salsa.\n"
+"Heat the tortillas in a dry pan.\n"
+"Fill them with beans, sliced avocado and the rest of the salsa. Squeeze the lime over the top."
+msgstr ""
+"Fasulyeleri süzüp salsanın yarısıyla ısıtın.\n"
+"Tortillaları kuru tavada ısıtın.\n"
+"İçlerini fasulye, dilimlenmiş avokado ve kalan salsayla doldurun. Üzerine misket limonu sıkın."
+
+#: demo.ts
+msgid "Tomato Soup"
+msgstr "Domates Çorbası"
+
+#: demo.ts
+msgid "6 servings"
+msgstr "6 porsiyon"
+
+#: demo.ts
+msgid "Lunch, Soups"
+msgstr "Öğle yemeği, Çorbalar"
+
+#: demo.ts
+msgid ""
+"2 cans whole tomatoes\n"
+"1 onion, chopped\n"
+"2 tbsp butter\n"
+"2 cups vegetable broth\n"
+"1/2 cup cream"
+msgstr ""
+"2 konserve bütün domates\n"
+"1 soğan, doğranmış\n"
+"30 g tereyağı\n"
+"500 ml sebze suyu\n"
+"120 ml krema"
+
+#: demo.ts
+msgid ""
+"Cook the onion in the butter until soft, about 8 minutes.\n"
+"Add the tomatoes and broth. Simmer for 20 minutes.\n"
+"Blend until smooth, then stir in the cream."
+msgstr ""
+"Soğanı tereyağında yumuşayana kadar, yaklaşık 8 dakika kavurun.\n"
+"Domatesleri ve sebze suyunu ekleyin. Kısık ateşte 20 dakika pişirin.\n"
+"Pürüzsüz olana kadar blenderdan geçirin, sonra kremayı ekleyip karıştırın."
+
+#: demo.ts
+msgid "Vegetable Fried Rice"
+msgstr "Sebzeli Kızarmış Pilav"
+
+#: demo.ts
+msgid ""
+"3 cups cooked rice\n"
+"2 eggs\n"
+"1 cup frozen peas\n"
+"2 carrots, diced\n"
+"3 tbsp soy sauce\n"
+"1 tbsp vegetable oil"
+msgstr ""
+"500 g haşlanmış pirinç\n"
+"2 yumurta\n"
+"150 g donmuş bezelye\n"
+"2 havuç, küp doğranmış\n"
+"3 yemek kaşığı soya sosu\n"
+"1 yemek kaşığı sıvı yağ"
+
+#: demo.ts
+msgid ""
+"Fry the carrots in the oil for 4 minutes. Add the peas.\n"
+"Push the vegetables aside and scramble the eggs in the pan.\n"
+"Add the rice and soy sauce. Stir until everything is hot."
+msgstr ""
+"Havuçları yağda 4 dakika kavurun. Bezelyeleri ekleyin.\n"
+"Sebzeleri kenara çekip yumurtaları tavada karıştırarak pişirin.\n"
+"Pirinci ve soya sosunu ekleyin. Her şey ısınana kadar karıştırın."
+
+#: demo.ts
+msgid "Spinach and Feta Omelet"
+msgstr "Ispanaklı ve Beyaz Peynirli Omlet"
+
+#: demo.ts
+msgid "2 servings"
+msgstr "2 porsiyon"
+
+#: demo.ts
+msgid "Breakfast, Quick"
+msgstr "Kahvaltı, Pratik"
+
+#: demo.ts
+msgid ""
+"4 eggs\n"
+"2 cups baby spinach\n"
+"1/2 cup feta cheese\n"
+"1 tbsp butter"
+msgstr ""
+"4 yumurta\n"
+"60 g körpe ıspanak\n"
+"75 g beyaz peynir\n"
+"1 yemek kaşığı tereyağı"
+
+#: demo.ts
+msgid ""
+"Cook the spinach in the butter until it wilts.\n"
+"Pour in the beaten eggs. Cook until almost set.\n"
+"Add the feta and fold."
+msgstr ""
+"Ispanağı tereyağında sönene kadar pişirin.\n"
+"Çırpılmış yumurtaları dökün. Neredeyse tutana kadar pişirin.\n"
+"Peyniri ekleyip katlayın."
+
+#: demo.ts
+msgid "Banana Oat Pancakes"
+msgstr "Muzlu Yulaflı Pankek"
+
+#: demo.ts
+msgid "3 servings"
+msgstr "3 porsiyon"
+
+#: demo.ts
+msgid "Breakfast, Family Favorites"
+msgstr "Kahvaltı, Aile favorileri"
+
+#: demo.ts
+msgid ""
+"2 bananas\n"
+"2 eggs\n"
+"1 cup rolled oats\n"
+"1/2 cup milk\n"
+"1 tsp cinnamon"
+msgstr ""
+"2 muz\n"
+"2 yumurta\n"
+"90 g yulaf ezmesi\n"
+"120 ml süt\n"
+"1 çay kaşığı tarçın"
+
+#: demo.ts
+msgid ""
+"Blend everything until smooth.\n"
+"Cook small pancakes in a lightly oiled pan, about 2 minutes on each side."
+msgstr ""
+"Her şeyi pürüzsüz olana kadar blenderdan geçirin.\n"
+"Hafif yağlanmış tavada küçük pankekler pişirin, her yüzü yaklaşık 2 dakika."
+
+#: demo.ts
+msgid "Overnight Oats"
+msgstr "Geceden Hazır Yulaf"
+
+#: demo.ts
+msgid "Breakfast"
+msgstr "Kahvaltı"
+
+#: demo.ts
+msgid ""
+"1 cup rolled oats\n"
+"1 cup milk\n"
+"1/2 cup Greek yogurt\n"
+"1 tbsp honey"
+msgstr ""
+"90 g yulaf ezmesi\n"
+"240 ml süt\n"
+"120 g süzme yoğurt\n"
+"1 yemek kaşığı bal"
+
+#: demo.ts
+msgid ""
+"Stir everything together in a jar.\n"
+"Chill overnight."
+msgstr ""
+"Her şeyi bir kavanozda karıştırın.\n"
+"Bir gece buzdolabında bekletin."
+
+#: demo.ts
+msgid "Leftovers"
+msgstr "Kalan yemekler"
+
+#: demo.ts
+msgid "Pizza night"
+msgstr "Pizza gecesi"
+
+#: demo.ts
+msgid "Green Market"
+msgstr "Yeşil Market"
+
+#: demo.ts
+msgid "Corner Grocer"
+msgstr "Köşe Bakkalı"
+
+#: demo.ts
+msgid "Hardware store"
+msgstr "Hırdavatçı"
+
+#: demo.ts
+msgid "Light bulbs"
+msgstr "Ampul"
+
+#: demo.ts
+msgid "Picture hooks"
+msgstr "Tablo askısı"
+
+#: format.ts
+msgid "today"
+msgstr "bugün"
+
+#: format.ts
+#: store/view.ts
+msgid "yesterday"
+msgstr "dün"
+
+#: format.ts
+msgid "12 months"
+msgstr "12 ay"
+
+#: format.ts
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün"
+msgstr[1] "{n} gün"
+
+#. A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first.
+#: format.ts
+#: parse.ts
+#, python-brace-format
+msgctxt "amount"
+msgid "{n} {unit}"
+msgstr "{n} {unit}"
+
+#: heard.ts
+msgid "This device is already in a household."
+msgstr "Bu cihaz zaten bir hanede."
+
+#: heard.ts
+msgid "You are already in this household."
+msgstr "Zaten bu hanedesiniz."
+
+#: heard.ts
+#, python-brace-format
+msgid "You have {n} devices already: remove one first."
+msgstr "Zaten {n} cihazınız var. Önce birini kaldırın."
+
+#: heard.ts
+msgid "This is your only device here."
+msgstr "Buradaki tek cihazınız bu."
+
+#: heard.ts
+msgid "This is your only device in the household. Leave the household instead."
+msgstr "Bu, hanedeki tek cihazınız. Bunun yerine haneden ayrılın."
+
+#: heard.ts
+msgid "This device is no longer in the household."
+msgstr "Bu cihaz artık hanede değil."
+
+#: heard.ts
+msgid "This version of the app is no longer supported. Close and reopen the app to update."
+msgstr "Uygulamanın bu sürümü artık desteklenmiyor. Güncellemek için uygulamayı kapatıp yeniden açın."
+
+#: heard.ts
+msgid "This recovery code was used."
+msgstr "Bu kurtarma kodu kullanılmış."
+
+#: heard.ts
+msgid "This recovery code is invalid."
+msgstr "Bu kurtarma kodu geçersiz."
+
+#: heard.ts
+msgid "This invite has expired. Ask an admin for a new one."
+msgstr "Bu davetin süresi dolmuş. Bir yöneticiden yenisini isteyin."
+
+#: heard.ts
+msgid "This invite has ended."
+msgstr "Bu davet sona ermiş."
+
+#: heard.ts
+msgid "This invite has expired."
+msgstr "Bu davetin süresi dolmuş."
+
+#: heard.ts
+msgid "This code has expired. Ask for a new one, or create one on your other device."
+msgstr "Bu kodun süresi dolmuş. Yenisini isteyin veya diğer cihazınızda oluşturun."
+
+#: heard.ts
+msgid "This code has expired. Create a new one on your other device."
+msgstr "Bu kodun süresi dolmuş. Diğer cihazınızda yenisini oluşturun."
+
+#: heard.ts
+msgid "This code has ended."
+msgstr "Bu kod sona ermiş."
+
+#: heard.ts
+msgid "This device is not ready yet. Close and reopen the app, then try again."
+msgstr "Bu cihaz henüz hazır değil. Uygulamayı kapatıp yeniden açın, sonra tekrar deneyin."
+
+#: heard.ts
+msgid "That household is not letting new people join."
+msgstr "O hane şu anda yeni üye almıyor."
+
+#: heard.ts
+msgid "Someone else has joined your household. Open the invite again."
+msgstr "Hanenize başka biri katıldı. Daveti yeniden açın."
+
+#: heard.ts
+#, python-brace-format
+msgid "Someone became an admin by themselves: for {n} days the admins before that stay."
+msgstr "Biri kendini yönetici yaptı. Önceki yöneticiler {n} gün boyunca yönetici kalır."
+
+#: heard.ts
+#, python-brace-format
+msgid "An admin of the household was here in the last {n} days."
+msgstr "Hanenin bir yöneticisi son {n} gün içinde buradaydı."
+
+#: heard.ts
+msgid "Promote someone else to admin first."
+msgstr "Önce başka birini yönetici yapın."
+
+#: heard.ts
+msgid "A household needs an admin: promote someone else first."
+msgstr "Hanede bir yönetici olmalı. Önce başka birini yönetici yapın."
+
+#: heard.ts
+msgid "Only an admin of the household can do that."
+msgstr "Bunu yalnızca hanenin bir yöneticisi yapabilir."
+
+#: heard.ts
+msgid "Another device is encrypting the household."
+msgstr "Haneyi başka bir cihaz şifreliyor."
+
+#: heard.ts
+msgid "This household is encrypted already."
+msgstr "Bu hane zaten şifreli."
+
+#: heard.ts
+msgid "No new households can be created today. Try again tomorrow."
+msgstr "Bugün yeni hane oluşturulamıyor. Yarın tekrar deneyin."
+
+#: heard.ts
+msgid "The household has reached today's limit. Its changes will sync tomorrow."
+msgstr "Hane bugünkü sınıra ulaştı. Değişiklikleri yarın senkronize edilecek."
+
+#: heard.ts
+msgid "That is a lot for one day; try again tomorrow."
+msgstr "Bu, bir gün için çok fazla. Yarın tekrar deneyin."
+
+#: heard.ts
+msgid "The household has no room left."
+msgstr "Hanede yer kalmadı."
+
+#: heard.ts
+msgid "The household is too big."
+msgstr "Hane çok büyük."
+
+#: heard.ts
+msgid "That is too much for one change."
+msgstr "Bu, tek bir değişiklik için çok fazla."
+
+#: heard.ts
+#, python-brace-format
+msgid "Feedback is at most {n} characters."
+msgstr "Geri bildirim en fazla {n} karakter olabilir."
+
+#: heard.ts
+msgid "Write something first."
+msgstr "Önce bir şey yazın."
+
+#: heard.ts
+msgid "That is not a website address."
+msgstr "Bu bir web sitesi adresi değil."
+
+#: heard.ts
+msgid "That search address is not one on the store's website."
+msgstr "Bu arama adresi mağazanın web sitesinde değil."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} items."
+msgstr "Bir hanede en fazla {n} öğe olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} lists."
+msgstr "Bir hanede en fazla {n} liste olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} stores."
+msgstr "Bir hanede en fazla {n} mağaza olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} sections."
+msgstr "Bir hanede en fazla {n} reyon olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} other names."
+msgstr "Bir hanede en fazla {n} başka ad olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "An item has at most {n} other names."
+msgstr "Bir öğenin en fazla {n} başka adı olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A recipe box holds at most {n} recipes."
+msgstr "Tarif kutusunda en fazla {n} tarif olabilir."
+
+#: heard.ts
+#, python-brace-format
+msgid "A name is at most {n} characters."
+msgstr "Bir ad en fazla {n} karakter olabilir."
+
+#: heard.ts
+msgid "That price is too high."
+msgstr "Bu fiyat çok yüksek."
+
+#: heard.ts
+msgid "That total is too high."
+msgstr "Bu toplam çok yüksek."
+
+#: heard.ts
+msgid "The change did not come back."
+msgstr "Sunucu değişikliği onaylamadı."
+
+#: heard.ts
+msgid "It did not get through."
+msgstr "Sunucuya ulaşmadı."
+
+#: heard.ts
+msgid "Changes are missing on the server."
+msgstr "Sunucuda eksik değişiklikler var."
+
+#: heard.ts
+msgid "Not syncing: the server has something that is not from this household."
+msgstr "Senkronize edilmiyor: sunucuda bu haneden olmayan bir şey var."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household than the invite."
+msgstr "Senkronize edilmiyor: sunucudaki kopya, davetteki haneden daha eski."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household."
+msgstr "Senkronize edilmiyor: sunucuda bu hanenin eski bir kopyası var."
+
+#: heard.ts
+msgid "Not syncing: the server has another copy of this household."
+msgstr "Senkronize edilmiyor: sunucuda bu hanenin başka bir kopyası var."
+
+#: heard.ts
+msgid "Not syncing: the server's times don't add up."
+msgstr "Senkronize edilmiyor: sunucudaki zamanlar birbirini tutmuyor."
+
+#: heard.ts
+#: screens/Plight.tsx
+msgid "You were removed from the household."
+msgstr "Haneden çıkarıldınız."
+
+#: heard.ts
+msgid "The household was deleted."
+msgstr "Hane silindi."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} days."
+msgstr "{n} gün boyunca kimse uygulamayı açmadığı için sunucu hanenizi sildi."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} months."
+msgstr "{n} ay boyunca kimse uygulamayı açmadığı için sunucu hanenizi sildi."
+
+#: heard.ts
+msgid "Not available on this server."
+msgstr "Bu sunucuda kullanılamıyor."
+
+#: heard.ts
+msgid "Not available in the demo."
+msgstr "Demoda kullanılamıyor."
+
+#: heard.ts
+msgid "No list or recipe found."
+msgstr "Liste veya tarif bulunamadı."
+
+#: heard.ts
+msgid "That isn't a link."
+msgstr "Bu bir bağlantı değil."
+
+#: heard.ts
+msgid "Recipe links must start with https://."
+msgstr "Tarif bağlantıları https:// ile başlamalıdır."
+
+#: heard.ts
+msgid "That link points inside a private network."
+msgstr "Bu bağlantı özel bir ağın içini gösteriyor."
+
+#: heard.ts
+msgid "That site doesn't let tools open its pages. Copy the recipe's text and paste it, or import a screenshot."
+msgstr "Bu site, sayfalarının otomatik açılmasına izin vermiyor. Tarifin metnini kopyalayıp yapıştırın veya bir ekran görüntüsünü içe aktarın."
+
+#: heard.ts
+msgid "That page has no recipe the list can read. Copy the recipe's text and paste it instead."
+msgstr "Bu sayfada okunabilen bir tarif yok. Bunun yerine tarifin metnini kopyalayıp yapıştırın."
+
+#: heard.ts
+msgid "That page could not be read. Copy the recipe's text and paste it instead."
+msgstr "Bu sayfa okunamadı. Bunun yerine tarifin metnini kopyalayıp yapıştırın."
+
+#: heard.ts
+msgid "Couldn't read that text."
+msgstr "Bu metin okunamadı."
+
+#: heard.ts
+#: store/imports.ts
+msgid "Couldn't read that file."
+msgstr "Bu dosya okunamadı."
+
+#: heard.ts
+msgid "Couldn't read it."
+msgstr "Okunamadı."
+
+#: heard.ts
+msgid "This receipt took too long to read. A long receipt reads faster in two photos, top half and bottom half."
+msgstr "Bu fişin okunması çok uzun sürdü. Uzun bir fiş, üst ve alt yarısı ayrı iki fotoğraf olarak daha hızlı okunur."
+
+#: heard.ts
+msgid "The receipt could not be read. Try a sharper, flatter photo in good light."
+msgstr "Fiş okunamadı. İyi ışıkta, daha net ve düz bir fotoğraf deneyin."
+
+#: heard.ts
+msgid "Took too long. Try again."
+msgstr "Çok uzun sürdü. Tekrar deneyin."
+
+#: heard.ts
+msgid "Couldn't read it. Try a sharper picture."
+msgstr "Okunamadı. Daha net bir resim deneyin."
+
+#: heard.ts
+msgid "Took too long. Try a smaller file."
+msgstr "Çok uzun sürdü. Daha küçük bir dosya deneyin."
+
+#: heard.ts
+msgid "Couldn't send the receipt."
+msgstr "Fiş gönderilemedi."
+
+#: heard.ts
+msgid "Couldn't read the receipt."
+msgstr "Fiş okunamadı."
+
+#: heard.ts
+msgid "The photo is no longer available. Scan the receipt again."
+msgstr "Fotoğraf artık yok. Fişi yeniden tarayın."
+
+#: heard.ts
+msgid "Busy. Try again in a few minutes."
+msgstr "Sunucu meşgul. Birkaç dakika sonra tekrar deneyin."
+
+#: heard.ts
+msgid "Several are being read already. Try again soon."
+msgstr "Şu anda birkaç tanesi okunuyor. Biraz sonra tekrar deneyin."
+
+#: heard.ts
+msgid "Too many this hour. Try again later."
+msgstr "Bu saat için çok fazla. Daha sonra tekrar deneyin."
+
+#: heard.ts
+msgid "Too many searches. Try again in a minute."
+msgstr "Çok fazla arama yapıldı. Bir dakika sonra tekrar deneyin."
+
+#: heard.ts
+#: store/products.ts
+msgid "Search failed."
+msgstr "Arama başarısız oldu."
+
+#: link-copy.ts
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
+#: link-copy.ts
+msgid "Couldn't copy the link. Try again."
+msgstr "Bağlantı kopyalanamadı. Tekrar deneyin."
+
+#: main.tsx
+msgid "Opening the demo…"
+msgstr "Demo açılıyor…"
+
+#: screens/Access.tsx
+msgid "Language"
+msgstr "Dil"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "Sistem"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "Çeviriler otomatiktir ve hata içerebilir."
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "Çeviriyi iyileştir"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "Ek fiş dili"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "Yok"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "Bu cihaz bu dildeki fişleri de okur. İndirme boyutu {size} MB."
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "Metin boyutu: %{value}"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "pankek için"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "dilimli"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "Havuç"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "Yumurta"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "Metin boyutu"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "Daha küçük metin"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "yüzde {value}"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "Daha büyük metin"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "%100, sistemin varsayılan boyutudur."
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "Uygulamak için yeniden başlat"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "+ düğmesinin konumu"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "Dil ve Erişilebilirlik"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{name} is now {now}, and was {before}"
+msgstr "{name} şimdi {now}, önceden {before}"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Added {last}"
+msgstr "{last} eklendi"
+
+#: screens/AddBox.tsx
+msgid "Add an item"
+msgstr "Öğe ekle"
+
+#: screens/AddBox.tsx
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Lists.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/RecipeView.tsx
+#: screens/Stores.tsx
+#: screens/Welcome.tsx
+msgid "Add"
+msgstr "Ekle"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} was already on the list. It is now {now}, and was {before}."
+msgstr "{item} zaten listedeydi. Şimdi {now}, önceden {before}."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added {when}."
+msgstr "{item} zaten listede, {when} eklendi."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by you {when}."
+msgstr "{item} zaten listede, {when} siz eklediniz."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by {person} {when}."
+msgstr "{item} zaten listede, {when} {person} ekledi."
+
+#: screens/AddBox.tsx
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/ListScreen.tsx
+msgid "Undo"
+msgstr "Geri al"
+
+#: screens/AddBox.tsx
+msgid "Add one more"
+msgstr "Bir tane daha ekle"
+
+#: screens/AddBox.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: screens/AddBox.tsx
+#: screens/Import.tsx
+#: screens/Receipt.tsx
+msgid "on list"
+msgstr "listede"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Add an item to {listName}"
+msgstr "{listName} listesine öğe ekle"
+
+#: screens/AddBox.tsx
+msgid "Add an item (drag to move)"
+msgstr "Öğe ekle (taşımak için sürükleyin)"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add to {list}"
+msgstr "{list} listesine ekle"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "History"
+msgstr "Geçmiş"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+msgid "Help test the Android app."
+msgstr "Android uygulamasını test etmemize yardım edin."
+
+#: screens/AndroidTest.tsx
+msgid "Use the same Google account for both steps."
+msgstr "İki adımda da aynı Google Hesabı'nı kullanın."
+
+#: screens/AndroidTest.tsx
+msgid "1. Join group"
+msgstr "1. Gruba katıl"
+
+#: screens/AndroidTest.tsx
+msgid "2. Get app"
+msgstr "2. Uygulamayı al"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+#: screens/Offers.tsx
+msgid "Not now"
+msgstr "Şimdi değil"
+
+#: screens/App.tsx
+msgid "Joining…"
+msgstr "Katılınıyor…"
+
+#: screens/App.tsx
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Kurtarma kodu"
+
+#: screens/App.tsx
+msgid "This is a demo. Changes aren't saved."
+msgstr "Bu bir demo. Değişiklikler kaydedilmez."
+
+#: screens/App.tsx
+msgid "Exit"
+msgstr "Çık"
+
+#: screens/Appearance.tsx
+msgid "Light"
+msgstr "Açık"
+
+#: screens/Appearance.tsx
+msgid "Dark"
+msgstr "Koyu"
+
+#: screens/Appearance.tsx
+msgid "Black"
+msgstr "Siyah"
+
+#: screens/Appearance.tsx
+msgid "Not a hex code yet."
+msgstr "Henüz bir hex kodu değil."
+
+#: screens/Appearance.tsx
+msgid "Not RGB numbers yet."
+msgstr "Henüz RGB sayıları değil."
+
+#: screens/Appearance.tsx
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: screens/Appearance.tsx
+msgid "Color theme"
+msgstr "Renk teması"
+
+#: screens/Appearance.tsx
+msgid "Vibrant"
+msgstr "Canlı"
+
+#: screens/Appearance.tsx
+msgid "Default"
+msgstr "Varsayılan"
+
+#: screens/Appearance.tsx
+msgid "Muted"
+msgstr "Soluk"
+
+#: screens/Appearance.tsx
+msgid "Tinted"
+msgstr "Renkli"
+
+#: screens/Appearance.tsx
+msgid "Material"
+msgstr "Material"
+
+#: screens/Appearance.tsx
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+#: screens/Appearance.tsx
+msgid "Custom"
+msgstr "Özel"
+
+#: screens/Appearance.tsx
+msgid "Hex"
+msgstr "Hex"
+
+#: screens/Appearance.tsx
+msgid "RGB"
+msgstr "RGB"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "Shown as {shown} so text stays readable."
+msgstr "Metin okunabilsin diye {shown} olarak gösteriliyor."
+
+#: screens/Appearance.tsx
+msgid "User interface"
+msgstr "Kullanıcı arayüzü"
+
+#: screens/Appearance.tsx
+msgid "Compact"
+msgstr "Sıkışık"
+
+#: screens/Appearance.tsx
+msgid "Spacious"
+msgstr "Ferah"
+
+#: screens/Appearance.tsx
+#: screens/Menu.tsx
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgid "Lists"
+msgstr "Listeler"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Plan"
+msgstr "Plan"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+msgid "Shop"
+msgstr "Alışveriş"
+
+#: screens/BottomBar.tsx
+#: screens/Meals.tsx
+msgid "Meals"
+msgstr "Yemekler"
+
+#: screens/BottomBar.tsx
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/Recipes.tsx
+msgid "Recipes"
+msgstr "Tarifler"
+
+#: screens/BottomBar.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "More"
+msgstr "Diğer"
+
+#: screens/BottomBar.tsx
+msgid "Sections"
+msgstr "Reyonlar"
+
+#: screens/Categories.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} recipe"
+msgid_plural "{n} recipes"
+msgstr[0] "{n} tarif"
+msgstr[1] "{n} tarif"
+
+#: screens/Categories.tsx
+msgid "Category"
+msgstr "Kategori"
+
+#: screens/Categories.tsx
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "All"
+msgstr "Tümü"
+
+#: screens/Categories.tsx
+msgid "Uncategorized"
+msgstr "Kategorisiz"
+
+#: screens/Categories.tsx
+msgid "Edit categories"
+msgstr "Kategorileri düzenle"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Renamed {from}"
+msgstr "{from} yeniden adlandırıldı"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Deleted {from}"
+msgstr "{from} silindi"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{n} recipe had no room for the longer name."
+msgid_plural "{n} recipes had no room for the longer name."
+msgstr[0] "{n} tarifte daha uzun ad için yer yoktu."
+msgstr[1] "{n} tarifte daha uzun ad için yer yoktu."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{other} already exists. Move the {n} recipe in {from} there?"
+msgid_plural "{other} already exists. Move the {n} recipes in {from} there?"
+msgstr[0] "{other} zaten var. {from} kategorisindeki {n} tarif oraya taşınsın mı?"
+msgstr[1] "{other} zaten var. {from} kategorisindeki {n} tarif oraya taşınsın mı?"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Move"
+msgstr "Taşı"
+
+#: screens/Categories.tsx
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: screens/Categories.tsx
+msgid "You can edit categories once all recipes have loaded."
+msgstr "Tüm tarifler yüklenince kategorileri düzenleyebilirsiniz."
+
+#: screens/Categories.tsx
+msgid "No categories yet. Add them when you edit a recipe."
+msgstr "Henüz kategori yok. Bir tarifi düzenlerken ekleyin."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Name of the category {name}"
+msgstr "{name} kategorisinin adı"
+
+#: screens/Categories.tsx
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {name}"
+msgstr "Sil: {name}"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Household.tsx
+#: screens/Lists.tsx
+#: screens/Plight.tsx
+#: screens/Recipes.tsx
+msgid "Delete"
+msgstr "Sil"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Delete {name}? It will be removed from {n} recipe. The recipes themselves stay."
+msgid_plural "Delete {name}? It will be removed from {n} recipes. The recipes themselves stay."
+msgstr[0] "{name} silinsin mi? {n} tariften kaldırılacak. Tariflerin kendisi kalır."
+msgstr[1] "{name} silinsin mi? {n} tariften kaldırılacak. Tariflerin kendisi kalır."
+
+#: screens/Categories.tsx
+msgid "New category"
+msgstr "Yeni kategori"
+
+#: screens/Categories.tsx
+msgid "Add category"
+msgstr "Kategori ekle"
+
+#: screens/Categories.tsx
+msgid "This recipe has no room for another category."
+msgstr "Bu tarifte başka bir kategori için yer yok."
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapmak için bu kodu kullanın."
+
+#: screens/Codes.tsx
+msgid "Without it or another signed-in device, households can't be recovered."
+msgstr "Bu kod veya giriş yapılmış başka bir cihaz olmadan haneler kurtarılamaz."
+
+#: screens/Codes.tsx
+msgid "Without it, someone else in the household has to invite you again."
+msgstr "Bu kod olmadan, hanedeki başka birinin sizi yeniden davet etmesi gerekir."
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: screens/Codes.tsx
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+#: screens/Welcome.tsx
+msgid "Copy"
+msgstr "Kopyala"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "7day Pantry recovery code: {code}"
+msgstr "7day Pantry kurtarma kodu: {code}"
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Share"
+msgstr "Paylaş"
+
+#: screens/Codes.tsx
+msgid "Save it somewhere it can't be lost or stolen."
+msgstr "Kaybolmayacağı veya çalınmayacağı bir yere kaydedin."
+
+#: screens/Codes.tsx
+msgid "Enter the last four characters"
+msgstr "Son dört karakteri girin"
+
+#: screens/Codes.tsx
+msgid "Once you've saved it"
+msgstr "Kodu kaydettikten sonra"
+
+#: screens/Codes.tsx
+#: screens/Receipt.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Done"
+msgstr "Bitti"
+
+#: screens/Codes.tsx
+msgid "Later"
+msgstr "Sonra"
+
+#: screens/Codes.tsx
+msgid "Your other device is now signed in."
+msgstr "Diğer cihazınızda giriş yapıldı."
+
+#: screens/Codes.tsx
+msgid "This code has expired."
+msgstr "Bu kodun süresi dolmuş."
+
+#: screens/Codes.tsx
+msgid "Sign in on another device or in a browser."
+msgstr "Başka bir cihazda veya tarayıcıda giriş yapın."
+
+#: screens/Codes.tsx
+msgid "Add a device"
+msgstr "Cihaz ekle"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "On the other device, go to {host} and enter this code, or scan the QR code."
+msgstr "Diğer cihazda {host} adresine gidip bu kodu girin veya QR kodunu tarayın."
+
+#: screens/Codes.tsx
+msgid "QR code for your other device"
+msgstr "Diğer cihazınız için QR kodu"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Welcome.tsx
+msgid "Code"
+msgstr "Kod"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "Expires at {time}. Can be used once. Anyone with this code can sign in as you."
+msgstr "Süresi saat {time} itibarıyla dolar. Bir kez kullanılabilir. Bu koda sahip olan herkes sizin hesabınızla giriş yapabilir."
+
+#: screens/Codes.tsx
+msgid "Turn off this device code"
+msgstr "Bu cihaz kodunu kapat"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Meals.tsx
+msgid "Turn off"
+msgstr "Kapat"
+
+#: screens/ColorPicker.tsx
+msgid "Shade"
+msgstr "Ton"
+
+#: screens/ColorPicker.tsx
+#, python-brace-format
+msgid "Strength {strength}, brightness {brightness}"
+msgstr "Yoğunluk {strength}, parlaklık {brightness}"
+
+#: screens/ColorPicker.tsx
+msgid "Hue"
+msgstr "Renk"
+
+#: screens/Crash.tsx
+msgid "Something went wrong"
+msgstr "Bir sorun oluştu"
+
+#: screens/Crash.tsx
+msgid "Changes made on this device are saved."
+msgstr "Bu cihazda yapılan değişiklikler kaydedildi."
+
+#: screens/Crash.tsx
+msgid "Reload"
+msgstr "Yeniden yükle"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Send error reports? They exclude your account and household IDs."
+msgstr "Hata raporları gönderilsin mi? Hesap ve hane kimliklerinizi içermezler."
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Allow"
+msgstr "İzin ver"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+#: screens/Settings.tsx
+msgid "No"
+msgstr "Hayır"
+
+#: screens/Crash.tsx
+msgid "A report is sent automatically."
+msgstr "Rapor otomatik olarak gönderilir."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} ingredient"
+msgid_plural "{n} ingredients"
+msgstr[0] "{n} malzeme"
+msgstr[1] "{n} malzeme"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept both: {a}."
+msgstr "İkisi de tutuldu: {a}."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept {a} and {b}."
+msgstr "{a} ve {b} tutuldu."
+
+#: screens/Duplicates.tsx
+msgid "Duplicates"
+msgstr "Yinelenenler"
+
+#: screens/Duplicates.tsx
+msgid "Look for"
+msgstr "Aranacak"
+
+#: screens/Duplicates.tsx
+msgid "Items"
+msgstr "Öğeler"
+
+#: screens/Duplicates.tsx
+msgid "Loading the recipes…"
+msgstr "Tarifler yükleniyor…"
+
+#: screens/Duplicates.tsx
+msgid "Comparing…"
+msgstr "Karşılaştırılıyor…"
+
+#: screens/Duplicates.tsx
+msgid "No duplicates found."
+msgstr "Yinelenen bulunamadı."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged {from} into {to}."
+msgstr "{from}, {to} ile birleştirildi."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Show {kept} kept"
+msgstr "Tutulan {kept} çifti göster"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {n} time"
+msgid_plural "added {n} times"
+msgstr[0] "{n} kez eklendi"
+msgstr[1] "{n} kez eklendi"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "on {list}"
+msgstr "{list} listesinde"
+
+#: screens/Duplicates.tsx
+#: screens/fields.tsx
+msgid "the list"
+msgstr "liste"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "{name} and {name2}"
+msgstr "{name} ve {name2}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "What to do with {name} and {name2}"
+msgstr "{name} ve {name2} için ne yapılsın"
+
+#: screens/Duplicates.tsx
+msgid "Keep both"
+msgstr "İkisini de tut"
+
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Row.tsx
+msgid "Merge"
+msgstr "Birleştir"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+msgid "Name to keep"
+msgstr "Tutulacak ad"
+
+#: screens/Duplicates.tsx
+#: screens/ListScreen.tsx
+#: screens/Row.tsx
+msgid "Keep"
+msgstr "Tut"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone."
+msgstr "{from}, {to} için başka bir ad olur. Ürünleri, fiyatları ve satın alımları oraya taşınır. Bu işlem geri alınamaz."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge into {to}"
+msgstr "{to} ile birleştir"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {date}"
+msgstr "{date} eklendi"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same name"
+msgstr "Aynı ad"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same page"
+msgstr "Aynı sayfa"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{shared} of {n} ingredient the same"
+msgid_plural "{shared} of {n} ingredients the same"
+msgstr[0] "{n} malzemenin {shared} tanesi aynı"
+msgstr[1] "{n} malzemenin {shared} tanesi aynı"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged into {whole}."
+msgstr "{whole} ile birleştirildi."
+
+#: screens/Duplicates.tsx
+msgid "Renamed."
+msgstr "Yeniden adlandırıldı."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#: screens/Duplicates.tsx
+msgid "First"
+msgstr "Birinci"
+
+#: screens/Duplicates.tsx
+msgid "Second"
+msgstr "İkinci"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge {name} and {name2}"
+msgstr "{name} ve {name2} öğelerini birleştir"
+
+#: screens/Duplicates.tsx
+msgid "Second name"
+msgstr "İkinci ad"
+
+#: screens/Duplicates.tsx
+msgid "First name"
+msgstr "Birinci ad"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge {from} into {name}? Its products, prices and purchases move to {name}. This can't be undone."
+msgstr "{from}, {name} ile birleştirilsin mi? Ürünleri, fiyatları ve satın alımları {name} öğesine taşınır. Bu işlem geri alınamaz."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "{taken} is an alternate name for {name}. Use it for {name2} instead?"
+msgstr "{taken}, {name} için başka bir ad. Bunun yerine {name2} için kullanılsın mı?"
+
+#: screens/EditItem.tsx
+msgid "Also called"
+msgstr "Diğer adları"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Kaldır: {name}"
+
+#: screens/EditItem.tsx
+msgid "Add alternate name"
+msgstr "Başka ad ekle"
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Name"
+msgstr "Ad"
+
+#: screens/EditItem.tsx
+msgid "Merge with another item"
+msgstr "Başka bir öğeyle birleştir"
+
+#: screens/EditItem.tsx
+msgid "Search items"
+msgstr "Öğe ara"
+
+#: screens/EditItem.tsx
+msgid "Item to merge"
+msgstr "Birleştirilecek öğe"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge into {name}"
+msgstr "{name} ile birleştir"
+
+#: screens/EditItem.tsx
+msgid "No items found."
+msgstr "Öğe bulunamadı."
+
+#: screens/EditItem.tsx
+msgid "Alternate name"
+msgstr "Başka ad"
+
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Section"
+msgstr "Reyon"
+
+#: screens/EditItem.tsx
+msgid "Buy at"
+msgstr "Alındığı yer"
+
+#: screens/EditItem.tsx
+msgid "Pick the stores that sell this item."
+msgstr "Bu öğeyi satan mağazaları seçin."
+
+#: screens/EditItem.tsx
+msgid "Tap a store to pick it, search it or add a price there."
+msgstr "Seçmek, içinde arama yapmak veya fiyat eklemek için bir mağazaya dokunun."
+
+#: screens/EditItem.tsx
+msgid "Other stores:"
+msgstr "Diğer mağazalar:"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Show {store}"
+msgstr "Göster: {store}"
+
+#: screens/EditItem.tsx
+msgid "Not sold at"
+msgstr "Satılmadığı yer"
+
+#: screens/EditItem.tsx
+msgid "The item is hidden when you pick one of these stores."
+msgstr "Bu mağazalardan birini seçtiğinizde öğe gizlenir."
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/Receipt.tsx
+msgid "Item"
+msgstr "Öğe"
+
+#: screens/EditItem.tsx
+msgid "Quantity"
+msgstr "Miktar"
+
+#: screens/EditItem.tsx
+msgid "Fewer"
+msgstr "Azalt"
+
+#: screens/EditItem.tsx
+msgid "Unit"
+msgstr "Birim"
+
+#: screens/EditItem.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#: screens/EditItem.tsx
+msgid "Note"
+msgstr "Not"
+
+#: screens/EditItem.tsx
+#: screens/Import.tsx
+msgid "Recipe"
+msgstr "Tarif"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size} at {store}"
+msgstr "{size} fiyatı, {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price each at {store}"
+msgstr "Tane fiyatı, {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size}"
+msgstr "{size} fiyatı"
+
+#: screens/EditItem.tsx
+msgid "Price each"
+msgstr "Tane fiyatı"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid at {store}"
+msgstr "{store} mağazasında ödenen"
+
+#: screens/EditItem.tsx
+msgid "Price paid"
+msgstr "Ödenen fiyat"
+
+#: screens/EditItem.tsx
+#: screens/Offers.tsx
+msgid "Price"
+msgstr "Fiyat"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Optional: {price}"
+msgstr "İsteğe bağlı: {price}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all, {discount} off."
+msgstr "Toplam {price} ödendi, {discount} indirim."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all, {discount} off."
+msgstr "Toplam yaklaşık {price}, {discount} indirim."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all."
+msgstr "Toplam {price} ödendi."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all."
+msgstr "Toplam yaklaşık {price}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid at {store} on {date}"
+msgstr "{price} kullan: {store}, {date}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid on {date}"
+msgstr "{price} kullan, {date} tarihinde ödendi"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Added by {addedBy}"
+msgstr "Ekleyen: {addedBy}"
+
+#: screens/EditItem.tsx
+msgid "Delete item"
+msgstr "Öğeyi sil"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Özellikler"
+
+#: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Alışveriş listelerini hanenizle paylaşın. İnternet olmadan da çalışır."
+
+#: screens/Features.tsx
+msgid "Compare prices between stores, and see the cart total while you shop."
+msgstr "Mağazalar arasında fiyatları karşılaştırın ve alışveriş yaparken sepet toplamını görün."
+
+#: screens/Features.tsx
+msgid "Import recipes from links, pictures and most recipe apps."
+msgstr "Tarifleri bağlantılardan, resimlerden ve çoğu tarif uygulamasından içe aktarın."
+
+#: screens/Features.tsx
+msgid "Import recipes from links and most recipe apps."
+msgstr "Tarifleri bağlantılardan ve çoğu tarif uygulamasından içe aktarın."
+
+#: screens/Features.tsx
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Yemekleri planlayın ve malzemelerini alışveriş listesine ekleyin."
+
+#: screens/Features.tsx
+msgid "Take a photo of a receipt to save the items and prices."
+msgstr "Öğeleri ve fiyatları kaydetmek için fişin fotoğrafını çekin."
+
+#: screens/Features.tsx
+msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
+msgstr "Hane verileri uçtan uca şifrelidir. Reklam yok, izleme yok."
+
+#: screens/History.tsx
+msgid "Yesterday"
+msgstr "Dün"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {n} time, last {date}"
+msgid_plural "Added {n} times, last {date}"
+msgstr[0] "{n} kez eklendi, son olarak {date}"
+msgstr[1] "{n} kez eklendi, son olarak {date}"
+
+#: screens/History.tsx
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Added {date}"
+msgstr "{date} eklendi"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Bought {what}"
+msgstr "Satın alındı: {what}"
+
+#: screens/History.tsx
+msgid "Not bought yet"
+msgstr "Henüz satın alınmadı"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {x}"
+msgstr "Eklendi: {x}"
+
+#: screens/History.tsx
+msgid "Items added to a list will appear here."
+msgstr "Listeye eklenen öğeler burada görünür."
+
+#: screens/History.tsx
+msgid "Search history"
+msgstr "Geçmişte ara"
+
+#: screens/History.tsx
+msgid "Order"
+msgstr "Sıralama"
+
+#: screens/History.tsx
+msgid "Recent"
+msgstr "En son"
+
+#: screens/History.tsx
+msgid "Most added"
+msgstr "En çok eklenen"
+
+#: screens/History.tsx
+msgid "A to Z"
+msgstr "A'dan Z'ye"
+
+#: screens/History.tsx
+#: screens/Lists.tsx
+#: screens/Recipes.tsx
+#: screens/Row.tsx
+msgid "Edit"
+msgstr "Düzenle"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Add {name} to {list}"
+msgstr "{name} öğesini {list} listesine ekle"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Nothing in the history matches \"{q}\"."
+msgstr "Geçmişte \"{q}\" ile eşleşen bir şey yok."
+
+#: screens/History.tsx
+msgid "Everything you've entered is on the list."
+msgstr "Girdiğiniz her şey listede."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Show more ({n})"
+msgstr "Daha fazla göster ({n})"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "You already have {name}. The two become one, with the products and purchases of both."
+msgstr "{name} zaten var. İkisi, her ikisinin ürünleri ve satın alımlarıyla tek öğe olur."
+
+#: screens/History.tsx
+msgid "Purchases"
+msgstr "Satın alımlar"
+
+#: screens/History.tsx
+#: screens/Meals.tsx
+#: screens/RecipeView.tsx
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: screens/History.tsx
+msgid "Connect to the internet to see these."
+msgstr "Bunları görmek için internete bağlanın."
+
+#: screens/History.tsx
+msgid "None recorded yet."
+msgstr "Henüz kayıt yok."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "{what}, added by {person}"
+msgstr "{what}, ekleyen: {person}"
+
+#: screens/History.tsx
+msgid "Forget this item"
+msgstr "Bu öğeyi unut"
+
+#: screens/History.tsx
+msgid "Forget"
+msgstr "Unut"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{day} at {time}"
+msgstr "{day}, saat {time}"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{person}'s {device}"
+msgstr "{device} ({person})"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+msgid "someone"
+msgstr "birisi"
+
+#: screens/Household.tsx
+msgid "device"
+msgstr "cihaz"
+
+#: screens/Household.tsx
+msgid "You're the only member. To leave, delete the household."
+msgstr "Tek üye sizsiniz. Ayrılmak için haneyi silin."
+
+#: screens/Household.tsx
+msgid "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
+msgstr "Hanenin tek yöneticisi sizsiniz. Ayrılmak için başka bir üyeyi yönetici yapın veya haneyi tüm üyeler için silin."
+
+#: screens/Household.tsx
+#: screens/Menu.tsx
+msgid "Household"
+msgstr "Hane"
+
+#: screens/Household.tsx
+msgid "Your name"
+msgstr "Adınız"
+
+#: screens/Household.tsx
+msgid "People"
+msgstr "Kişiler"
+
+#: screens/Household.tsx
+msgid "New person"
+msgstr "Yeni kişi"
+
+#: screens/Household.tsx
+msgid "Admin"
+msgstr "Yönetici"
+
+#: screens/Household.tsx
+msgid "you"
+msgstr "siz"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Manage {name}"
+msgstr "Yönet: {name}"
+
+#: screens/Household.tsx
+msgid "Manage"
+msgstr "Yönet"
+
+#: screens/Household.tsx
+msgid "Demote to Member"
+msgstr "Üyeliğe düşür"
+
+#: screens/Household.tsx
+msgid "Promote to Admin"
+msgstr "Yönetici yap"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove {name} from the household?"
+msgstr "{name} haneden çıkarılsın mı?"
+
+#: screens/Household.tsx
+msgid "Remove this person from the household?"
+msgstr "Bu kişi haneden çıkarılsın mı?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Their device stops syncing, and the app there is asked to delete its copy."
+msgid_plural "Their {n} devices stop syncing, and the app there is asked to delete its copy."
+msgstr[0] "Bu kişinin {n} cihazı artık senkronize edilmez ve oradaki uygulamadan kopyasını silmesi istenir."
+msgstr[1] "Bu kişinin {n} cihazı artık senkronize edilmez ve oradaki uygulamadan kopyasını silmesi istenir."
+
+#: screens/Household.tsx
+msgid "The invite code will stop working."
+msgstr "Davet kodu artık çalışmayacak."
+
+#: screens/Household.tsx
+msgid "If they have the calendar link, replace it under Meals, Calendar."
+msgstr "Bu kişide takvim bağlantısı varsa Yemekler, Takvim bölümünde bağlantıyı değiştirin."
+
+#: screens/Household.tsx
+#: screens/Offers.tsx
+#: screens/Plight.tsx
+#: screens/Row.tsx
+#: screens/Stores.tsx
+msgid "Remove"
+msgstr "Çıkar"
+
+#: screens/Household.tsx
+msgid "No admin has opened the app for 30 days."
+msgstr "30 gündür hiçbir yönetici uygulamayı açmadı."
+
+#: screens/Household.tsx
+msgid "Become an admin of the household? Everyone will be notified. The current admins stay admins."
+msgstr "Hanenin yöneticisi olmak istiyor musunuz? Herkese bildirilecek. Şimdiki yöneticiler yönetici kalır."
+
+#: screens/Household.tsx
+msgid "Become admin"
+msgstr "Yönetici ol"
+
+#: screens/Household.tsx
+msgid "Admins can invite and remove people, and delete the household."
+msgstr "Yöneticiler üye davet edip çıkarabilir ve haneyi silebilir."
+
+#: screens/Household.tsx
+msgid "Invite a member"
+msgstr "Üye davet et"
+
+#: screens/Household.tsx
+msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
+msgstr "Katılmak için kamerayla tarayın. iPhone'da önce uygulamayı ana ekrana ekleyin."
+
+#: screens/Household.tsx
+msgid "Join QR code"
+msgstr "Katılma QR kodu"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Expires {when}."
+msgstr "Süre sonu: {when}."
+
+#: screens/Household.tsx
+msgid "Join our household on 7day Pantry"
+msgstr "7day Pantry'de hanemize katıl"
+
+#: screens/Household.tsx
+msgid "Send the link"
+msgstr "Bağlantıyı gönder"
+
+#: screens/Household.tsx
+#: screens/Import.tsx
+#: screens/Menu.tsx
+#: screens/Receipt.tsx
+#: screens/Wording.tsx
+msgid "Send"
+msgstr "Gönder"
+
+#: screens/Household.tsx
+msgid "Nobody can join while the household is being deleted."
+msgstr "Hane silinirken kimse katılamaz."
+
+#: screens/Household.tsx
+msgid "Invite codes expire after 24 hours."
+msgstr "Davet kodlarının süresi 24 saat sonra dolar."
+
+#: screens/Household.tsx
+msgid "There's no invite code right now. An admin can create one."
+msgstr "Şu anda davet kodu yok. Bir yönetici oluşturabilir."
+
+#: screens/Household.tsx
+msgid "Create invite code"
+msgstr "Davet kodu oluştur"
+
+#: screens/Household.tsx
+msgid "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected."
+msgstr "Yeni davet kodu oluşturulsun mu? Önceki bağlantılar ve kodlar artık çalışmayacak. Hanede olan cihazlar etkilenmez."
+
+#: screens/Household.tsx
+msgid "Replace code"
+msgstr "Kodu değiştir"
+
+#: screens/Household.tsx
+msgid "Replace the invite code"
+msgstr "Davet kodunu değiştir"
+
+#: screens/Household.tsx
+msgid "Turn off this code"
+msgstr "Bu kodu kapat"
+
+#: screens/Household.tsx
+msgid "Hidden code"
+msgstr "Gizli kod"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Created {date}"
+msgstr "{date} oluşturuldu"
+
+#: screens/Household.tsx
+msgid "Delete the recovery code"
+msgstr "Kurtarma kodunu sil"
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code you saved will stop working."
+msgstr "Kurtarma kodunuz silinsin mi? Kaydettiğiniz kod artık çalışmayacak."
+
+#: screens/Household.tsx
+msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
+msgstr "Kurtarma kodları yalnızca bir kez gösterilir. Kodunuzu kaybederseniz silip yenisini oluşturun."
+
+#: screens/Household.tsx
+msgid "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
+msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapmak için bu kodu kullanın. Bu kod veya giriş yapılmış başka bir cihaz olmadan haneler kurtarılamaz."
+
+#: screens/Household.tsx
+msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
+msgstr "Bu cihazı kaybederseniz yeni bir cihazda giriş yapmak için kullanın. Bu kod olmadan, hanedeki başka birinin sizi yeniden davet etmesi gerekir."
+
+#: screens/Household.tsx
+msgid "Create recovery code"
+msgstr "Kurtarma kodu oluştur"
+
+#: screens/Household.tsx
+msgid "Other devices"
+msgstr "Diğer cihazlar"
+
+#: screens/Household.tsx
+msgid "Device"
+msgstr "Cihaz"
+
+#: screens/Household.tsx
+msgid "Not signed in yet"
+msgstr "Henüz giriş yapılmadı"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove this {device}?"
+msgstr "Bu cihaz kaldırılsın mı: {device}?"
+
+#: screens/Household.tsx
+msgid "It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable."
+msgstr "Artık senkronize edilmez ve verilerini silmesi istenir. Çalınmış bir cihazdaki veriler yine de okunabilir."
+
+#: screens/Household.tsx
+msgid "If you don't recognize it, delete your recovery code too."
+msgstr "Tanımıyorsanız kurtarma kodunuzu da silin."
+
+#: screens/Household.tsx
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Household data is encrypted. Some features send data the server can read. See the {link} for details."
+msgstr "Hane verileri şifrelidir. Bazı özellikler, sunucunun okuyabileceği veriler gönderir. Ayrıntılar için bkz. {link}."
+
+#: screens/Household.tsx
+msgid "Privacy Policy"
+msgstr "Gizlilik Politikası"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Encrypting… {n}%"
+msgstr "Şifreleniyor… %{n}"
+
+#: screens/Household.tsx
+msgid "Encrypting"
+msgstr "Şifreleniyor"
+
+#: screens/Household.tsx
+msgid "Keep the app open."
+msgstr "Uygulamayı açık tutun."
+
+#: screens/Household.tsx
+msgid "Not encrypted yet: the server can read this household."
+msgstr "Henüz şifreli değil: sunucu bu haneyi okuyabilir."
+
+#: screens/Household.tsx
+msgid "An admin can change that."
+msgstr "Bunu bir yönetici değiştirebilir."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Not ready: {devices}. Open the app on it first, or it will have to join again."
+msgstr "Hazır değil: {devices}. Önce orada uygulamayı açın, yoksa cihazın yeniden katılması gerekir."
+
+#: screens/Household.tsx
+msgid "Encrypt the household?"
+msgstr "Hane şifrelensin mi?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "This device gets the key: {devices}."
+msgid_plural "These {n} devices get the key: {devices}."
+msgstr[0] "Bu {n} cihaz anahtarı alır: {devices}."
+msgstr[1] "Bu {n} cihaz anahtarı alır: {devices}."
+
+#: screens/Household.tsx
+msgid "After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working."
+msgstr "Bundan sonra, tüm cihazlar ve kurtarma kodları kaybolursa hane kurtarılamaz. Mevcut kurtarma kodları artık çalışmayacak."
+
+#: screens/Household.tsx
+msgid "The calendar link stays on, so the server can still read the meal plan."
+msgstr "Takvim bağlantısı açık kalır, bu yüzden sunucu yemek planını okumaya devam edebilir."
+
+#: screens/Household.tsx
+msgid "Encrypt"
+msgstr "Şifrele"
+
+#: screens/Household.tsx
+msgid "Encrypt household"
+msgstr "Haneyi şifrele"
+
+#: screens/Household.tsx
+msgid "Sign out on this device? The household will be deleted from it."
+msgstr "Bu cihazda çıkış yapılsın mı? Hane bu cihazdan silinecek."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{n} change not synced yet will be lost."
+msgid_plural "{n} changes not synced yet will be lost."
+msgstr[0] "Henüz senkronize edilmemiş {n} değişiklik kaybolacak."
+msgstr[1] "Henüz senkronize edilmemiş {n} değişiklik kaybolacak."
+
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} receipt not finished yet will be lost."
+msgid_plural "{n} receipts not finished yet will be lost."
+msgstr[0] "Henüz tamamlanmamış {n} fiş kaybolacak."
+msgstr[1] "Henüz tamamlanmamış {n} fiş kaybolacak."
+
+#: screens/Household.tsx
+msgid "Your other devices stay signed in. The invite code will stop working."
+msgstr "Diğer cihazlarınızda giriş açık kalır. Davet kodu artık çalışmayacak."
+
+#: screens/Household.tsx
+msgid "You don't have a recovery code. If your other device can't open the household, it can't be recovered."
+msgstr "Kurtarma kodunuz yok. Diğer cihazınız haneyi açamazsa hane kurtarılamaz."
+
+#: screens/Household.tsx
+msgid "Sign out"
+msgstr "Çıkış yap"
+
+#: screens/Household.tsx
+msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
+msgstr "Haneden ayrılmak istiyor musunuz? Hesabınız ve kurtarma kodunuz silinecek, cihazlarınızdan verilerini silmeleri istenecek. Diğer üyeler hanenin verilerini tutar."
+
+#: screens/Household.tsx
+msgid "Leave"
+msgstr "Ayrıl"
+
+#: screens/Household.tsx
+msgid "Leave household"
+msgstr "Haneden ayrıl"
+
+#: screens/Household.tsx
+msgid "Keep household"
+msgstr "Haneyi koru"
+
+#: screens/Household.tsx
+msgid "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months."
+msgstr "Hane tüm üyeler için silinsin mi? Tüm veriler 7 gün içinde silinecek. Bundan önce her yönetici iptal edebilir. Şifreli yedekler en fazla 8 ay saklanır."
+
+#: screens/Household.tsx
+msgid "Delete in 7 days"
+msgstr "7 gün içinde sil"
+
+#: screens/Household.tsx
+msgid "Delete household"
+msgstr "Haneyi sil"
+
+#: screens/Household.tsx
+msgid "Only an admin can delete the household."
+msgstr "Haneyi yalnızca bir yönetici silebilir."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "If no one in this household opens the app for {time}, the household will be deleted."
+msgstr "Bu hanede {time} boyunca kimse uygulamayı açmazsa hane silinecek."
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import recipes"
+msgstr "Tarif içe aktar"
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import shopping lists"
+msgstr "Alışveriş listesi içe aktar"
+
+#: screens/Import.tsx
+msgid "Reading the text…"
+msgstr "Metin okunuyor…"
+
+#: screens/Import.tsx
+msgid "Reading the file…"
+msgstr "Dosya okunuyor…"
+
+#: screens/Import.tsx
+msgid "Reading the page…"
+msgstr "Sayfa okunuyor…"
+
+#: screens/Import.tsx
+msgid "This server can't read pictures. Paste the text instead."
+msgstr "Bu sunucu resimleri okuyamaz. Bunun yerine metni yapıştırın."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Waiting: {ahead} to read before yours."
+msgstr "Bekleniyor: sizinkinden önce {ahead} tane okunacak."
+
+#: screens/Import.tsx
+msgid "Reading the picture. This takes about a minute."
+msgstr "Resim okunuyor. Bu yaklaşık bir dakika sürer."
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "İptal"
+
+#: screens/Import.tsx
+msgid "Nothing is added until you choose what to keep."
+msgstr "Neyin saklanacağını seçene kadar hiçbir şey eklenmez."
+
+#: screens/Import.tsx
+msgid "Recipe link"
+msgstr "Tarif bağlantısı"
+
+#: screens/Import.tsx
+msgid "https://…"
+msgstr "https://…"
+
+#: screens/Import.tsx
+msgid "Read the link"
+msgstr "Bağlantıyı oku"
+
+#: screens/Import.tsx
+msgid "Read"
+msgstr "Oku"
+
+#: screens/Import.tsx
+msgid "Paste text"
+msgstr "Metin yapıştır"
+
+#: screens/Import.tsx
+msgid "Text to import"
+msgstr "İçe aktarılacak metin"
+
+#: screens/Import.tsx
+msgid "One item per line"
+msgstr "Her satıra bir öğe"
+
+#: screens/Import.tsx
+msgid "Read the text"
+msgstr "Metni oku"
+
+#: screens/Import.tsx
+msgid "File or screenshot"
+msgstr "Dosya veya ekran görüntüsü"
+
+#: screens/Import.tsx
+msgid "File"
+msgstr "Dosya"
+
+#: screens/Import.tsx
+msgid "Most recipe file formats are accepted."
+msgstr "Çoğu tarif dosyası biçimi kabul edilir."
+
+#: screens/Import.tsx
+msgid "This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not saved."
+msgstr "Bu cihaz resimleri okuyamıyor. Sunucuya gönderilsin mi? Resim şifrelenmeden gönderilir ve saklanmaz."
+
+#: screens/Import.tsx
+msgid "Choose file"
+msgstr "Dosya seç"
+
+#: screens/Import.tsx
+msgid "Choose a file to import"
+msgstr "İçe aktarılacak dosyayı seç"
+
+#: screens/Import.tsx
+msgid "Choose photo"
+msgstr "Fotoğraf seç"
+
+#: screens/Import.tsx
+msgid "Choose a screenshot or photo to import"
+msgstr "İçe aktarılacak ekran görüntüsünü veya fotoğrafı seç"
+
+#: screens/Import.tsx
+msgid "Where to find your recipes"
+msgstr "Tariflerinizi nerede bulursunuz"
+
+#: screens/Import.tsx
+msgid "Recipe apps:"
+msgstr "Tarif uygulamaları:"
+
+#: screens/Import.tsx
+msgid "look for Export or Backup in the app, often in its settings, and choose the file it saves."
+msgstr "uygulamada, çoğunlukla ayarlarında, Dışa aktar veya Yedekle seçeneğini bulun ve kaydettiği dosyayı seçin."
+
+#: screens/Import.tsx
+msgid "Recipe sites:"
+msgstr "Tarif siteleri:"
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text or use a screenshot."
+msgstr "sayfanın bağlantısını kopyalayın. Site engellerse tarifin metnini yapıştırın veya ekran görüntüsü kullanın."
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text."
+msgstr "sayfanın bağlantısını kopyalayın. Site engellerse tarifin metnini yapıştırın."
+
+#: screens/Import.tsx
+msgid "Where to find your lists"
+msgstr "Listelerinizi nerede bulursunuz"
+
+#: screens/Import.tsx
+msgid "Other apps:"
+msgstr "Diğer uygulamalar:"
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here, or take a screenshot."
+msgstr "listeyi metin olarak paylaşın veya kopyalayın ve buraya yapıştırın ya da ekran görüntüsü alın."
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here."
+msgstr "listeyi metin olarak paylaşın veya kopyalayın ve buraya yapıştırın."
+
+#: screens/Import.tsx
+msgid "Files:"
+msgstr "Dosyalar:"
+
+#: screens/Import.tsx
+msgid "CSV lists and text files."
+msgstr "CSV listeleri ve metin dosyaları."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Added {n} item to {list}."
+msgid_plural "Added {n} items to {list}."
+msgstr[0] "{n} öğe {list} listesine eklendi."
+msgstr[1] "{n} öğe {list} listesine eklendi."
+
+#: screens/Import.tsx
+msgid "Imported recipe"
+msgstr "İçe aktarılan tarif"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "Import"
+msgstr "İçe aktar"
+
+#: screens/Import.tsx
+msgid "Saved to the recipe box. Its ingredients are not on any list."
+msgstr "Tarif kutusuna kaydedildi. Malzemeleri hiçbir listede değil."
+
+#: screens/Import.tsx
+msgid "Recipe name"
+msgstr "Tarif adı"
+
+#: screens/Import.tsx
+#: screens/RecipeEditor.tsx
+msgid "Save recipe"
+msgstr "Tarifi kaydet"
+
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "Kaydet"
+
+#: screens/Import.tsx
+msgid "No items or recipes found."
+msgstr "Öğe veya tarif bulunamadı."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Skipped {n} unreadable recipe."
+msgid_plural "Skipped {n} unreadable recipes."
+msgstr[0] "Okunamayan {n} tarif atlandı."
+msgstr[1] "Okunamayan {n} tarif atlandı."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} recipe. The maximum is {most}."
+msgid_plural "Left out {left} recipes. The maximum is {most}."
+msgstr[0] "{left} tarif dışarıda bırakıldı. En fazla {most} olabilir."
+msgstr[1] "{left} tarif dışarıda bırakıldı. En fazla {most} olabilir."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} item. The maximum is {most}."
+msgid_plural "Left out {left} items. The maximum is {most}."
+msgstr[0] "{left} öğe dışarıda bırakıldı. En fazla {most} olabilir."
+msgstr[1] "{left} öğe dışarıda bırakıldı. En fazla {most} olabilir."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names} and {n} more."
+msgstr "Çok uzun, kısaltıldı: {names} ve {n} tane daha."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names}."
+msgstr "Çok uzun, kısaltıldı: {names}."
+
+#: screens/Import.tsx
+msgid "This looks like a list. To save it as a recipe, name it."
+msgstr "Bu bir listeye benziyor. Tarif olarak kaydetmek için ad verin."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Items ({n})"
+msgstr "Öğeler ({n})"
+
+#: screens/Import.tsx
+msgid "Crossed-off items and those already on the list start unchecked."
+msgstr "Üstü çizilmiş ve zaten listede olan öğeler başta işaretsizdir."
+
+#: screens/Import.tsx
+#: screens/RecipeView.tsx
+msgid "Add to which list"
+msgstr "Hangi listeye eklensin"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size} to {list}"
+msgstr "{list} listesine {size} öğe ekle"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size}"
+msgstr "{size} öğe ekle"
+
+#: screens/Import.tsx
+msgid "Save as recipe"
+msgstr "Tarif olarak kaydet"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+msgid "Open recipes"
+msgstr "Tarifleri aç"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+msgid "Open"
+msgstr "Aç"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: screens/RenameInRecipes.tsx
+msgid "Skip"
+msgstr "Atla"
+
+#: screens/ImportRecipes.tsx
+msgid "Source"
+msgstr "Kaynak"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+msgid "Servings"
+msgstr "Porsiyon"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Ingredients"
+msgstr "Malzemeler"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Directions"
+msgstr "Yapılışı"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Notes"
+msgstr "Notlar"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} recipe to the recipe box."
+msgid_plural "Saved {n} recipes to the recipe box."
+msgstr[0] "{n} tarif tarif kutusuna kaydedildi."
+msgstr[1] "{n} tarif tarif kutusuna kaydedildi."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} merged."
+msgstr "{n} birleştirildi."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe got categories."
+msgid_plural "{n} recipes got categories."
+msgstr[0] "{n} tarif kategori aldı."
+msgstr[1] "{n} tarif kategori aldı."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe not saved."
+msgid_plural "{n} recipes not saved."
+msgstr[0] "{n} tarif kaydedilmedi."
+msgstr[1] "{n} tarif kaydedilmedi."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe waiting to sync."
+msgid_plural "{n} recipes waiting to sync."
+msgstr[0] "{n} tarif senkronize edilmeyi bekliyor."
+msgstr[1] "{n} tarif senkronize edilmeyi bekliyor."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe put back as before."
+msgid_plural "{n} recipes put back as before."
+msgstr[0] "{n} tarif eski hâline getirildi."
+msgstr[1] "{n} tarif eski hâline getirildi."
+
+#: screens/ImportRecipes.tsx
+msgid "Cut short in the recipe box, will be repaired"
+msgstr "Tarif kutusunda eksik kalmış, onarılacak"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New categories: {cats}"
+msgstr "Yeni kategoriler: {cats}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Different {parts}"
+msgstr "Farklı: {parts}"
+
+#: screens/ImportRecipes.tsx
+msgid "The same"
+msgstr "Aynı"
+
+#: screens/ImportRecipes.tsx
+msgid "In this import"
+msgstr "Bu içe aktarımda"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Match {recipe} to a recipe"
+msgstr "{recipe} için eşleşen tarifi seç"
+
+#: screens/ImportRecipes.tsx
+msgid "Match"
+msgstr "Eşleştir"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Like: {recipe}"
+msgstr "Benzeri: {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "What to do with {recipe}"
+msgstr "{recipe} için ne yapılsın"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New name for {recipe}"
+msgstr "{recipe} için yeni ad"
+
+#: screens/ImportRecipes.tsx
+msgid "Recipe box"
+msgstr "Tarif kutusu"
+
+#: screens/ImportRecipes.tsx
+msgid "This one"
+msgstr "Bu"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Recipes ({n})"
+msgstr "Tarifler ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "Comparing with the recipe box…"
+msgstr "Tarif kutusuyla karşılaştırılıyor…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Add categories to {n} recipe you already have"
+msgid_plural "Add categories to {n} recipes you already have"
+msgstr[0] "Zaten sizde olan {n} tarife kategori ekle"
+msgstr[1] "Zaten sizde olan {n} tarife kategori ekle"
+
+#: screens/ImportRecipes.tsx
+msgid "Possible duplicates"
+msgstr "Olası yinelenenler"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Possible duplicates ({n})"
+msgstr "Olası yinelenenler ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "New recipes"
+msgstr "Yeni tarifler"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New ({n})"
+msgstr "Yeni ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{ticked} of {n} checked"
+msgstr "{n} içinden {ticked} işaretli"
+
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "Check all"
+msgstr "Tümünü işaretle"
+
+#: screens/ImportRecipes.tsx
+msgid "None"
+msgstr "Hiçbiri"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Cut short, will be repaired ({n})"
+msgstr "Eksik kalmış, onarılacak ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Already have ({n})"
+msgstr "Zaten var ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to add"
+msgstr "{n} eklenecek"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to merge"
+msgstr "{n} birleştirilecek"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to categorize"
+msgstr "{n} kategori alacak"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} skipped"
+msgstr "{n} atlandı"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}, {failed} failed…"
+msgstr "{all} içinden {n} kaydedildi, {failed} başarısız…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}…"
+msgstr "{all} içinden {n} kaydedildi…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n} to the recipe box"
+msgstr "Tarif kutusuna {n} tarif kaydet"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n}"
+msgstr "{n} tarif kaydet"
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing to choose: they fit together."
+msgstr "Seçilecek bir şey yok: birbirlerine uyuyorlar."
+
+#: screens/ImportRecipes.tsx
+msgid "They say the same."
+msgstr "İçerikleri aynı."
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing more"
+msgstr "Başka bir şey yok"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} line the same"
+msgid_plural "{n} lines the same"
+msgstr[0] "{n} satır aynı"
+msgstr[1] "{n} satır aynı"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{part} to keep"
+msgstr "Tutulacak: {part}"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "Less"
+msgstr "Daha az"
+
+#: screens/ImportRecipes.tsx
+msgid "Both"
+msgstr "İkisi de"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} more. Type to find them."
+msgstr "{n} tane daha. Bulmak için yazın."
+
+#: screens/ImportRecipes.tsx
+msgid "Pick a recipe"
+msgstr "Tarif seç"
+
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Search"
+msgstr "Ara"
+
+#: screens/ImportRecipes.tsx
+msgid "Search your recipes"
+msgstr "Tariflerinizde arayın"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "New recipe"
+msgstr "Yeni tarif"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+msgid "Like it"
+msgstr "Benzeri"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe matches \"{q}\"."
+msgstr "\"{q}\" ile eşleşen tarif yok."
+
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgctxt "list"
+msgid "Any store"
+msgstr "Tüm mağazalar"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} change waiting to sync"
+msgid_plural "{n} changes waiting to sync"
+msgstr[0] "{n} değişiklik senkronize edilmeyi bekliyor"
+msgstr[1] "{n} değişiklik senkronize edilmeyi bekliyor"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Last synced {time}."
+msgstr "Son senkronizasyon: {time}."
+
+#: screens/ListScreen.tsx
+msgid "Syncing…"
+msgstr "Senkronize ediliyor…"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Saving {n} change…"
+msgid_plural "Saving {n} changes…"
+msgstr[0] "{n} değişiklik kaydediliyor…"
+msgstr[1] "{n} değişiklik kaydediliyor…"
+
+#: screens/ListScreen.tsx
+msgid "Up to date."
+msgstr "Güncel."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+#: screens/ListScreen.tsx
+msgid "Offline."
+msgstr "Çevrimdışı."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item added while shopping"
+msgid_plural "{n} items added while shopping"
+msgstr[0] "Alışveriş sırasında {n} öğe eklendi"
+msgstr[1] "Alışveriş sırasında {n} öğe eklendi"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Review"
+msgstr "İncele"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "This household will be deleted on {date}."
+msgstr "Bu hane {date} tarihinde silinecek."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{person} asked for it."
+msgstr "Bunu {person} istedi."
+
+#: screens/ListScreen.tsx
+msgid "Keep it"
+msgstr "Koru"
+
+#: screens/ListScreen.tsx
+msgid "Don't recognize this? Remove it under More, Household."
+msgstr "Tanımıyor musunuz? Diğer, Hane bölümünden kaldırın."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+msgid "OK"
+msgstr "Tamam"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Kurtarma kodu yok"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Kurtarma kodu yok. Bu cihaz kaybolursa hane kurtarılamaz."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Kurtarma kodu yok. Kod olmadan hanenize erişiminizi kaybedebilirsiniz."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Kurtarma kodu oluştur"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Oluştur"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code to sign in if you lose access to this device."
+msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapabilmek için bir kurtarma kodu oluşturun."
+
+#: screens/ListScreen.tsx
+msgid "Create one"
+msgstr "Kod oluştur"
+
+#: screens/ListScreen.tsx
+msgid "Got it"
+msgstr "Anladım"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Starting {date}, the server counts households, members and devices each day. The totals have no names or ID numbers. {link}"
+msgstr "Sunucu, {date} tarihinden itibaren her gün haneleri, üyeleri ve cihazları sayar. Toplamlarda ad veya kimlik numarası yoktur. {link}"
+
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Welcome.tsx
+msgid "Privacy policy"
+msgstr "Gizlilik politikası"
+
+#: screens/ListScreen.tsx
+msgid "Join group"
+msgstr "Gruba katıl"
+
+#: screens/ListScreen.tsx
+msgid "Joined the group? Get the Android app."
+msgstr "Gruba katıldınız mı? Android uygulamasını alın."
+
+#: screens/ListScreen.tsx
+msgid "Get app"
+msgstr "Uygulamayı al"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
+msgstr "Satın aldığınız öğeyi sağa kaydırın. Listeden kaldırmak için sola kaydırın."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Tap an item to change it. Swipe left to remove it from the list."
+msgstr "Değiştirmek için öğeye dokunun. Listeden kaldırmak için sola kaydırın."
+
+#: screens/ListScreen.tsx
+msgid "Select"
+msgstr "Seç"
+
+#: screens/ListScreen.tsx
+msgid "Select none"
+msgstr "Seçimi temizle"
+
+#: screens/ListScreen.tsx
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Nothing to buy at {store}."
+msgstr "{store} için alınacak bir şey yok."
+
+#: screens/ListScreen.tsx
+msgid "Nothing to buy."
+msgstr "Alınacak bir şey yok."
+
+#: screens/ListScreen.tsx
+msgid "Type an item in the box above."
+msgstr "Yukarıdaki kutuya bir öğe yazın."
+
+#: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "Öğe eklemek için + düğmesine dokunun."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown. Show all stores"
+msgid_plural "{n} items not shown. Show all stores"
+msgstr[0] "{n} öğe gösterilmiyor. Tüm mağazaları göster"
+msgstr[1] "{n} öğe gösterilmiyor. Tüm mağazaları göster"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown"
+msgid_plural "{n} items not shown"
+msgstr[0] "{n} öğe gösterilmiyor"
+msgstr[1] "{n} öğe gösterilmiyor"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "In the cart ({n})"
+msgstr "Sepette ({n})"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Recently bought"
+msgstr "Son alınanlar"
+
+#: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "Fiş tara"
+
+#: screens/ListScreen.tsx
+msgid "Clear"
+msgstr "Temizle"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Added {added}"
+msgstr "Eklendi: {added}"
+
+#: screens/ListScreen.tsx
+msgid "Added while shopping"
+msgstr "Alışveriş sırasında eklendi"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "not sold at {store}"
+msgstr "{store} mağazasında satılmıyor"
+
+#: screens/ListScreen.tsx
+msgid "for another store"
+msgstr "başka bir mağaza için"
+
+#: screens/ListTop.tsx
+msgid "View options"
+msgstr "Görünüm seçenekleri"
+
+#: screens/ListTop.tsx
+#: screens/Lists.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} öğe"
+msgstr[1] "{n} öğe"
+
+#: screens/ListTop.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "Mağaza"
+
+#: screens/ListTop.tsx
+msgid "All stores"
+msgstr "Tüm mağazalar"
+
+#: screens/ListTop.tsx
+msgctxt "stores"
+msgid "All"
+msgstr "Tümü"
+
+#: screens/ListTop.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "Mağaza ekle"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {list}? Items on this list will not be deleted from history."
+msgstr "{list} silinsin mi? Bu listedeki öğeler geçmişten silinmez."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Name of the list {list}"
+msgstr "{list} listesinin adı"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Store for {list}"
+msgstr "{list} listesinin mağazası"
+
+#: screens/Lists.tsx
+msgid "Empty"
+msgstr "Boş"
+
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "Yeni liste"
+
+#: screens/Lists.tsx
+msgid "Edit lists"
+msgstr "Listeleri düzenle"
+
+#: screens/Lists.tsx
+#: screens/Menu.tsx
+msgid "Stores"
+msgstr "Mağazalar"
+
+#: screens/Lists.tsx
+msgid "Drag or tap a handle to change the store order."
+msgstr "Mağaza sırasını değiştirmek için tutamacı sürükleyin veya tutamaca dokunun."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Edit {store}"
+msgstr "Düzenle: {store}"
+
+#: screens/Lists.tsx
+msgid "Aisle order"
+msgstr "Reyon sırası"
+
+#: screens/Lists.tsx
+msgid "Tap an icon to change it."
+msgstr "Değiştirmek için bir simgeye dokunun."
+
+#: screens/Lists.tsx
+msgid "Aisle order for"
+msgstr "Reyon sırası, mağaza:"
+
+#: screens/Lists.tsx
+msgid "Usual order"
+msgstr "Olağan sıra"
+
+#: screens/Lists.tsx
+msgid "New section"
+msgstr "Yeni reyon"
+
+#: screens/Lists.tsx
+msgid "Shopping"
+msgstr "Alışveriş"
+
+#: screens/Lists.tsx
+msgid "List name"
+msgstr "Liste adı"
+
+#: screens/Lists.tsx
+msgid "Lists are shared with everyone in the household. Rename them in Settings."
+msgstr "Listeler hanedeki herkesle paylaşılır. Adlarını Ayarlar'da değiştirebilirsiniz."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{from} to {to}"
+msgstr "{from} – {to}"
+
+#: screens/Meals.tsx
+msgid "This week"
+msgstr "Bu hafta"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Choose a day for {placing}"
+msgstr "{placing} için gün seçin"
+
+#: screens/Meals.tsx
+msgid "7 days before"
+msgstr "Önceki 7 gün"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{span}, go to a day"
+msgstr "{span}, bir güne git"
+
+#: screens/Meals.tsx
+msgid "7 days after"
+msgstr "Sonraki 7 gün"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {recipe} on {day}"
+msgstr "{day} için {recipe} ekle"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add a meal on {day}"
+msgstr "{day} için yemek ekle"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Remove {name} from the plan"
+msgstr "Plandan kaldır: {name}"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add to shopping list ({n} recipe)"
+msgid_plural "Add to shopping list ({n} recipes)"
+msgstr[0] "Alışveriş listesine ekle ({n} tarif)"
+msgstr[1] "Alışveriş listesine ekle ({n} tarif)"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} recipe hasn't downloaded yet."
+msgid_plural "{n} recipes haven't downloaded yet."
+msgstr[0] "{n} tarif henüz indirilmedi."
+msgstr[1] "{n} tarif henüz indirilmedi."
+
+#: screens/Meals.tsx
+msgid "Connect to the internet to see earlier days."
+msgstr "Önceki günleri görmek için internete bağlanın."
+
+#: screens/Meals.tsx
+msgid "No meals planned. Tap Add on a day, or Add to meal plan on a recipe."
+msgstr "Planlanmış yemek yok. Bir günde Ekle'ye veya bir tarifte Yemek planına ekle'ye dokunun."
+
+#: screens/Meals.tsx
+msgid "Calendar link"
+msgstr "Takvim bağlantısı"
+
+#: screens/Meals.tsx
+msgid "Open in Recipes"
+msgstr "Tarifler'de aç"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "{recipe} için"
+
+#: screens/Meals.tsx
+msgid "Add to the shopping list?"
+msgstr "Alışveriş listesine eklensin mi?"
+
+#: screens/Meals.tsx
+msgid "This recipe lists no ingredients."
+msgstr "Bu tarifte malzeme yok."
+
+#: screens/Meals.tsx
+msgid "Go to a day"
+msgstr "Bir güne git"
+
+#: screens/Meals.tsx
+msgid "Month before"
+msgstr "Önceki ay"
+
+#: screens/Meals.tsx
+msgid "Month after"
+msgstr "Sonraki ay"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} meal"
+msgid_plural "{n} meals"
+msgstr[0] "{n} yemek"
+msgstr[1] "{n} yemek"
+
+#: screens/Meals.tsx
+msgid "Recipe or meal name"
+msgstr "Tarif veya yemek adı"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Yemek"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add “{text}”"
+msgstr "Ekle: “{text}”"
+
+#: screens/Meals.tsx
+msgid "Add to shopping list"
+msgstr "Alışveriş listesine ekle"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Copied."
+msgstr "Kopyalandı."
+
+#: screens/Meals.tsx
+msgid "Couldn't copy. Press and hold the link instead."
+msgstr "Kopyalanamadı. Bunun yerine bağlantıya basılı tutun."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {meal} to your calendar."
+msgstr "Kaydedildi. {meal} yemeğini takviminize eklemek için dosyayı açın."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {n} meals to your calendar."
+msgstr "Kaydedildi. {n} yemeği takviminize eklemek için dosyayı açın."
+
+#: screens/Meals.tsx
+msgid "Calendar"
+msgstr "Takvim"
+
+#: screens/Meals.tsx
+msgid "Link your meal plan to your calendar"
+msgstr "Yemek planınızı takviminize bağlayın"
+
+#: screens/Meals.tsx
+msgid "Copy the link below to add it to your calendar app."
+msgstr "Takvim uygulamanıza eklemek için aşağıdaki bağlantıyı kopyalayın."
+
+#: screens/Meals.tsx
+msgid "Copy the link"
+msgstr "Bağlantıyı kopyala"
+
+#: screens/Meals.tsx
+msgid "Subscribe in this device's calendar"
+msgstr "Bu cihazın takviminde abone ol"
+
+#: screens/Meals.tsx
+msgid "Subscribe"
+msgstr "Abone ol"
+
+#: screens/Meals.tsx
+msgid "Replace the link"
+msgstr "Bağlantıyı değiştir"
+
+#: screens/Meals.tsx
+msgid "Replace"
+msgstr "Değiştir"
+
+#: screens/Meals.tsx
+msgid "Turn off the link"
+msgstr "Bağlantıyı kapat"
+
+#: screens/Meals.tsx
+msgid "The old link will stop working. Everyone who uses it has to add the new one."
+msgstr "Eski bağlantı artık çalışmayacak. Onu kullanan herkesin yenisini eklemesi gerekir."
+
+#: screens/Meals.tsx
+msgid "The plan will stop updating in every calendar that uses the link."
+msgstr "Plan, bağlantıyı kullanan hiçbir takvimde artık güncellenmeyecek."
+
+#: screens/Meals.tsx
+msgid "Yes, replace it"
+msgstr "Evet, değiştir"
+
+#: screens/Meals.tsx
+msgid "Yes, turn it off"
+msgstr "Evet, kapat"
+
+#: screens/Meals.tsx
+#: screens/Settings.tsx
+msgid "Yes"
+msgstr "Evet"
+
+#: screens/Meals.tsx
+msgid "Anyone with the link can see the meal plan."
+msgstr "Bağlantıya sahip olan herkes yemek planını görebilir."
+
+#: screens/Meals.tsx
+msgid "Where to add it"
+msgstr "Nereye eklenir"
+
+#: screens/Meals.tsx
+msgid "Google Calendar:"
+msgstr "Google Takvim:"
+
+#: screens/Meals.tsx
+msgid "at calendar.google.com on a computer, the + beside Other calendars, From URL."
+msgstr "bilgisayarda calendar.google.com adresinde, Diğer takvimler'in yanındaki +, URL ile."
+
+#: screens/Meals.tsx
+msgid "iPhone:"
+msgstr "iPhone:"
+
+#: screens/Meals.tsx
+msgid "open this page on the iPhone and tap Subscribe."
+msgstr "bu sayfayı iPhone'da açıp Abone ol'a dokunun."
+
+#: screens/Meals.tsx
+msgid "Outlook:"
+msgstr "Outlook:"
+
+#: screens/Meals.tsx
+msgid "Add calendar, Subscribe from web."
+msgstr "Takvim ekle, Web'den abone ol."
+
+#: screens/Meals.tsx
+msgid "Proton Calendar:"
+msgstr "Proton Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears in the mobile app too."
+msgstr "calendar.proton.me adresinde Settings, Calendars, Add calendar from URL. Sonra mobil uygulamada da görünür."
+
+#: screens/Meals.tsx
+msgid "7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar events and shared recipes are not encrypted."
+msgstr "7day, abone olunabilen ve planlanan yemeklerle her gün güncellenen bir takvim bağlantısı oluşturur. Takvim etkinlikleri ve paylaşılan tarifler şifreli değildir."
+
+#: screens/Meals.tsx
+msgid "Create a link"
+msgstr "Bağlantı oluştur"
+
+#: screens/Meals.tsx
+msgid "An admin can create a calendar link here."
+msgstr "Bir yönetici burada takvim bağlantısı oluşturabilir."
+
+#: screens/Meals.tsx
+msgid "Or save meals as a calendar file. It won't update when the plan changes."
+msgstr "Ya da yemekleri takvim dosyası olarak kaydedin. Plan değişince dosya güncellenmez."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {name} to a calendar"
+msgstr "Takvime ekle: {name}"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add all {n} to a calendar"
+msgstr "Tümünü takvime ekle ({n})"
+
+#: screens/Meals.tsx
+msgid "Add all"
+msgstr "Tümünü ekle"
+
+#: screens/Menu.tsx
+#: screens/Settings.tsx
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: screens/Menu.tsx
+msgid "Lists, tabs, screen, currency, units"
+msgstr "Listeler, sekmeler, ekran, para birimi, birimler"
+
+#: screens/Menu.tsx
+msgid "Order, aisles, icons"
+msgstr "Sıra, reyonlar, simgeler"
+
+#: screens/Menu.tsx
+msgid "Import and Sort"
+msgstr "İçe Aktar ve Düzenle"
+
+#: screens/Menu.tsx
+msgid "Recipes, shopping lists, duplicates"
+msgstr "Tarifler, alışveriş listeleri, yinelenenler"
+
+#: screens/Menu.tsx
+msgid "Members, devices, recovery"
+msgstr "Üyeler, cihazlar, kurtarma"
+
+#: screens/Menu.tsx
+msgid "Compact items"
+msgstr "Sıkışık öğeler"
+
+#: screens/Menu.tsx
+msgid "Spacious items"
+msgstr "Ferah öğeler"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "Metin %{n}"
+
+#: screens/Menu.tsx
+msgid "Help"
+msgstr "Yardım"
+
+#: screens/Menu.tsx
+msgid "Send feedback"
+msgstr "Geri bildirim gönder"
+
+#: screens/Menu.tsx
+msgid "Issues and suggestions"
+msgstr "Sorunlar ve öneriler"
+
+#: screens/Menu.tsx
+msgid "About"
+msgstr "Hakkında"
+
+#: screens/Menu.tsx
+msgid "Version and privacy"
+msgstr "Sürüm ve gizlilik"
+
+#: screens/Menu.tsx
+msgid "Menu"
+msgstr "Menü"
+
+#: screens/Menu.tsx
+msgid "Android beta"
+msgstr "Android beta"
+
+#: screens/Menu.tsx
+msgid "1. Join the group for testers"
+msgstr "1. Test grubuna katılın"
+
+#: screens/Menu.tsx
+msgid "Get the Android app"
+msgstr "Android uygulamasını al"
+
+#: screens/Menu.tsx
+msgid "2. Once you're in the group"
+msgstr "2. Gruba katıldıktan sonra"
+
+#: screens/Menu.tsx
+msgid "From a link, text, a file or a photo"
+msgstr "Bağlantıdan, metinden, dosyadan veya fotoğraftan"
+
+#: screens/Menu.tsx
+msgid "From a link, text or a file"
+msgstr "Bağlantıdan, metinden veya dosyadan"
+
+#: screens/Menu.tsx
+msgid "From text, a file or a photo"
+msgstr "Metinden, dosyadan veya fotoğraftan"
+
+#: screens/Menu.tsx
+msgid "From text or a file"
+msgstr "Metinden veya dosyadan"
+
+#: screens/Menu.tsx
+msgid "Find duplicates"
+msgstr "Yinelenenleri bul"
+
+#: screens/Menu.tsx
+msgid "Items or recipes saved twice"
+msgstr "İki kez kaydedilmiş öğeler veya tarifler"
+
+#: screens/Menu.tsx
+msgid "View"
+msgstr "Görünüm"
+
+#: screens/Menu.tsx
+msgid "Group items"
+msgstr "Öğeleri grupla"
+
+#: screens/Menu.tsx
+msgid "By section"
+msgstr "Reyona göre"
+
+#: screens/Menu.tsx
+msgid "By store"
+msgstr "Mağazaya göre"
+
+#: screens/Menu.tsx
+msgid "Group by store to see each item under the store where you buy it."
+msgstr "Her öğeyi satın aldığınız mağazanın altında görmek için mağazaya göre gruplayın."
+
+#: screens/Menu.tsx
+msgid "Pick All stores to group items by store."
+msgstr "Öğeleri mağazaya göre gruplamak için Tüm mağazalar'ı seçin."
+
+#: screens/Menu.tsx
+msgid "Compare prices"
+msgstr "Fiyatları karşılaştır"
+
+#: screens/Menu.tsx
+msgid "Lowest price"
+msgstr "En düşük fiyat"
+
+#: screens/Menu.tsx
+msgid "Best value"
+msgstr "En hesaplı"
+
+#: screens/Menu.tsx
+msgid "Best value compares price per ounce or item."
+msgstr "En hesaplı, ağırlık veya tane başına fiyatı karşılaştırır."
+
+#: screens/Menu.tsx
+msgid "Store order"
+msgstr "Mağaza sırası"
+
+#: screens/Menu.tsx
+msgid "Household order"
+msgstr "Hanenin sırası"
+
+#: screens/Menu.tsx
+msgid "Most used first"
+msgstr "En çok kullanılan önce"
+
+#: screens/Menu.tsx
+msgid "These settings apply to this device only."
+msgstr "Bu ayarlar yalnızca bu cihaz için geçerlidir."
+
+#: screens/Menu.tsx
+msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
+msgstr "Bir öğe yazıp Enter'a basın. Baştaki sayı veya ölçü miktarı belirler. Parantez içindeki sözcükler nota dönüşür."
+
+#: screens/Menu.tsx
+msgid "Items already on the list aren't added twice. A new amount in the same unit is added to the item."
+msgstr "Zaten listede olan öğeler iki kez eklenmez. Aynı birimdeki yeni miktar öğeye eklenir."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item to edit or delete it. Swipe left to remove it from the list."
+msgstr "Düzenlemek veya silmek için öğeye dokunun. Listeden kaldırmak için sola kaydırın."
+
+#: screens/Menu.tsx
+msgid "Pick a store at the top to see its items in aisle order. Items for other stores turn gray."
+msgstr "Öğelerini reyon sırasına göre görmek için üstten bir mağaza seçin. Başka mağazaların öğeleri gri olur."
+
+#: screens/Menu.tsx
+msgid "Use Not sold at, on an item's page, to hide the item at those stores."
+msgstr "Bir öğeyi bazı mağazalarda gizlemek için öğenin sayfasındaki Satılmadığı yer bölümünü kullanın."
+
+#: screens/Menu.tsx
+msgid "Use Buy at, on an item's page, to set its stores, prices and package sizes. Find sends the item's name to search engines, without your name or IP address."
+msgstr "Mağazaları, fiyatları ve paket boyutlarını ayarlamak için öğenin sayfasındaki Alındığı yer bölümünü kullanın. Bul, öğenin adını arama motorlarına adınız ve IP adresiniz olmadan gönderir."
+
+#: screens/Menu.tsx
+msgid "To pick several items, tap Select, or press and hold an item."
+msgstr "Birkaç öğe seçmek için Seç'e dokunun veya bir öğeye basılı tutun."
+
+#: screens/Menu.tsx
+msgid "Use Merge to make two items one. It's in Select, and on each item's page."
+msgstr "İki öğeyi tek öğe yapmak için Birleştir'i kullanın. Seç'te ve her öğenin sayfasında bulunur."
+
+#: screens/Menu.tsx
+msgid "History shows past items, with dates and prices paid."
+msgstr "Geçmiş, önceki öğeleri tarihleri ve ödenen fiyatlarıyla gösterir."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item or swipe it right when it's in the cart. Tap it again to put it back."
+msgstr "Sepete koyunca öğeye dokunun veya öğeyi sağa kaydırın. Geri koymak için yeniden dokunun."
+
+#: screens/Menu.tsx
+msgid "The bar above the tabs shows the cart's total and about what is left. Items without a price are counted separately."
+msgstr "Sekmelerin üstündeki çubuk, sepet toplamını ve kalanın yaklaşık tutarını gösterir. Fiyatı olmayan öğeler ayrı sayılır."
+
+#: screens/Menu.tsx
+msgid "A trip starts when you check off the first item. Tap Done shopping to see if the list is current and what's left. End trip moves the cart to Recently bought."
+msgstr "Alışveriş turu, ilk öğeyi işaretlediğinizde başlar. Listenin güncel olup olmadığını ve ne kaldığını görmek için Alışverişi tamamla'ya dokunun. Turu bitir, sepettekileri Son alınanlar'a taşır."
+
+#: screens/Menu.tsx
+msgid "Use Scan receipt to mark items bought, with the prices paid."
+msgstr "Öğeleri ödenen fiyatlarıyla satın alındı olarak işaretlemek için Fiş tara'yı kullanın."
+
+#: screens/Menu.tsx
+msgid "Recipes and Meals"
+msgstr "Tarifler ve Yemekler"
+
+#: screens/Menu.tsx
+msgid "Tap an ingredient or a step to cross it off. Servings scales the amounts."
+msgstr "Üstünü çizmek için bir malzemeye veya adıma dokunun. Porsiyon, miktarları ölçekler."
+
+#: screens/Menu.tsx
+msgid "A recipe's cost is for the amounts it uses, at the lowest prices you have. \"At least\" means some ingredients have no price yet."
+msgstr "Tarif maliyeti, kullanılan miktarlar için sizdeki en düşük fiyatlarla hesaplanır. \"En az\", bazı malzemelerin henüz fiyatı olmadığını gösterir."
+
+#: screens/Menu.tsx
+msgid "Tap a time in the directions to start a timer. It rings only while the app is open on the screen."
+msgstr "Zamanlayıcı başlatmak için yapılışındaki bir süreye dokunun. Yalnızca uygulama ekranda açıkken çalar."
+
+#: screens/Menu.tsx
+msgid "Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked."
+msgstr "Listeye ekle, önce malzemeleri gösterir. Alınacakları işaretleyin. Zaten listede olanlar belirtilir."
+
+#: screens/Menu.tsx
+msgid "Add to meal plan opens Meals. Tap a day to add the recipe to it."
+msgstr "Yemek planına ekle, Yemekler'i açar. Tarifi bir güne eklemek için o güne dokunun."
+
+#: screens/Menu.tsx
+msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
+msgstr "Bir tariften gelen öğeyi yeniden adlandırdığınızda uygulama, tarifi de güncellemek isteyip istemediğinizi sorar."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Swipe left or right in Meals to see other days."
+msgstr "Diğer günleri görmek için Yemekler'de sola veya sağa kaydırın."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list."
+msgstr "Planlanan tariflerin malzemelerini bir listeye eklemek için Yemekler'de Alışveriş listesine ekle'ye dokunun."
+
+#: screens/Menu.tsx
+msgid "Tap the dates in Meals to pick a day from a month."
+msgstr "Aydan bir gün seçmek için Yemekler'de tarihlere dokunun."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Calendar link to see the plan in a calendar app."
+msgstr "Planı bir takvim uygulamasında görmek için Yemekler'de Takvim bağlantısı'na dokunun."
+
+#: screens/Menu.tsx
+msgid "Use Export to save recipes as a file."
+msgstr "Tarifleri dosya olarak kaydetmek için Dışa aktar'ı kullanın."
+
+#: screens/Menu.tsx
+msgid "Open More, then Import and Sort, to import recipes and lists or find duplicates."
+msgstr "Tarif ve liste içe aktarmak veya yinelenenleri bulmak için önce Diğer'i, sonra İçe Aktar ve Düzenle'yi açın."
+
+#: screens/Menu.tsx
+msgid "Widgets"
+msgstr "Widget'lar"
+
+#: screens/Menu.tsx
+msgid "Touch and hold the home screen, tap Widgets and find 7day Pantry. Pick Shop, Meals or Cook."
+msgstr "Ana ekrana basılı tutun, Widget'lar'a dokunun ve 7day Pantry'yi bulun. Alışveriş, Yemekler veya Pişir'i seçin."
+
+#: screens/Menu.tsx
+msgid "Tap items, ingredients or steps in a widget to check them off."
+msgstr "İşaretlemek için widget'taki öğelere, malzemelere veya adımlara dokunun."
+
+#: screens/Menu.tsx
+msgid "Touch and hold a widget to resize it."
+msgstr "Yeniden boyutlandırmak için widget'a basılı tutun."
+
+#: screens/Menu.tsx
+msgid "Syncing"
+msgstr "Senkronizasyon"
+
+#: screens/Menu.tsx
+msgid "Green: saved."
+msgstr "Yeşil: kaydedildi."
+
+#: screens/Menu.tsx
+msgid "Blue: connecting or saving."
+msgstr "Mavi: bağlanıyor veya kaydediyor."
+
+#: screens/Menu.tsx
+msgid "Gray: offline."
+msgstr "Gri: çevrimdışı."
+
+#: screens/Menu.tsx
+msgid "Lists work offline. Changes sync when you're back online."
+msgstr "Listeler çevrimdışı çalışır. Yeniden çevrimiçi olduğunuzda değişiklikler senkronize edilir."
+
+#: screens/Menu.tsx
+msgid "Devices and members"
+msgstr "Cihazlar ve üyeler"
+
+#: screens/Menu.tsx
+msgid "To add a device, open More, then Household, and tap Add a device."
+msgstr "Cihaz eklemek için önce Diğer'i, sonra Hane'yi açıp Cihaz ekle'ye dokunun."
+
+#: screens/Menu.tsx
+msgid "To invite a member, open More, then Household, and tap Create invite code."
+msgstr "Üye davet etmek için önce Diğer'i, sonra Hane'yi açıp Davet kodu oluştur'a dokunun."
+
+#: screens/Menu.tsx
+msgid "Enter a valid email address."
+msgstr "Geçerli bir e-posta adresi girin."
+
+#: screens/Menu.tsx
+msgid "Feedback sent. Thank you."
+msgstr "Geri bildirim gönderildi. Teşekkürler."
+
+#: screens/Menu.tsx
+msgid "Report a problem or suggest an improvement"
+msgstr "Sorun bildirin veya iyileştirme önerin"
+
+#: screens/Menu.tsx
+msgid "What you did, what you expected, and what happened"
+msgstr "Ne yaptığınız, ne beklediğiniz ve ne olduğu"
+
+#: screens/Menu.tsx
+msgid "Email address (optional, for replies)"
+msgstr "E-posta adresi (isteğe bağlı, yanıt için)"
+
+#: screens/Menu.tsx
+msgid "Your first name, the app version, your device type, and your household's and account's ID numbers will be shared with the developer unencrypted. No list data is sent."
+msgstr "Adınız, uygulama sürümü, cihaz türünüz ile hanenizin ve hesabınızın kimlik numaraları geliştiriciyle şifrelenmeden paylaşılır. Liste verileri gönderilmez."
+
+#: screens/Menu.tsx
+msgid "Sending…"
+msgstr "Gönderiliyor…"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Version {__APP_VERSION__} ({__APP_COMMIT__}), updated {date}."
+msgstr "Sürüm {__APP_VERSION__} ({__APP_COMMIT__}), güncelleme: {date}."
+
+#: screens/Menu.tsx
+msgid "Your household is end-to-end encrypted. Only its members' devices can read its lists, recipes, meals and prices. There are no ads and no tracking."
+msgstr "Haneniz uçtan uca şifrelidir. Listelerini, tariflerini, yemeklerini ve fiyatlarını yalnızca üyelerinin cihazları okuyabilir. Reklam yok, izleme yok."
+
+#: screens/Menu.tsx
+msgid "Some features send the server unencrypted content, such as a product search or a photo you choose to send. The privacy policy lists them, and what information the application can access about your household."
+msgstr "Bazı özellikler sunucuya şifrelenmemiş içerik gönderir, örneğin bir ürün araması veya göndermeyi seçtiğiniz bir fotoğraf. Gizlilik politikası bunları ve uygulamanın haneniz hakkında erişebildiği bilgileri listeler."
+
+#: screens/Menu.tsx
+msgid "This household isn't encrypted, so the server can read its lists. No ads and no tracking. Error reports are only sent if you allow them in Settings."
+msgstr "Bu hane şifreli değil, bu yüzden sunucu listelerini okuyabilir. Reklam yok, izleme yok. Hata raporları yalnızca Ayarlar'da izin verirseniz gönderilir."
+
+#: screens/Menu.tsx
+msgid "Product searches go through our server. Receipt photos are read on the server and not kept there."
+msgstr "Ürün aramaları sunucumuz üzerinden yapılır. Fiş fotoğrafları sunucuda okunur ve orada saklanmaz."
+
+#: screens/Menu.tsx
+msgid "Built with SpacetimeDB by Clockwork Labs. Fonts: Inter and EB Garamond."
+msgstr "Clockwork Labs'in SpacetimeDB'si ile yapıldı. Yazı tipleri: Inter ve EB Garamond."
+
+#: screens/Menu.tsx
+msgid "Licenses"
+msgstr "Lisanslar"
+
+#: screens/Menu.tsx
+msgid "Source code"
+msgstr "Kaynak kodu"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "{store} mağazasından al"
+
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "Bulunuyor…"
+
+#: screens/Offers.tsx
+msgid "Find"
+msgstr "Bul"
+
+#: screens/Offers.tsx
+msgid "Paste link"
+msgstr "Bağlantı yapıştır"
+
+#: screens/Offers.tsx
+msgid "Remove product"
+msgstr "Ürünü kaldır"
+
+#: screens/Offers.tsx
+msgid "Size"
+msgstr "Boyut"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} paid"
+msgstr "{price} ödendi"
+
+#: screens/Offers.tsx
+msgid "Add another size or product"
+msgstr "Başka bir boyut veya ürün ekle"
+
+#: screens/Offers.tsx
+msgid "Cancel merging"
+msgstr "Birleştirmeyi iptal et"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge products at {store}"
+msgstr "{store} mağazasındaki ürünleri birleştir"
+
+#: screens/Offers.tsx
+msgid "Pick two that are the same product."
+msgstr "Aynı ürün olan iki tanesini seçin."
+
+#: screens/Offers.tsx
+msgid "Size of the merged product"
+msgstr "Birleştirilen ürünün boyutu"
+
+#: screens/Offers.tsx
+msgid "These products have different sizes. Which size is right?"
+msgstr "Bu ürünlerin boyutları farklı. Hangisi doğru?"
+
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "Sunucu, fiyatını okumak için sayfayı açar."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Paste a {store} product link"
+msgstr "{store} ürün bağlantısı yapıştırın"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Product link at {store}"
+msgstr "{store} ürün bağlantısı"
+
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "Bu bir https bağlantısı değil."
+
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Product name"
+msgstr "Ürün adı"
+
+#: screens/Offers.tsx
+msgid "Save link"
+msgstr "Bağlantıyı kaydet"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Reading the price from {store}'s page…"
+msgstr "{store} sayfasından fiyat okunuyor…"
+
+#: screens/Offers.tsx
+msgid "No products found. Try Search, then paste the product's link."
+msgstr "Ürün bulunamadı. Ara'yı deneyin, sonra ürünün bağlantısını yapıştırın."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} online"
+msgstr "internette {price}"
+
+#: screens/Offers.tsx
+msgid "another size"
+msgstr "başka boyut"
+
+#: screens/Offers.tsx
+msgid "Usual size"
+msgstr "Olağan boyut"
+
+#: screens/Offers.tsx
+msgid "Other size"
+msgstr "Diğer boyut"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price}/ea"
+msgstr "{price}/tane"
+
+#: screens/Offers.tsx
+msgid "Barcode number, from a receipt"
+msgstr "Fişteki barkod numarası"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size for {product} at {store}"
+msgstr "{product} boyutu, {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size at {store}"
+msgstr "Boyut, {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price for {product} at {store}"
+msgstr "{product} fiyatı, {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store}"
+msgstr "Fiyat, {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge {product}"
+msgstr "Birleştir: {product}"
+
+#: screens/Offers.tsx
+msgid "this price"
+msgstr "bu fiyat"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Remove {product} at {store}"
+msgstr "Kaldır: {product}, {store}"
+
+#: screens/Offers.tsx
+msgid "Remove (Undo appears)"
+msgstr "Kaldır (Geri al görünür)"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "What {size} is"
+msgstr "{size} neyi gösteriyor"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{count} in it. {size} is"
+msgstr "İçinde {count} tane var. {size}"
+
+#: screens/Offers.tsx
+msgid "each"
+msgstr "tanesi"
+
+#: screens/Offers.tsx
+msgid "in all"
+msgstr "tamamı"
+
+#: screens/Offers.tsx
+msgid "a guess"
+msgstr "tahmin"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {what}?"
+msgstr "{store} mağazasında {what} fiyatı?"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {ask}"
+msgstr "{store} mağazasında {ask} fiyatı"
+
+#: screens/Plight.tsx
+msgid "You're already in this household."
+msgstr "Zaten bu hanedesiniz."
+
+#: screens/Plight.tsx
+msgid "This device is already signed in. Sign out first to use this code."
+msgstr "Bu cihazda zaten giriş yapılmış. Bu kodu kullanmak için önce çıkış yapın."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again."
+msgstr "{from} sizi hanesine davet etti: {home}. Şimdiki hanenizin tek yöneticisi sizsiniz. Önce başka birini yönetici yapın, sonra daveti yeniden açın."
+
+#: screens/Plight.tsx
+msgid "You're its only member, so it will be permanently deleted."
+msgstr "Tek üyesi sizsiniz, bu yüzden hane kalıcı olarak silinecek."
+
+#: screens/Plight.tsx
+msgid "It will be deleted from this device. Other members keep it."
+msgstr "Bu cihazdan silinecek. Diğer üyelerde kalır."
+
+#: screens/Plight.tsx
+msgid "Your other devices will be signed out."
+msgstr "Diğer cihazlarınızda çıkış yapılacak."
+
+#: screens/Plight.tsx
+msgid "Your recovery code will stop working."
+msgstr "Kurtarma kodunuz artık çalışmayacak."
+
+#: screens/Plight.tsx
+msgid "To keep your recipes, cancel and export them first."
+msgstr "Tariflerinizi saklamak için iptal edip önce onları dışa aktarın."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You can only be in one, so you'll leave the one you're in now."
+msgstr "{from} sizi hanesine davet etti: {home}. Yalnızca bir hanede olabilirsiniz, bu yüzden şimdiki hanenizden ayrılacaksınız."
+
+#: screens/Plight.tsx
+msgid "Leave and join"
+msgstr "Ayrıl ve katıl"
+
+#: screens/Plight.tsx
+msgid "When you continue, its data will be deleted from this device."
+msgstr "Devam ettiğinizde verileri bu cihazdan silinecek."
+
+#: screens/Plight.tsx
+msgid "Continue"
+msgstr "Devam"
+
+#: screens/Plight.tsx
+msgid "Your new invite will be filled in for you."
+msgstr "Yeni davetiniz sizin için doldurulacak."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{status} Your lists, recipes and meals are still on this device."
+msgstr "{status} Listeleriniz, tarifleriniz ve yemekleriniz hâlâ bu cihazda."
+
+#: screens/Plight.tsx
+msgid "Your household is no longer on the server. Everything in it is still on this device."
+msgstr "Haneniz artık sunucuda değil. İçindeki her şey hâlâ bu cihazda."
+
+#: screens/Plight.tsx
+msgid "One person restores it, then invites the others again. Check first that nobody else has restored it."
+msgstr "Bir kişi haneyi geri yükler, sonra diğerlerini yeniden davet eder. Önce başka birinin geri yüklemediğinden emin olun."
+
+#: screens/Plight.tsx
+msgid "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data."
+msgstr "Açtığınız davetle katılmak istiyor musunuz? Eski hane bu cihazdan silinecek. Katılacağınız hanede verilerinizin olduğundan emin olun."
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Join"
+msgstr "Katıl"
+
+#: screens/Plight.tsx
+msgid "Join with the invite"
+msgstr "Davetle katıl"
+
+#: screens/Plight.tsx
+msgid "Restoring…"
+msgstr "Geri yükleniyor…"
+
+#: screens/Plight.tsx
+msgid "Restore household"
+msgstr "Haneyi geri yükle"
+
+#: screens/Plight.tsx
+msgid "Start over? The household will be deleted from this device. It may have the only copy."
+msgstr "Baştan başlansın mı? Hane bu cihazdan silinecek. Tek kopya bu cihazda olabilir."
+
+#: screens/Plight.tsx
+msgid "Start over"
+msgstr "Baştan başla"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+msgstr "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Sign in"
+msgstr "Giriş yap"
+
+#: screens/Plight.tsx
+#: screens/Sheet.tsx
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+msgid "Back"
+msgstr "Geri"
+
+#: screens/Plight.tsx
+msgid "This device doesn't have the household's key, so it can't open the household."
+msgstr "Bu cihazda hanenin anahtarı yok, bu yüzden haneyi açamıyor."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} change on this device hasn't synced yet. It will sync when you're back in the household."
+msgid_plural "{n} changes on this device haven't synced yet. They will sync when you're back in the household."
+msgstr[0] "Bu cihazdaki {n} değişiklik henüz senkronize edilmedi. Haneye geri döndüğünüzde senkronize edilecek."
+msgstr[1] "Bu cihazdaki {n} değişiklik henüz senkronize edilmedi. Haneye geri döndüğünüzde senkronize edilecek."
+
+#: screens/Plight.tsx
+msgid "To try again, remove this device, then open a new invite."
+msgstr "Tekrar denemek için bu cihazı kaldırın, sonra yeni bir davet açın."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with an invite."
+msgstr "Geri yüklemek için kurtarma kodunuzu girin. Kodunuz yoksa bu cihazı kaldırın ve bir davetle yeniden giriş yapın."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with a code from another of your devices, or an invite."
+msgstr "Geri yüklemek için kurtarma kodunuzu girin. Kodunuz yoksa bu cihazı kaldırın ve başka bir cihazınızdaki bir kodla veya bir davetle yeniden giriş yapın."
+
+#: screens/Plight.tsx
+msgid "Enter a new code"
+msgstr "Yeni kod girin"
+
+#: screens/Plight.tsx
+msgid "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead."
+msgstr "Bu cihaz kaldırılsın mı? Hanedeki tek cihaz bu, bu yüzden hane kalıcı olarak silinecek. Kurtarma kodunuz varsa bunun yerine onu kullanın."
+
+#: screens/Plight.tsx
+msgid "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite."
+msgstr "Bu cihaz haneden kaldırılsın mı? Diğer cihazlarınızda giriş açık kalır. Onlardan birindeki bir kodla veya bir davetle yeniden giriş yapabilirsiniz."
+
+#: screens/Plight.tsx
+msgid "Remove this device"
+msgstr "Bu cihazı kaldır"
+
+#: screens/Plight.tsx
+msgid "Your previous household is still on this device."
+msgstr "Önceki haneniz hâlâ bu cihazda."
+
+#: screens/Plight.tsx
+msgid "Restore your previous household? You'll leave the one you're in now."
+msgstr "Önceki haneniz geri yüklensin mi? Şimdiki hanenizden ayrılacaksınız."
+
+#: screens/Plight.tsx
+msgid "Restore"
+msgstr "Geri yükle"
+
+#: screens/Plight.tsx
+msgid "Delete your previous household from this device? This device has the only copy."
+msgstr "Önceki haneniz bu cihazdan silinsin mi? Tek kopya bu cihazda."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{store} receipt"
+msgstr "{store} fişi"
+
+#: screens/Receipt.tsx
+msgid "Receipt"
+msgstr "Fiş"
+
+#: screens/Receipt.tsx
+msgid "Names for next time"
+msgstr "Sonraki sefer için adlar"
+
+#: screens/Receipt.tsx
+msgid "A change"
+msgstr "Bir değişiklik"
+
+#: screens/Receipt.tsx
+msgid "Receipt partly saved"
+msgstr "Fiş kısmen kaydedildi"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} değişiklik"
+msgstr[1] "{n} değişiklik"
+
+#: screens/Receipt.tsx
+msgid "Show"
+msgstr "Göster"
+
+#: screens/Receipt.tsx
+msgid "Receipt not read"
+msgstr "Fiş okunamadı"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{receipt} ready"
+msgstr "{receipt} hazır"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines"
+msgstr "{n} satır"
+
+#: screens/Receipt.tsx
+msgid "Couldn't read the receipt on this device"
+msgstr "Fiş bu cihazda okunamadı"
+
+#: screens/Receipt.tsx
+msgid "Receipt waiting for a connection"
+msgstr "Fiş bağlantı bekliyor"
+
+#: screens/Receipt.tsx
+msgid "Downloading the receipt reader…"
+msgstr "Fiş okuyucu indiriliyor…"
+
+#: screens/Receipt.tsx
+msgid "Receipt in queue"
+msgstr "Fiş sırada"
+
+#: screens/Receipt.tsx
+msgid "Reading receipt…"
+msgstr "Fiş okunuyor…"
+
+#: screens/Receipt.tsx
+msgid "Review the receipt"
+msgstr "Fişi incele"
+
+#: screens/Receipt.tsx
+msgid "Show the receipt"
+msgstr "Fişi göster"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "The receipt reader ({size} MB) is still downloading."
+msgstr "Fiş okuyucu ({size} MB) hâlâ indiriliyor."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Couldn't download the receipt reader ({size} MB)."
+msgstr "Fiş okuyucu ({size} MB) indirilemedi."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Not enough storage on this device for the receipt reader ({size} MB)."
+msgstr "Bu cihazda fiş okuyucu ({size} MB) için yeterli depolama alanı yok."
+
+#: screens/Receipt.tsx
+msgid "No text found in the photo."
+msgstr "Fotoğrafta metin bulunamadı."
+
+#: screens/Receipt.tsx
+msgid "Reading the photo on this device took too long."
+msgstr "Fotoğrafın bu cihazda okunması çok uzun sürdü."
+
+#: screens/Receipt.tsx
+msgid "This device had trouble with your last receipts, so it didn't try this one."
+msgstr "Bu cihaz son fişlerinizde zorlandı, bu yüzden bunu denemedi."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device couldn't."
+msgstr "Bu cihaz okuyamadığı için bu fişi sunucu okudu."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader was still downloading."
+msgstr "Fiş okuyucu hâlâ indirildiği için bu fişi sunucu okudu."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader couldn't be downloaded."
+msgstr "Fiş okuyucu indirilemediği için bu fişi sunucu okudu."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device doesn't have enough storage for the receipt reader."
+msgstr "Bu cihazda fiş okuyucu için yeterli depolama alanı olmadığından bu fişi sunucu okudu."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read on this device in {n} s. The photo wasn't sent."
+msgstr "Bu cihazda {n} saniyede okundu. Fotoğraf gönderilmedi."
+
+#: screens/Receipt.tsx
+msgid "the store"
+msgstr "mağaza"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices and sizes."
+msgstr[0] "{n} öğe satın alındı olarak işaretlendi ({store}), {added} eklendi, fiyatları ve boyutlarıyla."
+msgstr[1] "{n} öğe satın alındı olarak işaretlendi ({store}), {added} eklendi, fiyatları ve boyutlarıyla."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices."
+msgstr[0] "{n} öğe satın alındı olarak işaretlendi ({store}), {added} eklendi, fiyatlarıyla."
+msgstr[1] "{n} öğe satın alındı olarak işaretlendi ({store}), {added} eklendi, fiyatlarıyla."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, with prices and sizes."
+msgstr[0] "{n} öğe satın alındı olarak işaretlendi ({store}), fiyatları ve boyutlarıyla."
+msgstr[1] "{n} öğe satın alındı olarak işaretlendi ({store}), fiyatları ve boyutlarıyla."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices."
+msgid_plural "{n} items marked bought at {store}, with prices."
+msgstr[0] "{n} öğe satın alındı olarak işaretlendi ({store}), fiyatlarıyla."
+msgstr[1] "{n} öğe satın alındı olarak işaretlendi ({store}), fiyatlarıyla."
+
+#: screens/Receipt.tsx
+msgid "New product"
+msgstr "Yeni ürün"
+
+#: screens/Receipt.tsx
+msgid "Ignore"
+msgstr "Yok say"
+
+#: screens/Receipt.tsx
+msgid "as another line"
+msgstr "başka bir satırla aynı"
+
+#: screens/Receipt.tsx
+msgid "in History"
+msgstr "geçmişte"
+
+#: screens/Receipt.tsx
+msgid "recently bought"
+msgstr "son alınanlarda"
+
+#: screens/Receipt.tsx
+msgid "Discard this receipt?"
+msgstr "Bu fiş atılsın mı?"
+
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+msgid "Discard"
+msgstr "At"
+
+#: screens/Receipt.tsx
+msgid "Scan a receipt"
+msgstr "Fiş tara"
+
+#: screens/Receipt.tsx
+msgid "Hide"
+msgstr "Gizle"
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
+msgstr "Fişin tamamının fotoğrafını düz ve iyi ışıkta çekin. Bu cihazda okunur, sonra silinir."
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on the server, then deleted."
+msgstr "Fişin tamamının fotoğrafını düz ve iyi ışıkta çekin. Sunucuda okunur, sonra silinir."
+
+#: screens/Receipt.tsx
+msgid "Retake"
+msgstr "Yeniden çek"
+
+#: screens/Receipt.tsx
+msgid "Add photo"
+msgstr "Fotoğraf ekle"
+
+#: screens/Receipt.tsx
+msgid "Receipt photo"
+msgstr "Fiş fotoğrafı"
+
+#: screens/Receipt.tsx
+msgid "This device couldn't read the photo."
+msgstr "Bu cihaz fotoğrafı okuyamadı."
+
+#: screens/Receipt.tsx
+msgid "Send it to the server? The photo will be sent unencrypted and not saved."
+msgstr "Sunucuya gönderilsin mi? Fotoğraf şifrelenmeden gönderilir ve saklanmaz."
+
+#: screens/Receipt.tsx
+msgid "Try again on this device"
+msgstr "Bu cihazda tekrar dene"
+
+#: screens/Receipt.tsx
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#: screens/Receipt.tsx
+msgid "Cancel the scan"
+msgstr "Taramayı iptal et"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Downloading the receipt reader ({size} MB). This only happens once."
+msgstr "Fiş okuyucu indiriliyor ({size} MB). Bu yalnızca bir kez olur."
+
+#: screens/Receipt.tsx
+msgid "Waiting for a connection. The receipt will be read automatically."
+msgstr "Bağlantı bekleniyor. Fiş otomatik olarak okunacak."
+
+#: screens/Receipt.tsx
+msgid "Waiting in queue…"
+msgstr "Sırada bekleniyor…"
+
+#: screens/Receipt.tsx
+msgid "Reading the receipt…"
+msgstr "Fiş okunuyor…"
+
+#: screens/Receipt.tsx
+msgid "You can hide this or close the app. It will continue."
+msgstr "Bunu gizleyebilir veya uygulamayı kapatabilirsiniz. İşlem devam eder."
+
+#: screens/Receipt.tsx
+msgid "Receipt store"
+msgstr "Fişteki mağaza"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}, {date}."
+msgstr "{store} olarak okundu, {date}."
+
+#: screens/Receipt.tsx
+msgid "an unnamed store"
+msgstr "adı okunamayan bir mağaza"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}."
+msgstr "{store} olarak okundu."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines."
+msgstr "{n} satır."
+
+#: screens/Receipt.tsx
+msgid "New names will load when you're online."
+msgstr "Yeni adlar, çevrimiçi olduğunuzda yüklenir."
+
+#: screens/Receipt.tsx
+msgid "Matching names…"
+msgstr "Adlar eşleştiriliyor…"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date} by {person}. Confirming it again records it twice."
+msgstr "Bu fişi {date} tarihinde {person} onayladı. Yeniden onaylarsanız iki kez kaydedilir."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date}. Confirming it again records it twice."
+msgstr "Bu fiş {date} tarihinde onaylandı. Yeniden onaylarsanız iki kez kaydedilir."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's subtotal is {total}. Check for missing or misread lines."
+msgstr "Satırların toplamı {sum}. Fişin ara toplamı {total}. Eksik veya yanlış okunmuş satır olup olmadığına bakın."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total} before tax. Check for missing or misread lines."
+msgstr "Satırların toplamı {sum}. Fişin vergi hariç toplamı {total}. Eksik veya yanlış okunmuş satır olup olmadığına bakın."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total}. Check for missing or misread lines."
+msgstr "Satırların toplamı {sum}. Fişin toplamı {total}. Eksik veya yanlış okunmuş satır olup olmadığına bakın."
+
+#: screens/Receipt.tsx
+msgid "Qty"
+msgstr "Mkt."
+
+#: screens/Receipt.tsx
+msgid "Unit price"
+msgstr "Birim fiyat"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "line {n}"
+msgstr "satır {n}"
+
+#: screens/Receipt.tsx
+msgid "Added by hand"
+msgstr "Elle eklendi"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} total"
+msgstr "toplam {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Item for {label}: {name}"
+msgstr "{label} için öğe: {name}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Weight of {label}, {unit}"
+msgstr "{label} ağırlığı, {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Quantity of {label}"
+msgstr "{label} miktarı"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}, per {unit}"
+msgstr "{label} birim fiyatı, {unit} başına"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}"
+msgstr "{label} birim fiyatı"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Name of {label}"
+msgstr "{label} adı"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Same for {n} more"
+msgstr "{n} tane daha için aynısı"
+
+#: screens/Receipt.tsx
+msgid "Add a line"
+msgstr "Satır ekle"
+
+#: screens/Receipt.tsx
+msgid "Line"
+msgstr "Satır"
+
+#: screens/Receipt.tsx
+#: screens/Settings.tsx
+msgid "Shares the printed text and the corrected name. Anyone can download the list."
+msgstr "Basılı metni ve düzeltilmiş adı paylaşır. Listeyi herkes indirebilir."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Total {price}"
+msgstr "Toplam {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Items {price}"
+msgstr "Ürünler {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "discounts {price}"
+msgstr "indirimler {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "tax {price}"
+msgstr "vergi {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "includes {price} tax"
+msgstr "{price} vergi dahil"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Includes {price} tax"
+msgstr "{price} vergi dahil"
+
+#: screens/Receipt.tsx
+msgid "Cancel the receipt"
+msgstr "Fişi iptal et"
+
+#: screens/Receipt.tsx
+msgid "Confirm receipt"
+msgstr "Fişi onayla"
+
+#: screens/Receipt.tsx
+msgid "Confirm"
+msgstr "Onayla"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "One change from this receipt couldn't be saved."
+msgid_plural "{n} changes from this receipt couldn't be saved."
+msgstr[0] "Bu fişteki {n} değişiklik kaydedilemedi."
+msgstr[1] "Bu fişteki {n} değişiklik kaydedilemedi."
+
+#: screens/Receipt.tsx
+#: screens/Trip.tsx
+msgid "Retry"
+msgstr "Yeniden dene"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} each"
+msgstr "tanesi {price}"
+
+#: screens/Receipt.tsx
+msgid "New on this receipt"
+msgstr "Bu fişte yeni"
+
+#: screens/Receipt.tsx
+#: screens/RecipeView.tsx
+msgid "On list"
+msgstr "Listede"
+
+#: screens/Receipt.tsx
+msgid "Other households' names"
+msgstr "Diğer hanelerin adları"
+
+#: screens/Receipt.tsx
+msgid "Pick an item"
+msgstr "Öğe seçin"
+
+#: screens/Receipt.tsx
+msgid "Search your items"
+msgstr "Öğelerinizde arayın"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "New product: {name}"
+msgstr "Yeni ürün: {name}"
+
+#: screens/Receipt.tsx
+msgid "No matching items."
+msgstr "Eşleşen öğe yok."
+
+#: screens/RecipeEditor.tsx
+msgid "Your unsaved changes were restored."
+msgstr "Kaydedilmemiş değişiklikleriniz geri yüklendi."
+
+#: screens/RecipeEditor.tsx
+msgid "Ingredients, one a line"
+msgstr "Malzemeler, her satıra bir tane"
+
+#: screens/RecipeEditor.tsx
+msgid ""
+"2 cups flour\n"
+"1 cup milk"
+msgstr ""
+"250 g un\n"
+"240 ml süt"
+
+#: screens/RecipeEditor.tsx
+msgid "Directions, one step a line"
+msgstr "Yapılışı, her satıra bir adım"
+
+#: screens/RecipeEditor.tsx
+msgid "Where it's from"
+msgstr "Nereden alındığı"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "{list} güncellendi: {n} öğe."
+msgstr[1] "{list} güncellendi: {n} öğe."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "Tüm malzemeler zaten {list} listesinde."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "{title} kaç kez pişirilecek"
+
+#: screens/RecipeView.tsx
+msgid "Cook"
+msgstr "Pişir"
+
+#: screens/RecipeView.tsx
+msgid "Fewer times"
+msgstr "Daha az"
+
+#: screens/RecipeView.tsx
+msgid "More times"
+msgstr "Daha çok"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "On list: {as}"
+msgstr "Listede: {as}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "{list} listesine eklenir"
+
+#: screens/RecipeView.tsx
+msgid "the list has enough"
+msgstr "listede yeterince var"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "şimdi {amount}"
+
+#: screens/RecipeView.tsx
+msgid "new"
+msgstr "yeni"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "{list} listesine {n} öğe ekle"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Add {n}"
+msgstr "{n} öğe ekle"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "From {source}"
+msgstr "Kaynak: {source}"
+
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "Yemek planına ekle"
+
+#: screens/RecipeView.tsx
+msgid "Add to list"
+msgstr "Listeye ekle"
+
+#: screens/RecipeView.tsx
+msgid "Amount"
+msgstr "Miktar"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "About {price}"
+msgstr "Yaklaşık {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "At least {price}"
+msgstr "En az {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{price} a serving"
+msgstr "porsiyonu {price}"
+
+#: screens/RecipeView.tsx
+msgid "This recipe hasn't downloaded yet. Connect to the internet to load it."
+msgstr "Bu tarif henüz indirilmedi. Yüklemek için internete bağlanın."
+
+#: screens/RecipeView.tsx
+msgid "None listed."
+msgstr "Belirtilmemiş."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Step {stepNo} done"
+msgstr "{stepNo}. adım tamam"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Added by {addedBy}."
+msgstr "Ekleyen: {addedBy}."
+
+#: screens/Recipes.tsx
+msgid "Name, A to Z"
+msgstr "Ad, A'dan Z'ye"
+
+#: screens/Recipes.tsx
+msgid "Name, Z to A"
+msgstr "Ad, Z'den A'ya"
+
+#: screens/Recipes.tsx
+msgid "Newest first"
+msgstr "Önce en yeni"
+
+#: screens/Recipes.tsx
+msgid "Oldest first"
+msgstr "Önce en eski"
+
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "Son yapılanlar"
+
+#: screens/Recipes.tsx
+msgid "Not made lately"
+msgstr "Uzun süredir yapılmayanlar"
+
+#: screens/Recipes.tsx
+msgid "Fewest ingredients"
+msgstr "En az malzeme"
+
+#: screens/Recipes.tsx
+msgid "Most ingredients"
+msgstr "En çok malzeme"
+
+#: screens/Recipes.tsx
+msgid "Export"
+msgstr "Dışa aktar"
+
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "Tüm tarifler"
+
+#: screens/Recipes.tsx
+msgid "Edit recipe"
+msgstr "Tarifi düzenle"
+
+#: screens/Recipes.tsx
+msgid "Delete recipe"
+msgstr "Tarifi sil"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Export {n}"
+msgstr "{n} tarifi dışa aktar"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Loading {loading} of {n} recipes…"
+msgstr "{n} tarifin {loading} tanesi yükleniyor…"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{loading} of {n} recipes haven't downloaded yet. Connect to the internet to load them."
+msgstr "{n} tarifin {loading} tanesi henüz indirilmedi. Yüklemek için internete bağlanın."
+
+#: screens/Recipes.tsx
+msgid "Search recipes"
+msgstr "Tarif ara"
+
+#: screens/Recipes.tsx
+msgid "Sort recipes"
+msgstr "Tarifleri sırala"
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link, a file or a screenshot, or add one by hand."
+msgstr "Henüz tarif yok. Başka bir tarif uygulamasından, tarif bağlantısından, dosyadan veya ekran görüntüsünden içe aktarın ya da elle ekleyin."
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
+msgstr "Henüz tarif yok. Başka bir tarif uygulamasından, tarif bağlantısından veya dosyadan içe aktarın ya da elle ekleyin."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe in {category} matches \"{q}\"."
+msgstr "{category} kategorisinde \"{q}\" ile eşleşen tarif yok."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Search for \"{q}\" online"
+msgstr "İnternette \"{q}\" ara"
+
+#: screens/Recipes.tsx
+msgid "Search for recipes online"
+msgstr "İnternette tarif ara"
+
+#: screens/Recipes.tsx
+msgid "Paprika file"
+msgstr "Paprika dosyası"
+
+#: screens/Recipes.tsx
+msgid "Opens in Paprika, Mealie and Tandoor."
+msgstr "Paprika, Mealie ve Tandoor'da açılır."
+
+#: screens/Recipes.tsx
+msgid "Recipe JSON"
+msgstr "Tarif JSON'u"
+
+#: screens/Recipes.tsx
+msgid "Read by most recipe apps."
+msgstr "Çoğu tarif uygulaması okur."
+
+#: screens/Recipes.tsx
+msgid "Text"
+msgstr "Metin"
+
+#: screens/Recipes.tsx
+msgid "For reading and printing."
+msgstr "Okumak ve yazdırmak için."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Shared {name}."
+msgstr "{name} paylaşıldı."
+
+#: screens/Recipes.tsx
+msgid "Couldn't share it."
+msgstr "Paylaşılamadı."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Saved {name}."
+msgstr "{name} kaydedildi."
+
+#: screens/Recipes.tsx
+msgid "Couldn't copy. Use Save instead."
+msgstr "Kopyalanamadı. Bunun yerine Kaydet'i kullanın."
+
+#: screens/Recipes.tsx
+msgid "Format"
+msgstr "Biçim"
+
+#: screens/Recipes.tsx
+msgid "Save file"
+msgstr "Dosyayı kaydet"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipes too?"
+msgstr "Tarifler de güncellensin mi?"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipe too?"
+msgstr "Tarif de güncellensin mi?"
+
+#: screens/RenameInRecipes.tsx
+msgid "From"
+msgstr "Eski"
+
+#: screens/RenameInRecipes.tsx
+msgid "To"
+msgstr "Yeni"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update"
+msgstr "Güncelle"
+
+#: screens/Row.tsx
+msgid "Selected items"
+msgstr "Seçilen öğeler"
+
+#: screens/Row.tsx
+msgid "Move to which list"
+msgstr "Hangi listeye taşınsın"
+
+#: screens/Row.tsx
+msgid "Which section"
+msgstr "Hangi reyon"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{n} selected"
+msgstr "{n} seçildi"
+
+#: screens/Row.tsx
+msgid "Back on list"
+msgstr "Listeye geri koy"
+
+#: screens/Row.tsx
+msgid "Bought"
+msgstr "Satın alındı"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "The others become alternate names for {to}. Their products, prices and purchases move there. This can't be undone."
+msgstr "Diğerleri, {to} için başka adlar olur. Ürünleri, fiyatları ve satın alımları oraya taşınır. Bu işlem geri alınamaz."
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Merge into {keep}"
+msgstr "{keep} ile birleştir"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "at {store}"
+msgstr "{store} mağazasında"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{price} last time"
+msgstr "geçen sefer {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "For {recipes}"
+msgstr "Tarif: {recipes}"
+
+#: screens/Row.tsx
+msgid "New"
+msgstr "Yeni"
+
+#: screens/Row.tsx
+msgid "total"
+msgstr "toplam"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "yaklaşık {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Open {product}"
+msgstr "Aç: {product}"
+
+#: screens/Row.tsx
+msgid "Open the product page"
+msgstr "Ürün sayfasını aç"
+
+#: screens/Row.tsx
+msgid "Add price"
+msgstr "Fiyat ekle"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Edit {item}"
+msgstr "Düzenle: {item}"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Apple"
+msgstr "Elma"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Carrot"
+msgstr "Havuç"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Leaf"
+msgstr "Yaprak"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Bread"
+msgstr "Ekmek"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wheat"
+msgstr "Buğday"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Fish"
+msgstr "Balık"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Drumstick"
+msgstr "Tavuk budu"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cheese"
+msgstr "Peynir"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Milk"
+msgstr "Süt"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Egg"
+msgstr "Yumurta"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Snowflake"
+msgstr "Kar tanesi"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Ice cream"
+msgstr "Dondurma"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Jar"
+msgstr "Kavanoz"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Can"
+msgstr "Konserve"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shaker"
+msgstr "Tuzluk"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pot"
+msgstr "Tencere"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cookie"
+msgstr "Kurabiye"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Candy"
+msgstr "Şeker"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Glass"
+msgstr "Bardak"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Coffee"
+msgstr "Kahve"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wine"
+msgstr "Şarap"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Spray bottle"
+msgstr "Sprey şişesi"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Soap"
+msgstr "Sabun"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Light bulb"
+msgstr "Ampul"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Baby bottle"
+msgstr "Biberon"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Paw"
+msgstr "Pati"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pill"
+msgstr "Hap"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shirt"
+msgstr "Tişört"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pencil"
+msgstr "Kalem"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Flower"
+msgstr "Çiçek"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Box"
+msgstr "Kutu"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Basket"
+msgstr "Sepet"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Heart"
+msgstr "Kalp"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Star"
+msgstr "Yıldız"
+
+#: screens/SectionIcon.tsx
+#, python-brace-format
+msgid "Icon for {section}"
+msgstr "{section} simgesi"
+
+#: screens/Settings.tsx
+#: screens/Stores.tsx
+msgid "Currency"
+msgstr "Para birimi"
+
+#: screens/Settings.tsx
+msgid "Units of measure"
+msgstr "Ölçü birimleri"
+
+#: screens/Settings.tsx
+msgid "US (lb, oz)"
+msgstr "ABD (lb, oz)"
+
+#: screens/Settings.tsx
+msgid "Metric (kg, L)"
+msgstr "Metrik (kg, L)"
+
+#: screens/Settings.tsx
+msgid "Takes effect for entire household. Override store currencies in Store settings."
+msgstr "Tüm hane için geçerlidir. Bir mağazanın para birimini mağaza ayarlarında değiştirebilirsiniz."
+
+#: screens/Settings.tsx
+msgid "Combine Plan and Shop tabs?"
+msgstr "Plan ve Alışveriş sekmeleri birleştirilsin mi?"
+
+#: screens/Settings.tsx
+msgid "On"
+msgstr "Açık"
+
+#: screens/Settings.tsx
+msgid "Off"
+msgstr "Kapalı"
+
+#: screens/Settings.tsx
+msgid "Keep the screen on"
+msgstr "Ekranı açık tut"
+
+#: screens/Settings.tsx
+msgid "Takes effect in Shop, in Recipes and while a timer runs."
+msgstr "Alışveriş'te, Tarifler'de ve zamanlayıcı çalışırken geçerlidir."
+
+#: screens/Settings.tsx
+msgid "Send error reports"
+msgstr "Hata raporları gönder"
+
+#: screens/Settings.tsx
+msgid "Error reports exclude your account and household IDs."
+msgstr "Hata raporları, hesap ve hane kimliklerinizi içermez."
+
+#: screens/Settings.tsx
+msgid "Share corrected receipt names"
+msgstr "Düzeltilen fiş adlarını paylaş"
+
+#: screens/Settings.tsx
+msgid "Share receipt prices"
+msgstr "Fiş fiyatlarını paylaş"
+
+#: screens/Settings.tsx
+msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
+msgstr "Ürün adlarını ve fiyatları paylaşır. Listeyi herkes indirebilir. Adınız, hesabınız ve haneniz gönderilmez."
+
+#: screens/Settings.tsx
+msgid "Suggest product names from receipts"
+msgstr "Fişlerden ürün adı öner"
+
+#: screens/Settings.tsx
+msgid "Send unidentified receipt lines to the server for product name suggestions."
+msgstr "Ürün adı önerileri için tanınmayan fiş satırlarını sunucuya gönderir."
+
+#: screens/Stores.tsx
+msgid "Any store"
+msgstr "Herhangi bir mağaza"
+
+#: screens/Stores.tsx
+msgid "Store name"
+msgstr "Mağaza adı"
+
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#: screens/Stores.tsx
+msgid "Website"
+msgstr "Web sitesi"
+
+#: screens/Stores.tsx
+msgid "Store website"
+msgstr "Mağazanın web sitesi"
+
+#: screens/Stores.tsx
+msgid "That isn't a website address."
+msgstr "Bu bir web sitesi adresi değil."
+
+#: screens/Stores.tsx
+msgid "milk"
+msgstr "süt"
+
+#: screens/Stores.tsx
+msgid "Search page"
+msgstr "Arama sayfası"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Search for {word} on {site}, then paste that page's address here."
+msgstr "{site} sitesinde {word} için arama yapın, sonra o sayfanın adresini buraya yapıştırın."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That page isn't on {site}."
+msgstr "Bu sayfa {site} sitesinde değil."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That address doesn't have the word {word} in it."
+msgstr "Bu adreste {word} sözcüğü yok."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Try a search for {word}"
+msgstr "{word} aramasını dene"
+
+#: screens/Stores.tsx
+msgid "Try"
+msgstr "Dene"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "{currency} (automatic)"
+msgstr "{currency} (otomatik)"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Remove {store}? Its product links and prices go with it, for everyone in the household."
+msgstr "{store} kaldırılsın mı? Ürün bağlantıları ve fiyatları da hanedeki herkes için silinir."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Added {names}."
+msgstr "{names} eklendi."
+
+#: screens/Stores.tsx
+msgid "Stores with website links can be searched for matching products and prices."
+msgstr "Web sitesi bağlantısı olan mağazalarda eşleşen ürünler ve fiyatlar aranabilir."
+
+#: screens/Timers.tsx
+msgid "Timers ring only while the app is open on the screen."
+msgstr "Zamanlayıcılar yalnızca uygulama ekranda açıkken çalar."
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Timer: {label}"
+msgstr "Zamanlayıcı: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Open recipe: {label}"
+msgstr "Tarifi aç: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Time is up: {label}"
+msgstr "Süre doldu: {label}"
+
+#: screens/Timers.tsx
+msgid "+1 min"
+msgstr "+1 dk"
+
+#: screens/Timers.tsx
+msgid "Stop"
+msgstr "Durdur"
+
+#: screens/Timers.tsx
+msgid "Pause timer"
+msgstr "Zamanlayıcıyı duraklat"
+
+#: screens/Timers.tsx
+msgid "Resume timer"
+msgstr "Zamanlayıcıyı sürdür"
+
+#: screens/Timers.tsx
+msgid "Cancel timer"
+msgstr "Zamanlayıcıyı iptal et"
+
+#: screens/Timers.tsx
+msgid "start timer"
+msgstr "zamanlayıcı başlat"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item at {store}"
+msgid_plural "{n} items at {store}"
+msgstr[0] "{store} için {n} öğe"
+msgstr[1] "{store} için {n} öğe"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Nothing left at {store}"
+msgstr "{store} için kalan yok"
+
+#: screens/Trip.tsx
+msgid "Nothing left"
+msgstr "Kalan yok"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} with no price"
+msgstr "{n} fiyatsız"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} for other stores"
+msgstr "{n} başka mağazalar için"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} not shown"
+msgstr "{n} gösterilmiyor"
+
+#: screens/Trip.tsx
+msgid "Cart total"
+msgstr "Sepet toplamı"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "Sepette {price} ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} in the cart"
+msgstr "Sepette {n}"
+
+#: screens/Trip.tsx
+msgid "List total"
+msgstr "Liste toplamı"
+
+#: screens/Trip.tsx
+msgid "Trip total"
+msgstr "Tur toplamı"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n}, {unpriced} with no price)"
+msgstr "Sepette {price} ({n}, {unpriced} fiyatsız)"
+
+#: screens/Trip.tsx
+msgid "Done shopping"
+msgstr "Alışverişi tamamla"
+
+#: screens/Trip.tsx
+msgid "Done shopping?"
+msgstr "Alışveriş tamam mı?"
+
+#: screens/Trip.tsx
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: screens/Trip.tsx
+msgid "List is up to date."
+msgstr "Liste güncel."
+
+#: screens/Trip.tsx
+msgid "This device doesn't have the latest changes yet."
+msgstr "Bu cihazda en son değişiklikler henüz yok."
+
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+#: store/calls.ts
+#: store/encrypt.ts
+#: store/imports.ts
+#: store/join.ts
+#: store/leave.ts
+#: store/products.ts
+msgid "No connection."
+msgstr "Bağlantı yok."
+
+#: screens/Trip.tsx
+msgid "All changes saved."
+msgstr "Tüm değişiklikler kaydedildi."
+
+#: screens/Trip.tsx
+msgid "Some changes haven't synced yet."
+msgstr "Bazı değişiklikler henüz senkronize edilmedi."
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{bought} bought on this trip."
+msgstr "Bu turda {bought} alındı."
+
+#: screens/Trip.tsx
+msgid "End trip"
+msgstr "Turu bitir"
+
+#: screens/Trip.tsx
+msgid "Keep shopping"
+msgstr "Alışverişe devam et"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Still on the list ({n})"
+msgstr "Hâlâ listede ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when} by {person}"
+msgstr "{when} {person} ekledi"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when}"
+msgstr "{when} eklendi"
+
+#: screens/Trip.tsx
+msgid "Everything on the list is checked off."
+msgstr "Listedeki her şey işaretlendi."
+
+#: screens/Welcome.tsx
+msgid "Start a new household"
+msgstr "Yeni hane oluştur"
+
+#: screens/Welcome.tsx
+msgid "New household"
+msgstr "Yeni hane"
+
+#: screens/Welcome.tsx
+msgid "Enter your recovery code to sign in on this device."
+msgstr "Bu cihazda giriş yapmak için kurtarma kodunuzu girin."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Sign in as {from}, in {home}. Only do this on a device you trust. Your household stays on it until you sign out."
+msgstr "{from} olarak giriş yapın, hane: {home}. Bunu yalnızca güvendiğiniz bir cihazda yapın. Haneniz, siz çıkış yapana kadar o cihazda kalır."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "{from} invited you to join {home}."
+msgstr "{from} sizi {home} hanesine davet etti."
+
+#: screens/Welcome.tsx
+msgid "This link is incomplete. Ask for a new one, or enter the code."
+msgstr "Bu bağlantı eksik. Yenisini isteyin veya kodu girin."
+
+#: screens/Welcome.tsx
+msgid "Grocery List and Meal Planner"
+msgstr "Alışveriş Listesi ve Yemek Planlayıcı"
+
+#: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Adınız"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Kodunuz mu var?"
+
+#: screens/Welcome.tsx
+msgid "From an invite or your other device"
+msgstr "Bir davetten veya diğer cihazınızdan"
+
+#: screens/Welcome.tsx
+msgid "Paste the code or link"
+msgstr "Kodu veya bağlantıyı yapıştırın"
+
+#: screens/Welcome.tsx
+msgid "Paste"
+msgstr "Yapıştır"
+
+#: screens/Welcome.tsx
+msgid "I have a recovery code"
+msgstr "Kurtarma kodum var"
+
+#: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Zaten hesabınız mı var? Diğer cihazınızda önce Diğer'i, sonra Hane'yi açıp Cihaz ekle'ye dokunun."
+
+#: screens/Welcome.tsx
+msgid "Try the demo"
+msgstr "Demoyu dene"
+
+#: screens/Welcome.tsx
+msgid "First, add 7day Pantry to your Home Screen"
+msgstr "Önce 7day Pantry'yi Ana Ekrana ekleyin"
+
+#: screens/Welcome.tsx
+msgid "Add 7day Pantry to your Home Screen before creating or joining a household."
+msgstr "Hane oluşturmadan veya bir haneye katılmadan önce 7day Pantry'yi Ana Ekrana ekleyin."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap {copy} below. The app may ask for the code."
+msgstr "Aşağıdaki {copy} düğmesine dokunun. Uygulama kodu isteyebilir."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap the {share} button at the bottom of Safari."
+msgstr "Safari'nin altındaki {share} düğmesine dokunun."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Scroll down and tap {home}, then {add}."
+msgstr "Aşağı kaydırıp önce {home}, sonra {add} düğmesine dokunun."
+
+#: screens/Welcome.tsx
+msgid "Add to Home Screen"
+msgstr "Ana Ekrana Ekle"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Open {app} from your home screen."
+msgstr "Ana ekranınızdan {app} uygulamasını açın."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "If the code isn't filled in, tap {paste}."
+msgstr "Kod doldurulmamışsa {paste} düğmesine dokunun."
+
+#: screens/Welcome.tsx
+msgid "Continue in Safari"
+msgstr "Safari'de devam et"
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr "Bu cihaz artık sizin çevirinizi gösteriyor. Diğer herkes, incelendikten sonra görür."
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr "Metinlerde ara"
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr "Bu sözcüklerin geçtiği metin yok."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr "Metinde {parts} kalmalı."
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr "Bu çok uzun. Daha az sözcük kullanın."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr "{n} için"
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr "Sizin çeviriniz"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr "Uygulama, {parts} yerine bir ad veya sayı koyar."
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr "Özgün çeviriyi kullan"
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
+msgstr "Adınız, hesabınız ve haneniz gönderilmez."
+
+#: screens/Wordmark.tsx
+msgid "7day Pantry"
+msgstr "7day Pantry"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{name}, {place} of {n}"
+msgstr "{name}, {n} içinde {place}"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "Move {recipe}"
+msgstr "Taşı: {recipe}"
+
+#: screens/fields.tsx
+msgid "Drag to reorder, or tap for Move up and Move down"
+msgstr "Sıralamak için sürükleyin, Yukarı taşı ve Aşağı taşı için dokunun"
+
+#: screens/fields.tsx
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+#: screens/fields.tsx
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{picked} of {count} checked"
+msgstr "{count} içinden {picked} işaretli"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Produce"
+msgstr "Meyve ve Sebze"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Bakery"
+msgstr "Fırın"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Meat & Seafood"
+msgstr "Et ve Balık"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Deli"
+msgstr "Şarküteri"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Dairy & Eggs"
+msgstr "Süt ve Yumurta"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Frozen"
+msgstr "Donmuş Gıda"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pantry"
+msgstr "Temel Gıda"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Snacks"
+msgstr "Atıştırmalık"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Drinks"
+msgstr "İçecek"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Household"
+msgstr "Ev İhtiyaçları"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Personal Care"
+msgstr "Kişisel Bakım"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Baby"
+msgstr "Bebek"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pets"
+msgstr "Evcil Hayvan"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Other"
+msgstr "Diğer"
+
+#: store/base.ts
+msgid "Android device"
+msgstr "Android cihaz"
+
+#: store/base.ts
+msgid "Computer"
+msgstr "Bilgisayar"
+
+#: store/calls.ts
+msgid "Not done: your household reached today's sync limit. Try again tomorrow."
+msgstr "Yapılmadı: haneniz bugünkü senkronizasyon sınırına ulaştı. Yarın tekrar deneyin."
+
+#: store/calls.ts
+msgid "Not done: your household has no storage left. Delete some recipes."
+msgstr "Yapılmadı: hanenizin depolama alanı kalmadı. Bazı tarifleri silin."
+
+#: store/encrypt.ts
+#: store/leave.ts
+msgid "Some changes haven't synced yet. Try again in a moment."
+msgstr "Bazı değişiklikler henüz senkronize edilmedi. Biraz sonra tekrar deneyin."
+
+#: store/encrypt.ts
+msgid "This device isn't ready yet. Close and reopen the app, then try again."
+msgstr "Bu cihaz henüz hazır değil. Uygulamayı kapatıp yeniden açın, sonra tekrar deneyin."
+
+#: store/household.ts
+msgid "A new version is available. Close and reopen the app to update."
+msgstr "Yeni bir sürüm var. Güncellemek için uygulamayı kapatıp yeniden açın."
+
+#: store/household.ts
+msgid "This device's storage isn't responding. Close and reopen the app."
+msgstr "Bu cihazın depolama alanı yanıt vermiyor. Uygulamayı kapatıp yeniden açın."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. This device restored them."
+msgstr "Sunucuda bazı değişiklikler eksikti. Bu cihaz onları geri yükledi."
+
+#: store/household.ts
+msgid "Some changes were missing on the server, and not all of them could be restored. Check your lists."
+msgstr "Sunucuda bazı değişiklikler eksikti ve hepsi geri yüklenemedi. Listelerinizi kontrol edin."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. Someone who was removed may be back in the household. An admin should remove them again under Household."
+msgstr "Sunucuda bazı değişiklikler eksikti. Çıkarılmış biri yeniden hanede olabilir. Bir yönetici o kişiyi Hane bölümünden yeniden çıkarmalıdır."
+
+#: store/household.ts
+msgid "A change from another device couldn't be read."
+msgstr "Başka bir cihazdan gelen değişiklik okunamadı."
+
+#: store/household.ts
+msgid "Your household's devices are out of sync. Changes made on one may be missing on another. Report it with Send feedback."
+msgstr "Hanenizdeki cihazlar birbiriyle uyumlu değil. Birinde yapılan değişiklikler diğerinde eksik olabilir. Bunu Geri bildirim gönder ile bildirin."
+
+#: store/household.ts
+msgid "Some of your household's data is still on this device. Close and reopen the app to delete it."
+msgstr "Hanenizin bazı verileri hâlâ bu cihazda. Silmek için uygulamayı kapatıp yeniden açın."
+
+#: store/household.ts
+msgid "Your household has no storage left. New recipes stay on this device until you delete some."
+msgstr "Hanenizin depolama alanı kalmadı. Siz bazılarını silene kadar yeni tarifler bu cihazda kalır."
+
+#: store/household.ts
+msgid "Your household reached today's sync limit. New changes stay on this device and sync tomorrow."
+msgstr "Haneniz bugünkü senkronizasyon sınırına ulaştı. Yeni değişiklikler bu cihazda kalır ve yarın senkronize edilir."
+
+#: store/household.ts
+msgid "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite."
+msgstr "Hanenin yeni anahtarı bekleniyor. Hanedeki başka bir cihaz çevrimiçi olduğunda gelir. Gelmezse yeni bir davet isteyin."
+
+#: store/household.ts
+msgid "Not syncing. Check this device's date and time."
+msgstr "Senkronize edilmiyor. Bu cihazın tarih ve saatini kontrol edin."
+
+#: store/imports.ts
+msgid "The request timed out. Try again."
+msgstr "İsteğin süresi doldu. Tekrar deneyin."
+
+#: store/imports.ts
+msgid "Reading the file took too long. Try again."
+msgstr "Dosyanın okunması çok uzun sürdü. Tekrar deneyin."
+
+#: store/imports.ts
+msgid "Text too long. Import it as a file instead."
+msgstr "Metin çok uzun. Bunun yerine dosya olarak içe aktarın."
+
+#: store/imports.ts
+msgid "File too large. The maximum size is 60 MB."
+msgstr "Dosya çok büyük. En fazla 60 MB olabilir."
+
+#: store/imports.ts
+msgid "Couldn't send it."
+msgstr "Gönderilemedi."
+
+#: store/imports.ts
+msgid "Couldn't send the file."
+msgstr "Dosya gönderilemedi."
+
+#: store/join.ts
+#: store/leave.ts
+msgid "Something went wrong. Try again."
+msgstr "Bir sorun oluştu. Tekrar deneyin."
+
+#: store/join.ts
+msgid "Check this device's date and time, then try again."
+msgstr "Bu cihazın tarih ve saatini kontrol edip tekrar deneyin."
+
+#: store/join.ts
+msgid "The server isn't responding. Try again."
+msgstr "Sunucu yanıt vermiyor. Tekrar deneyin."
+
+#: store/join.ts
+msgid "Groceries"
+msgstr "Market"
+
+#: store/join.ts
+msgid "Home"
+msgstr "Ev"
+
+#: store/leave.ts
+msgid "The server isn't responding. This device will sign out when the connection is restored."
+msgstr "Sunucu yanıt vermiyor. Bağlantı geri geldiğinde bu cihazda çıkış yapılacak."
+
+#: store/leave.ts
+msgid "Something went wrong. Nothing was changed."
+msgstr "Bir sorun oluştu. Hiçbir şey değişmedi."
+
+#: store/leave.ts
+msgid "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?"
+msgstr "Bu cihaz, hanenizin bir kopyasını saklayamıyor. Diğer hane sizi kabul etmezse sizinki geri yüklenemez. Yine de katılmak istiyor musunuz?"
+
+#: store/leave.ts
+msgid "This invite has expired. Ask for a new one. Nothing was changed."
+msgstr "Bu davetin süresi dolmuş. Yenisini isteyin. Hiçbir şey değişmedi."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household has no storage left."
+msgstr "Hanenizin depolama alanı kalmadığı için bazı değişiklikler senkronize edilmedi."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow."
+msgstr "Haneniz bugünkü senkronizasyon sınırına ulaştığı için bazı değişiklikler senkronize edilmedi. Yarın tekrar deneyin."
+
+#: store/leave.ts
+msgid "Me"
+msgstr "Ben"
+
+#: store/leave.ts
+msgid "Your previous household is still on this device. Restore or delete it first."
+msgstr "Önceki haneniz hâlâ bu cihazda. Önce onu geri yükleyin veya silin."
+
+#: store/leave.ts
+msgid "Nothing was changed."
+msgstr "Hiçbir şey değişmedi."
+
+#: store/leave.ts
+#, python-brace-format
+msgid "A change made in your previous household couldn't be saved."
+msgid_plural "{n} changes made in your previous household couldn't be saved."
+msgstr[0] "Önceki hanenizde yapılan {n} değişiklik kaydedilemedi."
+msgstr[1] "Önceki hanenizde yapılan {n} değişiklik kaydedilemedi."
+
+#: store/leave.ts
+msgid "There's nothing to restore."
+msgstr "Geri yüklenecek bir şey yok."
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {name}"
+msgstr "{name} kaldırıldı"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {n} item"
+msgid_plural "Removed {n} items"
+msgstr[0] "{n} öğe kaldırıldı"
+msgstr[1] "{n} öğe kaldırıldı"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Moved {n} item to {list}"
+msgid_plural "Moved {n} items to {list}"
+msgstr[0] "{n} öğe {list} listesine taşındı"
+msgstr[1] "{n} öğe {list} listesine taşındı"
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "A change made in another household could not be saved."
+msgid_plural "{n} changes made in another household could not be saved."
+msgstr[0] "Başka bir hanede yapılan {n} değişiklik kaydedilemedi."
+msgstr[1] "Başka bir hanede yapılan {n} değişiklik kaydedilemedi."
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "Not saved: {why}"
+msgstr "Kaydedilmedi: {why}"
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} joined the household."
+msgstr "{name} haneye katıldı."
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} became an admin because no admin had opened the app for 30 days."
+msgstr "30 gündür hiçbir yönetici uygulamayı açmadığı için {name} yönetici oldu."
+
+#: store/people.ts
+#, python-brace-format
+msgid "New sign-in to your account: {device}."
+msgstr "Hesabınıza yeni giriş yapıldı: {device}."
+
+#: store/people.ts
+msgid "New sign-in to your account."
+msgstr "Hesabınıza yeni giriş yapıldı."
+
+#: store/receipts.ts
+msgid "Couldn't open the photo."
+msgstr "Fotoğraf açılamadı."
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Removed {name} from the plan"
+msgstr "{name} plandan kaldırıldı"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} silindi"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {name}"
+msgstr "{name} güncellendi"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {n} recipes"
+msgstr "{n} tarif güncellendi"
+
+#: store/storage.ts
+msgid "Device storage is full. Keep the app open until your changes are saved."
+msgstr "Cihazın depolama alanı dolu. Değişiklikleriniz kaydedilene kadar uygulamayı açık tutun."
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed {name} at {store}"
+msgstr "{name} kaldırıldı ({store})"
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed the price at {store}"
+msgstr "Fiyat kaldırıldı ({store})"
+
+#: store/stores.ts
+msgid "Products merged"
+msgstr "Ürünler birleştirildi"
+
+#: store/update.ts
+msgid "Not syncing: the server has another household in the place of yours."
+msgstr "Senkronize edilmiyor: sunucuda sizinkinin yerinde başka bir hane var."
+
+#: store/update.ts
+msgid "Not syncing: the server says this household is not encrypted."
+msgstr "Senkronize edilmiyor: sunucu bu hanenin şifreli olmadığını bildiriyor."
+
+#: store/update.ts
+msgid "You're still in your household. To join the other one, open the invite again."
+msgstr "Hâlâ kendi hanenizdesiniz. Diğerine katılmak için daveti yeniden açın."
+
+#: store/view.ts
+msgid "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost."
+msgstr "Diğer haneye katılıp katılmadığınızın bilgisi bekleniyor. Bunun için bağlantı gerekir. Şimdi yaptığınız değişiklikler kaybolabilir."
+
+#: store/view.ts
+msgid "never"
+msgstr "hiç"
+
+#: store/view.ts
+msgid "just now"
+msgstr "az önce"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} dakika önce"
+msgstr[1] "{n} dakika önce"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} saat önce"
+msgstr[1] "{n} saat önce"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} gün önce"
+msgstr[1] "{n} gün önce"
+
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "Sepette"
+
+#: store/widgets.ts
+#, python-brace-format
+msgid "{timer}, over"
+msgstr "{timer}, doldu"
+
+#. Two sentences, one after the other. Japanese has no space there.
+#: words.ts
+#, python-brace-format
+msgctxt "sentences"
+msgid "{a} {b}"
+msgstr "{a} {b}"
+
+#. Things one after the other: milk, eggs. Arabic has ، there and Japanese 、.
+#: words.ts
+#, python-brace-format
+msgctxt "things"
+msgid "{a}, {b}"
+msgstr "{a}, {b}"

@@ -100,6 +100,32 @@
   height: auto;
   background: none;
 }
+/* Where a section's icon is picked. */
+.icon-choice {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--accent);
+}
+.icon-choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+.icon-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 48), 1fr));
+  gap: calc(var(--u) * 8);
+}
+.icon-choices .icon-choice {
+  width: auto;
+  height: calc(var(--u) * 48);
+}
 /* On the line of the first section's name, which goes onto a second line where a language's words need the room. The
    box is no taller than that line, or the first item would have to make room too: the buttons stand out of it. */
 .list-tools:has(+ .group) {

@@ -18,12 +18,16 @@ export type Speech = {
    * than the word. A whole number counts at the start and the end of a line, a part only before a unit.
    */
   amounts?: Record<string, string>;
+  /** Units the app doesn't have, as so many of one it has: 1 dag is 10 g. Patterns. */
+  measures?: Record<string, readonly [number, string]>;
   /** How many forms a number has, where it isn't two: Plural-Forms in the language's file. */
   forms?: number;
   /** Which word of a name says what the thing is: "zumo de naranja" is a juice by its first, "Apfelsaft" by its last. */
   head: "first" | "last";
   /** Words are joined into one: "saft" is in "Apfelsaft". */
   joined?: true;
+  /** A name has another ending after an amount: "2 kg ziemniaków" is of "ziemniaki". It is put back as it stands below. */
+  cases?: true;
   /** What may stand before a word below without a space, and after it, for sections. As patterns: "ال", "лар|дар". */
   before?: string;
   after?: string;
@@ -108,29 +112,58 @@ export const either = (english: string, own?: string) => (own ? `${own}|${englis
 const amountWords = forSpeech(s => {
   const units = [
       ...Object.values(s?.recipe.units ?? {}),
+      ...Object.keys(s?.measures ?? {}),
       ...Object.values(s?.units ?? {})
         .flat()
         .map(u => u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     ].filter(Boolean),
     before = `(?=\\s*(?:${units.join("|")})${WORD_END})`;
   return Object.entries(s?.amounts ?? {}).flatMap(([p, figure]) => [
-    { is: new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${p})${before}`, "gu"), figure },
+    { is: new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${p})${before}`, "giu"), figure },
     ...(/^\d+$/.test(figure)
       ? [
           {
-            is: new RegExp(`(?<=^\\s*)(?:${p})(?=\\s+\\p{L})|(?<=\\p{L}\\p{M}*[\\s–-]+)(?:${p})(?=\\s*$)`, "gu"),
+            is: new RegExp(`(?<=^\\s*)(?:${p})(?=\\s+\\p{L})|(?<=\\p{L}\\p{M}*[\\s–-]+)(?:${p})(?=\\s*$)`, "giu"),
             figure,
           },
         ]
       : []),
   ]);
 });
-/** A line with its amounts in figures, and as long as it was (inPlainDigits): "അര കിലോ" is " ½ കിലോ". */
-export const inFigures = (s: string): string => {
+const PART: Record<string, number> = { "¼": 1 / 4, "½": 1 / 2, "¾": 3 / 4, "⅓": 1 / 3, "⅔": 2 / 3 };
+const measureWords = forSpeech(s =>
+  Object.entries(s?.measures ?? {}).map(([p, [by, unit]]) => ({
+    is: new RegExp(
+      String.raw`(?<![\p{L}\p{M}\d.,/–-])(?<!(?:[\d/–-]|(?<![\p{L}\p{M}])(?:${either("to|or", s?.times.to)}))\s+)(\d+(?=/)|\d+(?:[.,]\d+)?)?(?:/(\d))?\s?([¼½¾⅓⅔])?\s*(?:${p})${WORD_END}`,
+      "giu",
+    ),
+    said: (w: string, whole = "", under = "1", part = "") => {
+      if (!whole && !part) return w;
+      const n = Math.round((Number(whole.replace(",", ".")) / Number(under) + (PART[part] ?? 0)) * by);
+      return ([`${n} ${unit}`, `${n}${unit}`].find(x => x.length <= w.length) ?? w).padStart(w.length);
+    },
+  })),
+);
+/** Whether amounts are written in the language in a way inFigures changes. */
+export const saysAmounts = () => !!(speech?.amounts || speech?.measures);
+const amounted = (s: string): string => {
   let line = inPlainDigits(s);
   if (speech?.amounts)
     for (const { is, figure } of amountWords()) line = line.replace(is, w => figure.padStart(w.length));
   return line;
+};
+/** A line with its amounts in figures, and as long as it was (inPlainDigits): "അര കിലോ" is " ½ കിലോ". */
+export const inFigures = (s: string): string => {
+  let line = amounted(s);
+  if (speech?.measures) for (const { is, said } of measureWords()) line = line.replace(is, said);
+  return line;
+};
+
+/** A line with the units the app doesn't have as those it has: "3 ons kaas" is "300 g kaas". */
+export const inOurUnits = (s: string): string => {
+  if (!speech?.measures) return s;
+  const line = inFigures(s);
+  return line === amounted(s) ? s : line.replace(/\s+/g, " ").trim();
 };
 
 /** A word without its ending for many: "limões" is "limão". */
@@ -148,11 +181,16 @@ const said = (s: string) =>
   ` ${folded(s)
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()} `;
+/** Each word without its ending. */
+const plainWords = (s: string) => s.replace(/[^ ]+/g, w => (speech ? oneOf(speech, w) : w));
 const sectionWords = forSpeech(s => ({
   words: Object.entries(s?.sections ?? {}).flatMap(([section, words]) =>
     words.split(",").map(w => ({ section, word: said(w).trim() })),
   ),
   anywhere: Object.entries(s?.anywhere ?? {}).map(([section, p]) => ({ section, is: new RegExp(p, "u") })),
+  /** Each by its words without their endings: "ziemniaków" is by "ziemniaki". */ plain: Object.entries(
+    s?.sections ?? {},
+  ).flatMap(([section, words]) => words.split(",").map(w => ({ section, word: plainWords(said(w)).trim(), as: w }))),
   before: new RegExp(`(?:^| )(?:${s?.before ?? ""})?$`, "u"),
   after: new RegExp(`^(?:${s?.after ?? "n|en|e|er|r|s|es|x|ne|nes"})? `, "u"),
 }));
@@ -165,11 +203,17 @@ export function sectionIn(name: string): string {
   const n = said(name),
     { anywhere } = sectionWords();
   for (const { section, is } of anywhere) if (is.test(n)) return section;
-  return byWords(n) || byWords(n.replace(/[^ ]+/g, w => oneOf(speech!, w)));
+  return byWords(n) || byWords(plainWords(n)) || byWords(plainWords(n), sectionWords().plain);
 }
-function byWords(n: string): string {
+/** A name after an amount as it is without one, where that changes it and the word is known: "ziemniaków", "ziemniaki". */
+export function asNamed(name: string): string {
+  if (!speech?.cases) return name;
+  const is = plainWords(said(name)).trim();
+  return sectionWords().plain.find(x => x.word === is)?.as ?? name;
+}
+function byWords(n: string, words = sectionWords().words as { section: string; word: string }[]): string {
   if (!speech) return "";
-  const { words, before, after } = sectionWords(),
+  const { before, after } = sectionWords(),
     main = speech.until ? `${n.split(new RegExp(speech.until, "u"))[0]!.trimEnd()} ` : n;
   let best = "",
     score = 0;

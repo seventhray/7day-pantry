@@ -150,6 +150,30 @@ check(
     .map(s => s.uid)
     .join() === "S2,S1,S3",
 );
+{
+  const pick = (icon: string) => ({
+    reducer: "setSectionIcon",
+    args: { changeId: icon, clientAt: 5, sectionUid: "S2", icon },
+  });
+  check(
+    "a section's icon shows at once, the last one picked",
+    applyOps(base(), [pick("egg"), pick("milk")], "me")
+      .sections.map(s => s.icon ?? "-")
+      .join() === "-,milk,-",
+  );
+}
+{
+  const go = (listUid: string) => ({ reducer: "deleteList", args: { changeId: listUid, clientAt: 5, listUid } }),
+    of = base().lists[0]!.uid,
+    add = { reducer: "addList", args: { changeId: "n", clientAt: 4, listUid: "NEW", name: "Party" } },
+    one = applyOps(base([{ uid: "I", key: "milk" }]), [go(of)], "me"),
+    two = applyOps(base([{ uid: "I", key: "milk" }]), [add, go(of), go("NEW")], "me");
+  check("the last list can't be deleted", one.lists.length === 1 && one.items.some(x => x.listUid === of));
+  check(
+    "a deleted list goes with its items, and then the other is the last",
+    two.lists.map(l => l.uid).join() === "NEW" && !two.items.some(x => x.listUid === of),
+  );
+}
 const link = (uid: string, storeUid: string, product: string) => ({ uid, key: "coffee", storeUid, product, url: "" });
 const withOpts = { ...base(), options: [link("o1", "W", "Great Value")] };
 const its = [{ key: "coffee" }, { key: "milk" }] as any[];

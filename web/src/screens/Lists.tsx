@@ -7,38 +7,58 @@ import { RenameField, Reorder, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { AddStoreForm, StoreSheet } from "./Stores.tsx";
 import type { SheetName } from "./BottomBar.tsx";
-import { CheckIcon, PlusIcon } from "./icons.tsx";
+import { CheckIcon, PlusIcon, TrashIcon } from "./icons.tsx";
 import { many, t } from "../words.ts";
 import { sectionName } from "../section-names.ts";
+import { IconSheet, SectionIconButton } from "./SectionIcon.tsx";
 
-/** Each list's name and the store it is for, to change. */
+/** Each list's name and the store it is for, to change, and a button to delete it. The last one stays. */
 function ListRows() {
   const d = S.useList(),
-    stores = [...d.stores].sort((a, b) => a.position - b.position);
+    stores = [...d.stores].sort((a, b) => a.position - b.position),
+    [ask, setAsk] = useState<Ask>(null);
+  const remove = (uid: string, list: string) =>
+    setAsk({
+      text: t("Delete {list}? Items on this list will not be deleted from history.", { list }),
+      yes: t("Delete"),
+      onYes: () => S.deleteList(uid),
+    });
   return (
-    <ul className="plainlist">
-      {d.lists.map(l => (
-        <li key={l.uid} className="listrow">
-          <RenameField
-            value={l.name}
-            label={t("Name of the list {list}", { list: l.name })}
-            onSave={v => S.renameList(l.uid, v)}
-          />
-          <select
-            aria-label={t("Store for {list}", { list: l.name })}
-            value={l.storeUid}
-            onChange={e => S.setListStore(l.uid, e.target.value)}
-          >
-            <option value="">{t("list/Any store")}</option>
-            {stores.map(st => (
-              <option key={st.uid} value={st.uid}>
-                {st.name}
-              </option>
-            ))}
-          </select>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="plainlist">
+        {d.lists.map(l => (
+          <li key={l.uid} className="listrow">
+            <RenameField
+              value={l.name}
+              label={t("Name of the list {list}", { list: l.name })}
+              onSave={v => S.renameList(l.uid, v)}
+            />
+            {d.lists.length > 1 && (
+              <button
+                className="plain"
+                aria-label={t("Delete {name}", { name: l.name })}
+                onClick={() => remove(l.uid, l.name)}
+              >
+                <TrashIcon size={18} />
+              </button>
+            )}
+            <select
+              aria-label={t("Store for {list}", { list: l.name })}
+              value={l.storeUid}
+              onChange={e => S.setListStore(l.uid, e.target.value)}
+            >
+              <option value="">{t("list/Any store")}</option>
+              {stores.map(st => (
+                <option key={st.uid} value={st.uid}>
+                  {st.name}
+                </option>
+              ))}
+            </select>
+          </li>
+        ))}
+      </ul>
+      {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
+    </>
   );
 }
 
@@ -131,6 +151,8 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
   const [ask, setAsk] = useState<Ask>(null);
   const [newSection, setNewSection] = useState("");
   const [editing, setEditing] = useState(""); // the store whose sheet is open
+  const [iconFor, setIconFor] = useState(""); // the section whose icons are open
+  const picking = d.sections.find(s => s.uid === iconFor);
   return (
     <Sheet title={t("Stores")} onClose={onClose}>
       <p className="muted small-note">{t("Drag or tap a handle to change the store order.")}</p>
@@ -155,6 +177,7 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
       </Reorder>
       <AddStoreForm />
       <h3>{t("Aisle order")}</h3>
+      <p className="muted small-note">{t("Tap an icon to change it.")}</p>
       <select
         className="whole"
         aria-label={t("Aisle order for")}
@@ -169,7 +192,12 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
         ))}
       </select>
       <Reorder rows={ordered} onOrder={uids => S.setSectionOrder(orderFor, uids)}>
-        {sec => <span className="grow">{sectionName(sec.name)}</span>}
+        {sec => (
+          <>
+            <SectionIconButton of={sec} onClick={() => setIconFor(sec.uid)} />
+            <span className="grow">{sectionName(sec.name)}</span>
+          </>
+        )}
       </Reorder>
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
       <form
@@ -192,6 +220,7 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
           {t("Add")}
         </button>
       </form>
+      {picking && <IconSheet of={picking} onClose={() => setIconFor("")} />}
       {editing && d.stores.some(s => s.uid === editing) && (
         <StoreSheet store={d.stores.find(s => s.uid === editing)!} onClose={() => setEditing("")} />
       )}

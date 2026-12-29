@@ -304,7 +304,7 @@ export const addList = spacetimedb.reducer(
       uid: listUid,
       householdId: m.householdId,
       name: n,
-      position: lists.length,
+      position: Math.max(-1, ...lists.map((l: any) => l.position)) + 1, // one before it may be gone
       nameAt: clientAt,
       storeUid: "",
       storeAt: 0n,
@@ -323,6 +323,28 @@ export const renameList = spacetimedb.reducer(
     const l = ctx.db.list.uid.find(listUid);
     if (!l || l.householdId !== m.householdId || clientAt < l.nameAt) return;
     ctx.db.list.uid.update({ ...l, name: n, nameAt: clientAt });
+  },
+);
+
+/**
+ * Delete a list and what is on it. What was bought stays in the purchases, as when the list is cleared. The last list
+ * stays, whichever of two devices asked first.
+ */
+export const deleteList = spacetimedb.reducer(
+  { changeId: t.string(), clientAt: t.u64(), listUid: t.string() },
+  (ctx, { changeId, clientAt, listUid }) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, changeId)) return;
+    if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
+    const l = ctx.db.list.uid.find(listUid);
+    if (!l || l.householdId !== m.householdId) return;
+    if ([...ctx.db.list.householdId.filter(m.householdId)].length < 2) return;
+    for (const x of [...ctx.db.item.listUid.filter(listUid)]) {
+      if (x.checked) recordPurchase(ctx, x);
+      else dropBeside(ctx, x.uid);
+      ctx.db.item.uid.delete(x.uid);
+    }
+    ctx.db.list.uid.delete(listUid);
   },
 );
 

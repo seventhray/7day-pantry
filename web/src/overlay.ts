@@ -44,7 +44,7 @@ export type Store = {
   sectionOrder: string[];
   uses: number;
 };
-export type Section = { uid: string; name: string; position: number };
+export type Section = { uid: string; name: string; position: number; /** The picture picked for it. */ icon?: string };
 export type Option = { uid: string; key: string; storeUid: string; product: string; url: string };
 /**
  * A store without the item is kept as a link there with this for its product, so that everything that keeps and sends
@@ -540,9 +540,19 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
         if (items[i].listUid === a.listUid && items[i].checked) items.splice(i, 1);
     } else if (reducer === "addList") {
       if (!lists.some(l => l.uid === a.listUid))
-        lists.push({ uid: str(a.listUid), name: str(a.name), position: lists.length, storeUid: "" });
+        lists.push({
+          uid: str(a.listUid),
+          name: str(a.name),
+          position: Math.max(-1, ...lists.map(l => l.position)) + 1,
+          storeUid: "",
+        });
     } else if (reducer === "renameList") {
       lists = lists.map(l => (l.uid === a.listUid ? { ...l, name: str(a.name) } : l));
+    } else if (reducer === "deleteList") {
+      if (lists.length > 1 && lists.some(l => l.uid === a.listUid)) {
+        lists = lists.filter(l => l.uid !== a.listUid);
+        for (let i = items.length - 1; i >= 0; i--) if (items[i].listUid === a.listUid) items.splice(i, 1);
+      }
     } else if (reducer === "setListStore") {
       lists = lists.map(l => (l.uid === a.listUid ? { ...l, storeUid: str(a.storeUid) } : l));
     } else if (reducer === "setSection") {
@@ -618,6 +628,9 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
     } else if (reducer === "addSection") {
       if (!sections.some(s => s.uid === a.sectionUid))
         sections.push({ uid: str(a.sectionUid), name: str(a.name), position: sections.length });
+    } else if (reducer === "setSectionIcon") {
+      const s = sections.find(s => s.uid === a.sectionUid);
+      if (s) s.icon = str(a.icon);
     } else if (reducer === "setSectionOrder") {
       let order: string[] = [];
       try {

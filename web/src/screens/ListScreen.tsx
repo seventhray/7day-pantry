@@ -134,7 +134,7 @@ export function ListScreen() {
     ? groups.map(g => ({
         id: g.sec.uid || "other",
         name: sectionName(g.sec.name),
-        icon: <SectionIcon name={g.sec.name} />,
+        icon: <SectionIcon of={g.sec} />,
         items: g.items,
       }))
     : (() => {
