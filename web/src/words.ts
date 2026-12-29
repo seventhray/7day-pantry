@@ -136,8 +136,13 @@ export type Put = Record<string, string | number>;
 export const put = (x: string | number) => apart(typeof x === "number" ? figuresIn(language, x) : x);
 const fill = (s: string, of?: Put, as: (s: string | number) => string = String) =>
   of ? s.replace(/\{(\w+)\}/g, (all, k) => (of[k] === undefined ? all : as(of[k]!))) : s;
-/** A name, a price or an amount keeps its own order in a line that runs from the right: "$3.49/lb" (Unicode's FSI, PDI). */
-export const apart = (s: string | number) => (along > 0 || s === "" ? String(s) : `\u2068${s}\u2069`);
+/**
+ * A name, a price or an amount keeps its own order in a line that runs from the right: "$3.49/lb" (Unicode's FSI, PDI).
+ * One put together from such parts runs from the right itself (RLI): FSI would find no letter outside of its parts, and
+ * then takes it for English.
+ */
+export const apart = (s: string | number) =>
+  along > 0 || s === "" ? String(s) : `${/\u2069/.test(String(s)) ? "\u2067" : "\u2068"}${s}\u2069`;
 /** A text whose English has two meanings says which before a slash: "section/Household". */
 const plainly = (english: string) => english.replace(/^\w+\/(?=\S)/, "");
 const found = (english: string, n?: number) => {

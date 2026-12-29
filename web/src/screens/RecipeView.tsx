@@ -4,7 +4,7 @@ import { linkOf } from "../../../shared/links.ts";
 import { itemFor, scaleLine, servingsOf } from "../../../shared/purchase.ts";
 import { crossedOff, finishCooking, noteCooking, setCrossed } from "../cooking.ts";
 import { recipeCost } from "../costs.ts";
-import { sums, moneyIn } from "../format.ts";
+import { categoriesSaid, sums, moneyIn } from "../format.ts";
 import { figures } from "../locale.ts";
 import { useWakeLock } from "../hooks.ts";
 import { called, namesOf } from "../overlay.ts";
@@ -70,13 +70,13 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
               <button
                 className="plain recipe-cat"
                 aria-haspopup="dialog"
-                aria-label={recipe.tags ? commas(t("Edit categories"), recipe.tags) : t("Add category")}
+                aria-label={recipe.tags ? commas(t("Edit categories"), categoriesSaid(recipe.tags)) : t("Add category")}
                 onClick={() => setSorting(true)}
               >
-                {recipe.tags ? <Typed>{recipe.tags}</Typed> : t("Add category")}
+                {recipe.tags ? <Typed>{categoriesSaid(recipe.tags)}</Typed> : t("Add category")}
               </button>
             ) : (
-              recipe.tags && <Typed>{recipe.tags}</Typed>
+              recipe.tags && <Typed>{categoriesSaid(recipe.tags)}</Typed>
             ),
             page ? (
               <a className="plain-link" href={page.href} target="_blank" rel="noreferrer">

@@ -5,6 +5,19 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.24.0, December 29, 2026
+
+New:
+
+- The app is in Vietnamese, Japanese, Korean and Arabic, translated automatically. In Arabic it runs from right to left. It reads lists and
+  recipes in all four, with their own units, such as the lạng and the 근.
+
+Fixed:
+
+- In Japanese and Korean, a button beside a longer text could be squeezed to one letter per line.
+- In a language that runs from right to left, an amount such as "2 lb" was shown with its unit first.
+- Store names in another script than the app's sat at another height than the tabs beside them.
+
 ## 1.23.0, December 29, 2026
 
 New:

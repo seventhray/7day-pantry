@@ -16,6 +16,7 @@ import { RecipeView } from "./RecipeView.tsx";
 import { useBack } from "./Sheet.tsx";
 import { useSome } from "./some.tsx";
 import { wordsOf } from "../recipe-words.ts";
+import { categoriesSaid } from "../format.ts";
 import { t, w, many } from "../words.ts";
 import { rich } from "./rich.tsx";
 
@@ -283,7 +284,7 @@ export function RecipeBox({ onImport }: { onImport: () => void }) {
                       r.servings && <Written>{r.servings}</Written>,
                       (!r.partial || !!r.ingredients) &&
                         many(r.ingredients ? r.ingredients.split("\n").length : 0, "{n} ingredient", "{n} ingredients"),
-                      r.tags && <Typed>{r.tags}</Typed>,
+                      r.tags && <Typed>{categoriesSaid(r.tags)}</Typed>,
                     ]}
                   />
                 </span>

@@ -1,0 +1,6156 @@
+# 7day Pantry, the texts of the app. Each has its English (msgid) and its translation (msgstr).
+# Keep every {name} in braces as it is. docs/WRITING.md says how the texts should read.
+msgid ""
+msgstr ""
+"Project-Id-Version: 7day Pantry\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Words: household = gia đình; shopping list = danh sách đi chợ; item = món; store = cửa hàng; section (of a store) = quầy; recipe = công thức; ingredient = nguyên liệu; meal plan = kế hoạch bữa ăn; receipt (from a store) = hóa đơn; recovery code = mã khôi phục; invite code = mã mời; device = thiết bị; admin = quản trị viên; backup = bản sao lưu; sign out = đăng xuất; to scan = quét; to sync = đồng bộ; server = máy chủ; encrypted = được mã hóa; Settings (the screen) = Cài đặt; price per unit = đơn giá\n"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom right"
+msgstr "Dưới bên phải"
+
+#: add-spot.ts
+msgid "Bottom middle"
+msgstr "Dưới ở giữa"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Bottom left"
+msgstr "Dưới bên trái"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Right side"
+msgstr "Cạnh phải"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Left side"
+msgstr "Cạnh trái"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top right"
+msgstr "Trên bên phải"
+
+#: add-spot.ts
+msgid "Top middle"
+msgstr "Trên ở giữa"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: add-spot.ts
+msgid "Top left"
+msgstr "Trên bên trái"
+
+#: bought.ts
+#, python-brace-format
+msgid "{date} at {store}"
+msgstr "{date} tại {store}"
+
+#: colors.ts
+msgid "Violet"
+msgstr "Tím"
+
+#: colors.ts
+msgid "Olive"
+msgstr "Xanh ô liu"
+
+#: colors.ts
+msgid "Magenta"
+msgstr "Hồng cánh sen"
+
+#: colors.ts
+msgid "Orange"
+msgstr "Cam"
+
+#: colors.ts
+msgid "Cherenkov blue"
+msgstr "Xanh Cherenkov"
+
+#: colors.ts
+msgid "Green"
+msgstr "Xanh lá"
+
+#: colors.ts
+msgid "Slate"
+msgstr "Xám đá"
+
+#: days.ts
+#: screens/History.tsx
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+msgid "Today"
+msgstr "Hôm nay"
+
+#: days.ts
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Bananas"
+msgstr "Chuối"
+
+#: demo.ts
+msgid "Avocados"
+msgstr "Bơ trái"
+
+#: demo.ts
+msgid "ripe"
+msgstr "chín"
+
+#: demo.ts
+msgid "Baby spinach"
+msgstr "Rau bina non"
+
+#: demo.ts
+msgid "Cherry tomatoes"
+msgstr "Cà chua bi"
+
+#: demo.ts
+msgid "Chicken thighs"
+msgstr "Đùi gà"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Whole milk"
+msgstr "Sữa tươi nguyên kem"
+
+#: demo.ts
+msgid "Greek yogurt"
+msgstr "Sữa chua Hy Lạp"
+
+#: demo.ts
+msgid "plain"
+msgstr "không đường"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Sourdough bread"
+msgstr "Bánh mì men chua"
+
+#: demo.ts
+#: screens/Access.tsx
+msgid "Olive oil"
+msgstr "Dầu ô liu"
+
+#: demo.ts
+msgid "Coffee beans"
+msgstr "Cà phê hạt"
+
+#: demo.ts
+msgid "Lemon Chicken with Potatoes"
+msgstr "Gà nướng chanh với khoai tây"
+
+#: demo.ts
+#: screens/RecipeEditor.tsx
+msgid "4 servings"
+msgstr "4 phần"
+
+#: demo.ts
+msgid "Dinner, Family Favorites"
+msgstr "Bữa tối, Món cả nhà thích"
+
+#: demo.ts
+msgid ""
+"2 lb chicken thighs\n"
+"1 1/2 lb small potatoes, halved\n"
+"2 lemons\n"
+"4 cloves garlic, minced\n"
+"3 tbsp olive oil\n"
+"1 tsp dried oregano\n"
+"Salt and pepper"
+msgstr ""
+"1 kg đùi gà\n"
+"700 g khoai tây nhỏ, cắt đôi\n"
+"2 quả chanh vàng\n"
+"4 tép tỏi, băm nhỏ\n"
+"3 muỗng canh dầu ô liu\n"
+"1 muỗng cà phê lá oregano khô\n"
+"Muối và tiêu"
+
+#: demo.ts
+msgid ""
+"Heat the oven to 425°F.\n"
+"Toss the potatoes with half of the oil and a pinch of salt on a large sheet pan.\n"
+"Mix the juice of one lemon with the garlic, oregano and the rest of the oil. Coat the chicken.\n"
+"Set the chicken on the potatoes. Slice the other lemon and add it to the pan.\n"
+"Roast for 40 to 45 minutes, until the chicken reaches 175°F."
+msgstr ""
+"Làm nóng lò ở 220°C.\n"
+"Trộn khoai tây với một nửa phần dầu và một nhúm muối trên khay nướng lớn.\n"
+"Trộn nước cốt một quả chanh với tỏi, oregano và phần dầu còn lại. Phết đều lên gà.\n"
+"Xếp gà lên khoai tây. Cắt lát quả chanh còn lại rồi cho vào khay.\n"
+"Nướng 40 đến 45 phút, đến khi phần thịt gà đạt 80°C."
+
+#: demo.ts
+msgid "Leftovers are good in a salad."
+msgstr "Phần còn lại trộn salad rất ngon."
+
+#: demo.ts
+msgid "Black Bean Tacos"
+msgstr "Taco đậu đen"
+
+#: demo.ts
+msgid "Dinner, Quick"
+msgstr "Bữa tối, Nhanh"
+
+#: demo.ts
+msgid ""
+"2 cans black beans\n"
+"8 corn tortillas\n"
+"1 avocado\n"
+"1 lime\n"
+"1 cup salsa"
+msgstr ""
+"2 lon đậu đen\n"
+"8 bánh tortilla ngô\n"
+"1 quả bơ\n"
+"1 quả chanh xanh\n"
+"1 cốc sốt salsa"
+
+#: demo.ts
+msgid ""
+"Drain the beans and warm them with half of the salsa.\n"
+"Heat the tortillas in a dry pan.\n"
+"Fill them with beans, sliced avocado and the rest of the salsa. Squeeze the lime over the top."
+msgstr ""
+"Để ráo đậu rồi hâm nóng với một nửa phần salsa.\n"
+"Làm nóng bánh tortilla trên chảo khô.\n"
+"Cho đậu, bơ cắt lát và phần salsa còn lại vào bánh. Vắt chanh lên trên."
+
+#: demo.ts
+msgid "Tomato Soup"
+msgstr "Súp cà chua"
+
+#: demo.ts
+msgid "6 servings"
+msgstr "6 phần"
+
+#: demo.ts
+msgid "Lunch, Soups"
+msgstr "Bữa trưa, Súp"
+
+#: demo.ts
+msgid ""
+"2 cans whole tomatoes\n"
+"1 onion, chopped\n"
+"2 tbsp butter\n"
+"2 cups vegetable broth\n"
+"1/2 cup cream"
+msgstr ""
+"2 lon cà chua nguyên quả\n"
+"1 củ hành tây, cắt nhỏ\n"
+"2 muỗng canh bơ\n"
+"500 ml nước dùng rau củ\n"
+"120 ml kem tươi"
+
+#: demo.ts
+msgid ""
+"Cook the onion in the butter until soft, about 8 minutes.\n"
+"Add the tomatoes and broth. Simmer for 20 minutes.\n"
+"Blend until smooth, then stir in the cream."
+msgstr ""
+"Xào hành tây với bơ đến khi mềm, khoảng 8 phút.\n"
+"Cho cà chua và nước dùng vào. Đun nhỏ lửa 20 phút.\n"
+"Xay nhuyễn rồi khuấy kem vào."
+
+#: demo.ts
+msgid "Vegetable Fried Rice"
+msgstr "Cơm chiên rau củ"
+
+#: demo.ts
+msgid ""
+"3 cups cooked rice\n"
+"2 eggs\n"
+"1 cup frozen peas\n"
+"2 carrots, diced\n"
+"3 tbsp soy sauce\n"
+"1 tbsp vegetable oil"
+msgstr ""
+"3 chén cơm\n"
+"2 quả trứng\n"
+"150 g đậu Hà Lan đông lạnh\n"
+"2 củ cà rốt, cắt hạt lựu\n"
+"3 muỗng canh nước tương\n"
+"1 muỗng canh dầu ăn"
+
+#: demo.ts
+msgid ""
+"Fry the carrots in the oil for 4 minutes. Add the peas.\n"
+"Push the vegetables aside and scramble the eggs in the pan.\n"
+"Add the rice and soy sauce. Stir until everything is hot."
+msgstr ""
+"Xào cà rốt với dầu trong 4 phút. Cho đậu Hà Lan vào.\n"
+"Gạt rau củ sang một bên rồi khuấy trứng trong chảo.\n"
+"Cho cơm và nước tương vào. Đảo đến khi nóng đều."
+
+#: demo.ts
+msgid "Spinach and Feta Omelet"
+msgstr "Trứng ốp lết rau bina và phô mai feta"
+
+#: demo.ts
+msgid "2 servings"
+msgstr "2 phần"
+
+#: demo.ts
+msgid "Breakfast, Quick"
+msgstr "Bữa sáng, Nhanh"
+
+#: demo.ts
+msgid ""
+"4 eggs\n"
+"2 cups baby spinach\n"
+"1/2 cup feta cheese\n"
+"1 tbsp butter"
+msgstr ""
+"4 quả trứng\n"
+"60 g rau bina non\n"
+"70 g phô mai feta\n"
+"1 muỗng canh bơ"
+
+#: demo.ts
+msgid ""
+"Cook the spinach in the butter until it wilts.\n"
+"Pour in the beaten eggs. Cook until almost set.\n"
+"Add the feta and fold."
+msgstr ""
+"Xào rau bina với bơ đến khi mềm.\n"
+"Đổ trứng đã đánh vào. Chiên đến khi gần chín.\n"
+"Cho phô mai feta vào rồi gập lại."
+
+#: demo.ts
+msgid "Banana Oat Pancakes"
+msgstr "Bánh kếp chuối yến mạch"
+
+#: demo.ts
+msgid "3 servings"
+msgstr "3 phần"
+
+#: demo.ts
+msgid "Breakfast, Family Favorites"
+msgstr "Bữa sáng, Món cả nhà thích"
+
+#: demo.ts
+msgid ""
+"2 bananas\n"
+"2 eggs\n"
+"1 cup rolled oats\n"
+"1/2 cup milk\n"
+"1 tsp cinnamon"
+msgstr ""
+"2 quả chuối\n"
+"2 quả trứng\n"
+"90 g yến mạch\n"
+"120 ml sữa\n"
+"1 muỗng cà phê bột quế"
+
+#: demo.ts
+msgid ""
+"Blend everything until smooth.\n"
+"Cook small pancakes in a lightly oiled pan, about 2 minutes on each side."
+msgstr ""
+"Xay nhuyễn tất cả.\n"
+"Chiên từng bánh nhỏ trên chảo phết ít dầu, mỗi mặt khoảng 2 phút."
+
+#: demo.ts
+msgid "Overnight Oats"
+msgstr "Yến mạch ngâm qua đêm"
+
+#: demo.ts
+msgid "Breakfast"
+msgstr "Bữa sáng"
+
+#: demo.ts
+msgid ""
+"1 cup rolled oats\n"
+"1 cup milk\n"
+"1/2 cup Greek yogurt\n"
+"1 tbsp honey"
+msgstr ""
+"90 g yến mạch\n"
+"240 ml sữa\n"
+"120 g sữa chua Hy Lạp\n"
+"1 muỗng canh mật ong"
+
+#: demo.ts
+msgid ""
+"Stir everything together in a jar.\n"
+"Chill overnight."
+msgstr ""
+"Khuấy đều tất cả trong hũ.\n"
+"Để tủ lạnh qua đêm."
+
+#: demo.ts
+msgid "Leftovers"
+msgstr "Đồ ăn còn lại"
+
+#: demo.ts
+msgid "Pizza night"
+msgstr "Tối ăn pizza"
+
+#: demo.ts
+msgid "Green Market"
+msgstr "Chợ Xanh"
+
+#: demo.ts
+msgid "Corner Grocer"
+msgstr "Tạp hóa Góc Phố"
+
+#: demo.ts
+msgid "Hardware store"
+msgstr "Cửa hàng kim khí"
+
+#: demo.ts
+msgid "Light bulbs"
+msgstr "Bóng đèn"
+
+#: demo.ts
+msgid "Picture hooks"
+msgstr "Móc treo tranh"
+
+#: format.ts
+msgid "today"
+msgstr "hôm nay"
+
+#: format.ts
+#: store/view.ts
+msgid "yesterday"
+msgstr "hôm qua"
+
+#: format.ts
+msgid "12 months"
+msgstr "12 tháng"
+
+#: format.ts
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} ngày"
+
+#. A number and its unit: 2 cans. Japanese has no space there, and Swahili has the unit first.
+#: format.ts
+#: parse.ts
+#, python-brace-format
+msgctxt "amount"
+msgid "{n} {unit}"
+msgstr "{n} {unit}"
+
+#: heard.ts
+msgid "This device is already in a household."
+msgstr "Thiết bị này đã ở trong một gia đình."
+
+#: heard.ts
+msgid "You are already in this household."
+msgstr "Bạn đã ở trong gia đình này."
+
+#: heard.ts
+#, python-brace-format
+msgid "You have {n} devices already: remove one first."
+msgstr "Bạn đã có {n} thiết bị: hãy gỡ một thiết bị trước."
+
+#: heard.ts
+msgid "This is your only device here."
+msgstr "Đây là thiết bị duy nhất của bạn ở đây."
+
+#: heard.ts
+msgid "This is your only device in the household. Leave the household instead."
+msgstr "Đây là thiết bị duy nhất của bạn trong gia đình. Hãy rời gia đình thay vì gỡ thiết bị."
+
+#: heard.ts
+msgid "This device is no longer in the household."
+msgstr "Thiết bị này không còn trong gia đình."
+
+#: heard.ts
+msgid "This version of the app is no longer supported. Close and reopen the app to update."
+msgstr "Phiên bản này không còn được hỗ trợ. Hãy đóng rồi mở lại ứng dụng để cập nhật."
+
+#: heard.ts
+msgid "This recovery code was used."
+msgstr "Mã khôi phục này đã được dùng."
+
+#: heard.ts
+msgid "This recovery code is invalid."
+msgstr "Mã khôi phục này không hợp lệ."
+
+#: heard.ts
+msgid "This invite has expired. Ask an admin for a new one."
+msgstr "Lời mời này đã hết hạn. Hãy xin quản trị viên lời mời mới."
+
+#: heard.ts
+msgid "This invite has ended."
+msgstr "Lời mời này không còn hiệu lực."
+
+#: heard.ts
+msgid "This invite has expired."
+msgstr "Lời mời này đã hết hạn."
+
+#: heard.ts
+msgid "This code has expired. Ask for a new one, or create one on your other device."
+msgstr "Mã này đã hết hạn. Hãy xin mã mới, hoặc tạo mã trên thiết bị khác của bạn."
+
+#: heard.ts
+msgid "This code has expired. Create a new one on your other device."
+msgstr "Mã này đã hết hạn. Hãy tạo mã mới trên thiết bị khác của bạn."
+
+#: heard.ts
+msgid "This code has ended."
+msgstr "Mã này không còn hiệu lực."
+
+#: heard.ts
+msgid "This device is not ready yet. Close and reopen the app, then try again."
+msgstr "Thiết bị này chưa sẵn sàng. Hãy đóng rồi mở lại ứng dụng và thử lại."
+
+#: heard.ts
+msgid "That household is not letting new people join."
+msgstr "Gia đình đó không nhận thêm người mới."
+
+#: heard.ts
+msgid "Someone else has joined your household. Open the invite again."
+msgstr "Có người khác vừa tham gia gia đình của bạn. Hãy mở lại lời mời."
+
+#: heard.ts
+#, python-brace-format
+msgid "Someone became an admin by themselves: for {n} days the admins before that stay."
+msgstr "Có người đã tự trở thành quản trị viên: các quản trị viên trước đó được giữ nguyên trong {n} ngày."
+
+#: heard.ts
+#, python-brace-format
+msgid "An admin of the household was here in the last {n} days."
+msgstr "Một quản trị viên của gia đình đã ở đây trong {n} ngày qua."
+
+#: heard.ts
+msgid "Promote someone else to admin first."
+msgstr "Hãy đặt người khác làm quản trị viên trước."
+
+#: heard.ts
+msgid "A household needs an admin: promote someone else first."
+msgstr "Gia đình cần có quản trị viên: hãy đặt người khác làm quản trị viên trước."
+
+#: heard.ts
+msgid "Only an admin of the household can do that."
+msgstr "Chỉ quản trị viên của gia đình mới làm được việc này."
+
+#: heard.ts
+msgid "Another device is encrypting the household."
+msgstr "Một thiết bị khác đang mã hóa gia đình."
+
+#: heard.ts
+msgid "This household is encrypted already."
+msgstr "Gia đình này đã được mã hóa."
+
+#: heard.ts
+msgid "No new households can be created today. Try again tomorrow."
+msgstr "Hôm nay không thể tạo thêm gia đình mới. Hãy thử lại vào ngày mai."
+
+#: heard.ts
+msgid "The household has reached today's limit. Its changes will sync tomorrow."
+msgstr "Gia đình đã đạt giới hạn hôm nay. Các thay đổi sẽ đồng bộ vào ngày mai."
+
+#: heard.ts
+msgid "That is a lot for one day; try again tomorrow."
+msgstr "Quá nhiều trong một ngày. Hãy thử lại vào ngày mai."
+
+#: heard.ts
+msgid "The household has no room left."
+msgstr "Gia đình đã hết dung lượng."
+
+#: heard.ts
+msgid "The household is too big."
+msgstr "Gia đình quá lớn."
+
+#: heard.ts
+msgid "That is too much for one change."
+msgstr "Quá nhiều cho một lần thay đổi."
+
+#: heard.ts
+#, python-brace-format
+msgid "Feedback is at most {n} characters."
+msgstr "Góp ý dài tối đa {n} ký tự."
+
+#: heard.ts
+msgid "Write something first."
+msgstr "Hãy viết gì đó trước."
+
+#: heard.ts
+msgid "That is not a website address."
+msgstr "Đó không phải là địa chỉ trang web."
+
+#: heard.ts
+msgid "That search address is not one on the store's website."
+msgstr "Địa chỉ tìm kiếm đó không thuộc trang web của cửa hàng."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} items."
+msgstr "Mỗi gia đình lưu tối đa {n} món."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} lists."
+msgstr "Mỗi gia đình lưu tối đa {n} danh sách."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} stores."
+msgstr "Mỗi gia đình lưu tối đa {n} cửa hàng."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} sections."
+msgstr "Mỗi gia đình lưu tối đa {n} quầy."
+
+#: heard.ts
+#, python-brace-format
+msgid "A household keeps at most {n} other names."
+msgstr "Mỗi gia đình lưu tối đa {n} tên khác."
+
+#: heard.ts
+#, python-brace-format
+msgid "An item has at most {n} other names."
+msgstr "Mỗi món có tối đa {n} tên khác."
+
+#: heard.ts
+#, python-brace-format
+msgid "A recipe box holds at most {n} recipes."
+msgstr "Hộp công thức chứa tối đa {n} công thức."
+
+#: heard.ts
+#, python-brace-format
+msgid "A name is at most {n} characters."
+msgstr "Tên dài tối đa {n} ký tự."
+
+#: heard.ts
+msgid "That price is too high."
+msgstr "Giá đó quá cao."
+
+#: heard.ts
+msgid "That total is too high."
+msgstr "Tổng đó quá cao."
+
+#: heard.ts
+msgid "The change did not come back."
+msgstr "Thay đổi không được phản hồi."
+
+#: heard.ts
+msgid "It did not get through."
+msgstr "Không gửi được."
+
+#: heard.ts
+msgid "Changes are missing on the server."
+msgstr "Máy chủ bị thiếu một số thay đổi."
+
+#: heard.ts
+msgid "Not syncing: the server has something that is not from this household."
+msgstr "Không đồng bộ: máy chủ có dữ liệu không thuộc gia đình này."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household than the invite."
+msgstr "Không đồng bộ: bản sao gia đình này trên máy chủ cũ hơn lời mời."
+
+#: heard.ts
+msgid "Not syncing: the server has an older copy of this household."
+msgstr "Không đồng bộ: máy chủ có bản sao cũ hơn của gia đình này."
+
+#: heard.ts
+msgid "Not syncing: the server has another copy of this household."
+msgstr "Không đồng bộ: máy chủ có một bản sao khác của gia đình này."
+
+#: heard.ts
+msgid "Not syncing: the server's times don't add up."
+msgstr "Không đồng bộ: thời gian trên máy chủ không khớp."
+
+#: heard.ts
+#: screens/Plight.tsx
+msgid "You were removed from the household."
+msgstr "Bạn đã bị xóa khỏi gia đình."
+
+#: heard.ts
+msgid "The household was deleted."
+msgstr "Gia đình đã bị xóa."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} days."
+msgstr "Máy chủ đã xóa gia đình của bạn vì không ai mở ứng dụng trong {n} ngày."
+
+#: heard.ts
+#, python-brace-format
+msgid "The server deleted your household because no one opened the app for {n} months."
+msgstr "Máy chủ đã xóa gia đình của bạn vì không ai mở ứng dụng trong {n} tháng."
+
+#: heard.ts
+msgid "Not available on this server."
+msgstr "Không có trên máy chủ này."
+
+#: heard.ts
+msgid "Not available in the demo."
+msgstr "Không có trong bản dùng thử."
+
+#: heard.ts
+msgid "No list or recipe found."
+msgstr "Không tìm thấy danh sách hay công thức nào."
+
+#: heard.ts
+msgid "That isn't a link."
+msgstr "Đó không phải là liên kết."
+
+#: heard.ts
+msgid "Recipe links must start with https://."
+msgstr "Liên kết công thức phải bắt đầu bằng https://."
+
+#: heard.ts
+msgid "That link points inside a private network."
+msgstr "Liên kết đó trỏ vào một mạng riêng."
+
+#: heard.ts
+msgid "That site doesn't let tools open its pages. Copy the recipe's text and paste it, or import a screenshot."
+msgstr "Trang đó không cho công cụ mở nội dung. Hãy sao chép rồi dán công thức, hoặc nhập ảnh chụp màn hình."
+
+#: heard.ts
+msgid "That page has no recipe the list can read. Copy the recipe's text and paste it instead."
+msgstr "Trang đó không có công thức nào đọc được. Hãy sao chép rồi dán công thức."
+
+#: heard.ts
+msgid "That page could not be read. Copy the recipe's text and paste it instead."
+msgstr "Không đọc được trang đó. Hãy sao chép rồi dán công thức."
+
+#: heard.ts
+msgid "Couldn't read that text."
+msgstr "Không đọc được văn bản đó."
+
+#: heard.ts
+#: store/imports.ts
+msgid "Couldn't read that file."
+msgstr "Không đọc được tệp đó."
+
+#: heard.ts
+msgid "Couldn't read it."
+msgstr "Không đọc được."
+
+#: heard.ts
+msgid "This receipt took too long to read. A long receipt reads faster in two photos, top half and bottom half."
+msgstr "Đọc hóa đơn này quá lâu. Hóa đơn dài đọc nhanh hơn khi chụp thành hai ảnh, nửa trên và nửa dưới."
+
+#: heard.ts
+msgid "The receipt could not be read. Try a sharper, flatter photo in good light."
+msgstr "Không đọc được hóa đơn. Hãy thử ảnh rõ và phẳng hơn, chụp nơi đủ sáng."
+
+#: heard.ts
+msgid "Took too long. Try again."
+msgstr "Quá lâu. Hãy thử lại."
+
+#: heard.ts
+msgid "Couldn't read it. Try a sharper picture."
+msgstr "Không đọc được. Hãy thử ảnh rõ hơn."
+
+#: heard.ts
+msgid "Took too long. Try a smaller file."
+msgstr "Quá lâu. Hãy thử tệp nhỏ hơn."
+
+#: heard.ts
+msgid "Couldn't send the receipt."
+msgstr "Không gửi được hóa đơn."
+
+#: heard.ts
+msgid "Couldn't read the receipt."
+msgstr "Không đọc được hóa đơn."
+
+#: heard.ts
+msgid "The photo is no longer available. Scan the receipt again."
+msgstr "Ảnh không còn nữa. Hãy quét lại hóa đơn."
+
+#: heard.ts
+msgid "Busy. Try again in a few minutes."
+msgstr "Đang bận. Hãy thử lại sau vài phút."
+
+#: heard.ts
+msgid "Several are being read already. Try again soon."
+msgstr "Đang đọc nhiều hóa đơn. Hãy thử lại sau ít phút."
+
+#: heard.ts
+msgid "Too many this hour. Try again later."
+msgstr "Quá nhiều trong giờ này. Hãy thử lại sau."
+
+#: heard.ts
+msgid "Too many searches. Try again in a minute."
+msgstr "Quá nhiều lượt tìm. Hãy thử lại sau một phút."
+
+#: heard.ts
+#: store/products.ts
+msgid "Search failed."
+msgstr "Tìm kiếm không thành công."
+
+#: link-copy.ts
+msgid "Link copied"
+msgstr "Đã sao chép liên kết"
+
+#: link-copy.ts
+msgid "Couldn't copy the link. Try again."
+msgstr "Không sao chép được liên kết. Hãy thử lại."
+
+#: main.tsx
+msgid "Opening the demo…"
+msgstr "Đang mở bản dùng thử…"
+
+#: screens/Access.tsx
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: screens/Access.tsx
+#: screens/Appearance.tsx
+msgid "System"
+msgstr "Hệ thống"
+
+#: screens/Access.tsx
+msgid "Translations are automatic and may contain mistakes."
+msgstr "Bản dịch được tạo tự động và có thể có lỗi."
+
+#: screens/Access.tsx
+#: screens/Wording.tsx
+msgid "Improve a translation"
+msgstr "Cải thiện bản dịch"
+
+#: screens/Access.tsx
+msgid "Additional receipt language"
+msgstr "Ngôn ngữ hóa đơn bổ sung"
+
+#: screens/Access.tsx
+msgctxt "language"
+msgid "None"
+msgstr "Không có"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "This device also reads receipts in this language. The download is {size} MB."
+msgstr "Thiết bị này cũng đọc hóa đơn bằng ngôn ngữ này. Dung lượng tải là {size} MB."
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "Text size: {value}%"
+msgstr "Cỡ chữ: {value}%"
+
+#: screens/Access.tsx
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: screens/Access.tsx
+msgid "for pancakes"
+msgstr "để làm bánh kếp"
+
+#: screens/Access.tsx
+msgid "sliced"
+msgstr "cắt lát"
+
+#: screens/Access.tsx
+msgid "Carrots"
+msgstr "Cà rốt"
+
+#: screens/Access.tsx
+msgid "Eggs"
+msgstr "Trứng"
+
+#: screens/Access.tsx
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+#: screens/Access.tsx
+msgid "Smaller text"
+msgstr "Chữ nhỏ hơn"
+
+#: screens/Access.tsx
+#, python-brace-format
+msgid "{value} percent"
+msgstr "{value} phần trăm"
+
+#: screens/Access.tsx
+msgid "Larger text"
+msgstr "Chữ lớn hơn"
+
+#: screens/Access.tsx
+msgid "100% is system default."
+msgstr "100% là mặc định của hệ thống."
+
+#: screens/Access.tsx
+msgid "Restart to apply"
+msgstr "Khởi động lại để áp dụng"
+
+#: screens/Access.tsx
+msgid "+ button position"
+msgstr "Vị trí nút +"
+
+#: screens/Access.tsx
+#: screens/Menu.tsx
+msgid "Language and Accessibility"
+msgstr "Ngôn ngữ và trợ năng"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{name} is now {now}, and was {before}"
+msgstr "{name} hiện là {now}, trước đó là {before}"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Added {last}"
+msgstr "Đã thêm {last}"
+
+#: screens/AddBox.tsx
+msgid "Add an item"
+msgstr "Thêm món"
+
+#: screens/AddBox.tsx
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Lists.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/Stores.tsx
+#: screens/Welcome.tsx
+msgid "Add"
+msgstr "Thêm"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} was already on the list. It is now {now}, and was {before}."
+msgstr "{item} đã có trong danh sách. Hiện là {now}, trước đó là {before}."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added {when}."
+msgstr "{item} đã có trong danh sách, thêm {when}."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by you {when}."
+msgstr "{item} đã có trong danh sách, bạn thêm {when}."
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{item} is already on the list, added by {person} {when}."
+msgstr "{item} đã có trong danh sách, {person} thêm {when}."
+
+#: screens/AddBox.tsx
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/ListScreen.tsx
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#: screens/AddBox.tsx
+msgid "Add one more"
+msgstr "Thêm một nữa"
+
+#: screens/AddBox.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Dismiss"
+msgstr "Đóng"
+
+#: screens/AddBox.tsx
+#: screens/Import.tsx
+#: screens/Receipt.tsx
+msgid "on list"
+msgstr "đã có"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "Add an item to {listName}"
+msgstr "Thêm món vào {listName}"
+
+#: screens/AddBox.tsx
+msgid "Add an item (drag to move)"
+msgstr "Thêm món (kéo để di chuyển)"
+
+#: screens/AddBox.tsx
+#: screens/AddIngredients.tsx
+#: screens/History.tsx
+#, python-brace-format
+msgid "Add to {list}"
+msgstr "Thêm vào {list}"
+
+#: screens/AddBox.tsx
+#: screens/History.tsx
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "History"
+msgstr "Lịch sử"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "Đã cập nhật {list}: {n} món."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "{list} đã có đủ nguyên liệu."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "Số lần nấu {title}"
+
+#: screens/AddIngredients.tsx
+msgid "Cook"
+msgstr "Nấu ăn"
+
+#: screens/AddIngredients.tsx
+msgid "Fewer times"
+msgstr "Ít lần hơn"
+
+#: screens/AddIngredients.tsx
+msgid "More times"
+msgstr "Nhiều lần hơn"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "On list: {as}"
+msgstr "Trong danh sách: {as}"
+
+#: screens/AddIngredients.tsx
+#: screens/Receipt.tsx
+msgid "On list"
+msgstr "Có trong danh sách"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "Thêm vào {list}"
+
+#: screens/AddIngredients.tsx
+msgid "the list has enough"
+msgstr "danh sách đã đủ"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "hiện {amount}"
+
+#: screens/AddIngredients.tsx
+msgid "new"
+msgstr "mới"
+
+#: screens/AddIngredients.tsx
+#: screens/Import.tsx
+msgid "Add to which list"
+msgstr "Thêm vào danh sách nào"
+
+#: screens/AddIngredients.tsx
+msgid "Choose a list"
+msgstr "Chọn danh sách"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "Thêm {n} vào {list}"
+
+#: screens/AddIngredients.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RenameInRecipes.tsx
+#: screens/Tour.tsx
+msgid "Skip"
+msgstr "Bỏ qua"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+msgid "Help test the Android app."
+msgstr "Giúp thử nghiệm ứng dụng Android."
+
+#: screens/AndroidTest.tsx
+msgid "Use the same Google account for both steps."
+msgstr "Dùng cùng một tài khoản Google cho cả hai bước."
+
+#: screens/AndroidTest.tsx
+msgid "1. Join group"
+msgstr "1. Vào nhóm"
+
+#: screens/AndroidTest.tsx
+msgid "2. Get app"
+msgstr "2. Tải ứng dụng"
+
+#: screens/AndroidTest.tsx
+#: screens/ListScreen.tsx
+#: screens/Offers.tsx
+msgid "Not now"
+msgstr "Để sau"
+
+#: screens/App.tsx
+msgid "Joining…"
+msgstr "Đang tham gia…"
+
+#: screens/App.tsx
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Mã khôi phục"
+
+#: screens/App.tsx
+#: screens/ListScreen.tsx
+msgid "This is a demo. Changes aren't saved."
+msgstr "Đây là bản dùng thử. Các thay đổi không được lưu."
+
+#: screens/App.tsx
+msgid "Exit"
+msgstr "Thoát"
+
+#: screens/Appearance.tsx
+msgid "Light"
+msgstr "Sáng"
+
+#: screens/Appearance.tsx
+msgid "Dark"
+msgstr "Tối"
+
+#: screens/Appearance.tsx
+msgid "Black"
+msgstr "Đen"
+
+#: screens/Appearance.tsx
+msgid "Not a hex code yet."
+msgstr "Chưa phải mã hex."
+
+#: screens/Appearance.tsx
+msgid "Not RGB numbers yet."
+msgstr "Chưa phải số RGB."
+
+#: screens/Appearance.tsx
+msgid "Brightness"
+msgstr "Độ sáng"
+
+#: screens/Appearance.tsx
+msgid "Color theme"
+msgstr "Bảng màu"
+
+#: screens/Appearance.tsx
+msgid "Vibrant"
+msgstr "Rực rỡ"
+
+#: screens/Appearance.tsx
+msgid "Default"
+msgstr "Mặc định"
+
+#: screens/Appearance.tsx
+msgid "Muted"
+msgstr "Dịu"
+
+#: screens/Appearance.tsx
+msgid "Tinted"
+msgstr "Pha màu"
+
+#: screens/Appearance.tsx
+msgid "Material"
+msgstr "Material"
+
+#: screens/Appearance.tsx
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+#: screens/Appearance.tsx
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+#: screens/Appearance.tsx
+msgid "Hex"
+msgstr "Hex"
+
+#: screens/Appearance.tsx
+msgid "RGB"
+msgstr "RGB"
+
+#: screens/Appearance.tsx
+#, python-brace-format
+msgid "Shown as {shown} so text stays readable."
+msgstr "Hiển thị là {shown} để chữ dễ đọc."
+
+#: screens/Appearance.tsx
+msgid "User interface"
+msgstr "Giao diện"
+
+#: screens/Appearance.tsx
+msgid "Compact"
+msgstr "Gọn"
+
+#: screens/Appearance.tsx
+msgid "Spacious"
+msgstr "Thoáng"
+
+#: screens/Appearance.tsx
+#: screens/Menu.tsx
+msgid "Appearance"
+msgstr "Hình thức"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+#: screens/Tour.tsx
+msgid "Lists"
+msgstr "Danh sách"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Tour.tsx
+msgid "Plan"
+msgstr "Kế hoạch"
+
+#: screens/BottomBar.tsx
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Tour.tsx
+msgid "Shop"
+msgstr "Đi chợ"
+
+#: screens/BottomBar.tsx
+#: screens/Meals.tsx
+#: screens/Tour.tsx
+msgid "Meals"
+msgstr "Bữa ăn"
+
+#: screens/BottomBar.tsx
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/Recipes.tsx
+#: screens/Tour.tsx
+msgid "Recipes"
+msgstr "Công thức"
+
+#: screens/BottomBar.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: screens/Tour.tsx
+msgid "More"
+msgstr "Khác"
+
+#: screens/BottomBar.tsx
+msgid "Sections"
+msgstr "Quầy"
+
+#: screens/Categories.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} recipe"
+msgid_plural "{n} recipes"
+msgstr[0] "{n} công thức"
+
+#: screens/Categories.tsx
+#: screens/Meals.tsx
+msgid "Category"
+msgstr "Danh mục"
+
+#: screens/Categories.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/fields.tsx
+msgid "All"
+msgstr "Tất cả"
+
+#: screens/Categories.tsx
+msgid "Uncategorized"
+msgstr "Chưa phân loại"
+
+#: screens/Categories.tsx
+#: screens/RecipeView.tsx
+msgid "Edit categories"
+msgstr "Sửa danh mục"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Renamed {from}"
+msgstr "Đã đổi tên {from}"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Deleted {from}"
+msgstr "Đã xóa {from}"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{n} recipe had no room for the longer name."
+msgid_plural "{n} recipes had no room for the longer name."
+msgstr[0] "{n} công thức không đủ chỗ cho tên dài hơn."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "{other} already exists. Move the {n} recipe in {from} there?"
+msgid_plural "{other} already exists. Move the {n} recipes in {from} there?"
+msgstr[0] "{other} đã có. Chuyển {n} công thức trong {from} sang đó?"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Move"
+msgstr "Chuyển"
+
+#: screens/Categories.tsx
+msgid "Categories"
+msgstr "Danh mục"
+
+#: screens/Categories.tsx
+msgid "You can edit categories once all recipes have loaded."
+msgstr "Bạn có thể sửa danh mục khi tất cả công thức đã tải xong."
+
+#: screens/Categories.tsx
+msgid "No categories yet. Add them when you edit a recipe."
+msgstr "Chưa có danh mục. Hãy thêm khi sửa công thức."
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Name of the category {name}"
+msgstr "Tên của danh mục {name}"
+
+#: screens/Categories.tsx
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {name}"
+msgstr "Xóa {name}"
+
+#: screens/Categories.tsx
+#: screens/EditItem.tsx
+#: screens/Household.tsx
+#: screens/Lists.tsx
+#: screens/Plight.tsx
+#: screens/Recipes.tsx
+msgid "Delete"
+msgstr "Xóa"
+
+#: screens/Categories.tsx
+#, python-brace-format
+msgid "Delete {name}? It will be removed from {n} recipe. The recipes themselves stay."
+msgid_plural "Delete {name}? It will be removed from {n} recipes. The recipes themselves stay."
+msgstr[0] "Xóa {name}? Danh mục này sẽ được gỡ khỏi {n} công thức. Các công thức vẫn được giữ."
+
+#: screens/Categories.tsx
+msgid "New category"
+msgstr "Danh mục mới"
+
+#: screens/Categories.tsx
+#: screens/RecipeView.tsx
+msgid "Add category"
+msgstr "Thêm danh mục"
+
+#: screens/Categories.tsx
+msgid "This recipe has no room for another category."
+msgstr "Công thức này không thể có thêm danh mục."
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/PlanSheet.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "Hủy"
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "Lưu"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Dùng mã này để đăng nhập nếu bạn không còn dùng được thiết bị này."
+
+#: screens/Codes.tsx
+msgid "Without it or another signed-in device, households can't be recovered."
+msgstr "Nếu không có mã này hoặc một thiết bị khác đã đăng nhập, gia đình không thể khôi phục được."
+
+#: screens/Codes.tsx
+msgid "Without it, someone else in the household has to invite you again."
+msgstr "Nếu không có mã này, người khác trong gia đình phải mời lại bạn."
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Copied"
+msgstr "Đã sao chép"
+
+#: screens/Codes.tsx
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+#: screens/Welcome.tsx
+msgid "Copy"
+msgstr "Sao chép"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "7day Pantry recovery code: {code}"
+msgstr "Mã khôi phục 7day Pantry: {code}"
+
+#: screens/Codes.tsx
+#: screens/Welcome.tsx
+msgid "Share"
+msgstr "Chia sẻ"
+
+#: screens/Codes.tsx
+msgid "Save it somewhere it can't be lost or stolen."
+msgstr "Hãy lưu ở nơi không thể bị mất hay bị lấy cắp."
+
+#: screens/Codes.tsx
+msgid "Enter the last four characters"
+msgstr "Nhập bốn ký tự cuối"
+
+#: screens/Codes.tsx
+msgid "Once you've saved it"
+msgstr "Khi bạn đã lưu mã"
+
+#: screens/Codes.tsx
+#: screens/Receipt.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+#: screens/Tour.tsx
+msgid "Done"
+msgstr "Xong"
+
+#: screens/Codes.tsx
+msgid "Later"
+msgstr "Để sau"
+
+#: screens/Codes.tsx
+msgid "Your other device is now signed in."
+msgstr "Thiết bị khác của bạn đã đăng nhập."
+
+#: screens/Codes.tsx
+msgid "This code has expired."
+msgstr "Mã này đã hết hạn."
+
+#: screens/Codes.tsx
+msgid "Sign in on another device or in a browser."
+msgstr "Đăng nhập trên thiết bị khác hoặc trong trình duyệt."
+
+#: screens/Codes.tsx
+msgid "Add a device"
+msgstr "Thêm thiết bị"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "On the other device, go to {host} and enter this code, or scan the QR code."
+msgstr "Trên thiết bị kia, vào {host} rồi nhập mã này, hoặc quét mã QR."
+
+#: screens/Codes.tsx
+msgid "QR code for your other device"
+msgstr "Mã QR cho thiết bị khác của bạn"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Welcome.tsx
+msgid "Code"
+msgstr "Mã"
+
+#: screens/Codes.tsx
+#, python-brace-format
+msgid "Expires at {time}. Can be used once. Anyone with this code can sign in as you."
+msgstr "Hết hạn lúc {time}. Dùng được một lần. Bất kỳ ai có mã này đều có thể đăng nhập bằng tài khoản của bạn."
+
+#: screens/Codes.tsx
+msgid "Turn off this device code"
+msgstr "Tắt mã thiết bị này"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
+#: screens/Meals.tsx
+msgid "Turn off"
+msgstr "Tắt"
+
+#: screens/ColorPicker.tsx
+msgid "Shade"
+msgstr "Sắc độ"
+
+#: screens/ColorPicker.tsx
+#, python-brace-format
+msgid "Strength {strength}, brightness {brightness}"
+msgstr "Độ đậm {strength}, độ sáng {brightness}"
+
+#: screens/ColorPicker.tsx
+msgid "Hue"
+msgstr "Tông màu"
+
+#: screens/Crash.tsx
+msgid "Something went wrong"
+msgstr "Đã xảy ra lỗi"
+
+#: screens/Crash.tsx
+msgid "Changes made on this device are saved."
+msgstr "Các thay đổi trên thiết bị này đã được lưu."
+
+#: screens/Crash.tsx
+msgid "Reload"
+msgstr "Tải lại"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Send error reports? They exclude your account and household IDs."
+msgstr "Gửi báo cáo lỗi? Báo cáo không có mã tài khoản và mã gia đình của bạn."
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+msgid "Allow"
+msgstr "Cho phép"
+
+#: screens/Crash.tsx
+#: screens/ListScreen.tsx
+#: screens/Settings.tsx
+msgid "No"
+msgstr "Không"
+
+#: screens/Crash.tsx
+msgid "A report is sent automatically."
+msgstr "Báo cáo được gửi tự động."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{n} ingredient"
+msgid_plural "{n} ingredients"
+msgstr[0] "{n} nguyên liệu"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept both: {a}."
+msgstr "Đã giữ cả hai: {a}."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Kept {a} and {b}."
+msgstr "Đã giữ {a} và {b}."
+
+#: screens/Duplicates.tsx
+msgid "Duplicates"
+msgstr "Trùng lặp"
+
+#: screens/Duplicates.tsx
+msgid "Look for"
+msgstr "Tìm"
+
+#: screens/Duplicates.tsx
+msgid "Items"
+msgstr "Món"
+
+#: screens/Duplicates.tsx
+msgid "Loading the recipes…"
+msgstr "Đang tải công thức…"
+
+#: screens/Duplicates.tsx
+msgid "Comparing…"
+msgstr "Đang so sánh…"
+
+#: screens/Duplicates.tsx
+msgid "No duplicates found."
+msgstr "Không tìm thấy mục trùng lặp."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged {from} into {to}."
+msgstr "Đã gộp {from} vào {to}."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Show {kept} kept"
+msgstr "Hiện {kept} mục đã giữ"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {n} time"
+msgid_plural "added {n} times"
+msgstr[0] "đã thêm {n} lần"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "on {list}"
+msgstr "trong {list}"
+
+#: screens/Duplicates.tsx
+#: screens/fields.tsx
+msgid "the list"
+msgstr "danh sách"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "{name} and {name2}"
+msgstr "{name} và {name2}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "What to do with {name} and {name2}"
+msgstr "Làm gì với {name} và {name2}"
+
+#: screens/Duplicates.tsx
+msgid "Keep both"
+msgstr "Giữ cả hai"
+
+#: screens/Duplicates.tsx
+#: screens/EditItem.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Row.tsx
+msgid "Merge"
+msgstr "Gộp"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+msgid "Name to keep"
+msgstr "Tên giữ lại"
+
+#: screens/Duplicates.tsx
+#: screens/ListScreen.tsx
+#: screens/Row.tsx
+msgid "Keep"
+msgstr "Giữ"
+
+#: screens/Duplicates.tsx
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{from} becomes an alternate name for {to}. Its products, prices and purchases move there. This can't be undone."
+msgstr "{from} trở thành tên khác của {to}. Sản phẩm, giá và lần mua của món này được chuyển sang đó. Không thể hoàn tác."
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge into {to}"
+msgstr "Gộp vào {to}"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "added {date}"
+msgstr "thêm {date}"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same name"
+msgstr "Cùng tên"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Same page"
+msgstr "Cùng trang"
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{shared} of {n} ingredient the same"
+msgid_plural "{shared} of {n} ingredients the same"
+msgstr[0] "{shared} trên {n} nguyên liệu giống nhau"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merged into {whole}."
+msgstr "Đã gộp vào {whole}."
+
+#: screens/Duplicates.tsx
+msgid "Renamed."
+msgstr "Đã đổi tên."
+
+#: screens/Duplicates.tsx
+#: screens/ImportRecipes.tsx
+msgid "Rename"
+msgstr "Đổi tên"
+
+#: screens/Duplicates.tsx
+msgid "First"
+msgstr "Thứ nhất"
+
+#: screens/Duplicates.tsx
+msgid "Second"
+msgstr "Thứ hai"
+
+#: screens/Duplicates.tsx
+#, python-brace-format
+msgid "Merge {name} and {name2}"
+msgstr "Gộp {name} và {name2}"
+
+#: screens/Duplicates.tsx
+msgid "Second name"
+msgstr "Tên thứ hai"
+
+#: screens/Duplicates.tsx
+msgid "First name"
+msgstr "Tên thứ nhất"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge {from} into {name}? Its products, prices and purchases move to {name}. This can't be undone."
+msgstr "Gộp {from} vào {name}? Sản phẩm, giá và lần mua của món này được chuyển sang {name}. Không thể hoàn tác."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "{taken} is an alternate name for {name}. Use it for {name2} instead?"
+msgstr "{taken} là tên khác của {name}. Dùng cho {name2} thay thế?"
+
+#: screens/EditItem.tsx
+msgid "Also called"
+msgstr "Còn gọi là"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Gỡ {name}"
+
+#: screens/EditItem.tsx
+msgid "Add alternate name"
+msgstr "Thêm tên khác"
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Name"
+msgstr "Tên"
+
+#: screens/EditItem.tsx
+msgid "Merge with another item"
+msgstr "Gộp với món khác"
+
+#: screens/EditItem.tsx
+msgid "Search items"
+msgstr "Tìm món"
+
+#: screens/EditItem.tsx
+msgid "Item to merge"
+msgstr "Món cần gộp"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Merge into {name}"
+msgstr "Gộp vào {name}"
+
+#: screens/EditItem.tsx
+msgid "No items found."
+msgstr "Không tìm thấy món nào."
+
+#: screens/EditItem.tsx
+msgid "Alternate name"
+msgstr "Tên khác"
+
+#: screens/EditItem.tsx
+#: screens/Row.tsx
+msgid "Section"
+msgstr "Quầy"
+
+#: screens/EditItem.tsx
+msgid "Buy at"
+msgstr "Mua tại"
+
+#: screens/EditItem.tsx
+msgid "Pick the stores that sell this item."
+msgstr "Chọn các cửa hàng có bán món này."
+
+#: screens/EditItem.tsx
+msgid "Tap a store to pick it, search it or add a price there."
+msgstr "Chạm vào một cửa hàng để chọn, tìm kiếm hoặc thêm giá ở đó."
+
+#: screens/EditItem.tsx
+msgid "Other stores:"
+msgstr "Cửa hàng khác:"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Show {store}"
+msgstr "Hiện {store}"
+
+#: screens/EditItem.tsx
+msgid "Not sold at"
+msgstr "Không bán tại"
+
+#: screens/EditItem.tsx
+msgid "The item is hidden when you pick one of these stores."
+msgstr "Món này được ẩn khi bạn chọn một trong các cửa hàng này."
+
+#: screens/EditItem.tsx
+#: screens/History.tsx
+#: screens/Receipt.tsx
+msgid "Item"
+msgstr "Món"
+
+#: screens/EditItem.tsx
+msgid "Quantity"
+msgstr "Số lượng"
+
+#: screens/EditItem.tsx
+msgid "Fewer"
+msgstr "Bớt"
+
+#: screens/EditItem.tsx
+msgid "Unit"
+msgstr "Đơn vị"
+
+#: screens/EditItem.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Stores.tsx
+msgid "Optional"
+msgstr "Không bắt buộc"
+
+#: screens/EditItem.tsx
+msgid "Note"
+msgstr "Ghi chú"
+
+#: screens/EditItem.tsx
+#: screens/Import.tsx
+msgid "Recipe"
+msgstr "Công thức"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size} at {store}"
+msgstr "Giá cho {size} tại {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price each at {store}"
+msgstr "Giá mỗi món tại {store}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Price for {size}"
+msgstr "Giá cho {size}"
+
+#: screens/EditItem.tsx
+msgid "Price each"
+msgstr "Giá mỗi món"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid at {store}"
+msgstr "Đã trả tại {store}"
+
+#: screens/EditItem.tsx
+msgid "Price paid"
+msgstr "Giá đã trả"
+
+#: screens/EditItem.tsx
+#: screens/Offers.tsx
+msgid "Price"
+msgstr "Giá"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Optional: {price}"
+msgstr "Không bắt buộc: {price}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all, {discount} off."
+msgstr "Đã trả tổng cộng {price}, giảm {discount}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all, {discount} off."
+msgstr "Tổng cộng khoảng {price}, giảm {discount}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Paid {price} in all."
+msgstr "Đã trả tổng cộng {price}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "About {price} in all."
+msgstr "Tổng cộng khoảng {price}."
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid at {store} on {date}"
+msgstr "Dùng {price}, đã trả tại {store} vào {date}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Use {price}, paid on {date}"
+msgstr "Dùng {price}, đã trả vào {date}"
+
+#: screens/EditItem.tsx
+#, python-brace-format
+msgid "Added by {addedBy}"
+msgstr "{addedBy} đã thêm"
+
+#: screens/EditItem.tsx
+msgid "Delete item"
+msgstr "Xóa món"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Tính năng"
+
+#: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Chia sẻ danh sách đi chợ với gia đình. Dùng được cả khi không có mạng."
+
+#: screens/Features.tsx
+msgid "Compare prices between stores, and see the cart total while you shop."
+msgstr "So sánh giá giữa các cửa hàng và xem tổng tiền giỏ hàng khi đi chợ."
+
+#: screens/Features.tsx
+#: screens/Tour.tsx
+msgid "Import recipes from links, pictures and most recipe apps."
+msgstr "Nhập công thức từ liên kết, ảnh và hầu hết các ứng dụng công thức."
+
+#: screens/Features.tsx
+#: screens/Tour.tsx
+msgid "Import recipes from links and most recipe apps."
+msgstr "Nhập công thức từ liên kết và hầu hết các ứng dụng công thức."
+
+#: screens/Features.tsx
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Lên kế hoạch bữa ăn và thêm nguyên liệu vào danh sách đi chợ."
+
+#: screens/Features.tsx
+msgid "Take a photo of a receipt to save the items and prices."
+msgstr "Chụp ảnh hóa đơn để lưu các món và giá."
+
+#: screens/Features.tsx
+msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
+msgstr "Dữ liệu gia đình được mã hóa đầu cuối. Không có quảng cáo và không theo dõi."
+
+#: screens/History.tsx
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {n} time, last {date}"
+msgid_plural "Added {n} times, last {date}"
+msgstr[0] "Đã thêm {n} lần, gần nhất {date}"
+
+#: screens/History.tsx
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Added {date}"
+msgstr "Đã thêm {date}"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Bought {what}"
+msgstr "Đã mua {what}"
+
+#: screens/History.tsx
+msgid "Not bought yet"
+msgstr "Chưa mua lần nào"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Added {x}"
+msgstr "Đã thêm {x}"
+
+#: screens/History.tsx
+msgid "Items added to a list will appear here."
+msgstr "Các món đã thêm vào danh sách sẽ xuất hiện ở đây."
+
+#: screens/History.tsx
+msgid "Search history"
+msgstr "Tìm trong lịch sử"
+
+#: screens/History.tsx
+msgid "Order"
+msgstr "Thứ tự"
+
+#: screens/History.tsx
+msgid "Recent"
+msgstr "Gần đây"
+
+#: screens/History.tsx
+msgid "Most added"
+msgstr "Thêm nhiều nhất"
+
+#: screens/History.tsx
+msgid "A to Z"
+msgstr "A đến Z"
+
+#: screens/History.tsx
+#: screens/Lists.tsx
+#: screens/Recipes.tsx
+#: screens/Row.tsx
+msgid "Edit"
+msgstr "Sửa"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Add {name} to {list}"
+msgstr "Thêm {name} vào {list}"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Nothing in the history matches \"{q}\"."
+msgstr "Không có gì trong lịch sử khớp với \"{q}\"."
+
+#: screens/History.tsx
+msgid "Everything you've entered is on the list."
+msgstr "Mọi thứ bạn từng nhập đều đang có trong danh sách."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "Show more ({n})"
+msgstr "Hiện thêm ({n})"
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "You already have {name}. The two become one, with the products and purchases of both."
+msgstr "Bạn đã có {name}. Hai món sẽ thành một, gồm sản phẩm và lần mua của cả hai."
+
+#: screens/History.tsx
+msgid "Purchases"
+msgstr "Lần mua"
+
+#: screens/History.tsx
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+#: screens/RecipeView.tsx
+msgid "Loading…"
+msgstr "Đang tải…"
+
+#: screens/History.tsx
+msgid "Connect to the internet to see these."
+msgstr "Hãy kết nối internet để xem."
+
+#: screens/History.tsx
+msgid "None recorded yet."
+msgstr "Chưa ghi nhận lần nào."
+
+#: screens/History.tsx
+#, python-brace-format
+msgid "{what}, added by {person}"
+msgstr "{what}, {person} đã thêm"
+
+#: screens/History.tsx
+msgid "Forget this item"
+msgstr "Quên món này"
+
+#: screens/History.tsx
+msgid "Forget"
+msgstr "Quên"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{day} at {time}"
+msgstr "{day} lúc {time}"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{person}'s {device}"
+msgstr "{device} của {person}"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+msgid "someone"
+msgstr "ai đó"
+
+#: screens/Household.tsx
+msgid "device"
+msgstr "thiết bị"
+
+#: screens/Household.tsx
+msgid "You're the only member. To leave, delete the household."
+msgstr "Bạn là thành viên duy nhất. Để rời đi, hãy xóa gia đình."
+
+#: screens/Household.tsx
+msgid "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members."
+msgstr "Bạn là quản trị viên duy nhất của gia đình. Hãy đặt một thành viên khác làm quản trị viên rồi rời đi, hoặc xóa gia đình cho tất cả thành viên."
+
+#: screens/Household.tsx
+#: screens/Menu.tsx
+msgid "Household"
+msgstr "Gia đình"
+
+#: screens/Household.tsx
+msgid "Your name"
+msgstr "Tên của bạn"
+
+#: screens/Household.tsx
+msgid "People"
+msgstr "Mọi người"
+
+#: screens/Household.tsx
+msgid "New person"
+msgstr "Người mới"
+
+#: screens/Household.tsx
+msgid "Admin"
+msgstr "Quản trị viên"
+
+#: screens/Household.tsx
+msgid "you"
+msgstr "bạn"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Manage {name}"
+msgstr "Quản lý {name}"
+
+#: screens/Household.tsx
+msgid "Manage"
+msgstr "Quản lý"
+
+#: screens/Household.tsx
+msgid "Demote to Member"
+msgstr "Chuyển thành thành viên"
+
+#: screens/Household.tsx
+msgid "Promote to Admin"
+msgstr "Đặt làm quản trị viên"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove {name} from the household?"
+msgstr "Xóa {name} khỏi gia đình?"
+
+#: screens/Household.tsx
+msgid "Remove this person from the household?"
+msgstr "Xóa người này khỏi gia đình?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Their device stops syncing, and the app there is asked to delete its copy."
+msgid_plural "Their {n} devices stop syncing, and the app there is asked to delete its copy."
+msgstr[0] "{n} thiết bị của người này sẽ ngừng đồng bộ, và ứng dụng ở đó được yêu cầu xóa bản sao của mình."
+
+#: screens/Household.tsx
+msgid "The invite code will stop working."
+msgstr "Mã mời sẽ ngừng hoạt động."
+
+#: screens/Household.tsx
+msgid "If they have the calendar link, replace it under Meals, Calendar."
+msgstr "Nếu người này có liên kết lịch, hãy thay liên kết trong Bữa ăn, Lịch."
+
+#: screens/Household.tsx
+#: screens/Offers.tsx
+#: screens/Plight.tsx
+#: screens/Row.tsx
+#: screens/Stores.tsx
+msgid "Remove"
+msgstr "Gỡ"
+
+#: screens/Household.tsx
+msgid "No admin has opened the app for 30 days."
+msgstr "Không quản trị viên nào mở ứng dụng trong 30 ngày."
+
+#: screens/Household.tsx
+msgid "Become an admin of the household? Everyone will be notified. The current admins stay admins."
+msgstr "Trở thành quản trị viên của gia đình? Mọi người sẽ được thông báo. Các quản trị viên hiện tại vẫn là quản trị viên."
+
+#: screens/Household.tsx
+msgid "Become admin"
+msgstr "Trở thành quản trị viên"
+
+#: screens/Household.tsx
+msgid "Admins can invite and remove people, and delete the household."
+msgstr "Quản trị viên có thể mời và xóa người, và xóa gia đình."
+
+#: screens/Household.tsx
+msgid "Invite a member"
+msgstr "Mời thành viên"
+
+#: screens/Household.tsx
+msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
+msgstr "Quét bằng máy ảnh để tham gia. Trên iPhone, hãy thêm ứng dụng vào màn hình chính trước."
+
+#: screens/Household.tsx
+msgid "Join QR code"
+msgstr "Mã QR để tham gia"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Expires {when}."
+msgstr "Hết hạn {when}."
+
+#: screens/Household.tsx
+msgid "Join our household on 7day Pantry"
+msgstr "Tham gia gia đình của chúng tôi trên 7day Pantry"
+
+#: screens/Household.tsx
+msgid "Send the link"
+msgstr "Gửi liên kết"
+
+#: screens/Household.tsx
+#: screens/Import.tsx
+#: screens/Menu.tsx
+#: screens/Receipt.tsx
+#: screens/Wording.tsx
+msgid "Send"
+msgstr "Gửi"
+
+#: screens/Household.tsx
+msgid "Nobody can join while the household is being deleted."
+msgstr "Không ai có thể tham gia khi gia đình đang chờ xóa."
+
+#: screens/Household.tsx
+msgid "Invite codes expire after 24 hours."
+msgstr "Mã mời hết hạn sau 24 giờ."
+
+#: screens/Household.tsx
+msgid "There's no invite code right now. An admin can create one."
+msgstr "Hiện không có mã mời. Quản trị viên có thể tạo mã."
+
+#: screens/Household.tsx
+msgid "Create invite code"
+msgstr "Tạo mã mời"
+
+#: screens/Household.tsx
+msgid "Create a new invite code? Previous links and codes will stop working. Devices already in the household aren't affected."
+msgstr "Tạo mã mời mới? Các liên kết và mã trước đó sẽ ngừng hoạt động. Các thiết bị đã ở trong gia đình không bị ảnh hưởng."
+
+#: screens/Household.tsx
+msgid "Replace code"
+msgstr "Thay mã"
+
+#: screens/Household.tsx
+msgid "Replace the invite code"
+msgstr "Thay mã mời"
+
+#: screens/Household.tsx
+msgid "Turn off this code"
+msgstr "Tắt mã này"
+
+#: screens/Household.tsx
+msgid "Hidden code"
+msgstr "Mã đã ẩn"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Created {date}"
+msgstr "Tạo {date}"
+
+#: screens/Household.tsx
+msgid "Delete the recovery code"
+msgstr "Xóa mã khôi phục"
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code you saved will stop working."
+msgstr "Xóa mã khôi phục của bạn? Mã bạn đã lưu sẽ ngừng hoạt động."
+
+#: screens/Household.tsx
+msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
+msgstr "Mã khôi phục chỉ hiện một lần. Nếu làm mất, hãy xóa mã đó và tạo mã khác."
+
+#: screens/Household.tsx
+msgid "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered."
+msgstr "Dùng mã này để đăng nhập nếu bạn không còn dùng được thiết bị này. Nếu không có mã này hoặc một thiết bị khác đã đăng nhập, gia đình không thể khôi phục được."
+
+#: screens/Household.tsx
+msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
+msgstr "Dùng mã này để đăng nhập trên thiết bị mới nếu bạn mất thiết bị này. Nếu không có mã, người khác trong gia đình phải mời lại bạn."
+
+#: screens/Household.tsx
+msgid "Create recovery code"
+msgstr "Tạo mã khôi phục"
+
+#: screens/Household.tsx
+msgid "Other devices"
+msgstr "Thiết bị khác"
+
+#: screens/Household.tsx
+msgid "Device"
+msgstr "Thiết bị"
+
+#: screens/Household.tsx
+msgid "Not signed in yet"
+msgstr "Chưa đăng nhập"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Remove this {device}?"
+msgstr "Gỡ {device} này?"
+
+#: screens/Household.tsx
+msgid "It will stop syncing and be asked to delete its data. Data on a stolen device may still be readable."
+msgstr "Thiết bị sẽ ngừng đồng bộ và được yêu cầu xóa dữ liệu. Dữ liệu trên thiết bị bị lấy cắp có thể vẫn đọc được."
+
+#: screens/Household.tsx
+msgid "If you don't recognize it, delete your recovery code too."
+msgstr "Nếu bạn không nhận ra thiết bị này, hãy xóa cả mã khôi phục của bạn."
+
+#: screens/Household.tsx
+msgid "Encryption"
+msgstr "Mã hóa"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Household data is encrypted. Some features send data the server can read. See the {link} for details."
+msgstr "Dữ liệu gia đình được mã hóa. Một số tính năng gửi dữ liệu mà máy chủ có thể đọc. Xem chi tiết trong {link}."
+
+#: screens/Household.tsx
+msgid "Privacy Policy"
+msgstr "Chính sách quyền riêng tư"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Encrypting… {n}%"
+msgstr "Đang mã hóa… {n}%"
+
+#: screens/Household.tsx
+msgid "Encrypting"
+msgstr "Đang mã hóa"
+
+#: screens/Household.tsx
+msgid "Keep the app open."
+msgstr "Hãy để ứng dụng mở."
+
+#: screens/Household.tsx
+msgid "Not encrypted yet: the server can read this household."
+msgstr "Chưa được mã hóa: máy chủ có thể đọc gia đình này."
+
+#: screens/Household.tsx
+msgid "An admin can change that."
+msgstr "Quản trị viên có thể thay đổi điều đó."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "Not ready: {devices}. Open the app on it first, or it will have to join again."
+msgstr "Chưa sẵn sàng: {devices}. Hãy mở ứng dụng trên đó trước, nếu không thiết bị sẽ phải tham gia lại."
+
+#: screens/Household.tsx
+msgid "Encrypt the household?"
+msgstr "Mã hóa gia đình?"
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "This device gets the key: {devices}."
+msgid_plural "These {n} devices get the key: {devices}."
+msgstr[0] "{n} thiết bị này nhận khóa: {devices}."
+
+#: screens/Household.tsx
+msgid "After this, the household can't be recovered if all devices and recovery codes are lost. Existing recovery codes will stop working."
+msgstr "Sau đó, gia đình không thể khôi phục nếu mất tất cả thiết bị và mã khôi phục. Các mã khôi phục hiện có sẽ ngừng hoạt động."
+
+#: screens/Household.tsx
+msgid "The calendar link stays on, so the server can still read the meal plan."
+msgstr "Liên kết lịch vẫn bật, nên máy chủ vẫn đọc được kế hoạch bữa ăn."
+
+#: screens/Household.tsx
+msgid "Encrypt"
+msgstr "Mã hóa"
+
+#: screens/Household.tsx
+msgid "Encrypt household"
+msgstr "Mã hóa gia đình"
+
+#: screens/Household.tsx
+msgid "Sign out on this device? The household will be deleted from it."
+msgstr "Đăng xuất trên thiết bị này? Gia đình sẽ bị xóa khỏi thiết bị."
+
+#: screens/Household.tsx
+#, python-brace-format
+msgid "{n} change not synced yet will be lost."
+msgid_plural "{n} changes not synced yet will be lost."
+msgstr[0] "{n} thay đổi chưa đồng bộ sẽ bị mất."
+
+#: screens/Household.tsx
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} receipt not finished yet will be lost."
+msgid_plural "{n} receipts not finished yet will be lost."
+msgstr[0] "{n} hóa đơn chưa hoàn tất sẽ bị mất."
+
+#: screens/Household.tsx
+msgid "Your other devices stay signed in. The invite code will stop working."
+msgstr "Các thiết bị khác của bạn vẫn đăng nhập. Mã mời sẽ ngừng hoạt động."
+
+#: screens/Household.tsx
+msgid "You don't have a recovery code. If your other device can't open the household, it can't be recovered."
+msgstr "Bạn không có mã khôi phục. Nếu thiết bị khác của bạn không mở được gia đình, gia đình không thể khôi phục được."
+
+#: screens/Household.tsx
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+#: screens/Household.tsx
+msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
+msgstr "Rời gia đình? Tài khoản và mã khôi phục của bạn sẽ bị xóa, và các thiết bị của bạn được yêu cầu xóa dữ liệu. Các thành viên khác vẫn giữ dữ liệu của gia đình."
+
+#: screens/Household.tsx
+msgid "Leave"
+msgstr "Rời đi"
+
+#: screens/Household.tsx
+msgid "Leave household"
+msgstr "Rời gia đình"
+
+#: screens/Household.tsx
+msgid "Keep household"
+msgstr "Giữ gia đình"
+
+#: screens/Household.tsx
+msgid "Delete the household for all members? All data will be deleted in 7 days. Any admin can cancel before then. Encrypted backups are kept for up to 8 months."
+msgstr "Xóa gia đình cho tất cả thành viên? Toàn bộ dữ liệu sẽ bị xóa sau 7 ngày. Bất kỳ quản trị viên nào cũng có thể hủy trước lúc đó. Các bản sao lưu đã mã hóa được giữ tối đa 8 tháng."
+
+#: screens/Household.tsx
+msgid "Delete in 7 days"
+msgstr "Xóa sau 7 ngày"
+
+#: screens/Household.tsx
+msgid "Delete household"
+msgstr "Xóa gia đình"
+
+#: screens/Household.tsx
+msgid "Only an admin can delete the household."
+msgstr "Chỉ quản trị viên mới có thể xóa gia đình."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "If no one in this household opens the app for {time}, the household will be deleted."
+msgstr "Nếu không ai trong gia đình này mở ứng dụng trong {time}, gia đình sẽ bị xóa."
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import recipes"
+msgstr "Nhập công thức"
+
+#: screens/Import.tsx
+#: screens/Menu.tsx
+msgid "Import shopping lists"
+msgstr "Nhập danh sách đi chợ"
+
+#: screens/Import.tsx
+msgid "Reading the text…"
+msgstr "Đang đọc văn bản…"
+
+#: screens/Import.tsx
+msgid "Reading the file…"
+msgstr "Đang đọc tệp…"
+
+#: screens/Import.tsx
+msgid "Reading the page…"
+msgstr "Đang đọc trang…"
+
+#: screens/Import.tsx
+msgid "This server can't read pictures. Paste the text instead."
+msgstr "Máy chủ này không đọc được ảnh. Hãy dán văn bản."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Waiting: {ahead} to read before yours."
+msgstr "Đang chờ: còn {ahead} mục trước bạn."
+
+#: screens/Import.tsx
+msgid "Reading the picture. This takes about a minute."
+msgstr "Đang đọc ảnh. Việc này mất khoảng một phút."
+
+#: screens/Import.tsx
+msgid "Nothing is added until you choose what to keep."
+msgstr "Chưa có gì được thêm cho đến khi bạn chọn những gì muốn giữ."
+
+#: screens/Import.tsx
+msgid "Recipe link"
+msgstr "Liên kết công thức"
+
+#: screens/Import.tsx
+msgid "https://…"
+msgstr "https://…"
+
+#: screens/Import.tsx
+msgid "Read the link"
+msgstr "Đọc liên kết"
+
+#: screens/Import.tsx
+msgid "Read"
+msgstr "Đọc"
+
+#: screens/Import.tsx
+msgid "Paste text"
+msgstr "Dán văn bản"
+
+#: screens/Import.tsx
+msgid "Text to import"
+msgstr "Văn bản cần nhập"
+
+#: screens/Import.tsx
+msgid "One item per line"
+msgstr "Mỗi dòng một món"
+
+#: screens/Import.tsx
+msgid "Read the text"
+msgstr "Đọc văn bản"
+
+#: screens/Import.tsx
+msgid "File or screenshot"
+msgstr "Tệp hoặc ảnh chụp màn hình"
+
+#: screens/Import.tsx
+msgid "File"
+msgstr "Tệp"
+
+#: screens/Import.tsx
+msgid "Most recipe file formats are accepted."
+msgstr "Chấp nhận hầu hết các định dạng tệp công thức."
+
+#: screens/Import.tsx
+msgid "This device can't read pictures. Send it to the server? The picture will be sent unencrypted and not saved."
+msgstr "Thiết bị này không đọc được ảnh. Gửi ảnh đến máy chủ? Ảnh được gửi không mã hóa và không được lưu lại."
+
+#: screens/Import.tsx
+msgid "Choose file"
+msgstr "Chọn tệp"
+
+#: screens/Import.tsx
+msgid "Choose a file to import"
+msgstr "Chọn tệp để nhập"
+
+#: screens/Import.tsx
+msgid "Choose photo"
+msgstr "Chọn ảnh"
+
+#: screens/Import.tsx
+msgid "Choose a screenshot or photo to import"
+msgstr "Chọn ảnh chụp màn hình hoặc ảnh để nhập"
+
+#: screens/Import.tsx
+msgid "Where to find your recipes"
+msgstr "Tìm công thức của bạn ở đâu"
+
+#: screens/Import.tsx
+msgid "Recipe apps:"
+msgstr "Ứng dụng công thức:"
+
+#: screens/Import.tsx
+msgid "look for Export or Backup in the app, often in its settings, and choose the file it saves."
+msgstr "tìm mục Xuất hoặc Sao lưu trong ứng dụng, thường ở phần cài đặt, rồi chọn tệp mà ứng dụng lưu."
+
+#: screens/Import.tsx
+msgid "Recipe sites:"
+msgstr "Trang công thức:"
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text or use a screenshot."
+msgstr "sao chép liên kết của trang. Nếu trang chặn, hãy dán nội dung công thức hoặc dùng ảnh chụp màn hình."
+
+#: screens/Import.tsx
+msgid "copy the page's link. If a site blocks it, paste the recipe's text."
+msgstr "sao chép liên kết của trang. Nếu trang chặn, hãy dán nội dung công thức."
+
+#: screens/Import.tsx
+msgid "Where to find your lists"
+msgstr "Tìm danh sách của bạn ở đâu"
+
+#: screens/Import.tsx
+msgid "Other apps:"
+msgstr "Ứng dụng khác:"
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here, or take a screenshot."
+msgstr "chia sẻ hoặc sao chép danh sách dưới dạng văn bản rồi dán vào đây, hoặc chụp màn hình."
+
+#: screens/Import.tsx
+msgid "share or copy the list as text and paste it here."
+msgstr "chia sẻ hoặc sao chép danh sách dưới dạng văn bản rồi dán vào đây."
+
+#: screens/Import.tsx
+msgid "Files:"
+msgstr "Tệp:"
+
+#: screens/Import.tsx
+msgid "CSV lists and text files."
+msgstr "danh sách CSV và tệp văn bản."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Added {n} item to {list}."
+msgid_plural "Added {n} items to {list}."
+msgstr[0] "Đã thêm {n} món vào {list}."
+
+#: screens/Import.tsx
+msgid "Imported recipe"
+msgstr "Công thức đã nhập"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "Import"
+msgstr "Nhập"
+
+#: screens/Import.tsx
+msgid "Saved to the recipe box. Its ingredients are not on any list."
+msgstr "Đã lưu vào hộp công thức. Nguyên liệu chưa có trong danh sách nào."
+
+#: screens/Import.tsx
+msgid "Recipe name"
+msgstr "Tên công thức"
+
+#: screens/Import.tsx
+#: screens/RecipeEditor.tsx
+msgid "Save recipe"
+msgstr "Lưu công thức"
+
+#: screens/Import.tsx
+msgid "No items or recipes found."
+msgstr "Không tìm thấy món hay công thức nào."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Skipped {n} unreadable recipe."
+msgid_plural "Skipped {n} unreadable recipes."
+msgstr[0] "Đã bỏ qua {n} công thức không đọc được."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} recipe. The maximum is {most}."
+msgid_plural "Left out {left} recipes. The maximum is {most}."
+msgstr[0] "Đã bỏ {left} công thức. Tối đa là {most}."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Left out {left} item. The maximum is {most}."
+msgid_plural "Left out {left} items. The maximum is {most}."
+msgstr[0] "Đã bỏ {left} món. Tối đa là {most}."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names} and {n} more."
+msgstr "Quá dài, đã cắt bớt: {names} và {n} mục khác."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Too long, cut short: {names}."
+msgstr "Quá dài, đã cắt bớt: {names}."
+
+#: screens/Import.tsx
+msgid "This looks like a list. To save it as a recipe, name it."
+msgstr "Đây có vẻ là một danh sách. Để lưu thành công thức, hãy đặt tên."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Items ({n})"
+msgstr "Món ({n})"
+
+#: screens/Import.tsx
+msgid "Crossed-off items and those already on the list start unchecked."
+msgstr "Các món đã gạch và các món đã có trong danh sách không được chọn sẵn."
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size} to {list}"
+msgstr "Thêm {size} vào {list}"
+
+#: screens/Import.tsx
+#, python-brace-format
+msgid "Add {size}"
+msgstr "Thêm {size}"
+
+#: screens/Import.tsx
+msgid "Save as recipe"
+msgstr "Lưu thành công thức"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+msgid "Open recipes"
+msgstr "Mở công thức"
+
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+msgid "Open"
+msgstr "Mở"
+
+#: screens/ImportRecipes.tsx
+msgid "Source"
+msgstr "Nguồn"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+msgid "Servings"
+msgstr "Khẩu phần"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Ingredients"
+msgstr "Nguyên liệu"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Directions"
+msgstr "Cách làm"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeEditor.tsx
+#: screens/RecipeView.tsx
+#: store/widgets.ts
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} recipe to the recipe box."
+msgid_plural "Saved {n} recipes to the recipe box."
+msgstr[0] "Đã lưu {n} công thức vào hộp công thức."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} merged."
+msgstr "Đã gộp {n}."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe got categories."
+msgid_plural "{n} recipes got categories."
+msgstr[0] "{n} công thức đã được thêm danh mục."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe not saved."
+msgid_plural "{n} recipes not saved."
+msgstr[0] "{n} công thức chưa lưu."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe waiting to sync."
+msgid_plural "{n} recipes waiting to sync."
+msgstr[0] "{n} công thức đang chờ đồng bộ."
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} recipe put back as before."
+msgid_plural "{n} recipes put back as before."
+msgstr[0] "{n} công thức đã trở lại như trước."
+
+#: screens/ImportRecipes.tsx
+msgid "Cut short in the recipe box, will be repaired"
+msgstr "Bị cắt bớt trong hộp công thức, sẽ được sửa"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New categories: {cats}"
+msgstr "Danh mục mới: {cats}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Different {parts}"
+msgstr "Khác {parts}"
+
+#: screens/ImportRecipes.tsx
+msgid "The same"
+msgstr "Giống nhau"
+
+#: screens/ImportRecipes.tsx
+msgid "In this import"
+msgstr "Trong lần nhập này"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Match {recipe} to a recipe"
+msgstr "Ghép {recipe} với một công thức"
+
+#: screens/ImportRecipes.tsx
+msgid "Match"
+msgstr "Ghép"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Like: {recipe}"
+msgstr "Giống: {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "What to do with {recipe}"
+msgstr "Làm gì với {recipe}"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New name for {recipe}"
+msgstr "Tên mới cho {recipe}"
+
+#: screens/ImportRecipes.tsx
+msgid "Recipe box"
+msgstr "Hộp công thức"
+
+#: screens/ImportRecipes.tsx
+msgid "This one"
+msgstr "Công thức này"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Recipes ({n})"
+msgstr "Công thức ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "Comparing with the recipe box…"
+msgstr "Đang so sánh với hộp công thức…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Add categories to {n} recipe you already have"
+msgid_plural "Add categories to {n} recipes you already have"
+msgstr[0] "Thêm danh mục cho {n} công thức bạn đã có"
+
+#: screens/ImportRecipes.tsx
+msgid "Possible duplicates"
+msgstr "Có thể trùng lặp"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Possible duplicates ({n})"
+msgstr "Có thể trùng lặp ({n})"
+
+#: screens/ImportRecipes.tsx
+msgid "New recipes"
+msgstr "Công thức mới"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "New ({n})"
+msgstr "Mới ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{ticked} of {n} checked"
+msgstr "Đã chọn {ticked} trên {n}"
+
+#: screens/ImportRecipes.tsx
+#: screens/fields.tsx
+msgid "Check all"
+msgstr "Chọn tất cả"
+
+#: screens/ImportRecipes.tsx
+msgid "None"
+msgstr "Bỏ chọn"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Cut short, will be repaired ({n})"
+msgstr "Bị cắt bớt, sẽ được sửa ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Already have ({n})"
+msgstr "Đã có ({n})"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to add"
+msgstr "{n} để thêm"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to merge"
+msgstr "{n} để gộp"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} to categorize"
+msgstr "{n} để phân loại"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} skipped"
+msgstr "{n} bỏ qua"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}, {failed} failed…"
+msgstr "Đã lưu {n} trên {all}, {failed} lỗi…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Saved {n} of {all}…"
+msgstr "Đã lưu {n} trên {all}…"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n} to the recipe box"
+msgstr "Lưu {n} vào hộp công thức"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "Save {n}"
+msgstr "Lưu {n}"
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing to choose: they fit together."
+msgstr "Không có gì để chọn: hai công thức khớp với nhau."
+
+#: screens/ImportRecipes.tsx
+msgid "They say the same."
+msgstr "Nội dung giống nhau."
+
+#: screens/ImportRecipes.tsx
+msgid "Nothing more"
+msgstr "Không còn gì khác"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{n} line the same"
+msgid_plural "{n} lines the same"
+msgstr[0] "{n} dòng giống nhau"
+
+#: screens/ImportRecipes.tsx
+#, python-brace-format
+msgid "{part} to keep"
+msgstr "{part} cần giữ"
+
+#: screens/ImportRecipes.tsx
+#: screens/RecipeView.tsx
+msgid "Less"
+msgstr "Ít hơn"
+
+#: screens/ImportRecipes.tsx
+msgid "Both"
+msgstr "Cả hai"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} more. Type to find them."
+msgstr "Còn {n} mục nữa. Hãy gõ để tìm."
+
+#: screens/ImportRecipes.tsx
+msgid "Pick a recipe"
+msgstr "Chọn công thức"
+
+#: screens/ImportRecipes.tsx
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Search"
+msgstr "Tìm"
+
+#: screens/ImportRecipes.tsx
+msgid "Search your recipes"
+msgstr "Tìm công thức của bạn"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+msgid "New recipe"
+msgstr "Công thức mới"
+
+#: screens/ImportRecipes.tsx
+#: screens/Receipt.tsx
+msgid "Like it"
+msgstr "Tương tự"
+
+#: screens/ImportRecipes.tsx
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe matches \"{q}\"."
+msgstr "Không có công thức nào khớp với \"{q}\"."
+
+#: screens/ListScreen.tsx
+#: screens/Lists.tsx
+msgctxt "list"
+msgid "Any store"
+msgstr "Mọi cửa hàng"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} change waiting to sync"
+msgid_plural "{n} changes waiting to sync"
+msgstr[0] "{n} thay đổi đang chờ đồng bộ"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Last synced {time}."
+msgstr "Đồng bộ lần cuối {time}."
+
+#: screens/ListScreen.tsx
+msgid "Syncing…"
+msgstr "Đang đồng bộ…"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Saving {n} change…"
+msgid_plural "Saving {n} changes…"
+msgstr[0] "Đang lưu {n} thay đổi…"
+
+#: screens/ListScreen.tsx
+msgid "Up to date."
+msgstr "Đã cập nhật."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+#: screens/ListScreen.tsx
+msgid "Offline."
+msgstr "Ngoại tuyến."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item added while shopping"
+msgid_plural "{n} items added while shopping"
+msgstr[0] "{n} món được thêm khi đang đi chợ"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Review"
+msgstr "Xem lại"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "This household will be deleted on {date}."
+msgstr "Gia đình này sẽ bị xóa vào {date}."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{person} asked for it."
+msgstr "{person} đã yêu cầu."
+
+#: screens/ListScreen.tsx
+msgid "Keep it"
+msgstr "Giữ lại"
+
+#: screens/ListScreen.tsx
+msgid "Don't recognize this? Remove it under More, Household."
+msgstr "Bạn không nhận ra? Hãy gỡ trong Khác, Gia đình."
+
+#: screens/ListScreen.tsx
+#: screens/Plight.tsx
+msgid "OK"
+msgstr "OK"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Không có mã khôi phục"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Không có mã khôi phục. Gia đình không thể khôi phục nếu mất thiết bị này."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Không có mã khôi phục. Nếu không có mã, bạn có thể mất quyền vào gia đình của mình."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Tạo mã khôi phục"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Tạo"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code to sign in if you lose access to this device."
+msgstr "Tạo mã khôi phục để đăng nhập nếu bạn không còn dùng được thiết bị này."
+
+#: screens/ListScreen.tsx
+msgid "Create one"
+msgstr "Tạo mã"
+
+#: screens/ListScreen.tsx
+msgid "Got it"
+msgstr "Đã hiểu"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Starting {date}, the server counts households, members and devices each day. The totals have no names or ID numbers. {link}"
+msgstr "Từ {date}, máy chủ đếm số gia đình, thành viên và thiết bị mỗi ngày. Các tổng số không có tên hay số ID. {link}"
+
+#: screens/ListScreen.tsx
+#: screens/Menu.tsx
+#: screens/Welcome.tsx
+msgid "Privacy policy"
+msgstr "Chính sách quyền riêng tư"
+
+#: screens/ListScreen.tsx
+msgid "Join group"
+msgstr "Vào nhóm"
+
+#: screens/ListScreen.tsx
+msgid "Joined the group? Get the Android app."
+msgstr "Đã vào nhóm? Hãy tải ứng dụng Android."
+
+#: screens/ListScreen.tsx
+msgid "Get app"
+msgstr "Tải ứng dụng"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
+msgstr "Vuốt món sang phải khi đã mua. Vuốt sang trái để gỡ khỏi danh sách."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/ListScreen.tsx
+msgid "Tap an item to change it. Swipe left to remove it from the list."
+msgstr "Chạm vào món để thay đổi. Vuốt sang trái để gỡ khỏi danh sách."
+
+#: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "Quét hóa đơn"
+
+#: screens/ListScreen.tsx
+msgid "Select"
+msgstr "Chọn"
+
+#: screens/ListScreen.tsx
+msgid "Select none"
+msgstr "Bỏ chọn tất cả"
+
+#: screens/ListScreen.tsx
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Nothing to buy at {store}."
+msgstr "Không có gì để mua tại {store}."
+
+#: screens/ListScreen.tsx
+msgid "Nothing to buy."
+msgstr "Không có gì để mua."
+
+#: screens/ListScreen.tsx
+msgid "Type an item in the box above."
+msgstr "Nhập một món vào ô bên trên."
+
+#: screens/ListScreen.tsx
+msgid "Tap the + button to add an item."
+msgstr "Chạm nút + để thêm món."
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown. Show all stores"
+msgid_plural "{n} items not shown. Show all stores"
+msgstr[0] "{n} món không hiện. Hiện tất cả cửa hàng"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "{n} item not shown"
+msgid_plural "{n} items not shown"
+msgstr[0] "{n} món không hiện"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "In the cart ({n})"
+msgstr "Trong giỏ ({n})"
+
+#: screens/ListScreen.tsx
+#: screens/Receipt.tsx
+msgid "Recently bought"
+msgstr "Mới mua"
+
+#: screens/ListScreen.tsx
+msgid "Clear"
+msgstr "Dọn"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "Added {added}"
+msgstr "Đã thêm {added}"
+
+#: screens/ListScreen.tsx
+msgid "Added while shopping"
+msgstr "Được thêm khi đang đi chợ"
+
+#: screens/ListScreen.tsx
+#, python-brace-format
+msgid "not sold at {store}"
+msgstr "không bán tại {store}"
+
+#: screens/ListScreen.tsx
+msgid "for another store"
+msgstr "cho cửa hàng khác"
+
+#: screens/ListTop.tsx
+msgid "View options"
+msgstr "Tùy chọn hiển thị"
+
+#: screens/ListTop.tsx
+#: screens/Lists.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} món"
+
+#: screens/ListTop.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "Cửa hàng"
+
+#: screens/ListTop.tsx
+msgid "All stores"
+msgstr "Tất cả cửa hàng"
+
+#: screens/ListTop.tsx
+msgctxt "stores"
+msgid "All"
+msgstr "Tất cả"
+
+#: screens/ListTop.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "Thêm cửa hàng"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Delete {list}? Items on this list will not be deleted from history."
+msgstr "Xóa {list}? Các món trong danh sách này sẽ không bị xóa khỏi lịch sử."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Name of the list {list}"
+msgstr "Tên của danh sách {list}"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Store for {list}"
+msgstr "Cửa hàng cho {list}"
+
+#: screens/Lists.tsx
+msgid "Empty"
+msgstr "Trống"
+
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "Danh sách mới"
+
+#: screens/Lists.tsx
+msgid "Edit lists"
+msgstr "Sửa danh sách"
+
+#: screens/Lists.tsx
+#: screens/Menu.tsx
+msgid "Stores"
+msgstr "Cửa hàng"
+
+#: screens/Lists.tsx
+msgid "Drag or tap a handle to change the store order."
+msgstr "Kéo hoặc chạm vào tay nắm để đổi thứ tự cửa hàng."
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Edit {store}"
+msgstr "Sửa {store}"
+
+#: screens/Lists.tsx
+msgid "Aisle order"
+msgstr "Thứ tự quầy"
+
+#: screens/Lists.tsx
+msgid "Tap an icon to change it."
+msgstr "Chạm vào biểu tượng để đổi."
+
+#: screens/Lists.tsx
+msgid "Aisle order for"
+msgstr "Thứ tự quầy cho"
+
+#: screens/Lists.tsx
+msgid "Usual order"
+msgstr "Thứ tự thường dùng"
+
+#: screens/Lists.tsx
+msgid "New section"
+msgstr "Quầy mới"
+
+#: screens/Lists.tsx
+msgid "Shopping"
+msgstr "Đi chợ"
+
+#: screens/Lists.tsx
+msgid "List name"
+msgstr "Tên danh sách"
+
+#: screens/Lists.tsx
+msgid "Lists are shared with everyone in the household. Rename them in Settings."
+msgstr "Danh sách được chia sẻ với mọi người trong gia đình. Đổi tên trong Cài đặt."
+
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+#, python-brace-format
+msgid "{from} to {to}"
+msgstr "{from} đến {to}"
+
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+msgid "This week"
+msgstr "Tuần này"
+
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+msgid "7 days before"
+msgstr "7 ngày trước"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{span}, go to a day"
+msgstr "{span}, đến một ngày"
+
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+msgid "7 days after"
+msgstr "7 ngày sau"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add a meal on {day}"
+msgstr "Thêm bữa ăn vào {day}"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Remove {name} from the plan"
+msgstr "Gỡ {name} khỏi kế hoạch"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add to shopping list ({n} recipe)"
+msgid_plural "Add to shopping list ({n} recipes)"
+msgstr[0] "Thêm vào danh sách đi chợ ({n} công thức)"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} recipe hasn't downloaded yet."
+msgid_plural "{n} recipes haven't downloaded yet."
+msgstr[0] "{n} công thức chưa tải xong."
+
+#: screens/Meals.tsx
+msgid "Connect to the internet to see earlier days."
+msgstr "Hãy kết nối internet để xem các ngày trước."
+
+#: screens/Meals.tsx
+msgid "No meals planned. Tap Add on a day, or Add to meal plan on a recipe."
+msgstr "Chưa có bữa ăn nào. Chạm Thêm ở một ngày, hoặc Thêm vào kế hoạch ở một công thức."
+
+#: screens/Meals.tsx
+msgid "Calendar link"
+msgstr "Liên kết lịch"
+
+#: screens/Meals.tsx
+msgid "Open in Recipes"
+msgstr "Mở trong Công thức"
+
+#: screens/Meals.tsx
+msgid "Go to a day"
+msgstr "Đến một ngày"
+
+#: screens/Meals.tsx
+msgid "Month before"
+msgstr "Tháng trước"
+
+#: screens/Meals.tsx
+msgid "Month after"
+msgstr "Tháng sau"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "{n} meal"
+msgid_plural "{n} meals"
+msgstr[0] "{n} bữa ăn"
+
+#: screens/Meals.tsx
+msgid "Add a meal"
+msgstr "Thêm bữa ăn"
+
+#: screens/Meals.tsx
+msgid "Recipe or meal name"
+msgstr "Tên công thức hoặc bữa ăn"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Bữa ăn"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "Mới nấu gần đây"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "Tất cả công thức"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add “{text}”"
+msgstr "Thêm “{text}”"
+
+#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
+msgid "Add to shopping list"
+msgstr "Thêm vào danh sách đi chợ"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Copied."
+msgstr "Đã sao chép."
+
+#: screens/Meals.tsx
+msgid "Couldn't copy. Press and hold the link instead."
+msgstr "Không sao chép được. Hãy nhấn giữ liên kết."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {meal} to your calendar."
+msgstr "Đã lưu. Mở tệp để thêm {meal} vào lịch của bạn."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Saved. Open the file to add {n} meals to your calendar."
+msgstr "Đã lưu. Mở tệp để thêm {n} bữa ăn vào lịch của bạn."
+
+#: screens/Meals.tsx
+msgid "Calendar"
+msgstr "Lịch"
+
+#: screens/Meals.tsx
+msgid "Link your meal plan to your calendar"
+msgstr "Liên kết kế hoạch bữa ăn với lịch của bạn"
+
+#: screens/Meals.tsx
+msgid "Copy the link below to add it to your calendar app."
+msgstr "Sao chép liên kết bên dưới để thêm vào ứng dụng lịch."
+
+#: screens/Meals.tsx
+msgid "Copy the link"
+msgstr "Sao chép liên kết"
+
+#: screens/Meals.tsx
+msgid "Subscribe in this device's calendar"
+msgstr "Đăng ký trong lịch của thiết bị này"
+
+#: screens/Meals.tsx
+msgid "Subscribe"
+msgstr "Đăng ký"
+
+#: screens/Meals.tsx
+msgid "Replace the link"
+msgstr "Thay liên kết"
+
+#: screens/Meals.tsx
+msgid "Replace"
+msgstr "Thay"
+
+#: screens/Meals.tsx
+msgid "Turn off the link"
+msgstr "Tắt liên kết"
+
+#: screens/Meals.tsx
+msgid "The old link will stop working. Everyone who uses it has to add the new one."
+msgstr "Liên kết cũ sẽ ngừng hoạt động. Mọi người đang dùng liên kết đó phải thêm liên kết mới."
+
+#: screens/Meals.tsx
+msgid "The plan will stop updating in every calendar that uses the link."
+msgstr "Kế hoạch sẽ ngừng cập nhật trong mọi lịch dùng liên kết này."
+
+#: screens/Meals.tsx
+msgid "Yes, replace it"
+msgstr "Có, thay liên kết"
+
+#: screens/Meals.tsx
+msgid "Yes, turn it off"
+msgstr "Có, tắt liên kết"
+
+#: screens/Meals.tsx
+#: screens/Settings.tsx
+msgid "Yes"
+msgstr "Có"
+
+#: screens/Meals.tsx
+msgid "Anyone with the link can see the meal plan."
+msgstr "Bất kỳ ai có liên kết đều xem được kế hoạch bữa ăn."
+
+#: screens/Meals.tsx
+msgid "Where to add it"
+msgstr "Thêm liên kết ở đâu"
+
+#: screens/Meals.tsx
+msgid "Google Calendar:"
+msgstr "Google Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.google.com on a computer, the + beside Other calendars, From URL."
+msgstr "tại calendar.google.com trên máy tính, dấu + cạnh Lịch khác, Từ URL."
+
+#: screens/Meals.tsx
+msgid "iPhone:"
+msgstr "iPhone:"
+
+#: screens/Meals.tsx
+msgid "open this page on the iPhone and tap Subscribe."
+msgstr "mở trang này trên iPhone rồi chạm Đăng ký."
+
+#: screens/Meals.tsx
+msgid "Outlook:"
+msgstr "Outlook:"
+
+#: screens/Meals.tsx
+msgid "Add calendar, Subscribe from web."
+msgstr "Thêm lịch, Đăng ký từ web."
+
+#: screens/Meals.tsx
+msgid "Proton Calendar:"
+msgstr "Proton Calendar:"
+
+#: screens/Meals.tsx
+msgid "at calendar.proton.me, Settings, Calendars, Add calendar from URL. It then appears in the mobile app too."
+msgstr "tại calendar.proton.me, Settings, Calendars, Add calendar from URL. Sau đó lịch cũng xuất hiện trong ứng dụng di động."
+
+#: screens/Meals.tsx
+msgid "7day will generate a calendar link that can be subscribed to and updates daily with planned meals. Calendar events and shared recipes are not encrypted."
+msgstr "7day sẽ tạo một liên kết lịch để đăng ký, cập nhật hằng ngày với các bữa ăn đã lên kế hoạch. Sự kiện lịch và công thức được chia sẻ không được mã hóa."
+
+#: screens/Meals.tsx
+msgid "Create a link"
+msgstr "Tạo liên kết"
+
+#: screens/Meals.tsx
+msgid "An admin can create a calendar link here."
+msgstr "Quản trị viên có thể tạo liên kết lịch ở đây."
+
+#: screens/Meals.tsx
+msgid "Or save meals as a calendar file. It won't update when the plan changes."
+msgstr "Hoặc lưu bữa ăn thành tệp lịch. Tệp không cập nhật khi kế hoạch thay đổi."
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add {name} to a calendar"
+msgstr "Thêm {name} vào lịch"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Add all {n} to a calendar"
+msgstr "Thêm cả {n} vào lịch"
+
+#: screens/Meals.tsx
+msgid "Add all"
+msgstr "Thêm tất cả"
+
+#: screens/Menu.tsx
+#: screens/Settings.tsx
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: screens/Menu.tsx
+msgid "Lists, tabs, screen, currency, units"
+msgstr "Danh sách, thẻ, màn hình, tiền tệ, đơn vị"
+
+#: screens/Menu.tsx
+msgid "Order, aisles, icons"
+msgstr "Thứ tự, quầy, biểu tượng"
+
+#: screens/Menu.tsx
+msgid "Import and Sort"
+msgstr "Nhập và sắp xếp"
+
+#: screens/Menu.tsx
+msgid "Recipes, shopping lists, duplicates"
+msgstr "Công thức, danh sách đi chợ, trùng lặp"
+
+#: screens/Menu.tsx
+msgid "Members, devices, recovery"
+msgstr "Thành viên, thiết bị, khôi phục"
+
+#: screens/Menu.tsx
+msgid "Compact items"
+msgstr "Hiển thị gọn"
+
+#: screens/Menu.tsx
+msgid "Spacious items"
+msgstr "Hiển thị thoáng"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Text {n}%"
+msgstr "Chữ {n}%"
+
+#: screens/Menu.tsx
+msgid "Help"
+msgstr "Trợ giúp"
+
+#: screens/Menu.tsx
+msgid "Send feedback"
+msgstr "Gửi góp ý"
+
+#: screens/Menu.tsx
+msgid "Issues and suggestions"
+msgstr "Vấn đề và đề xuất"
+
+#: screens/Menu.tsx
+msgid "About"
+msgstr "Giới thiệu"
+
+#: screens/Menu.tsx
+msgid "Version and privacy"
+msgstr "Phiên bản và quyền riêng tư"
+
+#: screens/Menu.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: screens/Menu.tsx
+msgid "Android beta"
+msgstr "Bản beta Android"
+
+#: screens/Menu.tsx
+msgid "1. Join the group for testers"
+msgstr "1. Vào nhóm người thử nghiệm"
+
+#: screens/Menu.tsx
+msgid "Get the Android app"
+msgstr "Tải ứng dụng Android"
+
+#: screens/Menu.tsx
+msgid "2. Once you're in the group"
+msgstr "2. Khi bạn đã ở trong nhóm"
+
+#: screens/Menu.tsx
+msgid "From a link, text, a file or a photo"
+msgstr "Từ liên kết, văn bản, tệp hoặc ảnh"
+
+#: screens/Menu.tsx
+msgid "From a link, text or a file"
+msgstr "Từ liên kết, văn bản hoặc tệp"
+
+#: screens/Menu.tsx
+msgid "From text, a file or a photo"
+msgstr "Từ văn bản, tệp hoặc ảnh"
+
+#: screens/Menu.tsx
+msgid "From text or a file"
+msgstr "Từ văn bản hoặc tệp"
+
+#: screens/Menu.tsx
+msgid "Find duplicates"
+msgstr "Tìm mục trùng lặp"
+
+#: screens/Menu.tsx
+msgid "Items or recipes saved twice"
+msgstr "Món hoặc công thức được lưu hai lần"
+
+#: screens/Menu.tsx
+msgid "View"
+msgstr "Hiển thị"
+
+#: screens/Menu.tsx
+msgid "Group items"
+msgstr "Nhóm món"
+
+#: screens/Menu.tsx
+msgid "By section"
+msgstr "Theo quầy"
+
+#: screens/Menu.tsx
+msgid "By store"
+msgstr "Theo cửa hàng"
+
+#: screens/Menu.tsx
+msgid "Group by store to see each item under the store where you buy it."
+msgstr "Nhóm theo cửa hàng để thấy mỗi món dưới cửa hàng nơi bạn mua."
+
+#: screens/Menu.tsx
+msgid "Pick All stores to group items by store."
+msgstr "Chọn Tất cả cửa hàng để nhóm món theo cửa hàng."
+
+#: screens/Menu.tsx
+msgid "Compare prices"
+msgstr "So sánh giá"
+
+#: screens/Menu.tsx
+msgid "Lowest price"
+msgstr "Giá thấp nhất"
+
+#: screens/Menu.tsx
+msgid "Best value"
+msgstr "Đáng tiền nhất"
+
+#: screens/Menu.tsx
+msgid "Best value compares price per ounce or item."
+msgstr "Đáng tiền nhất so sánh giá theo ounce hoặc theo món."
+
+#: screens/Menu.tsx
+msgid "Store order"
+msgstr "Thứ tự cửa hàng"
+
+#: screens/Menu.tsx
+msgid "Household order"
+msgstr "Thứ tự của gia đình"
+
+#: screens/Menu.tsx
+msgid "Most used first"
+msgstr "Dùng nhiều nhất trước"
+
+#: screens/Menu.tsx
+msgid "These settings apply to this device only."
+msgstr "Các cài đặt này chỉ áp dụng cho thiết bị này."
+
+#: screens/Menu.tsx
+msgid "Take the tour"
+msgstr "Xem hướng dẫn"
+
+#: screens/Menu.tsx
+msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
+msgstr "Nhập một món rồi nhấn Enter. Số hoặc lượng ở đầu là số lượng. Chữ trong ngoặc thành ghi chú."
+
+#: screens/Menu.tsx
+msgid "Items already on the list aren't added twice. A new amount in the same unit is added to the item."
+msgstr "Món đã có trong danh sách không được thêm hai lần. Số lượng mới cùng đơn vị được cộng vào món đó."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item to edit or delete it. Swipe left to remove it from the list."
+msgstr "Chạm vào món để sửa hoặc xóa. Vuốt sang trái để gỡ khỏi danh sách."
+
+#: screens/Menu.tsx
+msgid "Pick a store at the top to see its items in aisle order. Items for other stores turn gray."
+msgstr "Chọn cửa hàng ở trên cùng để xem món theo thứ tự quầy. Món cho cửa hàng khác chuyển sang màu xám."
+
+#: screens/Menu.tsx
+msgid "Use Not sold at, on an item's page, to hide the item at those stores."
+msgstr "Dùng Không bán tại, trên trang của món, để ẩn món ở các cửa hàng đó."
+
+#: screens/Menu.tsx
+msgid "Use Buy at, on an item's page, to set its stores, prices and package sizes. Find sends the item's name to search engines, without your name or IP address."
+msgstr "Dùng Mua tại, trên trang của món, để đặt cửa hàng, giá và cỡ gói. Tìm sẽ gửi tên món đến công cụ tìm kiếm, không kèm tên hay địa chỉ IP của bạn."
+
+#: screens/Menu.tsx
+msgid "To pick several items, tap Select, or press and hold an item."
+msgstr "Để chọn nhiều món, chạm Chọn, hoặc nhấn giữ một món."
+
+#: screens/Menu.tsx
+msgid "Use Merge to make two items one. It's in Select, and on each item's page."
+msgstr "Dùng Gộp để biến hai món thành một. Nút này có trong Chọn và trên trang của mỗi món."
+
+#: screens/Menu.tsx
+msgid "History shows past items, with dates and prices paid."
+msgstr "Lịch sử hiện các món trước đây, kèm ngày và giá đã trả."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item or swipe it right when it's in the cart. Tap it again to put it back."
+msgstr "Chạm vào món hoặc vuốt sang phải khi món đã vào giỏ. Chạm lần nữa để đưa trở lại."
+
+#: screens/Menu.tsx
+msgid "The bar above the tabs shows the cart's total and about what is left. Items without a price are counted separately."
+msgstr "Thanh phía trên các thẻ hiện tổng tiền giỏ hàng và khoảng tiền còn lại. Món chưa có giá được đếm riêng."
+
+#: screens/Menu.tsx
+msgid "A trip starts when you check off the first item. Tap Done shopping to see if the list is current and what's left. End trip moves the cart to Recently bought."
+msgstr "Một lượt đi chợ bắt đầu khi bạn đánh dấu món đầu tiên. Chạm Mua xong để xem danh sách có mới nhất không và còn lại gì. Kết thúc lượt sẽ chuyển giỏ hàng sang Mới mua."
+
+#: screens/Menu.tsx
+msgid "Use Scan receipt to mark items bought, with the prices paid."
+msgstr "Dùng Quét hóa đơn để đánh dấu món đã mua, kèm giá đã trả."
+
+#: screens/Menu.tsx
+msgid "Recipes and Meals"
+msgstr "Công thức và bữa ăn"
+
+#: screens/Menu.tsx
+msgid "Tap an ingredient or a step to cross it off. Servings scales the amounts."
+msgstr "Chạm vào nguyên liệu hoặc bước để gạch đi. Khẩu phần sẽ điều chỉnh lượng."
+
+#: screens/Menu.tsx
+msgid "A recipe's cost is for the amounts it uses, at the lowest prices you have. \"At least\" means some ingredients have no price yet."
+msgstr "Chi phí của công thức tính theo lượng dùng, với giá thấp nhất bạn có. \"Ít nhất\" nghĩa là một số nguyên liệu chưa có giá."
+
+#: screens/Menu.tsx
+msgid "Tap a time in the directions to start a timer. It rings only while the app is open on the screen."
+msgstr "Chạm vào thời gian trong cách làm để hẹn giờ. Chuông chỉ reo khi ứng dụng đang mở trên màn hình."
+
+#: screens/Menu.tsx
+msgid "Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked."
+msgstr "Thêm vào danh sách hiện nguyên liệu trước. Hãy chọn những món cần mua. Món đã có trong danh sách được đánh dấu."
+
+#: screens/Menu.tsx
+msgid "Tap + beside a recipe to add it to your meal plan or shopping list."
+msgstr "Chạm vào + bên cạnh công thức để thêm vào kế hoạch bữa ăn hoặc danh sách đi chợ."
+
+#: screens/Menu.tsx
+msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
+msgstr "Khi bạn đổi tên một món từ công thức, ứng dụng hỏi bạn có muốn cập nhật cả công thức không."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Swipe left or right in Meals to see other days."
+msgstr "Vuốt trái hoặc phải trong Bữa ăn để xem ngày khác."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list."
+msgstr "Trong Bữa ăn, chạm Thêm vào danh sách đi chợ để thêm nguyên liệu của các công thức đã lên kế hoạch."
+
+#: screens/Menu.tsx
+msgid "Tap the dates in Meals to pick a day from a month."
+msgstr "Chạm vào ngày tháng trong Bữa ăn để chọn một ngày trong tháng."
+
+#: screens/Menu.tsx
+msgid "In Meals, tap Calendar link to see the plan in a calendar app."
+msgstr "Trong Bữa ăn, chạm Liên kết lịch để xem kế hoạch trong ứng dụng lịch."
+
+#: screens/Menu.tsx
+msgid "Use Export to save recipes as a file."
+msgstr "Dùng Xuất để lưu công thức thành tệp."
+
+#: screens/Menu.tsx
+msgid "Open More, then Import and Sort, to import recipes and lists or find duplicates."
+msgstr "Mở Khác, rồi Nhập và sắp xếp, để nhập công thức và danh sách hoặc tìm mục trùng lặp."
+
+#: screens/Menu.tsx
+msgid "Widgets"
+msgstr "Tiện ích"
+
+#: screens/Menu.tsx
+msgid "Touch and hold the home screen, tap Widgets and find 7day Pantry. Pick Shop, Meals or Cook."
+msgstr "Nhấn giữ màn hình chính, chạm Tiện ích và tìm 7day Pantry. Chọn Đi chợ, Bữa ăn hoặc Nấu ăn."
+
+#: screens/Menu.tsx
+msgid "Tap items, ingredients or steps in a widget to check them off."
+msgstr "Chạm vào món, nguyên liệu hoặc bước trong tiện ích để đánh dấu."
+
+#: screens/Menu.tsx
+msgid "Touch and hold a widget to resize it."
+msgstr "Nhấn giữ tiện ích để đổi kích thước."
+
+#: screens/Menu.tsx
+msgid "Syncing"
+msgstr "Đồng bộ"
+
+#: screens/Menu.tsx
+msgid "Green: saved."
+msgstr "Xanh lá: đã lưu."
+
+#: screens/Menu.tsx
+msgid "Blue: connecting or saving."
+msgstr "Xanh dương: đang kết nối hoặc đang lưu."
+
+#: screens/Menu.tsx
+msgid "Gray: offline."
+msgstr "Xám: ngoại tuyến."
+
+#: screens/Menu.tsx
+msgid "Lists work offline. Changes sync when you're back online."
+msgstr "Danh sách dùng được khi ngoại tuyến. Thay đổi được đồng bộ khi có mạng trở lại."
+
+#: screens/Menu.tsx
+msgid "Devices and members"
+msgstr "Thiết bị và thành viên"
+
+#: screens/Menu.tsx
+msgid "To add a device, open More, then Household, and tap Add a device."
+msgstr "Để thêm thiết bị, mở Khác, rồi Gia đình, và chạm Thêm thiết bị."
+
+#: screens/Menu.tsx
+msgid "To invite a member, open More, then Household, and tap Create invite code."
+msgstr "Để mời thành viên, mở Khác, rồi Gia đình, và chạm Tạo mã mời."
+
+#: screens/Menu.tsx
+msgid "Enter a valid email address."
+msgstr "Hãy nhập địa chỉ email hợp lệ."
+
+#: screens/Menu.tsx
+msgid "Feedback sent. Thank you."
+msgstr "Đã gửi góp ý. Cảm ơn bạn."
+
+#: screens/Menu.tsx
+msgid "Report a problem or suggest an improvement"
+msgstr "Báo vấn đề hoặc đề xuất cải tiến"
+
+#: screens/Menu.tsx
+msgid "What you did, what you expected, and what happened"
+msgstr "Bạn đã làm gì, bạn mong đợi gì và điều gì đã xảy ra"
+
+#: screens/Menu.tsx
+msgid "Email address (optional, for replies)"
+msgstr "Địa chỉ email (không bắt buộc, để trả lời)"
+
+#: screens/Menu.tsx
+msgid "Your first name, the app version, your device type, and your household's and account's ID numbers will be shared with the developer unencrypted. No list data is sent."
+msgstr "Tên của bạn, phiên bản ứng dụng, loại thiết bị, cùng số ID của gia đình và tài khoản sẽ được chia sẻ với nhà phát triển, không mã hóa. Không gửi dữ liệu danh sách."
+
+#: screens/Menu.tsx
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+#: screens/Menu.tsx
+#, python-brace-format
+msgid "Version {__APP_VERSION__} ({__APP_COMMIT__}), updated {date}."
+msgstr "Phiên bản {__APP_VERSION__} ({__APP_COMMIT__}), cập nhật {date}."
+
+#: screens/Menu.tsx
+msgid "Your household is end-to-end encrypted. Only its members' devices can read its lists, recipes, meals and prices. There are no ads and no tracking."
+msgstr "Gia đình của bạn được mã hóa đầu cuối. Chỉ thiết bị của các thành viên đọc được danh sách, công thức, bữa ăn và giá. Không có quảng cáo và không theo dõi."
+
+#: screens/Menu.tsx
+msgid "Some features send the server unencrypted content, such as a product search or a photo you choose to send. The privacy policy lists them, and what information the application can access about your household."
+msgstr "Một số tính năng gửi nội dung không mã hóa đến máy chủ, như tìm sản phẩm hoặc ảnh bạn chọn gửi. Chính sách quyền riêng tư liệt kê các tính năng đó và những thông tin về gia đình bạn mà ứng dụng có thể truy cập."
+
+#: screens/Menu.tsx
+msgid "This household isn't encrypted, so the server can read its lists. No ads and no tracking. Error reports are only sent if you allow them in Settings."
+msgstr "Gia đình này chưa được mã hóa, nên máy chủ có thể đọc danh sách. Không có quảng cáo và không theo dõi. Báo cáo lỗi chỉ được gửi nếu bạn cho phép trong Cài đặt."
+
+#: screens/Menu.tsx
+msgid "Product searches go through our server. Receipt photos are read on the server and not kept there."
+msgstr "Việc tìm sản phẩm đi qua máy chủ của chúng tôi. Ảnh hóa đơn được đọc trên máy chủ và không lưu ở đó."
+
+#: screens/Menu.tsx
+msgid "Built with SpacetimeDB by Clockwork Labs. Fonts: Inter and EB Garamond."
+msgstr "Xây dựng với SpacetimeDB của Clockwork Labs. Phông chữ: Inter và EB Garamond."
+
+#: screens/Menu.tsx
+msgid "Licenses"
+msgstr "Giấy phép"
+
+#: screens/Menu.tsx
+msgid "Source code"
+msgstr "Mã nguồn"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "Mua tại {store}"
+
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "Đang tìm…"
+
+#: screens/Offers.tsx
+msgid "Find"
+msgstr "Tìm"
+
+#: screens/Offers.tsx
+msgid "Paste link"
+msgstr "Dán liên kết"
+
+#: screens/Offers.tsx
+msgid "Remove product"
+msgstr "Gỡ sản phẩm"
+
+#: screens/Offers.tsx
+msgid "Size"
+msgstr "Cỡ"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} paid"
+msgstr "đã trả {price}"
+
+#: screens/Offers.tsx
+msgid "Add another size or product"
+msgstr "Thêm cỡ hoặc sản phẩm khác"
+
+#: screens/Offers.tsx
+msgid "Cancel merging"
+msgstr "Hủy gộp"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge products at {store}"
+msgstr "Gộp sản phẩm tại {store}"
+
+#: screens/Offers.tsx
+msgid "Pick two that are the same product."
+msgstr "Chọn hai mục là cùng một sản phẩm."
+
+#: screens/Offers.tsx
+msgid "Size of the merged product"
+msgstr "Cỡ của sản phẩm sau khi gộp"
+
+#: screens/Offers.tsx
+msgid "These products have different sizes. Which size is right?"
+msgstr "Các sản phẩm này có cỡ khác nhau. Cỡ nào đúng?"
+
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "Máy chủ mở trang để đọc giá."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Paste a {store} product link"
+msgstr "Dán liên kết sản phẩm của {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Product link at {store}"
+msgstr "Liên kết sản phẩm tại {store}"
+
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "Đó không phải là liên kết https."
+
+#: screens/Offers.tsx
+#: screens/Receipt.tsx
+msgid "Product name"
+msgstr "Tên sản phẩm"
+
+#: screens/Offers.tsx
+msgid "Save link"
+msgstr "Lưu liên kết"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Reading the price from {store}'s page…"
+msgstr "Đang đọc giá từ trang của {store}…"
+
+#: screens/Offers.tsx
+msgid "No products found. Try Search, then paste the product's link."
+msgstr "Không tìm thấy sản phẩm. Hãy thử Tìm, rồi dán liên kết của sản phẩm."
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price} online"
+msgstr "{price} trên mạng"
+
+#: screens/Offers.tsx
+msgid "another size"
+msgstr "cỡ khác"
+
+#: screens/Offers.tsx
+msgid "Usual size"
+msgstr "Cỡ thường mua"
+
+#: screens/Offers.tsx
+msgid "Other size"
+msgstr "Cỡ khác"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{price}/ea"
+msgstr "{price}/cái"
+
+#: screens/Offers.tsx
+msgid "Barcode number, from a receipt"
+msgstr "Số mã vạch, từ hóa đơn"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size for {product} at {store}"
+msgstr "Cỡ của {product} tại {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Size at {store}"
+msgstr "Cỡ tại {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price for {product} at {store}"
+msgstr "Giá của {product} tại {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store}"
+msgstr "Giá tại {store}"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Merge {product}"
+msgstr "Gộp {product}"
+
+#: screens/Offers.tsx
+msgid "this price"
+msgstr "giá này"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Remove {product} at {store}"
+msgstr "Gỡ {product} tại {store}"
+
+#: screens/Offers.tsx
+msgid "Remove (Undo appears)"
+msgstr "Gỡ (có thể Hoàn tác)"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "What {size} is"
+msgstr "{size} là cỡ của gì"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "{count} in it. {size} is"
+msgstr "Có {count} cái. {size} là"
+
+#: screens/Offers.tsx
+msgid "each"
+msgstr "mỗi cái"
+
+#: screens/Offers.tsx
+msgid "in all"
+msgstr "tổng cộng"
+
+#: screens/Offers.tsx
+msgid "a guess"
+msgstr "phỏng đoán"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {what}?"
+msgstr "Giá tại {store} cho {what}?"
+
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Price at {store} for {ask}"
+msgstr "Giá tại {store} cho {ask}"
+
+#: screens/PlanSheet.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "Cho {recipe}"
+
+#: screens/PlanSheet.tsx
+msgid "Add to the shopping list?"
+msgstr "Thêm vào danh sách đi chợ?"
+
+#: screens/PlanSheet.tsx
+msgid "This recipe lists no ingredients."
+msgstr "Công thức này không có nguyên liệu."
+
+#: screens/PlanSheet.tsx
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "Thêm vào kế hoạch"
+
+#: screens/Plight.tsx
+msgid "You're already in this household."
+msgstr "Bạn đã ở trong gia đình này."
+
+#: screens/Plight.tsx
+msgid "This device is already signed in. Sign out first to use this code."
+msgstr "Thiết bị này đã đăng nhập. Hãy đăng xuất trước để dùng mã này."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You're the only admin of the one you're in now. Make someone else an admin first, then open the invite again."
+msgstr "{from} đã mời bạn vào gia đình {home}. Bạn là quản trị viên duy nhất của gia đình hiện tại. Hãy đặt người khác làm quản trị viên trước, rồi mở lại lời mời."
+
+#: screens/Plight.tsx
+msgid "You're its only member, so it will be permanently deleted."
+msgstr "Bạn là thành viên duy nhất, nên gia đình này sẽ bị xóa vĩnh viễn."
+
+#: screens/Plight.tsx
+msgid "It will be deleted from this device. Other members keep it."
+msgstr "Gia đình này sẽ bị xóa khỏi thiết bị. Các thành viên khác vẫn giữ."
+
+#: screens/Plight.tsx
+msgid "Your other devices will be signed out."
+msgstr "Các thiết bị khác của bạn sẽ bị đăng xuất."
+
+#: screens/Plight.tsx
+msgid "Your recovery code will stop working."
+msgstr "Mã khôi phục của bạn sẽ ngừng hoạt động."
+
+#: screens/Plight.tsx
+msgid "To keep your recipes, cancel and export them first."
+msgstr "Để giữ công thức, hãy hủy và xuất công thức trước."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{from} invited you to join their household, {home}. You can only be in one, so you'll leave the one you're in now."
+msgstr "{from} đã mời bạn vào gia đình {home}. Bạn chỉ có thể ở trong một gia đình, nên bạn sẽ rời gia đình hiện tại."
+
+#: screens/Plight.tsx
+msgid "Leave and join"
+msgstr "Rời đi và tham gia"
+
+#: screens/Plight.tsx
+msgid "When you continue, its data will be deleted from this device."
+msgstr "Khi bạn tiếp tục, dữ liệu của gia đình này sẽ bị xóa khỏi thiết bị."
+
+#: screens/Plight.tsx
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#: screens/Plight.tsx
+msgid "Your new invite will be filled in for you."
+msgstr "Lời mời mới sẽ được điền sẵn cho bạn."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{status} Your lists, recipes and meals are still on this device."
+msgstr "{status} Danh sách, công thức và bữa ăn của bạn vẫn còn trên thiết bị này."
+
+#: screens/Plight.tsx
+msgid "Your household is no longer on the server. Everything in it is still on this device."
+msgstr "Gia đình của bạn không còn trên máy chủ. Mọi thứ vẫn còn trên thiết bị này."
+
+#: screens/Plight.tsx
+msgid "One person restores it, then invites the others again. Check first that nobody else has restored it."
+msgstr "Một người khôi phục, rồi mời lại những người khác. Hãy kiểm tra trước là chưa ai khôi phục."
+
+#: screens/Plight.tsx
+msgid "Join with the invite you opened? The old household will be deleted from this device. Make sure the one you join has its data."
+msgstr "Tham gia bằng lời mời bạn đã mở? Gia đình cũ sẽ bị xóa khỏi thiết bị này. Hãy chắc chắn gia đình bạn tham gia có dữ liệu của gia đình cũ."
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Join"
+msgstr "Tham gia"
+
+#: screens/Plight.tsx
+msgid "Join with the invite"
+msgstr "Tham gia bằng lời mời"
+
+#: screens/Plight.tsx
+msgid "Restoring…"
+msgstr "Đang khôi phục…"
+
+#: screens/Plight.tsx
+msgid "Restore household"
+msgstr "Khôi phục gia đình"
+
+#: screens/Plight.tsx
+msgid "Start over? The household will be deleted from this device. It may have the only copy."
+msgstr "Bắt đầu lại? Gia đình sẽ bị xóa khỏi thiết bị này. Đây có thể là bản sao duy nhất."
+
+#: screens/Plight.tsx
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+msgstr "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ"
+
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Sign in"
+msgstr "Đăng nhập"
+
+#: screens/Plight.tsx
+#: screens/Sheet.tsx
+#: screens/Tour.tsx
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+msgid "Back"
+msgstr "Quay lại"
+
+#: screens/Plight.tsx
+msgid "This device doesn't have the household's key, so it can't open the household."
+msgstr "Thiết bị này không có khóa của gia đình, nên không mở được gia đình."
+
+#: screens/Plight.tsx
+#, python-brace-format
+msgid "{n} change on this device hasn't synced yet. It will sync when you're back in the household."
+msgid_plural "{n} changes on this device haven't synced yet. They will sync when you're back in the household."
+msgstr[0] "{n} thay đổi trên thiết bị này chưa đồng bộ. Chúng sẽ đồng bộ khi bạn trở lại gia đình."
+
+#: screens/Plight.tsx
+msgid "To try again, remove this device, then open a new invite."
+msgstr "Để thử lại, hãy gỡ thiết bị này, rồi mở lời mời mới."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with an invite."
+msgstr "Nhập mã khôi phục để lấy lại. Nếu không có mã, hãy gỡ thiết bị này rồi đăng nhập lại bằng lời mời."
+
+#: screens/Plight.tsx
+msgid "Enter your recovery code to restore them. If you don't have one, remove this device and sign in again with a code from another of your devices, or an invite."
+msgstr "Nhập mã khôi phục để lấy lại. Nếu không có mã, hãy gỡ thiết bị này rồi đăng nhập lại bằng mã từ một thiết bị khác của bạn, hoặc lời mời."
+
+#: screens/Plight.tsx
+msgid "Enter a new code"
+msgstr "Nhập mã mới"
+
+#: screens/Plight.tsx
+msgid "Remove this device? It's the only one in the household, so the household will be permanently deleted. If you have a recovery code, use it instead."
+msgstr "Gỡ thiết bị này? Đây là thiết bị duy nhất trong gia đình, nên gia đình sẽ bị xóa vĩnh viễn. Nếu bạn có mã khôi phục, hãy dùng mã đó."
+
+#: screens/Plight.tsx
+msgid "Remove this device from the household? Your other devices stay signed in. You can sign in again with a code from one of them, or an invite."
+msgstr "Gỡ thiết bị này khỏi gia đình? Các thiết bị khác của bạn vẫn đăng nhập. Bạn có thể đăng nhập lại bằng mã từ một thiết bị đó, hoặc lời mời."
+
+#: screens/Plight.tsx
+msgid "Remove this device"
+msgstr "Gỡ thiết bị này"
+
+#: screens/Plight.tsx
+msgid "Your previous household is still on this device."
+msgstr "Gia đình trước của bạn vẫn còn trên thiết bị này."
+
+#: screens/Plight.tsx
+msgid "Restore your previous household? You'll leave the one you're in now."
+msgstr "Khôi phục gia đình trước của bạn? Bạn sẽ rời gia đình hiện tại."
+
+#: screens/Plight.tsx
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: screens/Plight.tsx
+msgid "Delete your previous household from this device? This device has the only copy."
+msgstr "Xóa gia đình trước của bạn khỏi thiết bị này? Thiết bị này có bản sao duy nhất."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{store} receipt"
+msgstr "Hóa đơn {store}"
+
+#: screens/Receipt.tsx
+msgid "Receipt"
+msgstr "Hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "Names for next time"
+msgstr "Tên cho lần sau"
+
+#: screens/Receipt.tsx
+msgid "A change"
+msgstr "Một thay đổi"
+
+#: screens/Receipt.tsx
+msgid "Receipt partly saved"
+msgstr "Hóa đơn được lưu một phần"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} thay đổi"
+
+#: screens/Receipt.tsx
+msgid "Show"
+msgstr "Hiện"
+
+#: screens/Receipt.tsx
+msgid "Receipt not read"
+msgstr "Không đọc được hóa đơn"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{receipt} ready"
+msgstr "{receipt} đã sẵn sàng"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines"
+msgstr "{n} dòng"
+
+#: screens/Receipt.tsx
+msgid "Couldn't read the receipt on this device"
+msgstr "Không đọc được hóa đơn trên thiết bị này"
+
+#: screens/Receipt.tsx
+msgid "Receipt waiting for a connection"
+msgstr "Hóa đơn đang chờ kết nối"
+
+#: screens/Receipt.tsx
+msgid "Downloading the receipt reader…"
+msgstr "Đang tải bộ đọc hóa đơn…"
+
+#: screens/Receipt.tsx
+msgid "Receipt in queue"
+msgstr "Hóa đơn đang xếp hàng"
+
+#: screens/Receipt.tsx
+msgid "Reading receipt…"
+msgstr "Đang đọc hóa đơn…"
+
+#: screens/Receipt.tsx
+msgid "Review the receipt"
+msgstr "Xem lại hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "Show the receipt"
+msgstr "Hiện hóa đơn"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "The receipt reader ({size} MB) is still downloading."
+msgstr "Bộ đọc hóa đơn ({size} MB) vẫn đang tải."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Couldn't download the receipt reader ({size} MB)."
+msgstr "Không tải được bộ đọc hóa đơn ({size} MB)."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Not enough storage on this device for the receipt reader ({size} MB)."
+msgstr "Thiết bị này không đủ dung lượng cho bộ đọc hóa đơn ({size} MB)."
+
+#: screens/Receipt.tsx
+msgid "No text found in the photo."
+msgstr "Không tìm thấy chữ trong ảnh."
+
+#: screens/Receipt.tsx
+msgid "Reading the photo on this device took too long."
+msgstr "Đọc ảnh trên thiết bị này quá lâu."
+
+#: screens/Receipt.tsx
+msgid "This device had trouble with your last receipts, so it didn't try this one."
+msgstr "Thiết bị này gặp trục trặc với các hóa đơn gần đây, nên không thử đọc hóa đơn này."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device couldn't."
+msgstr "Máy chủ đã đọc hóa đơn này vì thiết bị này không đọc được."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader was still downloading."
+msgstr "Máy chủ đã đọc hóa đơn này vì bộ đọc hóa đơn vẫn đang tải."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because the receipt reader couldn't be downloaded."
+msgstr "Máy chủ đã đọc hóa đơn này vì không tải được bộ đọc hóa đơn."
+
+#: screens/Receipt.tsx
+msgid "The server read this receipt because this device doesn't have enough storage for the receipt reader."
+msgstr "Máy chủ đã đọc hóa đơn này vì thiết bị không đủ dung lượng cho bộ đọc hóa đơn."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read on this device in {n} s. The photo wasn't sent."
+msgstr "Đã đọc trên thiết bị này trong {n} giây. Ảnh không được gửi đi."
+
+#: screens/Receipt.tsx
+msgid "the store"
+msgstr "cửa hàng"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices and sizes."
+msgstr[0] "Đã đánh dấu {n} món đã mua tại {store}, thêm {added} món, kèm giá và cỡ."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, {added} added, with prices."
+msgid_plural "{n} items marked bought at {store}, {added} added, with prices."
+msgstr[0] "Đã đánh dấu {n} món đã mua tại {store}, thêm {added} món, kèm giá."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices and sizes."
+msgid_plural "{n} items marked bought at {store}, with prices and sizes."
+msgstr[0] "Đã đánh dấu {n} món đã mua tại {store}, kèm giá và cỡ."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} item marked bought at {store}, with prices."
+msgid_plural "{n} items marked bought at {store}, with prices."
+msgstr[0] "Đã đánh dấu {n} món đã mua tại {store}, kèm giá."
+
+#: screens/Receipt.tsx
+msgid "New product"
+msgstr "Sản phẩm mới"
+
+#: screens/Receipt.tsx
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+#: screens/Receipt.tsx
+msgid "as another line"
+msgstr "như một dòng khác"
+
+#: screens/Receipt.tsx
+msgid "in History"
+msgstr "trong Lịch sử"
+
+#: screens/Receipt.tsx
+msgid "recently bought"
+msgstr "mới mua"
+
+#: screens/Receipt.tsx
+msgid "Discard this receipt?"
+msgstr "Bỏ hóa đơn này?"
+
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+msgid "Discard"
+msgstr "Bỏ"
+
+#: screens/Receipt.tsx
+msgid "Scan a receipt"
+msgstr "Quét hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "Hide"
+msgstr "Ẩn"
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
+msgstr "Chụp ảnh toàn bộ hóa đơn, trải phẳng và đủ sáng. Ảnh được đọc trên thiết bị này rồi bị xóa."
+
+#: screens/Receipt.tsx
+msgid "Take a photo of the whole receipt, flat and in good light. It is read on the server, then deleted."
+msgstr "Chụp ảnh toàn bộ hóa đơn, trải phẳng và đủ sáng. Ảnh được đọc trên máy chủ rồi bị xóa."
+
+#: screens/Receipt.tsx
+msgid "Retake"
+msgstr "Chụp lại"
+
+#: screens/Receipt.tsx
+msgid "Add photo"
+msgstr "Thêm ảnh"
+
+#: screens/Receipt.tsx
+msgid "Receipt photo"
+msgstr "Ảnh hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "This device couldn't read the photo."
+msgstr "Thiết bị này không đọc được ảnh."
+
+#: screens/Receipt.tsx
+msgid "Send it to the server? The photo will be sent unencrypted and not saved."
+msgstr "Gửi ảnh đến máy chủ? Ảnh được gửi không mã hóa và không được lưu lại."
+
+#: screens/Receipt.tsx
+msgid "Try again on this device"
+msgstr "Thử lại trên thiết bị này"
+
+#: screens/Receipt.tsx
+msgid "Try again"
+msgstr "Thử lại"
+
+#: screens/Receipt.tsx
+msgid "Cancel the scan"
+msgstr "Hủy quét"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Downloading the receipt reader ({size} MB). This only happens once."
+msgstr "Đang tải bộ đọc hóa đơn ({size} MB). Việc này chỉ diễn ra một lần."
+
+#: screens/Receipt.tsx
+msgid "Waiting for a connection. The receipt will be read automatically."
+msgstr "Đang chờ kết nối. Hóa đơn sẽ được đọc tự động."
+
+#: screens/Receipt.tsx
+msgid "Waiting in queue…"
+msgstr "Đang xếp hàng…"
+
+#: screens/Receipt.tsx
+msgid "Reading the receipt…"
+msgstr "Đang đọc hóa đơn…"
+
+#: screens/Receipt.tsx
+msgid "You can hide this or close the app. It will continue."
+msgstr "Bạn có thể ẩn phần này hoặc đóng ứng dụng. Việc đọc sẽ tiếp tục."
+
+#: screens/Receipt.tsx
+msgid "Receipt store"
+msgstr "Cửa hàng trên hóa đơn"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}, {date}."
+msgstr "Đọc được: {store}, {date}."
+
+#: screens/Receipt.tsx
+msgid "an unnamed store"
+msgstr "cửa hàng không tên"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Read as {store}."
+msgstr "Đọc được: {store}."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{n} lines."
+msgstr "{n} dòng."
+
+#: screens/Receipt.tsx
+msgid "New names will load when you're online."
+msgstr "Tên mới sẽ được tải khi bạn có mạng."
+
+#: screens/Receipt.tsx
+msgid "Matching names…"
+msgstr "Đang ghép tên…"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date} by {person}. Confirming it again records it twice."
+msgstr "{person} đã xác nhận hóa đơn này vào {date}. Xác nhận lại sẽ ghi hóa đơn hai lần."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "This receipt was confirmed on {date}. Confirming it again records it twice."
+msgstr "Hóa đơn này đã được xác nhận vào {date}. Xác nhận lại sẽ ghi hóa đơn hai lần."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's subtotal is {total}. Check for missing or misread lines."
+msgstr "Các dòng cộng lại là {sum}. Tổng phụ trên hóa đơn là {total}. Hãy kiểm tra dòng bị thiếu hoặc đọc sai."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total} before tax. Check for missing or misread lines."
+msgstr "Các dòng cộng lại là {sum}. Tổng trên hóa đơn là {total} chưa thuế. Hãy kiểm tra dòng bị thiếu hoặc đọc sai."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Lines add up to {sum}. The receipt's total is {total}. Check for missing or misread lines."
+msgstr "Các dòng cộng lại là {sum}. Tổng trên hóa đơn là {total}. Hãy kiểm tra dòng bị thiếu hoặc đọc sai."
+
+#: screens/Receipt.tsx
+msgid "Qty"
+msgstr "SL"
+
+#: screens/Receipt.tsx
+msgid "Unit price"
+msgstr "Đơn giá"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "line {n}"
+msgstr "dòng {n}"
+
+#: screens/Receipt.tsx
+msgid "Added by hand"
+msgstr "Thêm bằng tay"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} total"
+msgstr "tổng {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Item for {label}: {name}"
+msgstr "Món cho {label}: {name}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Weight of {label}, {unit}"
+msgstr "Khối lượng của {label}, {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Quantity of {label}"
+msgstr "Số lượng của {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}, per {unit}"
+msgstr "Đơn giá của {label}, mỗi {unit}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Unit price of {label}"
+msgstr "Đơn giá của {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Name of {label}"
+msgstr "Tên của {label}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Same for {n} more"
+msgstr "Áp dụng cho {n} dòng khác"
+
+#: screens/Receipt.tsx
+msgid "Add a line"
+msgstr "Thêm dòng"
+
+#: screens/Receipt.tsx
+msgid "Line"
+msgstr "Dòng"
+
+#: screens/Receipt.tsx
+#: screens/Settings.tsx
+msgid "Shares the printed text and the corrected name. Anyone can download the list."
+msgstr "Chia sẻ chữ in trên hóa đơn và tên đã sửa. Bất kỳ ai cũng có thể tải danh sách này."
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Total {price}"
+msgstr "Tổng {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Items {price}"
+msgstr "Món {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "discounts {price}"
+msgstr "giảm giá {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "tax {price}"
+msgstr "thuế {price}"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "includes {price} tax"
+msgstr "gồm {price} thuế"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "Includes {price} tax"
+msgstr "Gồm {price} thuế"
+
+#: screens/Receipt.tsx
+msgid "Cancel the receipt"
+msgstr "Hủy hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "Confirm receipt"
+msgstr "Xác nhận hóa đơn"
+
+#: screens/Receipt.tsx
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "One change from this receipt couldn't be saved."
+msgid_plural "{n} changes from this receipt couldn't be saved."
+msgstr[0] "{n} thay đổi từ hóa đơn này không lưu được."
+
+#: screens/Receipt.tsx
+#: screens/Trip.tsx
+msgid "Retry"
+msgstr "Thử lại"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "{price} each"
+msgstr "{price} mỗi cái"
+
+#: screens/Receipt.tsx
+msgid "New on this receipt"
+msgstr "Mới trên hóa đơn này"
+
+#: screens/Receipt.tsx
+msgid "Other households' names"
+msgstr "Tên từ các gia đình khác"
+
+#: screens/Receipt.tsx
+msgid "Pick an item"
+msgstr "Chọn một món"
+
+#: screens/Receipt.tsx
+msgid "Search your items"
+msgstr "Tìm món của bạn"
+
+#: screens/Receipt.tsx
+#, python-brace-format
+msgid "New product: {name}"
+msgstr "Sản phẩm mới: {name}"
+
+#: screens/Receipt.tsx
+msgid "No matching items."
+msgstr "Không có món nào khớp."
+
+#: screens/RecipeEditor.tsx
+msgid "Your unsaved changes were restored."
+msgstr "Đã khôi phục các thay đổi bạn chưa lưu."
+
+#: screens/RecipeEditor.tsx
+msgid "Ingredients, one a line"
+msgstr "Nguyên liệu, mỗi dòng một loại"
+
+#: screens/RecipeEditor.tsx
+msgid ""
+"2 cups flour\n"
+"1 cup milk"
+msgstr ""
+"250 g bột mì\n"
+"240 ml sữa"
+
+#: screens/RecipeEditor.tsx
+msgid "Directions, one step a line"
+msgstr "Cách làm, mỗi dòng một bước"
+
+#: screens/RecipeEditor.tsx
+msgid "Where it's from"
+msgstr "Lấy từ đâu"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "From {source}"
+msgstr "Từ {source}"
+
+#: screens/RecipeView.tsx
+msgid "Add to list"
+msgstr "Thêm vào danh sách"
+
+#: screens/RecipeView.tsx
+msgid "Amount"
+msgstr "Lượng"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "About {price}"
+msgstr "Khoảng {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "At least {price}"
+msgstr "Ít nhất {price}"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "{price} a serving"
+msgstr "{price} mỗi phần"
+
+#: screens/RecipeView.tsx
+msgid "This recipe hasn't downloaded yet. Connect to the internet to load it."
+msgstr "Công thức này chưa tải xong. Hãy kết nối internet để tải."
+
+#: screens/RecipeView.tsx
+msgid "None listed."
+msgstr "Chưa có."
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Step {stepNo} done"
+msgstr "Đã xong bước {stepNo}"
+
+#: screens/RecipeView.tsx
+msgid "Finish cooking"
+msgstr "Nấu xong"
+
+#: screens/RecipeView.tsx
+#, python-brace-format
+msgid "Added by {addedBy}."
+msgstr "{addedBy} đã thêm."
+
+#: screens/Recipes.tsx
+msgid "Name, A to Z"
+msgstr "Tên, A đến Z"
+
+#: screens/Recipes.tsx
+msgid "Name, Z to A"
+msgstr "Tên, Z đến A"
+
+#: screens/Recipes.tsx
+msgid "Newest first"
+msgstr "Mới nhất trước"
+
+#: screens/Recipes.tsx
+msgid "Oldest first"
+msgstr "Cũ nhất trước"
+
+#: screens/Recipes.tsx
+msgid "Not made lately"
+msgstr "Lâu chưa nấu"
+
+#: screens/Recipes.tsx
+msgid "Fewest ingredients"
+msgstr "Ít nguyên liệu nhất"
+
+#: screens/Recipes.tsx
+msgid "Most ingredients"
+msgstr "Nhiều nguyên liệu nhất"
+
+#: screens/Recipes.tsx
+msgid "Export"
+msgstr "Xuất"
+
+#: screens/Recipes.tsx
+msgid "Edit recipe"
+msgstr "Sửa công thức"
+
+#: screens/Recipes.tsx
+msgid "Delete recipe"
+msgstr "Xóa công thức"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Export {n}"
+msgstr "Xuất {n}"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Loading {loading} of {n} recipes…"
+msgstr "Đang tải {loading} trên {n} công thức…"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "{loading} of {n} recipes haven't downloaded yet. Connect to the internet to load them."
+msgstr "{loading} trên {n} công thức chưa tải xong. Hãy kết nối internet để tải."
+
+#: screens/Recipes.tsx
+msgid "Search recipes"
+msgstr "Tìm công thức"
+
+#: screens/Recipes.tsx
+msgid "Sort recipes"
+msgstr "Sắp xếp công thức"
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link, a file or a screenshot, or add one by hand."
+msgstr "Chưa có công thức. Hãy nhập từ ứng dụng công thức khác, liên kết, tệp hoặc ảnh chụp màn hình, hoặc tự thêm."
+
+#: screens/Recipes.tsx
+msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
+msgstr "Chưa có công thức. Hãy nhập từ ứng dụng công thức khác, liên kết hoặc tệp, hoặc tự thêm."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Add {name}"
+msgstr "Thêm {name}"
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "No recipe in {category} matches \"{q}\"."
+msgstr "Không có công thức nào trong {category} khớp với \"{q}\"."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Search for \"{q}\" online"
+msgstr "Tìm \"{q}\" trên mạng"
+
+#: screens/Recipes.tsx
+msgid "Search for recipes online"
+msgstr "Tìm công thức trên mạng"
+
+#: screens/Recipes.tsx
+msgid "Paprika file"
+msgstr "Tệp Paprika"
+
+#: screens/Recipes.tsx
+msgid "Opens in Paprika, Mealie and Tandoor."
+msgstr "Mở được trong Paprika, Mealie và Tandoor."
+
+#: screens/Recipes.tsx
+msgid "Recipe JSON"
+msgstr "JSON công thức"
+
+#: screens/Recipes.tsx
+msgid "Read by most recipe apps."
+msgstr "Hầu hết các ứng dụng công thức đọc được."
+
+#: screens/Recipes.tsx
+msgid "Text"
+msgstr "Văn bản"
+
+#: screens/Recipes.tsx
+msgid "For reading and printing."
+msgstr "Để đọc và in."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Shared {name}."
+msgstr "Đã chia sẻ {name}."
+
+#: screens/Recipes.tsx
+msgid "Couldn't share it."
+msgstr "Không chia sẻ được."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Saved {name}."
+msgstr "Đã lưu {name}."
+
+#: screens/Recipes.tsx
+msgid "Couldn't copy. Use Save instead."
+msgstr "Không sao chép được. Hãy dùng Lưu."
+
+#: screens/Recipes.tsx
+msgid "Format"
+msgstr "Định dạng"
+
+#: screens/Recipes.tsx
+msgid "Save file"
+msgstr "Lưu tệp"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipes too?"
+msgstr "Cập nhật cả các công thức?"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update the recipe too?"
+msgstr "Cập nhật cả công thức?"
+
+#: screens/RenameInRecipes.tsx
+msgid "From"
+msgstr "Từ"
+
+#: screens/RenameInRecipes.tsx
+msgid "To"
+msgstr "Thành"
+
+#: screens/RenameInRecipes.tsx
+msgid "Update"
+msgstr "Cập nhật"
+
+#: screens/Row.tsx
+msgid "Selected items"
+msgstr "Các món đã chọn"
+
+#: screens/Row.tsx
+msgid "Move to which list"
+msgstr "Chuyển sang danh sách nào"
+
+#: screens/Row.tsx
+msgid "Which section"
+msgstr "Quầy nào"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{n} selected"
+msgstr "Đã chọn {n}"
+
+#: screens/Row.tsx
+msgid "Back on list"
+msgstr "Trở lại danh sách"
+
+#: screens/Row.tsx
+msgid "Bought"
+msgstr "Đã mua"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "The others become alternate names for {to}. Their products, prices and purchases move there. This can't be undone."
+msgstr "Các món khác trở thành tên khác của {to}. Sản phẩm, giá và lần mua của chúng được chuyển sang đó. Không thể hoàn tác."
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Merge into {keep}"
+msgstr "Gộp vào {keep}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "{price} last time"
+msgstr "lần trước {price}"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "khoảng {price}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "at {store}"
+msgstr "tại {store}"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "For {recipes}"
+msgstr "Cho {recipes}"
+
+#: screens/Row.tsx
+msgid "New"
+msgstr "Mới"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Open {product}"
+msgstr "Mở {product}"
+
+#: screens/Row.tsx
+msgid "Open the product page"
+msgstr "Mở trang sản phẩm"
+
+#: screens/Row.tsx
+msgid "Add price"
+msgstr "Thêm giá"
+
+#: screens/Row.tsx
+#, python-brace-format
+msgid "Edit {item}"
+msgstr "Sửa {item}"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Apple"
+msgstr "Táo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Carrot"
+msgstr "Cà rốt"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Leaf"
+msgstr "Lá"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Bread"
+msgstr "Bánh mì"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wheat"
+msgstr "Lúa mì"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Fish"
+msgstr "Cá"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Drumstick"
+msgstr "Đùi gà"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cheese"
+msgstr "Phô mai"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Milk"
+msgstr "Sữa"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Egg"
+msgstr "Trứng"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Snowflake"
+msgstr "Bông tuyết"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Ice cream"
+msgstr "Kem"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Jar"
+msgstr "Hũ"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Can"
+msgstr "Lon"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shaker"
+msgstr "Lọ gia vị"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pot"
+msgstr "Nồi"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Cookie"
+msgstr "Bánh quy"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Candy"
+msgstr "Kẹo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Glass"
+msgstr "Ly nước"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Coffee"
+msgstr "Cà phê"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Wine"
+msgstr "Rượu vang"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Spray bottle"
+msgstr "Bình xịt"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Soap"
+msgstr "Xà phòng"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Light bulb"
+msgstr "Bóng đèn"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Baby bottle"
+msgstr "Bình sữa"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Paw"
+msgstr "Dấu chân"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pill"
+msgstr "Viên thuốc"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Shirt"
+msgstr "Áo"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Pencil"
+msgstr "Bút chì"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Flower"
+msgstr "Hoa"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Box"
+msgstr "Hộp"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Basket"
+msgstr "Giỏ"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Heart"
+msgstr "Trái tim"
+
+#: screens/SectionIcon.tsx
+msgctxt "icon"
+msgid "Star"
+msgstr "Ngôi sao"
+
+#: screens/SectionIcon.tsx
+#, python-brace-format
+msgid "Icon for {section}"
+msgstr "Biểu tượng cho {section}"
+
+#: screens/Settings.tsx
+#: screens/Stores.tsx
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#: screens/Settings.tsx
+msgid "Units of measure"
+msgstr "Đơn vị đo"
+
+#: screens/Settings.tsx
+msgid "US (lb, oz)"
+msgstr "Mỹ (lb, oz)"
+
+#: screens/Settings.tsx
+msgid "Metric (kg, L)"
+msgstr "Hệ mét (kg, L)"
+
+#: screens/Settings.tsx
+msgid "Takes effect for entire household. Override store currencies in Store settings."
+msgstr "Áp dụng cho cả gia đình. Có thể đặt tiền tệ riêng cho từng cửa hàng trong cài đặt Cửa hàng."
+
+#: screens/Settings.tsx
+msgid "Combine Plan and Shop tabs?"
+msgstr "Gộp thẻ Kế hoạch và Đi chợ?"
+
+#: screens/Settings.tsx
+msgid "On"
+msgstr "Bật"
+
+#: screens/Settings.tsx
+msgid "Off"
+msgstr "Tắt"
+
+#: screens/Settings.tsx
+msgid "Keep the screen on"
+msgstr "Giữ màn hình sáng"
+
+#: screens/Settings.tsx
+msgid "Takes effect in Shop, in Recipes and while a timer runs."
+msgstr "Áp dụng trong Đi chợ, trong Công thức và khi đang hẹn giờ."
+
+#: screens/Settings.tsx
+msgid "Send error reports"
+msgstr "Gửi báo cáo lỗi"
+
+#: screens/Settings.tsx
+msgid "Error reports exclude your account and household IDs."
+msgstr "Báo cáo lỗi không có mã tài khoản và mã gia đình của bạn."
+
+#: screens/Settings.tsx
+msgid "Share corrected receipt names"
+msgstr "Chia sẻ tên đã sửa trên hóa đơn"
+
+#: screens/Settings.tsx
+msgid "Share receipt prices"
+msgstr "Chia sẻ giá trên hóa đơn"
+
+#: screens/Settings.tsx
+msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
+msgstr "Chia sẻ tên sản phẩm và giá. Bất kỳ ai cũng có thể tải danh sách này. Tên, tài khoản và gia đình của bạn không được gửi."
+
+#: screens/Settings.tsx
+msgid "Suggest product names from receipts"
+msgstr "Gợi ý tên sản phẩm từ hóa đơn"
+
+#: screens/Settings.tsx
+msgid "Send unidentified receipt lines to the server for product name suggestions."
+msgstr "Gửi các dòng hóa đơn chưa nhận ra đến máy chủ để gợi ý tên sản phẩm."
+
+#: screens/Stores.tsx
+msgid "Any store"
+msgstr "Mọi cửa hàng"
+
+#: screens/Stores.tsx
+msgid "Store name"
+msgstr "Tên cửa hàng"
+
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "Gợi ý"
+
+#: screens/Stores.tsx
+msgid "Website"
+msgstr "Trang web"
+
+#: screens/Stores.tsx
+msgid "Store website"
+msgstr "Trang web của cửa hàng"
+
+#: screens/Stores.tsx
+msgid "That isn't a website address."
+msgstr "Đó không phải là địa chỉ trang web."
+
+#: screens/Stores.tsx
+msgid "milk"
+msgstr "sữa"
+
+#: screens/Stores.tsx
+msgid "Search page"
+msgstr "Trang tìm kiếm"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Search for {word} on {site}, then paste that page's address here."
+msgstr "Tìm {word} trên {site}, rồi dán địa chỉ của trang đó vào đây."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That page isn't on {site}."
+msgstr "Trang đó không thuộc {site}."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "That address doesn't have the word {word} in it."
+msgstr "Địa chỉ đó không có từ {word}."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Try a search for {word}"
+msgstr "Thử tìm {word}"
+
+#: screens/Stores.tsx
+msgid "Try"
+msgstr "Thử"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "{currency} (automatic)"
+msgstr "{currency} (tự động)"
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Remove {store}? Its product links and prices go with it, for everyone in the household."
+msgstr "Gỡ {store}? Liên kết sản phẩm và giá của cửa hàng cũng bị xóa, với mọi người trong gia đình."
+
+#: screens/Stores.tsx
+#, python-brace-format
+msgid "Added {names}."
+msgstr "Đã thêm {names}."
+
+#: screens/Stores.tsx
+msgid "Stores with website links can be searched for matching products and prices."
+msgstr "Cửa hàng có liên kết trang web có thể được tìm để có sản phẩm và giá phù hợp."
+
+#: screens/Timers.tsx
+msgid "Timers ring only while the app is open on the screen."
+msgstr "Chuông hẹn giờ chỉ reo khi ứng dụng đang mở trên màn hình."
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Timer: {label}"
+msgstr "Hẹn giờ: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Open recipe: {label}"
+msgstr "Mở công thức: {label}"
+
+#: screens/Timers.tsx
+#, python-brace-format
+msgid "Time is up: {label}"
+msgstr "Hết giờ: {label}"
+
+#: screens/Timers.tsx
+msgid "+1 min"
+msgstr "+1 phút"
+
+#: screens/Timers.tsx
+msgid "Stop"
+msgstr "Dừng"
+
+#: screens/Timers.tsx
+msgid "Pause timer"
+msgstr "Tạm dừng hẹn giờ"
+
+#: screens/Timers.tsx
+msgid "Resume timer"
+msgstr "Tiếp tục hẹn giờ"
+
+#: screens/Timers.tsx
+msgid "Cancel timer"
+msgstr "Hủy hẹn giờ"
+
+#: screens/Timers.tsx
+msgid "start timer"
+msgstr "bắt đầu hẹn giờ"
+
+#: screens/Tour.tsx
+msgid "Welcome to 7day Pantry"
+msgstr "Chào mừng bạn đến với 7day Pantry"
+
+#: screens/Tour.tsx
+msgid "Navigate with the tabs at the bottom. We'll explain what each one is for."
+msgstr "Chuyển trang bằng các thẻ ở cuối màn hình. Chúng tôi sẽ giải thích từng thẻ dùng để làm gì."
+
+#: screens/Tour.tsx
+msgid "Type an item to add it to your shopping list. You can edit the details afterward by tapping it. Switch between multiple lists and stores to get specific."
+msgstr "Nhập một món để thêm vào danh sách đi chợ. Sau đó, chạm vào món để sửa chi tiết. Chuyển giữa các danh sách và cửa hàng để xem riêng từng nơi."
+
+#: screens/Tour.tsx
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Dùng thẻ này để tập trung mua sắm tại cửa hàng. Chạm hoặc vuốt một món để đánh dấu đã có trong giỏ."
+
+#: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Mua xong, hãy quét hóa đơn để khớp số tiền đã trả với các món đã mua và giúp lên kế hoạch cho lần sau."
+
+#: screens/Tour.tsx
+msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
+msgstr "Chạm vào Thêm ở một ngày để lên kế hoạch bữa ăn. Thêm nguyên liệu của cả tuần vào danh sách chỉ trong một bước."
+
+#: screens/Tour.tsx
+msgid "Open a recipe to cook from it, plan it or add its ingredients to a list."
+msgstr "Mở công thức để nấu theo, lên kế hoạch hoặc thêm nguyên liệu vào danh sách."
+
+#: screens/Tour.tsx
+msgid "Invite people and add your other devices under Household. Choose your stores and their aisle order under Stores."
+msgstr "Mời mọi người và thêm thiết bị khác của bạn trong Gia đình. Chọn cửa hàng và thứ tự quầy hàng trong Cửa hàng."
+
+#: screens/Tour.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} of {all}"
+msgstr "{n}/{all}"
+
+#: screens/Tour.tsx
+msgid "Show me"
+msgstr "Bắt đầu"
+
+#: screens/Tour.tsx
+msgid "Next"
+msgstr "Tiếp"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item at {store}"
+msgid_plural "{n} items at {store}"
+msgstr[0] "{n} món tại {store}"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Nothing left at {store}"
+msgstr "Không còn gì tại {store}"
+
+#: screens/Trip.tsx
+msgid "Nothing left"
+msgstr "Không còn gì"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} with no price"
+msgstr "{n} chưa có giá"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} for other stores"
+msgstr "{n} cho cửa hàng khác"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} not shown"
+msgstr "{n} không hiện"
+
+#: screens/Trip.tsx
+msgid "Cart total"
+msgstr "Tổng giỏ hàng"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} trong giỏ ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} trong giỏ"
+
+#: screens/Trip.tsx
+msgid "List total"
+msgstr "Tổng danh sách"
+
+#: screens/Trip.tsx
+msgid "Trip total"
+msgstr "Tổng lượt mua"
+
+#: screens/Trip.tsx
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "Trong giỏ"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n}, {unpriced} with no price)"
+msgstr "{price} trong giỏ ({n}, {unpriced} chưa có giá)"
+
+#: screens/Trip.tsx
+msgid "Done shopping"
+msgstr "Mua xong"
+
+#: screens/Trip.tsx
+msgid "Done shopping?"
+msgstr "Mua xong?"
+
+#: screens/Trip.tsx
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: screens/Trip.tsx
+msgid "List is up to date."
+msgstr "Danh sách đã mới nhất."
+
+#: screens/Trip.tsx
+msgid "This device doesn't have the latest changes yet."
+msgstr "Thiết bị này chưa có các thay đổi mới nhất."
+
+#: screens/Trip.tsx
+#: screens/Welcome.tsx
+#: store/calls.ts
+#: store/encrypt.ts
+#: store/imports.ts
+#: store/join.ts
+#: store/leave.ts
+#: store/products.ts
+msgid "No connection."
+msgstr "Không có kết nối."
+
+#: screens/Trip.tsx
+msgid "All changes saved."
+msgstr "Đã lưu mọi thay đổi."
+
+#: screens/Trip.tsx
+msgid "Some changes haven't synced yet."
+msgstr "Một số thay đổi chưa đồng bộ."
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{bought} bought on this trip."
+msgstr "Đã mua {bought} trong lượt này."
+
+#: screens/Trip.tsx
+msgid "End trip"
+msgstr "Kết thúc lượt"
+
+#: screens/Trip.tsx
+msgid "Keep shopping"
+msgstr "Mua tiếp"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "Still on the list ({n})"
+msgstr "Còn trong danh sách ({n})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when} by {person}"
+msgstr "{person} thêm {when}"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "added {when}"
+msgstr "thêm {when}"
+
+#: screens/Trip.tsx
+msgid "Everything on the list is checked off."
+msgstr "Đã đánh dấu hết mọi món trong danh sách."
+
+#: screens/Welcome.tsx
+msgid "Start a new household"
+msgstr "Tạo gia đình mới"
+
+#: screens/Welcome.tsx
+msgid "New household"
+msgstr "Gia đình mới"
+
+#: screens/Welcome.tsx
+msgid "Enter your recovery code to sign in on this device."
+msgstr "Nhập mã khôi phục để đăng nhập trên thiết bị này."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Sign in as {from}, in {home}. Only do this on a device you trust. Your household stays on it until you sign out."
+msgstr "Đăng nhập là {from}, trong {home}. Chỉ làm việc này trên thiết bị bạn tin tưởng. Gia đình của bạn sẽ ở trên đó cho đến khi bạn đăng xuất."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "{from} invited you to join {home}."
+msgstr "{from} đã mời bạn vào {home}."
+
+#: screens/Welcome.tsx
+msgid "This link is incomplete. Ask for a new one, or enter the code."
+msgstr "Liên kết này không đầy đủ. Hãy xin liên kết mới, hoặc nhập mã."
+
+#: screens/Welcome.tsx
+msgid "Grocery List and Meal Planner"
+msgstr "Danh sách đi chợ và kế hoạch bữa ăn"
+
+#: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Tên của bạn"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Bạn có mã?"
+
+#: screens/Welcome.tsx
+msgid "From an invite or your other device"
+msgstr "Từ lời mời hoặc thiết bị khác của bạn"
+
+#: screens/Welcome.tsx
+msgid "Paste the code or link"
+msgstr "Dán mã hoặc liên kết"
+
+#: screens/Welcome.tsx
+msgid "Paste"
+msgstr "Dán"
+
+#: screens/Welcome.tsx
+msgid "I have a recovery code"
+msgstr "Tôi có mã khôi phục"
+
+#: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Đã có tài khoản? Trên thiết bị khác của bạn, mở Khác, rồi Gia đình, và chạm Thêm thiết bị."
+
+#: screens/Welcome.tsx
+msgid "Try the demo"
+msgstr "Dùng thử"
+
+#: screens/Welcome.tsx
+msgid "First, add 7day Pantry to your Home Screen"
+msgstr "Trước tiên, thêm 7day Pantry vào màn hình chính"
+
+#: screens/Welcome.tsx
+msgid "Add 7day Pantry to your Home Screen before creating or joining a household."
+msgstr "Hãy thêm 7day Pantry vào màn hình chính trước khi tạo hoặc tham gia gia đình."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap {copy} below. The app may ask for the code."
+msgstr "Chạm {copy} bên dưới. Ứng dụng có thể hỏi mã này."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Tap the {share} button at the bottom of Safari."
+msgstr "Chạm nút {share} ở cuối màn hình Safari."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Scroll down and tap {home}, then {add}."
+msgstr "Cuộn xuống và chạm {home}, rồi {add}."
+
+#: screens/Welcome.tsx
+msgid "Add to Home Screen"
+msgstr "Thêm vào MH chính"
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "Open {app} from your home screen."
+msgstr "Mở {app} từ màn hình chính."
+
+#: screens/Welcome.tsx
+#, python-brace-format
+msgid "If the code isn't filled in, tap {paste}."
+msgstr "Nếu mã chưa được điền, hãy chạm {paste}."
+
+#: screens/Welcome.tsx
+msgid "Continue in Safari"
+msgstr "Tiếp tục trong Safari"
+
+#: screens/Wording.tsx
+msgid "This device shows your wording now. Everyone else gets it after a review."
+msgstr "Thiết bị này giờ hiện cách viết của bạn. Những người khác sẽ thấy sau khi được duyệt."
+
+#: screens/Wording.tsx
+msgid "Search texts"
+msgstr "Tìm văn bản"
+
+#: screens/Wording.tsx
+msgid "No text has these words."
+msgstr "Không có văn bản nào chứa các từ này."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "Keep {parts} in the text."
+msgstr "Hãy giữ {parts} trong văn bản."
+
+#: screens/Wording.tsx
+msgid "This is too long. Use fewer words."
+msgstr "Quá dài. Hãy dùng ít từ hơn."
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "For {n}"
+msgstr "Cho {n}"
+
+#: screens/Wording.tsx
+msgid "Your wording"
+msgstr "Cách viết của bạn"
+
+#: screens/Wording.tsx
+#, python-brace-format
+msgid "The app puts a name or a number in place of {parts}."
+msgstr "Ứng dụng đặt tên hoặc số vào chỗ {parts}."
+
+#: screens/Wording.tsx
+msgid "Use the original translation"
+msgstr "Dùng bản dịch gốc"
+
+#: screens/Wording.tsx
+msgid "Your name, account and household aren't sent."
+msgstr "Tên, tài khoản và gia đình của bạn không được gửi."
+
+#: screens/Wordmark.tsx
+msgid "7day Pantry"
+msgstr "7day Pantry"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{name}, {place} of {n}"
+msgstr "{name}, vị trí {place} trên {n}"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "Move {recipe}"
+msgstr "Di chuyển {recipe}"
+
+#: screens/fields.tsx
+msgid "Drag to reorder, or tap for Move up and Move down"
+msgstr "Kéo để sắp xếp lại, hoặc chạm để có Chuyển lên và Chuyển xuống"
+
+#: screens/fields.tsx
+msgid "Move up"
+msgstr "Chuyển lên"
+
+#: screens/fields.tsx
+msgid "Move down"
+msgstr "Chuyển xuống"
+
+#: screens/fields.tsx
+#, python-brace-format
+msgid "{picked} of {count} checked"
+msgstr "Đã chọn {picked} trên {count}"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Produce"
+msgstr "Rau quả"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Bakery"
+msgstr "Bánh mì"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Meat & Seafood"
+msgstr "Thịt & hải sản"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Deli"
+msgstr "Đồ nguội"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Dairy & Eggs"
+msgstr "Sữa & trứng"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Frozen"
+msgstr "Đồ đông lạnh"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pantry"
+msgstr "Đồ khô & gia vị"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Snacks"
+msgstr "Đồ ăn vặt"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Drinks"
+msgstr "Đồ uống"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Household"
+msgstr "Đồ gia dụng"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Personal Care"
+msgstr "Chăm sóc cá nhân"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Baby"
+msgstr "Đồ em bé"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Pets"
+msgstr "Thú cưng"
+
+#. A section of the store, as the list is sorted by.
+#: section-names.ts
+msgctxt "section"
+msgid "Other"
+msgstr "Khác"
+
+#: store/base.ts
+msgid "Android device"
+msgstr "Thiết bị Android"
+
+#: store/base.ts
+msgid "Computer"
+msgstr "Máy tính"
+
+#: store/calls.ts
+msgid "Not done: your household reached today's sync limit. Try again tomorrow."
+msgstr "Chưa thực hiện: gia đình của bạn đã đạt giới hạn đồng bộ hôm nay. Hãy thử lại vào ngày mai."
+
+#: store/calls.ts
+msgid "Not done: your household has no storage left. Delete some recipes."
+msgstr "Chưa thực hiện: gia đình của bạn đã hết dung lượng. Hãy xóa một số công thức."
+
+#: store/encrypt.ts
+#: store/leave.ts
+msgid "Some changes haven't synced yet. Try again in a moment."
+msgstr "Một số thay đổi chưa đồng bộ. Hãy thử lại sau giây lát."
+
+#: store/encrypt.ts
+msgid "This device isn't ready yet. Close and reopen the app, then try again."
+msgstr "Thiết bị này chưa sẵn sàng. Hãy đóng rồi mở lại ứng dụng và thử lại."
+
+#: store/household.ts
+msgid "A new version is available. Close and reopen the app to update."
+msgstr "Có phiên bản mới. Hãy đóng rồi mở lại ứng dụng để cập nhật."
+
+#: store/household.ts
+msgid "This device's storage isn't responding. Close and reopen the app."
+msgstr "Bộ nhớ của thiết bị này không phản hồi. Hãy đóng rồi mở lại ứng dụng."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. This device restored them."
+msgstr "Máy chủ bị thiếu một số thay đổi. Thiết bị này đã khôi phục chúng."
+
+#: store/household.ts
+msgid "Some changes were missing on the server, and not all of them could be restored. Check your lists."
+msgstr "Máy chủ bị thiếu một số thay đổi, và không khôi phục được tất cả. Hãy kiểm tra danh sách của bạn."
+
+#: store/household.ts
+msgid "Some changes were missing on the server. Someone who was removed may be back in the household. An admin should remove them again under Household."
+msgstr "Máy chủ bị thiếu một số thay đổi. Người đã bị xóa có thể đang trở lại trong gia đình. Quản trị viên nên xóa lại người đó trong Gia đình."
+
+#: store/household.ts
+msgid "A change from another device couldn't be read."
+msgstr "Không đọc được một thay đổi từ thiết bị khác."
+
+#: store/household.ts
+msgid "Your household's devices are out of sync. Changes made on one may be missing on another. Report it with Send feedback."
+msgstr "Các thiết bị trong gia đình không khớp nhau. Thay đổi trên thiết bị này có thể thiếu trên thiết bị khác. Hãy báo bằng Gửi góp ý."
+
+#: store/household.ts
+msgid "Some of your household's data is still on this device. Close and reopen the app to delete it."
+msgstr "Một số dữ liệu của gia đình vẫn còn trên thiết bị này. Hãy đóng rồi mở lại ứng dụng để xóa."
+
+#: store/household.ts
+msgid "Your household has no storage left. New recipes stay on this device until you delete some."
+msgstr "Gia đình của bạn đã hết dung lượng. Công thức mới ở lại trên thiết bị này cho đến khi bạn xóa bớt."
+
+#: store/household.ts
+msgid "Your household reached today's sync limit. New changes stay on this device and sync tomorrow."
+msgstr "Gia đình của bạn đã đạt giới hạn đồng bộ hôm nay. Thay đổi mới ở lại trên thiết bị này và đồng bộ vào ngày mai."
+
+#: store/household.ts
+msgid "Waiting for the household's new key. It arrives when another device in the household is online. If it doesn't, ask for a new invite."
+msgstr "Đang chờ khóa mới của gia đình. Khóa đến khi một thiết bị khác trong gia đình có mạng. Nếu không thấy, hãy xin lời mời mới."
+
+#: store/household.ts
+msgid "Not syncing. Check this device's date and time."
+msgstr "Không đồng bộ. Hãy kiểm tra ngày và giờ của thiết bị này."
+
+#: store/imports.ts
+msgid "The request timed out. Try again."
+msgstr "Yêu cầu đã hết thời gian. Hãy thử lại."
+
+#: store/imports.ts
+msgid "Reading the file took too long. Try again."
+msgstr "Đọc tệp quá lâu. Hãy thử lại."
+
+#: store/imports.ts
+msgid "Text too long. Import it as a file instead."
+msgstr "Văn bản quá dài. Hãy nhập dưới dạng tệp."
+
+#: store/imports.ts
+msgid "File too large. The maximum size is 60 MB."
+msgstr "Tệp quá lớn. Kích thước tối đa là 60 MB."
+
+#: store/imports.ts
+msgid "Couldn't send it."
+msgstr "Không gửi được."
+
+#: store/imports.ts
+msgid "Couldn't send the file."
+msgstr "Không gửi được tệp."
+
+#: store/join.ts
+#: store/leave.ts
+msgid "Something went wrong. Try again."
+msgstr "Đã xảy ra lỗi. Hãy thử lại."
+
+#: store/join.ts
+msgid "Check this device's date and time, then try again."
+msgstr "Hãy kiểm tra ngày và giờ của thiết bị này, rồi thử lại."
+
+#: store/join.ts
+msgid "The server isn't responding. Try again."
+msgstr "Máy chủ không phản hồi. Hãy thử lại."
+
+#: store/join.ts
+msgid "Groceries"
+msgstr "Đồ cần mua"
+
+#: store/join.ts
+msgid "Home"
+msgstr "Nhà"
+
+#: store/leave.ts
+msgid "The server isn't responding. This device will sign out when the connection is restored."
+msgstr "Máy chủ không phản hồi. Thiết bị này sẽ đăng xuất khi có kết nối trở lại."
+
+#: store/leave.ts
+msgid "Something went wrong. Nothing was changed."
+msgstr "Đã xảy ra lỗi. Không có gì thay đổi."
+
+#: store/leave.ts
+msgid "This device can't keep a copy of your household. If the other one doesn't let you in, yours can't be restored. Join anyway?"
+msgstr "Thiết bị này không giữ được bản sao gia đình của bạn. Nếu gia đình kia không nhận bạn, gia đình của bạn không thể khôi phục được. Vẫn tham gia?"
+
+#: store/leave.ts
+msgid "This invite has expired. Ask for a new one. Nothing was changed."
+msgstr "Lời mời này đã hết hạn. Hãy xin lời mời mới. Không có gì thay đổi."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household has no storage left."
+msgstr "Một số thay đổi chưa đồng bộ, vì gia đình của bạn đã hết dung lượng."
+
+#: store/leave.ts
+msgid "Some changes haven't synced, because your household reached today's sync limit. Try again tomorrow."
+msgstr "Một số thay đổi chưa đồng bộ, vì gia đình của bạn đã đạt giới hạn đồng bộ hôm nay. Hãy thử lại vào ngày mai."
+
+#: store/leave.ts
+msgid "Me"
+msgstr "Tôi"
+
+#: store/leave.ts
+msgid "Your previous household is still on this device. Restore or delete it first."
+msgstr "Gia đình trước của bạn vẫn còn trên thiết bị này. Hãy khôi phục hoặc xóa gia đình đó trước."
+
+#: store/leave.ts
+msgid "Nothing was changed."
+msgstr "Không có gì thay đổi."
+
+#: store/leave.ts
+#, python-brace-format
+msgid "A change made in your previous household couldn't be saved."
+msgid_plural "{n} changes made in your previous household couldn't be saved."
+msgstr[0] "{n} thay đổi trong gia đình trước của bạn không lưu được."
+
+#: store/leave.ts
+msgid "There's nothing to restore."
+msgstr "Không có gì để khôi phục."
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {name}"
+msgstr "Đã gỡ {name}"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Removed {n} item"
+msgid_plural "Removed {n} items"
+msgstr[0] "Đã gỡ {n} món"
+
+#: store/lists.ts
+#, python-brace-format
+msgid "Moved {n} item to {list}"
+msgid_plural "Moved {n} items to {list}"
+msgstr[0] "Đã chuyển {n} món sang {list}"
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "A change made in another household could not be saved."
+msgid_plural "{n} changes made in another household could not be saved."
+msgstr[0] "{n} thay đổi trong một gia đình khác không lưu được."
+
+#: store/outbox.ts
+#, python-brace-format
+msgid "Not saved: {why}"
+msgstr "Chưa lưu: {why}"
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} joined the household."
+msgstr "{name} đã tham gia gia đình."
+
+#: store/people.ts
+#, python-brace-format
+msgid "{name} became an admin because no admin had opened the app for 30 days."
+msgstr "{name} trở thành quản trị viên vì không quản trị viên nào mở ứng dụng trong 30 ngày."
+
+#: store/people.ts
+#, python-brace-format
+msgid "New sign-in to your account: {device}."
+msgstr "Đăng nhập mới vào tài khoản của bạn: {device}."
+
+#: store/people.ts
+msgid "New sign-in to your account."
+msgstr "Đăng nhập mới vào tài khoản của bạn."
+
+#: store/receipts.ts
+msgid "Couldn't open the photo."
+msgstr "Không mở được ảnh."
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Removed {name} from the plan"
+msgstr "Đã gỡ {name} khỏi kế hoạch"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "Đã xóa {name}"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {name}"
+msgstr "Đã cập nhật {name}"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Updated {n} recipes"
+msgstr "Đã cập nhật {n} công thức"
+
+#: store/storage.ts
+msgid "Device storage is full. Keep the app open until your changes are saved."
+msgstr "Bộ nhớ thiết bị đã đầy. Hãy để ứng dụng mở đến khi các thay đổi được lưu."
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed {name} at {store}"
+msgstr "Đã gỡ {name} tại {store}"
+
+#: store/stores.ts
+#, python-brace-format
+msgid "Removed the price at {store}"
+msgstr "Đã gỡ giá tại {store}"
+
+#: store/stores.ts
+msgid "Products merged"
+msgstr "Đã gộp sản phẩm"
+
+#: store/update.ts
+msgid "Not syncing: the server has another household in the place of yours."
+msgstr "Không đồng bộ: máy chủ có một gia đình khác ở vị trí của gia đình bạn."
+
+#: store/update.ts
+msgid "Not syncing: the server says this household is not encrypted."
+msgstr "Không đồng bộ: máy chủ báo rằng gia đình này không được mã hóa."
+
+#: store/update.ts
+msgid "You're still in your household. To join the other one, open the invite again."
+msgstr "Bạn vẫn ở trong gia đình của mình. Để tham gia gia đình kia, hãy mở lại lời mời."
+
+#: store/view.ts
+msgid "Waiting to hear if you joined the other household. This needs a connection. Changes you make now may be lost."
+msgstr "Đang chờ biết bạn đã tham gia gia đình kia chưa. Cần có kết nối. Các thay đổi bạn làm lúc này có thể bị mất."
+
+#: store/view.ts
+msgid "never"
+msgstr "chưa bao giờ"
+
+#: store/view.ts
+msgid "just now"
+msgstr "vừa xong"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} phút trước"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} giờ trước"
+
+#: store/view.ts
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} ngày trước"
+
+#: store/widgets.ts
+#, python-brace-format
+msgid "{timer}, over"
+msgstr "{timer}, hết giờ"
+
+#. Two sentences, one after the other. Japanese has no space there.
+#: words.ts
+#, python-brace-format
+msgctxt "sentences"
+msgid "{a} {b}"
+msgstr "{a} {b}"
+
+#. Things one after the other: milk, eggs. Arabic has ، there and Japanese 、.
+#: words.ts
+#, python-brace-format
+msgctxt "things"
+msgid "{a}, {b}"
+msgstr "{a}, {b}"

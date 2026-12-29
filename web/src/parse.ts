@@ -6,6 +6,7 @@ import {
   either,
   forSpeech,
   inFigures,
+  inOurUnits,
   saysAmounts,
   speech,
   ungrouped,
@@ -164,12 +165,14 @@ export function parseEntry(text: string): { name: string; qty: number; unit: str
     .normalize("NFC")
     .replace(/\s+/g, " ")
     .trim();
-  let s = (saysAmounts() ? inFigures(typed).replace(/\s+/g, " ").trim() : typed)
+  let s = (saysAmounts() ? inFigures(inOurUnits(typed)).replace(/\s+/g, " ").trim() : typed)
     .replace(/^[\p{Nd}٫/]+|[\p{Nd}٫/]+(?=\s*(?:\p{L}[\p{L}\p{M}]*\.?)?(?:\s*\([^)]*\))?\s*$)/gu, n =>
       plainDigits(n).replace("٫", "."),
     )
     .replace(/\s+/g, " ")
     .trim();
+  // "우유2개": Korean has spaces between words, and often none before a number.
+  s = s.replace(/(?<=\p{sc=Hangul})\d+(?:[.,]\d+)?\s*(\p{L}+)$/u, (m, u: string) => (unitWord(u) ? ` ${m}` : m));
   const plain = s;
   let note = "",
     unit = "";

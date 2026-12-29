@@ -106,9 +106,9 @@ export const linePatterns = forSpeech(s => {
     LAST = r?.amountLast ? String.raw`(?:${BESIDE}|${RANGE})` : BESIDE,
     BEFORE_LAST = String.raw`(?:\s+(?:[-–—:x×…]\s*)?|\s*[-–—:…]\s*|(?<=[${UNSPACED}])(?:[:×x…]\s*)?)`;
   return {
-    /** The amount before the name. */
+    /** The amount before the name. A unit without a space after it needs its number: 玉 and 片 also begin 玉ねぎ and 片栗粉. */
     LEAD: new RegExp(
-      String.raw`^\s*${about}(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?${WORD_GAP})?(?:${either(String.raw`of\s+`, r?.of)})?(?:\(\s*[^)]*\)\s*)?`,
+      String.raw`^\s*${about}(?:${RANGE})?\s*(?:\(\s*[^)]*\)\s*)?(?:${UNIT}\.?(?:\s+|(?<=[${UNSPACED}])(?<=[\d½⅓⅔¼¾]\D*)))?(?:${either(String.raw`of\s+`, r?.of)})?(?:\(\s*[^)]*\)\s*)?`,
       "iu",
     ),
     HOW: new RegExp(String.raw`^(?:${SIZE}|${prep}),?${WORD_GAP}`, "iu"),
@@ -170,7 +170,7 @@ function amountEnds(line: string) {
 }
 /** The same where the line goes on after a comma: "സവാള 2 എണ്ണം, അരിഞ്ഞത്", "chicken breast 2 lb, diced". */
 export function nameFirst(line: string) {
-  const comma = line.search(/[,，،、]\s/);
+  const comma = line.search(/[,，،]\s|、/);
   return amountEnds(line) ?? (comma > 0 ? amountEnds(line.slice(0, comma)) : null);
 }
 /** Such a line with its amount first, as the rest here reads it: "醤油 大さじ2" is "2 大さじ 醤油". */

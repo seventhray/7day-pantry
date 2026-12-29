@@ -28,6 +28,11 @@ export type Speech = {
   joined?: true;
   /** A name has another ending after an amount: "2 kg ziemniaków" is of "ziemniaki". It is put back as it stands below. */
   cases?: true;
+  /**
+   * Marks make another word: "bò" is beef and "bơ" butter. A name counts for a section with its marks, or all without
+   * ("thit bo"), as typed on a keyboard that has none.
+   */
+  tones?: true;
   /** What may stand before a word below without a space, and after it, for sections. As patterns: "ال", "лар|дар". */
   before?: string;
   after?: string;
@@ -155,10 +160,11 @@ const measureWords = forSpeech(s =>
       String.raw`(?<![\p{L}\p{M}\d.,/–-])(?<!(?:[\d/–-]|(?<![\p{L}\p{M}])(?:${either("to|or", s?.times.to)}))\s+)(\d+(?=/)|\d+(?:[.,]\d+)?)?(?:/(\d))?\s?([¼½¾⅓⅔])?\s*(?:${p})${WORD_END}`,
       "giu",
     ),
-    said: (w: string, whole = "", under = "1", part = "") => {
+    /** As many of the app's own unit, or w where the line has to stay as long as it was and that is longer. */
+    said: (long: boolean, w: string, whole = "", under = "1", part = "") => {
       if (!whole && !part) return w;
       const n = Math.round((Number(whole.replace(",", ".")) / Number(under) + (PART[part] ?? 0)) * by);
-      return ([`${n} ${unit}`, `${n}${unit}`].find(x => x.length <= w.length) ?? w).padStart(w.length);
+      return ([`${n} ${unit}`, `${n}${unit}`].find(x => long || x.length <= w.length) ?? w).padStart(w.length);
     },
   })),
 );
@@ -216,15 +222,20 @@ const amounted = (s: string): string => {
 /** A line with its amounts in figures, and as long as it was (inPlainDigits): "അര കിലോ" is " ½ കിലോ". */
 export const inFigures = (s: string): string => {
   let line = amounted(s);
-  if (speech?.measures) for (const { is, said } of measureWords()) line = line.replace(is, said);
+  if (speech?.measures)
+    for (const { is, said } of measureWords())
+      line = line.replace(is, (w: string, ...parts: string[]) => said(false, w, ...parts.slice(0, 3)));
   return line;
 };
 
 /** A line with the units the app doesn't have as those it has: "3 ons kaas" is "300 g kaas". */
 export const inOurUnits = (s: string): string => {
   if (!speech?.measures) return s;
-  const line = inFigures(s);
-  return line === amounted(s) ? s : line.replace(/\s+/g, " ").trim();
+  const before = amounted(s);
+  let line = before;
+  for (const { is, said } of measureWords())
+    line = line.replace(is, (w: string, ...parts: string[]) => said(true, w, ...parts.slice(0, 3)));
+  return line === before ? s : line.replace(/\s+/g, " ").trim();
 };
 
 /** A word without its ending for many: "limões" is "limão". */
@@ -238,15 +249,17 @@ export function oneOf(s: Speech, w: string): string {
 
 const RUNS_ON = new RegExp(`[${UNSPACED}]`, "u");
 /** A name as the words below are compared with it: lower case, without accents, with a space at both ends. */
-const said = (s: string) =>
-  ` ${folded(s)
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
-    .trim()} `;
+const said = (s: string, marks = false) =>
+  ` ${(marks ? s.normalize("NFC").toLowerCase() : folded(s)).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()} `;
+const NO_MARKS = /^[\0-\x7f]*$/;
 /** Each word without its ending. */
 const plainWords = (s: string) => s.replace(/[^ ]+/g, w => (speech ? oneOf(speech, w) : w));
 const sectionWords = forSpeech(s => ({
   words: Object.entries(s?.sections ?? {}).flatMap(([section, words]) =>
     words.split(",").map(w => ({ section, word: said(w).trim() })),
+  ),
+  marked: Object.entries(s?.tones ? s.sections : {}).flatMap(([section, words]) =>
+    words.split(",").map(w => ({ section, word: said(w, true).trim() })),
   ),
   anywhere: Object.entries(s?.anywhere ?? {}).map(([section, p]) => ({ section, is: new RegExp(p, "u") })),
   /** Each by its words without their endings: "ziemniaków" is by "ziemniaki". */ plain: Object.entries(
@@ -261,9 +274,11 @@ const sectionWords = forSpeech(s => ({
  */
 export function sectionIn(name: string): string {
   if (!speech) return "";
-  const n = said(name),
-    { anywhere } = sectionWords();
+  const marks = !!speech.tones && !NO_MARKS.test(name),
+    n = said(name, marks),
+    { anywhere, marked } = sectionWords();
   for (const { section, is } of anywhere) if (is.test(n)) return section;
+  if (marks) return byWords(n, marked);
   return byWords(n) || byWords(plainWords(n)) || byWords(plainWords(n), sectionWords().plain);
 }
 /** A name after an amount as it is without one, where that changes it and the word is known: "ziemniaków", "ziemniaki". */

@@ -1,5 +1,6 @@
 // What the demo household is made of (demo-apart.ts): a stand-in for the server that keeps the log in this page,
 // storage that is gone with it, and what is on the lists. Everything above that is the app itself.
+import { categoryLine, namesTyped } from "../../shared/categories.ts";
 import { chainOf, FIRST_CHAIN } from "../../shared/chain.ts";
 import type { Store } from "../../shared/keeper.ts";
 import type { openDisk } from "./disk.ts";
@@ -289,7 +290,7 @@ export function fill(
         source: "",
         name: t(r.name),
         servings: t(r.servings),
-        tags: t(r.tags),
+        tags: categoryLine(namesTyped(t(r.tags))),
         ingredients: t(r.ingredients),
         steps: t(r.steps),
         notes: r.notes ? t(r.notes) : "",

@@ -86,7 +86,7 @@ h3,
 .bought h2 {
   font-family: var(--serif);
   font-size: max(1.05rem, 11px);
-  font-style: italic;
+  font-style: var(--slant, italic);
   font-synthesis-style: none;
   font-weight: 590;
   line-height: calc(1.55 * var(--tall)); /* all of the letters' own height: a g reached into what is below */

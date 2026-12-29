@@ -68,6 +68,7 @@
   padding: calc(var(--u) * 12) 0 calc(var(--u) * 10);
   border-bottom: calc(var(--u) * 3) solid transparent;
   font-size: max(0.92rem, 11px);
+  line-height: calc(1.25 * var(--tall)); /* or a name in another font sits higher than the one beside it */
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;

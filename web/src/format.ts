@@ -2,11 +2,15 @@
 import { CURRENCIES, formatMoney, plainMoney, parseMoney } from "../../shared/money.ts";
 import { formatSize, formatUnitPrice, type Pack, type Size, type unitPrice } from "../../shared/sizes.ts";
 import { fullDate, fixedNumber, numbers, plainNumber, shortDate, shortDateYear } from "./locale.ts";
+import { categoriesOf } from "../../shared/categories.ts";
 import { plainDigits } from "../../shared/digits.ts";
 import { unitSaid } from "../../shared/speech.ts";
 import { YEAR } from "../../shared/unopened.ts";
-import { apart, language, many, t } from "./words.ts";
+import { apart, commas, language, many, t } from "./words.ts";
 import * as S from "./store.ts";
+
+/** A recipe's categories, with the comma of the language in use. */
+export const categoriesSaid = (line: string) => commas(...categoriesOf(line));
 
 // ---- the list
 

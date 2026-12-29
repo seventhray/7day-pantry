@@ -159,6 +159,7 @@ label {
 .recipe-line {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 .recipe-line > .recipe-row {
   flex: 1;

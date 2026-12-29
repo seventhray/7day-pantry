@@ -30,7 +30,7 @@ const browser = await puppeteer.launch({
 
 /** In the page: what it says outside of brackets, what has no room, and what can be pressed. */
 const LOOK = `(() => {
-  const APART = /\\u2068[^\\u2068\\u2069]*\\u2069/g, OURS = /⟦[^⟦⟧]*⟧/g,
+  const APART = /[\\u2067\\u2068][^\\u2067-\\u2069]*\\u2069/g, OURS = /⟦[^⟦⟧]*⟧/g,
     bare = s => { for (let was = ""; was !== s; ) { was = s; s = s.replace(APART, " ").replace(OURS, " "); } return s; },
     // the name of the app, web addresses, a day or a currency as the browser says it in Arabic, a version
     known = s => s.replace(/7day Pantry|https?:\\S+|[\\w-]+\\.(?:com|me|org)\\b\\S*|\\b[A-Z]{3}\\b|\\bv?\\d[\\w.]*\\b/g, " ").replace(/\\p{Script=Arabic}/gu, " "),
@@ -45,7 +45,7 @@ const LOOK = `(() => {
     blocks.set(b, (blocks.get(b) ?? "") + n.data);
   }
   // a name typed with a number in it may stand in a text, and versions and web addresses have the digits they have
-  const numbers = s => { const rest = s.replace(/https?:\\S+|\\bv?\\d+\\.\\d+\\.\\d+\\b|7d[aá][yý]/g, " ").replace(/\\u2068[^\\u2068\\u2069]*[a-z]{4}[^\\u2068\\u2069]*\\u2069/gi, " "); if (/[0-9]/.test(rest)) out.digits.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90)); };
+  const numbers = s => { const rest = s.replace(/https?:\\S+|\\bv?\\d+\\.\\d+\\.\\d+\\b|7d[aá][yý]/g, " ").replace(/[\\u2067\\u2068][^\\u2067-\\u2069]*[a-z]{4}[^\\u2067-\\u2069]*\\u2069/gi, " "); if (/[0-9]/.test(rest)) out.digits.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90)); };
   const say = s => { numbers(s); const rest = known(bare(s)); if (/\\p{L}/u.test(rest)) out.left.push(rest.replace(/\\s+/g, " ").trim().slice(0, 90) + (rest.trim().length < 4 ? " in " + s.trim().slice(0, 80) : "")); };
   // a label may be what somebody typed, as it stands beside it
   const typed = new Set([...document.querySelectorAll("[translate=no], .own")].map(e => e.textContent.trim()));
@@ -65,7 +65,7 @@ const LOOK = `(() => {
   const pen = document.createElement("canvas").getContext("2d");
   for (const e of document.querySelectorAll("input[placeholder], select")) {
     const says = e.placeholder ?? e.selectedOptions[0]?.text ?? "", s = getComputedStyle(e);
-    if (!says || /\\u2068/.test(says) || !e.getClientRects().length || (e.placeholder && e.value)) continue;
+    if (!says || /[\\u2067\\u2068]/.test(says) || !e.getClientRects().length || (e.placeholder && e.value)) continue;
     pen.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily;
     const room = e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), needs = pen.measureText(says).width;
     if (needs > room + 1) out.cut.push("cut: " + says.slice(0, 60) + ", " + Math.round(needs - room) + " px short");

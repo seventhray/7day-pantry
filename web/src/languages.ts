@@ -67,6 +67,30 @@ export const OTHERS = {
     texts: () => import("./languages/id.po"),
     speech: () => import("./languages/id.ts"),
   },
+  vi: {
+    flags: "🇻🇳",
+    name: "Tiếng Việt",
+    texts: () => import("./languages/vi.po"),
+    speech: () => import("./languages/vi.ts"),
+  },
+  ja: {
+    flags: "🇯🇵",
+    name: "日本語",
+    texts: () => import("./languages/ja.po"),
+    speech: () => import("./languages/ja.ts"),
+  },
+  ko: {
+    flags: "🇰🇷",
+    name: "한국어",
+    texts: () => import("./languages/ko.po"),
+    speech: () => import("./languages/ko.ts"),
+  },
+  ar: {
+    flags: "🇸🇦🇪🇬🇦🇪",
+    name: "العربية",
+    texts: () => import("./languages/ar.po"),
+    speech: () => import("./languages/ar.ts"),
+  },
   hi: {
     flags: "🇮🇳",
     name: "हिन्दी",

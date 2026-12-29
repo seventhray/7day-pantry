@@ -97,6 +97,10 @@ const LANGUAGES = [
   ["pl", "pl-PL", "Europe/Warsaw", "środa", "2 kg ziemniaków", "Warzywa i owoce", "Ziemniaki"],
   ["tr", "tr-TR", "Europe/Istanbul", "çarşamba", "yarım kilo domates", "Meyve ve Sebze", "Domates"],
   ["id", "id-ID", "Asia/Jakarta", "rabu", "3 ons tomat", "Buah & Sayur", "Tomat"],
+  ["vi", "vi-VN", "Asia/Ho_Chi_Minh", "thứ tư", "3 lạng thịt bò", "Thịt & hải sản", "Thịt bò"],
+  ["ja", "ja-JP", "Asia/Tokyo", "水曜日", "豚肉300g", "肉・魚", "豚肉"],
+  ["ko", "ko-KR", "Asia/Seoul", "수요일", "삼겹살 한 근", "정육·수산", "삼겹살"],
+  ["ar", "ar-EG", "Africa/Cairo", "الأربعاء", "نصف كيلو طماطم", "خضار وفواكه", "طماطم"],
   ["hi", "hi-IN", "Asia/Kolkata", "बुधवार", "आधा किलो टमाटर", "फल और सब्ज़ियाँ", "टमाटर"],
   ["ml", "ml-IN", "Asia/Kolkata", "ബുധൻ", "അര കിലോ തക്കാളി", "പഴം, പച്ചക്കറി", "തക്കാളി"],
 ] as const;

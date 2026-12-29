@@ -62,9 +62,11 @@
 [dir="rtl"] {
   --along: -1;
 }
-/* Most scripts have no capitals, and space between the letters would pull Arabic apart. */
+/* Most scripts have no capitals and no italics, which a number between their words would have alone. Space between the
+  letters would pull Arabic apart. */
 [data-script]:not([data-script="Latn"], [data-script="Cyrl"], [data-script="Grek"], [data-script="Armn"]) {
   --capitals: none;
+  --slant: normal;
   --spaced: 0;
 }
 /* Marks above and below the letters need a higher line. */
@@ -101,10 +103,12 @@
   --han-ui: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei";
   --han-serif: "Songti TC", "Noto Serif CJK TC", PMingLiU;
 }
-/* Korean breaks a line between words, and Japanese never before a small letter or a mark. */
-:lang(ko) {
+/* Korean breaks a line between words, and Japanese never before a small letter or a mark. A button beside something
+  longer would be squeezed to a letter a line: break-word, unlike anywhere, counts a word as its narrowest. */
+:lang(ko),
+:lang(ja) button {
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 :lang(ja) {
   line-break: strict;

@@ -418,6 +418,223 @@ all("tr: sections", section, {
   Zzz: "",
 });
 
+await use("vi");
+all("vi: what is typed into the add box, a lạng too", typed, {
+  "2 kg khoai tây": "2 kg Khoai tây",
+  "nửa ký cà chua": "500 g Cà chua",
+  "3 lạng thịt bò": "300 g Thịt bò",
+  "hai chai nước mắm": "2 chai Nước mắm",
+  "1 bó rau muống": "1 bó Rau muống",
+  "12 quả trứng": "12 cái Trứng",
+  "ba chỉ": "Ba chỉ",
+  "1.000 g gạo": "1000 g Gạo",
+});
+all("vi: ingredients", line, {
+  "900 g đùi gà": "31.75 oz Đùi gà",
+  "4 tép tỏi, băm nhỏ": "4 clove Tỏi",
+  "4 tép tỏi băm nhỏ": "4 clove Tỏi",
+  "3 muỗng canh dầu ăn": "1.5 fl oz Dầu ăn",
+  "1 thìa cà phê muối": "0.17 fl oz Muối (pantry)",
+  "2 củ cà rốt, cắt hạt lựu": "2 pieces Cà rốt",
+  "240 ml sữa tươi": "8.12 fl oz Sữa tươi",
+});
+all("vi: times", minutes, {
+  "Nướng 40 đến 45 phút.": "40 đến 45 phút=40",
+  "Hầm 1 tiếng rưỡi.": "1 tiếng rưỡi=90",
+  "Ướp nửa tiếng.": "nửa tiếng=30",
+});
+all("vi: sections, where a mark makes another word", section, {
+  "Thịt bò": "Meat & Seafood",
+  "thit bo": "Meat & Seafood",
+  Bơ: "Dairy & Eggs",
+  "Quả bơ": "Produce",
+  "Bơ trái": "Produce",
+  "Bơ lạt": "Dairy & Eggs",
+  "Đậu xanh": "Pantry",
+  Đào: "Produce",
+  "Dao cạo": "Personal Care",
+  "Nước rửa chén": "Household",
+  "Nước mắm": "Pantry",
+  "Nước cam": "Drinks",
+  "Sữa chua không đường": "Dairy & Eggs",
+  "Thức ăn cho mèo": "Pets",
+  "Khăn giấy": "Household",
+  "Khăn ướt": "Baby",
+});
+
+await use("ar");
+all("ar: what is typed into the add box, in its own digits too", typed, {
+  "2 كيلو بطاطس": "2 كغ بطاطس",
+  "٢ كيلو بطاطس": "2 كغ بطاطس",
+  "نصف كيلو طماطم": "500 غ طماطم",
+  "3 علب تونة": "3 علب تونة",
+  "تونة 3 علب": "3 علب تونة",
+  "11 كيس أرز": "11 كيسًا أرز",
+  "سبع بهارات": "سبع بهارات",
+  حليب: "حليب",
+});
+all("ar: ingredients", line, {
+  "900 غ أفخاذ دجاج": "31.75 oz أفخاذ دجاج",
+  "4 فصوص ثوم، مفروم": "4 clove ثوم",
+  "3 ملاعق كبيرة زيت زيتون": "1.5 fl oz زيت زيتون",
+  "2 ملعقة كبيرة من السكر": "1 fl oz السكر",
+  "1 ملعقة صغيرة قرفة": "0.17 fl oz قرفة",
+  "بصلة كبيرة مفرومة": "1 بصلة",
+  "500 غ لحم مفروم": "17.64 oz لحم مفروم",
+  "ملح وفلفل": "1 ملح وفلفل (pantry)",
+  "ملح حسب الرغبة": "1 ملح (pantry)",
+  "للتتبيلة:": "",
+});
+all("ar: times", minutes, {
+  "اشوِ لمدة 40 إلى 45 دقيقة": "40 إلى 45 دقيقة=40",
+  "اتركها ٢٠ دقيقة": "٢٠ دقيقة=20",
+  "اخبزها ساعة ونصف": "ساعة ونصف=90",
+  "انتظر نصف ساعة": "نصف ساعة=30",
+  "حرّك دقيقتين": "دقيقتين=2",
+  "عشر دقائق": "عشر دقائق=10",
+});
+all("ar: sections, with the article and without", section, {
+  حليب: "Dairy & Eggs",
+  الحليب: "Dairy & Eggs",
+  "حليب أطفال": "Baby",
+  "عصير برتقال": "Drinks",
+  برتقال: "Produce",
+  "زيت زيتون": "Pantry",
+  زيتون: "Deli",
+  "خضار مجمدة": "Frozen",
+  "صابون الصحون": "Household",
+  صابون: "Personal Care",
+  "مناديل مبللة": "Baby",
+  "طعام للقطط": "Pets",
+  "لحم مفروم": "Meat & Seafood",
+  "زبدة الفول السوداني": "Pantry",
+  دفتر: "",
+});
+
+await use("ja");
+all("ja: what is typed into the add box, with and without spaces", typed, {
+  牛乳2本: "2 本 牛乳",
+  "牛乳 2本": "2 本 牛乳",
+  "2本 牛乳": "2 本 牛乳",
+  じゃがいも2キロ: "2 kg じゃがいも",
+  豚肉300g: "300 g 豚肉",
+  "豆腐 一丁": "1 個 豆腐",
+  食パン1斤: "1 斤 食パン",
+  "卵 x2": "×2 卵",
+  サラダ油: "サラダ油",
+});
+all("ja: ingredients, with the amount last and spoons before the number", line, {
+  "鶏もも肉 900g": "31.75 oz 鶏もも肉",
+  "小さめのじゃがいも 700g、半分に切る": "24.69 oz じゃがいも",
+  "にんにく 4片、みじん切り": "4 clove にんにく",
+  "玉ねぎのみじん切り 1個分": "1 pieces 玉ねぎ",
+  "片栗粉 大さじ1": "0.5 fl oz 片栗粉",
+  片栗粉: "1 片栗粉",
+  "オリーブオイル 大さじ3": "1.5 fl oz オリーブオイル",
+  しょうゆ大さじ2: "1 fl oz しょうゆ",
+  "砂糖 小さじ1/2": "0.08 fl oz 砂糖",
+  "大根 1/2本": "0.5 pieces 大根",
+  "牛乳 約200ml": "6.76 fl oz 牛乳",
+  "塩、こしょう": "1 塩 (pantry)",
+  "塩 少々": "1 塩 (pantry)",
+  "水 500ml": "16.91 fl oz 水 (pantry)",
+  合わせ調味料: "",
+});
+all("ja: times", minutes, {
+  "中火で20分煮る。": "20分=20",
+  "10〜15分蒸す": "10〜15分=10",
+  "10分から15分焼く": "10分から15分=10",
+  "1時間半寝かせる": "1時間半=90",
+  "1時間30分焼く": "1時間30分=90",
+  "4人分の3分の1を取り分ける": "",
+  "30秒ゆでる": "30秒=0.5",
+});
+all("ja: sections", section, {
+  低脂肪牛乳: "Dairy & Eggs",
+  豆乳: "Dairy & Eggs",
+  水菜: "Produce",
+  すいか: "Produce",
+  豆腐: "Produce",
+  塩鮭: "Meat & Seafood",
+  ごま油: "Pantry",
+  醤油: "Pantry",
+  トマト缶: "Pantry",
+  冷凍うどん: "Frozen",
+  ベビーリーフ: "Produce",
+  ベビーフード: "Baby",
+  化粧水: "Personal Care",
+  天然水: "Drinks",
+  日本酒: "Drinks",
+  料理酒: "Pantry",
+  フライパン: "Household",
+  キャットフード: "Pets",
+  ペットボトルのお茶: "Drinks",
+  ノート: "",
+});
+
+await use("ko");
+all("ko: what is typed into the add box, a 근 too", typed, {
+  "우유 2개": "2 개 우유",
+  우유2개: "2 개 우유",
+  "2개 우유": "2 개 우유",
+  "감자 2kg": "2 kg 감자",
+  "삼겹살 한 근": "600 g 삼겹살",
+  "삼겹살 1근": "600 g 삼겹살",
+  "두부 두 모": "2 개 두부",
+  "콜라 세 병": "3 병 콜라",
+  "대파 1단": "1 단 대파",
+  "쌀 10킬로": "10 kg 쌀",
+  세제: "세제",
+  반찬: "반찬",
+});
+all("ko: ingredients, with the amount last", line, {
+  "닭다리살 900g": "31.75 oz 닭다리살",
+  "알감자 700g, 반으로 썬 것": "24.69 oz 알감자",
+  "다진 마늘 4쪽": "4 clove 마늘",
+  "다진 돼지고기 300g": "10.58 oz 다진 돼지고기",
+  "올리브유 3큰술": "1.5 fl oz 올리브유",
+  "간장 2 큰술": "1 fl oz 간장",
+  "설탕 1/2작은술": "0.08 fl oz 설탕",
+  "양파 1개": "1 pieces 양파",
+  "두부 반 모": "0.5 pieces 두부",
+  "소금 약간": "1 소금 (pantry)",
+  "소금과 후추": "1 소금과 후추 (pantry)",
+  "물 500ml": "16.91 fl oz 물 (pantry)",
+  "양념장 재료": "",
+});
+all("ko: times", minutes, {
+  "20분 동안 끓이세요.": "20분=20",
+  "중불에서 20분간 끓인다.": "20분간=20",
+  "10~15분 찐다": "10~15분=10",
+  "10분에서 15분 정도 굽는다": "10분에서 15분=10",
+  "1시간 30분 재운다": "1시간 30분=90",
+  "한 시간 반 재운다": "한 시간 반=90",
+  "반 시간 둔다": "반 시간=30",
+  "4인분, 물은 3분의 1만": "",
+  "30초 데친다": "30초=0.5",
+});
+all("ko: sections, by the end of a word too", section, {
+  우유: "Dairy & Eggs",
+  딸기우유: "Dairy & Eggs",
+  "저지방 우유": "Dairy & Eggs",
+  딸기잼: "Pantry",
+  배추김치: "Deli",
+  배추: "Produce",
+  밀가루: "Pantry",
+  해물: "Meat & Seafood",
+  생수: "Drinks",
+  보리차: "Drinks",
+  치약: "Personal Care",
+  고무장갑: "Household",
+  물티슈: "Baby",
+  "강아지 사료": "Pets",
+  냉동새우: "Frozen",
+  "참치 캔": "Pantry",
+  닭다리살: "Meat & Seafood",
+  소고기: "Meat & Seafood",
+  노트북: "",
+});
+
 await use("id");
 all("id: what is typed into the add box, an ons too", typed, {
   "2 kg kentang": "2 kg Kentang",

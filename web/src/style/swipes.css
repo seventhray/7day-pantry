@@ -151,6 +151,10 @@ main:has(> .undo.over) .sheet {
   align-items: center;
   font-size: max(0.85rem, 11px);
 }
+/* An ounce is a longer word there. */
+:lang(ar) .offer {
+  grid-template-columns: 1fr calc(var(--u) * 96) calc(var(--u) * 84) calc(var(--u) * 36);
+}
 .offer-name {
   overflow-wrap: anywhere;
 }
