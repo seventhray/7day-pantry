@@ -70,6 +70,7 @@ async function reads(languages: string[], photo: string, script: Script, wants: 
   await p.evaluateOnNewDocument(`
     Object.defineProperty(Navigator.prototype, "languages", { get: () => ${JSON.stringify(languages)} });
     Object.defineProperty(Navigator.prototype, "language", { get: () => ${JSON.stringify(languages[0])} });
+    try { localStorage.setItem("list.language", "en"); } catch {} // the device's language picks the reader, and the buttons are pressed in English
   `);
   const until = async (g: (s: string) => boolean, ms = 8000) => {
       for (const end = Date.now() + ms; Date.now() < end; await sleep(100))
