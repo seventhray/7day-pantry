@@ -63,13 +63,13 @@ const CUT = `(() => {
     if (r.right > wide + 1 || r.left < -1) out.push("out: " + e.innerText.slice(0, 50));
     else if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).overflow !== "visible") out.push("cut: " + e.innerText.slice(0, 50));
   }
-  // a hint in a field, and the choice a list shows
+  // a hint in a field, and the choice a list shows (clientWidth of a field is without its padding already in Chromium)
   const pen = document.createElement("canvas").getContext("2d");
   for (const e of document.querySelectorAll("input[placeholder], select")) {
     const says = e.placeholder ?? e.selectedOptions[0]?.text ?? "", s = getComputedStyle(e);
     if (!says || !e.getClientRects().length || (e.placeholder && e.value)) continue;
     pen.font = s.fontWeight + " " + s.fontSize + " " + s.fontFamily;
-    const room = e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight), needs = pen.measureText(says).width;
+    const room = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"].reduce((n, k) => n - parseFloat(s[k]), e.getBoundingClientRect().width), needs = pen.measureText(says).width;
     if (needs > room + 1) out.push("cut: " + says.slice(0, 60) + ", " + Math.round(needs - room) + " px short");
   }
   return [...new Set(out)];

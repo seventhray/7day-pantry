@@ -4992,6 +4992,11 @@ msgstr ""
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr ""
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr ""
 
@@ -5010,11 +5015,6 @@ msgstr ""
 
 #: screens/Row.tsx
 msgid "Add price"
-msgstr ""
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
 msgstr ""
 
 #: screens/SectionIcon.tsx

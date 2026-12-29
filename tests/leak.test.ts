@@ -194,7 +194,8 @@ async function use(readable: boolean) {
                   b =>
                     !b.disabled &&
                     ((b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l ||
-                      b.getAttribute("aria-label") === l),
+                      b.getAttribute("aria-label") === l ||
+                      (/^Edit ./.test(l) && b.title === l)),
                 )
                 .pop();
               b?.click();
@@ -362,9 +363,7 @@ async function use(readable: boolean) {
       await sleep(300);
       await a.evaluate(
         w =>
-          [...document.querySelectorAll<HTMLElement>("button[aria-label^='Edit ']")]
-            .find(b => b.ariaLabel!.includes(w))
-            ?.click(),
+          [...document.querySelectorAll<HTMLElement>("button[title^='Edit ']")].find(b => b.title.includes(w))?.click(),
         WORDS.item,
       );
       await sleep(500);

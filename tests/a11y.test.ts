@@ -43,7 +43,10 @@ const press = (p: Page, l: string, sel = "button") =>
   p.evaluate(
     (l, sel) => {
       const b = [...document.querySelectorAll(sel)].find(
-        b => (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l || b.getAttribute("aria-label") === l,
+        b =>
+          (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l ||
+          b.getAttribute("aria-label") === l ||
+          (/^Edit ./.test(l) && b.getAttribute("title") === l),
       ) as HTMLElement | undefined;
       b?.focus();
       b?.click();

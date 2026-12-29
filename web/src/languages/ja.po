@@ -5011,6 +5011,11 @@ msgstr "{store}"
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr "{item}を編集"
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr "{recipes}用"
 
@@ -5030,11 +5035,6 @@ msgstr "商品ページを開く"
 #: screens/Row.tsx
 msgid "Add price"
 msgstr "価格を追加"
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
-msgstr "{item}を編集"
 
 #: screens/SectionIcon.tsx
 msgctxt "icon"

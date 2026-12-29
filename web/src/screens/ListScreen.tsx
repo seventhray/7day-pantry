@@ -99,7 +99,8 @@ export function ListScreen() {
   const { here, others } = forStore(items.filter(inPlace), ix, store?.uid ?? "");
   // Items for other stores: spacious keeps them in their places, in gray; compact leaves them out. What the store is
   // said not to have is left out in both. All that is left out is counted.
-  const gray = new Set(loadTheme().rows === "spacious" ? others.map(x => x.uid) : []),
+  const roomy = loadTheme().rows === "spacious",
+    gray = new Set(roomy ? others.map(x => x.uid) : []),
     rows = gray.size ? [...here, ...others] : here,
     hidden = items.filter(inPlace).length - rows.length,
     away = (x: Item) => gray.has(x.uid);
@@ -632,6 +633,7 @@ export function ListScreen() {
                         store={store}
                         {...storeInfo(x)}
                         plan={!canBuy}
+                        roomy={roomy}
                         onChecked={uid => {
                           S.startTrip(!!trip);
                           lingerAdd(uid);
@@ -694,6 +696,7 @@ export function ListScreen() {
                     <Row
                       key={x.uid}
                       item={x}
+                      roomy={roomy}
                       store={store}
                       {...storeInfo(x)}
                       lastPrice={-1}

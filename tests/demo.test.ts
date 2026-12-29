@@ -187,7 +187,7 @@ try {
   console.log(`      (${Date.now() - t} ms)`);
   check(
     "…with chicken by the pound",
-    /Chicken thighs 2 lb\s*\$3\.49\/lb at Green Market\s*\$6\.98/.test(await text(demo)),
+    /Chicken thighs\s*2 lb · \$3\.49\/lb · Green Market\s*\$6\.98/.test(await text(demo)),
     (await text(demo)).slice(0, 600),
   );
   const tabs = () =>

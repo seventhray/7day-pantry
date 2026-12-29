@@ -95,6 +95,8 @@
   margin: 0;
 }
 
+/* An outline as thin as the other lines: the bar's one filled button is the round + beside it. */
 .tripbar .primary.small {
+  box-shadow: inset 0 0 0 1px var(--accent);
   font-size: max(0.9rem, 11px);
 }

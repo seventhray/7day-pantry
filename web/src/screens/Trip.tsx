@@ -126,7 +126,7 @@ export function TripBar({
         </span>
         <span className="muted">{rest}</span>
       </div>
-      <button className="primary small" onClick={onDone}>
+      <button className="primary outline small" onClick={onDone}>
         {t("Done shopping")}
       </button>
     </div>

@@ -74,7 +74,13 @@ export const tap = async (p: Page, label: string, ms = 4000) => {
     if (
       await p.evaluate(l => {
         const b = [...document.querySelectorAll("button")]
-          .filter(x => !x.disabled && (x.getAttribute("aria-label") === l || x.textContent?.trim() === l))
+          .filter(
+            x =>
+              !x.disabled &&
+              (x.getAttribute("aria-label") === l ||
+                x.textContent?.trim() === l ||
+                (/^Edit ./.test(l) && x.title === l)),
+          )
           .at(-1);
         b?.click();
         return !!b;

@@ -40,7 +40,10 @@ const press = (l: string, sel = "button") =>
   p.evaluate(
     (l, sel) => {
       const all = [...document.querySelectorAll<HTMLElement>(sel)].filter(
-        b => (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l || b.getAttribute("aria-label") === l,
+        b =>
+          (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l ||
+          b.getAttribute("aria-label") === l ||
+          (/^Edit ./.test(l) && b.title === l),
       );
       const b = all[all.length - 1];
       b?.click();
@@ -338,9 +341,7 @@ for (const [width, height] of [
         await look("an item");
         await press("Done");
         await sleep(200);
-        await p.evaluate(() =>
-          (document.querySelector("[aria-label^='Edit '][aria-label*='oats' i]") as HTMLElement).click(),
-        );
+        await p.evaluate(() => (document.querySelector("[title^='Edit '][title*='oats' i]") as HTMLElement).click());
         await p.waitForSelector(".for-recipes");
         await p.click(".sheet input[maxlength='80']", { count: 3 });
         await p.type(".sheet input[maxlength='80']", `Organic steel-cut oats ${++renamed}`);

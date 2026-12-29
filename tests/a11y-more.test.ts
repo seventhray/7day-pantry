@@ -11,7 +11,12 @@ const press = (label: string, sel = "button") =>
   p.evaluate(
     (label, sel) => {
       const all = [...document.querySelectorAll<HTMLElement>(sel)].filter(b => b.offsetParent),
-        b = all.find(b => b.textContent?.trim() === label || b.getAttribute("aria-label") === label);
+        b = all.find(
+          b =>
+            b.textContent?.trim() === label ||
+            b.getAttribute("aria-label") === label ||
+            (/^Edit ./.test(label) && b.title === label),
+        );
       b?.click();
       return !!b;
     },

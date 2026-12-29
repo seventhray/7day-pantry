@@ -1038,7 +1038,7 @@ try {
   await tab(bob, "Plan");
   check(
     "…with what was ticked added, and the rest left alone",
-    (await until(bob, s => s.includes("Spaghetti 2 lb"))) && (await names(bob)).some(n => /^Lemons ×2$/.test(n)),
+    await until(bob, s => /Spaghetti\s*2 lb/.test(s) && /Lemons\s*×2\n/.test(s)),
     JSON.stringify(await names(bob)),
   );
   {
@@ -1067,7 +1067,7 @@ try {
         ),
       await label(ann, "Lemons"),
     );
-    await ann.click("button[aria-label='Edit Lemons']");
+    await ann.click(":is(button[aria-label='Edit Lemons'], button[title='Edit Lemons'])");
     await ann.waitForSelector(".for-recipes");
     const field = await ann.$eval(".for-recipes", e => (e as HTMLElement).innerText);
     check(
@@ -1262,7 +1262,7 @@ try {
   await tab(bob, "Plan");
   check(
     "…and puts them on the list, with one Spaghetti of 3 lb",
-    await until(bob, s => s.includes("Tortillas") && s.includes("Spaghetti 3 lb")),
+    await until(bob, s => s.includes("Tortillas") && /Spaghetti\s*3 lb/.test(s)),
     (await bob.evaluate(() => document.body.innerText)).slice(0, 400),
   );
   await tab(bob, "Meals");
@@ -1281,8 +1281,8 @@ try {
   {
     const sheet = (p: Page) => p.$eval(".sheet", e => (e as HTMLElement).innerText).catch(() => "");
     const rename = async (from: string, to: string) => {
-      await ann.waitForSelector(`button[aria-label='Edit ${from}']`);
-      await ann.click(`button[aria-label='Edit ${from}']`);
+      await ann.waitForSelector(`:is(button[aria-label='Edit ${from}'], button[title='Edit ${from}'])`);
+      await ann.click(`:is(button[aria-label='Edit ${from}'], button[title='Edit ${from}'])`);
       await ann.waitForSelector(".for-recipes");
       await ann.click(".sheet input[maxlength='80']", { clickCount: 3 });
       await ann.type(".sheet input[maxlength='80']", to);
@@ -1325,20 +1325,20 @@ try {
       "…and the recipe has the new name, its own amount and the rest of the line, on the other phone too",
       await says(bob, "2 Yuzu lemons, zested"),
     );
-    await ann.click("button[aria-label='Edit Yuzu lemons']");
+    await ann.click(":is(button[aria-label='Edit Yuzu lemons'], button[title='Edit Yuzu lemons'])");
     await ann.waitForSelector(".for-recipes");
     check(
       "…as what the item is for says",
       /2 Yuzu lemons, zested$/m.test(await ann.$eval(".for-recipes", e => (e as HTMLElement).innerText)),
       await ann.$eval(".for-recipes", e => (e as HTMLElement).innerText),
     );
-    const many = async () => Number(/Yuzu lemons ×(\d+)/.exec(await text(ann))?.[1] ?? 1),
+    const many = async () => Number(/Yuzu lemons\s*×(\d+)/.exec(await text(ann))?.[1] ?? 1),
       before = await many();
     await ann.click(".sheet > .stepper button[aria-label='More']");
     await click(ann, "Done");
     check(
       "a new quantity alone asks nothing",
-      (await until(ann, s => s.includes(`Yuzu lemons ×${before + 1}`))) &&
+      (await until(ann, s => new RegExp(`Yuzu lemons\\s*×${before + 1}\n`).test(s))) &&
         !(await text(ann)).includes("Update the recipe too?"),
     );
     await click(ann, "Undo");

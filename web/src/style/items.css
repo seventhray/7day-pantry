@@ -1,16 +1,19 @@
 /* Items on the list: Spacious, Compact, and in the cart. */
-/* Spacious items keep every detail and spend less height on it: a note sits beside the name when it fits, and the store
-   and the size have a line. What the line comes to is at its end, down the list in one column. */
+/* Spacious items have two lines and room around them: the name, with a note beside it when it fits, and under it how
+   much, the price of one, the store and the size. What the line comes to is at its end, down the list in one column. */
 .check {
-  min-height: calc(var(--u) * 52);
-  padding: calc(var(--u) * 8) calc(var(--u) * 4);
+  min-height: calc(var(--u) * 64);
+  padding: calc(var(--u) * 12) 0;
   gap: calc(var(--u) * 12);
+}
+[data-rows="spacious"]:root .addbox {
+  margin-top: calc(var(--u) * 13);
 }
 .check .name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 1px 8px;
+  gap: calc(var(--u) * 3) 8px;
   flex: 1;
   min-width: 0;
   line-height: calc(1.25 * var(--tall));
@@ -97,7 +100,7 @@
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 8);
-  margin: calc(var(--u) * 12) calc(var(--u) * 4) 0;
+  margin: calc(var(--u) * 20) 0 calc(var(--u) * 2);
 }
 .sec-icon {
   flex: none;
@@ -105,7 +108,7 @@
   place-items: center;
 }
 [data-rows="compact"] .group h3 {
-  margin-block: calc(var(--u) * 5) 0;
+  margin: calc(var(--u) * 5) calc(var(--u) * 4) 0;
 }
 /* Where a section's icon is picked. */
 .icon-choice {
@@ -154,8 +157,12 @@
   background: none;
   text-decoration: none;
 } /* the checked box and the grey say it */
-.check.open {
+[data-rows="compact"] .check.open {
   padding-inline-start: calc(var(--u) * 6);
+}
+/* Picked rows are filled in: their words keep off the edge. */
+.row.selecting .check {
+  padding-inline: calc(var(--u) * 4);
 }
 /* In the cart: one line an item, whatever the rest of the list is (data-rows on the section) */
 .cart h2 {

@@ -5051,6 +5051,11 @@ msgstr "en {store}"
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr "Editar {item}"
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr "Para {recipes}"
 
@@ -5070,11 +5075,6 @@ msgstr "Abrir la página del producto"
 #: screens/Row.tsx
 msgid "Add price"
 msgstr "Añadir precio"
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
-msgstr "Editar {item}"
 
 #: screens/SectionIcon.tsx
 msgctxt "icon"

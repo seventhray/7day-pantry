@@ -29,7 +29,7 @@ await p.evaluate(`import("/src/store.ts").then(async S => {
 const twoSoaps = "Berkley p/soap -1 100  ; Bjliqdi  799 0 88867017717 receipt",
   oneSoap = "Berkley p/soap 799 100 88867017717 receipt";
 await until(p, s => s.includes("Dish soap"));
-await p.click('button[aria-label="Edit Dish soap"]');
+await p.click(':is(button[aria-label="Edit Dish soap"], button[title="Edit Dish soap"])');
 await until(p, s => s.includes("Buy at"));
 await p.click("button[aria-label='Merge products at Walmart']");
 check(

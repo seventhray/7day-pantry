@@ -5,6 +5,7 @@ import { unitPrice } from "../../../shared/sizes.ts";
 import { weighed } from "../../../shared/totals.ts";
 import { about, byTheLb, perUnit, money, sizeText } from "../format.ts";
 import type { List, Section } from "../overlay.ts";
+import { figures } from "../locale.ts";
 import { amount } from "../parse.ts";
 import * as S from "../store.ts";
 import type { Item, Store } from "../store.ts";
@@ -222,6 +223,7 @@ export function Row({
   item,
   store,
   plan,
+  roomy,
   total,
   option,
   only,
@@ -241,6 +243,7 @@ export function Row({
   item: Item;
   store?: Store;
   plan?: boolean;
+  /** Spacious: the amount has the line under the name, with the price of one and the store. */ roomy?: boolean;
   /** What the line comes to, or came to. */ total?: number | null;
   option?: S.Option;
   only?: Store;
@@ -267,8 +270,10 @@ export function Row({
   const was =
     !!o && (pick!.last || (o.sizeQty === 0 && weighed(item.unit) && (o.source === "receipt" || o.source === "paid")));
   // What the line comes to, where that isn't the price beside it: a wrong amount or size shows here.
+  const inPlace = plan !== undefined, // not among what was bought
+    told = !item.checked || (!!roomy && inPlace && item.price < 0); // a row keeps its lines, and so its height, when checked off
   const whole =
-    !item.checked && typeof total === "number" && total !== (o ? o.price : item.price)
+    told && typeof total === "number" && total !== (o ? o.price : item.price)
       ? money(total, o ? o.storeUid : item.boughtAt)
       : "";
   const priceNote = o
@@ -293,20 +298,36 @@ export function Row({
   // Under the name: the price of one where that isn't the sum, and where it is from.
   const atStore = o ? pick!.store : "",
     one = whole && priceNote,
-    details = item.checked
-      ? []
-      : [
-          one ? (
+    much = amount(item.qty, item.unit),
+    elsewhere = o ? "" : away || (only && only.uid !== store?.uid ? only.name : ""),
+    details = roomy
+      ? [
+          told && one && !item.unit && item.qty > 1 ? (
             <>
-              <b>{one}</b>
-              {atStore && ` ${t("at {store}", { store: atStore })}`}
+              {figures(item.qty)} × <b>{one}</b>
             </>
           ) : (
-            atStore && <Typed>{atStore}</Typed>
+            much && <span className="qty">{much}</span>
           ),
-          priceSize,
-          per && <b>{per}</b>,
-        ].filter(Boolean);
+          told && one && (item.unit || item.qty <= 1) && <b>{one}</b>,
+          (!item.checked || inPlace) && (atStore || elsewhere) && <Typed>{atStore || elsewhere}</Typed>,
+          told && priceSize,
+          told && per && <b>{per}</b>,
+        ].filter(Boolean)
+      : item.checked
+        ? []
+        : [
+            one ? (
+              <>
+                <b>{one}</b>
+                {atStore && ` ${t("at {store}", { store: atStore })}`}
+              </>
+            ) : (
+              atStore && <Typed>{atStore}</Typed>
+            ),
+            priceSize,
+            per && <b>{per}</b>,
+          ].filter(Boolean);
   const shown = o?.product ? o : (named ?? undefined);
   const product = shown?.product || option?.product || "";
   const productUrl = shown?.product ? shown.url : (option?.url ?? "");
@@ -453,6 +474,7 @@ export function Row({
       >
         <button
           className={open && !selecting ? "check open" : "check"}
+          title={open && !selecting ? t("Edit {item}", { item: item.name }) : undefined}
           onClick={selecting ? onSelect : open ? onEdit : toggle}
           {...(open && !selecting ? {} : { role: "checkbox", "aria-checked": selecting ? !!selected : item.checked })}
         >
@@ -472,10 +494,10 @@ export function Row({
               <span className="what">
                 <Typed>{item.name}</Typed>
               </span>
-              {amount(item.qty, item.unit) && (
+              {!roomy && much && (
                 <>
                   {" "}
-                  <span className="qty">{amount(item.qty, item.unit)}</span>
+                  <span className="qty">{much}</span>
                 </>
               )}
               {item.recipes?.length ? (
@@ -496,9 +518,7 @@ export function Row({
               </span>
             )}
             {/* The store with the best price is by the price; the item's own one where there is none */}
-            {!item.checked && !o && (away || (only && only.uid !== store?.uid)) && (
-              <span className="note store">{away || only!.name}</span>
-            )}
+            {!roomy && !item.checked && elsewhere && <span className="note store">{elsewhere}</span>}
             {details.length > 0 && (
               <span className="note price">
                 {details.map((x, i) => (
@@ -538,7 +558,8 @@ export function Row({
             {t("Add price")}
           </button>
         )}
-        {!selecting && (
+        {/* In Plan a tap on the row does the same, so Spacious leaves the button out. */}
+        {!selecting && !(roomy && open) && (
           <button
             className="edit"
             aria-label={t("Edit {item}", { item: item.name })}

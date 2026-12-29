@@ -5216,6 +5216,11 @@ msgstr "في {store}"
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr "تعديل {item}"
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr "لـ {recipes}"
 
@@ -5235,11 +5240,6 @@ msgstr "فتح صفحة المنتج"
 #: screens/Row.tsx
 msgid "Add price"
 msgstr "إضافة سعر"
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
-msgstr "تعديل {item}"
 
 #: screens/SectionIcon.tsx
 msgctxt "icon"

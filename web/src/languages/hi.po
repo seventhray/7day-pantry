@@ -5052,6 +5052,11 @@ msgstr "{store} पर"
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr "{item} बदलें"
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr "{recipes} के लिए"
 
@@ -5071,11 +5076,6 @@ msgstr "प्रोडक्ट पेज खोलें"
 #: screens/Row.tsx
 msgid "Add price"
 msgstr "कीमत जोड़ें"
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
-msgstr "{item} बदलें"
 
 #: screens/SectionIcon.tsx
 msgctxt "icon"

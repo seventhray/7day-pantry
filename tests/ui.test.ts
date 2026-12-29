@@ -110,6 +110,7 @@ const waitingOf = (p: Page) =>
 const codeOf = (s: string) => (s.match(/Code\s*([A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4})/)?.[1] ?? "").replace(/-/g, "");
 const rowNames = (p: Page, scope = "section.group") => p.$$eval(`${scope} .name`, els => els.map(e => e.textContent));
 const type = async (p: Page, sel: string, s: string) => {
+  await p.waitForSelector(sel, { visible: true }); // a tab or sheet that is still opening
   await p.click(sel, { count: 3 });
   await p.type(sel, s);
 };
@@ -245,7 +246,13 @@ check(
   JSON.stringify((await rowNames(ann)).filter(n => !rush.includes(n ?? ""))),
 );
 for (const r of rush) {
-  await bob.evaluate(n => (document.querySelector(`button[aria-label="Edit ${n}"]`) as HTMLButtonElement)?.click(), r);
+  await bob.evaluate(
+    n =>
+      (
+        document.querySelector(`:is(button[aria-label="Edit ${n}"], button[title="Edit ${n}"])`) as HTMLButtonElement
+      )?.click(),
+    r,
+  );
   await bob.waitForSelector("button.danger");
   await bob.evaluate(() => (document.querySelector("button.danger") as HTMLButtonElement)?.click());
 }
@@ -369,7 +376,11 @@ check(
   (await until(ann, s => s.includes("Swipe test"))) && (await until(bob, s => !s.includes("Removed Swipe test"))),
 );
 await bob.evaluate(() =>
-  (document.querySelector(`button[aria-label="Edit Swipe test"]`) as HTMLButtonElement)?.click(),
+  (
+    document.querySelector(
+      `:is(button[aria-label="Edit Swipe test"], button[title="Edit Swipe test"])`,
+    ) as HTMLButtonElement
+  )?.click(),
 );
 check(
   "⋯ opens the item sheet, with Delete at the bottom",
@@ -684,7 +695,11 @@ if (!noteGone)
   const t = Date.now(),
     came = await until(ann, s => s.includes("Fennel"), 12000);
   check("a change on a dead connection gets through within seconds of the signal", came && Date.now() - t < 5500);
-  await bob.evaluate(() => (document.querySelector('button[aria-label="Edit Fennel"]') as HTMLButtonElement).click());
+  await bob.evaluate(() =>
+    (
+      document.querySelector(':is(button[aria-label="Edit Fennel"], button[title="Edit Fennel"])') as HTMLButtonElement
+    ).click(),
+  );
   await bob.waitForSelector("button.danger");
   await bob.evaluate(() => (document.querySelector("button.danger") as HTMLButtonElement).click());
   await until(ann, s => !s.includes("Fennel"));
@@ -821,7 +836,11 @@ await sleep(300);
 await undoGone();
 await sleep(300);
 const resting = (await fab()).y;
-await ann.evaluate(() => (document.querySelector(`button[aria-label="Edit Jam"]`) as HTMLButtonElement)?.click());
+await ann.evaluate(() =>
+  (
+    document.querySelector(`:is(button[aria-label="Edit Jam"], button[title="Edit Jam"])`) as HTMLButtonElement
+  )?.click(),
+);
 await until(ann, s => s.includes("Added by "));
 await ann.evaluate(() => (document.querySelector("button.danger") as HTMLButtonElement)?.click());
 await until(ann, s => s.includes("Removed Jam"));
@@ -910,7 +929,16 @@ const yOf = (p: Page, name: string) =>
     const el = [...document.querySelectorAll("section.group .name > span")].find(e => e.firstChild?.textContent === n);
     return el ? Math.round(el.getBoundingClientRect().y) : null;
   }, name);
-await bob.evaluate(() => scrollTo(0, 700));
+// So far that all of Produce, where the next one goes, is above the screen
+await bob.evaluate(() => {
+  const produce = [...document.querySelectorAll("section.group")].find(
+    s => s.querySelector("h3")?.textContent === "Produce",
+  )!;
+  scrollBy(
+    0,
+    produce.getBoundingClientRect().bottom - document.querySelector("header")!.getBoundingClientRect().bottom + 20,
+  );
+});
 await sleep(300);
 const pick = await bob.evaluate(() => {
   const els = [...document.querySelectorAll("section.group .name > span")].map(e => ({
@@ -1244,7 +1272,7 @@ check("…and Undo brings them back", await until(bob, s => s.includes("Plates")
 await toList(bob, "Party");
 check(
   "…leaving the other list as it was: its own Plates ×2 kept",
-  await until(bob, s => /Plates ×2/.test(s) && !s.includes("Cups")),
+  await until(bob, s => /Plates\s*×2/.test(s) && !s.includes("Cups")),
   (await openNames(bob)).join("|"),
 );
 await toList(bob, home);
@@ -1537,7 +1565,7 @@ check("…and stay so", Math.max(...(await heights())) <= 40);
   );
   await bob.screenshot({ path: SHOTS + "20b-compact-notes.png" });
   for (const n of ["Cilantro", "Jalapeno peppers", "Limes"]) {
-    await bob.click(`button[aria-label='Edit ${n}']`);
+    await bob.click(`:is(button[aria-label='Edit ${n}'], button[title='Edit ${n}'])`);
     await sleep(250);
     await clickText(bob, "Delete");
     await sleep(250);
@@ -1561,28 +1589,33 @@ await until(bob, s => s.includes("Couscous"));
 await put(bob, "couscous");
 check(
   "a name that is on the list already is said, not added twice",
-  /Couscous is already on the list, added by Ann just now/.test(await text(bob)) && !/Couscous ×/.test(await text(bob)),
+  /Couscous is already on the list, added by Ann just now/.test(await text(bob)) &&
+    !/Couscous\s*×/.test(await text(bob)),
   (await text(bob)).slice(0, 400),
 );
 await bob.screenshot({ path: SHOTS + "23-already.png" });
 await clickText(bob, "Add one more");
 check(
   "…with one more a tap away, on both phones",
-  (await until(ann, s => s.includes("Couscous ×2"))) && /It is now ×2, and was ×1/.test(await text(bob)),
+  (await until(ann, s => /Couscous\s*×2/.test(s))) && /It is now ×2, and was ×1/.test(await text(bob)),
 );
 await clickText(bob, "Undo");
-check("…which can be put back", (await until(ann, s => !s.includes("Couscous ×2"))) && !(await bob.$(".already")));
+check("…which can be put back", (await until(ann, s => !/Couscous\s*×2/.test(s))) && !(await bob.$(".already")));
 await put(bob, "3 couscous");
 check(
   "an amount is added, and the total said",
-  /It is now ×4, and was ×1/.test(await text(bob)) && (await until(ann, s => s.includes("Couscous ×4"))),
+  /It is now ×4, and was ×1/.test(await text(bob)) && (await until(ann, s => /Couscous\s*×4/.test(s))),
 );
 await bob.type("input[aria-label='Add an item']", "x");
 await sleep(100);
 check("the note goes when the next item is typed", !(await bob.$(".already")));
 await type(bob, "input[aria-label='Add an item']", "");
 await bob.keyboard.press("Backspace");
-await bob.evaluate(() => (document.querySelector('button[aria-label="Edit Couscous"]') as HTMLElement).click());
+await bob.evaluate(() =>
+  (
+    document.querySelector(':is(button[aria-label="Edit Couscous"], button[title="Edit Couscous"])') as HTMLElement
+  ).click(),
+);
 await until(bob, s => s.includes("Added by "));
 await clickText(bob, "Delete item");
 await sleep(300);
@@ -1597,7 +1630,7 @@ for (const n of ["Quinoa", "Raisins"]) {
 await until(bob, s => s.includes("Raisins"));
 const drop = (n: string) =>
   bob.evaluate(n => {
-    (document.querySelector(`button[aria-label="Edit ${n}"]`) as HTMLElement).click();
+    (document.querySelector(`:is(button[aria-label="Edit ${n}"], button[title="Edit ${n}"])`) as HTMLElement).click();
   }, n);
 await drop("Quinoa");
 await until(bob, s => s.includes("Added by "));

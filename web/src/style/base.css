@@ -186,10 +186,19 @@ h2 > .wordmark {
   line-height: 1.6;
 }
 
+/* The margin at both sides of a page: more of it in Spacious where there is the width. */
+:root {
+  --side: 12px;
+}
+@media (min-width: 360px) {
+  [data-rows="spacious"]:root {
+    --side: 18px;
+  }
+}
 .list {
   max-width: var(--page);
   margin: 0 auto;
-  padding: calc(var(--u) * 8) 12px 0;
+  padding: calc(var(--u) * 8) var(--side) 0;
 }
 header {
   display: flex;
@@ -437,7 +446,7 @@ header {
   flex: 1 0 100%;
 }
 .list {
-  --pad: 12px;
+  --pad: var(--side);
   position: relative;
   overflow-x: clip;
 } /* clip: nothing in it can make the page wider than the screen; unlike hidden, the sticky header still sticks */

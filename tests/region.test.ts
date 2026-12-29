@@ -48,7 +48,10 @@ const press = (l: string, sel = "button") =>
   p.evaluate(
     (l, sel) => {
       const all = [...document.querySelectorAll<HTMLElement>(sel)].filter(
-        b => (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l || b.getAttribute("aria-label") === l,
+        b =>
+          (b.querySelector("b")?.textContent ?? b.textContent)?.trim() === l ||
+          b.getAttribute("aria-label") === l ||
+          (/^Edit ./.test(l) && b.title === l),
       );
       const b = all[all.length - 1];
       b?.click();

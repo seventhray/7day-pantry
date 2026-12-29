@@ -5,6 +5,16 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.25.0, December 29, 2026
+
+Changed:
+
+- Spacious has more room. The amount is under the item's name with the price of one and the store ("6 × $0.29 · Green Market"), the margins
+  are wider, and there is more space between items and sections.
+- In Plan, Spacious no longer shows the "..." button on items to buy. A tap on the item opens it, as before.
+- "Done shopping" is an outlined button now, so it no longer competes with the + beside it.
+- In Shop, an item keeps its second line when it is checked off, so the items below stay where they are.
+
 ## 1.24.2, December 29, 2026
 
 Changed:

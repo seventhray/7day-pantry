@@ -5011,6 +5011,11 @@ msgstr "tại {store}"
 
 #: screens/Row.tsx
 #, python-brace-format
+msgid "Edit {item}"
+msgstr "Sửa {item}"
+
+#: screens/Row.tsx
+#, python-brace-format
 msgid "For {recipes}"
 msgstr "Cho {recipes}"
 
@@ -5030,11 +5035,6 @@ msgstr "Mở trang sản phẩm"
 #: screens/Row.tsx
 msgid "Add price"
 msgstr "Thêm giá"
-
-#: screens/Row.tsx
-#, python-brace-format
-msgid "Edit {item}"
-msgstr "Sửa {item}"
 
 #: screens/SectionIcon.tsx
 msgctxt "icon"

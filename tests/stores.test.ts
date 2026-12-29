@@ -318,7 +318,13 @@ const add = async (p: Page, s: string) => {
   await p.keyboard.press("Enter");
 };
 const edit = (p: Page, name: string) =>
-  p.evaluate(n => (document.querySelector(`button[aria-label="Edit ${n}"]`) as HTMLElement)?.click(), name);
+  p.evaluate(
+    n =>
+      (
+        document.querySelector(`:is(button[aria-label="Edit ${n}"], button[title="Edit ${n}"])`) as HTMLElement
+      )?.click(),
+    name,
+  );
 /** The section heading an item sits under, on the list. */
 const sectionOf = (p: Page, name: string) =>
   p.evaluate(n => {
@@ -677,12 +683,12 @@ try {
 
   // Units: typed in the add box, and set in the sheet
   await add(ann, "2 lb chicken");
-  check('"2 lb chicken" shows as Chicken 2 lb on the other phone', await until(bob, s => s.includes("Chicken 2 lb")));
+  check('"2 lb chicken" shows as Chicken 2 lb on the other phone', await until(bob, s => /Chicken\s*2 lb/.test(s)));
   await edit(ann, "Bananas");
   await until(ann, s => s.includes("Quantity"));
   await ann.type("input[aria-label=Unit]", "bunch");
   await click(ann, "Done");
-  check("a unit set in the sheet shows on the other phone", await until(bob, s => s.includes("Bananas 1 bunch")));
+  check("a unit set in the sheet shows on the other phone", await until(bob, s => /Bananas\s*1 bunch/.test(s)));
 
   // "lbs" typed in the sheet
   await edit(ann, "Gizmo");
@@ -691,7 +697,7 @@ try {
   await click(ann, "Done");
   check(
     '"lbs" in the sheet reads 1 lb on the list',
-    (await until(bob, s => s.includes("Gizmo 1 lb"))) && !(await text(bob)).includes("lbss"),
+    (await until(bob, s => /Gizmo\s*1 lb/.test(s))) && !(await text(bob)).includes("lbss"),
   );
 
   // Assigning stores to an item
@@ -722,7 +728,7 @@ try {
       () =>
         [...document.querySelectorAll("section.group .name")]
           .find(e => e.textContent?.startsWith("Milk"))
-          ?.querySelector(".store")?.textContent ?? "",
+          ?.querySelector(".note.price")?.textContent ?? "",
     );
   const waitNote = async (want: string) => {
     for (let i = 0; i < 50; i++) {
@@ -784,7 +790,7 @@ try {
   await click(ann, "Done");
   check(
     "the other phone shows the store, and has the product's page",
-    (await until(bob, s => /Bananas[^\n]*\n+Walmart\n/.test(s) && !s.includes("Fresh Banana"))) &&
+    (await until(bob, s => /Bananas\n+1 bunch · Walmart\n/.test(s) && !s.includes("Fresh Banana"))) &&
       !!(await bob.$("a.edit[aria-label='Open Fresh Banana Fruit Each']")),
     ((await text(bob)).match(/Bananas[^]{0,60}/) ?? [""])[0],
   );
@@ -1645,7 +1651,7 @@ try {
   await click(bob, "Done");
   check(
     "the list shows a pound's price and what 24 oz comes to",
-    await until(ann, s => /Chicken 24 oz\s*\$3\.49\/lb at Walmart\s*\$5\.24/.test(s)),
+    await until(ann, s => /Chicken\s*24 oz · \$3\.49\/lb · Walmart\s*\$5\.24/.test(s)),
     (await text(ann)).slice(0, 900),
   );
   check(
@@ -1664,7 +1670,7 @@ try {
   await click(ann, "Done");
   check(
     "a receipt with no weight on it gives what was paid",
-    await until(bob, s => /Chicken 24 oz[\s\S]{0,30}\$15\.14/.test(s)),
+    await until(bob, s => /Chicken\s*24 oz[\s\S]{0,30}\$15\.14/.test(s)),
     (await text(bob)).slice(-600),
   );
   await edit(bob, "Chicken");
@@ -1845,7 +1851,10 @@ try {
     (await rowNames(ann, "li.row:not(.done)")).filter(n => /^(pepper jack|qvz crackers)/.test(n)).join();
   check(
     "…and are one line then, with both amounts, on every device",
-    !(await bob.$(".selectbar, .sheet")) && (await waitFor(async () => (await lines()) === "pepper jack ×2")),
+    !(await bob.$(".selectbar, .sheet")) &&
+      (await waitFor(
+        async () => (await lines()) === "pepper jack" && /Pepper jack[^$]{0,40}(×2|2 ×)/.test(await text(ann)),
+      )),
     await lines(),
   );
   await edit(bob, "Bananas");
