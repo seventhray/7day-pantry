@@ -21,7 +21,13 @@ import { MinusIcon, PlusIcon } from "./icons.tsx";
  * ask: a recipe was just planned, and the one question is which of its items to add: a list to tick, Add and
  * Skip. No preview, and nothing about what is at home.
  */
-export type IngredientRow = { id: string; line: string; factor: number; recipe: string; recipeUid: string };
+export type IngredientRow = {
+  /** Stays with the line when the recipe is changed meanwhile. */ id: string;
+  line: string;
+  factor: number;
+  recipe: string;
+  recipeUid: string;
+};
 
 export function AddIngredients({
   groups,
@@ -34,7 +40,8 @@ export function AddIngredients({
 }) {
   const d = S.useList();
   const [picked, setTarget] = useState(() => S.recipeList(d.lists)),
-    target = d.lists.some(l => l.uid === picked) ? picked : S.recipeList(d.lists); // one deleted meanwhile is none
+    // One deleted meanwhile is none: another in its place would get what was meant for it.
+    target = !picked ? S.recipeList(d.lists) : d.lists.some(l => l.uid === picked) ? picked : "";
   const all = groups.flatMap(g => g.rows);
   const known = useMemo(() => namesOf(d), [d.known, d.items, d.also]);
   const main = (n: string) => called(d.also, d.known, n).name;
@@ -92,7 +99,7 @@ export function AddIngredients({
     <div className="add-ingredients">
       <TickAll
         count={all.filter(r => info(r)).length}
-        picked={ticked.size}
+        picked={all.filter(r => ticked.has(r.id)).length}
         onAll={on => {
           setTicked(new Set(on ? all.filter(r => info(r)).map(r => r.id) : []));
           setAdded("");
@@ -118,7 +125,7 @@ export function AddIngredients({
             </div>
           )}
           <ul className="plainlist ingredients">
-            {g.rows.map(r => {
+            {g.rows.map((r, i) => {
               const it = info(r),
                 has = it && there.get(keyOf(it.name)),
                 // By its name on the list where the line has another, and how much of it the list has
@@ -132,12 +139,12 @@ export function AddIngredients({
                       checked={ticked.has(r.id)}
                       onChange={() => toggle(r.id)}
                       aria-label={scaleLine(r.line, r.factor)}
-                      aria-describedby={has ? `${id}${r.id}` : undefined}
+                      aria-describedby={has ? `${id}${gi}-${i}` : undefined}
                     />
                     <span>
                       <Written>{scaleLine(r.line, r.factor)}</Written>
                       {has ? (
-                        <span className="item-tag there" id={`${id}${r.id}`}>
+                        <span className="item-tag there" id={`${id}${gi}-${i}`}>
                           {as ? t("On list: {as}", { as }) : t("On list")}
                         </span>
                       ) : (
@@ -181,7 +188,7 @@ export function AddIngredients({
           </ul>
         </div>
       )}
-      {d.lists.length > 1 && (
+      {(d.lists.length > 1 || !target) && (
         <div className="chipwrap" role="group" aria-label={t("Add to which list")}>
           {d.lists.map(l => (
             <button
@@ -221,6 +228,12 @@ export function AddIngredients({
   );
 }
 
-/** A recipe's lines, for so much of it. */
-export const rowsOf = (r: S.Recipe, factor: number): IngredientRow[] =>
-  r.ingredients.split("\n").map((line, i) => ({ id: String(i), line, factor, recipe: r.name, recipeUid: r.uid }));
+/** A recipe's lines, for so much of it. A line is known by its words, and by which it is of those with the same words. */
+export const rowsOf = (r: S.Recipe, factor: number): IngredientRow[] => {
+  const seen = new Map<string, number>();
+  return (r.ingredients ? r.ingredients.split("\n") : []).map(line => {
+    const nth = seen.get(line) ?? 0;
+    seen.set(line, nth + 1);
+    return { id: `${r.uid}:${nth}:${line}`, line, factor, recipe: r.name, recipeUid: r.uid };
+  });
+};

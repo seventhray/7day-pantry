@@ -5,6 +5,15 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.24.1, December 29, 2026
+
+Fixed:
+
+- After a look at a recipe, more recipes are loaded again when scrolling down a long recipe box.
+- Ingredients ticked for the shopping list stay the same ones when someone else changes the recipe meanwhile.
+- When the list picked for ingredients is deleted meanwhile, the app asks for a list, and no other list gets them.
+- Amounts with an Arabic or Persian thousands sign, such as ١٬٥٠٠, are read in full.
+
 ## 1.24.0, December 29, 2026
 
 New:

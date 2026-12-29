@@ -11,7 +11,7 @@ const ok = (what: string, good: boolean, more: unknown = "") => {
   console.log(`${good ? "ok   " : "FAIL "} ${what}${good ? "" : ` ${JSON.stringify(more)}`}`);
 };
 const browser = await puppeteer.launch({
-  executablePath: "/usr/bin/chromium-browser",
+  executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",
   headless: true,
   args: ["--no-sandbox"],
 });

@@ -58,7 +58,7 @@ export const plain = (minor: number, storeUid = "") => plainMoney(minor, S.curre
 export const readPrice = (text: string, storeUid = "") => parseMoney(text, S.currencyAt(storeUid));
 
 /** What was typed as an amount: 1.24 or 1,24. NaN when it is no number. */
-export const typedNumber = (text: string) => Number(plainDigits(text).replace(/[,٫]/, "."));
+export const typedNumber = (text: string) => Number(plainDigits(text).replace(/٬/g, "").replace(/[,٫]/, "."));
 
 const CENT = new Set(["USD", "CAD", "AUD", "NZD"]);
 

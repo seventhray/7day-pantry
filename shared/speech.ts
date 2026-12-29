@@ -4,6 +4,7 @@
 //
 // Only a device has a language. The household's rules (home.ts) never read any of this: they give the same answer on
 // every device, whatever its language.
+import { plainDigits } from "./digits.ts";
 import { folded, headByScript, saysFirst, speakIn, tongueIs, UNSPACED, WORD_END } from "./letters.ts";
 import { inPlainDigits } from "./signs.ts";
 
@@ -179,7 +180,7 @@ const thousands = forSpeech(s => {
       .map(p => `|${p}`)
       .join("");
   return {
-    is: /(?<![\p{L}\p{N}.,/])([1-9]\d{0,2})((?:[.,'’ \u00a0\u202f]\d{3})+)([.,]\d{1,2})?(?![.,/]?\d|\s*\/)/gu,
+    is: /(?<![\p{L}\p{N}.,٫٬/])([1-9]\d{0,2})((?:[.,٬'’ \u00a0\u202f]\d{3})+)([.,٫]\d{1,2})?(?![.,٫٬/]?\d|\s*\/)/gu,
     small: new RegExp(`^\\s*(?:g|gr|gms?|grams?|grammes?|ml|millilit(?:er|re)s?${said("g", "ml")})${WORD_END}`, "iu"),
     large: new RegExp(
       `^\\s*(?:kgs?|kilos?|kilograms?|l|lit(?:er|re)s?|lbs?|pounds?|oz|ounces?${said("kg", "l", "lb", "oz")})${WORD_END}`,
@@ -191,25 +192,32 @@ const thousands = forSpeech(s => {
  * A number without the signs between its thousands, as long as it was: "1.000 g" is " 1000 g". One sign with three
  * digits after it can also be a decimal one, and then the unit says which, whatever the language: nobody weighs to a
  * thousandth of a gram ("1.000 g", "1,000 g"), and kilograms are printed to three places ("1,500 kg"). Else, and at the
- * start of a line only, as a name may have such a number, the sign is what the language makes of it.
+ * start of a line only, as a name may have such a number, the sign is what the language makes of it. The digits stay
+ * those of their script: "١٬٥٠٠ غ" is " ١٥٠٠ غ".
  */
 export const ungrouped = (s: string): string => {
-  if (!/\d[.,'’ \u00a0\u202f]\d{3}/.test(s)) return s;
+  const plain = plainDigits(s);
+  if (plain.length !== s.length || !/\d[.,٬'’ \u00a0\u202f]\d{3}/.test(plain)) return s;
   const { is, small, large } = thousands();
-  return s.replace(is, (w, first: string, rest: string, part: string | undefined, at: number) => {
+  let line = s;
+  for (const { 0: w, 2: rest = "", 3: part, index: at } of plain.matchAll(is)) {
     const signs = new Set(rest.replace(/\d/g, "")),
       sign = rest[0]!,
-      after = s.slice(at + w.length),
+      after = plain.slice(at + w.length),
       own = between();
-    if (signs.size > 1 || (part && part[0] === sign)) return w;
+    if (signs.size > 1 || (part && part[0] === sign)) continue;
     const spaced = sign === " ",
       sure = !spaced && (!/[.,]/.test(sign) || rest.length > 4 || !!part);
     // "2 400 g cans": a plain space is one between thousands only where the language has it so.
     const grouped = spaced
       ? /\s/.test(own) && small.test(after)
-      : sure || small.test(after) || (!large.test(after) && sign === own && !s.slice(0, at).trim());
-    return grouped ? `${first}${rest.replace(/\D/g, "")}${part ?? ""}`.padStart(w.length) : w;
-  });
+      : sure || small.test(after) || (!large.test(after) && sign === own && !plain.slice(0, at).trim());
+    if (!grouped) continue;
+    const whole = at + w.length - (part?.length ?? 0),
+      one = s.slice(at, whole).replace(/\P{Nd}/gu, "") + s.slice(whole, at + w.length);
+    line = line.slice(0, at) + one.padStart(w.length) + line.slice(at + w.length);
+  }
+  return line;
 };
 /** Whether amounts are written in the language in a way inFigures changes. */
 export const saysAmounts = () => !!(speech?.amounts || speech?.measures);

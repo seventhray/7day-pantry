@@ -79,6 +79,12 @@ eq("scaling the text: 2 cups at 1.5", scaleLine("2 cups flour", 1.5), "3 cups fl
 eq("…and 1 egg at a half", scaleLine("1 egg", 0.5), "½ egg");
 eq("…in the digits it is written in", scaleLine("٢ كوب أرز", 2), "٤ كوب أرز");
 eq("…with a comma of that script", scaleLine("١٫٥ كوب أرز", 2), "٣ كوب أرز");
+eq(
+  "…with that script's sign between thousands",
+  ["١٬٥٠٠ غ سكر", "۱٬۵۰۰ g شکر", "١٬٥٠٠٫٥ غ سكر", "١٬٢٣٤٬٥٠٠ غ سكر"].map(l => scaleLine(l, 2)),
+  ["٣٠٠٠ غ سكر", "۳۰۰۰ g شکر", "٣٠٠١ غ سكر", "٢٤٦٩٠٠٠ غ سكر"],
+);
+eq("…and bought as so many", Math.round(amountOf("١٬٥٠٠ غ سكر").n * 28.35), 1500);
 eq("an amount in other digits is read", amountOf("२ cups चावल").n, 16);
 eq("…and what a recipe serves", servingsOf("يكفي ٦"), 6);
 eq("…and 1/3 cup at 2", scaleLine("1/3 cup milk", 2), "⅔ cup milk");

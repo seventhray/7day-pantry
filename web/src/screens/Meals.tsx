@@ -23,7 +23,7 @@ import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
 import { NeedSheet } from "./PlanSheet.tsx";
 import { RecipeView } from "./RecipeView.tsx";
-import { AddIngredients } from "./AddIngredients.tsx";
+import { AddIngredients, rowsOf } from "./AddIngredients.tsx";
 import { Sheet } from "./Sheet.tsx";
 import { useSome } from "./some.tsx";
 import { Tab, Tabs } from "./Tabs.tsx";
@@ -497,13 +497,7 @@ function WeekShop({
       title: r.name,
       times: n,
       onTimes: (t: number) => setTimes({ ...times, [r.uid]: Math.max(1, Math.min(7, t)) }),
-      rows: (r.ingredients ? r.ingredients.split("\n") : []).map((line, i) => ({
-        id: `${r.uid}:${i}`,
-        line,
-        factor: n,
-        recipe: r.name,
-        recipeUid: r.uid,
-      })),
+      rows: rowsOf(r, n),
     };
   });
   return (

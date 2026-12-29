@@ -277,7 +277,7 @@ const nice = (x: number) => {
 /** The line with its amount scaled: "2 cups flour" at 1.5 is "3 cups flour"; "1 egg" at 0.5 is "½ egg". */
 export function scaleLine(line: string, factor: number): string {
   if (factor === 1) return line;
-  if (inFigures(line) !== inPlainDigits(line)) line = inFigures(line).replace(/\s+/g, " ").trim();
+  if (inFigures(line) !== inPlainDigits(line)) line = digitsAs(line, inFigures(line).replace(/\s+/g, " ").trim());
   const last = nameFirst(line);
   if (last) {
     const n = last.n.match(new RegExp(String.raw`^(${ONE})(?:\D*?(${ONE}))?$`, "u")),

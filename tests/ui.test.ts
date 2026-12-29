@@ -1458,6 +1458,8 @@ await bob.screenshot({ path: SHOTS + "19-status.png" });
 await bob.evaluate(() => document.body.click());
 check("…which goes with the next tap", await until(bob, s => !s.includes("Up to date."), 2000));
 const heights = () => bob.$$eval("section.group li.row", els => els.map(e => (e as HTMLElement).offsetHeight));
+// One checked off just now stays in its place for 3 seconds, and would be missing from the second look.
+await bob.waitForFunction(() => !document.querySelector("section.group li.row.done"), { timeout: 8000 });
 const tall = await heights();
 await menu(bob, "Appearance");
 await until(bob, s => s.includes("Spacious"));

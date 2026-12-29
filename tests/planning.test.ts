@@ -11,7 +11,7 @@ const check = (what: string, good: boolean, more: unknown = "") => {
   console.log(`${good ? "ok   " : "FAIL "} ${what}${good ? "" : ` ${JSON.stringify(more)}`}`);
 };
 const browser = await puppeteer.launch({
-  executablePath: "/usr/bin/chromium-browser",
+  executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium-browser",
   headless: true,
   args: ["--no-sandbox"],
 });
@@ -124,6 +124,57 @@ const lists = (p: Page) =>
   await p.browserContext().close();
 }
 
+// ---- what changes in the household while ingredients are picked
+{
+  const p = await demo(),
+    [kept, other] = await lists(p);
+  const store = (code: string) =>
+    inApp(
+      p,
+      `const S = await import("/src/store.ts"), { shown } = await import("/src/store/shown.ts"), d = shown(); ${code}`,
+    );
+  const lines = (text: string) =>
+    store(
+      `const r = d.recipes.find(r => r.name === "Tomato Soup"); S.putRecipe({ ...r, ingredients: ${JSON.stringify(text)} })`,
+    );
+  const ticked = () =>
+    p.$$eval(".add-ingredients .ingredients input:checked", all => all.map(e => e.getAttribute("aria-label")).join());
+  await lines("2 onions\n3 eggs\n1 leek\n1 leek");
+  await tap(p, "Recipes");
+  await tap(p, "Tomato Soup");
+  await tap(p, "Add to list");
+  await tap(p, kept!);
+  const pick = (name: string) =>
+    p.evaluate(n => document.querySelector<HTMLElement>(`.add-ingredients input[aria-label="${n}"]`)!.click(), name);
+  await pick("2 onions");
+  await wait(100);
+  await lines("3 eggs\n1 leek\n2 onions\n1 leek");
+  await wait(300);
+  check("lines put in another order: the same one is ticked", (await ticked()) === "2 onions", await ticked());
+  await lines("3 eggs\n1 leek\n4 shallots\n1 leek");
+  await wait(300);
+  check("a line that is another now isn't ticked", (await ticked()) === "", await ticked());
+  check("…and nothing is there to add", (await commit(p)).endsWith("(off)"), await commit(p));
+  await pick("3 eggs");
+  await p.evaluate(() => document.querySelector<HTMLElement>(".add-ingredients .foot .primary")!.click());
+  await until(p, s => s.includes(`Updated ${kept}`)); // the list for recipes from now on
+  await pick("4 shallots");
+  await tap(p, other!);
+  check("another list is picked", (await commit(p)) === `Add 1 to ${other}`, await commit(p));
+  await store(`S.deleteList(d.lists.find(l => l.name === ${JSON.stringify(other)}).uid)`);
+  await wait(300);
+  check(
+    "the picked list deleted: no other takes its place",
+    (await commit(p)) === "Choose a list (off)",
+    await commit(p),
+  );
+  await store(`for (const l of d.lists) if (l.name !== ${JSON.stringify(kept)}) S.deleteList(l.uid)`);
+  await wait(300);
+  await tap(p, kept!);
+  check("…and the only one left can be picked", (await commit(p)) === `Add 1 to ${kept}`, await commit(p));
+  await p.browserContext().close();
+}
+
 // ---- the demo, which saves nothing
 {
   const p = await demo();
@@ -201,6 +252,26 @@ const lists = (p: Page) =>
     "…with the search still there",
     (await p.$eval("input[aria-label='Search recipes']", e => (e as HTMLInputElement).value)) === "bowl",
   );
+  // The end of the list is another element each time it is shown.
+  const down = async () => {
+    const had = await rows();
+    for (let i = 0; i < 4; i++) {
+      await p.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      await wait(150);
+    }
+    return (await rows()) > had + 100;
+  };
+  const last = () =>
+    p.evaluate(() => [...document.querySelectorAll<HTMLElement>(".recipe-row")].at(-1)!.click()).then(() => wait(350));
+  check("…and more are drawn from there", await down(), await rows());
+  await last();
+  await tap(p, "Edit recipe");
+  await tap(p, "Cancel");
+  await tap(p, "All recipes");
+  check("…after a look at the editor too", await down(), await rows());
+  await tap(p, "Export 4990");
+  await tap(p, "All recipes");
+  check("…and after Export", await down(), await rows());
   await p.browserContext().close();
 }
 
