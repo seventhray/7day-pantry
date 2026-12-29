@@ -5,7 +5,8 @@
 //   npm run test:made-up      (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4280",
   MOST = 700,

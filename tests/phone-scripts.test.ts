@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import puppeteer from "puppeteer-core";
+import puppeteer from "./browser.ts";
 import { MODEL, scriptFiles, type Script } from "../shared/reader-files.ts";
 import { canStart, later } from "./phones.ts";
 

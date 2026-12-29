@@ -263,3 +263,39 @@ export function CategoryPicker({
     </div>
   );
 }
+
+/** A recipe's own, from its page. Nothing changes before Save: Cancel and Back leave the recipe as it was. */
+export function RecipeCategories({ recipe, onClose }: { recipe: Recipe; onClose: () => void }) {
+  const d = S.useList(),
+    [tags, setTags] = useState(recipe.tags),
+    [typed, setTyped] = useState("");
+  const save = () => {
+    const now = withTyped(
+      tags,
+      typed,
+      categoriesIn(d.recipes ?? []).map(c => c.name),
+    );
+    // Onto the recipe as it is now: someone may have edited it while this was open.
+    const latest = d.recipes?.find(r => r.uid === recipe.uid);
+    if (latest && !latest.partial && now !== latest.tags) S.putRecipe({ ...latest, tags: now });
+    onClose();
+  };
+  return (
+    <Sheet title={t("Categories")} onClose={onClose} close={t("Cancel")}>
+      <h3>
+        <Typed>{recipe.name}</Typed>
+      </h3>
+      <CategoryPicker
+        tags={tags}
+        typed={typed}
+        onChange={(x, y) => {
+          setTags(x);
+          setTyped(y);
+        }}
+      />
+      <button className="primary" onClick={save}>
+        {t("Save")}
+      </button>
+    </Sheet>
+  );
+}

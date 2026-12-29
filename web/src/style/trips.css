@@ -69,6 +69,24 @@
   font-size: 1.15rem;
   font-variant-numeric: lining-nums tabular-nums;
 }
+/* How much of what is to get here is in the cart: the bar's own upper edge. */
+.trip-way {
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  background: var(--line);
+}
+.trip-way > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-way > span {
+    transition: none;
+  }
+}
 .tripbar.thin {
   min-height: 0;
   margin: 0 auto;

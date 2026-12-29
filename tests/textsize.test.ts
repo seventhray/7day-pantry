@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4280",
   SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));

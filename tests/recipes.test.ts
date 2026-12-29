@@ -10,7 +10,8 @@ import http from "node:http";
 import zlib from "node:zlib";
 import { spawn, execFileSync } from "node:child_process";
 import { addFiveFor } from "./five-stores.ts";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4294";
 const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
@@ -929,65 +930,79 @@ try {
       JSON.stringify(at),
     );
   }
-  // Add to meal plan leads to the Meals tab, where the day is chosen
+  // Add to meal plan has the days in a sheet, and the recipe stays where it is
   const heading = (p: Page) => p.evaluate(() => document.querySelector("h1.page-title")?.textContent ?? "");
-  const choosing = (s: string) => s.includes("Choose a day for Lemon Spaghetti");
+  const planned = (p: Page) =>
+    p.$$eval(".plan-day", els =>
+      els.map(e => (e.querySelector(".plan-has")?.textContent ?? "").includes("Lemon Spaghetti")),
+    );
   const toDays = async () => {
     await click(bob, "Add to meal plan");
-    return (await until(bob, choosing)) && (await heading(bob)) === "Meals";
+    return (
+      (await until(bob, s => s.includes("This week") && s.includes("Lemon Spaghetti"))) && !!(await bob.$(".plan-day"))
+    );
   };
-  check("Add to meal plan opens Meals, to choose a day", await toDays());
+  const still = async () =>
+    (await until(bob, s => s.includes("Boil the pasta.") && !s.includes("This week"))) &&
+    (await heading(bob)) === "Lemon Spaghetti";
+  check("Add to meal plan shows seven days, from today on", (await toDays()) && (await planned(bob)).length === 7);
   check(
-    "…each of the seven days takes the recipe",
-    (await bob.$$eval(
-      ".day.place button",
-      els => els.filter(e => /^Add Lemon Spaghetti on \w+day$/.test(e.getAttribute("aria-label") ?? "")).length,
-    )) === 7,
+    "…and none before today",
+    await bob.$eval("button[aria-label='7 days before']", e => (e as HTMLButtonElement).disabled),
   );
   await bob.screenshot({ path: SHOTS + "r9b-choose-a-day.png" });
   await click(bob, "Cancel");
-  check(
-    "…Cancel leads back to the recipe, and nothing is planned",
-    (await until(bob, s => s.includes("Boil the pasta."))) && (await heading(bob)) === "Lemon Spaghetti",
-  );
+  check("…Cancel leads back to the recipe", await still());
   await toDays();
+  check("…with nothing planned", !(await planned(bob)).includes(true));
   await bob.goBack();
-  check(
-    "…and so does Back",
-    (await until(bob, s => s.includes("Boil the pasta."))) && (await heading(bob)) === "Lemon Spaghetti",
-  );
-  await sleep(300); // the page has slid in
+  check("…and so does Back", await still());
+  await sleep(300);
   for (let i = 0; i < 4; i++) await bob.click(".stepper.scale button[aria-label=More]");
   await toDays();
   await click(bob, "7 days after");
-  check("…another week can be looked at first", await until(bob, s => choosing(s) && !s.includes("This week")));
-  {
-    // A finger anywhere on the day will do: here on its name
-    const at = (await (await bob.$(".day.place:nth-child(3) h3"))!.boundingBox())!;
-    await bob.mouse.click(at.x + 4, at.y + at.height / 2);
-  }
+  check("…another week can be looked at first", await until(bob, s => !s.includes("This week")));
+  await bob.click(".plan-days li:nth-child(3) button");
   check(
-    "a tap on a day puts the recipe there, and asks for the ingredients of as many servings",
-    (await until(bob, s => s.includes("For Lemon Spaghetti") && s.includes("2 lb spaghetti"))) &&
-      (await bob.$$eval(".day:nth-child(3) .meal-name", e => e.map(x => x.textContent).join())) === "Lemon Spaghetti",
+    "a tap on a day asks for the ingredients of as many servings",
+    await until(bob, s => s.includes("For Lemon Spaghetti") && s.includes("2 lb spaghetti")),
   );
   await click(bob, "Skip");
-  check(
-    "…and the days are as before, with no day left to choose",
-    (await until(bob, s => !choosing(s) && !s.includes("Add to the shopping list?"))) &&
-      (await bob.$(".day.place")) === null,
-  );
+  check("…and the recipe is still there after it", await still());
+  await toDays();
+  await click(bob, "7 days after");
+  await sleep(100);
+  check("…the day has it", (await planned(bob)).join() === "false,false,true,false,false,false,false");
+  await click(bob, "Cancel");
+  await tab(bob, "Meals");
+  await click(bob, "7 days after");
+  await until(bob, s => s.includes("Lemon Spaghetti"));
   await click(bob, "Remove Lemon Spaghetti from the plan");
+  await click(bob, "Today");
   await tab(bob, "Recipes");
   await bob.waitForSelector(".recipe-row");
-  await bob.evaluate(() =>
-    (
-      [...document.querySelectorAll(".recipe-row")].find(b => b.textContent?.includes("Lemon Spaghetti")) as HTMLElement
-    ).click(),
+  // The + of a recipe in the box: the same two, and the recipe isn't opened
+  const plus = () => click(bob, "Add Lemon Spaghetti");
+  await plus();
+  check(
+    "the + on a recipe has both: the plan and a list",
+    await until(bob, s => s.includes("Add to meal plan") && s.includes("Add to shopping list")),
   );
-  await until(bob, s => s.includes("Boil the pasta."));
-  await toDays();
-  await bob.click(".day.today button");
+  await click(bob, "Add to shopping list");
+  check(
+    "…a list, with nothing checked",
+    (await until(bob, s => s.includes("1 lb spaghetti"))) &&
+      ((await ticked(bob)) as [string, boolean][]).every(([, on]) => !on),
+  );
+  await click(bob, "Done");
+  check(
+    "…and one is still among the recipes",
+    (await until(bob, s => !s.includes("1 lb spaghetti"))) && (await heading(bob)) === "Recipes",
+  );
+  await plus();
+  await click(bob, "Add to meal plan");
+  await until(bob, s => s.includes("This week"));
+  await bob.click(".plan-day.today");
   check(
     "…then asks which items to add to the shopping list, and only that",
     (await until(bob, s => s.includes("Add to the shopping list?"))) &&
@@ -1228,9 +1243,7 @@ try {
   );
   await ann.click("[aria-label='Times to cook Tacos'] button[aria-label='Fewer times']");
   await until(ann, s => /Tortillas\s*×8 · new/.test(s));
-  await ann.evaluate(() =>
-    (document.querySelector(".sheet button.primary[aria-label^='Add ']") as HTMLElement).click(),
-  );
+  await ann.evaluate(() => (document.querySelector(".sheet .add-ingredients .foot .primary") as HTMLElement).click());
   await tab(bob, "Plan");
   check(
     "…and puts them on the list, with one Spaghetti of 3 lb",

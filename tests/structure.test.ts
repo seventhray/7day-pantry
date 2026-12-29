@@ -98,7 +98,9 @@ for (const file of [...[...uses.keys()].filter(f => f.startsWith("web/src/")), "
     for (const [, name] of fs.readFileSync(path.join(root, file), "utf8").matchAll(/["'`](list\.[\w.]+:?)/g))
       if (!/^list\.(?:map|filter|length|find)/.test(name!)) named.add(name!);
 const unlisted = [...named].filter(n => !kept.some(k => n === k || (/[:.]$/.test(k) && n.startsWith(k)))),
-  unused = kept.filter(k => ![...named].some(n => n === k || n.startsWith(k)));
+  // One with a rule of its own under a name like "list.hint." is put together where it is used.
+  under = (k: string) => kept.some(o => o !== k && /[:.]$/.test(o) && k.startsWith(o)),
+  unused = kept.filter(k => !under(k) && ![...named].some(n => n === k || n.startsWith(k)));
 check("all that is kept on a device is in web/src/store/kept.ts", named.size > 30 && !unlisted.length, unlisted.join());
 check("and all that is in there is used", unused.length === 0, unused.join());
 

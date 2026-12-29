@@ -72,9 +72,9 @@ await tap(p, "All recipes");
 const exp = () =>
   p.evaluate(() => {
     const b = [...document.querySelectorAll("button")].find(b =>
-      /^Export/.test(b.textContent ?? ""),
+      /^\s*Export/.test(b.textContent ?? ""),
     ) as HTMLButtonElement;
-    return `${b.textContent} ${b.disabled ? "off" : "on"}`;
+    return `${b.textContent!.trim()} ${b.disabled ? "off" : "on"}`;
   });
 const online = () =>
   p.$$eval(".web-search", all => all.map(a => `${a.textContent!.trim()} ${(a as HTMLAnchorElement).href}`).join());

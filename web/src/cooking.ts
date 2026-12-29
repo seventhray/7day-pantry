@@ -32,6 +32,13 @@ export function setCrossed(r: Text, what: "ingredients" | "steps", line: number,
   bump();
 }
 
+/** Done with it: nothing is crossed off any more. */
+export function finishCooking(r: Text) {
+  const { [r.uid]: _, ...others } = fresh();
+  save(COOKING_KEY, others);
+  bump();
+}
+
 /** The recipe opened last on this device, and how much of it, for the widget on the home screen (store/widgets.ts). */
 export const NOW_KEY = "list.cooks";
 type Now = { uid: string; times: number; at: number };

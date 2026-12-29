@@ -1,5 +1,6 @@
 // A shopping trip: the bar with its total, and Done shopping.
 import { useState, useEffect } from "react";
+import { DEMO } from "../demo-apart.ts";
 import { Typed } from "./fields.tsx";
 import { sums } from "../format.ts";
 import { amount } from "../parse.ts";
@@ -95,8 +96,22 @@ export function TripBar({
         </div>
       </div>
     );
+  const all = sum.cartN + sum.leftN;
   return (
     <div className="tripbar" role="status" aria-label={t("Trip total")}>
+      {all > 0 && (
+        <div
+          className="trip-way"
+          role="progressbar"
+          aria-label={t("In the cart")}
+          aria-valuemin={0}
+          aria-valuemax={all}
+          aria-valuenow={sum.cartN}
+          aria-valuetext={t("{n} of {all}", { n: sum.cartN, all })}
+        >
+          <span style={{ width: `${(100 * sum.cartN) / all}%` }} />
+        </div>
+      )}
       <div className="trip-sums">
         <span>
           {sum.cartN && !sum.cart.size
@@ -156,7 +171,7 @@ export function CheckoutSheet({
           {t("Checking…")}
         </p>
       )}
-      {check && (
+      {check && !DEMO && (
         <div role="status">
           <ul className="plainlist checkout-checks">
             <li className={check.reached ? "ok" : "warn"}>

@@ -77,8 +77,9 @@
 }
 .page-title {
   font-family: var(--serif);
-  font-size: calc(0.8rem + 13.6px);
-  line-height: calc(1.2 * var(--tall));
+  font-size: calc(0.8rem + 15.2px);
+  font-weight: 650;
+  line-height: calc(1.15 * var(--tall));
   margin: calc(var(--u) * 8) 0 calc(var(--u) * 12);
 }
 .page-top {
@@ -211,16 +212,6 @@
   padding-block: calc(var(--u) * 6);
   padding-inline: calc(var(--u) * 4) 0;
 }
-/* A recipe is looking for its day: a tap anywhere on one is a tap on its Add. */
-.day.place {
-  position: relative;
-}
-.day.place .day-head button {
-  position: static;
-}
-.day.place .day-head button::after {
-  inset: 0;
-}
 .today-tag {
   color: var(--focus-ink);
   font-size: max(0.85rem, 11px);
@@ -237,6 +228,9 @@
 }
 .day-head h3 {
   margin: calc(var(--u) * 4) 0;
+  font-family: var(--ui);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1rem;
   display: flex;
   flex-wrap: wrap;
@@ -266,7 +260,7 @@
 .meal-name {
   font-family: var(--serif);
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 560;
   text-align: start;
 }
 .meal-name.link {
@@ -274,11 +268,6 @@
   text-decoration: underline;
   text-decoration-color: var(--control-line);
   text-underline-offset: 3px;
-}
-.meal-add {
-  display: grid;
-  gap: calc(var(--u) * 6);
-  padding: calc(var(--u) * 6) 0 calc(var(--u) * 4);
 }
 .week-shop {
   width: 100%;
@@ -413,7 +402,6 @@
 }
 .goes-on h3 {
   margin: 0 0 calc(var(--u) * 6);
-  font-size: max(0.9rem, 11px);
 }
 .goes-on li {
   padding: 3px 0;
@@ -434,4 +422,42 @@
 }
 .renames dd {
   margin: 0;
+}
+
+/* The days to pick one from, for a recipe. */
+.plan-days > li {
+  border-bottom: 1px dashed var(--line);
+}
+.plan-day {
+  width: 100%;
+  min-height: calc(var(--u) * 48);
+  padding: calc(var(--u) * 8) calc(var(--u) * 4);
+  text-align: start;
+  line-height: calc(1.35 * var(--tall));
+}
+.plan-day b {
+  font-weight: 600;
+}
+.plan-day.today > b {
+  color: var(--focus-ink);
+}
+.plan-has {
+  display: block;
+  font-family: var(--serif);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.sheet .week-nav button:disabled {
+  opacity: 0.4;
+}
+/* Recipes to pick for a day, as they look in the box. */
+.sheet .meal-hits {
+  border-top: 0;
+}
+.meal-hits button {
+  min-height: calc(var(--u) * 46);
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 560;
 }

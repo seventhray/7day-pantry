@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { canStart, inviteOn, later } from "./phones.ts";
 import fs from "node:fs";
 import { addFiveFor } from "./five-stores.ts";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = process.env.LIST_APP ?? "http://127.0.0.1:4280";
 const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
@@ -169,7 +170,7 @@ const m = await (await fetch(manifest)).json();
 check("a join link's manifest has no code in it", m.start_url === "/" && !manifest.includes(code));
 check(
   "…and colors the phone's bars like the page, never green",
-  m.theme_color === "#f9f8f4" && m.background_color === "#f9f8f4",
+  m.theme_color === "#fcf8f1" && m.background_color === "#fcf8f1",
   JSON.stringify(m),
 );
 check(
@@ -1470,7 +1471,7 @@ check(
   `${tall} -> ${short}`,
 );
 check(
-  "…between lines, with the margins of the field above",
+  "…between dashed lines, with the margins of the field above",
   await bob.evaluate(() => {
     const e = document.querySelector("section.group .items")!,
       c = getComputedStyle(e),
@@ -1481,7 +1482,7 @@ check(
     return (
       c.borderRadius === "0px" &&
       c.borderLeftWidth === "0px" &&
-      c.borderTopWidth === "1px" &&
+      getComputedStyle(e.querySelector(".row")!).borderBottomStyle === "dashed" &&
       Math.abs(r.left - f.left) < 1 &&
       Math.abs(r.right - f.right) < 1
     );
@@ -1796,12 +1797,13 @@ await until(bob, s => s.includes("This week"));
   await bob.evaluate(() => scrollTo(0, 0));
   await bob.evaluate(() => (document.body.style.minHeight = ""));
   await bob.evaluate(() => (document.querySelector(".days .day-head button") as HTMLElement).click());
-  await bob.waitForSelector(".meal-add input");
-  await bob.type(".meal-add input", "Dumplings");
+  await bob.waitForSelector("input[aria-label=Meal]");
+  await bob.type("input[aria-label=Meal]", "Dumplings");
   await over(-120, 4);
   check(
     "…not while a meal is being typed",
-    (await days()) === now && (await bob.$eval(".meal-add input", e => (e as HTMLInputElement).value === "Dumplings")),
+    (await days()) === now &&
+      (await bob.$eval("input[aria-label=Meal]", e => (e as HTMLInputElement).value === "Dumplings")),
   );
   await clickText(bob, "Cancel");
   await sleep(100);

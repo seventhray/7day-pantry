@@ -14,7 +14,8 @@ import { audit } from "./audit.ts";
 import { keysOf, LIBRARIES, packOf, WORDS_FILE } from "../shared/product-numbers.ts";
 import { listOf } from "../shared/product-match.ts";
 import { deflateSync } from "fflate";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4293";
 const SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
@@ -571,7 +572,7 @@ try {
   );
   check(
     "a check-off at the store takes the store's price as paid",
-    await until(ann, s => /Coffee\s*dark roast\s*Sam's Club, \$12\.48/.test(s)),
+    await until(ann, s => /Coffee\s*dark roast\s*Sam's Club\s*\$12\.48/.test(s)),
   );
   await edit(bob, "Coffee");
   await until(bob, s => s.includes("Paid at Sam's Club"));
@@ -580,7 +581,7 @@ try {
   await click(bob, "Done");
   check(
     "an in-store price overrides the online one, on the other phone",
-    await until(ann, s => s.includes("Sam's Club, $11.48")),
+    await until(ann, s => /Sam's Club\s*\$11\.48/.test(s)),
   );
   await click(bob, "Done shopping");
   await bob.waitForFunction(() =>
@@ -593,7 +594,10 @@ try {
   await click(ann, "Clear");
   await until(bob, s => !s.includes("Recently bought"));
   await add(bob, "Coffee");
-  check("the price paid became Sam's Club's price for next time", await until(bob, s => /Coffee\s*\$11\.48/.test(s)));
+  check(
+    "the price paid became Sam's Club's price for next time",
+    await until(bob, s => /Coffee\s*[^$]{0,40}\$11\.48/.test(s)),
+  );
   await edit(bob, "Coffee");
   await until(bob, s => s.includes("Buy at"));
   check(
@@ -607,13 +611,13 @@ try {
   await bob.screenshot({ path: SHOTS + "m4-7-price-sheet.png" });
   await click(bob, "Done");
   await click(ann, "All stores");
-  const cheapOk = await until(ann, s => s.includes("$10.97 at Walmart"));
+  const cheapOk = await until(ann, s => /Coffee\s*Walmart[^$]*\$10\.97/.test(s));
   check(
     "Walmart's separate price shows as the cheapest, with no store picked",
     cheapOk,
     JSON.stringify((await text(ann)).match(/Coffee[^]{0,120}/)?.[0]),
   );
-  check("…while at Sam's Club it is still $11.48", await until(bob, s => /Coffee\s*\$11\.48/.test(s)));
+  check("…while at Sam's Club it is still $11.48", await until(bob, s => /Coffee\s*[^$]{0,40}\$11\.48/.test(s)));
 
   // Best value: Walmart's 24 oz at $10.97 is cheaper, but Sam's Club's 40 oz at $11.48 is better value
   await edit(ann, "Coffee");
@@ -629,11 +633,11 @@ try {
       )),
   );
   await click(ann, "Done");
-  check("Lowest price shows Walmart's 24 oz", await until(ann, s => s.includes("$10.97 at Walmart · 24 oz")));
+  check("Lowest price shows Walmart's 24 oz", await until(ann, s => /Coffee\s*Walmart · 24 oz[^$]*\$10\.97/.test(s)));
   await view(ann, "Best value");
   check(
     "Best value shows Sam's Club's 40 oz, per ounce, and not the product",
-    await until(ann, s => /Coffee\s*\$11\.48 at Sam's Club · 40 oz · 29¢\/oz/.test(s)),
+    await until(ann, s => /Coffee\s*Sam's Club · 40 oz · 29¢\/oz\s*\$11\.48/.test(s)),
     JSON.stringify((await text(ann)).match(/Coffee[^]{0,140}/)?.[0]),
   );
   await ann.screenshot({ path: SHOTS + "m4-10-value.png" });
@@ -658,7 +662,7 @@ try {
   await click(ann, "Done");
   check(
     "Sam's Club's 40 oz stays the best value over 48 oz at $15.48",
-    await until(ann, s => /Coffee\s*\$11\.48 at Sam's Club · 40 oz · 29¢\/oz/.test(s)),
+    await until(ann, s => /Coffee\s*Sam's Club · 40 oz · 29¢\/oz\s*\$11\.48/.test(s)),
   );
   await edit(ann, "Coffee");
   await until(ann, s => s.includes("Buy at"));
@@ -703,7 +707,8 @@ try {
     );
   check(
     "an item names one store, the one with the best price, and leaves its product to the sheet",
-    (await until(bob, s => s.includes("$10.97 at Walmart"))) && !/Sam's Club|Member's Mark/.test(await coffee()),
+    (await until(bob, s => /Coffee\s*Walmart[^$]*\$10\.97/.test(s))) &&
+      !/Sam's Club|Member's Mark/.test(await coffee()),
     await coffee(),
   );
   await edit(ann, "Milk");
@@ -1001,11 +1006,14 @@ try {
   await click(ann, "Done");
   check(
     "matched items are bought at Walmart with the price paid, on the other phone",
-    await until(bob, s => /Milk[\s\S]{0,40}Walmart, \$3\.48/.test(s) && /Bananas[\s\S]{0,60}Walmart, \$1\.34/.test(s)),
+    await until(
+      bob,
+      s => /Milk[\s\S]{0,40}Walmart\s*\$3\.48/.test(s) && /Bananas[\s\S]{0,60}Walmart\s*\$1\.34/.test(s),
+    ),
   );
   check(
     "the unmatched line is a new bought item",
-    await until(bob, s => /Paper towels[\s\S]{0,40}Walmart, \$11\.97/.test(s)),
+    await until(bob, s => /Paper towels[\s\S]{0,40}Walmart\s*\$11\.97/.test(s)),
   );
   check("a skipped line adds nothing", !(await text(bob)).includes("Black beans"));
 
@@ -1345,9 +1353,9 @@ try {
     await until(
       bob,
       s =>
-        /Seltzer[\s\S]{0,30}Walmart, \$7\.96/.test(s) &&
-        /Egg timer[\s\S]{0,30}Walmart, \$9\.97/.test(s) &&
-        /Matches[\s\S]{0,30}Walmart, \$1\.00/.test(s),
+        /Seltzer[\s\S]{0,30}Walmart\s*\$7\.96/.test(s) &&
+        /Egg timer[\s\S]{0,30}Walmart\s*\$9\.97/.test(s) &&
+        /Matches[\s\S]{0,30}Walmart\s*\$1\.00/.test(s),
     ),
     (await text(bob)).slice(-700),
   );
@@ -1450,7 +1458,7 @@ try {
   await sleep(400);
   check(
     "two at $3.98 came to $7.96, on the other phone too",
-    await until(bob, s => /Walmart, \$7\.96/.test(s)),
+    await until(bob, s => /Walmart\s*\$7\.96/.test(s)),
     (await text(bob)).slice(-600),
   );
   paper = [
@@ -1493,7 +1501,7 @@ try {
     "it is bought once, for what its lines came to together",
     await until(
       bob,
-      s => (s.match(/Pepper jack/g) ?? []).length === 1 && /Pepper jack[\s\S]{0,30}Walmart, \$9\.60/.test(s),
+      s => (s.match(/Pepper jack/g) ?? []).length === 1 && /Pepper jack[\s\S]{0,30}Walmart\s*\$9\.60/.test(s),
     ),
     (await text(bob)).slice(-500),
   );
@@ -1608,7 +1616,7 @@ try {
   await click(bob, "Done");
   check(
     "…and the list says it the same way, on both phones",
-    await until(ann, s => /Toothpaste[\s\S]{0,40}\$19\.50 at Walmart · 4 × 6\.5 oz · 75¢\/oz/.test(s)),
+    await until(ann, s => /Toothpaste[\s\S]{0,40}Walmart · 4 × 6\.5 oz · 75¢\/oz\s*\$19\.50/.test(s)),
     (await text(ann)).slice(0, 900),
   );
 
@@ -1633,14 +1641,14 @@ try {
   await click(bob, "Done");
   check(
     "the list shows a pound's price and what 24 oz comes to",
-    await until(ann, s => /Chicken 24 oz\s*\$3\.49\/lb at Walmart · \$5\.24 total/.test(s)),
+    await until(ann, s => /Chicken 24 oz\s*\$3\.49\/lb at Walmart\s*\$5\.24/.test(s)),
     (await text(ann)).slice(0, 900),
   );
   check(
     "…both in bold",
-    await ann.$$eval(".note.price b", els => {
+    await ann.$$eval(".note.price b, .check > .sum", els => {
       const t = els.filter(e => Number(getComputedStyle(e).fontWeight) >= 600).map(e => e.textContent);
-      return t.includes("$3.49/lb") && t.includes("$5.24 total");
+      return t.includes("$3.49/lb") && t.includes("$5.24");
     }),
   );
   paper = [["WALMART"], ["CHICKEN", "15.14 N"], ["SUBTOTAL", "15.14"], ["TOTAL", "15.14"], ["12/23/26"]];

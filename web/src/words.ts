@@ -120,7 +120,8 @@ export async function wordsReady(l: Language = pickedLanguage() || deviceLanguag
 export const demoLink = () => (pickedLanguage() ? `/demo?lang=${pickedLanguage()}` : "/demo");
 /** Another language, or "" for the device's. */
 export function pickLanguage(l: Language | "") {
-  if (DEMO) return location.replace(`/demo${l && `?lang=${l}`}`);
+  // toured: the tour doesn't start over (Tour.tsx)
+  if (DEMO) return location.replace(`/demo?${l && `lang=${l}&`}toured`);
   try {
     if (l) localStorage.setItem(KEY, l);
     else localStorage.removeItem(KEY);

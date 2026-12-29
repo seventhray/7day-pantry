@@ -7,7 +7,7 @@
  */
 export function manifestFor(code: string, mode = "light", page = "") {
   // page: its color in the theme picked
-  const bg = /^[0-9a-f]{6}$/i.test(page) ? `#${page}` : mode === "dark" ? "#19191c" : "#f9f8f4";
+  const bg = /^[0-9a-f]{6}$/i.test(page) ? `#${page}` : mode === "dark" ? "#19191c" : "#fcf8f1";
   const join = code !== "here" && /^[A-Za-z0-9]{4,20}$/.test(code) ? code.toUpperCase() : "";
   return {
     name: "7day Pantry",

@@ -1,9 +1,9 @@
 /* Items on the list: Spacious, Compact, and in the cart. */
-/* Spacious items keep every detail and spend less height on it: a note sits beside the name when it fits, the
-   product and the price have a line each, and History and Select share the line of the first aisle's name. */
+/* Spacious items keep every detail and spend less height on it: a note sits beside the name when it fits, and the store
+   and the size have a line. What the line comes to is at its end, down the list in one column. */
 .check {
-  min-height: calc(var(--u) * 46);
-  padding: calc(var(--u) * 7) calc(var(--u) * 4);
+  min-height: calc(var(--u) * 52);
+  padding: calc(var(--u) * 8) calc(var(--u) * 4);
   gap: calc(var(--u) * 12);
 }
 .check .name {
@@ -63,9 +63,30 @@
 .check .note.price b {
   color: var(--ink);
   font-weight: 600;
-} /* the price, what one unit costs and what the line comes to: a wrong one has to be seen */
+} /* the price and what one unit costs: a wrong one has to be seen */
+.check .sum {
+  flex: none;
+  max-width: 45%;
+  text-align: end;
+  font-size: max(0.92rem, 11px);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.done .sum {
+  color: var(--muted);
+  font-weight: 500;
+}
+/* Few words fit across: under the name, which has the line to itself. */
+[data-fit="tight"] .check {
+  flex-wrap: wrap;
+}
+[data-fit="tight"] .check .sum {
+  flex: 1 1 100%;
+  max-width: none;
+}
 /* With a store picked, an item for other stores: a gray that can still be read (4.5 to 1) */
 .row.away .name,
+.row.away .sum,
 .row.away .check .note.price b {
   color: var(--muted);
 }
@@ -73,32 +94,18 @@
   padding: calc(var(--u) * 8) calc(var(--u) * 10);
 }
 .group h3 {
-  margin: calc(var(--u) * 12) calc(var(--u) * 4) calc(var(--u) * 4);
-}
-/* A section's icon, on a tint of the accent. Compact has it bare, so that the heading is no taller than its words. */
-.group h3:has(> .sec-icon) {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 8);
-  margin-block: calc(var(--u) * 10) calc(var(--u) * 4);
+  margin: calc(var(--u) * 12) calc(var(--u) * 4) 0;
 }
 .sec-icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: calc(var(--u) * 24);
-  height: calc(var(--u) * 24);
-  border-radius: var(--small-radius);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  color: var(--accent);
 }
-[data-rows="compact"] .group h3:has(> .sec-icon) {
-  margin-block: calc(var(--u) * 8) 3px;
-}
-[data-rows="compact"] .sec-icon {
-  width: auto;
-  height: auto;
-  background: none;
+[data-rows="compact"] .group h3 {
+  margin-block: calc(var(--u) * 5) 0;
 }
 /* Where a section's icon is picked. */
 .icon-choice {
@@ -126,34 +133,11 @@
   width: auto;
   height: calc(var(--u) * 48);
 }
-/* On the line of the first section's name, which goes onto a second line where a language's words need the room. The
-   box is no taller than that line, or the first item would have to make room too: the buttons stand out of it. */
-.list-tools:has(+ .group) {
-  float: inline-end;
-  align-items: flex-start;
-  height: 1rem;
-  margin: 0 0 0 calc(var(--u) * 8);
-}
-[data-rows="compact"] .list-tools:has(+ .group) {
-  margin-top: -5px;
-}
-/* In the middle of a line that an icon makes taller. */
-:root:not([data-rows="compact"], [data-fit="tight"]) .list-tools:has(+ .group .sec-icon) {
-  margin-top: calc(var(--u) * 4);
-}
-/* Their taps' margin is upward: the first item begins right below. */
-.list-tools:has(+ .group .sec-icon) .plain.small::after {
-  inset-block: calc(var(--u) * -12) calc(var(--u) * -4);
-}
-[data-fit="tight"] .list-tools:has(+ .group) {
-  float: none;
-  height: auto;
-  margin: 0 0 -4px;
-}
 .bought {
   margin-top: calc(var(--u) * 16);
 }
 .bought .done .what {
+  background: none;
   text-decoration: none;
 } /* the checked box and the grey say it */
 .check.open {
@@ -172,8 +156,8 @@
   gap: calc(var(--u) * 10);
 }
 [data-rows="compact"] .check .box {
-  width: calc(var(--u) * 20);
-  height: calc(var(--u) * 20);
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 21);
 }
 [data-rows="compact"] .check .name {
   display: flex;
@@ -202,24 +186,15 @@
   flex-grow: 1000;
   max-width: max-content;
 }
-[data-rows="compact"] .check .note.price:has(.sum) .one {
-  display: none;
-} /* one figure there: what the line comes to */
-[data-rows="compact"] .check .note.price {
-  flex: 0 0 auto;
-  margin-inline-start: auto;
-  text-align: end;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-/* Prices end at one line down the list: a row without a product link leaves the room the link would take. */
-[data-rows="compact"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
+/* Prices end at one line down the list: where some rows have a product's link, the others leave its room. */
+.columns:has(a.edit) .row-inner:not(:has(> a.edit)) > .check:has(.sum) {
   padding-inline-end: calc(var(--u) * 42);
 }
-[data-rows="compact"][data-fit="tight"] .row-inner:has(> button.edit):not(:has(> a.edit)) .check:has(.note.price) {
+[data-fit="tight"] .columns:has(a.edit) .row-inner:not(:has(> a.edit)) > .check:has(.sum) {
   padding-inline-end: calc(var(--u) * 22 + 12px);
 }
-[data-rows="compact"] .check .note.store,
-[data-rows="compact"] .check .note .more {
+[data-rows="compact"] .check .note.price,
+[data-rows="compact"] .check .note.store {
   display: none;
 }
 [data-rows="compact"] .row .edit {
@@ -236,7 +211,4 @@
 [data-rows="compact"] .group {
   margin-top: 0;
   margin-bottom: 0;
-}
-[data-rows="compact"] .group h3 {
-  margin: calc(var(--u) * 8) calc(var(--u) * 4) 3px;
 }

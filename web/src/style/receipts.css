@@ -240,10 +240,6 @@
 .sheet > h3 {
   margin: calc(var(--u) * 12) 0 calc(var(--u) * -2);
 } /* with the gap: 24 above, 10 to what it names */
-.receipt-cta {
-  display: block;
-  margin: calc(var(--u) * 16) auto 0;
-}
 .reorder li {
   padding: calc(var(--u) * 4) 0;
   background: var(--bg);

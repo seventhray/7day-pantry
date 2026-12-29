@@ -119,12 +119,8 @@ function TextSize({ value, onChange }: { value: number; onChange: (v: number) =>
                       )}
                     </span>
                     {note && <span className="note">{note}</span>}
-                    {price >= 0 && (
-                      <span className="note price">
-                        <b>{money(price)}</b>
-                      </span>
-                    )}
                   </span>
+                  {price >= 0 && <span className="sum">{money(price)}</span>}
                 </span>
               </div>
             </div>

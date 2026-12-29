@@ -3,7 +3,8 @@
 //   npm run test:languages      (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 import { languageFile } from "../scripts/words.ts";
 import type { Words } from "../web/src/words.ts";
 

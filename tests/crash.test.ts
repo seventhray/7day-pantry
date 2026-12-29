@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
-import puppeteer from "puppeteer-core";
+import puppeteer from "./browser.ts";
 import { asReport, plainMessage, plainStack } from "../shared/errors.ts";
 import { addReport, readFaults, writeFaults } from "../gateway/errors.ts";
 

@@ -1,7 +1,7 @@
 /* Colors, sizes and focus. */
 /* The reader app's interface with the seventhray accents: cool neutral greys, white by day and charcoal
-   at night; Inter for the interface and EB Garamond for titles and item names; thin lines between things;
-   spaced capitals for section labels. The phone's accent (violet by default) is for actions. Status colors mean one
+   at night; Inter for the interface and EB Garamond for titles and item names, in italics for the headings of
+   sections; dashed lines between items, plain ones between parts. The phone's accent (violet by default) is for actions. Status colors mean one
    thing each: green for new, done and connected, the logo's pomegranate for here and now (the field in use,
    today), Cherenkov blue for saving. Text shades keep 4.5:1. theme.ts sets data-mode
    and data-text on <html>, and the colors themselves for the theme, brightness and accent picked (colors.ts);
@@ -28,14 +28,14 @@
   --mono: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace, var(--emoji);
   --accent: #5c4299;
   --on-accent: #ffffff;
-  --bg: #f9f8f4;
-  --bg-2: #f1efe9;
-  --surface: #fefdfb;
-  --ink: #29272b;
-  --ink-2: #4f4c53;
-  --muted: #656268;
-  --line: #e1ded9;
-  --control-line: #cfcbc4;
+  --bg: #fcf8f1;
+  --bg-2: #f4efe6;
+  --surface: #fffdf9;
+  --ink: #29242c;
+  --ink-2: #4e4853;
+  --muted: #666069;
+  --line: #ded7cf;
+  --control-line: #cbc3ba;
   --danger: #a33b38;
   --fresh: #4f6c41;
   --live: #53669f;

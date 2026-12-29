@@ -174,3 +174,10 @@
     font-size: max(1em, 16px) !important;
   }
 }
+/* A page's title has its line to itself where the button beside it left room for a letter. */
+[data-fit="tight"] .page-top:not(.list-top) {
+  flex-wrap: wrap;
+}
+[data-fit="tight"] .page-top:not(.list-top) > .page-title {
+  flex: 1 1 100%;
+}

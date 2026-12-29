@@ -13,8 +13,7 @@ textarea {
   gap: 0;
 }
 .recipes li {
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 -1px 0 var(--line);
+  border-bottom: 1px dashed var(--line);
 }
 .recipes li.muted {
   padding: calc(var(--u) * 12) calc(var(--u) * 4);
@@ -28,7 +27,7 @@ textarea {
 }
 .recipe-row b {
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 560;
   font-size: 1.05rem;
 }
 .recipe-top {
@@ -155,3 +154,50 @@ label {
 .recipe .small-note {
   margin-top: calc(var(--u) * 14);
 }
+
+/* A recipe in the box: its name opens it, the + is for the plan or a list. */
+.recipe-line {
+  display: flex;
+  align-items: center;
+}
+.recipe-line > .recipe-row {
+  flex: 1;
+  min-width: 0;
+}
+.recipe-plus {
+  flex: none;
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  color: var(--accent);
+}
+.recipe-choices > li + li {
+  border-top: 1px dashed var(--line);
+}
+.recipe-choices button {
+  width: 100%;
+  min-height: calc(var(--u) * 56);
+  gap: calc(var(--u) * 14);
+  justify-content: flex-start;
+  font-size: 1rem;
+}
+.recipe-cat {
+  position: relative;
+  padding: 0;
+  min-height: max(26px, calc(var(--u) * 28));
+  font-size: inherit;
+  text-align: start;
+}
+.recipe-cat::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -10) -4px;
+}
+.finish-cooking {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--u) * 46);
+  margin-top: calc(var(--u) * 16);
+}
+.sheet > .cat-pick > .cat-title {
+  display: none;
+} /* the sheet's own title says it */

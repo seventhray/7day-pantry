@@ -1,5 +1,5 @@
 // One item in a list, and the bar for several picked at once.
-import { useState, useRef } from "react";
+import { Fragment, useState, useRef } from "react";
 import { Typed, Careful } from "./fields.tsx";
 import { unitPrice } from "../../../shared/sizes.ts";
 import { weighed } from "../../../shared/totals.ts";
@@ -271,7 +271,6 @@ export function Row({
     !item.checked && typeof total === "number" && total !== (o ? o.price : item.price)
       ? money(total, o ? o.storeUid : item.boughtAt)
       : "";
-  const priceAtStore = o && pick!.store ? ` ${t("at {store}", { store: pick!.store })}` : "";
   const priceNote = o
     ? was
       ? t("{price} last time", { price: byPound ? byTheLb(money(o.price, o.storeUid)) : money(o.price, o.storeUid) })
@@ -283,6 +282,31 @@ export function Row({
       : lastPrice >= 0
         ? t("{price} last time", { price: money(lastPrice, store?.uid) })
         : "";
+  // At the end of the line: what it comes to, or came to.
+  const sum = !item.checked
+    ? whole || priceNote
+    : typeof total !== "number"
+      ? ""
+      : item.price < 0
+        ? t("about {price}", { price: money(total, item.boughtAt) })
+        : money(total, item.boughtAt);
+  // Under the name: the price of one where that isn't the sum, and where it is from.
+  const atStore = o ? pick!.store : "",
+    one = whole && priceNote,
+    details = item.checked
+      ? []
+      : [
+          one ? (
+            <>
+              <b>{one}</b>
+              {atStore && ` ${t("at {store}", { store: atStore })}`}
+            </>
+          ) : (
+            atStore && <Typed>{atStore}</Typed>
+          ),
+          priceSize,
+          per && <b>{per}</b>,
+        ].filter(Boolean);
   const shown = o?.product ? o : (named ?? undefined);
   const product = shown?.product || option?.product || "";
   const productUrl = shown?.product ? shown.url : (option?.url ?? "");
@@ -475,41 +499,23 @@ export function Row({
             {!item.checked && !o && (away || (only && only.uid !== store?.uid)) && (
               <span className="note store">{away || only!.name}</span>
             )}
-            {!item.checked && priceNote && (
+            {details.length > 0 && (
               <span className="note price">
-                <b className="one">{priceNote}</b>
-                {(priceAtStore || priceSize || per) && (
-                  <span className="more">
-                    {priceAtStore}
-                    {priceSize && ` · ${priceSize}`}
-                    {per && (
-                      <>
-                        {" "}
-                        · <b>{per}</b>
-                      </>
-                    )}
-                  </span>
-                )}
-                {whole && (
-                  <>
-                    <span className="more"> · </span>
-                    <b className="sum">
-                      {whole}
-                      <span className="more"> {t("total")}</span>
-                    </b>
-                  </>
-                )}
+                {details.map((x, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && " · "}
+                    {x}
+                  </Fragment>
+                ))}
               </span>
             )}
             {item.checked && boughtAt && (
               <span className="note paid">
                 <Typed>{boughtAt.name}</Typed>
-                {typeof total === "number"
-                  ? `, ${item.price < 0 ? t("about {price}", { price: money(total, item.boughtAt) }) : money(total, item.boughtAt)}`
-                  : ""}
               </span>
             )}
           </span>
+          {sum && <span className="sum">{sum}</span>}
         </button>
         {productUrl && !item.checked && !selecting && (
           <a

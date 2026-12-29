@@ -1,6 +1,7 @@
 // Shared by the browser suites about encrypted households: a phone of its own, and what a person does on it.
 import { fileURLToPath } from "node:url";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 export type { Page };

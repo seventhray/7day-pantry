@@ -4,7 +4,8 @@
 import { audit } from "./audit.ts";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 import { execFileSync } from "node:child_process";
 
 const APP = process.env.LIST_APP ?? "http://127.0.0.1:4280",
@@ -53,6 +54,8 @@ const tap = async (p: Page, label: string, ms = 4000) => {
   while (Date.now() < end) {
     if (
       await p.evaluate(l => {
+        // Another household on the same device: the tour begins again.
+        document.querySelector<HTMLElement>(".sheet:has(.tour) h2 button")?.click();
         const b = [...document.querySelectorAll("button")]
           .filter(x => !x.disabled && (x.getAttribute("aria-label") === l || x.textContent?.trim() === l))
           .at(-1);
@@ -1347,6 +1350,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       await until(noa, s => s.includes("Mango") && !s.includes("Nougat"), 12_000),
       await text(noa),
     );
+    check("…where the tour begins again", !!(await noa.$(".tour")));
     check(
       "nothing of the household left behind stays on the device",
       !(await noa.evaluate(() => Object.keys(localStorage).some(k => k.endsWith(":behind")))),

@@ -1,0 +1,30 @@
+/* The first look around (screens/Tour.tsx): a card on the tabs, which stay lit while the rest is dimmed. */
+main:has(.tour) .bottombar {
+  z-index: 11;
+  pointer-events: none;
+}
+.backdrop:has(.tour) {
+  align-items: flex-end;
+  padding-bottom: var(--bar, 64px);
+}
+.sheet:has(.tour) {
+  --end: calc(var(--u) * 14);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+}
+p.tour {
+  margin: 0;
+}
+.sheet:has(.tour) h2 button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.tour-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 12);
+  margin-top: calc(var(--u) * 6);
+}
+.tour-again {
+  align-self: start;
+}

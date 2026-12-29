@@ -12,6 +12,7 @@ export const KEPT: Record<string, Until> = {
   "list.keys:": "home",
   "list.current:": "home",
   "list.store:": "home",
+  "list.recipeList": "home",
   "list.leaving": "home",
   "list.before": "home",
   "list.recipedraft": "home",
@@ -43,6 +44,7 @@ export const KEPT: Record<string, Until> = {
   "list.theme": "device",
   "list.groupBy": "device",
   "list.hint.": "device",
+  "list.hint.tour": "home", // whoever joins the next one sees it too
   "list.language": "device",
   "list.wording": "device",
   "list.wording.secret": "device",

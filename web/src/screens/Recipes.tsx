@@ -1,5 +1,5 @@
 // The recipe box: search, sort, export.
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useLayoutEffect, useRef } from "react";
 import { loose } from "../parse.ts";
 import { Dots, Typed, Written } from "./fields.tsx";
 import { inOrder } from "../locale.ts";
@@ -11,14 +11,16 @@ import * as S from "../store.ts";
 import { useCategory, CategoryBar, CategorySheet } from "./Categories.tsx";
 import { BackIcon, PlusIcon, ExportIcon, ImportIcon, OpenIcon } from "./icons.tsx";
 import { RecipeEditor } from "./RecipeEditor.tsx";
+import { RecipeSheet } from "./PlanSheet.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { useBack } from "./Sheet.tsx";
+import { useSome } from "./some.tsx";
+import { wordsOf } from "../recipe-words.ts";
 import { t, w, many } from "../words.ts";
 import { rich } from "./rich.tsx";
 
 export type Recipe = S.Recipe;
 
-/** The recipe box: search, the recipes, and one open recipe (or its editor). */
 /** A screen of the Recipes tab: a title and what goes under it. */
 /** beside: a button on the title's line, at its end. */
 function Page({
@@ -71,29 +73,26 @@ const recipeSort = (): string => {
 /** A name from its first letter or number on: "🍓 Soft oat bars" is under S. */
 const letters = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "") || name;
 
-/** What a search looks through, made once for each recipe as it is now. */
-const searched = new WeakMap<Recipe, string>();
-
-const wordsOf = (r: Recipe) => {
-  let s = searched.get(r);
-  if (s === undefined) searched.set(r, (s = loose(`${r.name} ${r.tags} ${r.ingredients}`)));
-  return s;
-};
-
 /** A search for recipes in the device's browser, by the same search engine as for stores (shared/stores.ts). */
 const onTheWeb = (q: string) =>
   `https://duckduckgo.com/?q=${encodeURIComponent(!q.trim() ? "recipes" : /\brecipes?\b/i.test(q) ? q.trim() : `${q.trim()} recipe`)}`;
 
 /** The Recipes tab: the recipe box to browse and read, one recipe at a time. */
-export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: () => void }) {
+export function RecipeBox({ onImport }: { onImport: () => void }) {
   const d = S.useList();
   const [open, setOpenRaw] = useState<string | null>(() => S.wantedRecipe() || null); // a recipe's uid, or "new"
+  const at = useRef(0); // how far down the recipes were, for the way back
   const setOpen = (v: string | null) => {
+    if (!open) at.current = scrollY;
     setOpenRaw(v);
     scrollTo(0, 0);
   };
+  useLayoutEffect(() => {
+    if (!open && at.current) scrollTo(0, at.current);
+  }, [open]);
   const [editing, setEditing] = useState(false);
   const [q, setQ] = useState("");
+  const [adding, setAdding] = useState<Recipe | null>(null); // the one whose + was tapped
   const [exporting, setExporting] = useState<Recipe[] | null>(null);
   // Asked for by the tab before, or by a tap on a cooking timer while this one is open.
   useEffect(() => {
@@ -144,7 +143,8 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
   const cat = useCategory(recipes),
     [cats, setCats] = useState(false),
     some = !!q.trim() || !!cat.at;
-  const shown = q.trim() ? cat.shown.filter(r => wordsOf(r).includes(loose(q))) : cat.shown;
+  const shown = q.trim() ? cat.shown.filter(r => wordsOf(r).includes(loose(q))) : cat.shown,
+    [drawn, end] = useSome(shown, `${q} ${cat.at} ${order}`);
   const loading = recipes.filter(r => r.partial).length;
   const current = open && open !== "new" ? recipes.find(r => r.uid === open) : undefined;
   useBack(!!open, () => setOpen(null));
@@ -203,7 +203,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
             {t("Delete")}
           </button>
         </div>
-        <RecipeView key={current.uid} recipe={current} listUid={listUid} />
+        <RecipeView key={current.uid} recipe={current} />
       </Page>
     );
   }
@@ -271,8 +271,8 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
         </p>
       ) : (
         <ul className="plainlist recipes">
-          {shown.map(r => (
-            <li key={r.uid}>
+          {drawn.map(r => (
+            <li key={r.uid} className="recipe-line">
               <button className="recipe-row" onClick={() => setOpen(r.uid)}>
                 <b>
                   <Typed>{r.name}</Typed>
@@ -288,8 +288,17 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
                   />
                 </span>
               </button>
+              <button
+                className="icon small-icon recipe-plus"
+                aria-label={t("Add {name}", { name: r.name })}
+                aria-haspopup="dialog"
+                onClick={() => setAdding(r)}
+              >
+                <PlusIcon size={20} />
+              </button>
             </li>
           ))}
+          {end}
           {shown.length === 0 && (
             <li className="muted">
               {cat.name
@@ -303,6 +312,7 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
         {q.trim() ? t('Search for "{q}" online', { q: q.trim() }) : t("Search for recipes online")}{" "}
         <OpenIcon size={14} />
       </a>
+      {adding && <RecipeSheet recipe={adding} onClose={() => setAdding(null)} />}
       {cats && <CategorySheet recipes={recipes} onClose={() => setCats(false)} />}
     </Page>
   );

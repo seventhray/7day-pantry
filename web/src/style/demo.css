@@ -9,6 +9,9 @@
   color: var(--ink);
   font-size: max(0.85rem, 11px);
 }
+[data-fit="tight"] .demo-bar {
+  flex-wrap: wrap;
+}
 .demo-bar a {
   color: var(--accent);
   font-weight: 600;

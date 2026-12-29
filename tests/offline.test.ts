@@ -9,7 +9,7 @@ import os from "node:os";
 import fs from "node:fs";
 import { asPhone, canStart, later } from "./phones.ts";
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
-import puppeteer from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4281";
 const web = fileURLToPath(new URL("../web/", import.meta.url));
@@ -614,7 +614,9 @@ try {
   await press("Recipes", ".bottombar button");
   check(
     "closed and opened with no signal, every recipe is there",
-    await until(s => s.includes("Import 000") && s.includes("Import 119"), 10000),
+    (await until(s => s.includes("Import 000"), 10000)) &&
+      (await p.evaluate(() => scrollTo(0, document.body.scrollHeight)), // the rest is drawn on the way down
+      await until(s => s.includes("Import 119"), 5000)),
     (await text()).slice(0, 200),
   );
   await serve();

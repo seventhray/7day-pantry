@@ -18,6 +18,7 @@ export type SheetName =
   | "phone"
   | "access"
   | "help"
+  | "tour"
   | "about"
   | "picklist"
   | "editlists"

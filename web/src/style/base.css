@@ -81,11 +81,19 @@ h2 {
   align-items: center;
   margin: 0;
 }
+/* The name of a section: in italics where the script has them, never slanted by the browser. */
+h3,
+.bought h2 {
+  font-family: var(--serif);
+  font-size: max(1.05rem, 11px);
+  font-style: italic;
+  font-synthesis-style: none;
+  font-weight: 590;
+  line-height: calc(1.55 * var(--tall)); /* all of the letters' own height: a g reached into what is below */
+  color: var(--accent);
+}
 h3 {
-  font-size: max(0.9rem, 11px);
-  color: var(--muted);
-  margin: calc(var(--u) * 18) 0 calc(var(--u) * 6);
-  font-weight: 600;
+  margin: calc(var(--u) * 14) 0 calc(var(--u) * 2);
 }
 .muted {
   color: var(--muted);
@@ -256,7 +264,7 @@ header {
 .row {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px dashed var(--line);
 }
 .check {
   flex: 1;
@@ -285,10 +293,17 @@ header {
 .done .name {
   color: var(--muted);
 }
-/* The name alone: the amount is in another face, and its line came out at another height. */
+/* The name alone, a third of the way up its letters: the middle of the line went through their eyes. */
 .done .what {
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
+  background: linear-gradient(currentColor, currentColor) 0 66% / 100% 1px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (forced-colors: active), print {
+  .done .what {
+    background: none;
+    text-decoration: line-through;
+  }
 }
 .name {
   display: grid;
@@ -309,8 +324,6 @@ header {
   margin-top: calc(var(--u) * 24);
 }
 .bought h2 {
-  color: var(--muted);
-  font-size: max(0.9rem, 11px);
   padding: calc(var(--u) * 4);
 }
 
@@ -357,9 +370,9 @@ header {
 .recipe {
   animation: slide 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
+/* Solid all the way: the page showed through the words. */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(calc(var(--u) * 40));
   }
 }

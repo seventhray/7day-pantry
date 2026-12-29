@@ -26,7 +26,8 @@ import { type SheetName, BottomBar } from "./BottomBar.tsx";
 import { EditSheet } from "./EditItem.tsx";
 import { PastSheet } from "./History.tsx";
 import { HouseholdSheet } from "./Household.tsx";
-import { CloseIcon, CameraIcon } from "./icons.tsx";
+import { CloseIcon } from "./icons.tsx";
+import { Tour, tourSeen, type Stop } from "./Tour.tsx";
 import { ListTitle, StoreTabs, SyncDot } from "./ListTop.tsx";
 import { EditListsSheet, NewListSheet, ListsSheet, PickListSheet } from "./Lists.tsx";
 import { MealPlan } from "./Meals.tsx";
@@ -50,12 +51,22 @@ export function ListScreen() {
   const d = S.useList(),
     codeTold = useRef(S.hintSeen("code-told"));
   const { linger, add: lingerAdd } = useLinger();
+  const [tourAt, setTourAt] = useState<Stop | null>(null); // the tab the tour shows
   const [sheet, setSheet] = useState<null | SheetName | { item: Item } | { merge: Item[] }>(null);
+  const byWidget = useRef(false);
   // A widget on the home screen opened the app: what was open here is in the way.
   useEffect(() => {
     const w = S.takeWantedSheet();
-    if (w !== null) setSheet(w || null);
+    if (w !== null) {
+      byWidget.current = true;
+      setSheet(w || null);
+    }
   });
+  // The tour, once for each household on this device. Not over what a widget or an invite opened, and not during a trip:
+  // then it comes the next time.
+  useEffect(() => {
+    if (!tourSeen() && !byWidget.current && !S.joinFromLink() && !S.trip()) setSheet(s => s ?? "tour");
+  }, []);
   const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
   useEffect(() => {
     if (!added) return;
@@ -70,7 +81,7 @@ export function ListScreen() {
   // The first item checked off starts a trip (opening Shop did, also for a look at it). What is checked during it goes
   // to In the cart, at the bottom, until Done shopping. Items are checked off in Shop and not in Plan, or on the one
   // tab for both. Put back again, the only one in the cart was a slip of the finger: then there is no trip.
-  const tab = S.tab();
+  const tab = !tourAt ? S.tab() : tourAt === "more" ? "list" : tourAt;
   const onList = tab === "list" || tab === "shop";
   const one = S.oneTab(),
     canBuy = tab === "shop" || one;
@@ -227,8 +238,9 @@ export function ListScreen() {
   const checked = t("Last synced {time}.", { time: S.ago(d.confirmedAt) });
   const stale = d.confirmedAt ? checked : "";
   const kept = waiting && `${waiting}.`;
-  const conn =
-    d.state === "online" && !d.synced
+  const conn = DEMO
+    ? { cls: "ok", text: t("This is a demo. Changes aren't saved.") }
+    : d.state === "online" && !d.synced
       ? { cls: "busy", text: d.trouble || t("Syncing…") }
       : d.state === "online"
         ? d.waiting
@@ -561,6 +573,17 @@ export function ListScreen() {
               <button className="plain small" onClick={() => setSheet("past")}>
                 {t("History")}
               </button>
+              {S.readsReceipts() && (
+                <button
+                  className="plain small"
+                  onClick={() => {
+                    setScanId("");
+                    setSheet("receipt");
+                  }}
+                >
+                  {t("Scan receipt")}
+                </button>
+              )}
               {rows.length + bought.length > 0 && (
                 <button className="plain small" onClick={() => setSel(new Set())}>
                   {t("Select")}
@@ -662,22 +685,9 @@ export function ListScreen() {
               <section className="bought" data-part="bought" data-count={bought.length}>
                 <h2>
                   {t("Recently bought")}{" "}
-                  <span>
-                    {S.readsReceipts() && (
-                      <button
-                        className="plain small with-icon"
-                        onClick={() => {
-                          setScanId("");
-                          setSheet("receipt");
-                        }}
-                      >
-                        <CameraIcon size={16} /> {t("Scan receipt")}
-                      </button>
-                    )}
-                    <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
-                      {t("Clear")}
-                    </button>
-                  </span>
+                  <button className="plain small" onClick={() => current && S.clearChecked(current.uid)}>
+                    {t("Clear")}
+                  </button>
                 </h2>
                 <ul className="items">
                   {bought.map(x => (
@@ -701,29 +711,28 @@ export function ListScreen() {
             )}
           </Columns>
           {selecting && <div className="select-space" aria-hidden />}
-          {bought.length === 0 && planning && current && S.readsReceipts() && (
-            <button
-              className="plain small receipt-cta with-icon"
-              onClick={() => {
-                setScanId("");
-                setSheet("receipt");
-              }}
-            >
-              <CameraIcon size={16} /> {t("Scan receipt")}
-            </button>
-          )}
         </>
       )}
       {!onList && scanNotes}
-      {tab === "recipes" && current && <RecipeBox listUid={current.uid} onImport={() => setSheet("importrecipes")} />}
-      {tab === "meals" && current && <MealPlan listUid={current.uid} />}
+      {tab === "recipes" && current && <RecipeBox onImport={() => setSheet("importrecipes")} />}
+      {tab === "meals" && current && <MealPlan />}
       {sheet === "receipt" && current && (
         <ReceiptSheet listUid={current.uid} scanId={scanId} onScan={setScanId} onClose={() => setSheet(null)} />
       )}
       {sheet === "menu" && <MenuSheet onPick={setSheet} onClose={() => setSheet(null)} />}
       {sheet === "phone" && <PhoneSheet onClose={() => setSheet(null)} />}
       {sheet === "access" && <AccessSheet onClose={() => setSheet(null)} />}
-      {sheet === "help" && <HelpSheet onClose={() => setSheet(null)} />}
+      {sheet === "help" && <HelpSheet onTour={() => setSheet("tour")} onClose={() => setSheet(null)} />}
+      {sheet === "tour" && (
+        <Tour
+          onTab={setTourAt}
+          onClose={() => {
+            setTourAt(null);
+            hint.see("tour");
+            setSheet(null);
+          }}
+        />
+      )}
       {sheet === "feedback" && <FeedbackSheet onClose={() => setSheet(null)} />}
       {sheet === "about" && <AboutSheet onClose={() => setSheet(null)} />}
       {sheet === "view" && <ViewSheet anyOffers={anyOffers} allStores={!store} onClose={() => setSheet(null)} />}
@@ -845,7 +854,11 @@ export function ListScreen() {
           S.showRecipe(uid);
         }}
       />
-      <BottomBar tab={tab} sheet={typeof sheet === "string" ? sheet : null} onSheet={setSheet} />
+      <BottomBar
+        tab={tab}
+        sheet={tourAt === "more" ? "menu" : typeof sheet === "string" ? sheet : null}
+        onSheet={setSheet}
+      />
       {(sheet === "import" || sheet === "importrecipes") && current && (
         <ImportAndSort
           key={sheet}

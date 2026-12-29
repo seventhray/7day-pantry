@@ -1,5 +1,5 @@
 // Choices of this device, and hints it has shown.
-import { bump } from "./base.ts";
+import { bump, load, save } from "./base.ts";
 
 /** How this phone orders the store chips and pickers: the household's order, or most used first. */
 export function storeSort(): "ours" | "used" {
@@ -80,3 +80,13 @@ export function seeHint(name: string) {
   }
   bump();
 }
+
+/** The list the ingredients of a recipe went to last, on this device: '' if none did, or it is gone. */
+const RECIPE_LIST = "list.recipeList";
+
+export function recipeList(lists: { uid: string }[]) {
+  const last = load<string>(RECIPE_LIST, "");
+  return lists.length === 1 ? lists[0]!.uid : lists.some(l => l.uid === last) ? last : "";
+}
+
+export const keepRecipeList = (uid: string) => void save(RECIPE_LIST, uid);

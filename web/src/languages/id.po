@@ -84,6 +84,7 @@ msgstr "Abu-abu kebiruan"
 #: days.ts
 #: screens/History.tsx
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "Today"
 msgstr "Hari ini"
 
@@ -911,7 +912,6 @@ msgstr "Tambah barang"
 #: screens/Lists.tsx
 #: screens/Meals.tsx
 #: screens/Offers.tsx
-#: screens/RecipeView.tsx
 #: screens/Stores.tsx
 #: screens/Welcome.tsx
 msgid "Add"
@@ -970,8 +970,8 @@ msgid "Add an item (drag to move)"
 msgstr "Tambah barang (seret untuk memindahkan)"
 
 #: screens/AddBox.tsx
+#: screens/AddIngredients.tsx
 #: screens/History.tsx
-#: screens/RecipeView.tsx
 #, python-brace-format
 msgid "Add to {list}"
 msgstr "Tambah ke {list}"
@@ -982,6 +982,83 @@ msgstr "Tambah ke {list}"
 #: screens/Receipt.tsx
 msgid "History"
 msgstr "Riwayat"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "{list} diperbarui: {n} barang."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "Semua bahan sudah ada di {list}."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "Berapa kali memasak {title}"
+
+#: screens/AddIngredients.tsx
+msgid "Cook"
+msgstr "Masak"
+
+#: screens/AddIngredients.tsx
+msgid "Fewer times"
+msgstr "Kurangi"
+
+#: screens/AddIngredients.tsx
+msgid "More times"
+msgstr "Tambah"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "On list: {as}"
+msgstr "Ada di daftar: {as}"
+
+#: screens/AddIngredients.tsx
+#: screens/Receipt.tsx
+msgid "On list"
+msgstr "Ada di daftar"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "Masuk ke {list}"
+
+#: screens/AddIngredients.tsx
+msgid "the list has enough"
+msgstr "di daftar sudah cukup"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "sekarang {amount}"
+
+#: screens/AddIngredients.tsx
+msgid "new"
+msgstr "baru"
+
+#: screens/AddIngredients.tsx
+#: screens/Import.tsx
+msgid "Add to which list"
+msgstr "Tambah ke daftar mana"
+
+#: screens/AddIngredients.tsx
+msgid "Choose a list"
+msgstr "Pilih daftar"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "Tambah {n} ke {list}"
+
+#: screens/AddIngredients.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RenameInRecipes.tsx
+#: screens/Tour.tsx
+msgid "Skip"
+msgstr "Lewati"
 
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
@@ -1018,6 +1095,7 @@ msgid "Recovery code"
 msgstr "Kode pemulihan"
 
 #: screens/App.tsx
+#: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "Ini demo. Perubahan tidak disimpan."
 
@@ -1114,23 +1192,27 @@ msgstr "Tampilan"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Tour.tsx
 msgid "Lists"
 msgstr "Daftar"
 
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Menu.tsx
+#: screens/Tour.tsx
 msgid "Plan"
 msgstr "Rencana"
 
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Menu.tsx
+#: screens/Tour.tsx
 msgid "Shop"
 msgstr "Belanja"
 
 #: screens/BottomBar.tsx
 #: screens/Meals.tsx
+#: screens/Tour.tsx
 msgid "Meals"
 msgstr "Makanan"
 
@@ -1138,6 +1220,7 @@ msgstr "Makanan"
 #: screens/Duplicates.tsx
 #: screens/EditItem.tsx
 #: screens/Recipes.tsx
+#: screens/Tour.tsx
 msgid "Recipes"
 msgstr "Resep"
 
@@ -1145,6 +1228,7 @@ msgstr "Resep"
 #: screens/EditItem.tsx
 #: screens/ImportRecipes.tsx
 #: screens/RecipeView.tsx
+#: screens/Tour.tsx
 msgid "More"
 msgstr "Lainnya"
 
@@ -1160,11 +1244,13 @@ msgid_plural "{n} recipes"
 msgstr[0] "{n} resep"
 
 #: screens/Categories.tsx
+#: screens/Meals.tsx
 msgid "Category"
 msgstr "Kategori"
 
 #: screens/Categories.tsx
 #: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
 #: screens/fields.tsx
 msgid "All"
 msgstr "Semua"
@@ -1174,6 +1260,7 @@ msgid "Uncategorized"
 msgstr "Tanpa kategori"
 
 #: screens/Categories.tsx
+#: screens/RecipeView.tsx
 msgid "Edit categories"
 msgstr "Edit kategori"
 
@@ -1248,12 +1335,34 @@ msgid "New category"
 msgstr "Kategori baru"
 
 #: screens/Categories.tsx
+#: screens/RecipeView.tsx
 msgid "Add category"
 msgstr "Tambah kategori"
 
 #: screens/Categories.tsx
 msgid "This recipe has no room for another category."
 msgstr "Resep ini tidak punya ruang untuk kategori lain."
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/PlanSheet.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "Batal"
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "Simpan"
 
 #: screens/Codes.tsx
 msgid "Use this code to sign in if you lose access to this device."
@@ -1305,6 +1414,7 @@ msgstr "Setelah Anda menyimpannya"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/Tour.tsx
 msgid "Done"
 msgstr "Selesai"
 
@@ -1785,10 +1895,12 @@ msgid "Compare prices between stores, and see the cart total while you shop."
 msgstr "Bandingkan harga antar toko dan lihat total keranjang saat berbelanja."
 
 #: screens/Features.tsx
+#: screens/Tour.tsx
 msgid "Import recipes from links, pictures and most recipe apps."
 msgstr "Impor resep dari link, gambar, dan sebagian besar aplikasi resep."
 
 #: screens/Features.tsx
+#: screens/Tour.tsx
 msgid "Import recipes from links and most recipe apps."
 msgstr "Impor resep dari link dan sebagian besar aplikasi resep."
 
@@ -1895,6 +2007,7 @@ msgstr "Pembelian"
 
 #: screens/History.tsx
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 #: screens/RecipeView.tsx
 msgid "Loading…"
 msgstr "Memuat…"
@@ -2327,17 +2440,6 @@ msgid "Reading the picture. This takes about a minute."
 msgstr "Membaca gambar. Ini perlu waktu sekitar satu menit."
 
 #: screens/Import.tsx
-#: screens/ImportRecipes.tsx
-#: screens/Meals.tsx
-#: screens/Offers.tsx
-#: screens/Receipt.tsx
-#: screens/RecipeEditor.tsx
-#: screens/Row.tsx
-#: screens/Sheet.tsx
-msgid "Cancel"
-msgstr "Batal"
-
-#: screens/Import.tsx
 msgid "Nothing is added until you choose what to keep."
 msgstr "Tidak ada yang ditambahkan sebelum Anda memilih apa yang disimpan."
 
@@ -2483,13 +2585,6 @@ msgid "Save recipe"
 msgstr "Simpan resep"
 
 #: screens/Import.tsx
-#: screens/Offers.tsx
-#: screens/RecipeEditor.tsx
-#: screens/Recipes.tsx
-msgid "Save"
-msgstr "Simpan"
-
-#: screens/Import.tsx
 msgid "No items or recipes found."
 msgstr "Tidak ada barang atau resep yang ditemukan."
 
@@ -2535,11 +2630,6 @@ msgid "Crossed-off items and those already on the list start unchecked."
 msgstr "Barang yang sudah dicoret dan yang sudah ada di daftar tidak dicentang dulu."
 
 #: screens/Import.tsx
-#: screens/RecipeView.tsx
-msgid "Add to which list"
-msgstr "Tambah ke daftar mana"
-
-#: screens/Import.tsx
 #, python-brace-format
 msgid "Add {size} to {list}"
 msgstr "Tambah {size} ke {list}"
@@ -2563,12 +2653,6 @@ msgstr "Buka resep"
 #: screens/Meals.tsx
 msgid "Open"
 msgstr "Buka"
-
-#: screens/ImportRecipes.tsx
-#: screens/RecipeView.tsx
-#: screens/RenameInRecipes.tsx
-msgid "Skip"
-msgstr "Lewati"
 
 #: screens/ImportRecipes.tsx
 msgid "Source"
@@ -2995,6 +3079,10 @@ msgid "Tap an item to change it. Swipe left to remove it from the list."
 msgstr "Ketuk barang untuk mengubahnya. Geser ke kiri untuk menghapusnya dari daftar."
 
 #: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "Pindai struk"
+
+#: screens/ListScreen.tsx
 msgid "Select"
 msgstr "Pilih"
 
@@ -3044,10 +3132,6 @@ msgstr "Di keranjang ({n})"
 #: screens/Receipt.tsx
 msgid "Recently bought"
 msgstr "Baru dibeli"
-
-#: screens/ListScreen.tsx
-msgid "Scan receipt"
-msgstr "Pindai struk"
 
 #: screens/ListScreen.tsx
 msgid "Clear"
@@ -3177,20 +3261,18 @@ msgid "Lists are shared with everyone in the household. Rename them in Settings.
 msgstr "Daftar dibagikan ke semua orang di rumah tangga. Ganti namanya di Setelan."
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 #, python-brace-format
 msgid "{from} to {to}"
 msgstr "{from} sampai {to}"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "This week"
 msgstr "Minggu ini"
 
 #: screens/Meals.tsx
-#, python-brace-format
-msgid "Choose a day for {placing}"
-msgstr "Pilih hari untuk {placing}"
-
-#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "7 days before"
 msgstr "7 hari sebelumnya"
 
@@ -3200,13 +3282,9 @@ msgid "{span}, go to a day"
 msgstr "{span}, buka hari tertentu"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "7 days after"
 msgstr "7 hari setelahnya"
-
-#: screens/Meals.tsx
-#, python-brace-format
-msgid "Add {recipe} on {day}"
-msgstr "Tambah {recipe} pada {day}"
 
 #: screens/Meals.tsx
 #, python-brace-format
@@ -3247,19 +3325,6 @@ msgid "Open in Recipes"
 msgstr "Buka di Resep"
 
 #: screens/Meals.tsx
-#, python-brace-format
-msgid "For {recipe}"
-msgstr "Untuk {recipe}"
-
-#: screens/Meals.tsx
-msgid "Add to the shopping list?"
-msgstr "Tambah ke daftar belanja?"
-
-#: screens/Meals.tsx
-msgid "This recipe lists no ingredients."
-msgstr "Resep ini tidak mencantumkan bahan."
-
-#: screens/Meals.tsx
 msgid "Go to a day"
 msgstr "Buka hari tertentu"
 
@@ -3278,6 +3343,10 @@ msgid_plural "{n} meals"
 msgstr[0] "{n} makanan"
 
 #: screens/Meals.tsx
+msgid "Add a meal"
+msgstr "Tambah makanan"
+
+#: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Nama resep atau makanan"
 
@@ -3286,11 +3355,22 @@ msgid "Meal"
 msgstr "Makanan"
 
 #: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "Baru dimasak"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "Semua resep"
+
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Add “{text}”"
 msgstr "Tambah “{text}”"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "Add to shopping list"
 msgstr "Tambah ke daftar belanja"
 
@@ -3599,6 +3679,10 @@ msgid "These settings apply to this device only."
 msgstr "Setelan ini hanya berlaku di perangkat ini."
 
 #: screens/Menu.tsx
+msgid "Take the tour"
+msgstr "Ikuti tur"
+
+#: screens/Menu.tsx
 msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
 msgstr "Ketik barang lalu tekan Enter. Angka atau takaran di awal menjadi jumlahnya. Kata dalam tanda kurung menjadi catatan."
 
@@ -3673,8 +3757,8 @@ msgid "Add to list shows the ingredients first. Check the ones to buy. Those alr
 msgstr "Tambah ke daftar menampilkan bahannya dulu. Centang yang mau dibeli. Yang sudah ada di daftar diberi tanda."
 
 #: screens/Menu.tsx
-msgid "Add to meal plan opens Meals. Tap a day to add the recipe to it."
-msgstr "Tambah ke rencana makan membuka Makanan. Ketuk suatu hari untuk menambahkan resep ke hari itu."
+msgid "Tap + beside a recipe to add it to your meal plan or shopping list."
+msgstr "Ketuk + di samping resep untuk menambahkannya ke rencana makan atau daftar belanja."
 
 #: screens/Menu.tsx
 msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
@@ -4001,6 +4085,24 @@ msgstr "Harga {what} di {store}?"
 msgid "Price at {store} for {ask}"
 msgstr "Harga {ask} di {store}"
 
+#: screens/PlanSheet.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "Untuk {recipe}"
+
+#: screens/PlanSheet.tsx
+msgid "Add to the shopping list?"
+msgstr "Tambah ke daftar belanja?"
+
+#: screens/PlanSheet.tsx
+msgid "This recipe lists no ingredients."
+msgstr "Resep ini tidak mencantumkan bahan."
+
+#: screens/PlanSheet.tsx
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "Tambah ke rencana makan"
+
 #: screens/Plight.tsx
 msgid "You're already in this household."
 msgstr "Anda sudah ada di rumah tangga ini."
@@ -4109,6 +4211,7 @@ msgstr "Masuk"
 
 #: screens/Plight.tsx
 #: screens/Sheet.tsx
+#: screens/Tour.tsx
 #: screens/Trip.tsx
 #: screens/Welcome.tsx
 msgid "Back"
@@ -4604,11 +4707,6 @@ msgid "New on this receipt"
 msgstr "Baru di struk ini"
 
 #: screens/Receipt.tsx
-#: screens/RecipeView.tsx
-msgid "On list"
-msgstr "Ada di daftar"
-
-#: screens/Receipt.tsx
 msgid "Other households' names"
 msgstr "Nama dari rumah tangga lain"
 
@@ -4655,73 +4753,8 @@ msgstr "Asal resep"
 
 #: screens/RecipeView.tsx
 #, python-brace-format
-msgid "Updated {list}: {n} item."
-msgid_plural "Updated {list}: {n} items."
-msgstr[0] "{list} diperbarui: {n} barang."
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "{list} already has all the ingredients."
-msgstr "Semua bahan sudah ada di {list}."
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Times to cook {title}"
-msgstr "Berapa kali memasak {title}"
-
-#: screens/RecipeView.tsx
-msgid "Cook"
-msgstr "Masak"
-
-#: screens/RecipeView.tsx
-msgid "Fewer times"
-msgstr "Kurangi"
-
-#: screens/RecipeView.tsx
-msgid "More times"
-msgstr "Tambah"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "On list: {as}"
-msgstr "Ada di daftar: {as}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Goes on {list}"
-msgstr "Masuk ke {list}"
-
-#: screens/RecipeView.tsx
-msgid "the list has enough"
-msgstr "di daftar sudah cukup"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "now {amount}"
-msgstr "sekarang {amount}"
-
-#: screens/RecipeView.tsx
-msgid "new"
-msgstr "baru"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Add {n} to {list}"
-msgstr "Tambah {n} ke {list}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Add {n}"
-msgstr "Tambah {n}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
 msgid "From {source}"
 msgstr "Dari {source}"
-
-#: screens/RecipeView.tsx
-msgid "Add to meal plan"
-msgstr "Tambah ke rencana makan"
 
 #: screens/RecipeView.tsx
 msgid "Add to list"
@@ -4760,6 +4793,10 @@ msgid "Step {stepNo} done"
 msgstr "Langkah {stepNo} selesai"
 
 #: screens/RecipeView.tsx
+msgid "Finish cooking"
+msgstr "Selesai memasak"
+
+#: screens/RecipeView.tsx
 #, python-brace-format
 msgid "Added by {addedBy}."
 msgstr "Ditambahkan oleh {addedBy}."
@@ -4781,10 +4818,6 @@ msgid "Oldest first"
 msgstr "Terlama dulu"
 
 #: screens/Recipes.tsx
-msgid "Recently made"
-msgstr "Baru dimasak"
-
-#: screens/Recipes.tsx
 msgid "Not made lately"
 msgstr "Sudah lama tidak dimasak"
 
@@ -4799,10 +4832,6 @@ msgstr "Bahan paling banyak"
 #: screens/Recipes.tsx
 msgid "Export"
 msgstr "Ekspor"
-
-#: screens/Recipes.tsx
-msgid "All recipes"
-msgstr "Semua resep"
 
 #: screens/Recipes.tsx
 msgid "Edit recipe"
@@ -4842,6 +4871,11 @@ msgstr "Belum ada resep. Impor dari aplikasi resep lain, link resep, file, atau 
 #: screens/Recipes.tsx
 msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
 msgstr "Belum ada resep. Impor dari aplikasi resep lain, link resep, atau file, atau tambahkan sendiri."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Add {name}"
+msgstr "Tambah {name}"
 
 #: screens/Recipes.tsx
 #, python-brace-format
@@ -4964,13 +4998,19 @@ msgstr "Gabungkan ke {keep}"
 
 #: screens/Row.tsx
 #, python-brace-format
-msgid "at {store}"
-msgstr "di {store}"
+msgid "{price} last time"
+msgstr "terakhir {price}"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "sekitar {price}"
 
 #: screens/Row.tsx
 #, python-brace-format
-msgid "{price} last time"
-msgstr "terakhir {price}"
+msgid "at {store}"
+msgstr "di {store}"
 
 #: screens/Row.tsx
 #, python-brace-format
@@ -4980,16 +5020,6 @@ msgstr "Untuk {recipes}"
 #: screens/Row.tsx
 msgid "New"
 msgstr "Baru"
-
-#: screens/Row.tsx
-msgid "total"
-msgstr "total"
-
-#: screens/Row.tsx
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "about {price}"
-msgstr "sekitar {price}"
 
 #: screens/Row.tsx
 #, python-brace-format
@@ -5371,6 +5401,52 @@ msgstr "Batalkan timer"
 msgid "start timer"
 msgstr "mulai timer"
 
+#: screens/Tour.tsx
+msgid "Welcome to 7day Pantry"
+msgstr "Selamat datang di 7day Pantry"
+
+#: screens/Tour.tsx
+msgid "Navigate with the tabs at the bottom. We'll explain what each one is for."
+msgstr "Jelajahi aplikasi dengan tab di bagian bawah. Kami akan menjelaskan kegunaan masing-masing."
+
+#: screens/Tour.tsx
+msgid "Type an item to add it to your shopping list. You can edit the details afterward by tapping it. Switch between multiple lists and stores to get specific."
+msgstr "Ketik barang untuk menambahkannya ke daftar belanja Anda. Setelah itu, ketuk barangnya untuk mengedit detailnya. Beralihlah di antara beberapa daftar dan toko untuk melihat yang Anda perlukan saja."
+
+#: screens/Tour.tsx
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Gunakan tab ini untuk berbelanja di toko tanpa gangguan. Ketuk atau geser barang untuk menandai bahwa barang itu sudah di keranjang."
+
+#: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Setelah selesai berbelanja, pindai struk Anda untuk mencocokkan yang Anda bayar dengan yang Anda beli dan membantu rencana belanja berikutnya."
+
+#: screens/Tour.tsx
+msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
+msgstr "Ketuk Tambah pada suatu hari untuk merencanakan makanan. Tambahkan bahan untuk seminggu ke daftar dalam satu langkah."
+
+#: screens/Tour.tsx
+msgid "Open a recipe to cook from it, plan it or add its ingredients to a list."
+msgstr "Buka resep untuk memasaknya, merencanakannya, atau menambahkan bahannya ke daftar."
+
+#: screens/Tour.tsx
+msgid "Invite people and add your other devices under Household. Choose your stores and their aisle order under Stores."
+msgstr "Undang orang lain dan tambahkan perangkat Anda yang lain di Rumah Tangga. Pilih toko dan urutan lorongnya di Toko."
+
+#: screens/Tour.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} of {all}"
+msgstr "{n} dari {all}"
+
+#: screens/Tour.tsx
+msgid "Show me"
+msgstr "Tunjukkan"
+
+#: screens/Tour.tsx
+msgid "Next"
+msgstr "Berikutnya"
+
 #: screens/Trip.tsx
 #, python-brace-format
 msgid "{n} item at {store}"
@@ -5422,6 +5498,11 @@ msgstr "Total daftar"
 #: screens/Trip.tsx
 msgid "Trip total"
 msgstr "Total belanja"
+
+#: screens/Trip.tsx
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "Di keranjang"
 
 #: screens/Trip.tsx
 #, python-brace-format
@@ -6054,10 +6135,6 @@ msgstr[0] "{n} jam yang lalu"
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "{n} hari yang lalu"
-
-#: store/widgets.ts
-msgid "In the cart"
-msgstr "Di keranjang"
 
 #: store/widgets.ts
 #, python-brace-format

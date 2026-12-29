@@ -1,8 +1,18 @@
 /* Select, and Done shopping. */
 .list-tools {
   display: flex;
-  justify-content: flex-end;
-  margin: 2px 0 calc(var(--u) * -6);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 calc(var(--u) * 12);
+  padding: calc(var(--u) * 6) 0;
+  border-bottom: 1px solid var(--line);
+}
+.list-tools .plain.small {
+  padding-inline: calc(var(--u) * 4);
+}
+/* The tour, or a household whose device can't read receipts: two of them stand at the ends, one at the end. */
+.list-tools > :only-child {
+  margin-inline-start: auto;
 }
 .row.selecting .box.pick {
   background: transparent;
@@ -17,8 +27,12 @@
   background: var(--accent-soft);
 }
 .row.selecting .what {
+  background: none;
   text-decoration: none;
 }
+.box.pick {
+  border-radius: var(--small-radius);
+} /* square: it picks, it doesn't buy */
 .row.selecting.done .name {
   color: var(--muted);
 }

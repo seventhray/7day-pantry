@@ -270,11 +270,6 @@ progress {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.receipt-cta.with-icon {
-  display: flex;
-  width: fit-content;
-  margin: calc(var(--u) * 16) auto 0;
-}
 .ask-price {
   margin: calc(var(--u) * 6) 0;
   padding: calc(var(--u) * 8) calc(var(--u) * 10);

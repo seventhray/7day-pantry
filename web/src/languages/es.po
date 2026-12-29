@@ -83,6 +83,7 @@ msgstr "Pizarra"
 #: days.ts
 #: screens/History.tsx
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "Today"
 msgstr "Hoy"
 
@@ -911,7 +912,6 @@ msgstr "Añadir un artículo"
 #: screens/Lists.tsx
 #: screens/Meals.tsx
 #: screens/Offers.tsx
-#: screens/RecipeView.tsx
 #: screens/Stores.tsx
 #: screens/Welcome.tsx
 msgid "Add"
@@ -970,8 +970,8 @@ msgid "Add an item (drag to move)"
 msgstr "Añadir un artículo (arrastra para mover)"
 
 #: screens/AddBox.tsx
+#: screens/AddIngredients.tsx
 #: screens/History.tsx
-#: screens/RecipeView.tsx
 #, python-brace-format
 msgid "Add to {list}"
 msgstr "Añadir a {list}"
@@ -982,6 +982,84 @@ msgstr "Añadir a {list}"
 #: screens/Receipt.tsx
 msgid "History"
 msgstr "Historial"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Updated {list}: {n} item."
+msgid_plural "Updated {list}: {n} items."
+msgstr[0] "{list} actualizada: {n} artículo."
+msgstr[1] "{list} actualizada: {n} artículos."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "{list} already has all the ingredients."
+msgstr "{list} ya tiene todos los ingredientes."
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Times to cook {title}"
+msgstr "Veces que se cocina {title}"
+
+#: screens/AddIngredients.tsx
+msgid "Cook"
+msgstr "Cocinar"
+
+#: screens/AddIngredients.tsx
+msgid "Fewer times"
+msgstr "Menos veces"
+
+#: screens/AddIngredients.tsx
+msgid "More times"
+msgstr "Más veces"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "On list: {as}"
+msgstr "En la lista: {as}"
+
+#: screens/AddIngredients.tsx
+#: screens/Receipt.tsx
+msgid "On list"
+msgstr "En la lista"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Goes on {list}"
+msgstr "Se añade a {list}"
+
+#: screens/AddIngredients.tsx
+msgid "the list has enough"
+msgstr "hay suficiente en la lista"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "now {amount}"
+msgstr "ahora {amount}"
+
+#: screens/AddIngredients.tsx
+msgid "new"
+msgstr "nuevo"
+
+#: screens/AddIngredients.tsx
+#: screens/Import.tsx
+msgid "Add to which list"
+msgstr "A qué lista añadir"
+
+#: screens/AddIngredients.tsx
+msgid "Choose a list"
+msgstr "Elige una lista"
+
+#: screens/AddIngredients.tsx
+#, python-brace-format
+msgid "Add {n} to {list}"
+msgstr "Añadir {n} a {list}"
+
+#: screens/AddIngredients.tsx
+#: screens/ImportRecipes.tsx
+#: screens/RenameInRecipes.tsx
+#: screens/Tour.tsx
+msgid "Skip"
+msgstr "Omitir"
 
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
@@ -1018,6 +1096,7 @@ msgid "Recovery code"
 msgstr "Código de recuperación"
 
 #: screens/App.tsx
+#: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "Esto es una demostración. Los cambios no se guardan."
 
@@ -1114,23 +1193,27 @@ msgstr "Apariencia"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Tour.tsx
 msgid "Lists"
 msgstr "Listas"
 
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Menu.tsx
+#: screens/Tour.tsx
 msgid "Plan"
 msgstr "Plan"
 
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Menu.tsx
+#: screens/Tour.tsx
 msgid "Shop"
 msgstr "Comprar"
 
 #: screens/BottomBar.tsx
 #: screens/Meals.tsx
+#: screens/Tour.tsx
 msgid "Meals"
 msgstr "Comidas"
 
@@ -1138,6 +1221,7 @@ msgstr "Comidas"
 #: screens/Duplicates.tsx
 #: screens/EditItem.tsx
 #: screens/Recipes.tsx
+#: screens/Tour.tsx
 msgid "Recipes"
 msgstr "Recetas"
 
@@ -1145,6 +1229,7 @@ msgstr "Recetas"
 #: screens/EditItem.tsx
 #: screens/ImportRecipes.tsx
 #: screens/RecipeView.tsx
+#: screens/Tour.tsx
 msgid "More"
 msgstr "Más"
 
@@ -1161,11 +1246,13 @@ msgstr[0] "{n} receta"
 msgstr[1] "{n} recetas"
 
 #: screens/Categories.tsx
+#: screens/Meals.tsx
 msgid "Category"
 msgstr "Categoría"
 
 #: screens/Categories.tsx
 #: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
 #: screens/fields.tsx
 msgid "All"
 msgstr "Todo"
@@ -1175,6 +1262,7 @@ msgid "Uncategorized"
 msgstr "Sin categoría"
 
 #: screens/Categories.tsx
+#: screens/RecipeView.tsx
 msgid "Edit categories"
 msgstr "Editar categorías"
 
@@ -1252,12 +1340,34 @@ msgid "New category"
 msgstr "Nueva categoría"
 
 #: screens/Categories.tsx
+#: screens/RecipeView.tsx
 msgid "Add category"
 msgstr "Añadir categoría"
 
 #: screens/Categories.tsx
 msgid "This recipe has no room for another category."
 msgstr "Esta receta ya tiene demasiadas categorías para añadir otra."
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/ImportRecipes.tsx
+#: screens/Meals.tsx
+#: screens/Offers.tsx
+#: screens/PlanSheet.tsx
+#: screens/Receipt.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Row.tsx
+#: screens/Sheet.tsx
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: screens/Categories.tsx
+#: screens/Import.tsx
+#: screens/Offers.tsx
+#: screens/RecipeEditor.tsx
+#: screens/Recipes.tsx
+msgid "Save"
+msgstr "Guardar"
 
 #: screens/Codes.tsx
 msgid "Use this code to sign in if you lose access to this device."
@@ -1309,6 +1419,7 @@ msgstr "Cuando lo hayas guardado"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/Tour.tsx
 msgid "Done"
 msgstr "Listo"
 
@@ -1792,10 +1903,12 @@ msgid "Compare prices between stores, and see the cart total while you shop."
 msgstr "Compara precios entre tiendas y ve el total del carrito mientras compras."
 
 #: screens/Features.tsx
+#: screens/Tour.tsx
 msgid "Import recipes from links, pictures and most recipe apps."
 msgstr "Importa recetas de enlaces, imágenes y la mayoría de las apps de recetas."
 
 #: screens/Features.tsx
+#: screens/Tour.tsx
 msgid "Import recipes from links and most recipe apps."
 msgstr "Importa recetas de enlaces y de la mayoría de las apps de recetas."
 
@@ -1903,6 +2016,7 @@ msgstr "Compras"
 
 #: screens/History.tsx
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 #: screens/RecipeView.tsx
 msgid "Loading…"
 msgstr "Cargando…"
@@ -2339,17 +2453,6 @@ msgid "Reading the picture. This takes about a minute."
 msgstr "Leyendo la imagen. Tarda alrededor de un minuto."
 
 #: screens/Import.tsx
-#: screens/ImportRecipes.tsx
-#: screens/Meals.tsx
-#: screens/Offers.tsx
-#: screens/Receipt.tsx
-#: screens/RecipeEditor.tsx
-#: screens/Row.tsx
-#: screens/Sheet.tsx
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: screens/Import.tsx
 msgid "Nothing is added until you choose what to keep."
 msgstr "No se añade nada hasta que elijas qué conservar."
 
@@ -2496,13 +2599,6 @@ msgid "Save recipe"
 msgstr "Guardar receta"
 
 #: screens/Import.tsx
-#: screens/Offers.tsx
-#: screens/RecipeEditor.tsx
-#: screens/Recipes.tsx
-msgid "Save"
-msgstr "Guardar"
-
-#: screens/Import.tsx
 msgid "No items or recipes found."
 msgstr "No se encontraron artículos ni recetas."
 
@@ -2551,11 +2647,6 @@ msgid "Crossed-off items and those already on the list start unchecked."
 msgstr "Los artículos tachados y los que ya están en la lista empiezan sin marcar."
 
 #: screens/Import.tsx
-#: screens/RecipeView.tsx
-msgid "Add to which list"
-msgstr "A qué lista añadir"
-
-#: screens/Import.tsx
 #, python-brace-format
 msgid "Add {size} to {list}"
 msgstr "Añadir {size} a {list}"
@@ -2579,12 +2670,6 @@ msgstr "Abrir recetas"
 #: screens/Meals.tsx
 msgid "Open"
 msgstr "Abrir"
-
-#: screens/ImportRecipes.tsx
-#: screens/RecipeView.tsx
-#: screens/RenameInRecipes.tsx
-msgid "Skip"
-msgstr "Omitir"
 
 #: screens/ImportRecipes.tsx
 msgid "Source"
@@ -3021,6 +3106,10 @@ msgid "Tap an item to change it. Swipe left to remove it from the list."
 msgstr "Toca un artículo para cambiarlo. Desliza a la izquierda para quitarlo de la lista."
 
 #: screens/ListScreen.tsx
+msgid "Scan receipt"
+msgstr "Escanear recibo"
+
+#: screens/ListScreen.tsx
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -3072,10 +3161,6 @@ msgstr "En el carrito ({n})"
 #: screens/Receipt.tsx
 msgid "Recently bought"
 msgstr "Comprado hace poco"
-
-#: screens/ListScreen.tsx
-msgid "Scan receipt"
-msgstr "Escanear recibo"
 
 #: screens/ListScreen.tsx
 msgid "Clear"
@@ -3206,20 +3291,18 @@ msgid "Lists are shared with everyone in the household. Rename them in Settings.
 msgstr "Las listas se comparten con todo el hogar. Cambia sus nombres en Ajustes."
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 #, python-brace-format
 msgid "{from} to {to}"
 msgstr "{from} – {to}"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "This week"
 msgstr "Esta semana"
 
 #: screens/Meals.tsx
-#, python-brace-format
-msgid "Choose a day for {placing}"
-msgstr "Elige un día para {placing}"
-
-#: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "7 days before"
 msgstr "7 días antes"
 
@@ -3229,13 +3312,9 @@ msgid "{span}, go to a day"
 msgstr "{span}, ir a un día"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "7 days after"
 msgstr "7 días después"
-
-#: screens/Meals.tsx
-#, python-brace-format
-msgid "Add {recipe} on {day}"
-msgstr "Añadir {recipe} el {day}"
 
 #: screens/Meals.tsx
 #, python-brace-format
@@ -3278,19 +3357,6 @@ msgid "Open in Recipes"
 msgstr "Abrir en Recetas"
 
 #: screens/Meals.tsx
-#, python-brace-format
-msgid "For {recipe}"
-msgstr "Para {recipe}"
-
-#: screens/Meals.tsx
-msgid "Add to the shopping list?"
-msgstr "¿Añadir a la lista de compras?"
-
-#: screens/Meals.tsx
-msgid "This recipe lists no ingredients."
-msgstr "Esta receta no tiene ingredientes."
-
-#: screens/Meals.tsx
 msgid "Go to a day"
 msgstr "Ir a un día"
 
@@ -3310,6 +3376,10 @@ msgstr[0] "{n} comida"
 msgstr[1] "{n} comidas"
 
 #: screens/Meals.tsx
+msgid "Add a meal"
+msgstr "Añadir una comida"
+
+#: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Nombre de la receta o la comida"
 
@@ -3318,11 +3388,22 @@ msgid "Meal"
 msgstr "Comida"
 
 #: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "Recently made"
+msgstr "Preparadas hace poco"
+
+#: screens/Meals.tsx
+#: screens/Recipes.tsx
+msgid "All recipes"
+msgstr "Todas las recetas"
+
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Add “{text}”"
 msgstr "Añadir “{text}”"
 
 #: screens/Meals.tsx
+#: screens/PlanSheet.tsx
 msgid "Add to shopping list"
 msgstr "Añadir a la lista de compras"
 
@@ -3631,6 +3712,10 @@ msgid "These settings apply to this device only."
 msgstr "Estos ajustes solo se aplican a este dispositivo."
 
 #: screens/Menu.tsx
+msgid "Take the tour"
+msgstr "Hacer el recorrido"
+
+#: screens/Menu.tsx
 msgid "Type an item and press Enter. A number or amount at the start sets the quantity. Words in brackets become a note."
 msgstr "Escribe un artículo y pulsa Intro. Un número o una cantidad al principio indica cuánto. Las palabras entre paréntesis se guardan como nota."
 
@@ -3705,8 +3790,8 @@ msgid "Add to list shows the ingredients first. Check the ones to buy. Those alr
 msgstr "Añadir a la lista muestra primero los ingredientes. Marca los que vas a comprar. Los que ya están en la lista llevan una señal."
 
 #: screens/Menu.tsx
-msgid "Add to meal plan opens Meals. Tap a day to add the recipe to it."
-msgstr "Añadir al plan de comidas abre Comidas. Toca un día para añadir la receta."
+msgid "Tap + beside a recipe to add it to your meal plan or shopping list."
+msgstr "Toca + junto a una receta para añadirla al plan de comidas o a la lista de compras."
 
 #: screens/Menu.tsx
 msgid "When you rename an item from a recipe, the app asks if you want to update the recipe too."
@@ -4033,6 +4118,24 @@ msgstr "¿Precio de {what} en {store}?"
 msgid "Price at {store} for {ask}"
 msgstr "¿Precio de {ask} en {store}?"
 
+#: screens/PlanSheet.tsx
+#, python-brace-format
+msgid "For {recipe}"
+msgstr "Para {recipe}"
+
+#: screens/PlanSheet.tsx
+msgid "Add to the shopping list?"
+msgstr "¿Añadir a la lista de compras?"
+
+#: screens/PlanSheet.tsx
+msgid "This recipe lists no ingredients."
+msgstr "Esta receta no tiene ingredientes."
+
+#: screens/PlanSheet.tsx
+#: screens/RecipeView.tsx
+msgid "Add to meal plan"
+msgstr "Añadir al plan de comidas"
+
 #: screens/Plight.tsx
 msgid "You're already in this household."
 msgstr "Ya estás en este hogar."
@@ -4141,6 +4244,7 @@ msgstr "Iniciar sesión"
 
 #: screens/Plight.tsx
 #: screens/Sheet.tsx
+#: screens/Tour.tsx
 #: screens/Trip.tsx
 #: screens/Welcome.tsx
 msgid "Back"
@@ -4643,11 +4747,6 @@ msgid "New on this receipt"
 msgstr "Nuevos en este recibo"
 
 #: screens/Receipt.tsx
-#: screens/RecipeView.tsx
-msgid "On list"
-msgstr "En la lista"
-
-#: screens/Receipt.tsx
 msgid "Other households' names"
 msgstr "Nombres de otros hogares"
 
@@ -4694,74 +4793,8 @@ msgstr "De dónde es"
 
 #: screens/RecipeView.tsx
 #, python-brace-format
-msgid "Updated {list}: {n} item."
-msgid_plural "Updated {list}: {n} items."
-msgstr[0] "{list} actualizada: {n} artículo."
-msgstr[1] "{list} actualizada: {n} artículos."
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "{list} already has all the ingredients."
-msgstr "{list} ya tiene todos los ingredientes."
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Times to cook {title}"
-msgstr "Veces que se cocina {title}"
-
-#: screens/RecipeView.tsx
-msgid "Cook"
-msgstr "Cocinar"
-
-#: screens/RecipeView.tsx
-msgid "Fewer times"
-msgstr "Menos veces"
-
-#: screens/RecipeView.tsx
-msgid "More times"
-msgstr "Más veces"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "On list: {as}"
-msgstr "En la lista: {as}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Goes on {list}"
-msgstr "Se añade a {list}"
-
-#: screens/RecipeView.tsx
-msgid "the list has enough"
-msgstr "hay suficiente en la lista"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "now {amount}"
-msgstr "ahora {amount}"
-
-#: screens/RecipeView.tsx
-msgid "new"
-msgstr "nuevo"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Add {n} to {list}"
-msgstr "Añadir {n} a {list}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
-msgid "Add {n}"
-msgstr "Añadir {n}"
-
-#: screens/RecipeView.tsx
-#, python-brace-format
 msgid "From {source}"
 msgstr "De {source}"
-
-#: screens/RecipeView.tsx
-msgid "Add to meal plan"
-msgstr "Añadir al plan de comidas"
 
 #: screens/RecipeView.tsx
 msgid "Add to list"
@@ -4800,6 +4833,10 @@ msgid "Step {stepNo} done"
 msgstr "Paso {stepNo} hecho"
 
 #: screens/RecipeView.tsx
+msgid "Finish cooking"
+msgstr "Terminar de cocinar"
+
+#: screens/RecipeView.tsx
 #, python-brace-format
 msgid "Added by {addedBy}."
 msgstr "Añadida por {addedBy}."
@@ -4821,10 +4858,6 @@ msgid "Oldest first"
 msgstr "Más antiguas primero"
 
 #: screens/Recipes.tsx
-msgid "Recently made"
-msgstr "Preparadas hace poco"
-
-#: screens/Recipes.tsx
 msgid "Not made lately"
 msgstr "Hace tiempo que no se preparan"
 
@@ -4839,10 +4872,6 @@ msgstr "Más ingredientes"
 #: screens/Recipes.tsx
 msgid "Export"
 msgstr "Exportar"
-
-#: screens/Recipes.tsx
-msgid "All recipes"
-msgstr "Todas las recetas"
 
 #: screens/Recipes.tsx
 msgid "Edit recipe"
@@ -4882,6 +4911,11 @@ msgstr "Aún no hay recetas. Impórtalas de otra app de recetas, un enlace, un a
 #: screens/Recipes.tsx
 msgid "No recipes yet. Import them from another recipe app, a recipe link or a file, or add one by hand."
 msgstr "Aún no hay recetas. Impórtalas de otra app de recetas, un enlace o un archivo, o añade una a mano."
+
+#: screens/Recipes.tsx
+#, python-brace-format
+msgid "Add {name}"
+msgstr "Añadir {name}"
 
 #: screens/Recipes.tsx
 #, python-brace-format
@@ -5004,13 +5038,19 @@ msgstr "Combinar con {keep}"
 
 #: screens/Row.tsx
 #, python-brace-format
-msgid "at {store}"
-msgstr "en {store}"
+msgid "{price} last time"
+msgstr "{price} la última vez"
+
+#: screens/Row.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "about {price}"
+msgstr "unos {price}"
 
 #: screens/Row.tsx
 #, python-brace-format
-msgid "{price} last time"
-msgstr "{price} la última vez"
+msgid "at {store}"
+msgstr "en {store}"
 
 #: screens/Row.tsx
 #, python-brace-format
@@ -5020,16 +5060,6 @@ msgstr "Para {recipes}"
 #: screens/Row.tsx
 msgid "New"
 msgstr "Nuevo"
-
-#: screens/Row.tsx
-msgid "total"
-msgstr "en total"
-
-#: screens/Row.tsx
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "about {price}"
-msgstr "unos {price}"
 
 #: screens/Row.tsx
 #, python-brace-format
@@ -5411,6 +5441,52 @@ msgstr "Cancelar temporizador"
 msgid "start timer"
 msgstr "iniciar temporizador"
 
+#: screens/Tour.tsx
+msgid "Welcome to 7day Pantry"
+msgstr "Te damos la bienvenida a 7day Pantry"
+
+#: screens/Tour.tsx
+msgid "Navigate with the tabs at the bottom. We'll explain what each one is for."
+msgstr "Muévete por la app con las pestañas de abajo. Te explicamos para qué sirve cada una."
+
+#: screens/Tour.tsx
+msgid "Type an item to add it to your shopping list. You can edit the details afterward by tapping it. Switch between multiple lists and stores to get specific."
+msgstr "Escribe un artículo para añadirlo a tu lista de compras. Después puedes tocarlo para editar los detalles. Cambia entre varias listas y tiendas para ver solo lo que necesitas."
+
+#: screens/Tour.tsx
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Usa esta pestaña para comprar en la tienda sin distracciones. Toca o desliza un artículo para marcar que ya está en el carrito."
+
+#: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Al terminar la compra, escanea el recibo para relacionar lo que pagaste con lo que compraste y planificar mejor las próximas compras."
+
+#: screens/Tour.tsx
+msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
+msgstr "Toca Añadir en un día para planificar una comida. Añade los ingredientes de la semana a una lista en un solo paso."
+
+#: screens/Tour.tsx
+msgid "Open a recipe to cook from it, plan it or add its ingredients to a list."
+msgstr "Abre una receta para cocinarla, planificarla o añadir sus ingredientes a una lista."
+
+#: screens/Tour.tsx
+msgid "Invite people and add your other devices under Household. Choose your stores and their aisle order under Stores."
+msgstr "Invita a otras personas y añade tus otros dispositivos en Hogar. Elige tus tiendas y el orden de sus pasillos en Tiendas."
+
+#: screens/Tour.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} of {all}"
+msgstr "{n} de {all}"
+
+#: screens/Tour.tsx
+msgid "Show me"
+msgstr "Ver cómo"
+
+#: screens/Tour.tsx
+msgid "Next"
+msgstr "Siguiente"
+
 #: screens/Trip.tsx
 #, python-brace-format
 msgid "{n} item at {store}"
@@ -5463,6 +5539,11 @@ msgstr "Total de la lista"
 #: screens/Trip.tsx
 msgid "Trip total"
 msgstr "Total de la compra"
+
+#: screens/Trip.tsx
+#: store/widgets.ts
+msgid "In the cart"
+msgstr "En el carrito"
 
 #: screens/Trip.tsx
 #, python-brace-format
@@ -6102,10 +6183,6 @@ msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "hace {n} día"
 msgstr[1] "hace {n} días"
-
-#: store/widgets.ts
-msgid "In the cart"
-msgstr "En el carrito"
 
 #: store/widgets.ts
 #, python-brace-format

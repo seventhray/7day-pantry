@@ -2,10 +2,6 @@
 .past-list h3 {
   margin: 0;
   padding: calc(var(--u) * 12) 0 calc(var(--u) * 2);
-  font-family: var(--ui);
-  font-size: max(0.72rem, 11px);
-  text-transform: var(--capitals);
-  letter-spacing: calc(0.08em * var(--spaced));
 }
 .past-list section:first-child h3 {
   padding-top: 0;
@@ -17,7 +13,7 @@
   padding: 0;
 }
 .past > li {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px dashed var(--line);
 }
 .past > li:last-child {
   border-bottom: 0;
@@ -45,9 +41,6 @@
 .purchases li {
   padding: 2px 0;
   font-size: max(0.85rem, 11px);
-}
-.list-tools {
-  gap: calc(var(--u) * 4);
 }
 .sheet:has(> .past-list) {
   min-height: 90vh;

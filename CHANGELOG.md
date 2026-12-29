@@ -5,6 +5,31 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.23.0, December 29, 2026
+
+New:
+
+- A tour of the tabs. Every device sees it once, when the app is next opened or after starting or joining a household. The demo has it too.
+  Skip closes it, and Help has it again.
+- A + beside each recipe adds it to the meal plan or a shopping list.
+- Categories can be changed on a recipe's page.
+- "Finish cooking" on a recipe clears what is crossed off.
+
+Changed:
+
+- A new look: section names in italics, round checks, dashed lines between items, and what an item comes to at the end of its line. The line through a bought item sits lower, so its name stays readable. The default colors are warmer.
+- History, Scan receipt and Select have a line of their own above the list.
+- In Shop, a line above the total shows how much of the list is in the cart.
+- Ingredients of a recipe go to the list last picked for a recipe on this device, whichever list is open. With several lists and none picked yet, the app asks. The button names the list.
+- "Add to meal plan" shows the days in a sheet, with what is planned on each. The recipe stays open.
+- Adding a meal searches all recipes, by ingredients as well, and can show one category.
+- Recipes opens and searches quickly with thousands of recipes, and a recipe closed leads back to its place in them.
+
+Fixed:
+
+- The page showed through a sheet while it opened.
+- The demo said that changes were saved.
+
 ## 1.22.1, December 29, 2026
 
 Changed:

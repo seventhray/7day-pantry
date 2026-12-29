@@ -3,7 +3,8 @@
 //   npm run test:region      (needs npm run dev)
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4280",
   SHOTS = fileURLToPath(new URL("./screens/", import.meta.url));
@@ -150,7 +151,7 @@ await press("Done");
 await sleep(250);
 check(
   "the list shows it",
-  await until(s => s.includes("3,49 € at Bioladen Müller · 500 g · 6,98 €/kg")),
+  await until(s => /Bioladen Müller · 500 g · 6,98 €\/kg\s*3,49 €/.test(s)),
   (await text()).slice(0, 700),
 );
 await priced("Tee", "Asda", "80 ct", "2,10");
@@ -158,7 +159,7 @@ await press("Done");
 await sleep(250);
 check(
   "a store in Britain is in pounds, by its website",
-  await until(s => s.includes("2,10 £ at Asda")),
+  await until(s => /Tee\s*Asda[^]{0,40}2,10 £/.test(s)),
   (await text()).slice(0, 700),
 );
 await press("Shop", ".bottombar button");
@@ -200,7 +201,7 @@ await press("Done");
 await sleep(300);
 check(
   "its prices are then in francs",
-  await until(s => /3,49 CHF at Bioladen Müller/.test(s)),
+  await until(s => /Bioladen Müller · [^\n]*\s*3,49 CHF/.test(s)),
   (await text()).slice(0, 600),
 );
 await press("Edit Käse");

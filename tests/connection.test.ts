@@ -3,7 +3,7 @@
 //   npm run test:connection      (needs npm run dev)
 import { canStart, later } from "./phones.ts";
 import net from "node:net";
-import puppeteer from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4280";
 let passed = 0,

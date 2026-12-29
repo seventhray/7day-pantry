@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { later as past } from "./phones.ts";
 import fs from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
-import puppeteer, { type Page } from "puppeteer-core";
+import type { Page } from "puppeteer-core";
+import puppeteer from "./browser.ts";
 
 const APP = "http://127.0.0.1:4297",
   SHOTS = fileURLToPath(new URL("./screens/", import.meta.url)),
@@ -186,7 +187,7 @@ try {
   console.log(`      (${Date.now() - t} ms)`);
   check(
     "…with chicken by the pound",
-    /Chicken thighs 2 lb\s*\$3\.49\/lb at Green Market · \$6\.98 total/.test(await text(demo)),
+    /Chicken thighs 2 lb\s*\$3\.49\/lb at Green Market\s*\$6\.98/.test(await text(demo)),
     (await text(demo)).slice(0, 600),
   );
   const tabs = () =>

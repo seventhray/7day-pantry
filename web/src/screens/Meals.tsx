@@ -2,17 +2,32 @@
 import { useRef, useLayoutEffect, useState, useEffect, useMemo } from "react";
 import { loose } from "../parse.ts";
 import { isEnter, Typed } from "./fields.tsx";
-import { daysOfMonth, figures, weekday, monthYear, shortWeekday, longDay, shortDate, weekStart } from "../locale.ts";
+import { categoriesIn, categoriesOf, sameCategory } from "../../../shared/categories.ts";
+import { wordsOf } from "../recipe-words.ts";
+import {
+  daysOfMonth,
+  figures,
+  inOrder,
+  weekday,
+  monthYear,
+  shortWeekday,
+  longDay,
+  shortDate,
+  weekStart,
+} from "../locale.ts";
 import { mealsCalendar } from "../../../shared/calendar.ts";
 import { useToday, dayKey, dayName } from "../days.ts";
 import { isIos } from "../device.ts";
 import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
-import { RecipeView, AddIngredients } from "./RecipeView.tsx";
-import { Sheet, useBack } from "./Sheet.tsx";
+import { NeedSheet } from "./PlanSheet.tsx";
+import { RecipeView } from "./RecipeView.tsx";
+import { AddIngredients } from "./AddIngredients.tsx";
+import { Sheet } from "./Sheet.tsx";
+import { useSome } from "./some.tsx";
+import { Tab, Tabs } from "./Tabs.tsx";
 import { along, t, many, titled } from "../words.ts";
-import { rich } from "./rich.tsx";
 
 const TURN = 60; // pixels a finger has to travel to change the days
 
@@ -93,7 +108,7 @@ function useDaysSwipe(off: boolean, turn: (by: 1 | -1) => void, now: string) {
 }
 
 /** The Meals tab: seven days from today on (a calendar week before that), each with its meals and a box to add one. */
-export function MealPlan({ listUid }: { listUid: string }) {
+export function MealPlan() {
   const d = S.useList();
   const today = useToday();
   const [from, setFrom] = useState(""); // the first day shown; none is today, whatever day that is
@@ -102,26 +117,9 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const [viewing, setViewing] = useState<S.Meal | null>(null);
   const [shopping, setShopping] = useState(false);
   const [calendar, setCalendar] = useState(false);
-  const [needFor, setNeedFor] = useState<{ recipe: S.Recipe; times: number } | null>(null); // just planned: what is needed for it
-  // Add to meal plan on a recipe leads here: the next tap on a day puts it there.
-  const [toPlan, setToPlan] = useState<S.ToPlan | null>(S.recipeToPlan);
-  useEffect(() => {
-    const p = S.takeRecipeToPlan();
-    if (!p) return;
-    setToPlan(p);
-    setViewing(null);
-    setAdding(null);
-  });
-  const placing = toPlan && d.recipes?.find(r => r.uid === toPlan.uid);
-  const noDay = () => {
-    setToPlan(null);
-    if (toPlan?.from !== "recipes") return;
-    S.showRecipe(toPlan.uid);
-    scrollTo(0, 0);
-  };
-  useBack(!!placing, noDay);
-  const planned = (recipe?: S.Recipe, times = 1) => {
-    if (recipe && (recipe.ingredients || recipe.partial)) setNeedFor({ recipe, times });
+  const [needFor, setNeedFor] = useState<S.Recipe | null>(null); // just planned: what is needed for it
+  const planned = (recipe?: S.Recipe) => {
+    if (recipe && (recipe.ingredients || recipe.partial)) setNeedFor(recipe);
   };
   const [y, m, date] = (from || today).split("-").map(Number),
     days = Array.from({ length: 7 }, (_, i) => new Date(y, m - 1, date + i));
@@ -130,8 +128,6 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const keys = days.map(dayKey),
     span = from ? t("{from} to {to}", { from: shortDate(days[0]), to: shortDate(days[6]) }) : t("This week");
   const meals = (d.meals ?? []).filter(m => keys.includes(m.day)).sort((a, b) => a.addedAt - b.addedAt);
-  const needNow = needFor && ((d.recipes ?? []).find(r => r.uid === needFor.recipe.uid) ?? needFor.recipe),
-    needText = needNow?.ingredients;
   const recipeOf = (m: S.Meal) => (d.recipes ?? []).find(r => r.uid === m.recipeUid);
   const withRecipes = meals.filter(m => recipeOf(m));
   // A recipe whose text is still on its way would leave its ingredients off the list without a word.
@@ -155,22 +151,6 @@ export function MealPlan({ listUid }: { listUid: string }) {
           </button>
         )}
       </div>
-      {placing && (
-        <div className="hint" role="status">
-          <span>
-            {rich("Choose a day for {placing}", {
-              placing: (
-                <b>
-                  <Typed>{placing.name}</Typed>
-                </b>
-              ),
-            })}
-          </span>
-          <button className="plain small" onClick={noDay}>
-            {t("Cancel")}
-          </button>
-        </div>
-      )}
       <div className="week-nav">
         <button className="icon small-icon" aria-label={t("7 days before")} onClick={() => turn(-1)}>
           <BackIcon size={18} />
@@ -194,12 +174,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
               mine = meals.filter(m => m.day === k),
               its = weekday(day);
             return (
-              <li
-                key={k}
-                className={["day", k === today ? "today" : k < today ? "past" : "", placing ? "place" : ""]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
+              <li key={k} className={k === today ? "day today" : k < today ? "day past" : "day"}>
                 <div className="day-head">
                   <h3 aria-level={2}>
                     {titled(its)} <span className="muted">{shortDate(day)}</span>
@@ -213,17 +188,8 @@ export function MealPlan({ listUid }: { listUid: string }) {
                   {adding !== k && (
                     <button
                       className="plain small with-icon"
-                      aria-label={
-                        placing
-                          ? t("Add {recipe} on {day}", { recipe: placing.name, day: its })
-                          : t("Add a meal on {day}", { day: its })
-                      }
-                      onClick={() => {
-                        if (!placing) return setAdding(k);
-                        S.putMeal({ day: k, recipeUid: placing.uid, text: placing.name });
-                        setToPlan(null);
-                        planned(placing, toPlan!.times);
-                      }}
+                      aria-label={t("Add a meal on {day}", { day: its })}
+                      onClick={() => setAdding(k)}
                     >
                       <PlusIcon size={14} /> {t("Add")}
                     </button>
@@ -232,7 +198,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
                 <ul className="plainlist day-meals">
                   {mine.map(m => (
                     <li key={m.uid} className="meal">
-                      {recipeOf(m) && !placing ? (
+                      {recipeOf(m) ? (
                         <button className="meal-name link" onClick={() => setViewing(m)}>
                           <Typed>{m.text}</Typed>
                         </button>
@@ -241,15 +207,13 @@ export function MealPlan({ listUid }: { listUid: string }) {
                           <Typed>{m.text}</Typed>
                         </span>
                       )}
-                      {!placing && (
-                        <button
-                          className="icon small-icon"
-                          aria-label={t("Remove {name} from the plan", { name: m.text })}
-                          onClick={() => S.deleteMeal(m)}
-                        >
-                          <CloseIcon size={16} />
-                        </button>
-                      )}
+                      <button
+                        className="icon small-icon"
+                        aria-label={t("Remove {name} from the plan", { name: m.text })}
+                        onClick={() => S.deleteMeal(m)}
+                      >
+                        <CloseIcon size={16} />
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -268,7 +232,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
           })}
         </ol>
       </div>
-      {withRecipes.length > 0 && !placing && (
+      {withRecipes.length > 0 && (
         <button className="primary week-shop" disabled={waitFor > 0} onClick={() => setShopping(true)}>
           {many(withRecipes.length, "Add to shopping list ({n} recipe)", "Add to shopping list ({n} recipes)")}
         </button>
@@ -283,8 +247,9 @@ export function MealPlan({ listUid }: { listUid: string }) {
           {d.state !== "offline" ? t("Loading…") : t("Connect to the internet to see earlier days.")}
         </p>
       ) : (
-        meals.length === 0 &&
-        !placing && <p className="muted">{t("No meals planned. Tap Add on a day, or Add to meal plan on a recipe.")}</p>
+        meals.length === 0 && (
+          <p className="muted">{t("No meals planned. Tap Add on a day, or Add to meal plan on a recipe.")}</p>
+        )
       )}
       <button className="plain small with-icon to-calendar" onClick={() => setCalendar(true)}>
         <OpenIcon size={16} /> {t("Calendar link")}
@@ -304,7 +269,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
       {calendar && <CalendarSheet meals={meals} onClose={() => setCalendar(false)} />}
       {viewing && recipeOf(viewing) && (
         <Sheet title={viewing.text} onClose={() => setViewing(null)}>
-          <RecipeView recipe={recipeOf(viewing)!} listUid={listUid} />
+          <RecipeView recipe={recipeOf(viewing)!} />
           <button
             className="plain small"
             onClick={() => S.showRecipe(viewing.recipeUid)}
@@ -314,36 +279,8 @@ export function MealPlan({ listUid }: { listUid: string }) {
           </button>
         </Sheet>
       )}
-      {needFor && (
-        <Sheet title={t("For {recipe}", { recipe: needFor.recipe.name })} onClose={() => setNeedFor(null)}>
-          <h3>{t("Add to the shopping list?")}</h3>
-          {!needText ? (
-            <p className="muted" role="status">
-              {needNow?.partial ? t("Loading…") : t("This recipe lists no ingredients.")}
-            </p>
-          ) : (
-            <AddIngredients
-              ask
-              listUid={listUid}
-              onDone={() => setNeedFor(null)}
-              groups={[
-                {
-                  rows: needText.split("\n").map((line, i) => ({
-                    id: String(i),
-                    line,
-                    factor: needFor.times,
-                    recipe: needFor.recipe.name,
-                    recipeUid: needFor.recipe.uid,
-                  })),
-                },
-              ]}
-            />
-          )}
-        </Sheet>
-      )}
-      {shopping && (
-        <WeekShop meals={withRecipes} recipeOf={recipeOf} listUid={listUid} onClose={() => setShopping(false)} />
-      )}
+      {needFor && <NeedSheet recipe={needFor} times={1} onClose={() => setNeedFor(null)} />}
+      {shopping && <WeekShop meals={withRecipes} recipeOf={recipeOf} onClose={() => setShopping(false)} />}
     </section>
   );
 }
@@ -433,20 +370,35 @@ function MonthSheet({
   );
 }
 
-/** Adding a meal: type to find a recipe, or keep the words as they are. */
+/**
+ * Adding a meal: any recipe, found by its name, categories or ingredients, or by a category picked; or the words as they
+ * are typed.
+ */
 function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; onDone: (planned?: S.Recipe) => void }) {
-  const [text, setText] = useState("");
-  const q = loose(text);
-  const hits = useMemo(
-    () =>
-      q
-        ? [
-            ...recipes.filter(r => loose(r.name).includes(q)),
-            ...recipes.filter(r => !loose(r.name).includes(q) && loose(r.tags).includes(q)),
-          ].slice(0, 6)
-        : [...recipes].sort((a, b) => b.at - a.at).slice(0, 6),
-    [q, recipes],
-  );
+  const d = S.useList(),
+    [text, setText] = useState(""),
+    [category, setCategory] = useState(""),
+    q = loose(text),
+    all = useMemo(() => categoriesIn(recipes), [recipes]);
+  const byName = useMemo(() => [...recipes].sort((a, b) => inOrder(a.name, b.name)), [recipes]);
+  /** Those made last, by the plan, until something is looked for. */
+  const lately = useMemo(() => {
+    const today = dayKey(new Date()),
+      made = new Map<string, string>();
+    for (const m of d.meals ?? [])
+      if (m.recipeUid && m.day <= today && m.day > (made.get(m.recipeUid) ?? "")) made.set(m.recipeUid, m.day);
+    return byName
+      .filter(r => made.has(r.uid))
+      .sort((a, b) => made.get(b.uid)!.localeCompare(made.get(a.uid)!))
+      .slice(0, 5);
+  }, [byName, d.meals]);
+  const hits = useMemo(() => {
+    const some = category ? byName.filter(r => categoriesOf(r.tags).some(c => sameCategory(c, category))) : byName;
+    if (!q) return some;
+    const named = some.filter(r => loose(r.name).includes(q));
+    return [...named, ...some.filter(r => !loose(r.name).includes(q) && wordsOf(r).includes(q))];
+  }, [q, category, byName]);
+  const [drawn, end] = useSome(hits, `${q} ${category}`);
   const pick = (r: S.Recipe) => {
     S.putMeal({ day, recipeUid: r.uid, text: r.name });
     onDone(r);
@@ -455,8 +407,17 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
     if (text.trim()) S.putMeal({ day, text: text.trim() });
     onDone();
   };
+  const row = (r: S.Recipe) => (
+    <li key={r.uid}>
+      <button onClick={() => pick(r)}>
+        <Typed>{r.name}</Typed>
+      </button>
+    </li>
+  );
+  const same = q ? hits.find(r => loose(r.name) === q) : undefined;
   return (
-    <div className="meal-add">
+    <Sheet title={t("Add a meal")} onClose={() => onDone()} close={t("Cancel")}>
+      <h3>{titled(longDay(new Date(`${day}T00:00`)))}</h3>
       <input
         autoFocus
         value={text}
@@ -465,31 +426,45 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
         aria-label={t("Meal")}
         maxLength={160}
         onKeyDown={e => {
-          if (isEnter(e)) {
-            const exact = hits.find(r => loose(r.name) === q);
-            exact ? pick(exact) : words();
-          }
-          if (e.key === "Escape") onDone();
+          if (isEnter(e)) same ? pick(same) : words();
         }}
       />
-      <ul className="plainlist hits">
-        {hits.map(r => (
-          <li key={r.uid}>
-            <button onClick={() => pick(r)}>
-              <Typed>{r.name}</Typed>
-            </button>
-          </li>
-        ))}
-        {text.trim() && !hits.some(r => loose(r.name) === q) && (
+      {all.length > 0 && (
+        <div className="tab-row">
+          <Tabs label={t("Category")} on={category}>
+            <Tab on={!category} name={t("All")} onPick={() => setCategory("")}>
+              {t("All")}
+            </Tab>
+            {all.map(c => (
+              <Tab
+                key={c.name}
+                on={category === c.name}
+                name={c.name}
+                onPick={() => setCategory(category === c.name ? "" : c.name)}
+              >
+                <Typed>{c.name}</Typed>
+              </Tab>
+            ))}
+          </Tabs>
+        </div>
+      )}
+      {!q && !category && lately.length > 0 && (
+        <>
+          <h3>{t("Recently made")}</h3>
+          <ul className="plainlist hits meal-hits">{lately.map(row)}</ul>
+          <h3>{t("All recipes")}</h3>
+        </>
+      )}
+      <ul className="plainlist hits meal-hits">
+        {text.trim() && !same && (
           <li>
             <button onClick={words}>{t("Add “{text}”", { text: text.trim() })}</button>
           </li>
         )}
+        {drawn.map(row)}
+        {end}
       </ul>
-      <button className="plain small" onClick={() => onDone()}>
-        {t("Cancel")}
-      </button>
-    </div>
+    </Sheet>
   );
 }
 
@@ -500,12 +475,10 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
 function WeekShop({
   meals,
   recipeOf,
-  listUid,
   onClose,
 }: {
   meals: S.Meal[];
   recipeOf: (m: S.Meal) => S.Recipe | undefined;
-  listUid: string;
   onClose: () => void;
 }) {
   // One block per recipe; planned twice, it is cooked twice and its amounts count twice.
@@ -535,7 +508,7 @@ function WeekShop({
   });
   return (
     <Sheet title={t("Add to shopping list")} onClose={onClose}>
-      <AddIngredients groups={groups} listUid={listUid} />
+      <AddIngredients groups={groups} />
     </Sheet>
   );
 }

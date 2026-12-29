@@ -210,9 +210,12 @@ export function ViewSheet({
   );
 }
 
-export function HelpSheet({ onClose }: { onClose: () => void }) {
+export function HelpSheet({ onTour, onClose }: { onTour: () => void; onClose: () => void }) {
   return (
     <Sheet title={t("Help")} onClose={onClose}>
+      <button className="chip small tour-again" onClick={onTour}>
+        {t("Take the tour")}
+      </button>
       <div className="help">
         <h3>{t("Plan")}</h3>
         <ul>
@@ -265,7 +268,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
           <li>
             {t("Add to list shows the ingredients first. Check the ones to buy. Those already on the list are marked.")}
           </li>
-          <li>{t("Add to meal plan opens Meals. Tap a day to add the recipe to it.")}</li>
+          <li>{t("Tap + beside a recipe to add it to your meal plan or shopping list.")}</li>
           <li>{t("When you rename an item from a recipe, the app asks if you want to update the recipe too.")}</li>
           <li>{t("Swipe left or right in Meals to see other days.")}</li>
           <li>{t("In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list.")}</li>
