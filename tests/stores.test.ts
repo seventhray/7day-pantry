@@ -874,6 +874,10 @@ try {
       choices.filter(c => c[1] === "true").join() === "Jar,true",
     JSON.stringify(choices),
   );
+  check(
+    "…and a check mark on that one alone",
+    (await bob.$$eval(".icon-choices .icon-chosen", es => es.map(e => e.parentElement!.ariaLabel).join())) === "Jar",
+  );
   await bob.click(".icon-choices button[aria-label='Star']");
   check("…a pick closes them", (await until(bob, () => true)) && !(await bob.$(".icon-choices")));
   await click(bob, "Done");

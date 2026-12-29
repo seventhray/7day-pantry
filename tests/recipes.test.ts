@@ -491,6 +491,21 @@ try {
   await ann.evaluate(() =>
     ([...document.querySelectorAll("[aria-label='Ingredients to keep'] .merge-side")][1] as HTMLElement).click(),
   );
+  check(
+    "…and the side that is kept has a check mark",
+    await ann
+      .waitForFunction(
+        () =>
+          [...document.querySelectorAll("[aria-label='Ingredients to keep'] .merge-side")]
+            .map(e => `${e.ariaPressed} ${!!e.querySelector("small .ico")}`)
+            .join() === "false false,true true",
+        { timeout: 3000 },
+      )
+      .then(
+        () => true,
+        () => false,
+      ),
+  );
   await choose("Chili Tacos", "Rename");
   await ann.waitForSelector("input[aria-label='New name for Chili Tacos']");
   await ann.evaluate(() =>

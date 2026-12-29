@@ -223,13 +223,39 @@ check("…and goes with the next tap", !(await p.$(".conn-pop")));
 // 1.4.1: the dot tells its states apart without color
 await menu(p, "Help");
 await sleep(400);
-const shapes = await p.$$eval(".help .dot", els =>
-  els.map(e => {
-    const s = getComputedStyle(e);
-    return `${s.backgroundImage !== "none" ? "half" : s.backgroundColor === "rgba(0, 0, 0, 0)" ? "hollow" : "full"}`;
-  }),
+// Drawn in black, as large as each other: how much of each is ink, and whether there is any in the middle.
+const ink = await p.$$eval(".help .dot", async els =>
+  Promise.all(
+    els.map(async e => {
+      const svg = e.cloneNode(true) as SVGElement;
+      for (const [k, v] of Object.entries({
+        xmlns: "http://www.w3.org/2000/svg",
+        width: "64",
+        height: "64",
+        color: "#000",
+      }))
+        svg.setAttribute(k, v);
+      const img = new Image();
+      img.src = "data:image/svg+xml," + encodeURIComponent(svg.outerHTML);
+      await img.decode();
+      const c = Object.assign(document.createElement("canvas"), { width: 64, height: 64 }).getContext("2d")!;
+      c.drawImage(img, 0, 0);
+      const px = c.getImageData(0, 0, 64, 64).data,
+        full = (x: number, y: number) => px[(y * 64 + x) * 4 + 3]! > 128;
+      let n = 0;
+      for (let i = 3; i < px.length; i += 4) if (px[i]! > 128) n++;
+      return { share: Math.round((n / 4096) * 100), left: full(20, 32), right: full(44, 32) };
+    }),
+  ),
 );
-check("the dot has a shape for each state", shapes.join() === "full,half,hollow", shapes.join());
+check(
+  "the dot has a shape for each state: full, half and a ring of dots",
+  ink.length === 3 &&
+    ink.map(x => `${x.left} ${x.right}`).join() === "true true,true false,false false" &&
+    ink[0]!.share > ink[1]!.share * 1.3 &&
+    ink[1]!.share > ink[2]!.share * 1.3,
+  JSON.stringify(ink),
+);
 await p.$eval(".help .dot", e => e.scrollIntoView({ block: "center" }));
 await sleep(200);
 await p.screenshot({ path: fileURLToPath(new URL("./screens/a11y-dots.png", import.meta.url)) });

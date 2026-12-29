@@ -221,8 +221,8 @@ export function ListScreen() {
       : undefined;
     return estimate(x, o ?? storeInfo(x).pick?.offer, paid.get(x.uid));
   };
-  // The dot by the list names: green when connected with everything saved, blue while connecting or saving, grey
-  // offline. The status, on a tap of the dot: a short popup that goes by itself.
+  // The dot by the list names: full when connected with everything saved, half while connecting or saving, a ring of
+  // dots offline (SyncMark in icons.tsx). The status, on a tap of the dot: a short popup that goes by itself.
   const [scanId, setScanId] = useState(""); // the receipt whose sheet is open, "" for a new one
   const scanNotes = (
     <ScanNotes
@@ -238,7 +238,7 @@ export function ListScreen() {
   const checked = t("Last synced {time}.", { time: S.ago(d.confirmedAt) });
   const stale = d.confirmedAt ? checked : "";
   const kept = waiting && `${waiting}.`;
-  const conn = DEMO
+  const conn: { cls: "ok" | "busy" | "off"; text: string } = DEMO
     ? { cls: "ok", text: t("This is a demo. Changes aren't saved.") }
     : d.state === "online" && !d.synced
       ? { cls: "busy", text: d.trouble || t("Syncing…") }

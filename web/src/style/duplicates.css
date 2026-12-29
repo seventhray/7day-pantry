@@ -104,6 +104,11 @@ h4 {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
+.merge-side small .ico {
+  display: inline-block;
+  vertical-align: -0.15em;
+  color: var(--accent);
+}
 .merge-side small {
   font-size: max(0.75rem, 11px);
   font-weight: 600;

@@ -1220,6 +1220,15 @@ check(
 );
 await bob.screenshot({ path: SHOTS + "16-select.png" });
 await clickText(bob, "Move");
+await bob.waitForSelector(".select-actions button.on");
+check(
+  "…and the action that is open is filled in, not only in another color",
+  await bob.$$eval(".select-actions button", bs => {
+    const all = bs.map(b => ({ open: b.ariaExpanded === "true", ground: getComputedStyle(b).backgroundColor })),
+      open = all.filter(b => b.open);
+    return open.length === 1 && !all.some(b => !b.open && b.ground === open[0]!.ground);
+  }),
+);
 await bob.evaluate(() =>
   (
     [...document.querySelectorAll(".select-pick button")].find(b => b.textContent === "Party") as HTMLButtonElement

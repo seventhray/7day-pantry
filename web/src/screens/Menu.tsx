@@ -24,6 +24,7 @@ import {
   BookIcon,
   ListIcon,
   CopiesIcon,
+  SyncMark,
 } from "./icons.tsx";
 import { ImportSheet } from "./Import.tsx";
 import { Sheet } from "./Sheet.tsx";
@@ -292,8 +293,15 @@ export function HelpSheet({ onTour, onClose }: { onTour: () => void; onClose: ()
         <h3>{t("Syncing")}</h3>
         <ul>
           <li>
-            <span className="dot ok" /> {t("Green: saved.")} <span className="dot busy" />{" "}
-            {t("Blue: connecting or saving.")} <span className="dot off" /> {t("Gray: offline.")}
+            <div>
+              <SyncMark is="ok" /> {t("Saved.")}
+            </div>
+            <div>
+              <SyncMark is="busy" /> {t("Connecting or saving.")}
+            </div>
+            <div>
+              <SyncMark is="off" /> {t("Offline.")}
+            </div>
           </li>
           <li>{t("Lists work offline. Changes sync when you're back online.")}</li>
         </ul>

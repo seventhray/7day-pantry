@@ -2975,6 +2975,7 @@ msgid "Connecting…"
 msgstr "연결하는 중…"
 
 #: screens/ListScreen.tsx
+#: screens/Menu.tsx
 msgid "Offline."
 msgstr "오프라인입니다."
 
@@ -3810,16 +3811,12 @@ msgid "Syncing"
 msgstr "동기화"
 
 #: screens/Menu.tsx
-msgid "Green: saved."
-msgstr "초록: 저장됨."
+msgid "Saved."
+msgstr "저장됨."
 
 #: screens/Menu.tsx
-msgid "Blue: connecting or saving."
-msgstr "파랑: 연결 중이거나 저장 중."
-
-#: screens/Menu.tsx
-msgid "Gray: offline."
-msgstr "회색: 오프라인."
+msgid "Connecting or saving."
+msgstr "연결 중이거나 저장 중."
 
 #: screens/Menu.tsx
 msgid "Lists work offline. Changes sync when you're back online."

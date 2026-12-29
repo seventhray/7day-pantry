@@ -16,7 +16,7 @@ with axe in light and dark, set the text wider, and go through it by Tab.
 | 1.3.3 Instructions | None depends on shape or place alone. Read through |
 | 1.3.4 Orientation | It turns with the device. Read in the code |
 | 1.3.5 Purpose of a field | A person's own first name and email are marked, so the device can fill them in. Read in the code |
-| 1.4.1 Color | The dot for the connection has a shape for each state. Links in text are underlined. test:a11y-more |
+| 1.4.1 Color | Every state has a shape, a mark or a word beside its color: the dot for the connection is full, half or a ring of dots, and what is chosen is filled in or has a check mark or a thicker edge. Links in text are underlined. test:a11y-more, tests/stores.test.ts, tests/recipes.test.ts, tests/ui.test.ts |
 | 1.4.2 Sound | There is none. |
 | 1.4.3 Contrast of text | 4.5:1 in every color theme. axe, tests/colors.test.ts |
 | 1.4.4 Larger text | Up to 200%, in the app or by the device. test:textsize |

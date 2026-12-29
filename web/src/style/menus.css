@@ -146,23 +146,6 @@ a.menu-item {
   display: inline-block;
   vertical-align: -3px;
 }
-.dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  vertical-align: 0;
-  outline: 2px solid var(--muted);
-  outline-offset: -1px;
-}
-.dot.ok {
-  background: var(--fresh);
-  outline: none;
-}
-.dot.busy {
-  background: linear-gradient(90deg, var(--live) 50%, transparent 50%);
-  outline-color: var(--live);
-}
 .backdrop.top {
   z-index: 20;
 }

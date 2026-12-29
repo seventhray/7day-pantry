@@ -4,7 +4,7 @@ import type { Section } from "../overlay.ts";
 import { sectionName } from "../section-names.ts";
 import * as S from "../store.ts";
 import { t } from "../words.ts";
-import { Svg } from "./icons.tsx";
+import { CheckIcon, Svg } from "./icons.tsx";
 import { Sheet } from "./Sheet.tsx";
 
 /** The household's choice is kept by these names. In the order of the sheet: food first, by where it is in a store. */
@@ -152,6 +152,11 @@ export function IconSheet({ of, onClose }: { of: Section; onClose: () => void })
             }}
           >
             <Drawn icon={icon} size={24} />
+            {icon === now && (
+              <span className="icon-chosen">
+                <CheckIcon size={12} />
+              </span>
+            )}
           </button>
         ))}
       </div>

@@ -2975,6 +2975,7 @@ msgid "Connecting…"
 msgstr "Đang kết nối…"
 
 #: screens/ListScreen.tsx
+#: screens/Menu.tsx
 msgid "Offline."
 msgstr "Ngoại tuyến."
 
@@ -3810,16 +3811,12 @@ msgid "Syncing"
 msgstr "Đồng bộ"
 
 #: screens/Menu.tsx
-msgid "Green: saved."
-msgstr "Xanh lá: đã lưu."
+msgid "Saved."
+msgstr "Đã lưu."
 
 #: screens/Menu.tsx
-msgid "Blue: connecting or saving."
-msgstr "Xanh dương: đang kết nối hoặc đang lưu."
-
-#: screens/Menu.tsx
-msgid "Gray: offline."
-msgstr "Xám: ngoại tuyến."
+msgid "Connecting or saving."
+msgstr "Đang kết nối hoặc đang lưu."
 
 #: screens/Menu.tsx
 msgid "Lists work offline. Changes sync when you're back online."

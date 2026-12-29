@@ -3001,6 +3001,7 @@ msgid "Connecting…"
 msgstr "കണക്റ്റ് ചെയ്യുന്നു…"
 
 #: screens/ListScreen.tsx
+#: screens/Menu.tsx
 msgid "Offline."
 msgstr "ഓഫ്‌ലൈൻ."
 
@@ -3843,16 +3844,12 @@ msgid "Syncing"
 msgstr "സിങ്ക്"
 
 #: screens/Menu.tsx
-msgid "Green: saved."
-msgstr "പച്ച: സേവ് ചെയ്തു."
+msgid "Saved."
+msgstr "സേവ് ചെയ്തു."
 
 #: screens/Menu.tsx
-msgid "Blue: connecting or saving."
-msgstr "നീല: കണക്റ്റ് ചെയ്യുന്നു അല്ലെങ്കിൽ സേവ് ചെയ്യുന്നു."
-
-#: screens/Menu.tsx
-msgid "Gray: offline."
-msgstr "ചാരനിറം: ഓഫ്‌ലൈൻ."
+msgid "Connecting or saving."
+msgstr "കണക്റ്റ് ചെയ്യുന്നു അല്ലെങ്കിൽ സേവ് ചെയ്യുന്നു."
 
 #: screens/Menu.tsx
 msgid "Lists work offline. Changes sync when you're back online."

@@ -134,6 +134,28 @@ check(
   (await p.evaluate(() => (window as any).android.acts.length)) === 0,
 );
 
+// With a store picked, one for another store: gray, and named, so that the gray isn't the only sign
+await store(`
+  const list = app.cache.lists[0].uid;
+  S.addStore("Corner Shop"); S.addStore("Bean House");
+  const { shown } = await import("/src/store/shown.ts");
+  const at = n => shown().stores.find(s => s.name === n).uid;
+  S.linkOption("Coffee beans", at("Bean House"), "", ""); S.linkOption("Whole milk", at("Bean House"), "", "");
+  S.pickStore(list, at("Corner Shop"));
+`);
+check(
+  "an item for another store names that store, after its own note",
+  await when(s => {
+    const all = words(s.shop?.lines);
+    return (
+      /Coffee beans Bean House/.test(all) && /Whole milk organic · Bean House/.test(all) && /Bananas ×6(,|$)/.test(all)
+    );
+  }),
+  words((await shown())?.shop?.lines),
+);
+await store(`S.pickStore(app.cache.lists[0].uid, "");`);
+check("…and doesn't with all stores", await when(s => !words(s.shop?.lines).includes("Bean House")));
+
 // Meals
 await store(`
   const day = n => { const t = new Date(); t.setDate(t.getDate() + n); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); };

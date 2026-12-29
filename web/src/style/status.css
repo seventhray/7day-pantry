@@ -6,27 +6,23 @@
   place-items: center;
   flex: none;
 }
-.conn::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--muted);
+/* Each state has its own shape beside its own color (SyncMark in icons.tsx). Help shows the same ones. */
+.dot {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  flex: none;
+  overflow: visible;
+  vertical-align: -0.15em;
+  color: var(--muted);
 }
-.conn.ok::before {
-  background: var(--fresh);
-} /* no glow: when all is well it is not the thing to look at */
-/* Each state has its own shape beside its own color: full, half and hollow. Help shows the same ones (menus.css, .dot). */
-.conn.busy::before {
-  background: linear-gradient(90deg, var(--live) 50%, transparent 50%);
-  outline: 2px solid var(--live);
-  outline-offset: -1px;
+.dot.ok {
+  color: var(--fresh);
+}
+.dot.busy {
+  color: var(--live);
+}
+.conn .dot.busy {
   animation: pulse 1.2s ease-in-out infinite;
-}
-.conn.off::before {
-  background: none;
-  outline: 2px solid var(--muted);
-  outline-offset: -1px;
 }
 @keyframes pulse {
   50% {
@@ -34,7 +30,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .conn.busy::before {
+  .conn .dot.busy {
     animation: none;
   }
 }

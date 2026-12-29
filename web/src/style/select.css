@@ -76,8 +76,9 @@
   padding: 0 calc(var(--u) * 4);
 }
 .select-actions button.on {
+  background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--on-accent);
 }
 .select-actions button:disabled {
   opacity: 0.4;

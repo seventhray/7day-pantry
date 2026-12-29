@@ -5,6 +5,15 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.24.2, December 29, 2026
+
+Changed:
+
+- The dot for the connection is larger, and each state has its own shape: a full circle for saved, a half-filled one for connecting or
+  saving, and a ring of dots for offline. Help shows them.
+- The chosen section icon and the side kept in a recipe merge have a check mark. With items selected, the open action is filled in.
+- A widget on the home screen names the store of an item for another store.
+
 ## 1.24.1, December 29, 2026
 
 Fixed:

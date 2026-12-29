@@ -7,7 +7,7 @@ import { Typed } from "./fields.tsx";
 import { inOrder, listOf } from "../locale.ts";
 import * as S from "../store.ts";
 import { Sheet } from "./Sheet.tsx";
-import { DownIcon } from "./icons.tsx";
+import { CheckIcon, DownIcon } from "./icons.tsx";
 import { recipeMatcher, type Found } from "../../../shared/recipe-match.ts";
 import { changed, differing, merge, newCategories, type Part, type Take, type Takes } from "../merge.ts";
 import { mended } from "../repair.ts";
@@ -545,7 +545,9 @@ export function MergeParts({
             aria-pressed={take === v || take === "both"}
             onClick={() => onTake(part, v)}
           >
-            <small>{title}</small>
+            <small>
+              {title} {(take === v || take === "both") && <CheckIcon size={14} />}
+            </small>
             <span className={long && all !== part ? "merge-text short" : "merge-text"}>
               {listed ? lines.join("\n") || t("Nothing more") : whole}
             </span>

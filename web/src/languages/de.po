@@ -3001,6 +3001,7 @@ msgid "Connecting…"
 msgstr "Verbindung wird hergestellt…"
 
 #: screens/ListScreen.tsx
+#: screens/Menu.tsx
 msgid "Offline."
 msgstr "Offline."
 
@@ -3843,16 +3844,12 @@ msgid "Syncing"
 msgstr "Synchronisierung"
 
 #: screens/Menu.tsx
-msgid "Green: saved."
-msgstr "Grün: gespeichert."
+msgid "Saved."
+msgstr "Gespeichert."
 
 #: screens/Menu.tsx
-msgid "Blue: connecting or saving."
-msgstr "Blau: Verbindung oder Speichern läuft."
-
-#: screens/Menu.tsx
-msgid "Gray: offline."
-msgstr "Grau: offline."
+msgid "Connecting or saving."
+msgstr "Verbindung oder Speichern läuft."
 
 #: screens/Menu.tsx
 msgid "Lists work offline. Changes sync when you're back online."

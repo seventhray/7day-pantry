@@ -276,6 +276,8 @@ again. The devices send what the copy lacks: each keeps its last 500 changes for
 - **Sizes** are counted in `--u` (`web/src/style/theme.css`), which grows half as fast as the text. The text goes from 70% to 200%, and
   `npm run test:textsize` looks for anything cut off.
 - **Colors** come from three choices: brightness, color theme and accent (`web/src/colors.ts`). Text keeps 4.5:1 in all of them.
+- **Never by color alone.** Every state can be told apart without color, by a shape, a mark or a word: a check mark on what is chosen, a
+  ring of dots for offline, "New" on a new item. A new state gets its shape, mark or word along with its color.
 - **Accessibility:** WCAG 2.2 AA, requirement by requirement in [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md). Everything works by keyboard, and rows can be moved without dragging.
 
 ### In other countries

@@ -3002,6 +3002,7 @@ msgid "Connecting…"
 msgstr "कनेक्ट हो रहा है…"
 
 #: screens/ListScreen.tsx
+#: screens/Menu.tsx
 msgid "Offline."
 msgstr "ऑफ़लाइन।"
 
@@ -3844,16 +3845,12 @@ msgid "Syncing"
 msgstr "सिंक हो रहा है"
 
 #: screens/Menu.tsx
-msgid "Green: saved."
-msgstr "हरा: सेव हो गया।"
+msgid "Saved."
+msgstr "सेव हो गया।"
 
 #: screens/Menu.tsx
-msgid "Blue: connecting or saving."
-msgstr "नीला: कनेक्ट या सेव हो रहा है।"
-
-#: screens/Menu.tsx
-msgid "Gray: offline."
-msgstr "ग्रे: ऑफ़लाइन।"
+msgid "Connecting or saving."
+msgstr "कनेक्ट या सेव हो रहा है।"
 
 #: screens/Menu.tsx
 msgid "Lists work offline. Changes sync when you're back online."

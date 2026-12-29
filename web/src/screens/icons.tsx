@@ -68,6 +68,21 @@ export const CheckIcon = (p: P) => (
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </Svg>
 );
+/** Whether all is saved, by its shape and not only its color: full, half, and a ring of dots with nothing in it. */
+export const SyncMark = ({ is }: { is: "ok" | "busy" | "off" }) => (
+  <svg className={`dot ${is}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden>
+    {is === "ok" ? (
+      <circle cx="8" cy="8" r="8" fill="currentColor" stroke="none" />
+    ) : is === "busy" ? (
+      <>
+        <circle cx="8" cy="8" r="7" strokeWidth="2" />
+        <path d="M8 1a7 7 0 0 0 0 14z" fill="currentColor" stroke="none" />
+      </>
+    ) : (
+      <circle cx="8" cy="8" r="6.5" strokeWidth="3" strokeLinecap="round" pathLength="80" strokeDasharray="0 10" />
+    )}
+  </svg>
+);
 export const OpenIcon = (p: P) => (
   <Svg {...p}>
     <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />

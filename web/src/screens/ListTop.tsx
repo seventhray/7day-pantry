@@ -6,7 +6,7 @@ import * as S from "../store.ts";
 import { many, t } from "../words.ts";
 import type { SheetName } from "./BottomBar.tsx";
 import { Typed } from "./fields.tsx";
-import { DownIcon, PlusIcon, ViewIcon } from "./icons.tsx";
+import { DownIcon, PlusIcon, SyncMark, ViewIcon } from "./icons.tsx";
 import { Tab, Tabs } from "./Tabs.tsx";
 
 type Named = { uid: string; name: string };
@@ -94,7 +94,7 @@ export function StoreTabs({
 }
 
 /** Whether everything is saved: a dot, and the words once it is tapped. */
-export function SyncDot({ cls, text }: { cls: string; text: string }) {
+export function SyncDot({ cls, text }: { cls: "ok" | "busy" | "off"; text: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -113,7 +113,9 @@ export function SyncDot({ cls, text }: { cls: string; text: string }) {
         title={text}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-      />
+      >
+        <SyncMark is={cls} />
+      </button>
       {open && (
         <p className="conn-pop" role="status">
           {text}

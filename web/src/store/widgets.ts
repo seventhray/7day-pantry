@@ -17,7 +17,7 @@ import { shown } from "./shown.ts";
 import { verify } from "./start.ts";
 import { pickedStore } from "./stores.ts";
 import { oneTab, setTab, showRecipe, startTrip, trip, wantAdd } from "./tabs.ts";
-import { t } from "../words.ts";
+import { commas, t } from "../words.ts";
 import { sectionName } from "../section-names.ts";
 
 type Kind = "shop" | "meals" | "cook";
@@ -73,15 +73,19 @@ function shopping(d: ReturnType<typeof shown>) {
   const store = d.stores.find(s => s.uid === pickedStore(list.uid, list.storeUid)),
     mine = d.items.filter(x => x.listUid === list.uid),
     open = mine.filter(x => !x.checked || still.has(x.uid)),
-    { here, others } = forStore(open, lookup(d), store?.uid ?? ""),
+    ix = lookup(d),
+    { here, others } = forStore(open, ix, store?.uid ?? ""),
     gray = new Set(loadTheme().rows === "spacious" ? others : []),
     since = trip()?.since ?? Infinity,
     cart = mine.filter(x => x.checked && !still.has(x.uid) && x.checkAt >= since).sort((a, b) => b.checkAt - a.checkAt);
+  // Gray alone doesn't tell that an item is for another store: its line names the store, as on the page.
+  const sold = (x: (typeof mine)[number]) =>
+    commas(...d.stores.filter(s => ix.options.get(x.key)?.some(o => o.storeUid === s.uid)).map(s => s.name));
   const line = (x: (typeof mine)[number]): Line => ({
     uid: x.uid,
     name: x.name,
     qty: amount(x.qty, x.unit),
-    note: x.note,
+    note: gray.has(x) ? [x.note, sold(x)].filter(Boolean).join(" · ") : x.note,
     done: x.checked,
     ...(gray.has(x) ? { away: true as const } : {}),
   });
