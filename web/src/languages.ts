@@ -7,30 +7,62 @@ import type { Forms, Words } from "./words.ts";
 
 type Own = {
   /** In the language itself, as people look for it. */ name: string;
+  /** Of the countries where most of those who grew up with it live, up to three, by the variety the app has. */ flags: string;
   texts: () => Promise<{ default: Words; form: Forms }>;
   /** Its words for amounts, foods and times (shared/speech.ts). Without them the app reads those in English. */
   speech?: () => Promise<{ speech: Speech }>;
 };
 export const OTHERS = {
-  es: { name: "Español", texts: () => import("./languages/es.po"), speech: () => import("./languages/es.ts") },
-  fr: { name: "Français", texts: () => import("./languages/fr.po"), speech: () => import("./languages/fr.ts") },
-  de: { name: "Deutsch", texts: () => import("./languages/de.po"), speech: () => import("./languages/de.ts") },
-  it: { name: "Italiano", texts: () => import("./languages/it.po"), speech: () => import("./languages/it.ts") },
+  es: {
+    flags: "🇪🇸🇲🇽🇨🇴",
+    name: "Español",
+    texts: () => import("./languages/es.po"),
+    speech: () => import("./languages/es.ts"),
+  },
+  fr: {
+    flags: "🇫🇷🇨🇦🇧🇪",
+    name: "Français",
+    texts: () => import("./languages/fr.po"),
+    speech: () => import("./languages/fr.ts"),
+  },
+  de: {
+    flags: "🇩🇪🇦🇹🇨🇭",
+    name: "Deutsch",
+    texts: () => import("./languages/de.po"),
+    speech: () => import("./languages/de.ts"),
+  },
+  it: {
+    flags: "🇮🇹🇨🇭",
+    name: "Italiano",
+    texts: () => import("./languages/it.po"),
+    speech: () => import("./languages/it.ts"),
+  },
   "pt-BR": {
+    flags: "🇧🇷",
     name: "Português (Brasil)",
     texts: () => import("./languages/pt-BR.po"),
     speech: () => import("./languages/pt-BR.ts"),
   },
-  hi: { name: "हिन्दी", texts: () => import("./languages/hi.po"), speech: () => import("./languages/hi.ts") },
-  ml: { name: "മലയാളം", texts: () => import("./languages/ml.po"), speech: () => import("./languages/ml.ts") },
+  hi: {
+    flags: "🇮🇳",
+    name: "हिन्दी",
+    texts: () => import("./languages/hi.po"),
+    speech: () => import("./languages/hi.ts"),
+  },
+  ml: {
+    flags: "🇮🇳",
+    name: "മലയാളം",
+    texts: () => import("./languages/ml.po"),
+    speech: () => import("./languages/ml.ts"),
+  },
 } satisfies Record<string, Own>;
 
 export type Language = "en" | keyof typeof OTHERS;
 export const LANGUAGES = [
-  { code: "en" as Language, name: "English" },
-  ...Object.entries<Own>(OTHERS).map(([code, { name }]) => ({ code: code as Language, name })),
+  { code: "en" as Language, flags: "🇺🇸🇬🇧🇨🇦", name: "English" },
+  ...Object.entries<Own>(OTHERS).map(([code, { flags, name }]) => ({ code: code as Language, flags, name })),
 ];
 export const ownOf = (l: string): Own | undefined =>
   l === MADE_UP
-    ? { name: l, texts: () => import(/* @vite-ignore */ `/src/languages/${MADE_UP}.po?import`) }
+    ? { name: l, flags: "", texts: () => import(/* @vite-ignore */ `/src/languages/${MADE_UP}.po?import`) }
     : (OTHERS as Record<string, Own>)[l];

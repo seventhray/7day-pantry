@@ -957,7 +957,7 @@ msgstr "Fermer"
 #: screens/AddBox.tsx
 #: screens/Import.tsx
 #: screens/Receipt.tsx
-msgid "on the list"
+msgid "on list"
 msgstr "sur la liste"
 
 #: screens/AddBox.tsx
@@ -2918,30 +2918,6 @@ msgid "Offline."
 msgstr "Hors connexion."
 
 #: screens/ListScreen.tsx
-#: screens/Lists.tsx
-msgid "New list"
-msgstr "Nouvelle liste"
-
-#: screens/ListScreen.tsx
-#: screens/Receipt.tsx
-#: screens/Stores.tsx
-msgid "Store"
-msgstr "Magasin"
-
-#: screens/ListScreen.tsx
-msgid "All stores"
-msgstr "Tous les magasins"
-
-#: screens/ListScreen.tsx
-#: screens/Stores.tsx
-msgid "Add a store"
-msgstr "Ajouter un magasin"
-
-#: screens/ListScreen.tsx
-msgid "View options"
-msgstr "Options d'affichage"
-
-#: screens/ListScreen.tsx
 #, python-brace-format
 msgid "{n} item added while shopping"
 msgid_plural "{n} items added while shopping"
@@ -3121,6 +3097,39 @@ msgstr "pas vendu à {store}"
 msgid "for another store"
 msgstr "pour un autre magasin"
 
+#: screens/ListTop.tsx
+msgid "View options"
+msgstr "Options d'affichage"
+
+#: screens/ListTop.tsx
+#: screens/Lists.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} article"
+msgstr[1] "{n} articles"
+
+#: screens/ListTop.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "Magasin"
+
+#: screens/ListTop.tsx
+msgid "All stores"
+msgstr "Tous les magasins"
+
+#: screens/ListTop.tsx
+msgctxt "stores"
+msgid "All"
+msgstr "Tous"
+
+#: screens/ListTop.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "Ajouter un magasin"
+
 #: screens/Lists.tsx
 #, python-brace-format
 msgid "Name of the list {list}"
@@ -3130,6 +3139,18 @@ msgstr "Nom de la liste {list}"
 #, python-brace-format
 msgid "Store for {list}"
 msgstr "Magasin pour {list}"
+
+#: screens/Lists.tsx
+msgid "Empty"
+msgstr "Vide"
+
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "Nouvelle liste"
+
+#: screens/Lists.tsx
+msgid "Edit lists"
+msgstr "Modifier les listes"
 
 #: screens/Lists.tsx
 #: screens/Menu.tsx
@@ -3179,8 +3200,8 @@ msgid "{from} to {to}"
 msgstr "{from} – {to}"
 
 #: screens/Meals.tsx
-msgid "Next week"
-msgstr "7 prochains jours"
+msgid "This week"
+msgstr "Cette semaine"
 
 #: screens/Meals.tsx
 #, python-brace-format
@@ -4612,7 +4633,7 @@ msgstr "Nouveaux sur ce ticket"
 
 #: screens/Receipt.tsx
 #: screens/RecipeView.tsx
-msgid "On the list"
+msgid "On list"
 msgstr "Sur la liste"
 
 #: screens/Receipt.tsx
@@ -4691,7 +4712,7 @@ msgstr "Plus de fois"
 
 #: screens/RecipeView.tsx
 #, python-brace-format
-msgid "On the list: {as}"
+msgid "On list: {as}"
 msgstr "Sur la liste : {as}"
 
 #: screens/RecipeView.tsx
@@ -5210,13 +5231,6 @@ msgid "{n} item at {store}"
 msgid_plural "{n} items at {store}"
 msgstr[0] "{n} article, {store}"
 msgstr[1] "{n} articles, {store}"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} item"
-msgid_plural "{n} items"
-msgstr[0] "{n} article"
-msgstr[1] "{n} articles"
 
 #: screens/Trip.tsx
 #, python-brace-format

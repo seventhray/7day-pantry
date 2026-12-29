@@ -773,6 +773,20 @@ export function forStore(items: Item[], ix: Pick<Lookup, "options" | "notAt">, s
     };
   return { here: sold.filter(isHere), others: sold.filter(x => !isHere(x)) };
 }
+/**
+ * How many items each store would show that are still to get. 0 for one that none of them has a product or a price at:
+ * what can be bought anywhere is no reason to go there.
+ */
+export function leftAt(items: Item[], ix: Pick<Lookup, "options" | "offers" | "notAt">, storeUids: string[]) {
+  const open = items.filter(x => !x.checked);
+  return new Map(
+    storeUids.map(uid => {
+      const { here } = forStore(open, ix, uid),
+        own = here.some(x => [ix.options, ix.offers].some(of => of.get(x.key)?.some(o => o.storeUid === uid)));
+      return [uid, own ? here.length : 0];
+    }),
+  );
+}
 
 export function groupBy<T>(xs: T[], key: (x: T) => string) {
   const m = new Map<string, T[]>();

@@ -75,6 +75,31 @@
 .group h3 {
   margin: calc(var(--u) * 12) calc(var(--u) * 4) calc(var(--u) * 4);
 }
+/* A section's icon, on a tint of the accent. Compact has it bare, so that the heading is no taller than its words. */
+.group h3:has(> .sec-icon) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  margin-block: calc(var(--u) * 10) calc(var(--u) * 4);
+}
+.sec-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  border-radius: var(--small-radius);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--accent);
+}
+[data-rows="compact"] .group h3:has(> .sec-icon) {
+  margin-block: calc(var(--u) * 8) 3px;
+}
+[data-rows="compact"] .sec-icon {
+  width: auto;
+  height: auto;
+  background: none;
+}
 /* On the line of the first section's name, which goes onto a second line where a language's words need the room. The
    box is no taller than that line, or the first item would have to make room too: the buttons stand out of it. */
 .list-tools:has(+ .group) {
@@ -85,6 +110,14 @@
 }
 [data-rows="compact"] .list-tools:has(+ .group) {
   margin-top: -5px;
+}
+/* In the middle of a line that an icon makes taller. */
+:root:not([data-rows="compact"], [data-fit="tight"]) .list-tools:has(+ .group .sec-icon) {
+  margin-top: calc(var(--u) * 4);
+}
+/* Their taps' margin is upward: the first item begins right below. */
+.list-tools:has(+ .group .sec-icon) .plain.small::after {
+  inset-block: calc(var(--u) * -12) calc(var(--u) * -4);
 }
 [data-fit="tight"] .list-tools:has(+ .group) {
   float: none;

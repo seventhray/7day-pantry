@@ -1,0 +1,150 @@
+/* The list's name as the page's title, and rows of words that pick what is on screen (screens/Tabs.tsx). */
+.list-top {
+  align-items: end;
+}
+/* As high as the titles of Meals and Recipes. */
+.list-top > .page-title {
+  margin: calc(var(--u) * 10) 0 calc(var(--u) * -2);
+}
+.list-name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  max-width: 100%;
+  padding: calc(var(--u) * 6) 0;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.list-name::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -4) calc(var(--u) * -8);
+}
+.list-name .ico {
+  flex: none;
+  color: var(--accent);
+  margin-top: calc(var(--u) * 4);
+}
+.tab-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  border-bottom: 1px solid var(--line);
+}
+.tab-row > .conn {
+  margin-inline-start: auto;
+}
+/* Sideways only: with overflow-x alone the row scrolls up and down as well, and on an iPhone it could be pulled out of
+  its place. */
+.tabs {
+  display: flex;
+  gap: calc(var(--u) * 20);
+  flex: 1;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding-inline-end: calc(var(--u) * 28);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  --way: to right;
+  --cut: 0px;
+  -webkit-mask-image: linear-gradient(var(--way), transparent, #000 var(--cut) calc(100% - 28px), transparent);
+  mask-image: linear-gradient(var(--way), transparent, #000 var(--cut) calc(100% - 28px), transparent);
+}
+/* Scrolled: some of it is cut off at the start as well. */
+.tabs[data-past] {
+  --cut: 28px;
+}
+[dir="rtl"] .tabs {
+  --way: to left;
+}
+.tab {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 12) 0 calc(var(--u) * 10);
+  border-bottom: calc(var(--u) * 3) solid transparent;
+  font-size: max(0.92rem, 11px);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--u) * -10);
+}
+.tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+.tab-name[data-count]::after {
+  content: attr(data-count);
+  margin-inline-start: calc(var(--u) * 4);
+  font-size: 0.92em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.tab[aria-pressed="true"] > .tab-name::after {
+  color: inherit;
+}
+.tab.more {
+  align-items: center;
+  color: var(--accent);
+}
+/* The lists, to pick one. */
+.list-picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list-picks > li {
+  border-bottom: 1px solid var(--line);
+}
+.list-pick {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  width: 100%;
+  padding: calc(var(--u) * 14) 0;
+  text-align: start;
+}
+.list-pick > .ico {
+  flex: none;
+  color: var(--accent);
+}
+.list-pick > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.list-pick:not([aria-current]) > .ico {
+  visibility: hidden;
+}
+.list-pick[aria-current] > :nth-child(2) {
+  font-weight: 650;
+}
+.list-pick > .muted {
+  font-size: max(0.85rem, 11px);
+}
+.list-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 8) calc(var(--u) * 20);
+  margin-top: calc(var(--u) * 6);
+}
+/* The icons beside them take taps around them as well. */
+.list-top > .icon,
+.tab-row > .icon {
+  position: relative;
+}
+.list-top > .icon::after,
+.tab-row > .icon::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -4) calc(var(--u) * -3);
+}

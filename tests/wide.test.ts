@@ -110,7 +110,7 @@ check("…also while it is edited", what!.right < how!.x && what!.y === how!.y, 
 await p.screenshot({ path: "tests/screens/wide-5-edit.png" });
 await tap(p, "Cancel");
 await tap(p, "Add to meal plan");
-await until(p, s => s.includes("Next week"));
+await until(p, s => s.includes("This week"));
 const days = await box(".day");
 check("the week is in rows of four days", days.filter(d => d.y === days[0]!.y).length === 4, JSON.stringify(days));
 await press(".day .day-head button");

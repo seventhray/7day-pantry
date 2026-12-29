@@ -5,6 +5,27 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.21.0, December 28, 2026
+
+New:
+
+- The top of Plan and Shop is new. The name of the list is the title now. Tapping it shows your lists with how many items are left on each,
+  and "New list" and "Edit lists" are there too.
+- The stores are words instead of buttons, with how many of the items each one has. They stay on the screen as you scroll. The categories of
+  your recipes look the same way.
+- Each section on the list has an icon. A section you named gets the icon that fits its name.
+- The languages have flags where you pick one, up to three for a language of several countries. Windows has no pictures for flags, so most
+  browsers there show the names alone.
+
+Changed:
+
+- Meals says "This week" instead of "Next week".
+
+Fixed:
+
+- With several lists or a long name, the button for a new list was cut off. It is with your lists now.
+- In several languages "Export" was alone on a second line above the recipes. It is beside the page's title now, in every language.
+
 ## 1.20.0, December 27, 2026
 
 Changed:

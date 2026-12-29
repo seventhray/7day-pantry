@@ -210,7 +210,7 @@ export function AddBox({
                     · <Typed>{s.of}</Typed>
                   </span>
                 )}
-                {s.onList && <span className="muted"> · {t("on the list")}</span>}
+                {s.onList && <span className="muted"> · {t("on list")}</span>}
               </button>
             </li>
           ))}

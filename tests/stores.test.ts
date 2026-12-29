@@ -339,13 +339,15 @@ try {
   await until(ann, s => s.includes("Groceries"));
   check(
     "a new household has no stores, and a place to add one",
-    !/Aldi|Walmart|BJ's|Sam's|Amazon|All stores/.test(await text(ann)) &&
+    !/Aldi|Walmart|BJ's|Sam's|Amazon/.test(await text(ann)) &&
+      !(await ann.$("[aria-label='All stores']")) &&
       !!(await ann.$("button[aria-label='Add a store']")),
   );
   await addFiveFor(ann);
   check(
     "a household shows its stores",
-    await until(ann, s => ["All stores", "Aldi", "Walmart", "BJ's", "Sam's Club", "Amazon"].every(x => s.includes(x))),
+    (await until(ann, s => ["All", "Aldi", "Walmart", "BJ's", "Sam's Club", "Amazon"].every(x => s.includes(x)))) &&
+      !!(await ann.$("[aria-label='All stores']")),
   );
   await menu(ann, "Household");
   await until(ann, s => s.includes("Recovery code"));
@@ -1134,7 +1136,7 @@ try {
   await ann.keyboard.press("Enter");
   check("…while the list works as ever", await until(bob, s => s.includes("Cocoa")));
   await goTo("Meals");
-  await until(ann, s => s.includes("Next week"));
+  await until(ann, s => s.includes("This week"));
   const onMeals = await note();
   await goTo("Recipes");
   await sleep(300);
@@ -1852,11 +1854,11 @@ try {
   });
 
   // Store order: dragged in the store list, the same on both phones
-  const chipOrder = (p: typeof ann) =>
-    p.$$eval("nav.stores .chip:not(.add)", els => els.map(e => e.textContent).filter(t => t !== "All stores"));
+  const storesShown = (p: typeof ann) =>
+    p.$$eval(".tab:not(.more)", els => els.map(e => e.getAttribute("aria-label")).filter(t => t !== "All stores"));
   await menu(bob, "Stores");
   await until(bob, s => s.includes("Drag or tap a handle"));
-  const before = await chipOrder(ann);
+  const before = await storesShown(ann);
   const last = before[before.length - 1]!;
   const h = await bob.$(`button[aria-label='Move ${last}']`);
   await h!.scrollIntoView();
@@ -1871,33 +1873,30 @@ try {
   await bob.mouse.up();
   await bob.screenshot({ path: SHOTS + "m5-2-store-order.png" });
   check(
-    `dragging ${last} to the top puts its chip first, on the other phone too`,
+    `dragging ${last} to the top puts it first, on the other phone too`,
     await (async () => {
       for (let i = 0; i < 40; i++) {
-        if ((await chipOrder(ann))[0] === last) return true;
+        if ((await storesShown(ann))[0] === last) return true;
         await sleep(100);
       }
       return false;
     })(),
-    JSON.stringify(await chipOrder(ann)),
+    JSON.stringify(await storesShown(ann)),
   );
   check(
     "the other stores keep their order",
-    JSON.stringify((await chipOrder(ann)).slice(1)) === JSON.stringify(before.slice(0, -1)),
+    JSON.stringify((await storesShown(ann)).slice(1)) === JSON.stringify(before.slice(0, -1)),
   );
   // Most used first, on Ann's phone only: Walmart has the receipt's purchases
   await click(bob, "Done");
   await view(ann, "Most used first");
-  check(
-    "most used first puts Walmart's chip first",
-    await waitFor(async () => (await chipOrder(ann))[0] === "Walmart"),
-  );
-  check("…on this phone only", (await chipOrder(bob))[0] === last);
+  check("most used first puts Walmart first", await waitFor(async () => (await storesShown(ann))[0] === "Walmart"));
+  check("…on this phone only", (await storesShown(bob))[0] === last);
   // Group by store on All stores
   await click(ann, "All stores");
   await view(ann, "By store");
   const heads = () => ann.$$eval("section.group h3", els => els.map(e => e.textContent));
-  const names = await chipOrder(ann);
+  const names = await storesShown(ann);
   check(
     "By store groups the list under store names",
     await waitFor(async () => {
@@ -1906,7 +1905,10 @@ try {
     }),
     JSON.stringify(await heads()),
   );
-  check("…and sections are gone from the headings", !(await heads()).includes("Pantry"));
+  check(
+    "…and sections are gone from the headings, with their icons",
+    !(await heads()).includes("Pantry") && !(await ann.$("section.group .sec-icon")),
+  );
   check(
     "an item with its own store sits under that store, not a cheaper one elsewhere",
     (await ann.evaluate(

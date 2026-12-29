@@ -3,6 +3,9 @@
 .page > .recipe-cats + * {
   margin-top: calc(var(--u) * 10);
 }
+.page > .recipe-cats + .recipes {
+  margin-top: 0;
+}
 .cat-pick {
   display: grid;
   gap: calc(var(--u) * 6);

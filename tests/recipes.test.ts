@@ -326,7 +326,7 @@ try {
   await past(ann);
   await until(ann, s => s.includes("Groceries"));
   await addFiveFor(ann);
-  await until(ann, s => s.includes("All stores"));
+  await ann.waitForSelector("[aria-label='All stores']");
   await menu(ann, "Household");
   await until(ann, s => s.includes("Recovery code"));
   const code = await inviteOn(ann);
@@ -337,7 +337,7 @@ try {
   await sleep(200);
   await click(bob, "Join");
   await past(bob);
-  await until(bob, s => s.includes("All stores"));
+  await bob.waitForSelector("[aria-label='All stores']");
   await ann.type("input[aria-label='Add an item']", "milk");
   await ann.keyboard.press("Enter");
   await until(ann, s => /\bMilk\b/.test(s));
@@ -584,7 +584,7 @@ try {
   await clickStart(ann, "Back");
   {
     {
-      await bob.waitForSelector(".chips");
+      await bob.waitForSelector(".tabs");
       const free = await bob.$$eval("body *", els =>
         els
           .filter(e => {
@@ -600,12 +600,12 @@ try {
       );
       check(
         "a row that scrolls sideways does not scroll up and down",
-        free.length === 0 && (await bob.$eval(".chips", e => getComputedStyle(e).overflowY)) === "hidden",
+        free.length === 0 && (await bob.$eval(".tabs", e => getComputedStyle(e).overflowY)) === "hidden",
         free.join(),
       );
     }
     const rows = () => bob.$$eval(".recipe-row b", els => els.map(e => e.textContent!).join(", ")),
-      chips = () => bob.$$eval(".recipe-cats .chip", els => els.map(e => e.textContent!).join(", "));
+      chips = () => bob.$$eval(".recipe-cats .tab", els => els.map(e => e.textContent!).join(", "));
     const sees = async (f: () => Promise<string>, want: string) => {
       const end = Date.now() + 8000;
       while (Date.now() < end) {
@@ -960,7 +960,7 @@ try {
   for (let i = 0; i < 4; i++) await bob.click(".stepper.scale button[aria-label=More]");
   await toDays();
   await click(bob, "7 days after");
-  check("…another week can be looked at first", await until(bob, s => choosing(s) && !s.includes("Next week")));
+  check("…another week can be looked at first", await until(bob, s => choosing(s) && !s.includes("This week")));
   {
     // A finger anywhere on the day will do: here on its name
     const at = (await (await bob.$(".day.place:nth-child(3) h3"))!.boundingBox())!;
@@ -997,8 +997,8 @@ try {
   check(
     "…nothing starts ticked, and what the list has already says so, with how much",
     Object.values(start).every(on => !on) &&
-      /1 lb spaghetti\s*On the list: 1 lb/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)) &&
-      !/Salt to taste\s*On the list/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)),
+      /1 lb spaghetti\s*On list: 1 lb/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)) &&
+      !/Salt to taste\s*On list/.test(await bob.$eval(".sheet", e => (e as HTMLElement).innerText)),
     `${JSON.stringify(start)} ${await bob.$eval(".sheet", e => (e as HTMLElement).innerText)}`,
   );
   await bob.evaluate(() => (document.querySelector("input[aria-label='1 lb spaghetti']") as HTMLInputElement).click());
@@ -1053,7 +1053,7 @@ try {
   await tab(ann, "Meals");
   check(
     "…and the Meals tab shows it, on the other phone",
-    await until(ann, s => s.includes("Next week") && s.includes("Lemon Spaghetti")),
+    await until(ann, s => s.includes("This week") && s.includes("Lemon Spaghetti")),
   );
   await ann.evaluate(() =>
     (document.querySelector(".day.today button[aria-label^='Add a meal on']") as HTMLButtonElement).click(),

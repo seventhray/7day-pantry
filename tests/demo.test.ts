@@ -189,6 +189,50 @@ try {
     /Chicken thighs 2 lb\s*\$3\.49\/lb at Green Market · \$6\.98 total/.test(await text(demo)),
     (await text(demo)).slice(0, 600),
   );
+  const tabs = () =>
+    demo.$$eval(".tab:not(.more)", els =>
+      els
+        .map(
+          e =>
+            `${e.textContent}${(e.firstElementChild as HTMLElement).dataset.count}|${e.getAttribute("aria-label")}|${e.getAttribute("title")}`,
+        )
+        .join(),
+    );
+  check(
+    "…each store with how many of the items it has",
+    (await tabs()) ===
+      "All10|All stores|10 items,Green Market9|Green Market|9 items,Corner Grocer7|Corner Grocer|7 items",
+    await tabs(),
+  );
+  {
+    const wide = demo.viewport()!;
+    await demo.setViewport({ ...wide, width: 280 });
+    const seen = () =>
+      demo.evaluate(() => {
+        const [row, on] = [".tabs", ".tab[aria-pressed=true]"].map(s =>
+          document.querySelector(s)!.getBoundingClientRect(),
+        );
+        return on!.left >= row!.left - 1 && on!.right <= row!.right + 1;
+      });
+    await demo.evaluate(() => (document.querySelector("[aria-label='Corner Grocer']") as HTMLElement).click());
+    await sleep(600);
+    const last = await seen();
+    await demo.evaluate(() => (document.querySelector("[aria-label='All stores']") as HTMLElement).click());
+    await sleep(600);
+    check("the store picked comes into view, and the first one again", last && (await seen()));
+    await demo.evaluate(() => scrollTo(0, 400));
+    await sleep(200);
+    const top = await demo.evaluate(() =>
+      [".list-name", ".tabs", ".conn"].map(s => Math.round(document.querySelector(s)!.getBoundingClientRect().top)),
+    );
+    check(
+      "scrolled, the stores and the dot stay, the name goes",
+      top[0]! < 0 && top[1] === 0 && top[2]! >= 0,
+      `${top}`,
+    );
+    await demo.evaluate(() => scrollTo(0, 0));
+    await demo.setViewport(wide);
+  }
   check(
     "…with nothing of the household on this device",
     !/Radish|Ruth/.test(await text(demo)) && !(await text(demo)).includes("No recovery code"),

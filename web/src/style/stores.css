@@ -1,7 +1,4 @@
 /* Stores, sections and products. */
-.chips.stores {
-  padding: 0 0 calc(var(--u) * 6);
-}
 .chip.small {
   padding: calc(var(--u) * 6) calc(var(--u) * 12);
   font-size: max(0.8rem, 11px);

@@ -391,7 +391,7 @@ function ImportReview({
                   <span className={x.done ? "muted" : ""}>
                     {x.text}
                     {have.has(called(d.also, d.known, x.entry.name).key) && (
-                      <span className="muted"> · {t("on the list")}</span>
+                      <span className="muted"> · {t("on list")}</span>
                     )}
                   </span>
                 </label>

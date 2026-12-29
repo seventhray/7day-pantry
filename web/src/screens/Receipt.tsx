@@ -587,7 +587,7 @@ export function ReceiptSheet({
           ? ""
           : items.find(y => y.uid === x.choice)?.checked
             ? ` · ${t("recently bought")}`
-            : ` · ${t("on the list")}`;
+            : ` · ${t("on list")}`;
   const end = () => {
     if (scan) S.dropScan(scan.id);
     onClose();
@@ -976,7 +976,7 @@ function ItemPicker({
     .map(k => ({ key: keyOf(k.name), name: k.name, choice: "past", where: t("History"), at: k.lastAt }))
     .filter(k => !here.has(k.key))
     .sort((a, b) => b.at - a.at);
-  const all = [...made, ...on(false, t("On the list")), ...on(true, t("Recently bought")), ...past],
+  const all = [...made, ...on(false, t("On list")), ...on(true, t("Recently bought")), ...past],
     others = (h: Hit) => also.filter(a => a.target === h.key),
     fit = all.filter(h => !typed || h.key.includes(typed) || others(h).some(a => a.key.includes(typed)));
   const best = typed
@@ -993,7 +993,7 @@ function ItemPicker({
   const groups: [string, Hit[]][] = [
     [t("Like it"), best],
     [t("Other households' names"), theirs],
-    ...[t("New on this receipt"), t("On the list"), t("Recently bought"), t("History")].map((w): [string, Hit[]] => [
+    ...[t("New on this receipt"), t("On list"), t("Recently bought"), t("History")].map((w): [string, Hit[]] => [
       w,
       fit.filter(h => h.where === w && !best.includes(h)),
     ]),

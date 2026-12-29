@@ -190,17 +190,7 @@ header {
   position: sticky;
   top: 0;
   background: var(--bg);
-  padding: calc(var(--u) * 8) 0;
   z-index: 2;
-}
-/* Sideways only: with overflow-x alone the row scrolls up and down as well, and on an iPhone it could be pulled out of
-  its place. */
-.chips {
-  display: flex;
-  gap: calc(var(--u) * 8);
-  overflow: auto hidden;
-  flex: 1;
-  scrollbar-width: none;
 }
 .chip {
   white-space: nowrap;

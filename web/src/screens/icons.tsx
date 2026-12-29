@@ -1,10 +1,10 @@
 // The app's icons: one family, drawn on a 24-unit grid with round 2-unit strokes, in the text's color.
 // They replace text characters (☰ ↗ ✕ ✓ ⠿ ⋯ ＋), which looked different on every phone.
 
-type P = { size?: number; label?: string };
+export type P = { size?: number; label?: string };
 
 /** sided: it points along the line, and turns around with a page that is mirrored. */
-function Svg({ size = 20, label, sided, children }: P & { sided?: boolean; children: React.ReactNode }) {
+export function Svg({ size = 20, label, sided, children }: P & { sided?: boolean; children: React.ReactNode }) {
   return (
     // Counted in the layout's unit (style/theme.css, --u), so icons keep in proportion to the text beside them.
     <svg

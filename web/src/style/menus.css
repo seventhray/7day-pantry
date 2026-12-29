@@ -36,27 +36,6 @@
   display: grid;
   place-items: center;
 }
-/* Chip rows that scroll fade at their end, so a cut-off chip reads as "there's more". */
-.chips.fade {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  padding-inline-end: calc(var(--u) * 28);
-}
-[dir="rtl"] .chips.fade {
-  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
-}
-.storebar {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 4);
-  position: relative;
-  z-index: 1;
-} /* its taps' margin is over what follows */
-.storebar .chips {
-  flex: 1;
-  min-width: 0;
-}
 .menu-item {
   display: flex;
   gap: calc(var(--u) * 14);

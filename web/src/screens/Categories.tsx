@@ -1,10 +1,11 @@
 // A recipe's categories on the screen: the row that picks one in the recipe box, the sheet that renames and deletes
 // them, and the part of a recipe's form that ticks them. What they are is in shared/categories.ts.
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import * as S from "../store.ts";
 import { isEnter, RenameField, Typed } from "./fields.tsx";
 import { ConfirmSheet, Sheet } from "./Sheet.tsx";
 import { TrashIcon, ViewIcon } from "./icons.tsx";
+import { Tab, Tabs } from "./Tabs.tsx";
 import {
   categoriesIn,
   categoriesOf,
@@ -14,7 +15,7 @@ import {
   recategorized,
   sameCategory,
 } from "../../../shared/categories.ts";
-import { along, t, many } from "../words.ts";
+import { t, many } from "../words.ts";
 
 type Recipe = S.Recipe;
 /** Stands for the recipes with none: a name never has a comma. */
@@ -47,30 +48,18 @@ export function useCategory(recipes: Recipe[]) {
 }
 
 export function CategoryBar({ of, onEdit }: { of: ReturnType<typeof useCategory>; onEdit: () => void }) {
-  const row = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const on = row.current?.querySelector<HTMLElement>(".on");
-    if (!on || !row.current) return;
-    row.current.scrollLeft =
-      along > 0 ? on.offsetLeft - 60 : on.offsetLeft + on.offsetWidth - row.current.clientWidth + 60;
-  }, []); // the one picked before may be far along
-  const chip = (v: string, label: string) => (
-    <button
-      key={v}
-      className={of.at === v ? "chip small on" : "chip small"}
-      aria-pressed={of.at === v}
-      onClick={() => of.pick(of.at === v ? "" : v)}
-    >
-      {v && v !== NONE ? <Typed>{label}</Typed> : label}
-    </button>
+  const tab = (v: string, name: string) => (
+    <Tab key={v} on={of.at === v} name={name} onPick={() => of.pick(of.at === v ? "" : v)}>
+      {v && v !== NONE ? <Typed>{name}</Typed> : name}
+    </Tab>
   );
   return (
-    <div className="storebar recipe-cats">
-      <div className="chips fade" role="group" aria-label={t("Category")} ref={row}>
-        {chip("", t("All"))}
-        {of.all.map(c => chip(c.name, c.name))}
-        {of.none > 0 && chip(NONE, t("Uncategorized"))}
-      </div>
+    <div className="tab-row recipe-cats">
+      <Tabs label={t("Category")} on={of.at}>
+        {tab("", t("All"))}
+        {of.all.map(c => tab(c.name, c.name))}
+        {of.none > 0 && tab(NONE, t("Uncategorized"))}
+      </Tabs>
       <button
         className="icon small-icon"
         aria-label={t("Edit categories")}

@@ -90,7 +90,7 @@ await sleep(300);
 await press("Done");
 await sleep(300);
 await tab("Meals");
-await until(s => s.includes("Next week"));
+await until(s => s.includes("This week"));
 await p.evaluate(() =>
   (document.querySelector(".day.today button[aria-label^='Add a meal on']") as HTMLButtonElement).click(),
 );
@@ -146,7 +146,7 @@ const wrong = () =>
     )) {
       if (
         (!e.offsetParent && getComputedStyle(e).position !== "fixed") ||
-        e.closest(".chips, .visually-hidden, .swipe-bg, .text-sample") ||
+        e.closest(".tabs, .visually-hidden, .swipe-bg, .text-sample") ||
         e.classList.contains("visually-hidden")
       )
         continue;
@@ -369,9 +369,9 @@ for (const [width, height] of [
         );
         await sleep(200);
         await tab("Meals");
-        await until(s => s.includes("Next week"));
+        await until(s => s.includes("This week"));
         await look("Meals");
-        await press("Next week");
+        await press("This week");
         await look("the month");
         await press("Done");
         await sleep(200);
@@ -483,8 +483,12 @@ for (const [width, height] of [
         await sleep(200);
         await press("Cancel the receipt");
         await sleep(250);
-        for (const n of ["View options", "New list"]) {
-          check0(await press(n), n);
+        for (const n of ["View options", "Lists", "New list", "Edit lists"]) {
+          if (n !== "View options") {
+            await p.click(".list-name");
+            await sleep(200);
+          }
+          if (n !== "Lists") check0(await press(n), n);
           await look(n);
           await press("Done");
           await sleep(220);

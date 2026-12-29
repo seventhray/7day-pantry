@@ -52,6 +52,19 @@ const clickText = (p: Page, label: string) =>
     b?.click();
     return !!b;
   }, label);
+/** Another list, by way of the name at the top. */
+const toList = async (p: Page, name: string) => {
+  await p.click(".list-name");
+  await p.waitForSelector(".list-pick");
+  await p.evaluate(
+    n =>
+      ([...document.querySelectorAll(".list-pick")].find(b => b.children[1]!.textContent === n) as HTMLElement).click(),
+    name,
+  );
+  await p.waitForFunction(() => !document.querySelector(".list-pick"));
+};
+const listShown = (p: Page) =>
+  p.$eval(".list-name", e => (e as HTMLElement).innerText.replace(/^[^:]*:\s*/, "").trim());
 const into = (p: Page, label: string) =>
   p.evaluate(
     l =>
@@ -371,9 +384,9 @@ check("Delete in the sheet removes it", await until(ann, s => !s.includes("Swipe
 
 // Suggestions
 await type(ann, "input[aria-label='Add an item']", "eg");
-check("typing suggests a known item", await until(ann, s => /Eggs · on the list/.test(s)));
+check("typing suggests a known item", await until(ann, s => /Eggs · on list/.test(s)));
 await ann.screenshot({ path: SHOTS + "3-suggest.png" });
-await clickText(ann, "Eggs · on the list");
+await clickText(ann, "Eggs · on list");
 await sleep(200);
 check("a suggestion already on the list says so", await until(ann, s => s.includes("Eggs is already on the list")));
 await clickText(ann, "Add one more");
@@ -682,10 +695,24 @@ check(
   f.spot === "br" && f.x > vw - 60 && f.y > vh - 80 - 64 && f.y < vh - 64 - 28,
   JSON.stringify(f),
 );
+await ann.click(".list-name");
 check(
-  "the list's + is labeled New list, apart from adding items",
-  (await ann.$eval("button[aria-label='New list']", e => e.textContent?.trim())) === "New list",
+  "the list's name opens the lists: the one on screen marked, what is left on each, a new one, and their names",
+  (await until(ann, s => s.includes("New list") && s.includes("Edit lists"))) &&
+    (await ann.$$eval(".list-pick", els =>
+      els.map(e => `${e.textContent} ${e.getAttribute("aria-current")}`).join(),
+    )) === `Groceries${await ann.$eval(".tab", e => e.getAttribute("title"))} true`,
+  await ann.$$eval(".list-pick", els => els.map(e => `${e.textContent} ${e.getAttribute("aria-current")}`).join()),
 );
+await clickText(ann, "Edit lists");
+check(
+  "…which can be changed right there, with a way back",
+  (await until(ann, s => s.includes("Back"))) && !!(await ann.$("input[aria-label='Name of the list Groceries']")),
+);
+await clickText(ann, "Back");
+await until(ann, s => s.includes("New list"));
+await clickText(ann, "Done");
+await sleep(300);
 await ann.click("button.fab");
 check(
   "a tap opens an add box for the list on screen, ready to type",
@@ -1088,8 +1115,10 @@ await bob.screenshot({ path: SHOTS + "12-stepper.png" });
 
 // Select: several items at once
 await clickText(bob, "Done");
-const home = await bob.$eval("nav.chips button.chip.on", e => e.textContent ?? "");
-await bob.click("button[aria-label='New list']");
+const home = await listShown(bob);
+await bob.click(".list-name");
+await until(bob, s => s.includes("New list"));
+await clickText(bob, "New list");
 await bob.waitForSelector("input[aria-label='List name']");
 await bob.type("input[aria-label='List name']", "Party");
 await bob.keyboard.press("Enter");
@@ -1098,7 +1127,7 @@ await until(bob, s => s.includes("Party"));
 await type(bob, "input[aria-label='Add an item']", "2 Plates");
 await bob.keyboard.press("Enter");
 await until(bob, s => s.includes("Plates"));
-await clickText(bob, home);
+await toList(bob, home);
 for (const n of ["Plates", "Cups", "Napkins"]) {
   await type(bob, "input[aria-label='Add an item']", n);
   await bob.keyboard.press("Enter");
@@ -1141,13 +1170,13 @@ check(
 );
 await clickText(bob, "Undo");
 check("…and Undo brings them back", await until(bob, s => s.includes("Plates") && s.includes("Cups")));
-await clickText(bob, "Party");
+await toList(bob, "Party");
 check(
   "…leaving the other list as it was: its own Plates ×2 kept",
   await until(bob, s => /Plates ×2/.test(s) && !s.includes("Cups")),
   (await openNames(bob)).join("|"),
 );
-await clickText(bob, home);
+await toList(bob, home);
 await until(bob, s => s.includes("Napkins"));
 // A long press on a row starts Select with that row picked.
 const box = await bob.evaluate(() => {
@@ -1263,7 +1292,7 @@ check("Back ends Select", !(await bob.$(".selectbar")) && (await planShown(bob))
 await tabTo(bob, "Shop");
 await bob.waitForSelector(".tripbar");
 await tabTo(bob, "Meals");
-await until(bob, s => s.includes("Next week"));
+await until(bob, s => s.includes("This week"));
 await goBack(bob);
 const inShop = () =>
   bob.waitForSelector(".tripbar", { timeout: 5000 }).then(
@@ -1351,7 +1380,7 @@ check(
 );
 await bob.screenshot({ path: SHOTS + "20-compact.png" });
 await bob.reload();
-await until(bob, s => s.includes("All stores"), 10000);
+await bob.waitForSelector("[aria-label='All stores']", { timeout: 10_000 });
 await sleep(400);
 check("…and stay so", Math.max(...(await heights())) <= 40);
 {
@@ -1399,7 +1428,7 @@ await clickText(bob, "Spacious");
 await clickText(bob, "Done");
 
 // Already on the list
-await clickText(bob, home);
+await toList(bob, home);
 await sleep(200);
 const put = async (p: Page, s: string) => {
   await type(p, "input[aria-label='Add an item']", s);
@@ -1438,7 +1467,7 @@ await clickText(bob, "Delete item");
 await sleep(300);
 
 // History
-await clickText(bob, home);
+await toList(bob, home);
 await sleep(200);
 for (const n of ["Quinoa", "Raisins"]) {
   await type(bob, "input[aria-label='Add an item']", n);
@@ -1562,7 +1591,7 @@ await clickText(bob, "Done");
 
 // Meals starts today and goes seven days on, then the screen, feedback
 await tabTo(bob, "Meals");
-await until(bob, s => s.includes("Next week"));
+await until(bob, s => s.includes("This week"));
 {
   const heads = () => bob.$$eval(".days h3", e => e.map(x => (x.textContent ?? "").replace(/\s+/g, " ").trim())),
     dated = (n: number) => {
@@ -1625,11 +1654,11 @@ await until(bob, s => s.includes("Next week"));
     said = await shown();
   check(
     "a swipe left on Meals goes to the seven days after, and the days go along with the finger",
-    next !== now && said !== "Next week" && /translateX\(-/.test(half),
+    next !== now && said !== "This week" && /translateX\(-/.test(half),
     `${now} ${next} ${said} ${half}`,
   );
   await over(120, 4);
-  check("…a swipe right goes back", (await days()) === now && (await shown()) === "Next week");
+  check("…a swipe right goes back", (await days()) === now && (await shown()) === "This week");
   await over(120, 4);
   const before = await days();
   check("…and on to the seven days before", before !== now && before !== next, before);
@@ -1745,7 +1774,7 @@ await until(bob, s => s.includes("Next week"));
   );
   await clickText(bob, "Today");
   await sleep(250);
-  check("…with Today to come back", (await bob.$eval(".week-nav b", e => e.textContent)) === "Next week");
+  check("…with Today to come back", (await bob.$eval(".week-nav b", e => e.textContent)) === "This week");
 }
 // As text: tsx wraps named functions in a helper the page does not have.
 await bob.evaluate(
@@ -2166,7 +2195,7 @@ await clickText(spare, "Sign in");
 await later(spare);
 check(
   "a new phone signs in with it, lists and all",
-  await until(spare, s => s.includes("Add an item") || s.includes("All stores"), 10000),
+  !!(await spare.waitForSelector("[aria-label='All stores']", { timeout: 10_000 }).catch(() => null)),
 );
 check(
   "…and the old phone hears of it",
@@ -2202,7 +2231,8 @@ await sleep(200);
 await spare.evaluate(() => (document.querySelector(".confirm .danger-fill") as HTMLElement).click());
 check(
   "a removed person's phone says so, the lists gone",
-  await until(bob, s => s.includes("You were removed from the household.") && !s.includes("All stores"), 8000),
+  (await until(bob, s => s.includes("You were removed from the household."), 8000)) &&
+    !(await bob.$("[aria-label='All stores']")),
 );
 await clickText(bob, "Continue");
 check("…and goes back to the start", await until(bob, s => s.includes("Your first name"), 8000));

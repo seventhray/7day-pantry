@@ -19,6 +19,8 @@ export type SheetName =
   | "access"
   | "help"
   | "about"
+  | "picklist"
+  | "editlists"
   | "newlist"
   | "view"
   | "recipes"

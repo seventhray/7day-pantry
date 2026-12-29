@@ -143,7 +143,7 @@ export function AddIngredients({
                       <Written>{scaleLine(r.line, r.factor)}</Written>
                       {has ? (
                         <span className="item-tag there" id={`${id}${r.id}`}>
-                          {as ? t("On the list: {as}", { as }) : t("On the list")}
+                          {as ? t("On list: {as}", { as }) : t("On list")}
                         </span>
                       ) : (
                         as && (

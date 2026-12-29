@@ -1,6 +1,7 @@
 // Language and Accessibility: the app's language, the one receipts are read in, text size and where the + button is.
 import { useState } from "react";
 import { megabytes, type Script } from "../../../shared/reader-files.ts";
+import { showsFlags } from "../device.ts";
 import { SPOT_NAMES, setSpot, useSpot, type Spot } from "../add-spot.ts";
 import { money } from "../format.ts";
 import { LANGUAGES, type Language } from "../languages.ts";
@@ -24,9 +25,10 @@ function LanguageSettings({ onImprove }: { onImprove: () => void }) {
         onChange={e => pickLanguage(e.target.value as Language | "")}
       >
         <option value="">{t("System")}</option>
-        {LANGUAGES.map(({ code, name }) => (
-          <option key={code} value={code} lang={code}>
-            {name}
+        {LANGUAGES.map(({ code, flags, name }) => (
+          <option key={code} value={code} lang={code} aria-label={name}>
+            {/* The name first: typing its letters finds it in the menu. */}
+            {showsFlags ? `${name} ${flags}` : name}
           </option>
         ))}
       </select>

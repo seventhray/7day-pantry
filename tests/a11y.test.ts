@@ -107,9 +107,9 @@ await until(p, s => s.includes("In the cart ("));
 await sleep(3500);
 await audit(p, "Shop");
 await tab(p, "Meals");
-await until(p, s => s.includes("Next week"));
+await until(p, s => s.includes("This week"));
 await audit(p, "Meals");
-await press(p, "Next week");
+await press(p, "This week");
 await sleep(300);
 await audit(p, "the month");
 await press(p, "Done");
@@ -335,7 +335,7 @@ const cut = () =>
     for (const e of document.querySelectorAll<HTMLElement>(
       "button, input, select, h1, h2, h3, p, .name, .spread, .sheet",
     )) {
-      if (!e.offsetParent || e.closest(".chips, .visually-hidden, .swipe-bg")) continue;
+      if (!e.offsetParent || e.closest(".tabs, .visually-hidden, .swipe-bg")) continue;
       const r = e.getBoundingClientRect();
       if (!r.width) continue;
       if (r.right > w + 1 || r.left < -1)
@@ -396,10 +396,10 @@ check(
   JSON.stringify(bars),
 );
 await tab(b, "Meals");
-await until(b, s => s.includes("Next week"));
+await until(b, s => s.includes("This week"));
 await sleep(500);
 await large("Meals");
-await press(b, "Next week");
+await press(b, "This week");
 await sleep(400);
 await large("the month");
 await press(b, "Done");

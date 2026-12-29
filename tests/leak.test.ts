@@ -245,6 +245,8 @@ async function use(readable: boolean) {
     await type(a, "input[aria-label='Add an item']", `2 lb ${WORDS.item} (${WORDS.note})`);
     await a.keyboard.press("Enter");
     await until(a, s => s.includes(WORDS.item));
+    await a.click(".list-name");
+    await sleep(300);
     await tap(a, "New list");
     await sleep(300);
     const field = await a.$(".sheet input, .inline input");
@@ -253,7 +255,9 @@ async function use(readable: boolean) {
       await a.keyboard.press("Enter");
       await sleep(300);
     }
-    await tap(a, "Groceries");
+    await a.click(".list-name");
+    await a.waitForSelector(".list-pick");
+    await a.click(".list-pick"); // the first: Groceries
     await sleep(300);
     await menu(a, "Stores");
     await sleep(300);
@@ -288,7 +292,7 @@ async function use(readable: boolean) {
     await tap(a, "Done");
     await sleep(200);
     await tap(a, "Meals", ".bottombar button");
-    await until(a, s => s.includes("Next week"));
+    await until(a, s => s.includes("This week"));
     await a.evaluate(() =>
       (
         [...document.querySelectorAll("button")].find(b =>

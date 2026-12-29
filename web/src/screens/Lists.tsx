@@ -6,40 +6,101 @@ import * as S from "../store.ts";
 import { RenameField, Reorder, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
 import { AddStoreForm, StoreSheet } from "./Stores.tsx";
-import { t } from "../words.ts";
+import type { SheetName } from "./BottomBar.tsx";
+import { CheckIcon, PlusIcon } from "./icons.tsx";
+import { many, t } from "../words.ts";
 import { sectionName } from "../section-names.ts";
 
-/** The lists: their names, the store each is for, and a new one. At the top of Settings. */
-export function ListsSettings({ onClose }: { onClose: () => void }) {
+/** Each list's name and the store it is for, to change. */
+function ListRows() {
   const d = S.useList(),
-    [name, setName] = useState(""),
     stores = [...d.stores].sort((a, b) => a.position - b.position);
   return (
-    <>
-      <h3>{t("Lists")}</h3>
-      <ul className="plainlist">
+    <ul className="plainlist">
+      {d.lists.map(l => (
+        <li key={l.uid} className="listrow">
+          <RenameField
+            value={l.name}
+            label={t("Name of the list {list}", { list: l.name })}
+            onSave={v => S.renameList(l.uid, v)}
+          />
+          <select
+            aria-label={t("Store for {list}", { list: l.name })}
+            value={l.storeUid}
+            onChange={e => S.setListStore(l.uid, e.target.value)}
+          >
+            <option value="">{t("list/Any store")}</option>
+            {stores.map(st => (
+              <option key={st.uid} value={st.uid}>
+                {st.name}
+              </option>
+            ))}
+          </select>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The lists, to pick the one on screen: what its name at the top opens. */
+export function PickListSheet({
+  at,
+  onSheet,
+  onClose,
+}: {
+  at?: string;
+  onSheet: (s: SheetName) => void;
+  onClose: () => void;
+}) {
+  const d = S.useList();
+  const left = (uid: string) => d.items.filter(x => x.listUid === uid && !x.checked).length;
+  return (
+    <Sheet title={t("Lists")} onClose={onClose}>
+      <ul className="list-picks">
         {d.lists.map(l => (
-          <li key={l.uid} className="listrow">
-            <RenameField
-              value={l.name}
-              label={t("Name of the list {list}", { list: l.name })}
-              onSave={v => S.renameList(l.uid, v)}
-            />
-            <select
-              aria-label={t("Store for {list}", { list: l.name })}
-              value={l.storeUid}
-              onChange={e => S.setListStore(l.uid, e.target.value)}
+          <li key={l.uid}>
+            <button
+              className="list-pick"
+              aria-current={l.uid === at ? "true" : undefined}
+              onClick={() => {
+                S.setCurrentList(l.uid);
+                onClose();
+              }}
             >
-              <option value="">{t("list/Any store")}</option>
-              {stores.map(st => (
-                <option key={st.uid} value={st.uid}>
-                  {st.name}
-                </option>
-              ))}
-            </select>
+              <CheckIcon size={18} />
+              <Typed>{l.name}</Typed>
+              <span className="muted">{left(l.uid) ? many(left(l.uid), "{n} item", "{n} items") : t("Empty")}</span>
+            </button>
           </li>
         ))}
       </ul>
+      <div className="list-do">
+        <button className="plain with-icon" onClick={() => onSheet("newlist")}>
+          <PlusIcon size={16} /> {t("New list")}
+        </button>
+        <button className="plain" onClick={() => onSheet("editlists")}>
+          {t("Edit lists")}
+        </button>
+      </div>
+    </Sheet>
+  );
+}
+
+export function EditListsSheet({ onSheet, onClose }: { onSheet: (s: SheetName) => void; onClose: () => void }) {
+  return (
+    <Sheet title={t("Edit lists")} onClose={onClose} onBack={() => onSheet("picklist")}>
+      <ListRows />
+    </Sheet>
+  );
+}
+
+/** The lists, and a new one. At the top of Settings. */
+export function ListsSettings({ onClose }: { onClose: () => void }) {
+  const [name, setName] = useState("");
+  return (
+    <>
+      <h3>{t("Lists")}</h3>
+      <ListRows />
       <form
         className="inline"
         onSubmit={e => {

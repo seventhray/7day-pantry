@@ -56,7 +56,7 @@ const LOOK = `(() => {
   if (document.documentElement.scrollWidth > wide + 1) out.cut.push("the page is " + document.documentElement.scrollWidth + " wide");
   for (const e of document.querySelectorAll("button, a, h1, h2, h3, label, p, summary, select")) {
     const r = e.getBoundingClientRect();
-    if (!r.width || !r.height || !seen(e) || e.closest(".visually-hidden, .chips, .strip, .swipe-bg, [class*=scroll]")) continue;
+    if (!r.width || !r.height || !seen(e) || e.closest(".visually-hidden, .tabs, .strip, .swipe-bg, [class*=scroll]")) continue;
     if (r.right > wide + 1 || r.left < -1) out.cut.push("out: " + e.innerText.slice(0, 60));
     else if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).overflowX !== "visible") out.cut.push("cut: " + e.innerText.slice(0, 60));
   }

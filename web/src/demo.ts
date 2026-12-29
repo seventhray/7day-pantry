@@ -154,18 +154,18 @@ const DAY = (n: number) => {
   d.setDate(d.getDate() + n);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
-/** On the list: how many, of what, a note, and the price at each of the two stores, in cents. */
+/** On the list: how many, of what, a note, and the price at each of the two stores, in cents. 0: not sold there. */
 const ITEMS: [number, string, string, string, number, number][] = [
   [6, "", w("Bananas"), "", 29, 35],
-  [3, "", w("Avocados"), w("ripe"), 99, 125],
+  [3, "", w("Avocados"), w("ripe"), 99, 0],
   [1, "", w("Baby spinach"), "", 349, 399],
   [1, "", w("Cherry tomatoes"), "", 299, 329],
   [2, "lb", w("Chicken thighs"), "", 349, 379],
   [1, "", w("Whole milk"), "", 389, 369],
   [1, "", w("Greek yogurt"), w("plain"), 549, 599],
-  [1, "", w("Sourdough bread"), "", 499, 450],
-  [1, "", w("Olive oil"), "", 1099, 1199],
-  [1, "", w("Coffee beans"), "", 1249, 1399],
+  [1, "", w("Sourdough bread"), "", 0, 450],
+  [1, "", w("Olive oil"), "", 1099, 0],
+  [1, "", w("Coffee beans"), "", 1249, 0],
 ];
 const RECIPES: { name: string; servings: string; tags: string; ingredients: string; steps: string; notes?: string }[] =
   [
@@ -248,7 +248,10 @@ const MEALS: [number, string][] = [
 
 /** Filled as a person would, through the app's own changes. */
 export function fill(
-  app: Pick<typeof S, "addItem" | "addList" | "addStore" | "setStorePrice" | "putOffer" | "putRecipe" | "putMeal">,
+  app: Pick<
+    typeof S,
+    "addItem" | "addList" | "addStore" | "setStorePrice" | "markNotSold" | "putOffer" | "putRecipe" | "putMeal"
+  >,
   listUid: string,
   /** Meat is weighed and priced by the kilo, and not by the pound. */ metric = false,
 ) {
@@ -263,7 +266,8 @@ export function fill(
       [a, at],
       [b, bt],
     ] as const)
-      if (meat)
+      if (!cents) app.markNotSold(name, store);
+      else if (meat)
         app.putOffer({
           name,
           storeUid: store,

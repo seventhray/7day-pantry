@@ -128,7 +128,7 @@ export function MealPlan({ listUid }: { listUid: string }) {
   const show = (k: string) => setFrom(k === today ? "" : k),
     turn = (by: 1 | -1) => show(dayKey(new Date(y, m - 1, date + 7 * by)));
   const keys = days.map(dayKey),
-    span = from ? t("{from} to {to}", { from: shortDate(days[0]), to: shortDate(days[6]) }) : t("Next week");
+    span = from ? t("{from} to {to}", { from: shortDate(days[0]), to: shortDate(days[6]) }) : t("This week");
   const meals = (d.meals ?? []).filter(m => keys.includes(m.day)).sort((a, b) => a.addedAt - b.addedAt);
   const needNow = needFor && ((d.recipes ?? []).find(r => r.uid === needFor.recipe.uid) ?? needFor.recipe),
     needText = needNow?.ingredients;

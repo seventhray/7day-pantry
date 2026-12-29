@@ -113,6 +113,10 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 - **Any store** is a name and, if it has one, a website. A search for a product is limited to that website, and one page is read for its
   price when a person picks it. Nothing is crawled, and a site that refuses is left alone.
 - **Sections** come from a word list (`shared/sections.ts`) until the household moves an item, which always wins.
+  Each has an icon (`web/src/screens/SectionIcon.tsx`), and one the household named gets the icon of the section it reads like.
+- **The top of the list** (`web/src/screens/ListTop.tsx`): the list's name is the title and opens the lists. The stores below are words,
+  with the number of items each would show. A store none of the items has a product or a price at has no number: what can be bought
+  anywhere is no reason to go there. That row stays on the screen, with the dot, and the title scrolls away.
 
 ## Recipes and meals
 

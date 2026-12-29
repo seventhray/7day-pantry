@@ -43,17 +43,6 @@
     transition: none;
   }
 }
-.chip.new-list {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--u) * 4);
-  font-size: max(0.85rem, 11px);
-  color: var(--accent);
-}
-.chip.new-list .ico {
-  display: inline-block;
-}
-
 /* Swipes as in AnyList: an icon on the band; the row slides out and its space closes. Remove stays grey (above). */
 .swipe-bg span {
   display: inline-flex;
@@ -81,8 +70,6 @@
 /* Touch areas of at least 44 px. The look stays; an invisible margin takes the tap. */
 .chip,
 .conn,
-header button,
-.storebar button,
 .row .edit,
 .plain.small,
 .hint button {
@@ -90,8 +77,6 @@ header button,
 }
 .chip::after,
 .conn::after,
-header button::after,
-.storebar button::after,
 .row .edit::after,
 .plain.small::after,
 .hint button::after {
@@ -109,23 +94,6 @@ header button::after,
 .row .edit::after {
   inset: calc(var(--u) * -5) -2px;
 }
-/* A strip that scrolls cuts off what sticks out of it, the taps' margin too: it is that much higher, and takes no more
-  room. */
-.chips {
-  padding-top: calc(var(--u) * 5);
-  margin-top: calc(var(--u) * -5);
-  padding-bottom: calc(var(--u) * 5);
-  margin-bottom: calc(var(--u) * -5);
-}
-.chips.stores {
-  padding-top: calc(var(--u) * 2);
-  margin-top: calc(var(--u) * -2);
-  padding-bottom: calc(var(--u) * 13);
-  margin-bottom: calc(var(--u) * -7);
-}
-.chips.stores .chip::after {
-  inset: calc(var(--u) * -2) -2px calc(var(--u) * -13);
-} /* downward: the lists' bar is above */
 .tripbar .primary {
   position: relative;
 }

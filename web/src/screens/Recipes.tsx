@@ -20,10 +20,22 @@ export type Recipe = S.Recipe;
 
 /** The recipe box: search, the recipes, and one open recipe (or its editor). */
 /** A screen of the Recipes tab: a title and what goes under it. */
-function Page({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+/** beside: a button on the title's line, at its end. */
+function Page({
+  title,
+  beside,
+  children,
+}: {
+  title: React.ReactNode;
+  beside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <section className="page">
-      <h1 className="page-title">{title}</h1>
+      <div className="page-top">
+        <h1 className="page-title">{title}</h1>
+        {beside}
+      </div>
       {children}
     </section>
   );
@@ -196,7 +208,16 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
     );
   }
   return (
-    <Page title={t("Recipes")}>
+    <Page
+      title={t("Recipes")}
+      beside={
+        recipes.length > 0 && (
+          <button className="plain small" disabled={loading > 0 || !shown.length} onClick={() => setExporting(shown)}>
+            {some && shown.length ? t("Export {n}", { n: shown.length }) : t("Export")}
+          </button>
+        )
+      }
+    >
       <div className="inline">
         <button className="primary small with-icon" onClick={() => setOpen("new")}>
           <PlusIcon size={16} /> {t("New recipe")}
@@ -204,11 +225,6 @@ export function RecipeBox({ listUid, onImport }: { listUid: string; onImport: ()
         <button className="plain small with-icon" onClick={onImport}>
           <ImportIcon size={16} /> {t("Import")}
         </button>
-        {recipes.length > 0 && (
-          <button className="plain small" disabled={loading > 0 || !shown.length} onClick={() => setExporting(shown)}>
-            {some && shown.length ? t("Export {n}", { n: shown.length }) : t("Export")}
-          </button>
-        )}
       </div>
       {loading > 0 && (
         <p className="muted" role="status">

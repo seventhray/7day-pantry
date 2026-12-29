@@ -5,6 +5,7 @@ import {
   applyOps,
   walkingOrder,
   forStore,
+  leftAt,
   lookup,
   estimate,
   type Snapshot,
@@ -169,6 +170,18 @@ check("…and nothing is for other stores with none picked", at("") === "coffee,
     !!lookup({ ...withOpts, ...old }).offers.get("coffee") &&
       !lookup({ ...withOpts, ...old, notAt: not }).offers.get("coffee"),
   );
+}
+{
+  // Coffee has a product at Walmart; milk can be bought anywhere; bread is checked off.
+  const left = (of: { storePrices?: any[]; notAt?: ReturnType<typeof link>[] } = {}) =>
+    [...leftAt([...its, { key: "bread", checked: true }], lookup({ ...withOpts, ...of }), ["W", "A"])].join("|");
+  check("a store says how many of the items left it would show", left() === "W,2|A,0", left());
+  const priced = left({ storePrices: [{ key: "bread", storeUid: "A", price: 1 }] });
+  check("…and no number for what can be bought anywhere, or is checked off", priced === "W,2|A,0", priced);
+  const milk = left({ storePrices: [{ key: "milk", storeUid: "A", price: 1 }] });
+  check("…while a price there counts as much as a product", milk === "W,2|A,1", milk);
+  const not = left({ notAt: [link("o2", "W", NOT_SOLD)] });
+  check("…and an item a store doesn't have is not counted there", not === "W,0|A,0", not);
 }
 check(
   "linking again at the same store replaces the product",

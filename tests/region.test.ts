@@ -74,7 +74,10 @@ await canStart(p);
 await press("Start a new household");
 await later(p);
 await until(s => s.includes("Groceries"));
-check("it starts with no stores", !/Walmart|Aldi|All stores/.test(await text()) && /Store/.test(await text()));
+check(
+  "it starts with no stores",
+  !/Walmart|Aldi/.test(await text()) && !(await p.$("[aria-label='All stores']")) && /Store/.test(await text()),
+);
 await menu("Settings");
 check(
   "it counts in euros and metric, by the phone's region",
@@ -352,13 +355,12 @@ await Promise.all([
       await sleep(300);
       await tab(q, "Meals");
       await tab(q, "Plan");
-      await inPage(
-        q,
-        `[...document.querySelectorAll("button")].find(b => b.innerText.includes("Hardware store")).click()`,
-      );
-      await sleep(250);
-      await inPage(q, `[...document.querySelectorAll("button")].find(b => b.innerText.includes("Groceries")).click()`);
-      await sleep(250);
+      for (const n of [1, 0]) {
+        await inPage(q, `document.querySelector(".list-name").click()`); // the other list, and back
+        await sleep(250);
+        await inPage(q, `document.querySelectorAll(".list-pick")[${n}].click()`);
+        await sleep(250);
+      }
     }
     check("…and nothing in it breaks", errors.length === 0 && !!(await of(".bottombar")), errors.join(" | "));
   }),

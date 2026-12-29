@@ -29,7 +29,7 @@ import { sendWordings } from "./wording.ts";
 import { mergeOps, send } from "./outbox.ts";
 import { clearHousehold, tidyUp } from "./clear.ts";
 import { addItem, addList } from "./lists.ts";
-import { addStore, putOffer, setStorePrice } from "./stores.ts";
+import { addStore, markNotSold, putOffer, setStorePrice } from "./stores.ts";
 import { askPrice } from "./products.ts";
 import { putMeal, putRecipe } from "./recipes.ts";
 import { createHousehold } from "./join.ts";
@@ -140,7 +140,7 @@ export async function openDemo() {
   if (e) throw new Error(e);
   app.welcome = false;
   fill(
-    { addItem, addList, addStore, setStorePrice, putOffer, putRecipe, putMeal },
+    { addItem, addList, addStore, setStorePrice, markNotSold, putOffer, putRecipe, putMeal },
     app.cache.lists[0]!.uid,
     demoRegion().measures === "metric",
   );

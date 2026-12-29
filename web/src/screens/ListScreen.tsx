@@ -26,8 +26,9 @@ import { type SheetName, BottomBar } from "./BottomBar.tsx";
 import { EditSheet } from "./EditItem.tsx";
 import { PastSheet } from "./History.tsx";
 import { HouseholdSheet } from "./Household.tsx";
-import { PlusIcon, ViewIcon, CloseIcon, CameraIcon } from "./icons.tsx";
-import { NewListSheet, ListsSheet } from "./Lists.tsx";
+import { CloseIcon, CameraIcon } from "./icons.tsx";
+import { ListTitle, StoreTabs, SyncDot } from "./ListTop.tsx";
+import { EditListsSheet, NewListSheet, ListsSheet, PickListSheet } from "./Lists.tsx";
 import { MealPlan } from "./Meals.tsx";
 import { MenuSheet, HelpSheet, FeedbackSheet, AboutSheet, ViewSheet, ImportAndSort } from "./Menu.tsx";
 import { AskPrice } from "./Offers.tsx";
@@ -35,6 +36,7 @@ import { LeftBehind } from "./Plight.tsx";
 import { ScanNotes, ReceiptSheet } from "./Receipt.tsx";
 import { RecipeBox } from "./Recipes.tsx";
 import { MergeSheet, Row, SelectBar } from "./Row.tsx";
+import { SectionIcon } from "./SectionIcon.tsx";
 import { SettingsSheet } from "./Settings.tsx";
 import { useBack, Sheet } from "./Sheet.tsx";
 import { sortedStores, AddStoreSheet } from "./Stores.tsx";
@@ -129,7 +131,12 @@ export function ListScreen() {
   // store. Inside a store, items keep the section order.
   const byStore = !store && S.groupBy() === "store" && stores.length > 0;
   const shownGroups = !byStore
-    ? groups.map(g => ({ id: g.sec.uid || "other", name: sectionName(g.sec.name), items: g.items }))
+    ? groups.map(g => ({
+        id: g.sec.uid || "other",
+        name: sectionName(g.sec.name),
+        icon: <SectionIcon name={g.sec.name} />,
+        items: g.items,
+      }))
     : (() => {
         const sectioned = groups.flatMap(g => g.items);
         // The item's own stores ("Buy at") come first: the best offer among them, else the first of them. With none
@@ -146,8 +153,8 @@ export function ListScreen() {
           return stores.find(st => mine.includes(st.uid))?.uid ?? "";
         };
         const out = [
-          ...stores.map(st => ({ id: st.uid, name: st.name, items: [] as Item[] })),
-          { id: "any", name: t("list/Any store"), items: [] as Item[] },
+          ...stores.map(st => ({ id: st.uid, name: st.name, icon: null, items: [] as Item[] })),
+          { id: "any", name: t("list/Any store"), icon: null, items: [] as Item[] },
         ];
         for (const x of sectioned) (out.find(g => g.id === home(x)) ?? out[out.length - 1]).items.push(x);
         return out;
@@ -213,16 +220,6 @@ export function ListScreen() {
       }}
     />
   );
-  const [showConn, setShowConn] = useState(false);
-  useEffect(() => {
-    if (!showConn) return;
-    // Until the next tap, not for a set time: some people need longer to read it.
-    const away = (e: MouseEvent) => {
-      if (!(e.target as Element | null)?.closest?.(".conn")) setShowConn(false);
-    };
-    document.addEventListener("click", away);
-    return () => document.removeEventListener("click", away);
-  }, [showConn]);
   const waiting = d.waiting ? many(d.waiting, "{n} change waiting to sync", "{n} changes waiting to sync") : "";
   // Says what is confirmed, not just whether a socket is open (release roadmap 1): when the server last proved the list
   // current.
@@ -304,83 +301,26 @@ export function ListScreen() {
     <main className="list" ref={page}>
       {onList && (
         <>
-          <header>
-            <nav className="chips fade" aria-label={t("Lists")}>
-              {d.lists.map(l => (
-                <button
-                  key={l.uid}
-                  className={l.uid === current?.uid ? "chip on" : "chip"}
-                  aria-pressed={l.uid === current?.uid}
-                  onClick={() => S.setCurrentList(l.uid)}
-                >
-                  <Typed>{l.name}</Typed>
-                </button>
-              ))}
-              {/* Labeled, so it isn't read as adding an item. */}
-              <button className="chip outline new-list" aria-label={t("New list")} onClick={() => setSheet("newlist")}>
-                <PlusIcon size={14} /> {t("New list")}
-              </button>
-            </nav>
-            <button
-              className={`conn ${conn.cls}`}
-              aria-label={conn.text}
-              title={conn.text}
-              aria-expanded={showConn}
-              onClick={() => setShowConn(!showConn)}
-            />
-            {showConn && (
-              <p className="conn-pop" role="status">
-                {conn.text}
-              </p>
-            )}
-          </header>
-          {onList && current && (
-            <h1 className="visually-hidden">
-              {one ? t("Lists") : tab === "shop" ? t("Shop") : t("Plan")}: <Typed>{current.name}</Typed>
-            </h1>
-          )}
           {current && (
-            <div className="storebar">
-              <nav className="chips stores fade" aria-label={t("Store")}>
-                {stores.length > 0 && (
-                  <button
-                    className={!store ? "chip small on" : "chip small"}
-                    aria-pressed={!store}
-                    onClick={() => S.pickStore(current.uid, "")}
-                  >
-                    {t("All stores")}
-                  </button>
-                )}
-                {stores.map(st => (
-                  <button
-                    key={st.uid}
-                    className={st.uid === store?.uid ? "chip small on" : "chip small"}
-                    aria-pressed={st.uid === store?.uid}
-                    onClick={() => S.pickStore(current.uid, st.uid)}
-                  >
-                    <Typed>{st.name}</Typed>
-                  </button>
-                ))}
-                <button
-                  className={stores.length ? "chip small add" : "chip small outline"}
-                  aria-label={t("Add a store")}
-                  title={t("Add a store")}
-                  onClick={() => setSheet("store")}
-                >
-                  <PlusIcon size={14} />
-                  {!stores.length && ` ${t("Store")}`}
-                </button>
-              </nav>
-              <button
-                className="icon small-icon"
-                aria-label={t("View options")}
-                title={t("View options")}
-                onClick={() => setSheet("view")}
-              >
-                <ViewIcon size={20} />
-              </button>
-            </div>
+            <ListTitle
+              page={one ? t("Lists") : tab === "shop" ? t("Shop") : t("Plan")}
+              name={current.name}
+              onSheet={setSheet}
+            />
           )}
+          <header className="tab-row">
+            {current && (
+              <StoreTabs
+                listUid={current.uid}
+                stores={stores}
+                at={store?.uid ?? ""}
+                items={items}
+                ix={ix}
+                onSheet={setSheet}
+              />
+            )}
+            <SyncDot {...conn} />
+          </header>
           {/* A moment's "Saving…" while online stays on the dot: a line here would push every row down under the finger. */}
           {d.state === "offline" && (
             <p className={`state${shopping ? " shop " + conn.cls : ""}`} role="status">
@@ -656,7 +596,10 @@ export function ListScreen() {
               .filter(g => g.items.length)
               .map(g => (
                 <section key={g.id} className="group" data-part={g.id} data-count={g.items.length}>
-                  <h3 aria-level={2}>{g.name}</h3>
+                  <h3 aria-level={2}>
+                    {g.icon}
+                    {g.name}
+                  </h3>
                   <ul className="items">
                     {g.items.map(x => (
                       <Row
@@ -783,6 +726,8 @@ export function ListScreen() {
       {sheet === "feedback" && <FeedbackSheet onClose={() => setSheet(null)} />}
       {sheet === "about" && <AboutSheet onClose={() => setSheet(null)} />}
       {sheet === "view" && <ViewSheet anyOffers={anyOffers} allStores={!store} onClose={() => setSheet(null)} />}
+      {sheet === "picklist" && <PickListSheet at={current?.uid} onSheet={setSheet} onClose={() => setSheet(null)} />}
+      {sheet === "editlists" && <EditListsSheet onSheet={setSheet} onClose={() => setSheet(null)} />}
       {sheet === "newlist" && <NewListSheet onClose={() => setSheet(null)} />}
       {sheet === "add" && current && (
         <AddSheet

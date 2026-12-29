@@ -519,7 +519,7 @@ try {
   }
   check("a recipe someone else saves has its text on this phone", stew);
   await press("Meals", ".bottombar button");
-  await until(s => s.includes("Next week"));
+  await until(s => s.includes("This week"));
   check("the phone starts with recent meals only", !(await text()).includes("Old pie"));
   for (let i = 0; i < 10; i++) {
     await p.click("button[aria-label='7 days before']");

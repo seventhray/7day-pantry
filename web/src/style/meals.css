@@ -81,6 +81,18 @@
   line-height: calc(1.2 * var(--tall));
   margin: calc(var(--u) * 8) 0 calc(var(--u) * 12);
 }
+.page-top {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 8);
+}
+.page-top > .page-title {
+  flex: 1;
+  min-width: 0;
+}
+.page-top > button {
+  flex: none;
+}
 .page .back {
   margin: 0 0 calc(var(--u) * 4);
 }

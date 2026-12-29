@@ -957,7 +957,7 @@ msgstr "ഒഴിവാക്കുക"
 #: screens/AddBox.tsx
 #: screens/Import.tsx
 #: screens/Receipt.tsx
-msgid "on the list"
+msgid "on list"
 msgstr "ലിസ്റ്റിലുണ്ട്"
 
 #: screens/AddBox.tsx
@@ -2918,30 +2918,6 @@ msgid "Offline."
 msgstr "ഓഫ്‌ലൈൻ."
 
 #: screens/ListScreen.tsx
-#: screens/Lists.tsx
-msgid "New list"
-msgstr "പുതിയ ലിസ്റ്റ്"
-
-#: screens/ListScreen.tsx
-#: screens/Receipt.tsx
-#: screens/Stores.tsx
-msgid "Store"
-msgstr "കട"
-
-#: screens/ListScreen.tsx
-msgid "All stores"
-msgstr "എല്ലാ കടകളും"
-
-#: screens/ListScreen.tsx
-#: screens/Stores.tsx
-msgid "Add a store"
-msgstr "കട ചേർക്കുക"
-
-#: screens/ListScreen.tsx
-msgid "View options"
-msgstr "കാഴ്ചാ ഓപ്ഷനുകൾ"
-
-#: screens/ListScreen.tsx
 #, python-brace-format
 msgid "{n} item added while shopping"
 msgid_plural "{n} items added while shopping"
@@ -3121,6 +3097,39 @@ msgstr "{store} കടയിൽ കിട്ടില്ല"
 msgid "for another store"
 msgstr "മറ്റൊരു കടയിലേക്ക്"
 
+#: screens/ListTop.tsx
+msgid "View options"
+msgstr "കാഴ്ചാ ഓപ്ഷനുകൾ"
+
+#: screens/ListTop.tsx
+#: screens/Lists.tsx
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "{n} ഇനം"
+msgstr[1] "{n} ഇനങ്ങൾ"
+
+#: screens/ListTop.tsx
+#: screens/Receipt.tsx
+#: screens/Stores.tsx
+msgid "Store"
+msgstr "കട"
+
+#: screens/ListTop.tsx
+msgid "All stores"
+msgstr "എല്ലാ കടകളും"
+
+#: screens/ListTop.tsx
+msgctxt "stores"
+msgid "All"
+msgstr "എല്ലാം"
+
+#: screens/ListTop.tsx
+#: screens/Stores.tsx
+msgid "Add a store"
+msgstr "കട ചേർക്കുക"
+
 #: screens/Lists.tsx
 #, python-brace-format
 msgid "Name of the list {list}"
@@ -3130,6 +3139,18 @@ msgstr "{list} ലിസ്റ്റിന്റെ പേര്"
 #, python-brace-format
 msgid "Store for {list}"
 msgstr "{list} ലിസ്റ്റിന്റെ കട"
+
+#: screens/Lists.tsx
+msgid "Empty"
+msgstr "കാലി"
+
+#: screens/Lists.tsx
+msgid "New list"
+msgstr "പുതിയ ലിസ്റ്റ്"
+
+#: screens/Lists.tsx
+msgid "Edit lists"
+msgstr "ലിസ്റ്റുകൾ തിരുത്തുക"
 
 #: screens/Lists.tsx
 #: screens/Menu.tsx
@@ -3179,8 +3200,8 @@ msgid "{from} to {to}"
 msgstr "{from} മുതൽ {to} വരെ"
 
 #: screens/Meals.tsx
-msgid "Next week"
-msgstr "അടുത്ത ആഴ്ച"
+msgid "This week"
+msgstr "ഈ ആഴ്ച"
 
 #: screens/Meals.tsx
 #, python-brace-format
@@ -4612,7 +4633,7 @@ msgstr "ഈ ബില്ലിൽ പുതിയത്"
 
 #: screens/Receipt.tsx
 #: screens/RecipeView.tsx
-msgid "On the list"
+msgid "On list"
 msgstr "ലിസ്റ്റിലുള്ളവ"
 
 #: screens/Receipt.tsx
@@ -4691,7 +4712,7 @@ msgstr "തവണ കൂട്ടുക"
 
 #: screens/RecipeView.tsx
 #, python-brace-format
-msgid "On the list: {as}"
+msgid "On list: {as}"
 msgstr "ലിസ്റ്റിലുണ്ട്: {as}"
 
 #: screens/RecipeView.tsx
@@ -5210,13 +5231,6 @@ msgid "{n} item at {store}"
 msgid_plural "{n} items at {store}"
 msgstr[0] "{store} കടയിൽ {n} ഇനം"
 msgstr[1] "{store} കടയിൽ {n} ഇനങ്ങൾ"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} item"
-msgid_plural "{n} items"
-msgstr[0] "{n} ഇനം"
-msgstr[1] "{n} ഇനങ്ങൾ"
 
 #: screens/Trip.tsx
 #, python-brace-format

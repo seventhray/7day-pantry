@@ -58,7 +58,7 @@ const CUT = `(() => {
   if (document.documentElement.scrollWidth > wide + 1) out.push("the page is " + document.documentElement.scrollWidth + " wide");
   for (const e of document.querySelectorAll("button, h1, h2, h3, label, .menu-item b")) {
     const r = e.getBoundingClientRect();
-    if (!r.width || !r.height || e.closest(".visually-hidden, .chips, .strip, [class*=scroll]")) continue;
+    if (!r.width || !r.height || e.closest(".visually-hidden, .tabs, .strip, [class*=scroll]")) continue;
     if (r.right > wide + 1 || r.left < -1) out.push("out: " + e.innerText.slice(0, 50));
     else if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).overflow !== "visible") out.push("cut: " + e.innerText.slice(0, 50));
   }
@@ -127,6 +127,13 @@ await Promise.all(
       await look(`tab ${i + 1}`);
       if (i === 3 || (await text(p)).toLowerCase().includes(wednesday.toLowerCase()))
         if (!left.has("days")) left.set("days", "seen");
+      if (i === 3) {
+        const lines = (await run(
+          p,
+          `[".page-top > *", ".page > .inline > button"].map(s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).every((r, i, all) => r.top < all[0].bottom && all[0].top < r.bottom && r.right <= innerWidth) && document.querySelectorAll(s).length)`,
+        )) as (number | false)[];
+        check(`${l}: the recipes' buttons take two lines on a narrow screen`, lines.join() === "2,2", lines.join());
+      }
     }
     check(`${l}: the days are in the language too`, left.delete("days"));
     // every entry of More, which is the last tab
@@ -188,6 +195,45 @@ await Promise.all(
     await p.browserContext().close();
   }),
 );
+// Icons beside the sections, and the flags: the same in every language, so once
+{
+  const p = await device("en-US", "America/New_York");
+  await p.goto(`${APP}/demo`);
+  await p.waitForSelector(".row .price");
+  const icons = (await run(
+    p,
+    `[...document.querySelectorAll("section.group h3")].map(h => h.querySelector(".sec-icon svg[aria-hidden]")?.innerHTML)`,
+  )) as string[];
+  check(
+    "each section has an icon of its own",
+    icons.length > 4 && icons.every(Boolean) && new Set(icons).size === icons.length,
+    String(icons.length),
+  );
+  await run(p, `[...document.querySelectorAll(".bottombar button")].at(-1).click()`);
+  await until(p, `document.querySelectorAll(".menu-item").length > 3`);
+  await run(
+    p,
+    `[...document.querySelectorAll(".menu-item")].find(b => b.innerText.startsWith("Language and Accessibility")).click()`,
+  );
+  await until(p, `!!document.querySelector("select[aria-label=Language]")`);
+  const offered = (await run(
+    p,
+    `[...document.querySelector("select[aria-label=Language]").options].map(o => [o.textContent.trim(), o.getAttribute("aria-label")])`,
+  )) as [string, string | null][];
+  check(
+    "each language has the flags of its countries, which its name for a screen reader leaves out",
+    offered.length === LANGUAGES.length + 2 &&
+      offered[0]!.join() === "System," &&
+      offered
+        .slice(1)
+        .every(
+          ([shown, said]) =>
+            !!said && / (?:[\u{1F1E6}-\u{1F1FF}]{2}){1,3}$/u.test(shown) && shown.startsWith(`${said} `),
+        ),
+    JSON.stringify(offered),
+  );
+  await p.browserContext().close();
+}
 // A better wording: found by what the screen says, seen at once, sent without a sign-in, and there after a start
 {
   const p = await device("es-MX", "America/Mexico_City"),
