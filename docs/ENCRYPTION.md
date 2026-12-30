@@ -130,7 +130,7 @@ Where the browser says that it can (`extension:prf`), the app offers a passkey i
 - The salt in `web/src/passkeys.ts` and the derivation in `shared/seal.ts` must never change. `tests/passkey.test.ts` holds the derivation to a fixed result.
 - Whoever can use the person's password manager can sign in as them. A passkey belongs to one address, so another website can't ask for it.
 
-The window of the Android app shows nothing of passkeys yet: whether Android's WebView gives the secret has to be tried on real devices first.
+The Android app lets its page use passkeys from version 1.2.0 on. Android checks that the app and the address belong together (`get_login_creds` in `web/public/.well-known/assetlinks.json`), so somebody's own server needs an app and a file of its own for it.
 
 ### Another device of the same person
 

@@ -27,7 +27,9 @@ let known = NONE;
 const asked = (async () => {
   const Key = globalThis.PublicKeyCredential as unknown as
     { getClientCapabilities?: () => Promise<Record<string, boolean>> } | undefined;
-  if (DEMO || inAndroidApp || !Key?.getClientCapabilities) return;
+  // The Android app lets the page use passkeys from 1.2.0 on, and says so (Site.java).
+  const shut = inAndroidApp && !(globalThis as { pantryPasskeys?: boolean }).pantryPasskeys;
+  if (DEMO || shut || !Key?.getClientCapabilities) return;
   if (/^[\d.]+$|:/.test(location.hostname)) return; // a passkey belongs to a name, never to a number
   const can = await Key.getClientCapabilities().catch(() => ({}) as Record<string, boolean>);
   if (can["extension:prf"])

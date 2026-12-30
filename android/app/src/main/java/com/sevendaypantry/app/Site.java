@@ -8,6 +8,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 
 import androidx.webkit.JavaScriptReplyProxy;
+import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
@@ -39,7 +40,13 @@ final class Site {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return false;
         Set<String> site = Collections.singleton(c.getString(R.string.site));
         WebViewCompat.addWebMessageListener(web, "pantryApp", site, (view, said, origin, main, reply) -> { if (main) ear.heard(said.getData(), reply); });
-        WebViewCompat.addDocumentStartJavaScript(web, asset(c, "page.js"), site);
+        // The page is told that this app lets it use passkeys: older ones don't, and it can't see that by itself (web/src/passkeys.ts).
+        boolean passkeys = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION);
+        if (passkeys) {
+            WebSettingsCompat.setWebAuthenticationSupport(s, WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
+            passkeys = WebSettingsCompat.getWebAuthenticationSupport(s) == WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP; // the WebView may say no
+        }
+        WebViewCompat.addDocumentStartJavaScript(web, (passkeys ? "window.pantryPasskeys = true;\n" : "") + asset(c, "page.js"), site);
         return true;
     }
 

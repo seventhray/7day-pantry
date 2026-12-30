@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.28.0, December 30, 2026
+
+New:
+
+- Passkeys in the Android app, from version 1.2.0 of the app on.
+
 ## 1.27.0, December 30, 2026
 
 New:

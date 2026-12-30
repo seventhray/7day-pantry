@@ -50,8 +50,9 @@ const tap = async (p: Page, l: string, ms = 5000) => {
 };
 type Reader = { cdp: CDPSession; id: string };
 /** A device whose password manager keeps passkeys, with (prf) or without the secret they need here. */
-async function device(prf = true, says = true): Promise<[Page, Reader]> {
+async function device(prf = true, says = true, before?: (p: Page) => Promise<unknown>): Promise<[Page, Reader]> {
   const p = await (await browser.createBrowserContext()).newPage();
+  await before?.(p);
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await p.evaluateOnNewDocument(`PublicKeyCredential.getClientCapabilities = async () =>
     ({ "extension:prf": ${says}, userVerifyingPlatformAuthenticator: true })`);
@@ -213,6 +214,21 @@ try {
     "…and goes straight to the code",
     (await until(dan, s => s.includes("last four characters"))) && !/passkey/i.test(await text(dan)),
   );
+
+  // The Android app: from 1.2.0 on it says that the page may
+  const WINDOW =
+    "Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36";
+  const [old] = await device(true, true, p => p.setUserAgent(WINDOW));
+  check("an older Android app shows nothing of passkeys", !/passkey/i.test(await text(old)));
+  const [app] = await device(true, true, async p => {
+    await p.setUserAgent(WINDOW);
+    await p.evaluateOnNewDocument("window.pantryPasskeys = true");
+  });
+  check("the newer one has the way in", (await text(app)).includes("Use a passkey"));
+  await start(app, "Eve");
+  await tap(app, "Create a recovery code");
+  await tap(app, "Create passkey");
+  check("…and makes one", await until(app, s => !/No recovery code|Create passkey/.test(s)), await text(app));
 } catch (e) {
   check("the test ran to its end", false, String((e as Error).stack));
 }
