@@ -24,6 +24,9 @@
 .fab .ico {
   color: var(--on-accent);
 }
+.fab.placing {
+  transition: none;
+}
 .fab.dragging {
   transition: none;
   transform: scale(1.08);
@@ -85,6 +88,7 @@
   inset: calc(var(--u) * -8) -2px;
 }
 .notice .plain.small,
+.nocode .plain.small,
 .hint .plain.small {
   z-index: 1;
 } /* the box below must not take their taps */

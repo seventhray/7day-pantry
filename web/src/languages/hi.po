@@ -1091,6 +1091,7 @@ msgstr "जुड़ रहे हैं…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1395,6 +1396,10 @@ msgid "Copy"
 msgstr "कॉपी करें"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "पासवर्ड मैनेजर में सेव करें"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry रिकवरी कोड: {code}"
@@ -1409,12 +1414,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "इसे ऐसी जगह रखें जहाँ यह खोए नहीं और चोरी न हो।"
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "आखिरी चार अक्षर डालें"
+msgid "Enter the last four characters to confirm"
+msgstr "पुष्टि के लिए आखिरी चार अक्षर डालें"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "सेव कर लेने के बाद"
+msgid "Confirm recovery code saved"
+msgstr "कोड सेव होने की पुष्टि करें"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1425,6 +1430,7 @@ msgid "Done"
 msgstr "हो गया"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "बाद में"
 
@@ -1892,12 +1898,8 @@ msgid "Delete item"
 msgstr "आइटम मिटाएँ"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "सुविधाएँ"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "अपने परिवार के साथ शॉपिंग लिस्ट शेयर करें। ये ऑफ़लाइन भी काम करती हैं।"
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "भोजन प्लान करें और उसकी सामग्री शॉपिंग लिस्ट में जोड़ें।"
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1914,16 +1916,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "लिंक और ज़्यादातर रेसिपी ऐप से रेसिपी इंपोर्ट करें।"
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "भोजन प्लान करें और उसकी सामग्री शॉपिंग लिस्ट में जोड़ें।"
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "आइटम और कीमतें सेव करने के लिए रसीद की फ़ोटो लें।"
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "अपने परिवार के साथ शॉपिंग लिस्ट शेयर करें। ये ऑफ़लाइन भी काम करती हैं।"
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "परिवार का डेटा एंड-टू-एंड एन्क्रिप्ट है। यहाँ न विज्ञापन हैं, न ट्रैकिंग।"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "सुविधाएँ"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3042,33 +3048,17 @@ msgid "OK"
 msgstr "ठीक है"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "रिकवरी कोड नहीं है"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "रिकवरी कोड नहीं है। यह डिवाइस खो गया, तो परिवार वापस नहीं लाया जा सकता।"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "रिकवरी कोड नहीं है। इसके बिना हो सकता है कि आप अपना परिवार फिर न खोल पाएँ।"
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "रिकवरी कोड बनाएँ"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "बनाएँ"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "रिकवरी कोड बनाएँ, ताकि इस डिवाइस का इस्तेमाल न कर पाने पर आप साइन इन कर सकें।"
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "एक बनाएँ"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "बनाएँ"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3185,6 +3175,22 @@ msgstr "{store} पर नहीं बिकता"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "किसी दूसरी दुकान के लिए"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "रिकवरी कोड नहीं है"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "रिकवरी कोड नहीं है। यह डिवाइस खो गया, तो परिवार वापस नहीं लाया जा सकता।"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "रिकवरी कोड नहीं है। इसके बिना हो सकता है कि आप अपना परिवार फिर न खोल पाएँ।"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "रिकवरी कोड बनाएँ"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5620,6 +5626,10 @@ msgid "Everything on the list is checked off."
 msgstr "लिस्ट का हर आइटम चेक हो चुका है।"
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "अपना पहला नाम डालें।"
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "नया परिवार बनाएँ"
 
@@ -5628,8 +5638,24 @@ msgid "New household"
 msgstr "नया परिवार"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "आपका पहला नाम"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "इस डिवाइस पर साइन इन करने के लिए अपना रिकवरी कोड डालें।"
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "पासवर्ड मैनेजर इस्तेमाल करें"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "ईमेल या पासवर्ड की ज़रूरत नहीं है।"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "कोड है?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5646,16 +5672,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "यह लिंक अधूरा है। नया लिंक माँगें या कोड डालें।"
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "पहले से खाता है? अपने दूसरे डिवाइस पर 'और' खोलें, फिर 'परिवार', और 'डिवाइस जोड़ें' पर टैप करें।"
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "शॉपिंग लिस्ट और खाने का प्लान"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "आपका पहला नाम"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "कोड है?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5674,8 +5696,8 @@ msgid "I have a recovery code"
 msgstr "मेरे पास रिकवरी कोड है"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "पहले से खाता है? अपने दूसरे डिवाइस पर 'और' खोलें, फिर 'परिवार', और 'डिवाइस जोड़ें' पर टैप करें।"
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "भोजन प्लान करें, शॉपिंग लिस्ट बनाएँ, कीमतों की तुलना करें और बजट में रहें।"
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

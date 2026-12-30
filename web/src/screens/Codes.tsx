@@ -2,6 +2,7 @@
 import QRCode from "qrcode";
 import { clock } from "../locale.ts";
 import { useState, useEffect } from "react";
+import { keepPassword, keepsPasswords } from "../passwords.ts";
 import * as S from "../store.ts";
 import { t, together } from "../words.ts";
 import { rich } from "./rich.tsx";
@@ -11,12 +12,19 @@ import { Careful, CodeField } from "./fields.tsx";
  * A new recovery code: shown, copied, and known to be saved once its last four characters are typed. Only then does it
  * work, so nobody counts on one they never wrote down (without a phone or a code the lists are gone for good).
  */
-export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater: () => void }) {
+export function RecoveryCode({
+  onDone,
+  onLater,
+}: {
+  onDone: () => void;
+  /** Where nothing else closes it. */ onLater?: () => void;
+}) {
   const [code] = useState(S.newRecovery),
     [last, setLast] = useState(""),
     [copied, setCopied] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const me = S.useList().me?.name ?? "";
   const shown = S.showCode(code),
     right = S.cleanCode(last) === code.slice(-4),
     share = "share" in navigator;
@@ -44,7 +52,7 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
       </p>
       <div className="inline wrap">
         <button
-          className="primary small"
+          className="primary outline small"
           onClick={() => {
             void navigator.clipboard?.writeText(shown).then(
               () => setCopied(true),
@@ -54,6 +62,11 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
         >
           {copied ? t("Copied") : t("Copy")}
         </button>
+        {keepsPasswords() && (
+          <button className="primary small" onClick={() => void keepPassword(me, shown).catch(() => {})}>
+            {t("Save to password manager")}
+          </button>
+        )}
         {share && (
           <button
             className="plain small"
@@ -67,8 +80,8 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
       </div>
       <p className="muted small-note">{t("Save it somewhere it can't be lost or stolen.")}</p>
       <label>
-        {t("Enter the last four characters")}
-        <CodeField value={last} onChange={setLast} maxLength={5} placeholder={t("Once you've saved it")} />
+        {t("Enter the last four characters to confirm")}
+        <CodeField value={last} onChange={setLast} maxLength={5} placeholder={t("Confirm recovery code saved")} />
       </label>
       {error && (
         <p className="error" role="alert">
@@ -79,9 +92,11 @@ export function RecoveryCode({ onDone, onLater }: { onDone: () => void; onLater:
         <button className="primary" disabled={!right || busy} onClick={() => void save()}>
           {t("Done")}
         </button>
-        <button className="plain" onClick={onLater}>
-          {t("Later")}
-        </button>
+        {onLater && (
+          <button className="plain" onClick={onLater}>
+            {t("Later")}
+          </button>
+        )}
       </div>
     </div>
   );

@@ -1089,6 +1089,7 @@ msgstr "参加しています…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1389,6 +1390,10 @@ msgid "Copy"
 msgstr "コピー"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "パスワードマネージャーに保存"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantryの復元コード: {code}"
@@ -1403,12 +1408,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "なくしたり盗まれたりしない場所に保存してください。"
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "最後の4文字を入力"
+msgid "Enter the last four characters to confirm"
+msgstr "確認のため最後の4文字を入力"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "保存したら"
+msgid "Confirm recovery code saved"
+msgstr "コードの保存を確認"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1419,6 +1424,7 @@ msgid "Done"
 msgstr "完了"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "後で"
 
@@ -1883,12 +1889,8 @@ msgid "Delete item"
 msgstr "品物を削除"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "機能"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "買い物リストを家族グループと共有できます。オフラインでも使えます。"
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "献立を立てて、材料を買い物リストに追加できます。"
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1905,16 +1907,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "リンクとほとんどのレシピアプリからレシピを読み込めます。"
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "献立を立てて、材料を買い物リストに追加できます。"
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "レシートの写真を撮ると、品物と価格を保存できます。"
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "買い物リストを家族グループと共有できます。オフラインでも使えます。"
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "家族グループのデータはエンドツーエンドで暗号化されます。広告も追跡もありません。"
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "機能"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3014,33 +3020,17 @@ msgid "OK"
 msgstr "OK"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "復元コードなし"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "復元コードがありません。このデバイスをなくすと、家族グループを復元できません。"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "復元コードがありません。コードがないと、家族グループを使えなくなるおそれがあります。"
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "復元コードを作成"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "作成"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "このデバイスが使えなくなったときのために、サインイン用の復元コードを作成してください。"
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "作成する"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "作成"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3155,6 +3145,22 @@ msgstr "{store}では売っていません"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "ほかのお店の品物"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "復元コードなし"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "復元コードがありません。このデバイスをなくすと、家族グループを復元できません。"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "復元コードがありません。コードがないと、家族グループを使えなくなるおそれがあります。"
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "復元コードを作成"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5578,6 +5584,10 @@ msgid "Everything on the list is checked off."
 msgstr "リストの品物はすべてチェック済みです。"
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "名前を入力してください。"
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "新しい家族グループを始める"
 
@@ -5586,8 +5596,24 @@ msgid "New household"
 msgstr "新しい家族グループ"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "名前"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "このデバイスでサインインするには、復元コードを入力してください。"
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "パスワードマネージャーを使う"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "メールアドレスもパスワードも必要ありません。"
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "コードをお持ちですか？"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5604,16 +5630,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "このリンクは途中で切れています。新しいリンクをもらうか、コードを入力してください。"
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "すでにアカウントをお持ちですか？ほかのデバイスで「その他」の「家族グループ」を開き、「デバイスを追加」をタップしてください。"
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "買い物リストと献立"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "名前"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "コードをお持ちですか？"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5632,8 +5654,8 @@ msgid "I have a recovery code"
 msgstr "復元コードを持っています"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "すでにアカウントをお持ちですか？ほかのデバイスで「その他」の「家族グループ」を開き、「デバイスを追加」をタップしてください。"
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "献立を立て、買い物リストを作り、価格を比べて、予算内で買い物できます。"
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

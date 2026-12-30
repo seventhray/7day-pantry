@@ -1,7 +1,8 @@
 // Before there is a household on this device: start one, join one, sign in, or install the app first.
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { isIos, installed } from "../device.ts";
 import { offersBeta } from "../beta.ts";
+import { keepsPasswords, keptPassword } from "../passwords.ts";
 import * as S from "../store.ts";
 import { AndroidTest } from "./AndroidTest.tsx";
 import { Features } from "./Features.tsx";
@@ -41,14 +42,21 @@ export function Welcome({
     [rec, setRec] = useState("");
   const [from, setFrom] = useState<{ from: string; home: string; use: "invite" | "device" } | null>(null),
     [lost] = useState(S.codeLost);
-  const visitor = !linkCode && !lost; // nobody invited them: they may only want to look
+  // Nobody invited them, and they may only want to look: the page is about the app, and codes have a page of their own.
+  const [entering, setEntering] = useState(false),
+    invited = !!linkCode || lost,
+    visitor = !invited && !entering;
+  const [asked, setAsked] = useState(""), // the code that the server has answered for
+    nameBox = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let on = true;
     setFrom(null);
+    setAsked("");
     if (online && S.wholeCode(code))
       void S.inviteFrom(code).then(x => {
         if (on) {
           setFrom(x);
+          setAsked(code);
           if (x) setError("");
         }
       });
@@ -57,24 +65,59 @@ export function Welcome({
     };
   }, [code, online]);
   const own = from?.use === "device"; // from another device of the same person's
-  // Someone nobody invited starts a household, and the code comes after that: people took it for something they needed.
-  // It stays where it is while a code is typed, so that the box doesn't move.
+  // It can be tapped without a name too, and then says what is missing: a faded button reads as one that isn't for you.
   const start = (
     <button
-      className={visitor ? "primary" : "plain"}
-      disabled={!ready || !!code}
-      onClick={() => run(() => S.createHousehold(name))}
+      className={`${visitor ? "primary" : "plain"}${failed ? "" : " soon"}`}
+      disabled={!online || busy || (invited && !!code)}
+      onClick={() => {
+        if (name.trim()) return void run(() => S.createHousehold(name));
+        setError(t("Enter your first name."));
+        nameBox.current?.focus();
+      }}
       aria-label={t("Start a new household")}
     >
       {t("New household")}
     </button>
   );
+  const nameField = (
+    <label>
+      {t("Your first name")}
+      <input
+        ref={nameBox}
+        value={name}
+        onChange={e => {
+          setName(e.target.value);
+          setError("");
+        }}
+        autoComplete="given-name"
+        autoFocus={invited}
+        maxLength={40}
+      />
+    </label>
+  );
+  const problem = (error || status) && (
+      <p className="error" role="alert">
+        {error || status}
+      </p>
+    ),
+    connection = !online && (
+      <p className="muted" role="status">
+        {failed ? t("No connection.") : t("Connecting…")}
+      </p>
+    ),
+    privacy = (
+      <p className="muted small-note about-links">
+        <a href="/privacy">{t("Privacy policy")}</a>
+      </p>
+    );
   if (isIos && !installed() && !skipInstall)
     return <InstallFirst code={linkCode} onSkip={() => setSkipInstall(true)} />; // after every hook above
   if (recovering)
     return (
       <main className="welcome">
         <Wordmark />
+        <p className="lead">{t("Recovery code")}</p>
         <p className="muted">{t("Enter your recovery code to sign in on this device.")}</p>
         <label>
           {t("Recovery code")}
@@ -86,6 +129,11 @@ export function Welcome({
             placeholder={t("ABCD-EFGH-JKLM-NPQR-STUV-WXYZ")}
           />
         </label>
+        {!rec && keepsPasswords() && (
+          <button className="plain small" onClick={() => void keptPassword().then(c => c && setRec(c))}>
+            {t("Use password manager")}
+          </button>
+        )}
         <button
           className="primary"
           disabled={!online || busy || !S.wholeRecovery(rec)}
@@ -96,23 +144,39 @@ export function Welcome({
         <button className="plain" onClick={() => setRecovering(false)}>
           {t("Back")}
         </button>
-        {(error || status) && (
-          <p className="error" role="alert">
-            {error || status}
-          </p>
-        )}
-        {!online && (
-          <p className="muted" role="status">
-            {failed ? t("No connection.") : t("Connecting…")}
-          </p>
-        )}
+        {problem}
+        {connection}
+      </main>
+    );
+  if (visitor)
+    return (
+      <main className="welcome">
+        <Top />
+        <LeftBehind online={online} />
+        <Lead />
+        {nameField}
+        {start}
+        {problem || connection || <p className="muted small-note">{t("No email or password needed.")}</p>}
+        <button
+          className="plain"
+          onClick={() => {
+            setError("");
+            setEntering(true);
+          }}
+        >
+          {t("Have a code?")}
+        </button>
+        {offersBeta && <AndroidTest />}
+        <Features />
+        {privacy}
       </main>
     );
   return (
     <main className="welcome">
       <Wordmark />
       <LeftBehind online={online} />
-      <p className="muted">
+      {entering && !own && !from && <p className="lead">{t("Have a code?")}</p>}
+      <p className={from && !own ? "lead" : "muted"}>
         {own ? (
           <>
             {rich(
@@ -124,28 +188,19 @@ export function Welcome({
           <>{rich("{from} invited you to join {home}.", { from: from.from, home: <b>{from.home}</b> })}</>
         ) : lost && !code ? (
           t("This link is incomplete. Ask for a new one, or enter the code.")
+        ) : entering ? (
+          t("Already have an account? On your other device, open More, then Household, and tap Add a device.")
         ) : (
           t("Grocery List and Meal Planner")
         )}
       </p>
-      {!own && (
-        <label>
-          {t("Your first name")}
-          <input
-            value={name}
-            onChange={e => setName(e.target.value)}
-            autoComplete="given-name"
-            autoFocus
-            maxLength={40}
-          />
-        </label>
-      )}
-      {visitor && !own && start}
+      {invited && !own && nameField}
       <label>
-        {visitor ? t("Have a code?") : t("Code")}
+        {t("Code")}
         <CodeField
           value={code}
           onChange={v => setCode(S.codeFrom(v))}
+          autoFocus={entering}
           placeholder={t("From an invite or your other device")}
         />
       </label>
@@ -165,12 +220,14 @@ export function Welcome({
           {t("Paste")}
         </button>
       )}
+      {/* Only an invite needs a name, which the server tells by the whole code. */}
+      {entering && !own && asked === code && S.wholeCode(code) && nameField}
       {own ? (
         <button className="primary" disabled={!online || busy} onClick={() => run(() => S.signInWith(code))}>
           {t("Sign in")}
         </button>
       ) : (
-        (code || !visitor) && (
+        (code || invited) && (
           <button
             className="primary"
             disabled={!ready || !S.wholeCode(code)}
@@ -180,46 +237,57 @@ export function Welcome({
           </button>
         )
       )}
-      {!visitor && !code && start}
+      {problem}
+      {connection}
+      {invited && !code && start}
       {!own && (
         <button className="plain small" onClick={() => setRecovering(true)} aria-label={t("I have a recovery code")}>
           {t("Recovery code")}
         </button>
       )}
-      {!code && (
-        <p className="muted small-note">
-          {t("Already have an account? On your other device, open More, then Household, and tap Add a device.")}
-        </p>
+      {entering ? (
+        <button
+          className="plain"
+          onClick={() => {
+            setError("");
+            setCode("");
+            setEntering(false);
+          }}
+        >
+          {t("Back")}
+        </button>
+      ) : (
+        !code && (
+          <p className="muted small-note">
+            {t("Already have an account? On your other device, open More, then Household, and tap Add a device.")}
+          </p>
+        )
       )}
-      {visitor && (
-        <a className="primary outline" href={demoLink()}>
-          {t("Try the demo")}
-        </a>
-      )}
-      {visitor && offersBeta && <AndroidTest />}
-      {visitor && <Features />}
-      <p className="muted small-note about-links">
-        <a href="/privacy">{t("Privacy policy")}</a>
-      </p>
-      {(error || status) && (
-        <p className="error" role="alert">
-          {error || status}
-        </p>
-      )}
-      {!online && (
-        <p className="muted" role="status">
-          {failed ? t("No connection.") : t("Connecting…")}
-        </p>
-      )}
+      {invited && privacy}
     </main>
   );
 }
+
+/** What the app is for, in one sentence: the store's short description. */
+const Lead = () => <p className="lead">{t("Plan meals, make a grocery list, compare prices and stay on budget.")}</p>;
+
+/** The logo, and the demo in the corner across from it. */
+const Top = () => (
+  <div className="top">
+    <Wordmark />
+    <a className="primary outline small" href={demoLink()}>
+      {t("Try the demo")}
+    </a>
+  </div>
+);
 
 function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <main className="welcome">
-      <h1>{t("First, add 7day Pantry to your Home Screen")}</h1>
+      {code ? <Wordmark /> : <Top />}
+      {!code && <Lead />}
+      <h2>{t("First, add 7day Pantry to your Home Screen")}</h2>
       <p className="muted">{t("Add 7day Pantry to your Home Screen before creating or joining a household.")}</p>
       <ol className="steps">
         {code && <li>{rich("Tap {copy} below. The app may ask for the code.", { copy: <b>{t("Copy")}</b> })}</li>}
@@ -256,11 +324,6 @@ function InstallFirst({ code, onSkip }: { code: string; onSkip: () => void }) {
       <button className="plain" onClick={onSkip}>
         {t("Continue in Safari")}
       </button>
-      {!code && (
-        <a className="primary outline" href={demoLink()}>
-          {t("Try the demo")}
-        </a>
-      )}
       {!code && <Features />}
       <p className="muted small-note">
         <a href="/privacy">{t("Privacy policy")}</a>

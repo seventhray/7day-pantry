@@ -27,6 +27,7 @@ async function two(name: string, expected?: RegExp) {
   const code = ((await text(first)).match(/(?:[A-Z2-9]{4}-){4}[A-Z2-9]{4}(?![-A-Z2-9])/)?.[0] ?? "").replace(/-/g, "");
   await p.goto(APP);
   await until(p, s => s.includes("New household"));
+  await tap(p, "Have a code?");
   await p.type(".welcome input:not([autocomplete=given-name])", code);
   await until(p, s => s.includes(`Sign in as ${name}`));
   await tap(p, "Sign in");

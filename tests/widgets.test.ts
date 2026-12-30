@@ -317,8 +317,7 @@ await zoe.evaluateOnNewDocument(ANDROID);
 await zoe.goto(`${APP}/join#${code}`);
 await put(zoe, "input[autocomplete=given-name]", "Zoe");
 await tapOn(zoe, "Join");
-await until(zoe, s => s.includes("last four characters"), 12_000);
-await tapOn(zoe, "Later");
+await zoe.waitForSelector(".bottombar", { timeout: 12_000 });
 check(
   "who joins has the household's lists in the widgets",
   await when(s => words(s.shop?.lines).includes("Rice"), zoe),

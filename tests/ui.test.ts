@@ -734,10 +734,11 @@ const [vw, vh] = await ann.evaluate(() => [innerWidth, innerHeight]);
 await undoGone();
 await sleep(300);
 let f = await fab();
+const lineAt = await ann.$eval(".nocode", e => e.getBoundingClientRect().top); // no recovery code yet
 check(
-  "a round add button floats at the bottom right, above the tabs",
-  f.spot === "br" && f.x > vw - 60 && f.y > vh - 80 - 64 && f.y < vh - 64 - 28,
-  JSON.stringify(f),
+  "a round add button floats at the bottom right, above the tabs and the line on them",
+  f.spot === "br" && f.x > vw - 60 && f.y > lineAt - 80 && f.y < lineAt - 28 && lineAt < vh - 64,
+  JSON.stringify([f, lineAt]),
 );
 await ann.click(".list-name");
 check(
@@ -2343,6 +2344,7 @@ const spare = await phone();
 (spare as any).who = "Spare";
 await spare.goto(APP);
 await until(spare, s => s.includes("Recovery code"));
+await clickText(spare, "Have a code?");
 await clickText(spare, "I have a recovery code");
 await spare.type("input[autocomplete=off]", rescue.toLowerCase());
 await sleep(200);

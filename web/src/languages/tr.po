@@ -1091,6 +1091,7 @@ msgstr "Katılınıyor…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1395,6 +1396,10 @@ msgid "Copy"
 msgstr "Kopyala"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "Şifre yöneticisine kaydet"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry kurtarma kodu: {code}"
@@ -1409,12 +1414,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "Kaybolmayacağı veya çalınmayacağı bir yere kaydedin."
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "Son dört karakteri girin"
+msgid "Enter the last four characters to confirm"
+msgstr "Onaylamak için son dört karakteri girin"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "Kodu kaydettikten sonra"
+msgid "Confirm recovery code saved"
+msgstr "Kodun kaydedildiğini onaylayın"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1425,6 +1430,7 @@ msgid "Done"
 msgstr "Bitti"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "Sonra"
 
@@ -1892,12 +1898,8 @@ msgid "Delete item"
 msgstr "Öğeyi sil"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "Özellikler"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "Alışveriş listelerini hanenizle paylaşın. İnternet olmadan da çalışır."
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Yemekleri planlayın ve malzemelerini alışveriş listesine ekleyin."
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1914,16 +1916,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "Tarifleri bağlantılardan ve çoğu tarif uygulamasından içe aktarın."
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "Yemekleri planlayın ve malzemelerini alışveriş listesine ekleyin."
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "Öğeleri ve fiyatları kaydetmek için fişin fotoğrafını çekin."
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Alışveriş listelerini hanenizle paylaşın. İnternet olmadan da çalışır."
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "Hane verileri uçtan uca şifrelidir. Reklam yok, izleme yok."
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Özellikler"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3042,33 +3048,17 @@ msgid "OK"
 msgstr "Tamam"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "Kurtarma kodu yok"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "Kurtarma kodu yok. Bu cihaz kaybolursa hane kurtarılamaz."
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "Kurtarma kodu yok. Kod olmadan hanenize erişiminizi kaybedebilirsiniz."
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "Kurtarma kodu oluştur"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Oluştur"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapabilmek için bir kurtarma kodu oluşturun."
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Kod oluştur"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Oluştur"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3185,6 +3175,22 @@ msgstr "{store} mağazasında satılmıyor"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "başka bir mağaza için"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Kurtarma kodu yok"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Kurtarma kodu yok. Bu cihaz kaybolursa hane kurtarılamaz."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Kurtarma kodu yok. Kod olmadan hanenize erişiminizi kaybedebilirsiniz."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Kurtarma kodu oluştur"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5620,6 +5626,10 @@ msgid "Everything on the list is checked off."
 msgstr "Listedeki her şey işaretlendi."
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "Adınızı girin."
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "Yeni hane oluştur"
 
@@ -5628,8 +5638,24 @@ msgid "New household"
 msgstr "Yeni hane"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Adınız"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "Bu cihazda giriş yapmak için kurtarma kodunuzu girin."
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "Şifre yöneticisini kullan"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "E-posta veya şifre gerekmez."
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Kodunuz mu var?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5646,16 +5672,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "Bu bağlantı eksik. Yenisini isteyin veya kodu girin."
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Zaten hesabınız mı var? Diğer cihazınızda önce Diğer'i, sonra Hane'yi açıp Cihaz ekle'ye dokunun."
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "Alışveriş Listesi ve Yemek Planlayıcı"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "Adınız"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "Kodunuz mu var?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5674,8 +5696,8 @@ msgid "I have a recovery code"
 msgstr "Kurtarma kodum var"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "Zaten hesabınız mı var? Diğer cihazınızda önce Diğer'i, sonra Hane'yi açıp Cihaz ekle'ye dokunun."
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "Yemekleri planlayın, alışveriş listesi yapın, fiyatları karşılaştırın ve bütçenizi aşmayın."
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

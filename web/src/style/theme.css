@@ -28,6 +28,7 @@
   --mono: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace, var(--emoji);
   --accent: #5c4299;
   --on-accent: #ffffff;
+  --accent-fill: #7f6aad;
   --bg: #fcf8f1;
   --bg-2: #f4efe6;
   --surface: #fffdf9;

@@ -247,12 +247,14 @@ export function AddButton({
   onTap,
   lift,
   above,
+  note,
   inBar,
 }: {
   listName: string;
   onTap: () => void;
   lift: boolean;
   /** A bar over the bottom one, to stay above too. */ above: string;
+  /** What the line on the tabs says, for its height. */ note: string;
   inBar: boolean;
 }) {
   const FAB = fabSize();
@@ -267,10 +269,16 @@ export function AddButton({
     return () => removeEventListener("resize", r);
   }, []);
   const timers = useTimers();
-  useLayoutEffect(() => redraw(n => n + 1), [above, timers]); // the bars are measured once they are drawn
+  useLayoutEffect(() => redraw(n => n + 1), [above, timers, note]); // the bars are measured once they are drawn
+  // It comes with the line on the tabs, whose height is known only after that: put in its place then, not slid there.
+  const [placed, setPlaced] = useState(false);
+  useEffect(() => {
+    const at = requestAnimationFrame(() => setPlaced(true));
+    return () => cancelAnimationFrame(at);
+  }, []);
   const insets = () => {
     const cs = getComputedStyle(document.body);
-    const bars = heightOf(".bottombar", ".timers"); // the first has the phone's safe area in its height
+    const bars = heightOf(".bottombar", ".nocode", ".timers"); // the first has the phone's safe area in its height
     return [
       parseFloat(cs.paddingTop) || 0,
       (bars || (parseFloat(cs.paddingBottom) || 0) + 64 * unitPx()) + (above ? heightOf(above) || 60 * unitPx() : 0),
@@ -318,7 +326,7 @@ export function AddButton({
   };
   return (
     <button
-      className={docked && !drag?.moved ? "fab in-bar" : drag ? "fab dragging" : "fab"}
+      className={docked && !drag?.moved ? "fab in-bar" : drag ? "fab dragging" : placed ? "fab" : "fab placing"}
       data-spot={spot}
       aria-label={t("Add an item to {listName}", { listName })}
       title={t("Add an item (drag to move)")}

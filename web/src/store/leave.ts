@@ -154,10 +154,8 @@ async function goOver(old: Keeper): Promise<string> {
   if (ours) leftFor(to.home);
   const lost = app.outbox.length;
   await clearHousehold(false, false, true);
-  app.welcome = true;
   const e = await arrived(await Keeper.goOver(homeStore, events, old));
-  if (e) app.welcome = false;
-  else {
+  if (!e) {
     if (ours) void dropBehind();
     try {
       localStorage.removeItem(INVITE_KEY);

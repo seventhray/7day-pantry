@@ -16,7 +16,7 @@ import { heard } from "../heard.ts";
  */
 export function InvitedElsewhere() {
   const d = S.useList(),
-    code = S.joinFromLink(),
+    code = S.inviteElsewhere(),
     [from, setFrom] = useState<Awaited<ReturnType<typeof S.inviteFrom>>>(null),
     error = d.overError;
   useEffect(() => {

@@ -96,17 +96,20 @@ async function someone(agent: string, before?: (p: Page) => Promise<unknown>) {
   await tap(p, "Start a new household");
   return p;
 }
-/** Saves the recovery code the first screen shows, as a person does. */
+/** Saves a recovery code from the notice on the list, as a person does. */
 const save = async (p: Page) => {
+  await p.waitForSelector(".bottombar");
+  await tap(p, "Create a recovery code");
   await until(p, s => s.includes("last four characters"));
   const code = await p.$eval(".join-code", e => e.textContent!.trim());
   await p.type(".recovery input", code.slice(-4));
   await sleep(100);
   await p.evaluate(() =>
     [...document.querySelectorAll<HTMLButtonElement>(".recovery button")]
-      .find(b => /Done|Save|Continue|Confirm/.test(b.textContent!) && !b.disabled)
+      .find(b => b.textContent === "Done" && !b.disabled)
       ?.click(),
   );
+  await until(p, s => !s.includes("last four characters"));
 };
 const add = async (p: Page, name: string) => {
   await p.waitForSelector(".addbox input");
@@ -181,19 +184,31 @@ try {
         "…with the way to the demo below signing up",
         (await demoLink(p)) === "/demo" &&
           (await p.$$eval("button, a", all => all.map(e => e.textContent).join("|"))) ===
-            "New household|Paste|Recovery code|Try the demo|1. Join group|2. Get app|Privacy policy",
+            "Try the demo|New household|Have a code?|1. Join group|2. Get app|Privacy policy",
       );
       const main = () => p.$$eval("main button", all => all.map(b => `${b.textContent}${b.matches(".primary:enabled") ? "!" : ""}`)); // prettier-ignore
+      check(
+        "the keyboard stays away until it's asked for",
+        (await p.evaluate(() => document.activeElement?.tagName)) !== "INPUT",
+      );
+      await tap(p, "Start a new household");
+      check(
+        "without a name, New household says what is missing and goes there",
+        (await until(p, s => s.includes("Enter your first name."))) &&
+          (await p.evaluate(() => document.activeElement?.getAttribute("autocomplete"))) === "given-name",
+      );
       await p.type("input", "Vic");
+      check("…until something is typed", !(await text(p)).includes("Enter your first name."));
       check("a name is all it takes to start", (await main()).includes("New household!"), (await main()).join());
       check(
         "…so Join isn't there without a code",
         !(await main()).some(b => b.startsWith("Join")),
         (await main()).join(),
       );
-      check("the features are under that", /Try the demo\s+Help test the Android app[^]*Get app\s+Features\s+Share shopping lists/.test(await text(p)), await text(p)); // prettier-ignore
+      check("the features are under that", /New household[^]*Have a code\?\s+Help test the Android app[^]*Get app\s+Features\s+Plan meals/.test(await text(p)), await text(p)); // prettier-ignore
       await p.evaluate(() => scrollTo(0, 0));
       await p.screenshot({ path: SHOTS + "beta-4-first.png", fullPage: true });
+      await tap(p, "Have a code?");
       const box = "input[placeholder^='From an invite']",
         top = () => p.$eval(box, e => Math.round(e.getBoundingClientRect().top)),
         was = await top();
@@ -201,10 +216,12 @@ try {
       check("with a code typed, Join is there and the box hasn't moved", (await main()).includes("Join") && (await top()) === was); // prettier-ignore
       check(
         "…and nobody starts a household by mistake",
-        (await main()).includes("New household"),
+        !(await main()).some(b => b.startsWith("New household")),
         (await main()).join(),
       );
       await p.screenshot({ path: SHOTS + "beta-4b-code.png", fullPage: true });
+      await tap(p, "Back");
+      check("Back forgets the code and keeps the name", (await main()).includes("New household!") && (await p.$eval("input", e => e.value)) === "Vic" && !(await p.$(box))); // prettier-ignore
       await Promise.all([p.waitForNavigation(), tap(p, "Try the demo")]);
       await until(p, s => s.includes("Bananas"));
       check("…and so does the demo", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
@@ -213,6 +230,55 @@ try {
       await tap(p, "Not now");
       check("…until told to stop", await until(p, s => !s.includes(ASK) && s.includes("Swipe left")));
       check("…with the way there in More", await inMenu(p));
+    })(),
+    (async () => {
+      // Chrome's password manager, as far as a page sees it
+      const manager = (p: Page) =>
+        p.evaluateOnNewDocument(() => {
+          navigator.credentials.store = async (c: any) =>
+            void localStorage.setItem("test.kept", `${c.id}|${c.password}`);
+          navigator.credentials.get = async () =>
+            ({ password: localStorage.getItem("test.kept")?.split("|")[1] }) as unknown as Credential;
+        });
+      const p = await someone(ANDROID, manager);
+      await p.waitForSelector(".bottombar");
+      const full = "Household can't be recovered if this device is lost.";
+      check("a new household is told in one line that it has no recovery code", (await until(p, s => s.includes("No recovery code"))) && !(await text(p)).includes(full)); // prettier-ignore
+      await add(p, "Radish");
+      await add(p, "Leeks");
+      check("…also with two things in it", !(await text(p)).includes(full));
+      await p.screenshot({ path: SHOTS + "beta-8-line.png" });
+      await add(p, "Plums");
+      check("…and in full once there are three", await until(p, s => s.includes(full)));
+      await p.screenshot({ path: SHOTS + "beta-9-full.png" });
+      await tap(p, "Create a recovery code");
+      await until(p, s => s.includes("last four characters"));
+      await p.screenshot({ path: SHOTS + "beta-10-code.png" });
+      const code = await p.$eval(".join-code", e => e.textContent!.trim());
+      await tap(p, "Save to password manager");
+      await sleep(200);
+      check("the browser's password manager gets the code under the person's name", (await p.evaluate(() => localStorage.getItem("test.kept"))) === `Ruth|${code}`); // prettier-ignore
+      check("…and the last characters are still asked for", await p.$$eval(".recovery button", bs => bs.find(b => b.textContent === "Done")!.disabled)); // prettier-ignore
+      const q = await (await browser.createBrowserContext()).newPage();
+      await q.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await manager(q);
+      await q.goto(APP);
+      await until(q, s => s.includes("New household"));
+      await q.evaluate(c => localStorage.setItem("test.kept", `Ruth|${c}`), code);
+      await tap(q, "Have a code?");
+      await tap(q, "I have a recovery code");
+      await q.screenshot({ path: SHOTS + "beta-11-recover.png" });
+      await tap(q, "Use password manager");
+      check(
+        "signing in, it fills in the code",
+        (await until(q, s => !s.includes("Use password manager"))) &&
+          (await q.$$eval("button", bs => bs.some(b => b.textContent === "Sign in" && !b.disabled))),
+      );
+      const w = await someone(WINDOW, manager);
+      await w.waitForSelector(".bottombar");
+      await tap(w, "Create a recovery code");
+      await until(w, s => s.includes("last four characters"));
+      check("the Android app's window has no such button", !(await text(w)).includes("password manager"));
     })(),
     (async () => {
       const p = await visitor(ANDROID, "/join#ABCD-EFGH-JKLM-NPQR-STUV");

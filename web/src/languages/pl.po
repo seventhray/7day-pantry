@@ -1093,6 +1093,7 @@ msgstr "Dołączanie…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1401,6 +1402,10 @@ msgid "Copy"
 msgstr "Kopiuj"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "Zapisz w menedżerze haseł"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "Kod odzyskiwania 7day Pantry: {code}"
@@ -1415,12 +1420,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "Zapisz go w miejscu, w którym nie zginie i nikt go nie ukradnie."
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "Wpisz cztery ostatnie znaki"
+msgid "Enter the last four characters to confirm"
+msgstr "Wpisz cztery ostatnie znaki, aby potwierdzić"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "Po zapisaniu kodu"
+msgid "Confirm recovery code saved"
+msgstr "Potwierdź zapisanie kodu"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1431,6 +1436,7 @@ msgid "Done"
 msgstr "Gotowe"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "Później"
 
@@ -1901,12 +1907,8 @@ msgid "Delete item"
 msgstr "Usuń pozycję"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "Funkcje"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "Udostępniaj listy zakupów osobom z gospodarstwa domowego. Działają też offline."
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Planuj posiłki i dodawaj ich składniki do listy zakupów."
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1923,16 +1925,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "Importuj przepisy z linków i większości aplikacji z przepisami."
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "Planuj posiłki i dodawaj ich składniki do listy zakupów."
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "Zrób zdjęcie paragonu, aby zapisać pozycje i ceny."
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Udostępniaj listy zakupów osobom z gospodarstwa domowego. Działają też offline."
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "Dane gospodarstwa domowego są szyfrowane end-to-end. Nie ma reklam ani śledzenia."
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Funkcje"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3070,33 +3076,17 @@ msgid "OK"
 msgstr "OK"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "Brak kodu odzyskiwania"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "Brak kodu odzyskiwania. Jeśli to urządzenie zginie, gospodarstwa domowego nie da się odzyskać."
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "Brak kodu odzyskiwania. Bez niego możesz stracić dostęp do swojego gospodarstwa domowego."
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "Utwórz kod odzyskiwania"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Utwórz"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "Utwórz kod odzyskiwania, aby móc się zalogować, jeśli stracisz dostęp do tego urządzenia."
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Utwórz kod"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Utwórz"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3215,6 +3205,22 @@ msgstr "niedostępne w sklepie {store}"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "do innego sklepu"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Brak kodu odzyskiwania"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Brak kodu odzyskiwania. Jeśli to urządzenie zginie, gospodarstwa domowego nie da się odzyskać."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Brak kodu odzyskiwania. Bez niego możesz stracić dostęp do swojego gospodarstwa domowego."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Utwórz kod odzyskiwania"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5662,6 +5668,10 @@ msgid "Everything on the list is checked off."
 msgstr "Wszystko na liście jest odhaczone."
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "Wpisz swoje imię."
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "Załóż nowe gospodarstwo domowe"
 
@@ -5670,8 +5680,24 @@ msgid "New household"
 msgstr "Nowe gospodarstwo domowe"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Twoje imię"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "Wpisz kod odzyskiwania, aby zalogować się na tym urządzeniu."
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "Użyj menedżera haseł"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "Nie potrzebujesz adresu e-mail ani hasła."
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Masz kod?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5688,16 +5714,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "Ten link jest niepełny. Poproś o nowy lub wpisz kod."
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Masz już konto? Na swoim drugim urządzeniu otwórz Więcej, potem Gospodarstwo domowe i dotknij Dodaj urządzenie."
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "Lista zakupów i plan posiłków"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "Twoje imię"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "Masz kod?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5716,8 +5738,8 @@ msgid "I have a recovery code"
 msgstr "Mam kod odzyskiwania"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "Masz już konto? Na swoim drugim urządzeniu otwórz Więcej, potem Gospodarstwo domowe i dotknij Dodaj urządzenie."
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "Planuj posiłki, twórz listę zakupów, porównuj ceny i trzymaj się budżetu."
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

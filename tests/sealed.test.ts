@@ -49,6 +49,8 @@ const until = async (p: Page, f: (s: string) => boolean, ms = 8000) => {
   }
   return false;
 };
+/** After starting or joining: the list, whatever lies over it. */
+const inside = (p: Page) => p.waitForSelector(".bottombar", { timeout: 20_000 });
 const tap = async (p: Page, label: string, ms = 4000) => {
   const end = Date.now() + ms;
   while (Date.now() < end) {
@@ -111,8 +113,14 @@ await until(ann, s => s.includes("New household"));
 await put(ann, "input[autocomplete=given-name]", "Ann");
 await tap(ann, "Start a new household");
 check(
-  "a household starts with its recovery code on the screen",
-  await until(ann, s => /Recovery code/.test(s) && /can't be recovered/.test(s)),
+  "a household starts with its list, and one line about the recovery code",
+  await until(ann, s => s.includes("Groceries") && /No recovery code\s+Create/.test(s)),
+  await text(ann),
+);
+await tap(ann, "Create a recovery code");
+check(
+  "Create shows one, and says what it is for",
+  await until(ann, s => /last four characters/.test(s) && /can't be recovered/.test(s)),
   await text(ann),
 );
 await ann.screenshot({ path: SHOTS + "sealed-1-recovery.png" });
@@ -176,7 +184,13 @@ check(
 await bob.screenshot({ path: SHOTS + "sealed-4-join.png" });
 await put(bob, "input[autocomplete=given-name]", "Bob");
 await tap(bob, "Join");
-await until(bob, s => s.includes("Recovery code"));
+await inside(bob);
+await tap(bob, "Create a recovery code");
+check(
+  "someone who joined isn't told that all is lost without a code",
+  (await until(bob, s => s.includes("invite you again"))) && !(await text(bob)).includes("can't be recovered"),
+  await text(bob),
+);
 await tap(bob, "Later");
 check("the other phone has the list", await until(bob, s => s.includes("Milk")), await text(bob));
 await add(bob, "Eggs");
@@ -218,14 +232,13 @@ await ann.type(".recovery input", rc2.slice(-4).toLowerCase());
 await tap(ann, "Done");
 check(
   "once its last letters are typed it counts, and the notice goes",
-  await until(ann, s => s.includes("Hidden code") || /Created/.test(s)),
+  await until(ann, s => !/last four characters|No recovery code/.test(s) && s.includes("Milk")),
   await text(ann),
 );
-await tap(ann, "Done");
-check("…from the list too", await until(ann, s => !s.includes("No recovery code") && s.includes("Milk")));
 const ann2 = await phone("Ann's second");
 await ann2.goto(APP);
 await until(ann2, s => s.includes("New household"));
+await tap(ann2, "Have a code?");
 await tap(ann2, "I have a recovery code");
 await ann2.type(".welcome input", rc2.match(/.{4}/g)!.join("-"));
 await tap(ann2, "Sign in");
@@ -429,6 +442,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await tap(hal, "Done");
   await h2.goto(`${APP}/?readable`);
   await until(h2, s => s.includes("New household"));
+  await tap(h2, "Have a code?");
   await tap(h2, "I have a recovery code");
   await h2.type(".welcome input", c1);
   await tap(h2, "Sign in");
@@ -481,6 +495,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       (await add(hal, "Grapes"), await until(hal, s => s.includes("Grapes"))),
     await text(hal),
   );
+  await tap(h2, "Have a code?");
   await tap(h2, "I have a recovery code");
   await h2.type(".welcome input", c2);
   await tap(h2, "Sign in");
@@ -499,10 +514,13 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(kai, s => s.includes("New household"));
   await put(kai, "input[autocomplete=given-name]", "Kai");
   await tap(kai, "Start a new household");
+  await inside(kai);
+  await tap(kai, "Create a recovery code");
   await until(kai, s => s.includes("last four characters"));
   const c = await codeOn(kai, 6);
   await kai.type(".recovery input", c.slice(-4));
   await tap(kai, "Done");
+  await until(kai, s => !s.includes("last four characters"));
   await until(kai, s => s.includes("Groceries"));
   await add(kai, "Quinces");
   await until(kai, s => s.includes("Quinces"));
@@ -532,6 +550,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   });
   await k2.goto(APP);
   await until(k2, s => s.includes("New household"));
+  await tap(k2, "Have a code?");
   await tap(k2, "I have a recovery code");
   await k2.type(".welcome input", c);
   await tap(k2, "Sign in");
@@ -560,10 +579,9 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await tap(ned, "Start a new household");
   check(
     "without IndexedDB a household can be started all the same",
-    await until(ned, s => s.includes("last four characters"), 15_000),
+    await until(ned, s => s.includes("Groceries"), 15_000),
     await text(ned),
   );
-  await tap(ned, "Later");
   await add(ned, "Turnips");
   await until(ned, s => s.includes("Turnips"));
   await sleep(800);
@@ -586,8 +604,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(oda, s => s.includes("New household"));
   await put(oda, "input[autocomplete=given-name]", "Oda");
   await tap(oda, "Start a new household");
-  await until(oda, s => s.includes("last four characters"));
-  await tap(oda, "Later");
+  await inside(oda);
   await add(oda, "Leeks");
   await until(oda, s => s.includes("Leeks"));
   const o2 = await oda.browserContext().newPage();
@@ -607,8 +624,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await pam.goto(`${APP}/join#${inv}`);
   await put(pam, "input[autocomplete=given-name]", "Pam");
   await tap(pam, "Join");
-  await until(pam, s => s.includes("last four characters"), 12_000);
-  await tap(pam, "Later");
+  await inside(pam);
   await until(pam, s => s.includes("Leeks"));
   await tap(oda, "Manage Pam");
   await tap(oda, "Promote to Admin");
@@ -625,7 +641,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await oda.bringToFront();
   await put(oda, "input[autocomplete=given-name]", "Oda");
   await tap(oda, "Start a new household");
-  await until(oda, s => s.includes("last four characters"), 12_000);
+  await inside(oda);
   await oda.evaluate(left => new BroadcastChannel("list:list:shopping-dev").postMessage({ left }), first);
   await sleep(800);
   check(
@@ -635,7 +651,6 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       return !!h && JSON.parse(h).home !== f;
     }, first),
   );
-  await tap(oda, "Later");
   await add(oda, "Chives");
   await until(oda, s => s.includes("Chives"));
   await sleep(500);
@@ -715,8 +730,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await max.goto(`${APP}/join#${inv}`);
   await put(max, "input[autocomplete=given-name]", "Max");
   await tap(max, "Join");
-  await until(max, s => s.includes("last four characters"), 12_000);
-  await tap(max, "Later");
+  await inside(max);
   check(
     "…and once it is back in, what waited is on the list, for everyone",
     (await until(max, s => s.includes("Sardines"))) && (await until(lou, s => s.includes("Sardines"), 12_000)),
@@ -732,8 +746,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(ida, s => s.includes("New household"));
   await put(ida, "input[autocomplete=given-name]", "Ida");
   await tap(ida, "Start a new household");
-  await until(ida, s => s.includes("last four characters"));
-  await tap(ida, "Later");
+  await inside(ida);
   await until(ida, s => s.includes("Groceries"));
   for (const x of ["Kiwis", "Lemons"]) {
     await add(ida, x);
@@ -810,8 +823,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(jan, s => s.includes("New household"));
   await put(jan, "input[autocomplete=given-name]", "Jan");
   await tap(jan, "Start a new household");
-  await until(jan, s => s.includes("last four characters"));
-  await tap(jan, "Later");
+  await inside(jan);
   await until(jan, s => s.includes("Groceries"));
   await add(jan, "Nuts");
   await until(jan, s => s.includes("Nuts"));
@@ -849,10 +861,13 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(gus, s => s.includes("New household"));
   await put(gus, "input[autocomplete=given-name]", "Gus");
   await tap(gus, "Start a new household");
+  await inside(gus);
+  await tap(gus, "Create a recovery code");
   await until(gus, s => s.includes("last four characters"));
   const c = await codeOn(gus, 6);
   await gus.type(".recovery input", c.slice(-4));
   await tap(gus, "Done");
+  await until(gus, s => !s.includes("last four characters"));
   await until(gus, s => s.includes("Groceries"));
   await add(gus, "Plums");
   await until(gus, s => s.includes("Plums"));
@@ -930,8 +945,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(ivy, s => s.includes("New household"));
   await put(ivy, "input[autocomplete=given-name]", "Ivy");
   await tap(ivy, "Start a new household");
-  await until(ivy, s => s.includes("last four characters"));
-  await tap(ivy, "Later");
+  await inside(ivy);
   await until(ivy, s => s.includes("Groceries"));
   await add(ivy, "Pears");
   await until(ivy, s => s.includes("Pears"));
@@ -982,8 +996,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(p, s => s.includes("New household"));
     await put(p, "input[autocomplete=given-name]", name);
     await tap(p, "Start a new household");
-    await until(p, s => s.includes("last four characters"), 12_000);
-    await tap(p, "Later");
+    await inside(p);
     await until(p, s => s.includes("Groceries"));
   };
   const inviteFrom = async (p: Page) => {
@@ -999,8 +1012,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await p.goto(`${APP}/join#${code}`);
     await put(p, "input[autocomplete=given-name]", name);
     await tap(p, "Join");
-    await until(p, s => s.includes("last four characters"), 12_000);
-    await tap(p, "Later");
+    await inside(p);
   };
   const lose = async (...ps: Page[]) => {
     for (const who of await Promise.all(ps.map(idOn)))
@@ -1018,7 +1030,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       });
   };
   const gone = "Your household is no longer on the server";
-  // The recovery code comes first: the list does not flash by before it
+  // The list comes first, with no code in the way
   {
     const first = (p: Page) =>
         p.evaluateOnNewDocument(() => {
@@ -1042,15 +1054,19 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(tia, s => s.includes("New household"));
     await put(tia, "input[autocomplete=given-name]", "Tia");
     await tap(tia, "Start a new household");
+    await inside(tia);
+    const seen = [await order(tia)];
+    await tap(tia, "Create a recovery code");
     await until(tia, s => s.includes("last four characters"), 12_000);
     const c = await codeOn(tia, 6);
     await tia.type(".recovery input", c.slice(-4));
     await tap(tia, "Done");
+    await until(tia, s => !s.includes("last four characters"));
     await until(tia, s => s.includes("Groceries"));
-    const seen = [await order(tia)];
     const inv = await inviteFrom(tia);
     await t2.goto(APP);
     await until(t2, s => s.includes("New household"));
+    await tap(t2, "Have a code?");
     await tap(t2, "I have a recovery code");
     await t2.type(".welcome input", c);
     await tap(t2, "Sign in");
@@ -1061,8 +1077,8 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(t3, s => s.includes("Groceries"));
     seen.push(await order(t3));
     check(
-      "starting and joining each show the recovery code first, and then the list",
-      seen.every(o => o === "code,list"),
+      "starting and joining each show the list, and nothing before it",
+      seen.every(o => o === "list"),
       seen.join(" | "),
     );
     check("signing in with one goes to the list at once", straight === "list", straight);
@@ -1080,10 +1096,13 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(rae, s => s.includes("New household"));
     await put(rae, "input[autocomplete=given-name]", "Rae");
     await tap(rae, "Start a new household");
+    await inside(rae);
+    await tap(rae, "Create a recovery code");
     await until(rae, s => s.includes("last four characters"), 12_000);
     const rc = await codeOn(rae, 6);
     await rae.type(".recovery input", rc.slice(-4));
     await tap(rae, "Done");
+    await until(rae, s => !s.includes("last four characters"));
     await until(rae, s => s.includes("Groceries"));
     await add(rae, "Capers");
     await until(rae, s => s.includes("Capers"));
@@ -1105,6 +1124,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     );
     await pc.goto(APP);
     await until(pc, s => s.includes("New household"));
+    await tap(pc, "Have a code?");
     check("a browser's start page says how to get one", /Add a device/.test(await text(pc)));
     await pc.type(".welcome input:not([autocomplete=given-name])", c.toLowerCase());
     check(
@@ -1128,6 +1148,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       await q.goto(APP);
       await until(q, s => s.includes("New household"));
       await put(q, "input[autocomplete=given-name]", "Rae");
+      await tap(q, "Have a code?");
       await q.type(".welcome input:not([autocomplete=given-name])", "AAAABBBBCCCCDDDDEEEE");
       await tap(q, "Join");
       check("a code that is none says so", await until(q, s => /This code has expired/.test(s), 10_000), await text(q));
@@ -1209,6 +1230,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       await q.goto(APP);
       await until(q, s => s.includes("New household"));
       await put(q, "input[autocomplete=given-name]", "Rae");
+      await tap(q, "Have a code?");
       await q.type(".welcome input:not([autocomplete=given-name])", c2);
       await tap(q, "Join");
       check(
@@ -1338,13 +1360,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await noa.goto(`${APP}/join#${inv2}`);
     await until(noa, s => /only member/.test(s), 12_000);
     await tap(noa, "Leave and join");
-    await until(noa, s => s.includes("last four characters"), 20_000);
-    check(
-      "someone who joins others is not told that all is lost without a code",
-      !/can't be recovered/.test(await text(noa)) && /invite you again/.test(await text(noa)),
-      await text(noa),
-    );
-    await tap(noa, "Later");
+    await inside(noa);
     check(
       "…and is in the other household, with nothing of the old one",
       await until(noa, s => s.includes("Mango") && !s.includes("Nougat"), 12_000),
@@ -1522,8 +1538,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(rob, s => /invited you/.test(s), 12_000);
     if (await rob.$("input[autocomplete=given-name]")) await put(rob, "input[autocomplete=given-name]", "Rob");
     for (const b of ["Leave and join", "Join", "Join household"]) if (await tap(rob, b, 300)) break;
-    await until(rob, s => s.includes("last four characters"), 20_000);
-    await tap(rob, "Later");
+    await inside(rob);
     const inCara = await until(rob, s => s.includes("Cabbage"), 15_000);
     const offered = () => until(rob, s => /previous household is/.test(s), 20_000);
     check(
@@ -1536,8 +1551,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await rob.goto(`${APP}/join#${inD}`);
     await until(rob, s => /invited you/.test(s), 12_000);
     await tap(rob, "Leave and join");
-    await until(rob, s => s.includes("last four characters"), 20_000);
-    await tap(rob, "Later");
+    await inside(rob);
     check(
       "…and still after going on to a third one",
       (await until(rob, s => s.includes("Dill"), 15_000)) && (await offered()),
@@ -1551,8 +1565,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(rob, s => s.includes("New household"), 15_000);
     await put(rob, "input[autocomplete=given-name]", "Rob");
     (await tap(rob, "Start a new household", 800)) || (await tap(rob, "New household"));
-    await until(rob, s => s.includes("last four characters"), 15_000);
-    await tap(rob, "Later");
+    await inside(rob);
     await add(rob, "Radish");
     await sleep(600);
     await cara.waitForFunction(
@@ -1634,6 +1647,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await until(una, s => s.includes("New household"));
     const c20 = "QWERTYUPASDFGHJKLZXC",
       c12 = "MNBVCXZLKJHG";
+    await tap(una, "Have a code?");
     await tap(una, "I have a recovery code");
     await una.type(".welcome input", c20);
     await tap(una, "Sign in");
@@ -1642,6 +1656,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     await una.reload();
     await until(una, s => s.includes("New household"));
     await put(una, "input[autocomplete=given-name]", "Una");
+    await tap(una, "Have a code?");
     await una.type(".welcome input:not([autocomplete=given-name])", c12);
     const both = await una.$$eval("button", bs => bs.some(b => b.textContent === "New household" && !b.disabled));
     await tap(una, "Join");
@@ -1741,8 +1756,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
   await until(vic, s => s.includes("invited you to join"));
   await put(vic, "input[autocomplete=given-name]", "Vic");
   await tap(vic, "Join");
-  await until(vic, s => s.includes("last four characters"), 12_000);
-  await tap(vic, "Later");
+  await inside(vic);
   check(
     "…and has everything",
     await until(vic, s => ["Kale", "Walnuts", "Pecans"].every(x => s.includes(x))),
@@ -1910,8 +1924,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
       await put(yan, "input[autocomplete=given-name]", "Yan");
       await tap(yan, "Join");
     }
-    await until(yan, s => s.includes("last four characters"), 15_000);
-    await tap(yan, "Later", 1500);
+    await inside(yan);
     check(
       "someone held up while joining gets in with the new invite",
       await until(yan, s => s.includes("Kale") && s.includes("Pecans")),

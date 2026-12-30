@@ -1089,6 +1089,7 @@ msgstr "Đang tham gia…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1389,6 +1390,10 @@ msgid "Copy"
 msgstr "Sao chép"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "Lưu vào trình quản lý mật khẩu"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "Mã khôi phục 7day Pantry: {code}"
@@ -1403,12 +1408,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "Hãy lưu ở nơi không thể bị mất hay bị lấy cắp."
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "Nhập bốn ký tự cuối"
+msgid "Enter the last four characters to confirm"
+msgstr "Nhập bốn ký tự cuối để xác nhận"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "Khi bạn đã lưu mã"
+msgid "Confirm recovery code saved"
+msgstr "Xác nhận đã lưu mã khôi phục"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1419,6 +1424,7 @@ msgid "Done"
 msgstr "Xong"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "Để sau"
 
@@ -1883,12 +1889,8 @@ msgid "Delete item"
 msgstr "Xóa món"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "Tính năng"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "Chia sẻ danh sách đi chợ với gia đình. Dùng được cả khi không có mạng."
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Lên kế hoạch bữa ăn và thêm nguyên liệu vào danh sách đi chợ."
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1905,16 +1907,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "Nhập công thức từ liên kết và hầu hết các ứng dụng công thức."
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "Lên kế hoạch bữa ăn và thêm nguyên liệu vào danh sách đi chợ."
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "Chụp ảnh hóa đơn để lưu các món và giá."
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Chia sẻ danh sách đi chợ với gia đình. Dùng được cả khi không có mạng."
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "Dữ liệu gia đình được mã hóa đầu cuối. Không có quảng cáo và không theo dõi."
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Tính năng"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3014,33 +3020,17 @@ msgid "OK"
 msgstr "OK"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "Không có mã khôi phục"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "Không có mã khôi phục. Gia đình không thể khôi phục nếu mất thiết bị này."
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "Không có mã khôi phục. Nếu không có mã, bạn có thể mất quyền vào gia đình của mình."
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "Tạo mã khôi phục"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Tạo"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "Tạo mã khôi phục để đăng nhập nếu bạn không còn dùng được thiết bị này."
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Tạo mã"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Tạo"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3155,6 +3145,22 @@ msgstr "không bán tại {store}"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "cho cửa hàng khác"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Không có mã khôi phục"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Không có mã khôi phục. Gia đình không thể khôi phục nếu mất thiết bị này."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Không có mã khôi phục. Nếu không có mã, bạn có thể mất quyền vào gia đình của mình."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Tạo mã khôi phục"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5578,6 +5584,10 @@ msgid "Everything on the list is checked off."
 msgstr "Đã đánh dấu hết mọi món trong danh sách."
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "Nhập tên của bạn."
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "Tạo gia đình mới"
 
@@ -5586,8 +5596,24 @@ msgid "New household"
 msgstr "Gia đình mới"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Tên của bạn"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "Nhập mã khôi phục để đăng nhập trên thiết bị này."
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "Dùng trình quản lý mật khẩu"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "Không cần email hay mật khẩu."
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Bạn có mã?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5604,16 +5630,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "Liên kết này không đầy đủ. Hãy xin liên kết mới, hoặc nhập mã."
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Đã có tài khoản? Trên thiết bị khác của bạn, mở Khác, rồi Gia đình, và chạm Thêm thiết bị."
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "Danh sách đi chợ và kế hoạch bữa ăn"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "Tên của bạn"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "Bạn có mã?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5632,8 +5654,8 @@ msgid "I have a recovery code"
 msgstr "Tôi có mã khôi phục"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "Đã có tài khoản? Trên thiết bị khác của bạn, mở Khác, rồi Gia đình, và chạm Thêm thiết bị."
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "Lên kế hoạch bữa ăn, lập danh sách đi chợ, so sánh giá và chi tiêu trong ngân sách."
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

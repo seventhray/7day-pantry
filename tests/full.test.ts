@@ -29,9 +29,7 @@ const invite = await inviteFrom(pam);
 await sam.goto(`${APP}/join#${invite}`);
 await put(sam, "input[autocomplete=given-name]", "Sam");
 await tap(sam, "Join");
-check("two are in the household", await until(sam, s => s.includes("last four characters"), 15_000));
-await tap(sam, "Later");
-await until(sam, s => s.includes("Papaya"));
+check("two are in the household", await until(sam, s => s.includes("Papaya"), 15_000));
 const S = (js: string) => pam.evaluate(`import("/src/store.ts").then(async S => { ${js} })`),
   recipe = (name: string, big = 0) =>
     JSON.stringify({

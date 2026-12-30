@@ -90,10 +90,12 @@ check(
 await p.type("input[autocomplete=given-name]", "Ann");
 await canStart(p);
 await press(p, "Start a new household");
+await until(p, s => s.includes("Groceries"));
+await press(p, "Create a recovery code");
 await until(p, s => s.includes("last four characters"));
 await audit(p, "the recovery code");
-await later(p);
-await until(p, s => s.includes("Groceries"));
+await press(p, "Later");
+await until(p, s => !s.includes("last four characters"));
 await addFiveFor(p);
 await until(p, s => s.includes("Amazon"));
 for (const n of ["Milk", "Eggs", "2 lb Chicken", "Bananas"]) {

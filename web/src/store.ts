@@ -126,6 +126,7 @@ export {
   endDeviceCode,
   inviteFrom,
   joinFromLink,
+  inviteElsewhere,
   joinHousehold,
   joinLink,
   newRecovery,

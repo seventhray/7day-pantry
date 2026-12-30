@@ -30,7 +30,6 @@ export default function App() {
     );
   if (!d.joined)
     return <Welcome status={d.trouble || d.status} online={d.state === "online"} failed={d.state === "offline"} />;
-  // Also for someone who signed in with a code: that one is used up, though the server may not have said so yet.
   if (d.welcome && d.sealed)
     return (
       <main className="welcome">

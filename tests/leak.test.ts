@@ -226,10 +226,6 @@ async function use(readable: boolean) {
         await sleep(200);
       },
       past = async (p: Page) => {
-        if (!readable) {
-          await until(p, s => s.includes("last four characters"));
-          await tap(p, "Later");
-        }
         await until(p, s => s.includes("Groceries"));
       };
     const a = await phone();

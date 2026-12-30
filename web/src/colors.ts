@@ -22,6 +22,7 @@ export type Shades = {
   "control-line": string;
   accent: string;
   "on-accent": string;
+  /** What a button is filled with: the accent, a little closer to the page. */ "accent-fill": string;
   danger: string;
   fresh: string;
   live: string;
@@ -119,7 +120,7 @@ export function readable(hex: string, on: string[], dark: boolean, least = 4.5):
 
 type Greys = Omit<
   Shades,
-  "accent" | "on-accent" | "focus" | "edge" | "fresh-soft" | "fresh-ink" | "focus-ink" | "focus-undo"
+  "accent" | "on-accent" | "accent-fill" | "focus" | "edge" | "fresh-soft" | "fresh-ink" | "focus-ink" | "focus-undo"
 >;
 // The logo's pomegranate, for here and now (it takes the orange's place): the logo's own on light pages, a lighter one
 // on dark ones, in "muted" another than in the rest, each well apart from the red of its look.
@@ -354,6 +355,9 @@ export function shades(theme: ColorTheme, bright: Brightness, accent: Accent): S
     focus = readable(dark ? pink.dark : pink.light, behind, dark, 3.1),
     undo = dark ? pink.light : pink.dark;
   const on = dark ? (bright === "black" ? "#000000" : greys.bg) : "#ffffff";
+  // As close to the page as its words allow
+  let part = 0.78;
+  while (part < 1 && contrast(on, mix(a, greys.bg, part)) < 4.5) part += 0.02;
   const muted = text(greys.muted),
     fresh = text(greys.fresh);
   const freshSoft = mix(fresh, greys.surface, dark ? 0.16 : 0.12);
@@ -372,6 +376,7 @@ export function shades(theme: ColorTheme, bright: Brightness, accent: Accent): S
     "focus-undo": readable(undo, [greys.ink], !dark),
     accent: a,
     "on-accent": on,
+    "accent-fill": part < 1 ? mix(a, greys.bg, part) : a,
   };
 }
 

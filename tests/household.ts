@@ -147,13 +147,14 @@ export const heldBy = (p: Page, words: RegExp) =>
     if (re.test(JSON.stringify({ ...localStorage }))) left.push("localStorage");
     return left;
   }, words.source);
+/** After starting or joining: the list, whatever lies over it. */
+export const inside = (p: Page) => p.waitForSelector(".bottombar", { timeout: 20_000 });
 export const begin = async (p: Page, name: string) => {
   await p.goto(APP);
   await until(p, s => s.includes("New household"));
   await put(p, "input[autocomplete=given-name]", name);
   await tap(p, "Start a new household");
-  await until(p, s => s.includes("last four characters"), 12_000);
-  await tap(p, "Later");
+  await inside(p);
   await until(p, s => s.includes("Groceries"));
 };
 export const inviteFrom = async (p: Page) => {

@@ -1089,6 +1089,7 @@ msgstr "Bergabung…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1389,6 +1390,10 @@ msgid "Copy"
 msgstr "Salin"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "Simpan di pengelola sandi"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "Kode pemulihan 7day Pantry: {code}"
@@ -1403,12 +1408,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "Simpan di tempat yang tidak bisa hilang atau dicuri."
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "Masukkan empat karakter terakhir"
+msgid "Enter the last four characters to confirm"
+msgstr "Masukkan empat karakter terakhir untuk konfirmasi"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "Setelah Anda menyimpannya"
+msgid "Confirm recovery code saved"
+msgstr "Konfirmasi kode sudah disimpan"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1419,6 +1424,7 @@ msgid "Done"
 msgstr "Selesai"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "Nanti"
 
@@ -1883,12 +1889,8 @@ msgid "Delete item"
 msgstr "Hapus barang"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "Fitur"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "Berbagi daftar belanja dengan rumah tangga Anda. Bisa dipakai offline juga."
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "Rencanakan makanan dan tambahkan bahannya ke daftar belanja."
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1905,16 +1907,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "Impor resep dari link dan sebagian besar aplikasi resep."
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "Rencanakan makanan dan tambahkan bahannya ke daftar belanja."
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "Foto struk untuk menyimpan barang dan harganya."
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "Berbagi daftar belanja dengan rumah tangga Anda. Bisa dipakai offline juga."
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "Data rumah tangga dienkripsi end-to-end. Tidak ada iklan dan tidak ada pelacakan."
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "Fitur"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3014,33 +3020,17 @@ msgid "OK"
 msgstr "Oke"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "Belum ada kode pemulihan"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "Belum ada kode pemulihan. Rumah tangga tidak bisa dipulihkan jika perangkat ini hilang."
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "Belum ada kode pemulihan. Tanpa kode, Anda bisa kehilangan akses ke rumah tangga."
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "Buat kode pemulihan"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Buat"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "Buat kode pemulihan untuk masuk jika Anda kehilangan akses ke perangkat ini."
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Buat kode"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Buat"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3155,6 +3145,22 @@ msgstr "tidak dijual di {store}"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "untuk toko lain"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "Belum ada kode pemulihan"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "Belum ada kode pemulihan. Rumah tangga tidak bisa dipulihkan jika perangkat ini hilang."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "Belum ada kode pemulihan. Tanpa kode, Anda bisa kehilangan akses ke rumah tangga."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "Buat kode pemulihan"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5578,6 +5584,10 @@ msgid "Everything on the list is checked off."
 msgstr "Semua yang ada di daftar sudah dicentang."
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "Masukkan nama depan Anda."
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "Mulai rumah tangga baru"
 
@@ -5586,8 +5596,24 @@ msgid "New household"
 msgstr "Rumah tangga baru"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "Nama depan Anda"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "Masukkan kode pemulihan untuk masuk di perangkat ini."
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "Gunakan pengelola sandi"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "Tidak perlu email atau kata sandi."
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "Punya kode?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5604,16 +5630,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "Link ini tidak lengkap. Minta yang baru, atau masukkan kodenya."
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "Sudah punya akun? Di perangkat Anda yang lain, buka Lainnya, lalu Rumah Tangga, dan ketuk Tambah perangkat."
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "Daftar Belanja dan Rencana Makan"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "Nama depan Anda"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "Punya kode?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5632,8 +5654,8 @@ msgid "I have a recovery code"
 msgstr "Saya punya kode pemulihan"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "Sudah punya akun? Di perangkat Anda yang lain, buka Lainnya, lalu Rumah Tangga, dan ketuk Tambah perangkat."
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "Rencanakan makanan, buat daftar belanja, bandingkan harga, dan jaga anggaran Anda."
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

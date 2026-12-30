@@ -40,8 +40,6 @@ async function tap(p: Page, label: string) {
   }, label);
   await wait(350);
 }
-/** Past the recovery code, and no further. */
-const code = (p: Page) => tap(p, "Later");
 async function start(p: Page, name: string) {
   await see(p, "input[autocomplete=given-name]");
   await p.type("input[autocomplete=given-name]", name);
@@ -54,10 +52,8 @@ async function start(p: Page, name: string) {
 // ---- a new household
 const ann = await device();
 await start(ann, "Ann");
-await see(ann, "button");
-await code(ann);
 await see(ann, ".tour");
-ok("it comes after the recovery code", (await title(ann)) === "Welcome to 7day Pantry", await title(ann));
+ok("it comes at once, with no code to save first", (await title(ann)) === "Welcome to 7day Pantry", await title(ann));
 await wait(300);
 ok(
   "each card has a Skip button that can be seen as one, and hit",
@@ -138,12 +134,6 @@ await see(bob, "input[autocomplete=given-name]");
 await bob.type("input[autocomplete=given-name]", "Bob");
 await wait(1000);
 await tap(bob, "Join");
-await bob.waitForFunction(
-  () =>
-    document.querySelector(".tour") || [...document.querySelectorAll("button")].some(b => b.textContent === "Later"),
-  { timeout: 15_000 },
-);
-if (!(await title(bob))) await code(bob);
 await see(bob, ".tour");
 ok("whoever joins sees it", (await title(bob)) === "Welcome to 7day Pantry");
 await tap(bob, "Skip");

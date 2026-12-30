@@ -83,7 +83,8 @@ h2 {
 }
 /* The name of a section: in italics where the script has them, never slanted by the browser. */
 h3,
-.bought h2 {
+.bought h2,
+.features h2 {
   font-family: var(--serif);
   font-size: max(1.05rem, 11px);
   font-style: var(--slant, italic);
@@ -108,7 +109,7 @@ h3 {
   font-size: max(0.9rem, 11px);
 }
 .primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   border-radius: var(--radius);
   padding: calc(var(--u) * 14) calc(var(--u) * 18);
@@ -120,7 +121,7 @@ h3 {
 .primary.outline {
   background: none;
   color: var(--accent);
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .plain {
   color: var(--accent);
@@ -162,20 +163,73 @@ h2 > .wordmark {
 .welcome {
   max-width: calc(var(--u) * 440);
   margin: 0 auto;
-  padding: calc(var(--u) * 48) 20px;
+  padding: calc(var(--u) * 28) 20px calc(var(--u) * 32);
   display: grid;
-  gap: calc(var(--u) * 16);
+  gap: calc(var(--u) * 14);
+}
+.welcome > .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 14);
+}
+.welcome > .top .wordmark {
+  flex: 0 1 calc(var(--u) * 200);
+  min-width: 130px;
+}
+.welcome > .top .primary {
+  text-align: center;
+  text-wrap: balance;
+}
+.welcome > .wordmark,
+.welcome > .top .wordmark {
+  width: min(100%, calc(var(--u) * 200));
+  padding: calc(var(--u) * 9) calc(var(--u) * 12);
+  border-radius: 8px;
+}
+.welcome > :is(p, h2) {
+  margin: 0;
+}
+.welcome > h1:not(.wordmark),
+.welcome > .lead {
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 10);
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  line-height: calc(1.2 * var(--tall));
+  text-wrap: balance;
+}
+.welcome > .primary {
+  text-align: center;
+}
+/* Connecting takes a moment: a button that fades in reads as one that can't be used. */
+.welcome > .soon:disabled {
+  opacity: 1;
+}
+.welcome > .primary + p {
+  text-align: center;
+}
+.welcome > .android-test {
+  padding-inline: 0;
 }
 .features h2 {
-  margin: calc(var(--u) * 8) 0;
-  font-size: 1.05rem;
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 4);
 }
 .features ul {
-  display: grid;
-  gap: calc(var(--u) * 8);
+  list-style: none;
   margin: 0;
-  padding-inline-start: calc(var(--u) * 20);
+  padding: 0;
   line-height: 1.4;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 11) 0;
+  border-top: 1px solid var(--line);
+}
+.features svg {
+  flex: none;
+  color: var(--accent);
 }
 .steps,
 .steps-list {

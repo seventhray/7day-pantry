@@ -19,6 +19,7 @@ import type { Item } from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
 import { AndroidTest } from "./AndroidTest.tsx";
+import { RecoveryCode } from "./Codes.tsx";
 import { Columns } from "./Columns.tsx";
 import { AccessSheet } from "./Access.tsx";
 import { PhoneSheet } from "./Appearance.tsx";
@@ -65,7 +66,7 @@ export function ListScreen() {
   // The tour, once for each household on this device. Not over what a widget or an invite opened, and not during a trip:
   // then it comes the next time.
   useEffect(() => {
-    if (!tourSeen() && !byWidget.current && !S.joinFromLink() && !S.trip()) setSheet(s => s ?? "tour");
+    if (!tourSeen() && !byWidget.current && !S.inviteElsewhere() && !S.trip()) setSheet(s => s ?? "tour");
   }, []);
   const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
   useEffect(() => {
@@ -137,7 +138,6 @@ export function ListScreen() {
     setSel(null);
   }, [current?.uid, tab, store?.uid]);
   useBack(selecting, () => setSel(null));
-  useBars(`${tab}|${barOn}|${one}|${selecting}`);
   // Open items grouped by section, in the picked store's walking order; items with no section go last.
   const groups = inSections(rows, d.sections, store);
   // On All stores, the list can be grouped by store instead, each item under the store it would be bought at, else Any
@@ -262,11 +262,12 @@ export function ListScreen() {
   };
   // One notice at a time says what it has to say above the list (up to four of them pushed it off the screen). What is
   // wrong with the household or a change comes first, then who came in, then the rest. A recovery code that is missing
-  // is told in full once, and from the next start on in one line.
+  // is told in one line. Once a few things are here, and there is something to lose, it is told in full, once.
   const wrong = !!d.home?.deleteAt || !!d.trouble || !!d.notice,
     came = d.arrivals.length > 0 && !shopping,
     noCode = d.sealed && !!d.account && !d.account.recoveryAt && !d.codeComing && !shopping && !d.trouble;
-  const codeInFull = noCode && !codeTold.current && !wrong && !came,
+  const worth = d.items.length + (d.recipes?.length ?? 0) + (d.meals?.length ?? 0) >= 3,
+    codeInFull = noCode && worth && !codeTold.current && !wrong && !came,
     since = d.people?.find(p => p.accountId === d.account?.accountId)?.joinedAt ?? 0,
     tellUnopened =
       !wrong &&
@@ -295,6 +296,9 @@ export function ListScreen() {
   useEffect(() => {
     if (codeInFull) S.noteHint("code-told");
   }, [codeInFull]);
+  // On the tabs, where a thumb reaches it and it pushes no row down
+  const noCodeBar = noCode && onList && !!current && !selecting && sheet !== "tour";
+  useBars(`${tab}|${barOn}|${one}|${selecting}|${noCodeBar}`);
   // A tab's page comes in from the side its button lies on. What is fixed to the screen stays where it is.
   const page = useRef<HTMLElement>(null),
     tabWas = useRef(tab);
@@ -395,24 +399,6 @@ export function ListScreen() {
           {d.trouble && (
             <div className="notice" role="alert">
               <span>{d.trouble}</span>
-            </div>
-          )}
-          {noCode && (
-            <div className={codeInFull ? "notice warn" : "notice warn slim"} role="note">
-              <span>
-                {!codeInFull
-                  ? t("No recovery code")
-                  : (d.people?.length ?? 0) < 2 && d.account!.phones.length < 2
-                    ? t("No recovery code. Household can't be recovered if this device is lost.")
-                    : t("No recovery code. Without one, you could lose access to your household.")}
-              </span>
-              <button
-                className="plain small"
-                onClick={() => setSheet("recovery")}
-                aria-label={t("Create a recovery code")}
-              >
-                {t("Create")}
-              </button>
             </div>
           )}
           {!d.sealed &&
@@ -779,6 +765,7 @@ export function ListScreen() {
           onTap={() => setSheet("add")}
           lift={!!d.undo}
           above={barOn ? ".tripbar" : ""}
+          note={noCodeBar ? (codeInFull ? "full" : "line") : ""}
           inBar={barOn && !one}
         />
       )}
@@ -857,6 +844,20 @@ export function ListScreen() {
           S.showRecipe(uid);
         }}
       />
+      {noCodeBar && (
+        <div className="nocode" role="note">
+          <span>
+            {!codeInFull
+              ? t("No recovery code")
+              : (d.people?.length ?? 0) < 2 && d.account!.phones.length < 2
+                ? t("No recovery code. Household can't be recovered if this device is lost.")
+                : t("No recovery code. Without one, you could lose access to your household.")}
+          </span>
+          <button className="plain small" onClick={() => setSheet("recovery")} aria-label={t("Create a recovery code")}>
+            {t("Create")}
+          </button>
+        </div>
+      )}
       <BottomBar
         tab={tab}
         sheet={tourAt === "more" ? "menu" : typeof sheet === "string" ? sheet : null}
@@ -874,9 +875,12 @@ export function ListScreen() {
           }}
         />
       )}
-      {(sheet === "household" || sheet === "recovery") && (
-        <HouseholdSheet start={sheet === "recovery" ? "recovery" : undefined} onClose={() => setSheet(null)} />
+      {sheet === "recovery" && (
+        <Sheet title={t("Recovery code")} close={t("Later")} onClose={() => setSheet(null)}>
+          <RecoveryCode onDone={() => setSheet(null)} />
+        </Sheet>
       )}
+      {sheet === "household" && <HouseholdSheet onClose={() => setSheet(null)} />}
       {sheet === "settings" && <SettingsSheet onClose={() => setSheet(null)} />}
       {sheet === "lists" && <ListsSheet onClose={() => setSheet(null)} />}
       {sheet === "store" && <AddStoreSheet onClose={() => setSheet(null)} />}

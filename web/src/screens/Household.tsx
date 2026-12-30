@@ -1,7 +1,7 @@
 // The household: its people, devices, invites and codes.
 import QRCode from "qrcode";
 import { weekday, clock, dayAndDate } from "../locale.ts";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 import * as S from "../store.ts";
 import { RecoveryCode, AddDevice } from "./Codes.tsx";
@@ -11,7 +11,7 @@ import { commas, t, many, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { inWords } from "../format.ts";
 
-export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?: "recovery" }) {
+export function HouseholdSheet({ onClose }: { onClose: () => void }) {
   const d = S.useList();
   const link = S.joinLink(d.household?.code ?? "");
   const [ask, setAsk] = useState<Ask>(null);
@@ -19,7 +19,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
   const [error, setError] = useState("");
   const [open, setOpen] = useState(""); // the person whose choices show
   // a new recovery code is on the screen
-  const [making, setMaking] = useState(start === "recovery" && !d.account?.recoveryAt);
+  const [making, setMaking] = useState(false);
   const [moved, setMoved] = useState(-1); // encrypting: how far it is, 0 to 1
   useEffect(() => {
     QRCode.toDataURL(link, { margin: 1, width: 240 })
@@ -52,7 +52,6 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
     setError(e);
   };
   const others = (d.account?.phones ?? []).filter(p => p.identityHex !== d.thisPhone);
-  const recoveryRef = useRef<HTMLHeadingElement>(null);
   /** Why this person can't leave, or "". */
   const cantLeave =
     people.length < 2
@@ -62,9 +61,6 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
             "You are the only household admin. Either promote another member to admin to leave, or delete the household for all members.",
           )
         : "";
-  useEffect(() => {
-    if (start === "recovery") recoveryRef.current?.scrollIntoView();
-  }, []);
   return (
     <Sheet title={t("Household")} onClose={onClose}>
       {error && (
@@ -222,7 +218,7 @@ export function HouseholdSheet({ onClose, start }: { onClose: () => void; start?
           )}
         </div>
       )}
-      <h3 ref={recoveryRef}>{t("Recovery code")}</h3>
+      <h3>{t("Recovery code")}</h3>
       {making ? (
         <RecoveryCode onDone={() => setMaking(false)} onLater={() => setMaking(false)} />
       ) : (

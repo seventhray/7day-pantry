@@ -24,6 +24,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: The receipt models, kept from the run before
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tools/ocr-models
+          key: receipt-models-${{ hashFiles('scripts/receipt-models.ts', 'shared/reader-files.ts', 'web/package-lock.json') }}
       - run: npm run setup
       - run: npm run format:check
       - name: Every file has its license (REUSE.toml)
@@ -32,7 +37,8 @@ jobs:
       - name: The generated bindings are up to date
         run: npm run generate && git diff --exit-code web/src/module_bindings
 
-  # A server from a fresh copy, without a container, in a folder with spaces
+  # A server from a fresh copy, without a container, in a folder with spaces. Like the container it downloads the receipt
+  # models itself. The container's test fails when one does not come.
   install:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ${{ matrix.on }}
@@ -123,6 +129,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: The receipt models, kept from the run before
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tools/ocr-models
+          key: receipt-models-${{ hashFiles('scripts/receipt-models.ts', 'shared/reader-files.ts', 'web/package-lock.json') }}
       - run: npm run setup
       - name: Start the development server
         run: |

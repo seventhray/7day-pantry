@@ -63,6 +63,9 @@ export const joinFromLink = () => {
   return m ? m[1].toUpperCase() : "";
 };
 
+/** An invite to another household. The one this device is joining by right now is no such thing, though still noted. */
+export const inviteElsewhere = () => (app.settling ? "" : joinFromLink());
+
 /** An invite's link, without its code: it was lost on the way. */
 export const codeLost = () => /^\/join\/?$/.test(location.pathname) && !joinFromLink();
 
@@ -97,8 +100,9 @@ export async function settled(
   if (!(await reached()) || !app.conn) return t("No connection.");
   app.settling++;
   try {
-    // The recovery code is the next step (a lost phone must not mean lost lists). Set before the household is here, so
-    // the list does not flash by. Not for someone who has one: it goes on working. One that has begun, and was held up
+    // Whoever starts or joins comes to the list, which asks for a recovery code once there is something to lose. A
+    // household put back has that already, and its old code is over: there the code comes first, set before the household
+    // is here, so the list does not flash by. One that has begun, and was held up
     // (a wrong clock, a lost connection), goes on instead of beginning again. Another one is not that one: then it is
     // over, and the server forgets it first.
     const held = app.keeper?.me.hello,
@@ -112,9 +116,8 @@ export async function settled(
         epoch: 0,
         box: new Uint8Array(0),
       });
-    // Another device of someone's who has a code already, or will be told on the list that there is none.
     if (!begun) app.keeper?.end();
-    app.welcome = want?.by !== "device" && want?.by !== "recovery";
+    app.welcome = !want;
     const e = await arrived(begun ? app.keeper! : await f());
     if (e) app.welcome = false;
     else

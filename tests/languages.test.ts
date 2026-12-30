@@ -269,8 +269,6 @@ await Promise.all(
     };
   await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("New household"))} && !b.disabled)`); // prettier-ignore
   await press(says("New household"));
-  await until(p, `[...document.querySelectorAll("button")].some(b => b.textContent.trim() === ${JSON.stringify(says("Later"))})`); // prettier-ignore
-  await press(says("Later"));
   await until(p, `!!document.querySelector(".bottombar")`);
   await toLanguage();
   await press(says("Improve a translation"));

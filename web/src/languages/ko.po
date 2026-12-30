@@ -1089,6 +1089,7 @@ msgstr "참여하는 중…"
 
 #: screens/App.tsx
 #: screens/Household.tsx
+#: screens/ListScreen.tsx
 #: screens/Plight.tsx
 #: screens/Welcome.tsx
 msgid "Recovery code"
@@ -1389,6 +1390,10 @@ msgid "Copy"
 msgstr "복사"
 
 #: screens/Codes.tsx
+msgid "Save to password manager"
+msgstr "비밀번호 관리자에 저장"
+
+#: screens/Codes.tsx
 #, python-brace-format
 msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry 복구 코드: {code}"
@@ -1403,12 +1408,12 @@ msgid "Save it somewhere it can't be lost or stolen."
 msgstr "잃어버리거나 도난당할 염려가 없는 곳에 저장하세요."
 
 #: screens/Codes.tsx
-msgid "Enter the last four characters"
-msgstr "마지막 네 글자를 입력하세요"
+msgid "Enter the last four characters to confirm"
+msgstr "확인을 위해 마지막 네 글자를 입력하세요"
 
 #: screens/Codes.tsx
-msgid "Once you've saved it"
-msgstr "코드를 저장한 다음"
+msgid "Confirm recovery code saved"
+msgstr "복구 코드 저장 확인"
 
 #: screens/Codes.tsx
 #: screens/Receipt.tsx
@@ -1419,6 +1424,7 @@ msgid "Done"
 msgstr "완료"
 
 #: screens/Codes.tsx
+#: screens/ListScreen.tsx
 msgid "Later"
 msgstr "나중에"
 
@@ -1883,12 +1889,8 @@ msgid "Delete item"
 msgstr "품목 삭제"
 
 #: screens/Features.tsx
-msgid "Features"
-msgstr "기능"
-
-#: screens/Features.tsx
-msgid "Share shopping lists with your household. They work offline too."
-msgstr "장보기 목록을 가족 그룹과 공유하세요. 오프라인에서도 작동합니다."
+msgid "Plan meals, and add their ingredients to a shopping list."
+msgstr "식단을 짜고 재료를 장보기 목록에 추가하세요."
 
 #: screens/Features.tsx
 msgid "Compare prices between stores, and see the cart total while you shop."
@@ -1905,16 +1907,20 @@ msgid "Import recipes from links and most recipe apps."
 msgstr "링크와 대부분의 레시피 앱에서 레시피를 가져오세요."
 
 #: screens/Features.tsx
-msgid "Plan meals, and add their ingredients to a shopping list."
-msgstr "식단을 짜고 재료를 장보기 목록에 추가하세요."
-
-#: screens/Features.tsx
 msgid "Take a photo of a receipt to save the items and prices."
 msgstr "영수증 사진을 찍어 품목과 가격을 저장하세요."
 
 #: screens/Features.tsx
+msgid "Share shopping lists with your household. They work offline too."
+msgstr "장보기 목록을 가족 그룹과 공유하세요. 오프라인에서도 작동합니다."
+
+#: screens/Features.tsx
 msgid "Household data is end-to-end encrypted. There are no ads and no tracking."
 msgstr "가족 그룹 데이터는 종단간 암호화됩니다. 광고와 추적이 없습니다."
+
+#: screens/Features.tsx
+msgid "Features"
+msgstr "기능"
 
 #: screens/History.tsx
 msgid "Yesterday"
@@ -3014,33 +3020,17 @@ msgid "OK"
 msgstr "확인"
 
 #: screens/ListScreen.tsx
-msgid "No recovery code"
-msgstr "복구 코드 없음"
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Household can't be recovered if this device is lost."
-msgstr "복구 코드가 없습니다. 이 기기를 잃어버리면 가족 그룹을 복구할 수 없습니다."
-
-#: screens/ListScreen.tsx
-msgid "No recovery code. Without one, you could lose access to your household."
-msgstr "복구 코드가 없습니다. 코드가 없으면 가족 그룹을 사용할 수 없게 될 수 있습니다."
-
-#: screens/ListScreen.tsx
-msgid "Create a recovery code"
-msgstr "복구 코드 만들기"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "만들기"
-
-#: screens/ListScreen.tsx
 msgid "Create a recovery code to sign in if you lose access to this device."
 msgstr "이 기기를 사용할 수 없게 될 때를 대비해 로그인용 복구 코드를 만드세요."
 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "코드 만들기"
+
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "만들기"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -3155,6 +3145,22 @@ msgstr "{store}에서 팔지 않음"
 #: screens/ListScreen.tsx
 msgid "for another store"
 msgstr "다른 매장용"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code"
+msgstr "복구 코드 없음"
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Household can't be recovered if this device is lost."
+msgstr "복구 코드가 없습니다. 이 기기를 잃어버리면 가족 그룹을 복구할 수 없습니다."
+
+#: screens/ListScreen.tsx
+msgid "No recovery code. Without one, you could lose access to your household."
+msgstr "복구 코드가 없습니다. 코드가 없으면 가족 그룹을 사용할 수 없게 될 수 있습니다."
+
+#: screens/ListScreen.tsx
+msgid "Create a recovery code"
+msgstr "복구 코드 만들기"
 
 #: screens/ListTop.tsx
 msgid "View options"
@@ -5578,6 +5584,10 @@ msgid "Everything on the list is checked off."
 msgstr "목록의 모든 품목을 체크했습니다."
 
 #: screens/Welcome.tsx
+msgid "Enter your first name."
+msgstr "이름을 입력하세요."
+
+#: screens/Welcome.tsx
 msgid "Start a new household"
 msgstr "새 가족 그룹 시작"
 
@@ -5586,8 +5596,24 @@ msgid "New household"
 msgstr "새 가족 그룹"
 
 #: screens/Welcome.tsx
+msgid "Your first name"
+msgstr "이름"
+
+#: screens/Welcome.tsx
 msgid "Enter your recovery code to sign in on this device."
 msgstr "이 기기에서 로그인하려면 복구 코드를 입력하세요."
+
+#: screens/Welcome.tsx
+msgid "Use password manager"
+msgstr "비밀번호 관리자 사용"
+
+#: screens/Welcome.tsx
+msgid "No email or password needed."
+msgstr "이메일이나 비밀번호가 필요 없습니다."
+
+#: screens/Welcome.tsx
+msgid "Have a code?"
+msgstr "코드가 있나요?"
 
 #: screens/Welcome.tsx
 #, python-brace-format
@@ -5604,16 +5630,12 @@ msgid "This link is incomplete. Ask for a new one, or enter the code."
 msgstr "링크가 완전하지 않습니다. 새 링크를 요청하거나 코드를 입력하세요."
 
 #: screens/Welcome.tsx
+msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
+msgstr "이미 계정이 있나요? 다른 기기에서 더보기, 가족 그룹을 차례로 열고 기기 추가를 탭하세요."
+
+#: screens/Welcome.tsx
 msgid "Grocery List and Meal Planner"
 msgstr "장보기 목록과 식단 플래너"
-
-#: screens/Welcome.tsx
-msgid "Your first name"
-msgstr "이름"
-
-#: screens/Welcome.tsx
-msgid "Have a code?"
-msgstr "코드가 있나요?"
 
 #: screens/Welcome.tsx
 msgid "From an invite or your other device"
@@ -5632,8 +5654,8 @@ msgid "I have a recovery code"
 msgstr "복구 코드가 있습니다"
 
 #: screens/Welcome.tsx
-msgid "Already have an account? On your other device, open More, then Household, and tap Add a device."
-msgstr "이미 계정이 있나요? 다른 기기에서 더보기, 가족 그룹을 차례로 열고 기기 추가를 탭하세요."
+msgid "Plan meals, make a grocery list, compare prices and stay on budget."
+msgstr "식단을 짜고, 장보기 목록을 만들고, 가격을 비교하고, 예산을 지키세요."
 
 #: screens/Welcome.tsx
 msgid "Try the demo"

@@ -5,6 +5,23 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.26.0, December 30, 2026
+
+New:
+
+- In Chrome, Edge and Samsung Internet, a recovery code can be saved to the password manager, and filled in from it when you sign in.
+
+Changed:
+
+- The first page is simpler. It says what the app does and needs only a name. Everything about codes is under "Have a code?".
+- "New household" can always be tapped, and says when the name is missing.
+- The keyboard stays closed until you tap a field.
+- A new household opens on its list. The recovery code no longer comes first: a line above the tabs asks for it, and says more once there are three things to lose.
+- Try the demo is in the first page's top corner.
+- Colored buttons are a little lighter, closer to the page behind them.
+- Create on that line opens the recovery code by itself, without the rest of Household.
+- On an iPhone, the page about the Home Screen says what the app does too.
+
 ## 1.25.1, December 29, 2026
 
 Fixed:

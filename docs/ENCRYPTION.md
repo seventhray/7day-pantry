@@ -116,7 +116,9 @@ On an iPhone the installed app has storage of its own. A page opened from an inv
 
 A code goes on working after its use, as a new one to save after every sign-in is a nuisance. The rules still end it with the new phone's first change, so that households on older versions of the app come out the same. The new phone knows the code, so it puts it back at once, from the day it was made (`Keeper.renew`). It keeps the code until then, and tries again at the next start if it was cut off. It leaves alone a new code the person has made since. What this costs: whoever else has seen the code can use it until its owner deletes it under More, Household. The owner's other phones say that there was a new sign-in, and removing a phone there says to delete the code too.
 
-The app presses for one: it is part of starting or joining, and until it is saved a notice stays at the top of the list, returns at every start, and marks More. Saved means shown and confirmed by typing its last four characters.
+The app presses for one, but not before there is something to lose: starting or joining goes straight to the list. Until a code is saved a line stays above the tabs and marks More, and once the household has three items, recipes or meals it says in full what is at stake. Only a household that was put back, whose old code is over, shows a new code first. Saved means shown and confirmed by typing its last four characters.
+
+Where the browser lets a page offer it (Chrome, Edge and Samsung Internet), the code can go to its password manager, and come back from there when signing in. That is the person's own choice, and the browser's or its maker's to keep.
 
 ### Another device of the same person
 

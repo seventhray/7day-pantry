@@ -12,7 +12,7 @@
 }
 /* The Android app says when the keyboard is open: its window is smaller then, and these would take half of what is
   left. */
-:root[data-keyboard] :is(.bottombar, .tripbar, .fab) {
+:root[data-keyboard] :is(.bottombar, .nocode, .tripbar, .fab) {
   display: none;
 }
 .bottombar button {
@@ -44,6 +44,25 @@
   border-radius: 0 0 3px 3px;
   background: var(--accent);
 } /* the tab is not told by its color alone */
+/* No recovery code yet: a line on the tabs. */
+.nocode {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--tabs, 64px);
+  z-index: 5;
+  box-sizing: border-box;
+  max-width: var(--page);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 4) calc(var(--u) * 16);
+  padding-inline-end: calc(var(--u) * 6);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  font-size: max(0.9rem, 11px);
+}
 .tripbar {
   position: fixed;
   inset-inline: 0;

@@ -123,7 +123,7 @@ export const app = {
   serverRead: false, // this connection's rows have been read: which household this phone is in is known
   settling: 0, // starting, joining or moving: a household the server has not told of yet
   arrivals: [] as Arrival[], // people and phones that joined since someone last looked
-  /** Just started or joined: a recovery code comes first. */
+  /** A household was put back: a new recovery code comes first. */
   welcome: false,
   /** On its way from one household to another: nothing else may start meanwhile, and the list is not shown. */
   going: null as Promise<string> | null,

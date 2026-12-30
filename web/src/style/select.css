@@ -203,5 +203,12 @@
   margin-top: calc(var(--u) * 4);
 }
 .recovery .join-code {
+  padding: calc(var(--u) * 14) calc(var(--u) * 10);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-wrap: balance;
   user-select: all;
 }

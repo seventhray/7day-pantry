@@ -67,7 +67,8 @@ export function useRowAnchor() {
 /** Tells the stylesheet how tall the bars and the header are now, so what floats above them always clears them. */
 const BAR_PARTS: [name: string, ...selectors: string[]][] = [
   ["--tabs", ".bottombar"],
-  ["--bar", ".bottombar", ".timers"], // cooking timers float over the tabs, and everything else over them
+  ["--low", ".bottombar", ".nocode"], // the line about the recovery code sits on the tabs
+  ["--bar", ".bottombar", ".nocode", ".timers"], // cooking timers float over those, and everything else over them
   ["--trip", ".tripbar"],
   ["--select", ".selectbar"],
   ["--head", ".list > header"],

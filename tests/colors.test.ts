@@ -77,6 +77,8 @@ for (const theme of ["vibrant", "muted", "faded", "material"] as ColorTheme[])
           bad.push(`${name}: ${words} on the green ${contrast(s[words], s.fresh).toFixed(2)}`);
       if (contrast(s["on-accent"], s.accent) < 4.5)
         bad.push(`${name}: words on the accent ${contrast(s["on-accent"], s.accent).toFixed(2)}`);
+      if (contrast(s["on-accent"], s["accent-fill"]) < 4.49)
+        bad.push(`${name}: words on a button ${contrast(s["on-accent"], s["accent-fill"]).toFixed(2)}`);
       if (contrast(s.accent, mix(s.accent, s.bg, 0.13)) < 4.49)
         bad.push(`${name}: accent on its tint ${contrast(s.accent, mix(s.accent, s.bg, 0.13)).toFixed(2)}`);
     }

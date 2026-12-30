@@ -40,6 +40,9 @@ const said = (role: string, words: RegExp) =>
 }
 await p.goto(APP);
 await until(p, s => s.includes("New household"));
+await press("Have a code?");
+await until(p, s => s.includes("Recovery code"));
+await audit("entering a code");
 await press("Recovery code");
 await until(p, s => s.includes("Enter your recovery code"));
 await audit("signing in with a recovery code");
