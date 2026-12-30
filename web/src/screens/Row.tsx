@@ -437,7 +437,6 @@ export function Row({
       className={
         (item.checked ? "row done" : "row") +
         (away === undefined ? "" : " away") +
-        (fresh ? " fresh" : "") +
         (gone ? " gone " + gone : "") +
         (selecting ? " selecting" : "") +
         (selected ? " selected" : "")

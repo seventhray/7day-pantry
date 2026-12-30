@@ -1111,7 +1111,7 @@ await ann.keyboard.press("Enter");
 check(
   "an item someone adds mid-trip shows as New",
   (await until(bob, s => s.includes("Lemons"))) &&
-    (await bob.evaluate(() => !!document.querySelector("li.row.fresh .new-tag"))),
+    (await bob.evaluate(() => !!document.querySelector("li.row .new-tag"))),
 );
 check(
   "…and a banner names it until reviewed",
@@ -1144,7 +1144,7 @@ await clickText(bob, "Got it");
 check(
   "…and Got it clears the banner, the New tags staying",
   (await until(bob, s => !s.includes("added while shopping"))) &&
-    (await bob.evaluate(() => document.querySelectorAll("li.row.fresh").length >= 2)),
+    (await bob.evaluate(() => document.querySelectorAll("li.row .new-tag").length >= 2)),
 );
 await bob.reload();
 check(

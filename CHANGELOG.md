@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.25.1, December 29, 2026
+
+Fixed:
+
+- In Shop, a green line ran through the circle of an item that someone else had just added. The line is gone, and the "New" tag stays.
+
 ## 1.25.0, December 29, 2026
 
 Changed:

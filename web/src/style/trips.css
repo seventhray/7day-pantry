@@ -141,9 +141,6 @@
 .state.shop.off {
   color: var(--ink);
 } /* offline in a store is no error */
-.row.fresh .row-inner {
-  box-shadow: inset 3px 0 0 var(--fresh);
-}
 .new-tag {
   margin-inline-start: calc(var(--u) * 8);
   padding: 1px calc(var(--u) * 6);
