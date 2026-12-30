@@ -4,9 +4,10 @@ import { weekday, clock, dayAndDate } from "../locale.ts";
 import { useState, useEffect } from "react";
 
 import * as S from "../store.ts";
-import { RecoveryCode, AddDevice } from "./Codes.tsx";
+import { Recovery, useRecoveryTitle, AddDevice } from "./Codes.tsx";
 import { RenameField, Typed, Careful } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
+import { usePasskeys } from "../passkeys.ts";
 import { commas, t, many, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { inWords } from "../format.ts";
@@ -26,6 +27,9 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
       .then(setQr)
       .catch(() => setQr(""));
   }, [link]);
+  const can = usePasskeys(),
+    recovery = useRecoveryTitle(),
+    byPasskey = S.byPasskey();
   const act = async (p: Promise<string>) => setError(await p);
   const people = [...(d.people ?? [])].sort((a, b) => a.joinedAt - b.joinedAt),
     mine = d.account?.accountId;
@@ -218,9 +222,9 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
           )}
         </div>
       )}
-      <h3>{t("Recovery code")}</h3>
+      <h3>{recovery}</h3>
       {making ? (
-        <RecoveryCode onDone={() => setMaking(false)} onLater={() => setMaking(false)} />
+        <Recovery onDone={() => setMaking(false)} onLater={() => setMaking(false)} />
       ) : (
         <>
           {d.account?.recoveryAt ? (
@@ -231,19 +235,25 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
                 </b>
                 {/* Only its fingerprint is kept, so there is nothing to show but that there is one. */}
                 <span>
-                  <span className="mono" aria-label={t("Hidden code")}>
-                    {Array(d.sealed ? 6 : 5)
-                      .fill("••••")
-                      .join("-")}
-                  </span>
+                  {byPasskey ? (
+                    t("Passkey")
+                  ) : (
+                    <span className="mono" aria-label={t("Hidden code")}>
+                      {Array(d.sealed ? 6 : 5)
+                        .fill("••••")
+                        .join("-")}
+                    </span>
+                  )}
                   <span className="muted">{t("Created {date}", { date: dayAndDate(d.account.recoveryAt) })}</span>
                 </span>
                 <button
                   className="plain small danger-text"
-                  aria-label={t("Delete the recovery code")}
+                  aria-label={byPasskey ? t("Delete the passkey") : t("Delete the recovery code")}
                   onClick={() =>
                     setAsk({
-                      text: t("Delete your recovery code? The code you saved will stop working."),
+                      text: byPasskey
+                        ? t("Delete your passkey? You can't use it to sign in any more.")
+                        : t("Delete your recovery code? The code or passkey you saved will stop working."),
                       yes: t("Delete"),
                       onYes: () => void act(S.deleteRecovery()),
                     })
@@ -252,23 +262,32 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
                   {t("Delete")}
                 </button>
               </div>
-              <p className="muted small-note">
-                {t("Recovery codes are shown only once. If you lose yours, delete it and create another.")}
-              </p>
+              {!byPasskey && (
+                <p className="muted small-note">
+                  {t("Recovery codes are shown only once. If you lose yours, delete it and create another.")}
+                </p>
+              )}
             </>
           ) : (
             <>
               <p className="muted">
                 {d.sealed
-                  ? t(
-                      "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered.",
-                    )
+                  ? can.make
+                    ? together(
+                        t("Use a passkey to sign in if you lose access to this device."),
+                        people.length < 2
+                          ? t("Without it or another signed-in device, households can't be recovered.")
+                          : t("Without it, someone else in the household has to invite you again."),
+                      )
+                    : t(
+                        "Use this code to sign in if you lose access to this device. Without it or another signed-in device, households can't be recovered.",
+                      )
                   : t(
                       "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again.",
                     )}
               </p>
               <button className="primary small" onClick={() => setMaking(true)}>
-                {t("Create recovery code")}
+                {can.make ? t("Create") : t("Create recovery code")}
               </button>
             </>
           )}

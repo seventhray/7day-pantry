@@ -1,7 +1,7 @@
 // What the app shows first: the lists, the first screen, or what is in the way.
 import { DEMO } from "../demo-apart.ts";
 import * as S from "../store.ts";
-import { RecoveryCode } from "./Codes.tsx";
+import { Recovery, useRecoveryTitle } from "./Codes.tsx";
 import { ListScreen } from "./ListScreen.tsx";
 import { Plight, InvitedElsewhere } from "./Plight.tsx";
 import { Welcome } from "./Welcome.tsx";
@@ -9,7 +9,8 @@ import { Wordmark } from "./Wordmark.tsx";
 import { t } from "../words.ts";
 
 export default function App() {
-  const d = S.useList();
+  const d = S.useList(),
+    recovery = useRecoveryTitle();
   if (d.going)
     return (
       <main className="welcome">
@@ -33,8 +34,8 @@ export default function App() {
   if (d.welcome && d.sealed)
     return (
       <main className="welcome">
-        <h1>{t("Recovery code")}</h1>
-        <RecoveryCode onDone={S.passWelcome} onLater={S.passWelcome} />
+        <h1>{recovery}</h1>
+        <Recovery onDone={S.passWelcome} onLater={S.passWelcome} />
       </main>
     );
   return (

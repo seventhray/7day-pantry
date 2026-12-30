@@ -23,6 +23,7 @@ export const KEPT: Record<string, Until> = {
   "list.trip": "home",
   "list.shopAt": "home",
   "list.confirmedAt": "home",
+  "list.passkey": "home",
   "list.reports.sent": "home",
   "list.reports.waiting": "sent",
   "list.names.waiting": "sent",

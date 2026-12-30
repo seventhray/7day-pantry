@@ -134,6 +134,8 @@ export {
   passWelcome,
   recover,
   saveRecovery,
+  byPasskey,
+  passkeyFor,
   showCode,
   signInWith,
   takeInvite,

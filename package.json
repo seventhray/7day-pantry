@@ -1,6 +1,6 @@
 {
   "name": "7day-pantry",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "private": true,
   "type": "module",
   "description": "A shared grocery list, recipe box and meal planner: live, offline, end-to-end encrypted",
@@ -46,6 +46,7 @@
     "test:languages": "tsx --import ./tests/with-rules.mjs tests/languages.test.ts",
     "test:made-up": "tsx tests/made-up.test.ts",
     "test:region": "tsx --import ./tests/with-rules.mjs tests/region.test.ts",
+    "test:passkey": "tsx --import ./tests/with-rules.mjs tests/passkey.test.ts",
     "test:beta": "tsx --import ./tests/with-rules.mjs tests/beta.test.ts",
     "test:cooking": "tsx --import ./tests/with-rules.mjs tests/cooking.test.ts",
     "test:widgets": "tsx --import ./tests/with-rules.mjs tests/widgets.test.ts",

@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.27.0, December 30, 2026
+
+New:
+
+- Passkeys. Instead of writing down a recovery code, create a passkey, and sign in with it if you lose access to your device. It's offered where the browser supports it. The Android app doesn't have it yet.
+
 ## 1.26.0, December 30, 2026
 
 New:

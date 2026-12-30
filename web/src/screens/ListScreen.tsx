@@ -19,7 +19,7 @@ import type { Item } from "../store.ts";
 import { loadTheme } from "../theme.ts";
 import { AddBox, AddSheet, AddButton } from "./AddBox.tsx";
 import { AndroidTest } from "./AndroidTest.tsx";
-import { RecoveryCode } from "./Codes.tsx";
+import { Recovery, useRecoveryTitle } from "./Codes.tsx";
 import { Columns } from "./Columns.tsx";
 import { AccessSheet } from "./Access.tsx";
 import { PhoneSheet } from "./Appearance.tsx";
@@ -297,6 +297,7 @@ export function ListScreen() {
     if (codeInFull) S.noteHint("code-told");
   }, [codeInFull]);
   // On the tabs, where a thumb reaches it and it pushes no row down
+  const recovery = useRecoveryTitle();
   const noCodeBar = noCode && onList && !!current && !selecting && sheet !== "tour";
   useBars(`${tab}|${barOn}|${one}|${selecting}|${noCodeBar}`);
   // A tab's page comes in from the side its button lies on. What is fixed to the screen stays where it is.
@@ -876,8 +877,8 @@ export function ListScreen() {
         />
       )}
       {sheet === "recovery" && (
-        <Sheet title={t("Recovery code")} close={t("Later")} onClose={() => setSheet(null)}>
-          <RecoveryCode onDone={() => setSheet(null)} />
+        <Sheet title={recovery} close={t("Later")} onClose={() => setSheet(null)}>
+          <Recovery onDone={() => setSheet(null)} />
         </Sheet>
       )}
       {sheet === "household" && <HouseholdSheet onClose={() => setSheet(null)} />}

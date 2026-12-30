@@ -477,6 +477,7 @@ msgid "This recovery code was used."
 msgstr "Deze herstelcode is gebruikt."
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "Deze herstelcode is ongeldig."
 
@@ -1090,14 +1091,6 @@ msgid "Joining…"
 msgstr "Deelnemen…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "Herstelcode"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "Dit is een demo. Wijzigingen worden niet opgeslagen."
@@ -1372,16 +1365,58 @@ msgid "Save"
 msgstr "Opslaan"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "Gebruik deze code om in te loggen als je geen toegang meer hebt tot dit apparaat."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "Passkeys op dit apparaat kunnen niet voor herstel worden gebruikt. Gebruik een herstelcode."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "Gebruik een passkey om in te loggen als je geen toegang meer hebt tot dit apparaat."
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "Zonder de code of een ander ingelogd apparaat kunnen huishoudens niet worden hersteld."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "Zonder de code moet iemand anders in het huishouden je opnieuw uitnodigen."
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "De passkey wordt opgeslagen in je wachtwoordmanager. Als je hem daar verwijdert, kan hij niet worden hersteld."
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "Passkey bevestigen"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "Passkey maken"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "Code gebruiken"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "Later"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "Herstel"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Herstelcode"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Gebruik deze code om in te loggen als je geen toegang meer hebt tot dit apparaat."
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1428,11 +1463,6 @@ msgstr "Bevestig dat de code is opgeslagen"
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Klaar"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "Later"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2232,6 +2262,10 @@ msgid "Turn off this code"
 msgstr "Deze code uitschakelen"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "Passkey"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "Verborgen code"
 
@@ -2241,12 +2275,20 @@ msgid "Created {date}"
 msgstr "Gemaakt {date}"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "De passkey verwijderen"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "De herstelcode verwijderen"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "Je herstelcode verwijderen? De code die je hebt opgeslagen werkt dan niet meer."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "Je passkey verwijderen? Je kunt er dan niet meer mee inloggen."
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "Je herstelcode verwijderen? De code of passkey die je hebt opgeslagen, werkt dan niet meer."
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2259,6 +2301,12 @@ msgstr "Gebruik deze code om in te loggen als je geen toegang meer hebt tot dit 
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "Gebruik de code om in te loggen op een nieuw apparaat als je dit kwijtraakt. Zonder de code moet iemand anders in het huishouden je opnieuw uitnodigen."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Maken"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3054,11 +3102,6 @@ msgstr "Maak een herstelcode om in te loggen als je geen toegang meer hebt tot d
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Code maken"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Maken"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5636,6 +5679,14 @@ msgstr "Nieuw huishouden beginnen"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "Nieuw huishouden"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "Deze passkey werkt niet meer."
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "Passkey gebruiken"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

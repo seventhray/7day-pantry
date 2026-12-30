@@ -476,6 +476,7 @@ msgid "This recovery code was used."
 msgstr "ഈ റിക്കവറി കോഡ് ഉപയോഗിച്ചുകഴിഞ്ഞു."
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "ഈ റിക്കവറി കോഡ് തെറ്റാണ്."
 
@@ -1089,14 +1090,6 @@ msgid "Joining…"
 msgstr "ചേരുന്നു…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "റിക്കവറി കോഡ്"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "ഇത് ഡെമോയാണ്. മാറ്റങ്ങൾ സേവ് ആകില്ല."
@@ -1371,16 +1364,58 @@ msgid "Save"
 msgstr "സേവ് ചെയ്യുക"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "ഈ ഉപകരണം ഉപയോഗിക്കാനാവാതെ വന്നാൽ സൈൻ ഇൻ ചെയ്യാൻ ഈ കോഡ് ഉപയോഗിക്കുക."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "ഈ ഉപകരണത്തിലെ പാസ്‌കീകൾ വീണ്ടെടുക്കലിന് ഉപയോഗിക്കാനാവില്ല. ഒരു റിക്കവറി കോഡ് ഉപയോഗിക്കുക."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "ഈ ഉപകരണം നഷ്ടപ്പെട്ടാൽ സൈൻ ഇൻ ചെയ്യാൻ ഒരു പാസ്‌കീ ഉപയോഗിക്കുക."
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "ഇതോ സൈൻ ഇൻ ചെയ്ത മറ്റൊരു ഉപകരണമോ ഇല്ലാതെ കുടുംബം വീണ്ടെടുക്കാനാവില്ല."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "ഇതില്ലെങ്കിൽ കുടുംബത്തിലെ മറ്റൊരാൾ നിങ്ങളെ വീണ്ടും ക്ഷണിക്കണം."
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "ഇത് നിങ്ങളുടെ പാസ്‌വേഡ് മാനേജറിൽ സേവ് ചെയ്യുന്നു. അവിടെ നിന്ന് ഇല്ലാതാക്കിയാൽ വീണ്ടെടുക്കാനാവില്ല."
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "പാസ്‌കീ സ്ഥിരീകരിക്കുക"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "പാസ്‌കീ സൃഷ്ടിക്കുക"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "കോഡ് ഉപയോഗിക്കുക"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "പിന്നീട്"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "വീണ്ടെടുക്കൽ"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "റിക്കവറി കോഡ്"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "ഈ ഉപകരണം ഉപയോഗിക്കാനാവാതെ വന്നാൽ സൈൻ ഇൻ ചെയ്യാൻ ഈ കോഡ് ഉപയോഗിക്കുക."
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1427,11 +1462,6 @@ msgstr "കോഡ് സൂക്ഷിച്ചെന്ന് സ്ഥിര�
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "പൂർത്തിയായി"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "പിന്നീട്"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2231,6 +2261,10 @@ msgid "Turn off this code"
 msgstr "ഈ കോഡ് ഓഫാക്കുക"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "പാസ്‌കീ"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "മറച്ച കോഡ്"
 
@@ -2240,12 +2274,20 @@ msgid "Created {date}"
 msgstr "ഉണ്ടാക്കിയത് {date}"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "പാസ്‌കീ ഇല്ലാതാക്കുക"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "റിക്കവറി കോഡ് ഇല്ലാതാക്കുക"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "നിങ്ങളുടെ റിക്കവറി കോഡ് ഇല്ലാതാക്കണോ? നിങ്ങൾ സൂക്ഷിച്ച കോഡ് പ്രവർത്തിക്കാതാകും."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "നിങ്ങളുടെ പാസ്‌കീ ഇല്ലാതാക്കണോ? ഇനി അത് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യാനാവില്ല."
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "നിങ്ങളുടെ റിക്കവറി കോഡ് ഇല്ലാതാക്കണോ? നിങ്ങൾ സൂക്ഷിച്ച കോഡോ പാസ്‌കീയോ പ്രവർത്തിക്കാതാകും."
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2258,6 +2300,12 @@ msgstr "ഈ ഉപകരണം ഉപയോഗിക്കാനാവാതെ 
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "ഈ ഉപകരണം നഷ്ടപ്പെട്ടാൽ പുതിയതിൽ സൈൻ ഇൻ ചെയ്യാൻ ഇത് ഉപയോഗിക്കുക. ഇതില്ലെങ്കിൽ കുടുംബത്തിലെ മറ്റൊരാൾ നിങ്ങളെ വീണ്ടും ക്ഷണിക്കണം."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "ഉണ്ടാക്കുക"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3053,11 +3101,6 @@ msgstr "ഈ ഉപകരണം ഉപയോഗിക്കാനാവാതെ 
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "ഒന്ന് ഉണ്ടാക്കുക"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "ഉണ്ടാക്കുക"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5635,6 +5678,14 @@ msgstr "പുതിയ കുടുംബം തുടങ്ങുക"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "പുതിയ കുടുംബം"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "ഈ പാസ്‌കീ ഇനി പ്രവർത്തിക്കില്ല."
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "പാസ്‌കീ ഉപയോഗിക്കുക"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

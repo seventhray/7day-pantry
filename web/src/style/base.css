@@ -208,6 +208,12 @@ h2 > .wordmark {
 .welcome > .primary + p {
   text-align: center;
 }
+.welcome > .ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 calc(var(--u) * 16);
+}
 .welcome > .android-test {
   padding-inline: 0;
 }

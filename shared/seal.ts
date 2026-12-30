@@ -251,6 +251,17 @@ const secretOf = (code: string, use: Use) => {
   if (!isSecret(code, use)) throw new Error("a bad code");
   return enc.encode(cleanSecret(code));
 };
+/**
+ * The recovery code that a passkey stands for, from the secret it gives (web/src/passkeys.ts). Never to change: whoever
+ * has a passkey has no other copy of the code.
+ */
+export function passkeyCode(secret: Uint8Array): string {
+  if (secret.length < 32) throw new Error("a bad secret");
+  return [...derive(secret, "passkey", "recovery").subarray(0, RECOVERY)].map(b => LETTERS[b % 32]).join("");
+}
+/** Whom a passkey is for, to the password manager. It keeps one for each. */
+export const passkeyUser = (home: string, account: string): Uint8Array =>
+  sha256(bound(V, "passkey", "user", home, account));
 /** What the server finds a code by: it says nothing of the rest. */
 export const lookupOf = (code: string, use: Use) => hex(derive(secretOf(code, use), use, "lookup"));
 /** The keys in a code: one pair to lock to, one to vouch for a new phone with. */

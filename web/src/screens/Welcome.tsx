@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { isIos, installed } from "../device.ts";
 import { offersBeta } from "../beta.ts";
+import { codeByPasskey, usePasskeys } from "../passkeys.ts";
 import { keepsPasswords, keptPassword } from "../passwords.ts";
 import * as S from "../store.ts";
 import { AndroidTest } from "./AndroidTest.tsx";
@@ -78,6 +79,21 @@ export function Welcome({
       aria-label={t("Start a new household")}
     >
       {t("New household")}
+    </button>
+  );
+  const byPasskey = usePasskeys().use && (
+    <button
+      className="plain"
+      disabled={!online || busy}
+      onClick={() =>
+        run(async () => {
+          const code = await codeByPasskey();
+          const e = code ? await S.recover(code, true) : "";
+          return e === t("This recovery code is invalid.") ? t("This passkey no longer works.") : e;
+        })
+      }
+    >
+      {t("Use a passkey")}
     </button>
   );
   const nameField = (
@@ -157,15 +173,18 @@ export function Welcome({
         {nameField}
         {start}
         {problem || connection || <p className="muted small-note">{t("No email or password needed.")}</p>}
-        <button
-          className="plain"
-          onClick={() => {
-            setError("");
-            setEntering(true);
-          }}
-        >
-          {t("Have a code?")}
-        </button>
+        <div className="ways">
+          <button
+            className="plain"
+            onClick={() => {
+              setError("");
+              setEntering(true);
+            }}
+          >
+            {t("Have a code?")}
+          </button>
+          {byPasskey}
+        </div>
         {offersBeta && <AndroidTest />}
         <Features />
         {privacy}

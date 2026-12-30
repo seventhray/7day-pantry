@@ -476,6 +476,7 @@ msgid "This recovery code was used."
 msgstr "Mã khôi phục này đã được dùng."
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "Mã khôi phục này không hợp lệ."
 
@@ -1088,14 +1089,6 @@ msgid "Joining…"
 msgstr "Đang tham gia…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "Mã khôi phục"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "Đây là bản dùng thử. Các thay đổi không được lưu."
@@ -1366,16 +1359,58 @@ msgid "Save"
 msgstr "Lưu"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "Dùng mã này để đăng nhập nếu bạn không còn dùng được thiết bị này."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "Không thể dùng khóa truy cập trên thiết bị này để khôi phục. Hãy dùng mã khôi phục."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "Dùng khóa truy cập để đăng nhập nếu bạn mất quyền truy cập vào thiết bị này."
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "Nếu không có mã này hoặc một thiết bị khác đã đăng nhập, gia đình không thể khôi phục được."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "Nếu không có mã này, người khác trong gia đình phải mời lại bạn."
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "Khóa được lưu trong trình quản lý mật khẩu của bạn. Nếu bạn xóa ở đó, không thể khôi phục lại."
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "Xác nhận khóa truy cập"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "Tạo khóa truy cập"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "Dùng mã"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "Để sau"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "Khôi phục"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Mã khôi phục"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Dùng mã này để đăng nhập nếu bạn không còn dùng được thiết bị này."
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1422,11 +1457,6 @@ msgstr "Xác nhận đã lưu mã khôi phục"
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Xong"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "Để sau"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2221,6 +2251,10 @@ msgid "Turn off this code"
 msgstr "Tắt mã này"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "Khóa truy cập"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "Mã đã ẩn"
 
@@ -2230,12 +2264,20 @@ msgid "Created {date}"
 msgstr "Tạo {date}"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "Xóa khóa truy cập"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "Xóa mã khôi phục"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "Xóa mã khôi phục của bạn? Mã bạn đã lưu sẽ ngừng hoạt động."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "Xóa khóa truy cập của bạn? Bạn sẽ không thể dùng khóa này để đăng nhập nữa."
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "Xóa mã khôi phục của bạn? Mã hoặc khóa truy cập bạn đã lưu sẽ ngừng hoạt động."
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2248,6 +2290,12 @@ msgstr "Dùng mã này để đăng nhập nếu bạn không còn dùng đượ
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "Dùng mã này để đăng nhập trên thiết bị mới nếu bạn mất thiết bị này. Nếu không có mã, người khác trong gia đình phải mời lại bạn."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Tạo"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3026,11 +3074,6 @@ msgstr "Tạo mã khôi phục để đăng nhập nếu bạn không còn dùng
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Tạo mã"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Tạo"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5594,6 +5637,14 @@ msgstr "Tạo gia đình mới"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "Gia đình mới"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "Khóa truy cập này không còn hoạt động."
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "Dùng khóa truy cập"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

@@ -1,6 +1,6 @@
 // Starting a household, joining one, and signing in: codes, links and recovery.
 import { Keeper } from "../../../shared/keeper.ts";
-import { INVITE, RECOVERY, cleanSecret, isSecret } from "../../../shared/seal.ts";
+import { INVITE, RECOVERY, cleanSecret, codeKeys, isSecret } from "../../../shared/seal.ts";
 import { DEMO } from "../demo-apart.ts";
 import { DEVICE_MS } from "../../../shared/home.ts";
 import { INVITE_KEY, app, bump, load, newId, phoneKind, save, serverChanged } from "./base.ts";
@@ -315,7 +315,7 @@ export async function inviteFrom(code: string) {
 }
 
 /** Sign this phone in with a recovery code. It goes on working (Keeper.renew). */
-export const recover = async (code: string) => {
+export const recover = async (code: string, passkey = false) => {
   const e = isSecret(code, "recovery")
     ? await settled(
         () => {
@@ -328,6 +328,7 @@ export const recover = async (code: string) => {
   if (!e)
     try {
       localStorage.removeItem("list.hint.recovery");
+      if (passkey) notePasskey(code);
     } catch {
       /* none */
     }
@@ -345,8 +346,12 @@ export const newRecovery = () =>
  * The person has the code: from here on it works, and the one before does not. The server gets nothing that opens
  * anything. '' or an error.
  */
-export async function saveRecovery(code: string): Promise<string> {
-  if (app.keeper) return sealedCall(k => k.recovery(code));
+export async function saveRecovery(code: string, passkey = false): Promise<string> {
+  if (app.keeper) {
+    const e = await sealedCall(k => k.recovery(code));
+    if (!e && passkey) notePasskey(code);
+    return e;
+  }
   const hash = await sha256(code);
   return direct("setRecovery", { hash });
 }
@@ -359,3 +364,21 @@ export const changeCode = () =>
         await k.invite();
       })
     : direct("newCode", { newCode: newCode() });
+
+// Nothing but this device knows that a code is a passkey's. It keeps the code's public half, which the household has too:
+// so a code made since, here or on another device, is not taken for it.
+const PASSKEY = "list.passkey";
+const notePasskey = (code: string) => {
+  try {
+    localStorage.setItem(PASSKEY, codeKeys(code, "recovery").box.pub);
+  } catch {
+    /* then it is shown as a code */
+  }
+};
+/** This person's recovery code is a passkey, as far as this device knows. */
+export const byPasskey = () => {
+  const pub = localStorage.getItem(PASSKEY);
+  return !!pub && !!app.keeper?.home.recoveries().some(x => x.box === pub);
+};
+/** Whom a passkey is made for: the household's public ID, and the person's number in it. */
+export const passkeyFor = () => (app.keeper ? { home: app.keeper.me.home, account: app.keeper.account } : null);

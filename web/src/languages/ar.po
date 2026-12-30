@@ -481,6 +481,7 @@ msgid "This recovery code was used."
 msgstr "استُخدم رمز الاسترداد هذا من قبل."
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "رمز الاسترداد هذا غير صالح."
 
@@ -1098,14 +1099,6 @@ msgid "Joining…"
 msgstr "جارٍ الانضمام…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "رمز الاسترداد"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "هذه نسخة تجريبية. لا تُحفظ التغييرات."
@@ -1396,16 +1389,58 @@ msgid "Save"
 msgstr "حفظ"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "استخدم هذا الرمز لتسجيل الدخول إذا فقدت الوصول إلى هذا الجهاز."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "لا يمكن استخدام مفاتيح المرور على هذا الجهاز للاسترداد. استخدم رمز استرداد."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "استخدم مفتاح مرور لتسجيل الدخول إذا فقدت الوصول إلى هذا الجهاز."
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "من دونه أو من دون جهاز آخر مسجّل الدخول، لا يمكن استرداد مجموعة العائلة."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "من دونه، يجب أن يدعوك شخص آخر في مجموعة العائلة مرة أخرى."
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "يُحفظ في مدير كلمات المرور لديك. إذا حذفته من هناك، فلا يمكن استعادته."
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "تأكيد مفتاح المرور"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "إنشاء مفتاح مرور"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "استخدام رمز"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "لاحقًا"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "الاسترداد"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "رمز الاسترداد"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "استخدم هذا الرمز لتسجيل الدخول إذا فقدت الوصول إلى هذا الجهاز."
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1452,11 +1487,6 @@ msgstr "تأكيد حفظ رمز الاسترداد"
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "تم"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "لاحقًا"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2276,6 +2306,10 @@ msgid "Turn off this code"
 msgstr "إيقاف هذا الرمز"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "مفتاح المرور"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "رمز مخفي"
 
@@ -2285,12 +2319,20 @@ msgid "Created {date}"
 msgstr "أُنشئ {date}"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "حذف مفتاح المرور"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "حذف رمز الاسترداد"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "هل تريد حذف رمز الاسترداد؟ سيتوقف الرمز الذي حفظته عن العمل."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "هل تريد حذف مفتاح المرور؟ لن تتمكن من تسجيل الدخول به بعد ذلك."
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "هل تريد حذف رمز الاسترداد؟ سيتوقف الرمز أو مفتاح المرور الذي حفظته عن العمل."
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2303,6 +2345,12 @@ msgstr "استخدم هذا الرمز لتسجيل الدخول إذا فقدت
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "استخدمه لتسجيل الدخول على جهاز جديد إذا فقدت هذا الجهاز. من دونه، يجب أن يدعوك شخص آخر في مجموعة العائلة مرة أخرى."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "إنشاء"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3166,11 +3214,6 @@ msgstr "أنشئ رمز استرداد لتسجيل الدخول إذا فقدت
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "إنشاء رمز"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "إنشاء"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5804,6 +5847,14 @@ msgstr "بدء مجموعة عائلة جديدة"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "مجموعة عائلة جديدة"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "لم يعد مفتاح المرور هذا يعمل."
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "استخدام مفتاح مرور"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

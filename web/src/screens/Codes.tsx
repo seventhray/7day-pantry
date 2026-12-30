@@ -2,23 +2,102 @@
 import QRCode from "qrcode";
 import { clock } from "../locale.ts";
 import { useState, useEffect } from "react";
+import { type Made, codeByPasskey, makePasskey, usePasskeys } from "../passkeys.ts";
 import { keepPassword, keepsPasswords } from "../passwords.ts";
 import * as S from "../store.ts";
 import { t, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { Careful, CodeField } from "./fields.tsx";
 
+type Way = {
+  onDone: () => void;
+  /** Where nothing else closes it. */ onLater?: () => void;
+};
+/** A way back in for this person: a passkey where the device can keep one, or else a code to write down. */
+export function Recovery({ onDone, onLater }: Way) {
+  const can = usePasskeys().make,
+    d = S.useList(),
+    [byCode, setByCode] = useState(false),
+    [made, setMade] = useState<Made | null>(null),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  if (!can || byCode || !d.sealed)
+    return (
+      <>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        <RecoveryCode onDone={onDone} onLater={onLater} />
+      </>
+    );
+  const go = async () => {
+    const whose = S.passkeyFor();
+    if (!whose) return;
+    setBusy(true);
+    setError("");
+    let m = made;
+    if (!m) {
+      const r = await makePasskey(d.me?.name ?? "", whose.home, whose.account);
+      if (r === "cannot") {
+        setError(t("Passkeys on this device can't be used for recovery. Use a recovery code."));
+        setByCode(true);
+        return;
+      }
+      setMade((m = r));
+    }
+    // It counts once it has been used as it would be to sign in.
+    const code = m ? await codeByPasskey(m) : "",
+      e = code ? await S.saveRecovery(code, true) : "";
+    setBusy(false);
+    if (e) setError(e);
+    else if (code) onDone();
+  };
+  return (
+    <div className="recovery by-passkey">
+      <p>
+        <Careful>
+          {together(
+            t("Use a passkey to sign in if you lose access to this device."),
+            (d.people?.length ?? 0) < 2
+              ? t("Without it or another signed-in device, households can't be recovered.")
+              : t("Without it, someone else in the household has to invite you again."),
+          )}
+        </Careful>
+      </p>
+      <p className="muted small-note">
+        {t("It's saved in your password manager. If you delete it there, it can't be restored.")}
+      </p>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="inline wrap">
+        <button className="primary" disabled={busy || d.state !== "online"} onClick={() => void go()}>
+          {made ? t("Confirm passkey") : t("Create passkey")}
+        </button>
+        <button className="plain" disabled={busy} onClick={() => setByCode(true)}>
+          {t("Use a code")}
+        </button>
+        {onLater && (
+          <button className="plain" onClick={onLater}>
+            {t("Later")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+/** What the above is headed with. */
+export const useRecoveryTitle = () => (usePasskeys().make ? t("Recovery") : t("Recovery code"));
+
 /**
  * A new recovery code: shown, copied, and known to be saved once its last four characters are typed. Only then does it
  * work, so nobody counts on one they never wrote down (without a phone or a code the lists are gone for good).
  */
-export function RecoveryCode({
-  onDone,
-  onLater,
-}: {
-  onDone: () => void;
-  /** Where nothing else closes it. */ onLater?: () => void;
-}) {
+function RecoveryCode({ onDone, onLater }: Way) {
   const [code] = useState(S.newRecovery),
     [last, setLast] = useState(""),
     [copied, setCopied] = useState(false),

@@ -477,6 +477,7 @@ msgid "This recovery code was used."
 msgstr "Bu kurtarma kodu kullanılmış."
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "Bu kurtarma kodu geçersiz."
 
@@ -1090,14 +1091,6 @@ msgid "Joining…"
 msgstr "Katılınıyor…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "Kurtarma kodu"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "Bu bir demo. Değişiklikler kaydedilmez."
@@ -1372,16 +1365,58 @@ msgid "Save"
 msgstr "Kaydet"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapmak için bu kodu kullanın."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "Bu cihazdaki geçiş anahtarları kurtarma için kullanılamaz. Kurtarma kodu kullanın."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "Bu cihaza erişiminizi kaybederseniz oturum açmak için geçiş anahtarı kullanın."
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "Bu kod veya giriş yapılmış başka bir cihaz olmadan haneler kurtarılamaz."
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "Bu kod olmadan, hanedeki başka birinin sizi yeniden davet etmesi gerekir."
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "Şifre yöneticinize kaydedilir. Oradan silerseniz geri getirilemez."
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "Geçiş anahtarını onayla"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "Geçiş anahtarı oluştur"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "Kod kullan"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "Sonra"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "Kurtarma"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "Kurtarma kodu"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapmak için bu kodu kullanın."
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1428,11 +1463,6 @@ msgstr "Kodun kaydedildiğini onaylayın"
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Bitti"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "Sonra"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2232,6 +2262,10 @@ msgid "Turn off this code"
 msgstr "Bu kodu kapat"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "Geçiş anahtarı"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "Gizli kod"
 
@@ -2241,12 +2275,20 @@ msgid "Created {date}"
 msgstr "{date} oluşturuldu"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "Geçiş anahtarını sil"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "Kurtarma kodunu sil"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "Kurtarma kodunuz silinsin mi? Kaydettiğiniz kod artık çalışmayacak."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "Geçiş anahtarınız silinsin mi? Artık onunla oturum açamazsınız."
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "Kurtarma kodunuz silinsin mi? Kaydettiğiniz kod veya geçiş anahtarı artık çalışmaz."
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2259,6 +2301,12 @@ msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapmak için bu kodu kullan�
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "Bu cihazı kaybederseniz yeni bir cihazda giriş yapmak için kullanın. Bu kod olmadan, hanedeki başka birinin sizi yeniden davet etmesi gerekir."
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "Oluştur"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3054,11 +3102,6 @@ msgstr "Bu cihaza erişiminizi kaybederseniz giriş yapabilmek için bir kurtarm
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "Kod oluştur"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "Oluştur"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5636,6 +5679,14 @@ msgstr "Yeni hane oluştur"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "Yeni hane"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "Bu geçiş anahtarı artık çalışmıyor."
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "Geçiş anahtarı kullan"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

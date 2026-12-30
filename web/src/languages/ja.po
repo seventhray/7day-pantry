@@ -476,6 +476,7 @@ msgid "This recovery code was used."
 msgstr "この復元コードは使用済みです。"
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr "この復元コードは無効です。"
 
@@ -1088,14 +1089,6 @@ msgid "Joining…"
 msgstr "参加しています…"
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr "復元コード"
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr "これはデモです。変更は保存されません。"
@@ -1366,16 +1359,58 @@ msgid "Save"
 msgstr "保存"
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
-msgstr "このデバイスが使えなくなったら、このコードでサインインしてください。"
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
+msgstr "このデバイスのパスキーは復元に使えません。復元コードを使ってください。"
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr "このデバイスを使えなくなったときは、パスキーでサインインできます。"
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr "このコードか、サインイン済みのほかのデバイスがないと、家族グループを復元できません。"
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
 msgstr "このコードがないと、家族グループのほかのメンバーにもう一度招待してもらう必要があります。"
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr "パスキーはパスワードマネージャーに保存されます。そこで削除すると元に戻せません。"
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr "パスキーを確認"
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr "パスキーを作成"
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr "コードを使う"
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr "後で"
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr "復元"
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr "復元コード"
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
+msgstr "このデバイスが使えなくなったら、このコードでサインインしてください。"
 
 #: screens/Codes.tsx
 #: screens/Welcome.tsx
@@ -1422,11 +1457,6 @@ msgstr "コードの保存を確認"
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "完了"
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
-msgstr "後で"
 
 #: screens/Codes.tsx
 msgid "Your other device is now signed in."
@@ -2221,6 +2251,10 @@ msgid "Turn off this code"
 msgstr "このコードをオフにする"
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr "パスキー"
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr "非表示のコード"
 
@@ -2230,12 +2264,20 @@ msgid "Created {date}"
 msgstr "{date}に作成"
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr "パスキーを削除"
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr "復元コードを削除"
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
-msgstr "復元コードを削除しますか？保存したコードは使えなくなります。"
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr "パスキーを削除しますか？このパスキーではサインインできなくなります。"
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
+msgstr "復元コードを削除しますか？保存したコードまたはパスキーは使えなくなります。"
 
 #: screens/Household.tsx
 msgid "Recovery codes are shown only once. If you lose yours, delete it and create another."
@@ -2248,6 +2290,12 @@ msgstr "このデバイスが使えなくなったら、このコードでサイ
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
 msgstr "このデバイスをなくしたら、新しいデバイスでこのコードを使ってサインインしてください。このコードがないと、家族グループのほかのメンバーにもう一度招待してもらう必要があります。"
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
+msgstr "作成"
 
 #: screens/Household.tsx
 msgid "Create recovery code"
@@ -3026,11 +3074,6 @@ msgstr "このデバイスが使えなくなったときのために、サイン
 #: screens/ListScreen.tsx
 msgid "Create one"
 msgstr "作成する"
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
-msgstr "作成"
 
 #: screens/ListScreen.tsx
 msgid "Got it"
@@ -5594,6 +5637,14 @@ msgstr "新しい家族グループを始める"
 #: screens/Welcome.tsx
 msgid "New household"
 msgstr "新しい家族グループ"
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr "このパスキーはもう使えません。"
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
+msgstr "パスキーを使う"
 
 #: screens/Welcome.tsx
 msgid "Your first name"

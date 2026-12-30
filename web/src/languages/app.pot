@@ -419,6 +419,7 @@ msgid "This recovery code was used."
 msgstr ""
 
 #: heard.ts
+#: screens/Welcome.tsx
 msgid "This recovery code is invalid."
 msgstr ""
 
@@ -1032,14 +1033,6 @@ msgid "Joining…"
 msgstr ""
 
 #: screens/App.tsx
-#: screens/Household.tsx
-#: screens/ListScreen.tsx
-#: screens/Plight.tsx
-#: screens/Welcome.tsx
-msgid "Recovery code"
-msgstr ""
-
-#: screens/App.tsx
 #: screens/ListScreen.tsx
 msgid "This is a demo. Changes aren't saved."
 msgstr ""
@@ -1314,15 +1307,57 @@ msgid "Save"
 msgstr ""
 
 #: screens/Codes.tsx
-msgid "Use this code to sign in if you lose access to this device."
+msgid "Passkeys on this device can't be used for recovery. Use a recovery code."
 msgstr ""
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
+msgid "Use a passkey to sign in if you lose access to this device."
+msgstr ""
+
+#: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it or another signed-in device, households can't be recovered."
 msgstr ""
 
 #: screens/Codes.tsx
+#: screens/Household.tsx
 msgid "Without it, someone else in the household has to invite you again."
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "It's saved in your password manager. If you delete it there, it can't be restored."
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "Confirm passkey"
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "Create passkey"
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "Use a code"
+msgstr ""
+
+#: screens/Codes.tsx
+#: screens/ListScreen.tsx
+msgid "Later"
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "Recovery"
+msgstr ""
+
+#: screens/Codes.tsx
+#: screens/Plight.tsx
+#: screens/Welcome.tsx
+msgid "Recovery code"
+msgstr ""
+
+#: screens/Codes.tsx
+msgid "Use this code to sign in if you lose access to this device."
 msgstr ""
 
 #: screens/Codes.tsx
@@ -1369,11 +1404,6 @@ msgstr ""
 #: screens/Sheet.tsx
 #: screens/Tour.tsx
 msgid "Done"
-msgstr ""
-
-#: screens/Codes.tsx
-#: screens/ListScreen.tsx
-msgid "Later"
 msgstr ""
 
 #: screens/Codes.tsx
@@ -2174,6 +2204,10 @@ msgid "Turn off this code"
 msgstr ""
 
 #: screens/Household.tsx
+msgid "Passkey"
+msgstr ""
+
+#: screens/Household.tsx
 msgid "Hidden code"
 msgstr ""
 
@@ -2183,11 +2217,19 @@ msgid "Created {date}"
 msgstr ""
 
 #: screens/Household.tsx
+msgid "Delete the passkey"
+msgstr ""
+
+#: screens/Household.tsx
 msgid "Delete the recovery code"
 msgstr ""
 
 #: screens/Household.tsx
-msgid "Delete your recovery code? The code you saved will stop working."
+msgid "Delete your passkey? You can't use it to sign in any more."
+msgstr ""
+
+#: screens/Household.tsx
+msgid "Delete your recovery code? The code or passkey you saved will stop working."
 msgstr ""
 
 #: screens/Household.tsx
@@ -2200,6 +2242,12 @@ msgstr ""
 
 #: screens/Household.tsx
 msgid "Use it to sign in on a new device if you lose this one. Without it, someone else in the household has to invite you again."
+msgstr ""
+
+#: screens/Household.tsx
+#: screens/ListScreen.tsx
+#: screens/Meals.tsx
+msgid "Create"
 msgstr ""
 
 #: screens/Household.tsx
@@ -2995,11 +3043,6 @@ msgstr ""
 
 #: screens/ListScreen.tsx
 msgid "Create one"
-msgstr ""
-
-#: screens/ListScreen.tsx
-#: screens/Meals.tsx
-msgid "Create"
 msgstr ""
 
 #: screens/ListScreen.tsx
@@ -5575,6 +5618,14 @@ msgstr ""
 
 #: screens/Welcome.tsx
 msgid "New household"
+msgstr ""
+
+#: screens/Welcome.tsx
+msgid "This passkey no longer works."
+msgstr ""
+
+#: screens/Welcome.tsx
+msgid "Use a passkey"
 msgstr ""
 
 #: screens/Welcome.tsx

@@ -120,6 +120,18 @@ The app presses for one, but not before there is something to lose: starting or 
 
 Where the browser lets a page offer it (Chrome, Edge and Samsung Internet), the code can go to its password manager, and come back from there when signing in. That is the person's own choice, and the browser's or its maker's to keep.
 
+#### A passkey in place of a code
+
+Where the browser says that it can (`extension:prf`), the app offers a passkey instead of a code to write down. The password manager gives this site a secret of 32 bytes for it (WebAuthn's PRF extension). HKDF-SHA256 makes the 24 characters of a recovery code from that secret (`passkeyCode` in `shared/seal.ts`), and from there on it is a recovery code: the server, the rules and the other devices know of nothing else. The server is told nothing of a passkey, neither its ID nor its public key. It checks no signature of one: whoever can open the box with the keys is let in, as with any code.
+
+- It never locks the household's data. That is locked with the household's key, which every device has. A lost passkey costs one way back in, like a lost code.
+- It counts once it has been used. Right after it is made, the app asks the password manager for the secret again, as a new device would, and saves the code only then. A password manager that keeps passkeys but gives no secret shows itself that way, and a code is offered.
+- There is one for each person, as there is one recovery code: a new code or passkey ends the one before. A passkey is made for the household's public ID and the person's number, so a password manager puts a new one in the place of the old.
+- The salt in `web/src/passkeys.ts` and the derivation in `shared/seal.ts` must never change. `tests/passkey.test.ts` holds the derivation to a fixed result.
+- Whoever can use the person's password manager can sign in as them. A passkey belongs to one address, so another website can't ask for it.
+
+The window of the Android app shows nothing of passkeys yet: whether Android's WebView gives the secret has to be tried on real devices first.
+
 ### Another device of the same person
 
 A person's phone lets in a browser, a tablet or a second phone of theirs, without using up the recovery code. It makes a code like an invite's, 20 characters, for ten minutes and one device. The change that announces it puts only the code's public half in the state, not the code: the others of the household must not be able to sign in as that person. The new device's first change is signed with the code's other half, names the person, and counts once. The recovery code, the invite and the key stay as they are.

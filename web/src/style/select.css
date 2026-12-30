@@ -212,3 +212,6 @@
   text-wrap: balance;
   user-select: all;
 }
+.by-passkey > .inline {
+  margin-top: calc(var(--u) * 14);
+}
