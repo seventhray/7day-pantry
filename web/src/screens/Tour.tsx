@@ -11,6 +11,10 @@ import { t, together } from "../words.ts";
 export type Stop = S.Tab | "more";
 type Step = { tab: Stop; title: string; says: string };
 
+const receipt = () =>
+  t(
+    "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning.",
+  );
 const steps = (): Step[] => [
   {
     tab: "list",
@@ -20,8 +24,12 @@ const steps = (): Step[] => [
   {
     tab: "list",
     title: S.oneTab() ? t("Lists") : t("Plan"),
-    says: t(
-      "Type an item to add it to your shopping list. You can edit the details afterward by tapping it. Switch between multiple lists and stores to get specific.",
+    says: together(
+      t(
+        "Type an item to add it to your shopping list. You can edit the details afterward by tapping it. Switch between multiple lists and stores to get specific.",
+      ),
+      S.oneTab() && t("Tap the circle next to an item to mark it as in your cart."),
+      S.oneTab() && S.readsReceipts() && receipt(),
     ),
   },
   ...(S.oneTab()
@@ -32,10 +40,7 @@ const steps = (): Step[] => [
           title: t("Shop"),
           says: together(
             t("Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."),
-            S.readsReceipts() &&
-              t(
-                "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning.",
-              ),
+            S.readsReceipts() && receipt(),
           ),
         },
       ]),

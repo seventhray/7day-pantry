@@ -223,6 +223,7 @@ export function Row({
   item,
   store,
   plan,
+  split,
   roomy,
   total,
   option,
@@ -243,6 +244,7 @@ export function Row({
   item: Item;
   store?: Store;
   plan?: boolean;
+  /** In Lists: the circle checks it off, and the rest of the row opens it. */ split?: boolean;
   /** Spacious: the amount has the line under the name, with the price of one and the store. */ roomy?: boolean;
   /** What the line comes to, or came to. */ total?: number | null;
   option?: S.Option;
@@ -348,7 +350,8 @@ export function Row({
     }, 160);
   };
   const g = useRef({ x: 0, y: 0, on: false, horizontal: false, decided: false, swiped: false });
-  const open = !!plan && !item.checked; // in Plan and still to get: not checked off here
+  const open = !!plan && !item.checked, // in Plan and still to get: not checked off here
+    opens = (open || !!split) && !selecting; // a tap on it
   const toggle = () => {
     if (!item.checked) onChecked?.(item.uid);
     S.checkItem(item.uid, !item.checked, item.checked ? "" : (store?.uid ?? ""));
@@ -465,24 +468,37 @@ export function Row({
         </span>
       </div>
       <div
-        className="row-inner"
+        className={split && !selecting ? "row-inner split" : "row-inner"}
         style={{
           transform: dx ? `translateX(${dx * along}px)` : undefined,
           transition: dx && !gone ? "none" : undefined,
         }}
       >
+        {split && !selecting && (
+          <button
+            className="circle"
+            role="checkbox"
+            aria-checked={item.checked}
+            aria-label={item.name}
+            onClick={toggle}
+          >
+            <span className="box" aria-hidden>
+              {item.checked ? <CheckIcon size={16} /> : null}
+            </span>
+          </button>
+        )}
         <button
-          className={open && !selecting ? "check open" : "check"}
-          title={open && !selecting ? t("Edit {item}", { item: item.name }) : undefined}
-          onClick={selecting ? onSelect : open ? onEdit : toggle}
-          {...(open && !selecting ? {} : { role: "checkbox", "aria-checked": selecting ? !!selected : item.checked })}
+          className={opens ? "check open" : "check"}
+          title={opens ? t("Edit {item}", { item: item.name }) : undefined}
+          onClick={selecting ? onSelect : opens ? onEdit : toggle}
+          {...(opens ? {} : { role: "checkbox", "aria-checked": selecting ? !!selected : item.checked })}
         >
           {selecting ? (
             <span className="box pick" aria-hidden>
               {selected ? <CheckIcon size={16} /> : null}
             </span>
           ) : (
-            !open && (
+            !opens && (
               <span className="box" aria-hidden>
                 {item.checked ? <CheckIcon size={16} /> : null}
               </span>
@@ -557,8 +573,8 @@ export function Row({
             {t("Add price")}
           </button>
         )}
-        {/* In Plan a tap on the row does the same, so Spacious leaves the button out. */}
-        {!selecting && !(roomy && open) && (
+        {/* Where a tap on the row does the same, Spacious leaves the button out. */}
+        {!selecting && !(roomy && opens) && (
           <button
             className="edit"
             aria-label={t("Edit {item}", { item: item.name })}

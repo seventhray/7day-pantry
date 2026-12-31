@@ -19,6 +19,7 @@ export type SheetName =
   | "access"
   | "help"
   | "tour"
+  | "tabsnews"
   | "about"
   | "picklist"
   | "editlists"

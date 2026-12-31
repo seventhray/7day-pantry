@@ -225,10 +225,10 @@ try {
       await Promise.all([p.waitForNavigation(), tap(p, "Try the demo")]);
       await until(p, s => s.includes("Bananas"));
       check("…and so does the demo", (await text(p)).includes(ASK) && (await steps(p)) === BOTH);
-      check("…before the tip about swiping", !(await text(p)).includes("Swipe left"));
+      check("…before the tip about the circle", !(await text(p)).includes("Tap the circle"));
       await p.screenshot({ path: SHOTS + "beta-5-demo.png" });
       await tap(p, "Not now");
-      check("…until told to stop", await until(p, s => !s.includes(ASK) && s.includes("Swipe left")));
+      check("…until told to stop", await until(p, s => !s.includes(ASK) && s.includes("Tap the circle")));
       check("…with the way there in More", await inMenu(p));
     })(),
     (async () => {

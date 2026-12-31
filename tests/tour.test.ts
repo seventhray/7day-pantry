@@ -65,7 +65,7 @@ ok(
 );
 await tap(ann, "Show me");
 const seen: string[] = [];
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 4; i++) {
   const [a, b] = [await title(ann), await lit(ann)];
   seen.push(a);
   ok(`${a}: its tab is lit`, a === b, b);
@@ -79,14 +79,14 @@ for (let i = 0; i < 5; i++) {
   );
   if (i === 1) {
     await tap(ann, "Back");
-    ok("Back goes to the card before", (await title(ann)) === "Plan", await title(ann));
+    ok("Back goes to the card before", (await title(ann)) === "Lists", await title(ann));
     await tap(ann, "Next");
   }
-  if (i < 4) await tap(ann, "Next");
+  if (i < 3) await tap(ann, "Next");
 }
-ok("all five tabs in their order", seen.join() === "Plan,Shop,Meals,Recipes,More", seen);
+ok("all four tabs in their order", seen.join() === "Lists,Meals,Recipes,More", seen);
 await tap(ann, "Done");
-ok("Done closes it, on the tab it began on", !(await title(ann)) && (await lit(ann)) === "Plan", await lit(ann));
+ok("Done closes it, on the tab it began on", !(await title(ann)) && (await lit(ann)) === "Lists", await lit(ann));
 await ann.reload();
 await see(ann, ".bottombar");
 await wait(700);
@@ -98,7 +98,11 @@ const trail = await ann.evaluate(() => history.length);
 await tap(ann, "More");
 await tap(ann, "Help");
 await tap(ann, "Take the tour");
-ok("Help has it again", (await title(ann)) === "Welcome to 7day Pantry" && (await lit(ann)) === "Plan", await lit(ann));
+ok(
+  "Help has it again",
+  (await title(ann)) === "Welcome to 7day Pantry" && (await lit(ann)) === "Lists",
+  await lit(ann),
+);
 await tap(ann, "Show me");
 await tap(ann, "Next");
 await tap(ann, "Skip");
@@ -110,6 +114,7 @@ ok("the device's Back has no tabs of the tour to go through", (await ann.evaluat
 
 // ---- someone who has had the app for long, and a trip
 await ann.evaluate(() => {
+  localStorage.setItem("list.tabs", '"two"');
   localStorage.removeItem("list.hint.tour");
   localStorage.setItem("list.trip", JSON.stringify({ since: Date.now() - 1000, last: Date.now() }));
 });
@@ -120,7 +125,13 @@ ok("not during a shopping trip", !(await title(ann)));
 await ann.evaluate(() => localStorage.removeItem("list.trip"));
 await ann.reload();
 await see(ann, ".tour");
-ok("a device that has had the app for long sees it too", true);
+await tap(ann, "Show me");
+const old: string[] = [];
+for (let i = 0; i < 5; i++) {
+  old.push(await title(ann));
+  if (i < 4) await tap(ann, "Next");
+}
+ok("a device that has had the app for long sees it too, and with two tabs for the list a card for each", old.join() === "Plan,Shop,Meals,Recipes,More", old); // prettier-ignore
 await ann.keyboard.press("Escape");
 await wait(350);
 ok("Escape is Skip", !(await title(ann)));
@@ -143,7 +154,7 @@ const demo = await device("/demo");
 await see(demo, ".tour");
 ok("the demo begins with it", (await title(demo)) === "Welcome to 7day Pantry");
 await tap(demo, "Skip");
-ok("…and goes on", (await lit(demo)) === "Plan" && !(await title(demo)));
+ok("…and goes on", (await lit(demo)) === "Lists" && !(await title(demo)));
 
 await browser.close();
 console.log(`${passed} passed, ${failed} failed`);

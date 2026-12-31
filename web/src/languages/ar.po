@@ -1091,6 +1091,7 @@ msgstr "2. الحصول على التطبيق"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "ليس الآن"
 
@@ -1196,6 +1197,7 @@ msgstr "المظهر"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "القوائم"
@@ -1484,6 +1486,7 @@ msgstr "تأكيد حفظ رمز الاسترداد"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "تم"
@@ -3242,10 +3245,9 @@ msgstr "هل انضممت إلى المجموعة؟ احصل على تطبيق A
 msgid "Get app"
 msgstr "الحصول على التطبيق"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "اسحب الصنف إلى اليسار عند شرائه. اسحبه إلى اليمين لإزالته من القائمة."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "اضغط على الدائرة عند شراء الصنف. اضغط على اسمه لتغييره."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3454,6 +3456,7 @@ msgid "New section"
 msgstr "قسم جديد"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "التسوق"
 
@@ -3938,6 +3941,11 @@ msgstr "استخدم دمج لتحويل صنفين إلى صنف واحد. تج
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "يعرض السجل الأصناف السابقة مع التواريخ والأسعار المدفوعة."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "اضغط على دائرة الصنف أو اسحبه إلى اليسار عند وضعه في السلة. اضغط على الدائرة مرة أخرى لإعادته."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5503,6 +5511,10 @@ msgid "Keep the screen on"
 msgstr "إبقاء الشاشة مضاءة"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "ينطبق أثناء التسوق وفي الوصفات وأثناء عمل مؤقت."
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "ينطبق في التسوق والوصفات وأثناء عمل مؤقت."
 
@@ -5609,6 +5621,30 @@ msgstr "تمت إضافة {names}."
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "يمكن البحث عن منتجات وأسعار مطابقة في المتاجر التي لها رابط موقع."
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "عرض القائمة المدمج"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "أُعيد تنظيم عرض القائمة المدمج، وأصبح الآن العرض الافتراضي للمستخدمين الجدد."
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "يجمع التخطيط والتسوق في علامة تبويب واحدة."
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "اضغط على دائرة الصنف لتحديده كمشترى، أو على اسمه لتعديله."
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "يمكنك تفعيله أو إيقافه في الإعدادات."
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "تجربة"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "ترنّ المؤقتات فقط أثناء فتح التطبيق على الشاشة."
@@ -5653,6 +5689,10 @@ msgid "start timer"
 msgstr "بدء مؤقت"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "بعد إنهاء التسوق، امسح الإيصال ضوئيًا لمطابقة ما دفعته مع ما اشتريته وللمساعدة في التخطيط لاحقًا."
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "مرحبًا بك في 7day Pantry"
 
@@ -5665,12 +5705,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "اكتب صنفًا لإضافته إلى قائمة التسوق. يمكنك تعديل التفاصيل بعد ذلك بالضغط عليه. بدّل بين عدة قوائم ومتاجر لعرض كل منها على حدة."
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "استخدم علامة التبويب هذه لتتسوق في المتجر بتركيز. اضغط على صنف أو اسحبه لتسجيل أنه في سلتك."
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "اضغط على الدائرة بجانب الصنف لتسجيل أنه في سلتك."
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "بعد إنهاء التسوق، امسح الإيصال ضوئيًا لمطابقة ما دفعته مع ما اشتريته وللمساعدة في التخطيط لاحقًا."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "استخدم علامة التبويب هذه لتتسوق في المتجر بتركيز. اضغط على صنف أو اسحبه لتسجيل أنه في سلتك."
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5734,20 +5774,6 @@ msgid "{n} not shown"
 msgstr "لا تظهر: {n}"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "إجمالي السلة"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "{price} في السلة ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "{n} في السلة"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "إجمالي القائمة"
 
@@ -5762,8 +5788,18 @@ msgstr "في السلة"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} في السلة"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "{price} في السلة ({n}، بلا سعر {unpriced})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} في السلة ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

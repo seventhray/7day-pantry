@@ -101,7 +101,11 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
               {t("No")}
             </button>
           </div>
-          <p className="muted small-note">{t("Takes effect in Shop, in Recipes and while a timer runs.")}</p>
+          <p className="muted small-note">
+            {one
+              ? t("Takes effect while shopping, in Recipes and while a timer runs.")
+              : t("Takes effect in Shop, in Recipes and while a timer runs.")}
+          </p>
         </>
       )}
       <RegionSettings />

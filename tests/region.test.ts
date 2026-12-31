@@ -303,7 +303,7 @@ await Promise.all([
       !/[٠-٩\u200f]/.test(list + meals) && (meals.match(DAY) ?? []).length >= 7,
       (list + meals).slice(0, 600),
     );
-    await tab(q, "Plan");
+    await tab(q, "Lists");
     await q.type("input[aria-label='Add an item']", "٢ حليب 3%");
     await q.keyboard.press("Enter");
     check(
@@ -342,12 +342,13 @@ await Promise.all([
       (await of(".row .what")) === "Bananas" && /«/.test(await text(q)),
       await of(".row .what"),
     );
-    await tab(q, "Shop");
+    await inPage(q, `document.querySelectorAll(".circle")[0].click()`);
+    await sleep(500);
     const before = await of(".tripbar");
-    await inPage(q, `document.querySelector(".row .check").click()`);
+    await inPage(q, `document.querySelectorAll(".circle")[1].click()`);
     await sleep(500);
     const after = await of(".tripbar");
-    check("…its numbers move on", /10 items/.test(before) && /9 items/.test(after), `${before} | ${after}`);
+    check("…its numbers move on", /9 items/.test(before) && /8 items/.test(after), `${before} | ${after}`);
     for (let i = 0; i < 2; i++) {
       await tab(q, "Recipes");
       for (const typed of ["tacos", "zzz", ""]) {
@@ -358,7 +359,7 @@ await Promise.all([
       await inPage(q, `document.querySelector(".recipe-row, .recipes button")?.click()`);
       await sleep(300);
       await tab(q, "Meals");
-      await tab(q, "Plan");
+      await tab(q, "Lists");
       for (const n of [1, 0]) {
         await inPage(q, `document.querySelector(".list-name").click()`); // the other list, and back
         await sleep(250);

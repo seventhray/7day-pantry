@@ -1081,6 +1081,7 @@ msgstr "2. 앱 받기"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "나중에"
 
@@ -1186,6 +1187,7 @@ msgstr "화면 스타일"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "목록"
@@ -1454,6 +1456,7 @@ msgstr "복구 코드 저장 확인"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "완료"
@@ -3102,10 +3105,9 @@ msgstr "그룹에 가입했나요? Android 앱을 받으세요."
 msgid "Get app"
 msgstr "앱 받기"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "구매한 품목은 오른쪽으로 미세요. 목록에서 빼려면 왼쪽으로 미세요."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "구매한 품목은 동그라미를 탭하세요. 바꾸려면 이름을 탭하세요."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3299,6 +3301,7 @@ msgid "New section"
 msgstr "새 코너"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "장보기"
 
@@ -3768,6 +3771,11 @@ msgstr "두 품목을 하나로 합치려면 병합을 사용하세요. 선택�
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "기록에서 이전 품목과 날짜, 낸 가격을 볼 수 있습니다."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "장바구니에 담은 품목은 동그라미를 탭하거나 오른쪽으로 미세요. 동그라미를 다시 탭하면 되돌아갑니다."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5298,6 +5306,10 @@ msgid "Keep the screen on"
 msgstr "화면 켜 두기"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "장을 보는 동안, 레시피에서, 그리고 타이머가 작동하는 동안 적용됩니다."
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "장보기와 레시피에서, 그리고 타이머가 작동하는 동안 적용됩니다."
 
@@ -5404,6 +5416,30 @@ msgstr "{names} 추가함."
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "웹사이트 링크가 있는 매장에서는 일치하는 상품과 가격을 검색할 수 있습니다."
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "통합 목록 보기"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "통합 목록 보기가 새롭게 정리되었으며, 이제 새 사용자의 기본 보기입니다."
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "계획과 장보기를 하나의 탭으로 합칩니다."
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "품목의 동그라미를 탭하면 체크되고, 이름을 탭하면 편집할 수 있습니다."
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "설정에서 켜거나 끌 수 있습니다."
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "사용해 보기"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "타이머는 앱이 화면에 열려 있을 때만 울립니다."
@@ -5448,6 +5484,10 @@ msgid "start timer"
 msgstr "타이머 시작"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "장보기를 마친 후 영수증을 스캔하면 낸 금액과 산 품목이 연결되어 다음 계획에 도움이 됩니다."
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "7day Pantry에 오신 것을 환영합니다"
 
@@ -5460,12 +5500,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "품목을 입력해 장보기 목록에 추가하세요. 추가한 후 탭하면 세부 정보를 편집할 수 있습니다. 여러 목록과 매장을 바꿔 가며 나누어 볼 수 있습니다."
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "매장에서 장보기에만 집중할 때 이 탭을 사용하세요. 품목을 탭하거나 밀어 장바구니에 담은 것으로 표시하세요."
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "품목 옆의 동그라미를 탭해 장바구니에 담은 것으로 표시하세요."
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "장보기를 마친 후 영수증을 스캔하면 낸 금액과 산 품목이 연결되어 다음 계획에 도움이 됩니다."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "매장에서 장보기에만 집중할 때 이 탭을 사용하세요. 품목을 탭하거나 밀어 장바구니에 담은 것으로 표시하세요."
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5524,20 +5564,6 @@ msgid "{n} not shown"
 msgstr "숨겨짐 {n}개"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "장바구니 합계"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "장바구니에 {price} ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "장바구니에 {n}개"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "목록 합계"
 
@@ -5552,8 +5578,18 @@ msgstr "장바구니에 있음"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "장바구니에 {n}개"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "장바구니에 {price} ({n}, 가격 없음 {unpriced})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "장바구니에 {price} ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

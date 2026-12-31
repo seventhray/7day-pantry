@@ -13,7 +13,6 @@ import { rich } from "./rich.tsx";
 
 /** The trip's running total, above the tabs: in the cart, about what is left, and how many have no price yet. */
 export function TripBar({
-  thin,
   items,
   hereUids,
   grayUids,
@@ -22,7 +21,6 @@ export function TripBar({
   estimate,
   onDone,
 }: {
-  /** One small line and no button. */ thin: boolean;
   items: Item[];
   /** To get at the store picked. */ hereUids: Set<string>;
   /** For other stores, and on the list in gray. */ grayUids: Set<string>;
@@ -75,16 +73,6 @@ export function TripBar({
       sum.hidden ? t("{n} not shown", { n: sum.hidden }) : "",
     ),
     rest = commas(open, more);
-  if (thin)
-    return (
-      <p className="tripbar thin" role="status" aria-label={t("Cart total")}>
-        <span>
-          {sum.cart.size
-            ? `${t("{price} in the cart ({n})", { price: sums(sum.cart), n: sum.cartN })}${sum.cartUnpriced ? ` · ${t("{n} with no price", { n: sum.cartUnpriced })}` : ""}`
-            : t("{n} in the cart", { n: sum.cartN })}
-        </span>
-      </p>
-    );
   if (!trip)
     return (
       <div className="tripbar" role="status" aria-label={t("List total")}>

@@ -58,6 +58,7 @@ export const KEPT: Record<string, Until> = {
   "list.syncStats": "device",
   "list.tab": "device",
   "list.tabs": "device",
+  "list.tabsNews": "device",
   // Theirs to clear
   "list.outbox:": "own", // storage.ts: changes that wait to be sent
   "list.home:": "own", // sealed.ts: the household's keys

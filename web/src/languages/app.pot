@@ -1025,6 +1025,7 @@ msgstr ""
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr ""
 
@@ -1130,6 +1131,7 @@ msgstr ""
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr ""
@@ -1402,6 +1404,7 @@ msgstr ""
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr ""
@@ -3072,9 +3075,8 @@ msgstr ""
 msgid "Get app"
 msgstr ""
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
 msgstr ""
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
@@ -3272,6 +3274,7 @@ msgid "New section"
 msgstr ""
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr ""
 
@@ -3743,6 +3746,11 @@ msgstr ""
 
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
+msgstr ""
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
 msgstr ""
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
@@ -5279,6 +5287,10 @@ msgid "Keep the screen on"
 msgstr ""
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr ""
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr ""
 
@@ -5385,6 +5397,30 @@ msgstr ""
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr ""
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr ""
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr ""
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr ""
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr ""
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr ""
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr ""
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr ""
@@ -5429,6 +5465,10 @@ msgid "start timer"
 msgstr ""
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr ""
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr ""
 
@@ -5441,11 +5481,11 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr ""
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgid "Tap the circle next to an item to mark it as in your cart."
 msgstr ""
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
 msgstr ""
 
 #: screens/Tour.tsx
@@ -5506,20 +5546,6 @@ msgid "{n} not shown"
 msgstr ""
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr ""
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr ""
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr ""
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr ""
 
@@ -5534,7 +5560,17 @@ msgstr ""
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr ""
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
+msgstr ""
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
 msgstr ""
 
 #: screens/Trip.tsx

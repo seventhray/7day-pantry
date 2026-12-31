@@ -3,12 +3,12 @@ import { did, tellsWhere } from "../crash.ts";
 import { app, bump, load, save } from "./base.ts";
 
 /**
- * The bottom bar's Plan and Shop are two views of the same list. Plan is for what to get: nothing is checked off there.
- * The first item checked off here starts a trip on this phone (before, opening Shop did, also for a look at it): from
- * then on, items checked off (by anyone) go to In the cart, items others add are marked new, and the trip bar totals
- * the cart. Done shopping ends the trip; its items then show under Recently bought. The app reopens on the tab last
- * used, on Shop for 12 hours. A phone can have one tab, Lists, for both: there the trip ends by itself an hour after
- * the last item, with nothing to tap. A trip left open for 12 hours ends by itself.
+ * The list has one tab, Lists. There the circle checks an item off and its name opens it. A device can have two tabs
+ * instead, Plan and Shop, both of the same list: in Plan nothing is checked off, in Shop a tap anywhere on an item does
+ * it. The first item checked off here starts a trip on this device: from then on, items checked off (by anyone) go to In
+ * the cart, items others add are marked new, and the trip bar totals the cart. Done shopping ends the trip; its items
+ * then show under Recently bought. In Lists it also ends by itself an hour after the last item, as items are checked off
+ * there at home too; any trip ends after 12 hours. The app reopens on the tab last used, on Shop for 12 hours.
  */
 export type Tab = "list" | "shop" | "meals" | "recipes";
 
@@ -27,7 +27,31 @@ export function trip(): Trip | null {
   return t && Date.now() - t.since < TRIP_MS && !(oneTab() && Date.now() - (t.last ?? t.since) > IDLE_MS) ? t : null;
 }
 
-export const oneTab = () => load<string>("list.tabs", "two") === "one";
+export const oneTab = () => load<string>("list.tabs", "one") === "one";
+
+/** Whether this device is still to be told that Lists has changed, and is what new ones get. */
+const TABS_NEWS = "list.tabsNews";
+export const tellTabs = () => load(TABS_NEWS, false);
+
+export function toldTabs() {
+  save(TABS_NEWS, false);
+  bump();
+}
+
+/**
+ * At the start, before anyone can join: a device with a household from before Lists was the usual keeps the tabs it has,
+ * and is told once. Noted for new ones too, or they would look like those at the next start.
+ */
+export function settleTabs() {
+  try {
+    if (localStorage.getItem(TABS_NEWS)) return;
+    const before = Object.keys(localStorage).some(k => /^list\.(home|cache|people):/.test(k));
+    save(TABS_NEWS, before);
+    if (!localStorage.getItem("list.tabs")) save("list.tabs", before ? "two" : "one");
+  } catch {
+    /* no storage */
+  }
+}
 
 export function setOneTab(on: boolean) {
   save("list.tabs", on ? "one" : "two");

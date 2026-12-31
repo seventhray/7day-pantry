@@ -3,7 +3,12 @@
 import puppeteer from "puppeteer-core";
 
 const seen = `try {
-  if (!/^\\/demo\\/?$/.test(location.pathname)) localStorage.setItem("list.hint.tour", "1");
+  if (!/^\\/demo\\/?$/.test(location.pathname)) {
+    localStorage.setItem("list.hint.tour", "1");
+    localStorage.setItem("list.tabsNews", "false");
+    // Plan and Shop, which most suites go through; lists.test.ts has the one tab.
+    if (!localStorage.getItem("list.tabs")) localStorage.setItem("list.tabs", '"two"');
+  }
   else if (!/[?&]toured/.test(location.search))
     history.replaceState(history.state, "", location.pathname + location.search + (location.search ? "&" : "?") + "toured");
 } catch {}`;

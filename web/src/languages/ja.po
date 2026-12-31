@@ -1081,6 +1081,7 @@ msgstr "2. アプリを入手"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "後で"
 
@@ -1186,6 +1187,7 @@ msgstr "外観"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "リスト"
@@ -1454,6 +1456,7 @@ msgstr "コードの保存を確認"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "完了"
@@ -3102,10 +3105,9 @@ msgstr "グループに参加しましたか？Androidアプリを入手して�
 msgid "Get app"
 msgstr "アプリを入手"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "買った品物は右にスワイプします。左にスワイプするとリストから外れます。"
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "買った品物は丸をタップします。名前をタップすると変更できます。"
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3299,6 +3301,7 @@ msgid "New section"
 msgstr "新しい売り場"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "買い物"
 
@@ -3768,6 +3771,11 @@ msgstr "2つの品物を1つにするには「統合」を使います。「選�
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "「履歴」には、過去の品物と、日付、払った金額が表示されます。"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "カートに入れた品物は、丸をタップするか右にスワイプします。もう一度丸をタップすると戻ります。"
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5298,6 +5306,10 @@ msgid "Keep the screen on"
 msgstr "画面をオンのままにする"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "買い物中と「レシピ」で、またタイマーの動作中に適用されます。"
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "「買い物」と「レシピ」で、またタイマーの動作中に適用されます。"
 
@@ -5404,6 +5416,30 @@ msgstr "{names}を追加しました。"
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "ウェブサイトのリンクがあるお店では、合う商品と価格を検索できます。"
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "まとめたリスト表示"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "まとめたリスト表示の構成が新しくなり、新しいユーザーの標準になりました。"
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "「計画」と「買い物」が1つのタブになります。"
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "品物の丸をタップするとチェックが付き、名前をタップすると編集できます。"
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "「設定」でオンとオフを切り替えられます。"
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "試す"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "タイマーは、アプリが画面に開いている間だけ鳴ります。"
@@ -5448,6 +5484,10 @@ msgid "start timer"
 msgstr "タイマーを開始"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "買い物が終わったらレシートをスキャンしてください。払った金額と買った品物が結び付き、次の計画に役立ちます。"
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "7day Pantryへようこそ"
 
@@ -5460,12 +5500,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "品物を入力すると、買い物リストに追加されます。追加した品物をタップすると、詳しい内容を編集できます。リストやお店を切り替えて、分けて見ることもできます。"
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "お店で買い物に集中したいときは、このタブを使ってください。品物をタップするかスワイプすると、カートに入れた印が付きます。"
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "品物の横の丸をタップすると、カートに入れた印が付きます。"
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "買い物が終わったらレシートをスキャンしてください。払った金額と買った品物が結び付き、次の計画に役立ちます。"
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "お店で買い物に集中したいときは、このタブを使ってください。品物をタップするかスワイプすると、カートに入れた印が付きます。"
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5524,20 +5564,6 @@ msgid "{n} not shown"
 msgstr "非表示 {n}個"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "カートの合計"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "カートに{price} ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "カートに{n}個"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "リストの合計"
 
@@ -5552,8 +5578,18 @@ msgstr "カートの中"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "カートに{n}個"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "カートに{price} ({n}、価格なし{unpriced})"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "カートに{price} ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

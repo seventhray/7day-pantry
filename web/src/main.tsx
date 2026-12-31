@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { installed, isIos } from "./device.ts";
 import App from "./screens/App.tsx";
-import { forWidgets, openDemo, restore, start, startWidgets, takeInvite } from "./store.ts";
+import { forWidgets, openDemo, restore, settleTabs, start, startWidgets, takeInvite } from "./store.ts";
 // The reader app's faces, served with the app: Inter for the interface, EB Garamond for titles and item names.
 import "@fontsource-variable/inter";
 import "./garamond.css";
@@ -35,6 +35,7 @@ if (DEMO) {
   // the saved copy and waiting changes, so the first screen already has the list
   await restore().catch(e => report("error", e));
   takeInvite(isIos && !installed());
+  settleTabs();
   start(quiet);
   await startWidgets();
 }

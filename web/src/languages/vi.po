@@ -1081,6 +1081,7 @@ msgstr "2. Tải ứng dụng"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "Để sau"
 
@@ -1186,6 +1187,7 @@ msgstr "Hình thức"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "Danh sách"
@@ -1454,6 +1456,7 @@ msgstr "Xác nhận đã lưu mã khôi phục"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Xong"
@@ -3102,10 +3105,9 @@ msgstr "Đã vào nhóm? Hãy tải ứng dụng Android."
 msgid "Get app"
 msgstr "Tải ứng dụng"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "Vuốt món sang phải khi đã mua. Vuốt sang trái để gỡ khỏi danh sách."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "Chạm vào vòng tròn khi đã mua món đó. Chạm vào tên để thay đổi."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3299,6 +3301,7 @@ msgid "New section"
 msgstr "Quầy mới"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "Đi chợ"
 
@@ -3768,6 +3771,11 @@ msgstr "Dùng Gộp để biến hai món thành một. Nút này có trong Ch�
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "Lịch sử hiện các món trước đây, kèm ngày và giá đã trả."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "Chạm vào vòng tròn của món hoặc vuốt sang phải khi món đã vào giỏ. Chạm lại vòng tròn để đưa trở lại."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5298,6 +5306,10 @@ msgid "Keep the screen on"
 msgstr "Giữ màn hình sáng"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "Áp dụng khi mua sắm, trong Công thức và khi đang hẹn giờ."
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "Áp dụng trong Đi chợ, trong Công thức và khi đang hẹn giờ."
 
@@ -5404,6 +5416,30 @@ msgstr "Đã thêm {names}."
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "Cửa hàng có liên kết trang web có thể được tìm để có sản phẩm và giá phù hợp."
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "Chế độ xem danh sách kết hợp"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "Chế độ xem danh sách kết hợp đã được sắp xếp lại và giờ là mặc định cho người dùng mới."
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "Chế độ này gộp Kế hoạch và Đi chợ vào một thẻ."
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "Chạm vào vòng tròn của món để đánh dấu, hoặc vào tên để sửa."
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "Bạn có thể bật hoặc tắt trong Cài đặt."
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "Dùng thử"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "Chuông hẹn giờ chỉ reo khi ứng dụng đang mở trên màn hình."
@@ -5448,6 +5484,10 @@ msgid "start timer"
 msgstr "bắt đầu hẹn giờ"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Mua xong, hãy quét hóa đơn để khớp số tiền đã trả với các món đã mua và giúp lên kế hoạch cho lần sau."
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "Chào mừng bạn đến với 7day Pantry"
 
@@ -5460,12 +5500,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "Nhập một món để thêm vào danh sách đi chợ. Sau đó, chạm vào món để sửa chi tiết. Chuyển giữa các danh sách và cửa hàng để xem riêng từng nơi."
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "Dùng thẻ này để tập trung mua sắm tại cửa hàng. Chạm hoặc vuốt một món để đánh dấu đã có trong giỏ."
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "Chạm vào vòng tròn cạnh một món để đánh dấu đã có trong giỏ."
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "Mua xong, hãy quét hóa đơn để khớp số tiền đã trả với các món đã mua và giúp lên kế hoạch cho lần sau."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Dùng thẻ này để tập trung mua sắm tại cửa hàng. Chạm hoặc vuốt một món để đánh dấu đã có trong giỏ."
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5524,20 +5564,6 @@ msgid "{n} not shown"
 msgstr "{n} không hiện"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "Tổng giỏ hàng"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "{price} trong giỏ ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "{n} trong giỏ"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "Tổng danh sách"
 
@@ -5552,8 +5578,18 @@ msgstr "Trong giỏ"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} trong giỏ"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "{price} trong giỏ ({n}, {unpriced} chưa có giá)"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} trong giỏ ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

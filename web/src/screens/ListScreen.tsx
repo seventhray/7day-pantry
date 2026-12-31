@@ -47,6 +47,7 @@ import { TripBar, CheckoutSheet } from "./Trip.tsx";
 import { along, commas, t, many, original, together } from "../words.ts";
 import { rich } from "./rich.tsx";
 import { sectionName } from "../section-names.ts";
+import { TabsNews } from "./TabsNews.tsx";
 
 export function ListScreen() {
   const d = S.useList(),
@@ -63,10 +64,12 @@ export function ListScreen() {
       setSheet(w || null);
     }
   });
-  // The tour, once for each household on this device. Not over what a widget or an invite opened, and not during a trip:
+  // The tour, once for each household on this device, or the news about Lists. Not over what a widget or an invite opened, and not during a trip:
   // then it comes the next time.
   useEffect(() => {
-    if (!tourSeen() && !byWidget.current && !S.inviteElsewhere() && !S.trip()) setSheet(s => s ?? "tour");
+    if (byWidget.current || S.inviteElsewhere() || S.trip()) return;
+    if (!tourSeen()) setSheet(s => s ?? "tour");
+    else if (S.tellTabs()) setSheet(s => s ?? "tabsnews");
   }, []);
   const [added, setAdded] = useState(""); // with the +: said aloud, as its popup has closed
   useEffect(() => {
@@ -80,8 +83,8 @@ export function ListScreen() {
   const store = stores.find(s => s.uid === pickedUid);
   const items = d.items.filter(x => x.listUid === current?.uid);
   // The first item checked off starts a trip (opening Shop did, also for a look at it). What is checked during it goes
-  // to In the cart, at the bottom, until Done shopping. Items are checked off in Shop and not in Plan, or on the one
-  // tab for both. Put back again, the only one in the cart was a slip of the finger: then there is no trip.
+  // to In the cart, at the bottom, until Done shopping. Items are checked off in Shop and not in Plan, or in Lists,
+  // the one tab for both. Put back again, the only one in the cart was a slip of the finger: then there is no trip.
   const tab = !tourAt ? S.tab() : tourAt === "more" ? "list" : tourAt;
   const onList = tab === "list" || tab === "shop";
   const one = S.oneTab(),
@@ -91,7 +94,7 @@ export function ListScreen() {
   const shopping = tab === "shop" || !!trip,
     planning = !shopping || one;
   const inPlace = (x: Item) => !x.checked || linger.has(x.uid);
-  // The trip's bar: in Shop always, on the one tab only a thin line once something is in the cart.
+  // The trip's bar: in Shop always, in Lists once something is in the cart.
   const barOn = onList && (one ? !!trip && items.some(x => x.checked && x.checkAt >= trip.since) : shopping);
   const cart = trip
     ? items.filter(x => !inPlace(x) && x.checkAt >= trip.since).sort((a, b) => b.checkAt - a.checkAt)
@@ -548,7 +551,7 @@ export function ListScreen() {
             <div className="hint swipe-hint" role="note">
               <span>
                 {canBuy
-                  ? t("Swipe an item right when it's bought. Swipe left to remove it from the list.")
+                  ? t("Tap the circle when an item is bought. Tap its name to change it.")
                   : t("Tap an item to change it. Swipe left to remove it from the list.")}
               </span>
               <button className="plain small" onClick={() => hint.see("swipe")}>
@@ -619,6 +622,7 @@ export function ListScreen() {
                         item={x}
                         store={store}
                         {...storeInfo(x)}
+                        split={one}
                         plan={!canBuy}
                         roomy={roomy}
                         onChecked={uid => {
@@ -657,6 +661,7 @@ export function ListScreen() {
                       item={x}
                       store={store}
                       {...storeInfo(x)}
+                      split={one}
                       lastPrice={-1}
                       total={comesTo(x)}
                       boughtAt={stores.find(s => s.uid === x.boughtAt)}
@@ -686,6 +691,7 @@ export function ListScreen() {
                       roomy={roomy}
                       store={store}
                       {...storeInfo(x)}
+                      split={one}
                       lastPrice={-1}
                       total={comesTo(x)}
                       boughtAt={stores.find(s => s.uid === x.boughtAt)}
@@ -713,6 +719,7 @@ export function ListScreen() {
       {sheet === "phone" && <PhoneSheet onClose={() => setSheet(null)} />}
       {sheet === "access" && <AccessSheet onClose={() => setSheet(null)} />}
       {sheet === "help" && <HelpSheet onTour={() => setSheet("tour")} onClose={() => setSheet(null)} />}
+      {sheet === "tabsnews" && <TabsNews onClose={() => setSheet(null)} />}
       {sheet === "tour" && (
         <Tour
           onTab={setTourAt}
@@ -767,12 +774,11 @@ export function ListScreen() {
           lift={!!d.undo}
           above={barOn ? ".tripbar" : ""}
           note={noCodeBar ? (codeInFull ? "full" : "line") : ""}
-          inBar={barOn && !one}
+          inBar={barOn}
         />
       )}
       {barOn && current && !selecting && (
         <TripBar
-          thin={one}
           items={items}
           hereUids={new Set(here.map(x => x.uid))}
           grayUids={gray}

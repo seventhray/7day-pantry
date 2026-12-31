@@ -5,6 +5,16 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.29.0, December 30, 2026
+
+New:
+
+- New devices have one tab for the shopping list, Lists, in place of Plan and Shop. Tap an item's circle to check it off, and its name to edit it. Devices already in use keep the tabs they have, and are told once. Settings has the switch.
+
+Changed:
+
+- With one tab, the cart's total, what is left and Done shopping show above the tabs after the first item is checked off. The trip still ends by itself after an hour.
+
 ## 1.28.0, December 30, 2026
 
 New:

@@ -546,12 +546,12 @@ for (const [width, height] of [
         await p.evaluate(() => localStorage.setItem("list.tabs", '"one"'));
         await p.reload();
         await until(s => s.includes("Bananas"));
-        await p.evaluate(() => (document.querySelector("section.group .check") as HTMLElement).click());
+        await p.evaluate(() => (document.querySelector("section.group .circle") as HTMLElement).click());
         await until(s => /in the cart/.test(s));
         await look("Lists");
         await p.evaluate(() => {
-          (document.querySelector("li.row.done .check") as HTMLElement).click();
-          localStorage.removeItem("list.tabs");
+          (document.querySelector("li.row.done .circle") as HTMLElement).click();
+          localStorage.setItem("list.tabs", '"two"');
           localStorage.removeItem("list.trip");
         });
         await sleep(250);

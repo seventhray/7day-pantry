@@ -2088,19 +2088,12 @@ check(
   "…with the add box, boxes to check, and no trip until one is",
   !!(await bob.$("section.group .box")) && !(await text(bob)).includes("Done shopping"),
 );
-await bob.evaluate(() =>
-  (
-    [...document.querySelectorAll("section.group .check")].find(b => b.textContent?.startsWith("Rusks")) as HTMLElement
-  ).click(),
-);
+await bob.evaluate(() => (document.querySelector("section.group .circle[aria-label='Rusks']") as HTMLElement).click());
 check(
-  "…the first one checked off shows the cart's total in one small line, with no Done shopping, and never $0 for a price nobody knows",
-  (await until(bob, s => /1 in the cart/.test(s))) &&
-    !(await bob.$eval(".tripbar", e => e.textContent!)).includes("$") &&
-    !(await text(bob)).includes("Done shopping") &&
-    (await bob.$eval(".tripbar", e => e.getBoundingClientRect().height)) < 34 &&
+  "…the first one checked off brings the trip's bar, and never $0 for a price nobody knows",
+  (await until(bob, s => /1 in the cart/.test(s) && s.includes("Done shopping"))) &&
+    !(await bob.$eval(".trip-sums b", e => e.textContent!)).includes("$") &&
     !!(await bob.$("input[aria-label='Add an item']")),
-  String(await bob.$eval(".tripbar", e => e.getBoundingClientRect().height)),
 );
 check("…and goes to the cart", await until(bob, s => s.includes("In the cart (1)"), 6000));
 await bob.screenshot({ path: SHOTS + "15c-one-tab.png" });

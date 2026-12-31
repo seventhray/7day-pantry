@@ -247,17 +247,7 @@ try {
   await sleep(300);
   check("it doesn't ask to send error reports", !(await text(demo)).includes("Send error reports"));
   check("something can be added", await until(demo, s => s.includes("Blueberries")));
-  await tab(demo, "Shop");
-  await sleep(400);
-  await demo.evaluate(() =>
-    (
-      [...document.querySelectorAll("button")].find(
-        b =>
-          (b.textContent ?? "").trim().startsWith("Bananas") &&
-          !(b.getAttribute("aria-label") ?? "").startsWith("Edit"),
-      ) as HTMLElement
-    ).click(),
-  );
+  await demo.evaluate(() => (document.querySelector(".circle[aria-label='Bananas']") as HTMLElement).click());
   check("…and checked off", await until(demo, s => s.includes("In the cart (1)")), (await text(demo)).slice(-200));
   await demo.screenshot({ path: SHOTS + "demo-2-shop.png" });
   await tab(demo, "Meals");

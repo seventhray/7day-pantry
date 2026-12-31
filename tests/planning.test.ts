@@ -79,7 +79,7 @@ const lists = (p: Page) =>
   check("…in full", (await commit(p)) === `Add 1 to ${first}`, await commit(p));
   await inApp(p, `const S = await import("/src/store.ts"); S.addList("Hardware store")`);
   await wait(200);
-  await tap(p, "Plan");
+  await tap(p, "Lists");
   await tap(p, `Plan: ${first}`).catch(async () => {
     await p.evaluate(() => document.querySelector<HTMLElement>(".list-name")!.click());
     await wait(350);
@@ -178,8 +178,8 @@ const lists = (p: Page) =>
 // ---- the demo, which saves nothing
 {
   const p = await demo();
-  await tap(p, "Shop");
-  await p.evaluate(() => document.querySelector<HTMLElement>(".check")!.click());
+  await tap(p, "Lists");
+  await p.evaluate(() => document.querySelector<HTMLElement>(".circle")!.click());
   await wait(300);
   await tap(p, "Done shopping");
   await until(p, s => s.includes("End trip"));

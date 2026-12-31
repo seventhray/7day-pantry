@@ -233,3 +233,29 @@
   margin-top: 0;
   margin-bottom: 0;
 }
+/* Lists: the circle is a button of its own, as wide as a finger from the row's edge to the name. */
+.circle {
+  align-self: stretch;
+  flex: none;
+  display: grid;
+  place-items: center start;
+  min-width: calc(var(--u) * 44);
+  padding: 0;
+}
+.split > .check {
+  padding-inline-start: 0;
+}
+[data-rows="compact"] .circle {
+  padding-inline-start: calc(var(--u) * 4);
+  min-width: calc(var(--u) * 40);
+}
+[data-rows="compact"] .circle .box {
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 21);
+}
+[data-rows="compact"] .split > .check.open {
+  padding-inline-start: 0;
+}
+.circle:focus-visible .box {
+  border-color: var(--focus);
+}

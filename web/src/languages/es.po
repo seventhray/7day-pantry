@@ -1082,6 +1082,7 @@ msgstr "2. Obtener la app"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "Ahora no"
 
@@ -1187,6 +1188,7 @@ msgstr "Apariencia"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "Listas"
@@ -1459,6 +1461,7 @@ msgstr "Confirma que guardaste el código"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Listo"
@@ -3129,10 +3132,9 @@ msgstr "¿Ya estás en el grupo? Obtén la app para Android."
 msgid "Get app"
 msgstr "Obtener la app"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "Desliza un artículo a la derecha cuando lo compres. Desliza a la izquierda para quitarlo de la lista."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "Toca el círculo cuando compres un artículo. Toca el nombre para cambiarlo."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3329,6 +3331,7 @@ msgid "New section"
 msgstr "Sección nueva"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "Compras"
 
@@ -3801,6 +3804,11 @@ msgstr "Usa Combinar para unir dos artículos en uno. Está en Seleccionar y en 
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "Historial muestra los artículos anteriores, con fechas y precios pagados."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "Toca el círculo de un artículo o deslízalo a la derecha cuando esté en el carrito. Toca el círculo otra vez para sacarlo."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5338,6 +5346,10 @@ msgid "Keep the screen on"
 msgstr "Mantener la pantalla encendida"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "Se aplica durante la compra, en Recetas y mientras corre un temporizador."
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "Se aplica en Comprar, en Recetas y mientras corre un temporizador."
 
@@ -5444,6 +5456,30 @@ msgstr "Se añadió {names}."
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "En las tiendas con sitio web se pueden buscar productos y precios."
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "Vista de lista combinada"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "La vista de lista combinada se reorganizó y ahora es la predeterminada para los usuarios nuevos."
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "Reúne Plan y Comprar en una sola pestaña."
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "Toca el círculo de un artículo para marcarlo, o su nombre para editarlo."
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "Puedes activarla o desactivarla en Ajustes."
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "Probar"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "Los temporizadores solo suenan mientras la app está abierta en la pantalla."
@@ -5488,6 +5524,10 @@ msgid "start timer"
 msgstr "iniciar temporizador"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Al terminar la compra, escanea el recibo para relacionar lo que pagaste con lo que compraste y planificar mejor las próximas compras."
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "Te damos la bienvenida a 7day Pantry"
 
@@ -5500,12 +5540,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "Escribe un artículo para añadirlo a tu lista de compras. Después puedes tocarlo para editar los detalles. Cambia entre varias listas y tiendas para ver solo lo que necesitas."
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "Usa esta pestaña para comprar en la tienda sin distracciones. Toca o desliza un artículo para marcar que ya está en el carrito."
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "Toca el círculo junto a un artículo para marcar que ya está en el carrito."
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "Al terminar la compra, escanea el recibo para relacionar lo que pagaste con lo que compraste y planificar mejor las próximas compras."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Usa esta pestaña para comprar en la tienda sin distracciones. Toca o desliza un artículo para marcar que ya está en el carrito."
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5565,20 +5605,6 @@ msgid "{n} not shown"
 msgstr "{n} sin mostrar"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "Total del carrito"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "{price} en el carrito ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "{n} en el carrito"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "Total de la lista"
 
@@ -5593,8 +5619,18 @@ msgstr "En el carrito"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} en el carrito"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "{price} en el carrito ({n}, {unpriced} sin precio)"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} en el carrito ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

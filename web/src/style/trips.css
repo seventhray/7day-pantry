@@ -106,15 +106,6 @@
     transition: none;
   }
 }
-.tripbar.thin {
-  min-height: 0;
-  margin: 0 auto;
-  padding: calc(var(--u) * 4) calc(var(--u) * 16);
-  justify-content: center;
-  font-size: max(0.8rem, 11px);
-  color: var(--muted);
-  font-variant-numeric: lining-nums tabular-nums;
-}
 .trip-sums {
   display: flex;
   flex-direction: column;

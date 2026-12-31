@@ -1081,6 +1081,7 @@ msgstr "2. Dapatkan aplikasi"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "Nanti saja"
 
@@ -1186,6 +1187,7 @@ msgstr "Tampilan"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "Daftar"
@@ -1454,6 +1456,7 @@ msgstr "Konfirmasi kode sudah disimpan"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "Selesai"
@@ -3102,10 +3105,9 @@ msgstr "Sudah bergabung ke grup? Dapatkan aplikasi Android."
 msgid "Get app"
 msgstr "Dapatkan"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "Geser barang ke kanan saat sudah dibeli. Geser ke kiri untuk menghapusnya dari daftar."
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "Ketuk lingkaran saat barang sudah dibeli. Ketuk namanya untuk mengubahnya."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3299,6 +3301,7 @@ msgid "New section"
 msgstr "Bagian baru"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "Belanja"
 
@@ -3768,6 +3771,11 @@ msgstr "Gunakan Gabungkan untuk menjadikan dua barang satu. Tombolnya ada di Pil
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "Riwayat menampilkan barang yang pernah ada, dengan tanggal dan harga yang dibayar."
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "Ketuk lingkaran barang atau geser ke kanan saat sudah di keranjang. Ketuk lingkarannya lagi untuk mengembalikannya."
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5298,6 +5306,10 @@ msgid "Keep the screen on"
 msgstr "Biarkan layar menyala"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "Berlaku saat berbelanja, di Resep, dan selama timer berjalan."
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "Berlaku di Belanja, di Resep, dan selama timer berjalan."
 
@@ -5404,6 +5416,30 @@ msgstr "{names} ditambahkan."
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "Di toko yang punya link situs web, Anda bisa mencari produk dan harga yang cocok."
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "Tampilan daftar gabungan"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "Tampilan daftar gabungan telah ditata ulang dan kini menjadi bawaan untuk pengguna baru."
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "Rencana dan Belanja digabung dalam satu tab."
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "Ketuk lingkaran barang untuk mencentangnya, atau namanya untuk mengeditnya."
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "Anda bisa menyalakan atau mematikannya di Setelan."
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "Coba"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "Timer hanya berbunyi selama aplikasi terbuka di layar."
@@ -5448,6 +5484,10 @@ msgid "start timer"
 msgstr "mulai timer"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "Setelah selesai berbelanja, pindai struk Anda untuk mencocokkan yang Anda bayar dengan yang Anda beli dan membantu rencana belanja berikutnya."
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "Selamat datang di 7day Pantry"
 
@@ -5460,12 +5500,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "Ketik barang untuk menambahkannya ke daftar belanja Anda. Setelah itu, ketuk barangnya untuk mengedit detailnya. Beralihlah di antara beberapa daftar dan toko untuk melihat yang Anda perlukan saja."
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "Gunakan tab ini untuk berbelanja di toko tanpa gangguan. Ketuk atau geser barang untuk menandai bahwa barang itu sudah di keranjang."
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "Ketuk lingkaran di samping barang untuk menandai bahwa barang itu sudah di keranjang."
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "Setelah selesai berbelanja, pindai struk Anda untuk mencocokkan yang Anda bayar dengan yang Anda beli dan membantu rencana belanja berikutnya."
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "Gunakan tab ini untuk berbelanja di toko tanpa gangguan. Ketuk atau geser barang untuk menandai bahwa barang itu sudah di keranjang."
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5524,20 +5564,6 @@ msgid "{n} not shown"
 msgstr "{n} tidak ditampilkan"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "Total keranjang"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "{price} di keranjang ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "{n} di keranjang"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "Total daftar"
 
@@ -5552,8 +5578,18 @@ msgstr "Di keranjang"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "{n} di keranjang"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "{price} di keranjang ({n}, {unpriced} tanpa harga)"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "{price} di keranjang ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

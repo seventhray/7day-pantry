@@ -1083,6 +1083,7 @@ msgstr "2. ऐप डाउनलोड करें"
 #: screens/AndroidTest.tsx
 #: screens/ListScreen.tsx
 #: screens/Offers.tsx
+#: screens/TabsNews.tsx
 msgid "Not now"
 msgstr "अभी नहीं"
 
@@ -1188,6 +1189,7 @@ msgstr "रूप-रंग"
 #: screens/BottomBar.tsx
 #: screens/ListScreen.tsx
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 #: screens/Tour.tsx
 msgid "Lists"
 msgstr "लिस्ट"
@@ -1460,6 +1462,7 @@ msgstr "कोड सेव होने की पुष्टि करें"
 #: screens/Receipt.tsx
 #: screens/Row.tsx
 #: screens/Sheet.tsx
+#: screens/TabsNews.tsx
 #: screens/Tour.tsx
 msgid "Done"
 msgstr "हो गया"
@@ -3130,10 +3133,9 @@ msgstr "ग्रुप में शामिल हो गए? Android ऐप 
 msgid "Get app"
 msgstr "ऐप डाउनलोड करें"
 
-#. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
-msgid "Swipe an item right when it's bought. Swipe left to remove it from the list."
-msgstr "खरीद लेने पर आइटम को दाईं ओर स्वाइप करें। लिस्ट से हटाने के लिए बाईं ओर स्वाइप करें।"
+msgid "Tap the circle when an item is bought. Tap its name to change it."
+msgstr "आइटम खरीद लेने पर गोले पर टैप करें। बदलने के लिए उसके नाम पर टैप करें।"
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/ListScreen.tsx
@@ -3330,6 +3332,7 @@ msgid "New section"
 msgstr "नया सेक्शन"
 
 #: screens/Lists.tsx
+#: screens/Menu.tsx
 msgid "Shopping"
 msgstr "खरीदारी"
 
@@ -3802,6 +3805,11 @@ msgstr "दो आइटम को एक बनाने के लिए 'म�
 #: screens/Menu.tsx
 msgid "History shows past items, with dates and prices paid."
 msgstr "'पुराने आइटम' में पहले के आइटम, तारीखें और चुकाई गई कीमतें दिखती हैं।"
+
+#. In a language written from right to left the page is mirrored: say left for right, and right for left.
+#: screens/Menu.tsx
+msgid "Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back."
+msgstr "आइटम कार्ट में रख लेने पर उसके गोले पर टैप करें या उसे दाईं ओर स्वाइप करें। वापस रखने के लिए गोले पर फिर टैप करें।"
 
 #. In a language written from right to left the page is mirrored: say left for right, and right for left.
 #: screens/Menu.tsx
@@ -5339,6 +5347,10 @@ msgid "Keep the screen on"
 msgstr "स्क्रीन चालू रखें"
 
 #: screens/Settings.tsx
+msgid "Takes effect while shopping, in Recipes and while a timer runs."
+msgstr "यह खरीदारी करते समय, 'रेसिपी' में और टाइमर चलते समय लागू होता है।"
+
+#: screens/Settings.tsx
 msgid "Takes effect in Shop, in Recipes and while a timer runs."
 msgstr "यह 'खरीदारी' में, 'रेसिपी' में और टाइमर चलते समय लागू होता है।"
 
@@ -5445,6 +5457,30 @@ msgstr "{names} जोड़े गए।"
 msgid "Stores with website links can be searched for matching products and prices."
 msgstr "जिन दुकानों का वेबसाइट लिंक है, उनमें मिलते-जुलते प्रोडक्ट और कीमतें खोजी जा सकती हैं।"
 
+#: screens/TabsNews.tsx
+msgid "Combined list view"
+msgstr "मिला-जुला लिस्ट व्यू"
+
+#: screens/TabsNews.tsx
+msgid "The combined list view has been reorganized and is now the default for new users."
+msgstr "मिले-जुले लिस्ट व्यू को नए सिरे से व्यवस्थित किया गया है और अब नए उपयोगकर्ताओं को यही मिलता है।"
+
+#: screens/TabsNews.tsx
+msgid "It puts Plan and Shop on one tab."
+msgstr "इसमें 'प्लान' और 'खरीदारी' एक ही टैब में होते हैं।"
+
+#: screens/TabsNews.tsx
+msgid "Tap an item's circle to check it off, or its name to edit it."
+msgstr "आइटम पर निशान लगाने के लिए उसके गोले पर और बदलने के लिए उसके नाम पर टैप करें।"
+
+#: screens/TabsNews.tsx
+msgid "You can turn it on or off in Settings."
+msgstr "इसे 'सेटिंग' में चालू या बंद कर सकते हैं।"
+
+#: screens/TabsNews.tsx
+msgid "Try it"
+msgstr "आज़माएँ"
+
 #: screens/Timers.tsx
 msgid "Timers ring only while the app is open on the screen."
 msgstr "टाइमर केवल तभी बजेंगे जब ऐप स्क्रीन पर खुला हो।"
@@ -5489,6 +5525,10 @@ msgid "start timer"
 msgstr "टाइमर शुरू करें"
 
 #: screens/Tour.tsx
+msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
+msgstr "खरीदारी के बाद रसीद स्कैन करें। इससे चुकाई गई कीमतें खरीदे गए आइटम से जुड़ जाती हैं और आगे की प्लानिंग में मदद मिलती है।"
+
+#: screens/Tour.tsx
 msgid "Welcome to 7day Pantry"
 msgstr "7day Pantry में आपका स्वागत है"
 
@@ -5501,12 +5541,12 @@ msgid "Type an item to add it to your shopping list. You can edit the details af
 msgstr "आइटम लिखकर उसे अपनी शॉपिंग लिस्ट में जोड़ें। बाद में उस पर टैप करके जानकारी बदल सकते हैं। सिर्फ़ काम की चीज़ें देखने के लिए अलग-अलग लिस्ट और दुकानें चुनें।"
 
 #: screens/Tour.tsx
-msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
-msgstr "दुकान में बिना ध्यान भटके खरीदारी करने के लिए इस टैब का इस्तेमाल करें। आइटम कार्ट में रखने पर उस पर टैप करें या उसे स्वाइप करें।"
+msgid "Tap the circle next to an item to mark it as in your cart."
+msgstr "आइटम कार्ट में रखने पर उसके पास वाले गोले पर टैप करें।"
 
 #: screens/Tour.tsx
-msgid "After you're done shopping, scan your receipt to match what you paid to what you bought and help with future planning."
-msgstr "खरीदारी के बाद रसीद स्कैन करें। इससे चुकाई गई कीमतें खरीदे गए आइटम से जुड़ जाती हैं और आगे की प्लानिंग में मदद मिलती है।"
+msgid "Use this tab for distraction-free shopping in-store. Tap or swipe an item to mark it as in your cart."
+msgstr "दुकान में बिना ध्यान भटके खरीदारी करने के लिए इस टैब का इस्तेमाल करें। आइटम कार्ट में रखने पर उस पर टैप करें या उसे स्वाइप करें।"
 
 #: screens/Tour.tsx
 msgid "Tap Add on a day to plan a meal. Add the ingredients for the week to a list in one step."
@@ -5566,20 +5606,6 @@ msgid "{n} not shown"
 msgstr "{n} दिखाए नहीं गए"
 
 #: screens/Trip.tsx
-msgid "Cart total"
-msgstr "कार्ट का कुल"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{price} in the cart ({n})"
-msgstr "कार्ट में {price} ({n})"
-
-#: screens/Trip.tsx
-#, python-brace-format
-msgid "{n} in the cart"
-msgstr "कार्ट में {n}"
-
-#: screens/Trip.tsx
 msgid "List total"
 msgstr "लिस्ट का कुल"
 
@@ -5594,8 +5620,18 @@ msgstr "कार्ट में"
 
 #: screens/Trip.tsx
 #, python-brace-format
+msgid "{n} in the cart"
+msgstr "कार्ट में {n}"
+
+#: screens/Trip.tsx
+#, python-brace-format
 msgid "{price} in the cart ({n}, {unpriced} with no price)"
 msgstr "कार्ट में {price} ({n}, {unpriced} बिना कीमत के)"
+
+#: screens/Trip.tsx
+#, python-brace-format
+msgid "{price} in the cart ({n})"
+msgstr "कार्ट में {price} ({n})"
 
 #: screens/Trip.tsx
 msgid "Done shopping"

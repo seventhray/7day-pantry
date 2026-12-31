@@ -218,7 +218,7 @@ export function HelpSheet({ onTour, onClose }: { onTour: () => void; onClose: ()
         {t("Take the tour")}
       </button>
       <div className="help">
-        <h3>{t("Plan")}</h3>
+        <h3>{S.oneTab() ? t("Lists") : t("Plan")}</h3>
         <ul>
           <li>
             {t(
@@ -240,9 +240,13 @@ export function HelpSheet({ onTour, onClose }: { onTour: () => void; onClose: ()
           <li>{t("Use Merge to make two items one. It's in Select, and on each item's page.")}</li>
           <li>{t("History shows past items, with dates and prices paid.")}</li>
         </ul>
-        <h3>{t("Shop")}</h3>
+        <h3>{S.oneTab() ? t("Shopping") : t("Shop")}</h3>
         <ul>
-          <li>{t("Tap an item or swipe it right when it's in the cart. Tap it again to put it back.")}</li>
+          <li>
+            {S.oneTab()
+              ? t("Tap an item's circle or swipe it right when it's in the cart. Tap the circle again to put it back.")
+              : t("Tap an item or swipe it right when it's in the cart. Tap it again to put it back.")}
+          </li>
           <li>
             {t(
               "The bar above the tabs shows the cart's total and about what is left. Items without a price are counted separately.",
