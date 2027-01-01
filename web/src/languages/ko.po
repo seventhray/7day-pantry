@@ -388,6 +388,7 @@ msgstr ""
 "냉장고에 하룻밤 두세요."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "남은 음식"
 
@@ -1480,6 +1481,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry 복구 코드: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "공유"
@@ -1780,6 +1782,7 @@ msgid "Also called"
 msgstr "다른 이름"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "{name} 삭제"
@@ -3443,6 +3446,32 @@ msgid "Calendar link"
 msgstr "캘린더 링크"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "대신 외식함"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "대신 외식하기"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "다른 날로 옮기기"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "{name}: 다른 날로 옮길까요?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "식사"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "외식"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "레시피에서 열기"
 
@@ -3471,10 +3500,6 @@ msgstr "식사 추가"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "레시피 또는 식사 이름"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "식사"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3903,6 +3928,10 @@ msgstr "식단에서 장보기 목록에 추가를 탭하면 계획한 레시피
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "식단에서 날짜를 탭하면 달력에서 날을 고를 수 있습니다."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "계획한 식사를 탭하면 다른 날로 옮길 수 있습니다."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4498,6 +4527,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "이 기기에 영수증 인식 기능을 저장할 공간이 부족해 서버가 이 영수증을 읽었습니다."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "인쇄된 글자, 상품 이름, 가격을 모든 사용자와 공유합니다. 내 이름, 계정, 가족 그룹은 전송되지 않습니다."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "이 기기에서 {n}초 만에 읽었습니다. 사진은 전송되지 않았습니다."
@@ -4566,6 +4599,18 @@ msgstr "영수증 스캔"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "숨기기"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "영수증 이름과 가격을 공유할까요?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "공유 안 함"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "설정에서 바꿀 수 있습니다."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4748,11 +4793,6 @@ msgstr "줄 추가"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "줄"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "인쇄된 글자와 수정한 이름을 공유합니다. 누구나 목록을 다운로드할 수 있습니다."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5378,16 +5418,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "오류 보고서에는 계정 ID와 가족 그룹 ID가 포함되지 않습니다."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "수정한 영수증 이름 공유"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "영수증 가격 공유"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "상품 이름과 가격을 공유합니다. 누구나 목록을 다운로드할 수 있습니다. 내 이름, 계정, 가족 그룹은 전송되지 않습니다."
+msgid "Share receipt names and prices"
+msgstr "영수증 이름과 가격 공유"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6218,6 +6250,11 @@ msgstr "사진을 열 수 없습니다."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "{name}: 식단에서 뺌"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "{name}: {day}로 옮겼습니다"
 
 #: store/recipes.ts
 #, python-brace-format

@@ -387,6 +387,7 @@ msgstr ""
 "രാത്രി മുഴുവൻ ഫ്രിഡ്ജിൽ വയ്ക്കുക."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "ബാക്കി വന്നത്"
 
@@ -1485,6 +1486,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry റിക്കവറി കോഡ്: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "പങ്കിടുക"
@@ -1788,6 +1790,7 @@ msgid "Also called"
 msgstr "മറ്റു പേരുകൾ"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "{name} നീക്കുക"
@@ -3475,6 +3478,32 @@ msgid "Calendar link"
 msgstr "കലണ്ടർ ലിങ്ക്"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "പകരം പുറത്തുനിന്ന് കഴിച്ചു"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "പകരം പുറത്തുനിന്ന് കഴിക്കുക"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "മറ്റൊരു ദിവസത്തേക്ക് മാറ്റുക"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "{name} മറ്റൊരു ദിവസത്തേക്ക് മാറ്റണോ?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "ഭക്ഷണം"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "പുറത്തുനിന്ന് ഭക്ഷണം"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "റെസിപ്പികളിൽ തുറക്കുക"
 
@@ -3504,10 +3533,6 @@ msgstr "ഭക്ഷണം ചേർക്കുക"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "റെസിപ്പിയുടെയോ ഭക്ഷണത്തിന്റെയോ പേര്"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "ഭക്ഷണം"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3936,6 +3961,10 @@ msgstr "പ്ലാൻ ചെയ്ത റെസിപ്പികളുടെ 
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "മാസത്തിൽ നിന്ന് ഒരു ദിവസം തിരഞ്ഞെടുക്കാൻ ഭക്ഷണത്തിലെ തീയതികളിൽ ടാപ്പ് ചെയ്യുക."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "പ്ലാൻ ചെയ്ത ഭക്ഷണം മറ്റൊരു ദിവസത്തേക്ക് മാറ്റാൻ അതിൽ ടാപ്പ് ചെയ്യുക."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4533,6 +4562,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "ബിൽ റീഡറിന് ഈ ഉപകരണത്തിൽ മതിയായ ഇടമില്ലാത്തതിനാൽ ഈ ബിൽ സെർവർ വായിച്ചു."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "അച്ചടിച്ച വാക്കുകളും ഉൽപ്പന്നങ്ങളുടെ പേരുകളും വിലകളും എല്ലാ ഉപയോക്താക്കളുമായും പങ്കിടും. നിങ്ങളുടെ പേരോ അക്കൗണ്ടോ കുടുംബമോ അയയ്ക്കില്ല."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "ഈ ഉപകരണത്തിൽ {n} സെക്കൻഡിൽ വായിച്ചു. ഫോട്ടോ അയച്ചിട്ടില്ല."
@@ -4605,6 +4638,18 @@ msgstr "ബിൽ സ്കാൻ ചെയ്യുക"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "മറയ്ക്കുക"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "ബില്ലിലെ പേരുകളും വിലകളും പങ്കിടണോ?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "പങ്കിടേണ്ട"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "നിങ്ങൾക്ക് ഇത് ക്രമീകരണത്തിൽ മാറ്റാം."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4787,11 +4832,6 @@ msgstr "വരി ചേർക്കുക"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "വരി"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "അച്ചടിച്ച വാചകവും തിരുത്തിയ പേരും പങ്കിടും. ആർക്കും ഈ ലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യാം."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5418,16 +5458,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "പിശക് റിപ്പോർട്ടുകളിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഐഡിയും കുടുംബ ഐഡിയും ഉണ്ടാവില്ല."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "ബില്ലിലെ തിരുത്തിയ പേരുകൾ പങ്കിടുക"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "ബില്ലിലെ വിലകൾ പങ്കിടുക"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "ഉൽപ്പന്നങ്ങളുടെ പേരുകളും വിലകളും പങ്കിടും. ആർക്കും ഈ ലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യാം. നിങ്ങളുടെ പേരോ അക്കൗണ്ടോ കുടുംബമോ അയയ്ക്കില്ല."
+msgid "Share receipt names and prices"
+msgstr "ബില്ലിലെ പേരുകളും വിലകളും പങ്കിടുക"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6263,6 +6295,11 @@ msgstr "ഫോട്ടോ തുറക്കാനായില്ല."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "പ്ലാനിൽ നിന്ന് {name} നീക്കി"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "{name} മാറ്റി: {day}"
 
 #: store/recipes.ts
 #, python-brace-format

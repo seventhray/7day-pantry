@@ -388,6 +388,7 @@ msgstr ""
 "Để tủ lạnh qua đêm."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "Đồ ăn còn lại"
 
@@ -1480,6 +1481,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "Mã khôi phục 7day Pantry: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "Chia sẻ"
@@ -1780,6 +1782,7 @@ msgid "Also called"
 msgstr "Còn gọi là"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Gỡ {name}"
@@ -3443,6 +3446,32 @@ msgid "Calendar link"
 msgstr "Liên kết lịch"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "Đã ăn ngoài thay thế"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "Đổi sang ăn ngoài"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "Chuyển sang ngày khác"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "Chuyển {name} sang ngày khác?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Bữa ăn"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "Ăn ngoài"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "Mở trong Công thức"
 
@@ -3471,10 +3500,6 @@ msgstr "Thêm bữa ăn"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Tên công thức hoặc bữa ăn"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "Bữa ăn"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3903,6 +3928,10 @@ msgstr "Trong Bữa ăn, chạm Thêm vào danh sách đi chợ để thêm nguy
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "Chạm vào ngày tháng trong Bữa ăn để chọn một ngày trong tháng."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "Chạm vào một bữa ăn đã lên kế hoạch để chuyển sang ngày khác."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4498,6 +4527,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "Máy chủ đã đọc hóa đơn này vì thiết bị không đủ dung lượng cho bộ đọc hóa đơn."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "Chia sẻ văn bản in, tên sản phẩm và giá với tất cả người dùng. Tên, tài khoản và gia đình của bạn không được gửi."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "Đã đọc trên thiết bị này trong {n} giây. Ảnh không được gửi đi."
@@ -4566,6 +4599,18 @@ msgstr "Quét hóa đơn"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "Ẩn"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "Chia sẻ tên và giá trên hóa đơn?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "Không chia sẻ"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "Bạn có thể thay đổi điều này trong Cài đặt."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4748,11 +4793,6 @@ msgstr "Thêm dòng"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "Dòng"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "Chia sẻ chữ in trên hóa đơn và tên đã sửa. Bất kỳ ai cũng có thể tải danh sách này."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5378,16 +5418,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "Báo cáo lỗi không có mã tài khoản và mã gia đình của bạn."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "Chia sẻ tên đã sửa trên hóa đơn"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "Chia sẻ giá trên hóa đơn"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "Chia sẻ tên sản phẩm và giá. Bất kỳ ai cũng có thể tải danh sách này. Tên, tài khoản và gia đình của bạn không được gửi."
+msgid "Share receipt names and prices"
+msgstr "Chia sẻ tên và giá trên hóa đơn"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6218,6 +6250,11 @@ msgstr "Không mở được ảnh."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "Đã gỡ {name} khỏi kế hoạch"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "Đã chuyển {name} sang {day}"
 
 #: store/recipes.ts
 #, python-brace-format

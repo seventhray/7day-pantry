@@ -31,7 +31,7 @@
         prices, the product details may appear in publicly downloadable lists.
       </p>
       <p>
-        You can change the three <a href="#receipts">receipt settings</a> on each device. You can also
+        You can change the two <a href="#receipts">receipt settings</a> on each device. You can also
         <a href="#delete">delete your account or household</a>.
       </p>
       <p>
@@ -156,12 +156,12 @@
         The server reads it in memory and does not save the photo to disk.
       </p>
       <p>Our server keeps the extracted text in memory until your device retrieves it, for up to about a day.</p>
-      <h3>Your three receipt settings</h3>
+      <h3>Your two receipt settings</h3>
       <p>
-        Reading a photo on your device can still result in receipt text being sent to the server. You can change each of
+        Reading a photo on your device can still result in receipt text being sent to the server. You can change both of
         the following options independently in <b>Settings</b>. Your choices apply to this device. When you sign out or
-        leave the household, the app turns off sharing of names and prices that you had turned on. The suggestion
-        setting stays as it is.
+        leave the household, the app forgets that you agreed to share names and prices. It shares nothing until someone
+        agrees again. The suggestion setting stays as it is.
       </p>
       <p>
         The app doesn’t send a line if it finds a long number, a phone number, an email or street address, or a word
@@ -181,12 +181,17 @@
         Our server uses the same AI program that reads imported pictures. It keeps the printed description and suggested
         name for up to 12 months to answer repeat requests.
       </p>
-      <h3>Share corrected receipt names</h3>
+      <h3>Share receipt names and prices</h3>
       <p>
-        The first time you make an eligible correction, the app displays a notice. Unless you’ve already turned sharing
-        off in <b>Settings</b>, tapping <b>Confirm</b> enables sharing and sends the correction. You can turn it off in
-        <b>Settings</b>.
+        Before your first receipt, the app asks whether to share names and prices. It sends neither unless you tap
+        <b>Share</b> or turn the setting on in <b>Settings</b>. The choice covers receipts you confirm after that. You
+        can turn it off in <b>Settings</b>, which clears anything unsent. It doesn’t remove what was already sent.
       </p>
+      <p>
+        Before version 1.32.0, names and prices had separate settings. If yours were both on or both off, that choice
+        stays. Otherwise the app asks you again and shares nothing until you answer.
+      </p>
+      <h4>Corrected names</h4>
       <p>
         Each correction includes the printed description, product number, corrected name and recognized store chain. The
         server can immediately share a name made up of common grocery words. Other names generally require matching
@@ -201,16 +206,15 @@
         The server deletes unpublished names and printed descriptions within 12 months of the last submission. Published
         ones have no fixed expiration date.
       </p>
-      <h3>Share receipt prices</h3>
+      <h4>Prices</h4>
       <p>
-        Price sharing is off by default. When it’s on and you confirm a receipt, the app queues eligible lines from
-        recognized chains. Each line includes the printed description, product number, product name, price, currency,
-        unit where applicable, store chain and month of purchase.
+        When sharing is on and you confirm a receipt, the app queues eligible lines from recognized chains. Each line
+        includes the printed description, product number, product name, price, currency, unit where applicable, store
+        chain and month of purchase.
       </p>
       <p>
         The app excludes skipped lines, the photo, the exact date, the store address and account and household IDs. It
-        sends each line separately within two days or when you next open the app after that. Turning sharing off clears
-        unsent prices.
+        sends each line separately within two days or when you next open the app after that.
       </p>
       <p>
         The server keeps prices for up to 12 months. Names outside the common grocery vocabulary require contributions

@@ -13,15 +13,14 @@ export { calendarAddress, setCalendarLink } from "./store/calendar.ts";
 export {
   loadNames,
   othersCall,
-  setSharesNames,
   shareNames,
+  setSharing,
   asksNames,
   setAsksNames,
-  shareable,
-  sharesNames,
   type Corrected,
 } from "./store/shared-names.ts";
-export { setSharesPrices, sharePrices, sharesPrices, type Paid } from "./store/shared-prices.ts";
+export { sharePrices, type Paid } from "./store/shared-prices.ts";
+export { sharing } from "./store/sharing.ts";
 export { dropWording, suggestWording } from "./store/wording.ts";
 export { phoneReads, readsReceipts } from "./store/scans.ts";
 export { together } from "./store/outbox.ts";
@@ -113,6 +112,8 @@ export {
   keptApart,
   pairOf,
   putMeal,
+  moveMeal,
+  eatOut,
   putRecipe,
   recipeDraft,
   saveRecipes,

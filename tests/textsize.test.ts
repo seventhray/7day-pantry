@@ -2,6 +2,7 @@
 // off the side, be cut, or get too small to read or tap; what floats stays clear of the bars. Then the setting itself.
 //   npm run test:textsize      (needs npm run dev)
 //   npm run test:textsize-usual and test:textsize-small are its two halves, which can run side by side
+import { unshared } from "./receipts.ts";
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
@@ -456,6 +457,7 @@ for (const [width, height] of [
         // A device that had trouble with its own reader asks at once
         await p.evaluate(() => localStorage.setItem("list.reader", JSON.stringify({ at: Date.now(), n: 3 })));
         check0(await press("Scan receipt"), "Scan receipt");
+        await unshared(p);
         await p.waitForSelector("input[aria-label='Receipt photo']");
         await look("scanning");
         await (await p.$("input[aria-label='Receipt photo']"))!.uploadFile(

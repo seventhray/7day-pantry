@@ -1,6 +1,7 @@
 // Browser test for stores, sections, products and prices: two phones, the built app through the real gateway (port
 // 4293), and a stand-in SearXNG. Screenshots go to tests/screens/.
 //   npm run test:stores        (builds web/dist-test-stores for shopping-dev; needs npm run dev)
+import { unshared } from "./receipts.ts";
 import { still } from "./still.ts";
 import { fileURLToPath } from "node:url";
 import { canStart, inviteOn, later } from "./phones.ts";
@@ -1080,6 +1081,7 @@ try {
       ) as HTMLElement
     ).click(),
   );
+  await unshared(ann);
   await ann.waitForSelector("input[aria-label='Receipt photo']");
   await (await ann.$("input[aria-label='Receipt photo']"))!.uploadFile(
     fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),
@@ -1194,6 +1196,7 @@ try {
         [...document.querySelectorAll("button")].find(b => b.textContent?.trim() === "Scan receipt") as HTMLElement
       ).click(),
     );
+    await unshared(ann);
     await ann.waitForSelector("input[aria-label='Receipt photo']");
     await (await ann.$("input[aria-label='Receipt photo']"))!.uploadFile(
       fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),

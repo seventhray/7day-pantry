@@ -387,6 +387,7 @@ msgstr ""
 "Über Nacht kalt stellen."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "Reste"
 
@@ -1485,6 +1486,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "Wiederherstellungscode für 7day Pantry: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "Teilen"
@@ -1788,6 +1790,7 @@ msgid "Also called"
 msgstr "Heißt auch"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "{name} entfernen"
@@ -3475,6 +3478,32 @@ msgid "Calendar link"
 msgstr "Kalenderlink"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "Stattdessen auswärts gegessen"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "Stattdessen auswärts essen"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "Auf einen anderen Tag verschieben"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "{name} auf einen anderen Tag verschieben?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Mahlzeit"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "Auswärts essen"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "In Rezepte öffnen"
 
@@ -3504,10 +3533,6 @@ msgstr "Mahlzeit hinzufügen"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Name des Rezepts oder der Mahlzeit"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "Mahlzeit"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3936,6 +3961,10 @@ msgstr "Tippe in Mahlzeiten auf Auf die Einkaufsliste setzen, um die Zutaten der
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "Tippe in Mahlzeiten auf die Daten, um einen Tag aus einem Monat zu wählen."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "Tippe auf eine geplante Mahlzeit, um sie auf einen anderen Tag zu verschieben."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4533,6 +4562,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "Der Server hat diesen Kassenbon gelesen, weil auf diesem Gerät nicht genug Speicherplatz für den Bonleser ist."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "Teilt den gedruckten Text, Produktnamen und Preise mit allen Nutzern. Dein Name, dein Konto und dein Haushalt werden nicht gesendet."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "In {n} s auf diesem Gerät gelesen. Das Foto wurde nicht gesendet."
@@ -4605,6 +4638,18 @@ msgstr "Kassenbon scannen"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "Ausblenden"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "Namen und Preise von Kassenbons teilen?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "Nicht teilen"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "Du kannst das in den Einstellungen ändern."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4787,11 +4832,6 @@ msgstr "Zeile hinzufügen"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "Zeile"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "Teilt den gedruckten Text und den korrigierten Namen. Jeder kann die Liste herunterladen."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5418,16 +5458,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "Fehlerberichte enthalten keine Kennungen deines Kontos oder Haushalts."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "Korrigierte Bonnamen teilen"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "Preise von Kassenbons teilen"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "Teilt Produktnamen und Preise. Jeder kann die Liste herunterladen. Dein Name, dein Konto und dein Haushalt werden nicht gesendet."
+msgid "Share receipt names and prices"
+msgstr "Namen und Preise von Kassenbons teilen"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6263,6 +6295,11 @@ msgstr "Das Foto konnte nicht geöffnet werden."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "{name} aus dem Plan entfernt"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "{name} verschoben auf {day}"
 
 #: store/recipes.ts
 #, python-brace-format

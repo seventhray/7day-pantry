@@ -21,7 +21,7 @@ import { isIos } from "../device.ts";
 import { saveFile } from "../save-file.ts";
 import * as S from "../store.ts";
 import { BackIcon, CalendarIcon, PlusIcon, CloseIcon, OpenIcon } from "./icons.tsx";
-import { NeedSheet } from "./PlanSheet.tsx";
+import { Days, NeedSheet } from "./PlanSheet.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { AddIngredients, rowsOf } from "./AddIngredients.tsx";
 import { Sheet } from "./Sheet.tsx";
@@ -198,15 +198,9 @@ export function MealPlan() {
                 <ul className="plainlist day-meals">
                   {mine.map(m => (
                     <li key={m.uid} className="meal">
-                      {recipeOf(m) ? (
-                        <button className="meal-name link" onClick={() => setViewing(m)}>
-                          <Typed>{m.text}</Typed>
-                        </button>
-                      ) : (
-                        <span className="meal-name">
-                          <Typed>{m.text}</Typed>
-                        </span>
-                      )}
+                      <button className="meal-name link" onClick={() => setViewing(m)}>
+                        <Typed>{m.text}</Typed>
+                      </button>
                       <button
                         className="icon small-icon"
                         aria-label={t("Remove {name} from the plan", { name: m.text })}
@@ -267,21 +261,91 @@ export function MealPlan() {
         />
       )}
       {calendar && <CalendarSheet meals={meals} onClose={() => setCalendar(false)} />}
-      {viewing && recipeOf(viewing) && (
-        <Sheet title={viewing.text} onClose={() => setViewing(null)}>
-          <RecipeView recipe={recipeOf(viewing)!} />
-          <button
-            className="plain small"
-            onClick={() => S.showRecipe(viewing.recipeUid)}
-            aria-label={t("Open in Recipes")}
-          >
-            {t("Open")}
-          </button>
-        </Sheet>
+      {viewing && (
+        <MealSheet key={viewing.uid} meal={viewing} recipe={recipeOf(viewing)} onClose={() => setViewing(null)} />
       )}
       {needFor && <NeedSheet recipe={needFor} times={1} onClose={() => setNeedFor(null)} />}
       {shopping && <WeekShop meals={withRecipes} recipeOf={recipeOf} onClose={() => setShopping(false)} />}
     </section>
+  );
+}
+
+/**
+ * A planned meal: its recipe, or its words to change; and what to do when the day goes another way. It moves to another
+ * day, and eating out can take its place.
+ */
+function MealSheet({ meal, recipe, onClose }: { meal: S.Meal; recipe?: S.Recipe; onClose: () => void }) {
+  const today = useToday(),
+    [step, setStep] = useState<"" | "move" | "out">(""),
+    [text, setText] = useState(meal.text),
+    now = { ...meal, text: recipe ? meal.text : text.trim() || meal.text },
+    instead = meal.day < today ? t("Ate out instead") : t("Eat out instead");
+  const close = () => {
+    if (now.text !== meal.text) S.putMeal(now);
+    onClose();
+  };
+  if (step)
+    return (
+      <Sheet
+        title={step === "move" ? t("Move to another day") : instead}
+        onClose={() => setStep("")}
+        close={t("Cancel")}
+      >
+        <h3>{step === "move" ? <Typed>{now.text}</Typed> : t("Move {name} to another day?", { name: now.text })}</h3>
+        {step === "out" && (
+          <button
+            className="plain small"
+            onClick={() => {
+              onClose();
+              S.eatOut(now, "");
+            }}
+          >
+            {t("Remove {name}", { name: now.text })}
+          </button>
+        )}
+        <Days
+          but={meal.day}
+          onPick={day => {
+            onClose();
+            if (step === "move") S.moveMeal(now, day);
+            else S.eatOut(now, day);
+          }}
+        />
+      </Sheet>
+    );
+  return (
+    <Sheet title={meal.text} onClose={close}>
+      {!recipe && (
+        <input
+          value={text}
+          onChange={e => setText(e.target.value)}
+          aria-label={t("Meal")}
+          maxLength={160}
+          enterKeyHint="done"
+          onKeyDown={e => {
+            if (isEnter(e)) close();
+          }}
+        />
+      )}
+      <div className="chipwrap meal-do">
+        <button className="chip small outline" onClick={() => setStep("move")}>
+          {t("Move to another day")}
+        </button>
+        {now.text !== t("Eating out") && (
+          <button className="chip small outline" onClick={() => setStep("out")}>
+            {instead}
+          </button>
+        )}
+      </div>
+      {recipe && (
+        <>
+          <RecipeView recipe={recipe} />
+          <button className="plain small" onClick={() => S.showRecipe(recipe.uid)} aria-label={t("Open in Recipes")}>
+            {t("Open")}
+          </button>
+        </>
+      )}
+    </Sheet>
   );
 }
 
@@ -403,8 +467,8 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
     S.putMeal({ day, recipeUid: r.uid, text: r.name });
     onDone(r);
   };
-  const words = () => {
-    if (text.trim()) S.putMeal({ day, text: text.trim() });
+  const words = (said = text.trim()) => {
+    if (said) S.putMeal({ day, text: said });
     onDone();
   };
   const row = (r: S.Recipe) => (
@@ -429,6 +493,15 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
           if (isEnter(e)) same ? pick(same) : words();
         }}
       />
+      {!text.trim() && (
+        <div className="chipwrap meal-do">
+          {[t("Eating out"), t("Leftovers")].map(said => (
+            <button key={said} className="chip small outline" onClick={() => words(said)}>
+              {said}
+            </button>
+          ))}
+        </div>
+      )}
       {all.length > 0 && (
         <div className="tab-row">
           <Tabs label={t("Category")} on={category}>
@@ -458,7 +531,7 @@ function MealAdd({ day, recipes, onDone }: { day: string; recipes: S.Recipe[]; o
       <ul className="plainlist hits meal-hits">
         {text.trim() && !same && (
           <li>
-            <button onClick={words}>{t("Add “{text}”", { text: text.trim() })}</button>
+            <button onClick={() => words()}>{t("Add “{text}”", { text: text.trim() })}</button>
           </li>
         )}
         {drawn.map(row)}

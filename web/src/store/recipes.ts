@@ -7,6 +7,7 @@ import { shown } from "./shown.ts";
 import { outcome, put, queue } from "./outbox.ts";
 import { offerUndo } from "./undo.ts";
 import type { ImportedRecipe } from "./imports.ts";
+import { longDay } from "../locale.ts";
 import { t } from "../words.ts";
 
 export const recipeDraft = (id: string) => load<Record<string, ImportedRecipe>>(DRAFT_KEY, {})[id] ?? null;
@@ -102,6 +103,26 @@ export const putMeal = (m: { uid?: string; day: string; recipeUid?: string; text
 export const deleteMeal = (m: Meal) => {
   queue("deleteMeal", { mealUid: m.uid });
   offerUndo(t("Removed {name} from the plan", { name: m.text }), () => putMeal(m));
+};
+
+const movedTo = (m: Meal, day: string) =>
+  t("Moved {name} to {day}", { name: m.text, day: longDay(new Date(`${day}T00:00`)) });
+
+/** Move a planned meal to another day, with Undo. */
+export const moveMeal = (m: Meal, day: string) => {
+  putMeal({ ...m, day });
+  offerUndo(movedTo(m, day), () => putMeal(m));
+};
+
+/** Eating out takes a meal's place on its day. The meal moves to another day, or comes off the plan: "". With Undo. */
+export const eatOut = (m: Meal, day: string) => {
+  const out = putMeal({ day: m.day, text: t("Eating out") });
+  if (day) putMeal({ ...m, day });
+  else queue("deleteMeal", { mealUid: m.uid });
+  offerUndo(day ? movedTo(m, day) : t("Removed {name} from the plan", { name: m.text }), () => {
+    queue("deleteMeal", { mealUid: out });
+    putMeal(m);
+  });
 };
 
 /** Delete a recipe, with Undo. */

@@ -131,7 +131,7 @@ can stop it. If no admin has been there for 30 days, any member can become one.
   model, after a yes. Nothing is saved before the person has seen it.
 - **A product's link pasted where items are added** (`shared/link-name.ts`, `web/src/save-product.ts`) is an item with that product at the
   link's store, as with Paste link in an item. The store is the household's own by website or chain, or is added. The name comes from the
-  link, or from the page where the link has none, and can be changed first. The household's items that fit are offered beside it.
+  link, from its page, or from a search for the product's number at that store, and can be changed first. The household's items that fit are offered beside it.
 - **From an ingredient to something to buy** (`shared/ingredients.ts`, `shared/purchase.ts`): the household's own item when one fits by
   name, and the amount rounded to what is sold. "3 large eggs" is a dozen eggs, and two recipes with 3 eggs each are still one dozen.
   Nothing is ticked at first, and what the list has already says so, with how much.
@@ -145,7 +145,8 @@ can stop it. If no admin has been there for 30 days, any member can become one.
   directions or notes (`shared/times.ts`) starts a timer, of "8 to 10 minutes" the 8. Timers float over every tab. Both belong to the
   device and are not sent. A timer keeps the moment it ends, so it is right after the app was closed, but it rings only while the app is
   on the screen: a phone stops the others. That is why the screen stays on while one runs, unless Settings says no.
-- **A meal** is a day, and a recipe or words. The calendar link hands out days and names, and only while it is on.
+- **A meal** is a day, and a recipe or words. Eating out and leftovers are words too, one tap each. A planned meal moves to another day, or
+  eating out takes its place and the meal moves or comes off the plan. Each can be undone. The calendar link hands out days and names, and only while it is on.
 
 ## Receipts
 
@@ -209,8 +210,9 @@ What the model reads by itself is given only to a device that asks about that li
 **Things bought once,** such as a bowl or a gift card, start as ignored (`shared/receipt-goods.ts`). A line that someone ignores by hand stays
 ignored on later receipts.
 
-**The shared list of prices** (`shared/shared-prices.ts`, `gateway/prices.ts`) comes from people who turned on "Share receipt prices". It is off
-from the start. When a receipt is confirmed, each product line goes by itself, at a random time within two days: the printed text, the product
+**The shared list of prices** (`shared/shared-prices.ts`, `gateway/prices.ts`) comes from people who share their receipts' names and prices.
+The app asks once, before the first receipt, and one setting covers both lists (`web/src/store/sharing.ts`). Signing out forgets a yes, so
+the app asks again and the setting is never off without a word. When a receipt is confirmed, each product line goes by itself, at a random time within two days: the printed text, the product
 number, the name, the price, the currency, the chain and the month. A shop that is no known chain sends nothing. The server keeps no address and
 writes the lines in the order of their words, so the file doesn't show which came together. Someone who watches the connection could still see
 that one address sent several, above all when the app was closed for days. A line's mark here differs from its mark on the list of names. The

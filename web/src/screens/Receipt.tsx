@@ -135,6 +135,10 @@ const BY_SERVER: Record<string, string> = {
   nothing: UNREAD,
 };
 
+/** What sharing sends, for the question here and the setting. */
+export const whatIsShared = () =>
+  t("Shares printed text, product names and prices with all users. Your name, account and household aren't sent.");
+
 /** What a weighed line weighs. null for the others. */
 const weightOf = (l: Draft["l"]) => (l.weight ? parseSize(l.weight) : null);
 
@@ -484,7 +488,6 @@ export function ReceiptSheet({
         currency: S.currencyAt(storeUid),
       });
     S.learnReceipt(learned.slice(0, 120));
-    if (told && !S.sharesNames()) S.setSharesNames(true);
     S.shareNames(corrected);
     // One receipt counts once, however often it is scanned.
     if (!again) S.sharePrices(paid);
@@ -546,9 +549,9 @@ export function ReceiptSheet({
       ? [{ store: receipt?.store || storeName, text: x.l.text, code: x.l.code, name }]
       : [];
   });
-  /** Said once, before the first of them goes out (shared-names.ts). */
-  const told = !DEMO && !S.sharesNames() && corrected.length > 0 && S.shareable(corrected).length > 0;
-  useFoot(`${step}|${told}`);
+  useFoot(step);
+  /** Asked once, before the first receipt (store/sharing.ts). */
+  const asksSharing = step === "pick" && !DEMO && !S.sharing();
   /** Other lines that look like the same thing and have not been settled by hand. */
   const alike = (i: number) =>
     !isMeant(drafts[i])
@@ -603,7 +606,24 @@ export function ReceiptSheet({
       onClose={scan?.error ? end : onClose}
       close={step === "done" || step === "refused" ? t("Done") : step === "pick" ? t("Cancel") : t("Hide")}
     >
-      {step === "pick" && (
+      {asksSharing && (
+        <>
+          <h3>{t("Share receipt names and prices?")}</h3>
+          <p>
+            <Careful>{whatIsShared()}</Careful>
+          </p>
+          <div className="inline wrap">
+            <button className="primary outline" onClick={() => S.setSharing(true)}>
+              {t("Share")}
+            </button>
+            <button className="primary outline" onClick={() => S.setSharing(false)}>
+              {t("Don't share")}
+            </button>
+          </div>
+          <p className="muted small-note">{t("You can change this in Settings.")}</p>
+        </>
+      )}
+      {step === "pick" && !asksSharing && (
         <>
           <p className="muted">
             {d.sealed && has("reader")
@@ -827,11 +847,6 @@ export function ReceiptSheet({
             <PlusIcon size={14} /> {t("Line")}
           </button>
           <div className="foot">
-            {told && (
-              <p className="muted small-note foot-note">
-                <Careful>{t("Shares the printed text and the corrected name. Anyone can download the list.")}</Careful>
-              </p>
-            )}
             <div className="receipt-total" role="status">
               <b>{t("Total {price}", { price: inStore(sum - off + (added ? tax : 0) + rounding) })}</b>
               {(tax > 0 || off > 0) && (

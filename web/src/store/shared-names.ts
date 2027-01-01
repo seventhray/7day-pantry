@@ -1,6 +1,6 @@
 // The shared list of receipt names (shared/shared-names.ts), on this device: names corrected here go out, without a sign-in
-// or anything that says whose they are, and the list everyone's make comes in once a day. A device that has not been told
-// about it sends nothing; the review of a receipt tells it.
+// or anything that says whose they are, and the list everyone's make comes in once a day. Only where the person said yes
+// (sharing.ts).
 import { DEMO } from "../demo-apart.ts";
 import {
   asCorrection,
@@ -15,33 +15,35 @@ import {
 } from "../../../shared/shared-names.ts";
 import { bump, load, myToken, save } from "./base.ts";
 import { dailyList, secretOf, sendApart } from "./daily-list.ts";
+import { keepSharing, sharing } from "./sharing.ts";
+import { dropPrices, sendPrices } from "./shared-prices.ts";
 
-const MAY = "list.names",
-  SECRET = "list.names.secret",
+const SECRET = "list.names.secret",
   WAITING = "list.names.waiting",
   ADDRESS = "/api/names";
 
-/** "": not told yet. */
-export const sharesNames = (): "" | "yes" | "no" => {
-  const v = load<string>(MAY, "");
-  return v === "yes" || v === "no" ? v : "";
-};
-export function setSharesNames(on: boolean) {
-  save(MAY, on ? "yes" : "no");
-  if (on) void sendNames();
-  else save(WAITING, []);
-  bump();
+/** The answer for both shared lists. Off, what still waits for either is dropped. */
+export function setSharing(on: boolean) {
+  if (!on) {
+    save(WAITING, []);
+    dropPrices();
+  }
+  keepSharing(on);
+  if (on) {
+    void sendNames();
+    void sendPrices();
+  }
 }
 
 export type Corrected = Omit<Correction, "mark">;
-/** What would go out of these: a line with a prescription or a long number on it doesn't. */
-export const shareable = (all: Corrected[]): Correction[] =>
+/** What goes out of these: a line with a prescription or a long number on it doesn't. */
+const shareable = (all: Corrected[]): Correction[] =>
   all.flatMap(c => {
     const ok = asCorrection({ ...c, mark: "0".repeat(32) });
     return ok ? [{ ...ok, mark: markFor(secretOf(SECRET), ok) }] : [];
   });
 export function shareNames(all: Corrected[]) {
-  if (DEMO || sharesNames() !== "yes") return;
+  if (DEMO || sharing() !== "yes") return;
   const fresh = shareable(all);
   if (!fresh.length) return;
   const marks = new Set(fresh.map(c => c.mark));
@@ -52,7 +54,7 @@ let sending = false;
 /** Those that wait, also from when there was no connection. */
 export async function sendNames() {
   const all = load<Correction[]>(WAITING, []).slice(0, 100);
-  if (DEMO || sending || !all.length || sharesNames() !== "yes") return;
+  if (DEMO || sending || !all.length || sharing() !== "yes") return;
   sending = true;
   try {
     if (await sendApart(ADDRESS, { names: all })) {

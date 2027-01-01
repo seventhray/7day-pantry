@@ -3,6 +3,7 @@ import { useState } from "react";
 import { mayReport, setMayReport } from "../crash.ts";
 import { has } from "../extras.ts";
 import { currencies } from "../format.ts";
+import { whatIsShared } from "./Receipt.tsx";
 import * as S from "../store.ts";
 import { useTheme } from "./Appearance.tsx";
 import { ListsSettings } from "./Lists.tsx";
@@ -135,8 +136,8 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
       </p>
       {S.readsReceipts() && (
         <>
-          <h3>{t("Share corrected receipt names")}</h3>
-          <div className="chipwrap" role="group" aria-label={t("Share corrected receipt names")}>
+          <h3>{t("Share receipt names and prices")}</h3>
+          <div className="chipwrap" role="group" aria-label={t("Share receipt names and prices")}>
             {(
               [
                 [true, t("On")],
@@ -145,45 +146,16 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
             ).map(([v, label]) => (
               <button
                 key={label}
-                className={(S.sharesNames() !== "no") === v ? "chip small on" : "chip small"}
-                aria-pressed={(S.sharesNames() !== "no") === v}
-                onClick={() => S.setSharesNames(v)}
+                className={(S.sharing() === "yes") === v ? "chip small on" : "chip small"}
+                aria-pressed={(S.sharing() === "yes") === v}
+                onClick={() => S.setSharing(v)}
               >
                 {label}
               </button>
             ))}
           </div>
           <p className="muted small-note">
-            <Careful>{t("Shares the printed text and the corrected name. Anyone can download the list.")}</Careful>
-          </p>
-        </>
-      )}
-      {S.readsReceipts() && (
-        <>
-          <h3>{t("Share receipt prices")}</h3>
-          <div className="chipwrap" role="group" aria-label={t("Share receipt prices")}>
-            {(
-              [
-                [true, t("On")],
-                [false, t("Off")],
-              ] as const
-            ).map(([v, label]) => (
-              <button
-                key={label}
-                className={S.sharesPrices() === v ? "chip small on" : "chip small"}
-                aria-pressed={S.sharesPrices() === v}
-                onClick={() => S.setSharesPrices(v)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <p className="muted small-note">
-            <Careful>
-              {t(
-                "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent.",
-              )}
-            </Careful>
+            <Careful>{whatIsShared()}</Careful>
           </p>
         </>
       )}

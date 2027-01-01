@@ -1,6 +1,7 @@
 // A receipt read on the phone the steps around the models (shared/ocr-steps.ts), and the built app reading
 // tests/fixtures/receipt.jpg with the real models behind the gateway (port 4295), beside a stand-in for the server's
 // reader. Needs the development database, and the models (skipped without).
+import { unshared } from "./receipts.ts";
 import { fileURLToPath } from "node:url";
 import { canStart, later } from "./phones.ts";
 import fs from "node:fs";
@@ -249,8 +250,10 @@ try {
   await sleep(400);
   await press("Done");
   await sleep(300);
+  let share = "Don't share";
   const scan = async (ms = 20000, file = fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url))) => {
     await press("Scan receipt");
+    await unshared(on, share);
     await on.waitForSelector("input[aria-label='Receipt photo']");
     await ((await on.$("input[aria-label='Receipt photo']")) as any).uploadFile(file);
     if (ms) await until(s => s.includes("7 lines"), ms);
@@ -270,7 +273,7 @@ try {
     await press("More", ".bottombar button");
     await on.waitForSelector(".menu-item");
     await press("Settings", ".menu-item");
-    await until(s => s.includes("Share corrected receipt names"));
+    await until(s => s.includes("Share receipt names and prices"));
     await on.evaluate(
       (g, v) =>
         (
@@ -283,6 +286,67 @@ try {
     await press("Done");
     await sleep(300);
   };
+  // The first receipt asks about the shared lists before anything else
+  const question = (s: string) => s.includes("Share receipt names and prices?");
+  await press("Scan receipt");
+  check(
+    "the first receipt asks whether to share, before the photo",
+    (await until(question)) && !(await on.$("input[aria-label='Receipt photo']")),
+  );
+  await q.screenshot({
+    path: fileURLToPath(new URL("./screens/36c-share.png", import.meta.url)) as `${string}.png`,
+  });
+  await press("Cancel");
+  await press("Scan receipt");
+  check("…closed without an answer, it asks again", await until(question));
+  await press("Don't share");
+  check(
+    "…an answer leads on to the photo",
+    await on.waitForSelector("input[aria-label='Receipt photo']", { timeout: 3000 }).then(
+      () => true,
+      () => false,
+    ),
+  );
+  await press("Cancel");
+  await press("Scan receipt");
+  await sleep(300);
+  check("…and it isn't asked again", !question(await text()));
+  await press("Cancel");
+  // From two settings to one: what both said stands, and where they differed it is asked again
+  const before = async (names: string, prices: string) => {
+    await on.evaluate(
+      (n, p) => {
+        for (const [k, v] of [
+          ["list.share", ""],
+          ["list.names", n],
+          ["list.prices", p],
+        ] as const)
+          v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k);
+      },
+      names,
+      prices,
+    );
+    await press("Scan receipt");
+    await sleep(300);
+    const asked = question(await text());
+    await press("Cancel");
+    return asked;
+  };
+  const was = [
+    await before("yes", "yes"),
+    await before("no", "no"),
+    await before("yes", ""),
+    await before("yes", "no"),
+  ];
+  check(
+    "two settings that agreed are the answer, and others are asked about",
+    was.join() === "false,false,true,true",
+    was.join(),
+  );
+  await on.evaluate(() => {
+    localStorage.removeItem("list.names");
+    localStorage.removeItem("list.prices");
+  });
   // Without room for the reader, and then without a signal
   const net = await q.createCDPSession(),
     drop = async () => {
@@ -478,9 +542,7 @@ try {
     `${photos} ${posts.length} ${(await text()).slice(-300)}`,
   );
   check("the reader is fetched once", got.length === first, `${first} ${got.length}`);
-  // A corrected name goes to the shared list (shared/shared-names.ts), once the person has been told
-  const told = "Shares the printed text and the corrected name. Anyone can download the list.";
-  const none = !(await text()).includes(told);
+  // A corrected name goes to the shared list (shared/shared-names.ts), once sharing is on
   const correct = async (from: string, to: string) => {
     await q.evaluate(
       n => (document.querySelector(`.receipt-pick[aria-label^='Item for ${n}']`) as HTMLElement | null)?.click(),
@@ -492,21 +554,12 @@ try {
     await until(s => !s.includes("Pick an item"));
   };
   await correct("Gv lg eggs", "Brown eggs");
-  check(
-    "with a name corrected, the review says what is shared, and nothing has gone out before",
-    none && (await until(s => s.includes(told))) && !names.length,
-    JSON.stringify([none, names, (await text()).slice(-500)]),
-  );
-  await q.screenshot({
-    path: fileURLToPath(new URL("./screens/36c-shared-names.png", import.meta.url)) as `${string}.png`,
-  });
-  check(
-    "…where it can't be missed: on the screen with Confirm, without scrolling",
-    await q.evaluate(() => {
-      const r = document.querySelector(".foot-note")!.getBoundingClientRect();
-      return r.top > 0 && r.bottom <= innerHeight && r.right <= innerWidth;
-    }),
-  );
+  check("not shared, nothing has gone out", !names.length, JSON.stringify(names));
+  // Hidden, switched on in Settings, and opened again
+  await press("Hide");
+  await setting("Share receipt names and prices", "On");
+  await press("Review the receipt");
+  await until(s => s.includes("Total $"));
   await press("Confirm receipt");
   await until(s => s.includes("marked bought"));
   for (let i = 0; i < 40 && !names.length; i++) await sleep(100);
@@ -532,8 +585,8 @@ try {
         }[],
     );
   check(
-    "prices aren't shared unless somebody turns it on: two receipts confirmed, and none waits or went",
-    !(await waits()).length && !prices.length && !(await on.evaluate(() => localStorage.getItem("list.prices"))),
+    "a receipt that was confirmed before sends no prices again",
+    !(await waits()).length && !prices.length,
     JSON.stringify([await waits(), prices]),
   );
   // Another household, on another device
@@ -555,7 +608,7 @@ try {
     await sleep(100);
   }
   check("another household's device has the name, and not whose it is", /"Brown eggs",1\]/.test(list), list);
-  // Its prices, once it has turned that on (shared/shared-prices.ts)
+  // Its prices, once it has said yes (shared/shared-prices.ts)
   on = o;
   await o.type("input[autocomplete=given-name]", "Bob");
   await canStart(o);
@@ -569,7 +622,7 @@ try {
   await sleep(400);
   await press("Done");
   await sleep(300);
-  await setting("Share receipt prices", "On");
+  share = "Share";
   await scan(60000);
   await until(s => /Read on this device/.test(s), 40000);
   await press("Confirm receipt");
@@ -578,7 +631,7 @@ try {
   const queue = await waits(),
     hours = queue.map(w => (w.at - Date.now()) / 3600_000);
   check(
-    "turned on, a confirmed receipt's lines wait for a time of their own within two days",
+    "shared, a confirmed receipt's lines wait for a time of their own within two days",
     queue.length >= 4 &&
       hours.every(h => h > -0.1 && h < 48) &&
       Math.max(...hours) - Math.min(...hours) > 1 &&
@@ -618,23 +671,22 @@ try {
     paid.includes('"Walmart"') && !/[0-9a-f]{32}/.test(paid) && !/\d{4}-\d\d/.test(paid),
     paid,
   );
-  await setting("Share receipt prices", "Off");
+  await setting("Share receipt names and prices", "Off");
   check("turned off, what still waits is dropped", !(await waits()).length, JSON.stringify(await waits()));
   await o.screenshot({
     path: fileURLToPath(new URL("./screens/36d-shared-prices.png", import.meta.url)) as `${string}.png`,
   });
   on = q;
   await other.close();
-  await setting("Share corrected receipt names", "Off");
+  await setting("Share receipt names and prices", "Off");
   names.length = 0;
   await scan();
   await until(s => /Read on this device/.test(s), 40000);
   await correct("Bananas", "Green bananas");
-  const quiet = !(await text()).includes(told);
   await press("Confirm receipt");
   await until(s => s.includes("marked bought"));
   await sleep(1500);
-  check("switched off, nothing goes out", quiet && !names.length, JSON.stringify(names));
+  check("switched off, nothing goes out", !names.length, JSON.stringify(names));
   await press("Done");
   check("nothing was blocked by the page's rules", !blocked.length, blocked.join("\n"));
 } finally {

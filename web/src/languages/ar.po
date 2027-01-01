@@ -388,6 +388,7 @@ msgstr ""
 "اتركها في الثلاجة طوال الليل."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "بقايا الطعام"
 
@@ -1510,6 +1511,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "رمز استرداد 7day Pantry: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "مشاركة"
@@ -1825,6 +1827,7 @@ msgid "Also called"
 msgstr "يُسمى أيضًا"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "إزالة {name}"
@@ -3608,6 +3611,32 @@ msgid "Calendar link"
 msgstr "رابط التقويم"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "أكلنا خارج المنزل بدلاً من ذلك"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "الأكل خارج المنزل بدلاً من ذلك"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "نقل إلى يوم آخر"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "هل تريد نقل {name} إلى يوم آخر؟"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "الوجبة"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "الأكل خارج المنزل"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "فتح في الوصفات"
 
@@ -3641,10 +3670,6 @@ msgstr "إضافة وجبة"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "اسم الوصفة أو الوجبة"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "الوجبة"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -4073,6 +4098,10 @@ msgstr "في الوجبات، اضغط على إضافة إلى قائمة ال�
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "اضغط على التواريخ في الوجبات لاختيار يوم من الشهر."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "اضغط على وجبة مخططة لنقلها إلى يوم آخر."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4678,6 +4707,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "قرأ الخادم هذا الإيصال لأن مساحة هذا الجهاز لا تكفي لقارئ الإيصالات."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "يشارك النص المطبوع وأسماء المنتجات وأسعارها مع جميع المستخدمين. لا يُرسل اسمك ولا حسابك ولا مجموعة عائلتك."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "تمت القراءة على هذا الجهاز خلال {n} ث. لم تُرسل الصورة."
@@ -4766,6 +4799,18 @@ msgstr "مسح إيصال"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "إخفاء"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "هل تريد مشاركة أسماء الإيصالات وأسعارها؟"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "عدم المشاركة"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "يمكنك تغيير هذا في الإعدادات."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4948,11 +4993,6 @@ msgstr "إضافة سطر"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "سطر"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "يشارك النص المطبوع والاسم المصحَّح. يمكن لأي شخص تنزيل القائمة."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5583,16 +5623,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "لا تتضمن تقارير الأخطاء معرّف حسابك ولا معرّف مجموعة العائلة."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "مشاركة أسماء الإيصالات المصحَّحة"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "مشاركة أسعار الإيصالات"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "يشارك أسماء المنتجات وأسعارها. يمكن لأي شخص تنزيل القائمة. لا يُرسل اسمك ولا حسابك ولا مجموعة عائلتك."
+msgid "Share receipt names and prices"
+msgstr "مشاركة أسماء الإيصالات وأسعارها"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6448,6 +6480,11 @@ msgstr "تعذر فتح الصورة."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "تمت إزالة {name} من الخطة"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "نُقل {name} إلى {day}"
 
 #: store/recipes.ts
 #, python-brace-format

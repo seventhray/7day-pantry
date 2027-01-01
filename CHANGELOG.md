@@ -5,6 +5,17 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.32.0, January 1, 2027
+
+New:
+
+- Tap a planned meal to move it to another day. "Eat out instead" puts Eating out on that day, and moves the planned meal or removes it.
+- Add a meal has buttons for Eating out and Leftovers. Tap a meal that isn't a recipe to change its name.
+
+Changed:
+
+- "Share receipt names and prices" is one setting. The app asks before your first receipt, and again after you sign out. If your two settings differed, it asks with your next receipt.
+
 ## 1.31.1, January 1, 2027
 
 Fixed:

@@ -10,24 +10,20 @@ import {
   type SharedPrices,
 } from "../../../shared/shared-prices.ts";
 import { markFor } from "../../../shared/shared-names.ts";
-import { bump, load, save } from "./base.ts";
+import { load, save } from "./base.ts";
 import { dailyList, secretOf, sendApart } from "./daily-list.ts";
+import { sharing } from "./sharing.ts";
 
-const MAY = "list.prices",
-  SECRET = "list.prices.secret",
+const SECRET = "list.prices.secret",
   ADDRESS = "/api/prices",
   WAITING = "list.prices.waiting",
   WITHIN = 2 * 86_400_000,
   MOST = 1000;
 type Waiting = { at: number; line: PricedLine };
 
-/** Off until somebody turns it on. */
-export const sharesPrices = () => load<string>(MAY, "") === "yes";
-export function setSharesPrices(on: boolean) {
-  save(MAY, on ? "yes" : "no");
-  if (!on) save(WAITING, []);
-  bump();
-}
+const sharesPrices = () => sharing() === "yes";
+/** What waits is not wanted any more. */
+export const dropPrices = () => save(WAITING, []);
 
 export type Paid = Omit<PricedLine, "mark">;
 export function sharePrices(all: Paid[]) {

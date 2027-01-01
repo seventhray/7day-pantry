@@ -330,6 +330,7 @@ msgid ""
 msgstr ""
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr ""
 
@@ -1428,6 +1429,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr ""
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr ""
@@ -1731,6 +1733,7 @@ msgid "Also called"
 msgstr ""
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr ""
@@ -3418,6 +3421,32 @@ msgid "Calendar link"
 msgstr ""
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr ""
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr ""
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr ""
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr ""
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr ""
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr ""
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr ""
 
@@ -3446,10 +3475,6 @@ msgstr ""
 
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
-msgstr ""
-
-#: screens/Meals.tsx
-msgid "Meal"
 msgstr ""
 
 #: screens/Meals.tsx
@@ -3878,6 +3903,10 @@ msgstr ""
 
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
+msgstr ""
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
 msgstr ""
 
 #: screens/Menu.tsx
@@ -4476,6 +4505,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr ""
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr ""
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr ""
@@ -4547,6 +4580,18 @@ msgstr ""
 
 #: screens/Receipt.tsx
 msgid "Hide"
+msgstr ""
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr ""
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr ""
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
 msgstr ""
 
 #: screens/Receipt.tsx
@@ -4729,11 +4774,6 @@ msgstr ""
 
 #: screens/Receipt.tsx
 msgid "Line"
-msgstr ""
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
 msgstr ""
 
 #: screens/Receipt.tsx
@@ -5359,15 +5399,7 @@ msgid "Error reports exclude your account and household IDs."
 msgstr ""
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr ""
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr ""
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
+msgid "Share receipt names and prices"
 msgstr ""
 
 #: screens/Settings.tsx
@@ -6203,6 +6235,11 @@ msgstr ""
 #: store/recipes.ts
 #, python-brace-format
 msgid "Removed {name} from the plan"
+msgstr ""
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
 msgstr ""
 
 #: store/recipes.ts

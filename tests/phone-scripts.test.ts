@@ -1,6 +1,7 @@
 // Receipts in Russian, Arabic and Malayalam (tests/fixtures/, drawn for this) read on the device, by the built app with the real models:
 // a device in such a language, or with one picked in Settings, brings one more reader, and each receipt goes to the one it is for. Needs the development
 // database, and the models (skipped without).
+import { unshared } from "./receipts.ts";
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -112,6 +113,7 @@ async function reads(languages: string[], photo: string, script: Script, wants: 
     await press("List");
   }
   await press("Scan receipt");
+  await unshared(p);
   await p.waitForSelector("input[aria-label='Receipt photo']");
   await ((await p.$("input[aria-label='Receipt photo']")) as any).uploadFile(file(`./fixtures/${photo}`));
   const ready = await until(s => s.includes(`${lines} lines`), 30_000);

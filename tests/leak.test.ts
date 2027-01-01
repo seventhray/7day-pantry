@@ -3,6 +3,7 @@
 // readable household first, where they have to be found, so the search is known to work. A server, gateway and build of
 // its own.
 //   npm run test:leak
+import { unshared } from "./receipts.ts";
 import { fileURLToPath } from "node:url";
 import { TOOLS } from "../gateway/settings.ts";
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
@@ -395,6 +396,7 @@ async function use(readable: boolean) {
       await a.keyboard.press("Escape");
       await sleep(300);
       await tap(a, "Scan receipt");
+      await unshared(a);
       await a.waitForSelector("input[aria-label='Receipt photo']");
       await ((await a.$("input[aria-label='Receipt photo']")) as any).uploadFile(
         fileURLToPath(new URL("./fixtures/receipt.jpg", import.meta.url)),

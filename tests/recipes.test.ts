@@ -263,6 +263,13 @@ const phone = async () => {
   return p;
 };
 const text = (p: Page) => p.evaluate(() => document.body.innerText);
+const waitFor = async (is: () => Promise<boolean>) => {
+  for (let i = 0; i < 50; i++) {
+    if (await is().catch(() => false)) return true;
+    await sleep(100);
+  }
+  return false;
+};
 const until = async (p: Page, f: (s: string) => boolean, ms = 8000) => {
   const end = Date.now() + ms;
   while (Date.now() < end) {
@@ -1274,6 +1281,86 @@ try {
     "a meal comes off the plan, with Undo",
     await until(ann, s => s.includes("Removed Leftovers from the plan") && !s.includes("Leftovers\n")),
   );
+
+  // Plans that change
+  {
+    await tab(bob, "Meals");
+    const at = (p: Page, n: number) =>
+      p.$$eval(".days > .day", (days, i) => [...days[i]!.querySelectorAll(".meal-name")].map(e => e.textContent), n);
+    const open = (name: string) =>
+      ann.evaluate(
+        x => ([...document.querySelectorAll("button.meal-name")].find(b => b.textContent === x) as HTMLElement).click(),
+        name,
+      );
+    const day = (n: number) => ann.$$eval(".plan-day", (b, i) => (b[i] as HTMLElement).click(), n);
+    const undo = () => ann.evaluate(() => (document.querySelector(".undo button") as HTMLElement).click());
+    const were = [await at(ann, 0), await at(ann, 3), await at(ann, 4)];
+    const back = async () =>
+      JSON.stringify([await at(bob, 0), await at(bob, 3), await at(bob, 4)]) === JSON.stringify(were);
+    await open("Tacos");
+    await until(ann, s => s.includes("Brown the beef."));
+    await ann.screenshot({ path: SHOTS + "r9-meal.png" });
+    await click(ann, "Eat out instead");
+    check(
+      "eating out instead asks where the meal goes",
+      await until(ann, s => s.includes("Move Tacos to another day?")),
+    );
+    check(
+      "…and its own day is no choice",
+      await ann.$eval(".plan-day.today", e => (e as HTMLButtonElement).disabled).catch(() => false),
+    );
+    await ann.screenshot({ path: SHOTS + "r9-eat-out.png" });
+    await click(ann, "Cancel");
+    check("…with nothing changed on Cancel", await back());
+    await click(ann, "Eat out instead");
+    await ann.waitForSelector(".plan-day");
+    await day(3);
+    check(
+      "a day picked moves the meal there, with eating out in its place, on the other phone too",
+      (await waitFor(
+        async () =>
+          (await at(bob, 0)).includes("Eating out") &&
+          !(await at(bob, 0)).includes("Tacos") &&
+          (await at(bob, 3)).includes("Tacos"),
+      )) && (await until(ann, s => s.includes("Moved Tacos to"))),
+    );
+    await undo();
+    check("…and Undo takes back both", await waitFor(back), JSON.stringify([were, await at(bob, 0), await at(bob, 3)]));
+    await open("Tacos");
+    await click(ann, "Eat out instead");
+    await click(ann, "Remove Tacos");
+    check(
+      "the meal can come off the plan instead",
+      await waitFor(async () => (await at(bob, 0)).includes("Eating out") && !(await at(bob, 0)).includes("Tacos")),
+    );
+    await undo();
+    check("…with Undo", await waitFor(back));
+    // Words of one tap, changed and moved
+    await ann.$$eval(".days > .day .day-head button", b => (b[4] as HTMLElement).click());
+    await ann.waitForSelector(".sheet .meal-do");
+    await ann.screenshot({ path: SHOTS + "r9-add-meal.png" });
+    await click(ann, "Eating out");
+    check("eating out is one tap", await waitFor(async () => (await at(bob, 4)).includes("Eating out")));
+    await open("Eating out");
+    await ann.waitForSelector(".sheet input[aria-label=Meal]");
+    check("…with no eating out instead of it", !(await text(ann)).includes("Eat out instead"));
+    await ann.click(".sheet input[aria-label=Meal]", { clickCount: 3 });
+    await ann.type(".sheet input[aria-label=Meal]", "Luigi's");
+    await click(ann, "Done");
+    check("its words can be changed", await waitFor(async () => (await at(bob, 4)).includes("Luigi's")));
+    await open("Luigi's");
+    await click(ann, "Move to another day");
+    await ann.waitForSelector(".plan-day");
+    await day(3);
+    check(
+      "a meal moves to another day",
+      await waitFor(async () => (await at(bob, 3)).includes("Luigi's") && !(await at(bob, 4)).includes("Luigi's")),
+    );
+    await ann.evaluate(() =>
+      (document.querySelector('button[aria-label="Remove Luigi\'s from the plan"]') as HTMLButtonElement).click(),
+    );
+    check("…and the plan is as it was", await waitFor(back));
+  }
   await tab(bob, "Plan");
   await tab(ann, "Plan");
 

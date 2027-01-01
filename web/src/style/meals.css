@@ -264,10 +264,18 @@
   text-align: start;
 }
 .meal-name.link {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--u) * 40);
+  overflow-wrap: anywhere;
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--control-line);
   text-underline-offset: 3px;
+}
+/* What to do with a planned meal, and the meals that are no recipe */
+.meal-do {
+  margin-block: calc(var(--u) * 10) calc(var(--u) * 12);
 }
 .week-shop {
   width: 100%;
@@ -434,6 +442,9 @@
   padding: calc(var(--u) * 8) calc(var(--u) * 4);
   text-align: start;
   line-height: calc(1.35 * var(--tall));
+}
+.plan-days .plan-day:disabled > * {
+  color: var(--muted);
 }
 .plan-day b {
   font-weight: 600;

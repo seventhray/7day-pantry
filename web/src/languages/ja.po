@@ -388,6 +388,7 @@ msgstr ""
 "冷蔵庫でひと晩冷やします。"
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "残りもの"
 
@@ -1480,6 +1481,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantryの復元コード: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "共有"
@@ -1780,6 +1782,7 @@ msgid "Also called"
 msgstr "別名"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "{name}を削除"
@@ -3443,6 +3446,32 @@ msgid "Calendar link"
 msgstr "カレンダーのリンク"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "代わりに外食した"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "代わりに外食する"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "別の日に移動"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "{name}を別の日に移動しますか？"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "食事"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "外食"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "レシピで開く"
 
@@ -3471,10 +3500,6 @@ msgstr "食事を追加"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "レシピか食事の名前"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "食事"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3903,6 +3928,10 @@ msgstr "「献立」で「買い物リストに追加」をタップすると、
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "「献立」で日付をタップすると、カレンダーから日を選べます。"
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "予定した食事をタップすると、別の日に移動できます。"
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4498,6 +4527,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "このデバイスにレシート読み取り機能を保存する空き容量がないため、サーバーがこのレシートを読み取りました。"
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "印刷された文字、商品名、価格をすべてのユーザーと共有します。あなたの名前、アカウント、家族グループは送信されません。"
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "このデバイスで{n}秒で読み取りました。写真は送信していません。"
@@ -4566,6 +4599,18 @@ msgstr "レシートをスキャン"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "隠す"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "レシートの名前と価格を共有しますか？"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "共有しない"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "これは設定で変更できます。"
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4748,11 +4793,6 @@ msgstr "行を追加"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "行"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "印字された文字と修正した名前を共有します。一覧はだれでもダウンロードできます。"
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5378,16 +5418,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "エラーレポートに、アカウントIDと家族グループIDは含まれません。"
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "修正したレシートの名前を共有"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "レシートの価格を共有"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "商品名と価格を共有します。一覧はだれでもダウンロードできます。あなたの名前、アカウント、家族グループは送信されません。"
+msgid "Share receipt names and prices"
+msgstr "レシートの名前と価格を共有"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6218,6 +6250,11 @@ msgstr "写真を開けませんでした。"
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "{name}を献立から外しました"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "{name}を{day}に移動しました"
 
 #: store/recipes.ts
 #, python-brace-format

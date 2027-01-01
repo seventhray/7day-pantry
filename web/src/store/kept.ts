@@ -29,6 +29,7 @@ export const KEPT: Record<string, Until> = {
   "list.names.waiting": "sent",
   "list.prices.waiting": "sent",
   // What the person allowed
+  "list.share": "yes",
   "list.names": "yes",
   "list.prices": "yes",
   "list.reports": "yes",

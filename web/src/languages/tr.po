@@ -388,6 +388,7 @@ msgstr ""
 "Bir gece buzdolabında bekletin."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "Kalan yemekler"
 
@@ -1486,6 +1487,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "7day Pantry kurtarma kodu: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "Paylaş"
@@ -1789,6 +1791,7 @@ msgid "Also called"
 msgstr "Diğer adları"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Kaldır: {name}"
@@ -3476,6 +3479,32 @@ msgid "Calendar link"
 msgstr "Takvim bağlantısı"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "Bunun yerine dışarıda yendi"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "Bunun yerine dışarıda ye"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "Başka bir güne taşı"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "Başka bir güne taşınsın mı: {name}?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Yemek"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "Dışarıda yemek"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "Tarifler'de aç"
 
@@ -3505,10 +3534,6 @@ msgstr "Yemek ekle"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Tarif veya yemek adı"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "Yemek"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3937,6 +3962,10 @@ msgstr "Planlanan tariflerin malzemelerini bir listeye eklemek için Yemekler'de
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "Aydan bir gün seçmek için Yemekler'de tarihlere dokunun."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "Planlanan bir öğünü başka bir güne taşımak için ona dokunun."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4534,6 +4563,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "Bu cihazda fiş okuyucu için yeterli depolama alanı olmadığından bu fişi sunucu okudu."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "Basılı metni, ürün adlarını ve fiyatları tüm kullanıcılarla paylaşır. Adınız, hesabınız ve haneniz gönderilmez."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "Bu cihazda {n} saniyede okundu. Fotoğraf gönderilmedi."
@@ -4606,6 +4639,18 @@ msgstr "Fiş tara"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "Gizle"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "Fişlerdeki adlar ve fiyatlar paylaşılsın mı?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "Paylaşma"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "Bunu Ayarlar bölümünde değiştirebilirsiniz."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4788,11 +4833,6 @@ msgstr "Satır ekle"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "Satır"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "Basılı metni ve düzeltilmiş adı paylaşır. Listeyi herkes indirebilir."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5419,16 +5459,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "Hata raporları, hesap ve hane kimliklerinizi içermez."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "Düzeltilen fiş adlarını paylaş"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "Fiş fiyatlarını paylaş"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "Ürün adlarını ve fiyatları paylaşır. Listeyi herkes indirebilir. Adınız, hesabınız ve haneniz gönderilmez."
+msgid "Share receipt names and prices"
+msgstr "Fişlerdeki adları ve fiyatları paylaş"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6264,6 +6296,11 @@ msgstr "Fotoğraf açılamadı."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "{name} plandan kaldırıldı"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "Taşındı: {name}, {day}"
 
 #: store/recipes.ts
 #, python-brace-format

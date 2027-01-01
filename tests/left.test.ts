@@ -117,6 +117,7 @@ await Promise.all([
   (async () => {
     const p = await two("Dee");
     const names = {
+      "list.share": "yes",
       "list.names": "yes",
       "list.prices": "yes",
       "list.reports": "no",
@@ -136,7 +137,14 @@ await Promise.all([
     await until(p, s => s.includes("Your first name"));
     await sleep(500);
     const left = (await p.evaluate(() => ({ ...localStorage }))) as Record<string, string>;
-    const gone = ["list.names", "list.prices", "list.names.waiting", "list.prices.waiting", "list.reports.waiting"];
+    const gone = [
+      "list.share",
+      "list.names",
+      "list.prices",
+      "list.names.waiting",
+      "list.prices.waiting",
+      "list.reports.waiting",
+    ];
     check(
       "signed out, sharing is no longer allowed and what waited to be shared is gone",
       ![...gone, "list.trip", "list.store:shopping-dev:abc", "list.current:shopping-dev"].some(k => k in left) &&

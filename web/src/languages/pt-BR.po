@@ -388,6 +388,7 @@ msgstr ""
 "Deixe na geladeira durante a noite."
 
 #: demo.ts
+#: screens/Meals.tsx
 msgid "Leftovers"
 msgstr "Sobras"
 
@@ -1486,6 +1487,7 @@ msgid "7day Pantry recovery code: {code}"
 msgstr "Código de recuperação do 7day Pantry: {code}"
 
 #: screens/Codes.tsx
+#: screens/Receipt.tsx
 #: screens/Welcome.tsx
 msgid "Share"
 msgstr "Compartilhar"
@@ -1789,6 +1791,7 @@ msgid "Also called"
 msgstr "Outros nomes"
 
 #: screens/EditItem.tsx
+#: screens/Meals.tsx
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Remover {name}"
@@ -3476,6 +3479,32 @@ msgid "Calendar link"
 msgstr "Link do calendário"
 
 #: screens/Meals.tsx
+msgid "Ate out instead"
+msgstr "Comemos fora em vez disso"
+
+#: screens/Meals.tsx
+msgid "Eat out instead"
+msgstr "Comer fora em vez disso"
+
+#: screens/Meals.tsx
+msgid "Move to another day"
+msgstr "Mover para outro dia"
+
+#: screens/Meals.tsx
+#, python-brace-format
+msgid "Move {name} to another day?"
+msgstr "Mover {name} para outro dia?"
+
+#: screens/Meals.tsx
+msgid "Meal"
+msgstr "Refeição"
+
+#: screens/Meals.tsx
+#: store/recipes.ts
+msgid "Eating out"
+msgstr "Comer fora"
+
+#: screens/Meals.tsx
 msgid "Open in Recipes"
 msgstr "Abrir em Receitas"
 
@@ -3505,10 +3534,6 @@ msgstr "Adicionar uma refeição"
 #: screens/Meals.tsx
 msgid "Recipe or meal name"
 msgstr "Nome da receita ou refeição"
-
-#: screens/Meals.tsx
-msgid "Meal"
-msgstr "Refeição"
 
 #: screens/Meals.tsx
 #: screens/Recipes.tsx
@@ -3937,6 +3962,10 @@ msgstr "Em Refeições, toque em Adicionar à lista de compras para adicionar os
 #: screens/Menu.tsx
 msgid "Tap the dates in Meals to pick a day from a month."
 msgstr "Toque nas datas em Refeições para escolher um dia de um mês."
+
+#: screens/Menu.tsx
+msgid "Tap a planned meal to move it to another day."
+msgstr "Toque em uma refeição planejada para movê-la para outro dia."
 
 #: screens/Menu.tsx
 msgid "In Meals, tap Calendar link to see the plan in a calendar app."
@@ -4534,6 +4563,10 @@ msgid "The server read this receipt because this device doesn't have enough stor
 msgstr "O servidor leu este recibo porque este dispositivo não tem espaço suficiente para o leitor de recibos."
 
 #: screens/Receipt.tsx
+msgid "Shares printed text, product names and prices with all users. Your name, account and household aren't sent."
+msgstr "Compartilha o texto impresso, os nomes de produtos e os preços com todos os usuários. Seu nome, sua conta e sua família não são enviados."
+
+#: screens/Receipt.tsx
 #, python-brace-format
 msgid "Read on this device in {n} s. The photo wasn't sent."
 msgstr "Lido neste dispositivo em {n} s. A foto não foi enviada."
@@ -4606,6 +4639,18 @@ msgstr "Escanear um recibo"
 #: screens/Receipt.tsx
 msgid "Hide"
 msgstr "Ocultar"
+
+#: screens/Receipt.tsx
+msgid "Share receipt names and prices?"
+msgstr "Compartilhar nomes e preços dos recibos?"
+
+#: screens/Receipt.tsx
+msgid "Don't share"
+msgstr "Não compartilhar"
+
+#: screens/Receipt.tsx
+msgid "You can change this in Settings."
+msgstr "Você pode mudar isso nas Configurações."
 
 #: screens/Receipt.tsx
 msgid "Take a photo of the whole receipt, flat and in good light. It is read on this device, then deleted."
@@ -4788,11 +4833,6 @@ msgstr "Adicionar linha"
 #: screens/Receipt.tsx
 msgid "Line"
 msgstr "Linha"
-
-#: screens/Receipt.tsx
-#: screens/Settings.tsx
-msgid "Shares the printed text and the corrected name. Anyone can download the list."
-msgstr "Compartilha o texto impresso e o nome corrigido. Qualquer pessoa pode baixar a lista."
 
 #: screens/Receipt.tsx
 #, python-brace-format
@@ -5419,16 +5459,8 @@ msgid "Error reports exclude your account and household IDs."
 msgstr "Os relatórios de erros não incluem os IDs da sua conta e da sua família."
 
 #: screens/Settings.tsx
-msgid "Share corrected receipt names"
-msgstr "Compartilhar nomes corrigidos de recibos"
-
-#: screens/Settings.tsx
-msgid "Share receipt prices"
-msgstr "Compartilhar preços dos recibos"
-
-#: screens/Settings.tsx
-msgid "Shares product names and prices. Anyone can download the list. Your name, account and household aren't sent."
-msgstr "Compartilha nomes e preços de produtos. Qualquer pessoa pode baixar a lista. Seu nome, sua conta e sua família não são enviados."
+msgid "Share receipt names and prices"
+msgstr "Compartilhar nomes e preços dos recibos"
 
 #: screens/Settings.tsx
 msgid "Suggest product names from receipts"
@@ -6264,6 +6296,11 @@ msgstr "Não foi possível abrir a foto."
 #, python-brace-format
 msgid "Removed {name} from the plan"
 msgstr "{name} removido do plano"
+
+#: store/recipes.ts
+#, python-brace-format
+msgid "Moved {name} to {day}"
+msgstr "{name} foi para {day}"
 
 #: store/recipes.ts
 #, python-brace-format

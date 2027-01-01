@@ -96,8 +96,8 @@ export function RecipeSheet({
   );
 }
 
-/** Seven days from today, or later ones, each with the meals it has. A day has room for several. */
-function Days({ onPick }: { onPick: (day: string) => void }) {
+/** Seven days from today, or later ones, each with the meals it has. A day has room for several. but: not this day. */
+export function Days({ but, onPick }: { but?: string; onPick: (day: string) => void }) {
   const d = S.useList(),
     today = useToday(),
     [week, setWeek] = useState(0),
@@ -127,7 +127,11 @@ function Days({ onPick }: { onPick: (day: string) => void }) {
             has = (d.meals ?? []).filter(x => x.day === k).sort((a, b) => a.addedAt - b.addedAt);
           return (
             <li key={k}>
-              <button className={k === today ? "plan-day today" : "plan-day"} onClick={() => onPick(k)}>
+              <button
+                className={k === today ? "plan-day today" : "plan-day"}
+                disabled={k === but}
+                onClick={() => onPick(k)}
+              >
                 <b>{titled(weekday(day))}</b> <span className="muted">{shortDate(day)}</span>
                 {k === today && (
                   <>

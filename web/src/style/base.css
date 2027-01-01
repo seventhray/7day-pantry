@@ -502,12 +502,6 @@ header {
 .foot .primary {
   flex: 1;
 }
-.foot:has(.foot-note) {
-  flex-wrap: wrap;
-}
-.foot .foot-note {
-  flex: 1 0 100%;
-}
 .list {
   --pad: var(--side);
   position: relative;

@@ -278,6 +278,7 @@ export function HelpSheet({ onTour, onClose }: { onTour: () => void; onClose: ()
           <li>{t("Swipe left or right in Meals to see other days.")}</li>
           <li>{t("In Meals, tap Add to shopping list to add the planned recipes' ingredients to a list.")}</li>
           <li>{t("Tap the dates in Meals to pick a day from a month.")}</li>
+          <li>{t("Tap a planned meal to move it to another day.")}</li>
           <li>{t("In Meals, tap Calendar link to see the plan in a calendar app.")}</li>
           <li>{t("Use Export to save recipes as a file.")}</li>
           <li>{t("Open More, then Import and Sort, to import recipes and lists or find duplicates.")}</li>
