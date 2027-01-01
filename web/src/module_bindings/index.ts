@@ -37,6 +37,7 @@ import {
 import AddItemReducer from "./add_item_reducer";
 import AddItemWithUnitReducer from "./add_item_with_unit_reducer";
 import AddListReducer from "./add_list_reducer";
+import AddListForReducer from "./add_list_for_reducer";
 import AddSectionReducer from "./add_section_reducer";
 import AddStoreReducer from "./add_store_reducer";
 import BeginMoveReducer from "./begin_move_reducer";
@@ -127,6 +128,7 @@ import SetStoreOrderReducer from "./set_store_order_reducer";
 import SetStorePriceReducer from "./set_store_price_reducer";
 import SetStoreSiteReducer from "./set_store_site_reducer";
 import SetUnitReducer from "./set_unit_reducer";
+import ShareListReducer from "./share_list_reducer";
 import SignOutSealedReducer from "./sign_out_sealed_reducer";
 import StartSealedReducer from "./start_sealed_reducer";
 import SwitchSealedReducer from "./switch_sealed_reducer";
@@ -155,6 +157,7 @@ import MyItemsRow from "./my_items_table";
 import MyKnownItemsRow from "./my_known_items_table";
 import MyLastBoughtRow from "./my_last_bought_table";
 import MyLastDaysRow from "./my_last_days_table";
+import MyListSharesRow from "./my_list_shares_table";
 import MyListsRow from "./my_lists_table";
 import MyMealsRow from "./my_meals_table";
 import MyMembersRow from "./my_members_table";
@@ -276,6 +279,13 @@ const tablesSchema = __schema({
     constraints: [
     ],
   }, MyLastDaysRow),
+  myListShares: __table({
+    name: 'my_list_shares',
+    indexes: [
+    ],
+    constraints: [
+    ],
+  }, MyListSharesRow),
   myLists: __table({
     name: 'my_lists',
     indexes: [
@@ -458,6 +468,7 @@ const reducersSchema = __reducers(
   __reducerSchema("add_item", AddItemReducer),
   __reducerSchema("add_item_with_unit", AddItemWithUnitReducer),
   __reducerSchema("add_list", AddListReducer),
+  __reducerSchema("add_list_for", AddListForReducer),
   __reducerSchema("add_section", AddSectionReducer),
   __reducerSchema("add_store", AddStoreReducer),
   __reducerSchema("begin_move", BeginMoveReducer),
@@ -548,6 +559,7 @@ const reducersSchema = __reducers(
   __reducerSchema("set_store_price", SetStorePriceReducer),
   __reducerSchema("set_store_site", SetStoreSiteReducer),
   __reducerSchema("set_unit", SetUnitReducer),
+  __reducerSchema("share_list", ShareListReducer),
   __reducerSchema("sign_out_sealed", SignOutSealedReducer),
   __reducerSchema("start_sealed", StartSealedReducer),
   __reducerSchema("switch_sealed", SwitchSealedReducer),

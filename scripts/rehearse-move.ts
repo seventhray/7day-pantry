@@ -114,6 +114,7 @@ await wait(300);
 const snake = (s: string) => s.replace(/_(\w)/g, (_, c: string) => c.toUpperCase()),
   WORDS = [
     "my_lists",
+    "my_list_shares",
     "my_items",
     "my_known_items",
     "my_stores",

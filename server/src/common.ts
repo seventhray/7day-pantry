@@ -4,6 +4,7 @@ import { MAX_QTY, lineTotal } from "../../shared/totals.ts";
 import { guessSection } from "../../shared/sections.ts";
 import { storeCurrency } from "../../shared/money.ts";
 import { domainOf } from "../../shared/stores.ts";
+import { keepFor } from "./shares.ts";
 
 const MAX_NAME = 80;
 export const MAX_NOTE = 200;
@@ -110,11 +111,13 @@ export const noting = (said: string, note: string) =>
     ? note
     : (note ? `${note}, ${said}` : said).slice(0, MAX_NOTE);
 
-export function learn(ctx: any, householdId: bigint, name: string, at: number) {
+/** listUid: the list it was asked for on. */
+export function learn(ctx: any, householdId: bigint, name: string, at: number, listUid = "") {
   const hk = `${householdId}:${keyOf(name)}`;
   const k = ctx.db.knownItem.hk.find(hk);
   if (k) ctx.db.knownItem.hk.update({ ...k, name, count: k.count + 1, lastAt: BigInt(at) });
   else ctx.db.knownItem.insert({ hk, householdId, name, count: 1, lastAt: BigInt(at), sectionUid: "" });
+  keepFor(ctx, householdId, `k:${keyOf(name)}`, listUid, !k);
 }
 
 /** The section a new item goes in: the one the household last put it in, else a guess from its name. */
@@ -155,6 +158,7 @@ export function recordPurchase(ctx: any, row: any) {
     at: row.checkAt,
     by: row.addedBy,
   });
+  keepFor(ctx, row.householdId, `p:${p.id}`, row.listUid, true);
   const d = ctx.db.itemPaid.itemUid.find(row.uid),
     qty = d?.qty > 0 ? d.qty : row.qty,
     unit = d?.qty > 0 ? d.unit : row.unit;

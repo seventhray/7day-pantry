@@ -839,6 +839,95 @@ try {
     await until(bob, s => s.includes("Added Corner Market.")),
   );
   check("…on both phones", await until(ann, s => s.includes("Corner Market")));
+
+  // A product's link pasted where items are added, in the popup of the +
+  const paste = async (link: string) => {
+    await ann.evaluate(() => scrollTo(0, 0));
+    await ann.click("button.fab");
+    await ann.waitForSelector(".sheet input[aria-label='Add an item']");
+    await ann.evaluate(l => {
+      const el = document.querySelector<HTMLInputElement>(".sheet input[aria-label='Add an item']")!;
+      el.focus();
+      document.execCommand("insertText", false, l);
+    }, link);
+  };
+  const itsName = () => ann.$eval(".sheet .paste input", e => (e as HTMLInputElement).value).catch(() => "");
+  await paste("https://www.walmart.com/ip/Great-Value-Rolled-Oats-42-oz/10315394?from=" + "x".repeat(200));
+  check(
+    "a product's link in the + names the item",
+    await waitFor(async () => (await itsName()) === "Great Value Rolled Oats"),
+    await itsName(),
+  );
+  check("…and says its store", await until(ann, s => s.includes("Buy at Walmart")));
+  await ann.screenshot({ path: SHOTS + "m4-10-paste-add.png" });
+  await ann.keyboard.press("Enter");
+  check(
+    "…Enter adds it with its store, and the popup closes",
+    (await waitFor(async () => !(await ann.$(".sheet")))) &&
+      (await until(bob, s => /Great Value Rolled Oats/.test(s))) &&
+      (await waitFor(() => bob.$("a[aria-label='Open Great Value Rolled Oats 42 oz']").then(x => !!x))),
+  );
+  pageAsked = "";
+  await paste("https://a.co/d/3xYz9");
+  check(
+    "a short link gets its name from its page",
+    await waitFor(async () => (await itsName()) === "Member's Mark Classic Coffee"),
+    await itsName(),
+  );
+  check("…and its store", await until(ann, s => s.includes("Buy at Amazon")));
+  check("…and an item the household has is suggested", await click(ann, "Coffee", ".sheet .chip"));
+  await ann.screenshot({ path: SHOTS + "m4-11-paste-short.png" });
+  await click(ann, "Add", ".sheet .paste button");
+  check("…which gets the product and its store", await until(bob, s => s.includes("Amazon")));
+  check(
+    "…and is not there twice",
+    await ann.evaluate(() => (document.body.innerText.match(/^Coffee$/gm) ?? []).length <= 1),
+  );
+  await edit(ann, "Coffee");
+  await until(ann, s => s.includes("Buy at"));
+  await show(ann, "Amazon");
+  check(
+    "…with the price on its page",
+    (await until(ann, s => s.includes("Member's Mark Classic Coffee, 40 oz."))) &&
+      (await waitFor(() =>
+        ann.evaluate(() =>
+          [...document.querySelectorAll<HTMLInputElement>("input.store-price")].some(i => i.value === "12.48"),
+        ),
+      )),
+  );
+  await click(ann, "Done");
+  // A size with a unit that is neither a weight nor a count
+  await edit(ann, "Great Value Rolled Oats");
+  await until(ann, s => s.includes("Buy at"));
+  const typeSize = async (s: string) => {
+    await ann.click("input[aria-label='Size at Walmart']", { clickCount: 3 });
+    await ann.keyboard.type(s);
+    await ann.keyboard.press("Enter");
+  };
+  const sizeNow = () => ann.$eval("input[aria-label='Size at Walmart']", e => (e as HTMLInputElement).value);
+  await typeSize("big");
+  check("a size that can't be read says so", await until(ann, s => s.includes("Enter a size such as 64 oz or 3 ft.")));
+  await ann.screenshot({ path: SHOTS + "m4-10-unread.png" });
+  await typeSize("3 feet");
+  check(
+    "…and 3 feet can",
+    (await waitFor(async () => (await sizeNow()) === "3 ft")) && !(await text(ann)).includes("Enter a size"),
+    await sizeNow(),
+  );
+  await click(ann, "Done");
+  await paste("https://www.target.com/p/-/A-730623278");
+  check(
+    "a store the household doesn't have is to be added",
+    await until(ann, s => s.includes("Target will be added to your stores.")),
+  );
+  await click(ann, "Done");
+  await until(ann, s => !s.includes("Add to Groceries"));
+  await paste("http://shop.example/milk");
+  check(
+    "a link that can't be used says so, and is not added",
+    await until(ann, s => s.includes("That isn't an https link.")),
+  );
+  await click(ann, "Done");
   await bob.screenshot({ path: SHOTS + "m4-6-units.png" });
   await click(bob, "Sam's Club");
 

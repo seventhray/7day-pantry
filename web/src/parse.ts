@@ -1,3 +1,4 @@
+import { lengthUnit } from "../../shared/read-size.ts";
 import { digitsAs, narrow, plainDigits } from "../../shared/digits.ts";
 import { METRIC_SIGNS, metricOf } from "../../shared/signs.ts";
 import { alike, capital, folded, seen, UNSPACED, WORD_END, WORD_GAP } from "../../shared/letters.ts";
@@ -109,14 +110,33 @@ const unitWord = (word: string): string => {
 };
 /** A unit as it is shown, by itself: "can" is "lata" in Spanish. One somebody made up stays as it is. */
 export const unitName = (unit: string, qty = 1) => unitSaid(unit, qty) ?? unit;
-const MEASURES = new Set(["lb", "oz", "kg", "g", "gal", "qt", "pt", "L", "mL", "ct"]);
+const MEASURES = new Set([
+  "lb",
+  "oz",
+  "kg",
+  "g",
+  "gal",
+  "qt",
+  "pt",
+  "L",
+  "mL",
+  "ct",
+  "ft",
+  "in",
+  "yd",
+  "m",
+  "cm",
+  "sq ft",
+]);
 /** A unit as the list keeps it: "lbs" and "pounds" are "lb", "Cans" is "can". Unknown units stay as typed. */
 export function normalUnit(unit: string): string {
   const u = String(unit ?? "")
     .trim()
     .replace(/\s+/g, " ");
   return (
-    unitWord(u) || (Object.hasOwn(speech?.units ?? {}, u) ? u : (UNIT_WORDS[u.toLowerCase().replace(/\.$/, "")] ?? u))
+    unitWord(u) ||
+    lengthUnit(u) ||
+    (Object.hasOwn(speech?.units ?? {}, u) ? u : (UNIT_WORDS[u.toLowerCase().replace(/\.$/, "")] ?? u))
   );
 }
 /** How a quantity and unit read on the list: "×2", "2 lb", "3 cans", "1 bag". */

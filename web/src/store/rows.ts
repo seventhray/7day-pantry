@@ -75,6 +75,8 @@ export function fromServer(c: DbConnection): Snapshot {
       { count: x.count, how: x.how === "total" ? "total" : "each", sure: x.sure },
     ]),
   );
+  const shares = new Map<string, string[]>();
+  for (const s of db.myListShares?.iter() ?? []) shares.set(s.listUid, [...(shares.get(s.listUid) ?? []), s.account]);
   return {
     household: h ? { id: String(h.id), name: h.name, code: h.code } : null,
     members: [...db.myMembers.iter()].map((m: any) => ({ identityHex: m.identity.toHexString(), name: m.name })),
@@ -83,6 +85,7 @@ export function fromServer(c: DbConnection): Snapshot {
       name: l.name,
       position: l.position,
       storeUid: l.storeUid,
+      ...(shares.has(l.uid) ? { accounts: shares.get(l.uid) } : {}),
     })),
     items: [...db.myItems.iter()].map((x: any) => ({
       uid: x.uid,

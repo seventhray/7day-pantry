@@ -754,7 +754,7 @@ check(
   "…which can be changed right there, with a way back",
   (await until(ann, s => s.includes("Back"))) && !!(await ann.$("input[aria-label='Name of the list Groceries']")),
 );
-check("…and the only list has no button to delete it", !(await ann.$(".listrow button")));
+check("…and the only list has no button to delete it", !(await ann.$(".listrow button[aria-label^='Delete']")));
 await clickText(ann, "Back");
 await until(ann, s => s.includes("New list"));
 await clickText(ann, "New list");

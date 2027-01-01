@@ -78,3 +78,33 @@ select {
 .order li {
   padding: 2px 0;
 }
+
+/* Who a list is shared with */
+.share-with {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.share-with legend {
+  padding: 0;
+  margin-bottom: calc(var(--u) * 4);
+}
+.new-list {
+  display: grid;
+  gap: calc(var(--u) * 16);
+}
+.listrow:has(> .share-line) {
+  flex-wrap: wrap;
+}
+.listrow:has(> .share-line) > input {
+  min-width: 0;
+}
+.listrow > .share-line {
+  flex-basis: 100%;
+  text-align: start;
+}
+.list-pick > .share-note {
+  max-width: 45%;
+  text-align: end;
+  overflow-wrap: anywhere;
+}

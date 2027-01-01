@@ -118,7 +118,8 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 - **Sections** come from a word list (`shared/sections.ts`) until the household moves an item, which always wins.
   Each has an icon (`web/src/screens/SectionIcon.tsx`), and one the household named gets the icon of the section it reads like.
   A member can pick another for the whole household. It stands in a table of its own (`section_icon`), so that older data needs no change.
-- **Deleting a list** deletes its items from the list. History keeps their names, prices and purchases. The last list stays. What a member adds to it offline goes with it.
+- **Deleting a list** deletes its items from the list. History keeps their names, prices and purchases. The last list everyone has stays. What a member adds to it offline goes with it.
+- **A list can be for some of the members.** `list_share` has an account a row; a list with none is everyone's, and one such list always stays. The views leave such a list out for the others, with its items, what was paid and its recipe links (`server/src/shares.ts`). What the household remembers from it alone (names, products, prices, purchases) is marked in `kept_for` with the accounts it is for. The same item on everyone's list makes the name everyone's. The server filters a household in words. In an encrypted one each device filters its own copy, with the same views. This keeps the screens apart and is no lock: every device of an encrypted household holds all its lists. When the last person of such a list leaves, the list and what was remembered from it alone are deleted.
 - **The top of the list** (`web/src/screens/ListTop.tsx`): the list's name is the title and opens the lists. The stores below are words,
   with the number of items each would show. A store none of the items has a product or a price at has no number: what can be bought
   anywhere is no reason to go there. That row stays on the screen, with the dot, and the title scrolls away.
@@ -128,6 +129,9 @@ can stop it. If no admin has been there for 30 days, any member can become one.
 - **Imports** are read on the device (`shared/import-read.ts`, `shared/recipe-files.ts`): text, tables, and the files of about twenty
   recipe apps, known by their shape and not by their name. A recipe link is fetched by the server. A picture is read by its language
   model, after a yes. Nothing is saved before the person has seen it.
+- **A product's link pasted where items are added** (`shared/link-name.ts`, `web/src/save-product.ts`) is an item with that product at the
+  link's store, as with Paste link in an item. The store is the household's own by website or chain, or is added. The name comes from the
+  link, or from the page where the link has none, and can be changed first. The household's items that fit are offered beside it.
 - **From an ingredient to something to buy** (`shared/ingredients.ts`, `shared/purchase.ts`): the household's own item when one fits by
   name, and the amount rounded to what is sold. "3 large eggs" is a dozen eggs, and two recipes with 3 eggs each are still one dozen.
   Nothing is ticked at first, and what the list has already says so, with how much.

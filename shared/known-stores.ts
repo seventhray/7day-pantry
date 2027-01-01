@@ -1,6 +1,15 @@
 // The chains the app knows: the ones in stores.ts, whose search pages it knows too, and those of store-list.ts.
 import { STORE_LIST } from "./store-list.ts";
-import { inSite, KNOWN_STORES, plainStore, STORE_KINDS } from "./stores.ts";
+import {
+  domainOf,
+  inSite,
+  kindOfSite,
+  KNOWN_STORES,
+  plainStore,
+  siteOfLink,
+  STORE_KINDS,
+  type StoreSite,
+} from "./stores.ts";
 
 type Known = {
   name: string;
@@ -117,3 +126,21 @@ const ON_PRODUCTS = new Set(ALL.map(k => k.key).filter(n => n.length > 3));
 /** Whether a word is the name of a chain other than the one a receipt is from. */
 export const elsewhere = (word: string, store: string): boolean =>
   ON_PRODUCTS.has(word) && !plainStore(store).includes(word);
+
+/**
+ * The store a product's link is of: the household's store with that website, or of that chain, or else one to add, by
+ * the chain's name or the website's.
+ */
+export function storeOfLink<S extends StoreSite & { name: string }>(
+  url: string,
+  stores: S[],
+): { store: S } | { store: null; name: string; site: string } | null {
+  const site = siteOfLink(url);
+  if (!site) return null;
+  const own = stores.find(s => inSite(site, domainOf(s)));
+  if (own) return { store: own };
+  const kind = STORE_KINDS[kindOfSite(site)]!,
+    chain = kind.domain ? kind.label : chainOfSite([site]),
+    alike = chain && stores.find(s => plainStore(s.name) === plainStore(chain));
+  return alike ? { store: alike } : { store: null, name: (chain || site).slice(0, 40), site };
+}

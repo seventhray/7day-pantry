@@ -374,6 +374,27 @@ export const offerPack = table(
   },
 );
 
+/** Who a list is shared with, an account a row. A list with none is everyone's. */
+export const listShare = table(
+  { name: "list_share" },
+  {
+    hk: t.string().primaryKey(), // `${listUid}|${account}`
+    householdId: t.u64().index("btree"),
+    listUid: t.string().index("btree"),
+    account: t.string(),
+  },
+);
+
+/** What the household remembers only from lists that are not everyone's, and the accounts it is for (shares.ts). */
+export const keptFor = table(
+  { name: "kept_for" },
+  {
+    hk: t.string().primaryKey(), // `${householdId}:k:${key}` for an item, `${householdId}:p:${purchase}`
+    householdId: t.u64().index("btree"),
+    accounts: t.string(), // with commas between
+  },
+);
+
 // ---- accounts
 // A person is an account: a name, the phones signed in to it, and a role in a household. There is no password and no
 // email. member (above) stays the row that says which household a phone has open; it is what every view and reducer
@@ -705,6 +726,8 @@ export const spacetimedb = schema({
   receiptName,
   alsoCalled,
   offerPack,
+  listShare,
+  keptFor,
   account,
   device,
   membership,

@@ -1,5 +1,5 @@
 // Package sizes: npx tsx tests/sizes.test.ts
-import { parseSize, readSize, packFrom } from "../shared/read-size.ts";
+import { parseSize, readSize, typedSize, packFrom } from "../shared/read-size.ts";
 import { asPack, printedOf, formatSize, baseOf, unitPrice, formatUnitPrice } from "../shared/sizes.ts";
 import { formatMoney } from "../shared/money.ts";
 const perOz = (u: ReturnType<typeof unitPrice>) =>
@@ -21,6 +21,20 @@ eq("pack of 6", parseSize("Paper Towels, Pack of 6"), { qty: 6, unit: "ct" });
 eq("40 count", parseSize("Folgers K-Cup Pods, 40 Count"), { qty: 40, unit: "ct" });
 eq("2.5 lb", parseSize("Ground Beef 2.5 lb tray"), { qty: 2.5, unit: "lb" });
 eq("no size", parseSize("Bananas"), null);
+for (const [said, qty, unit] of [
+  ["3 feet", 3, "ft"],
+  ["3ft.", 3, "ft"],
+  ["3'", 3, "ft"],
+  ["1,5 m", 1.5, "m"],
+  ["12 inches", 12, "in"],
+  ["75 sq ft", 75, "sq ft"],
+  ["2 sleeves", 2, "sleeves"],
+  ["64 oz", 64, "oz"],
+  ["2 dozen", 24, "ct"],
+] as const)
+  eq(`"${said}" typed as a size`, typedSize(said)?.size, { qty, unit });
+eq("what is no size, typed as one", [typedSize("big"), typedSize("0 feet"), typedSize("3")], [null, null, null]);
+eq("a length in a product's name is no size", parseSize("USB Cable 3 ft"), null);
 eq("a number that is not a size", parseSize("7up"), null);
 eq("a gallon is 128 oz", baseOf({ qty: 1, unit: "gal" }), { family: "oz", amount: 128, volume: true });
 eq(

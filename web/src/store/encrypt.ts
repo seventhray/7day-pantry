@@ -82,7 +82,7 @@ export async function encryptHousehold(progress: (share: number) => void): Promi
             w !== "Recipes" &&
             w !== "Meals" &&
             w !== "Prices" &&
-            all(before[`my${w}`]!.iter()) !== all(home.view(viewOf(w))),
+            all(before[`my${w}`]!.iter()) !== all(home.view(viewOf(w), app.cache.account?.accountId)),
         ).join(", "),
     });
     return await arrived(k);

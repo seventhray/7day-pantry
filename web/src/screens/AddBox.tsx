@@ -10,6 +10,10 @@ import * as S from "../store.ts";
 import type { Item } from "../store.ts";
 import { unitPx } from "../theme.ts";
 import { CloseIcon, PlusIcon } from "./icons.tsx";
+import { itemName, itemsIn } from "../../../shared/link-name.ts";
+import { storeOfLink } from "../../../shared/known-stores.ts";
+import { readPastedLink, readsPrice } from "../../../shared/stores.ts";
+import { saveProduct } from "../save-product.ts";
 import { Sheet } from "./Sheet.tsx";
 import { along, t } from "../words.ts";
 import { rich } from "./rich.tsx";
@@ -35,10 +39,13 @@ export function AddBox({
     const t = setTimeout(() => setLast(""), 3000);
     return () => clearTimeout(t);
   }, [last]);
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLInputElement>(null),
+    linked = useRef<HTMLFormElement>(null);
   const d = S.useList();
+  const link = readPastedLink(text);
+  const unusable = !link && /^\s*https?:\/\/\S/.test(text); // one that can't be used
   const entry = parseEntry(text);
-  const typed = keyOf(entry.name),
+  const typed = link ? "" : keyOf(entry.name),
     like = loose(entry.name);
   const suggestions = useMemo(() => {
     if (!typed) return [];
@@ -97,6 +104,26 @@ export function AddBox({
     if (onAdded) onAdded(name);
     else setLast(name);
   };
+  /** A product's link: its item on the list, with the product and its price at the link's store. */
+  const addLinked = (said: string, product: string) => {
+    const at = link && storeOfLink(link.url, d.stores);
+    if (!link || !at || !said.trim()) return;
+    const c = called(d.also, known, asSpelled(d, said.trim())),
+      same = onList.find(x => x.key === c.key),
+      name = same?.name ?? c.name,
+      store = at.store ?? { uid: S.addStore(at.name, at.site), name: at.name };
+    if (!same) S.addItem(listUid, asSpelled(d, said.trim()), 1, "", "");
+    saveProduct(
+      d.storePrices.filter(p => p.key === c.key && p.storeUid === store.uid),
+      { name, store, product: product || name, url: link.url, cents: -1 },
+    );
+    if (!d.options.some(o => o.key === c.key && o.storeUid === store.uid)) S.linkOption(name, store.uid, "", "");
+    setText("");
+    setDup(null);
+    input.current?.focus();
+    if (onAdded) onAdded(name);
+    else setLast(name);
+  };
   return (
     <div className="addbox">
       <p className="visually-hidden" role="status">
@@ -105,30 +132,38 @@ export function AddBox({
       <form
         onSubmit={e => {
           e.preventDefault();
-          add(entry.name);
+          if (link) linked.current?.requestSubmit();
+          else if (!unusable) add(entry.name);
         }}
       >
         <input
           ref={input}
           value={text}
           onChange={e => {
-            setText(e.target.value);
+            const v = e.target.value;
+            setText(/https?:/.test(v) ? v : v.slice(0, 120));
             setDup(null);
           }}
           placeholder={t("Add an item")}
           enterKeyHint="done"
           autoComplete="off"
           autoCorrect="on"
-          maxLength={120}
+          maxLength={4000}
           aria-label={t("Add an item")}
           autoFocus={autoFocus}
         />
-        {text && (
+        {text && !link && !unusable && (
           <button type="submit" className="primary small">
             {t("Add")}
           </button>
         )}
       </form>
+      {unusable && (
+        <p className="error" role="alert">
+          {t("That isn't an https link.")}
+        </p>
+      )}
+      {link && <LinkedItem key={link.url} form={linked} link={link} known={known} onAdd={addLinked} />}
       <div role="status">
         {there && dup && (
           <div className="hint already">
@@ -217,6 +252,89 @@ export function AddBox({
         </ul>
       )}
     </div>
+  );
+}
+
+/** What a product's link in the box is added as: a name for the item, and the link's store. */
+function LinkedItem({
+  link,
+  known,
+  form,
+  onAdd,
+}: {
+  link: { url: string; product: string };
+  form: React.Ref<HTMLFormElement>;
+  known: S.Known[];
+  onAdd: (name: string, product: string) => void;
+}) {
+  const d = S.useList();
+  const at = storeOfLink(link.url, d.stores);
+  const [title, setTitle] = useState("");
+  const product = link.product || title;
+  const [typed, setTyped] = useState<string | null>(null); // until someone edits the name, it follows the product
+  const [busy, setBusy] = useState(false);
+  // A short link says nothing of its product: its page does.
+  useEffect(() => {
+    if (link.product || !readsPrice(link.url)) return;
+    let gone = false;
+    setBusy(true);
+    void S.readPage(at?.store?.uid ?? "", link.url).then(r => {
+      if (gone) return;
+      setTitle(r.title);
+      setBusy(false);
+    });
+    return () => {
+      gone = true;
+    };
+  }, [link.url]);
+  const name = typed ?? itemName(product);
+  const others = [
+    itemName(product),
+    ...itemsIn(
+      product,
+      known.map(k => k.name),
+    ),
+  ].filter((n, i, all) => n && keyOf(n) !== keyOf(name) && all.findIndex(x => keyOf(x) === keyOf(n)) === i);
+  return (
+    <form
+      ref={form}
+      className="paste"
+      onSubmit={e => {
+        e.preventDefault();
+        onAdd(name, product);
+      }}
+    >
+      <label>
+        {t("Item name")}
+        <input
+          value={name}
+          onChange={e => setTyped(e.target.value)}
+          placeholder={busy ? t("Finding…") : ""}
+          maxLength={80}
+          autoComplete="off"
+        />
+      </label>
+      {others.length > 0 && (
+        <div className="chipwrap" role="group" aria-label={t("Suggestions")}>
+          {others.map(n => (
+            <button type="button" key={n} className="chip small outline" onClick={() => setTyped(n)}>
+              <Typed>{n}</Typed>
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="muted small-note">
+        {at?.store
+          ? rich("Buy at {store}", { store: <Typed>{at.store.name}</Typed> })
+          : at && rich("{store} will be added to your stores.", { store: at.name })}
+      </p>
+      {d.sealed && readsPrice(link.url) && (
+        <p className="muted small-note">{t("The server opens the page to read its price.")}</p>
+      )}
+      <button className="primary small" disabled={!name.trim()}>
+        {t("Add")}
+      </button>
+    </form>
   );
 }
 

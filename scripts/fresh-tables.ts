@@ -64,5 +64,7 @@ export const WORDS = [
   "receipt_name",
   "also_called",
   "offer_pack",
+  "list_share",
+  "kept_for",
   "recovery_code",
 ];

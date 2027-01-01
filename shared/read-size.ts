@@ -106,6 +106,41 @@ export function readSize(text: string): { size: Size; pack: Pack | null } | null
   }
   return null;
 }
+const LENGTHS: Record<string, string> = {
+  ...{
+    ft: "ft",
+    foot: "ft",
+    feet: "ft",
+    "'": "ft",
+    "\u2032": "ft",
+    in: "in",
+    inch: "in",
+    inches: "in",
+    '"': "in",
+    "\u2033": "in",
+  },
+  ...{ yd: "yd", yds: "yd", yard: "yd", yards: "yd", m: "m", meter: "m", meters: "m", metre: "m", metres: "m" },
+  ...{ cm: "cm", "sq ft": "sq ft", "square feet": "sq ft", "square foot": "sq ft" },
+};
+/** A length as the list keeps it: "feet" is "ft". "" for any other unit. */
+export const lengthUnit = (word: string): string => {
+  const w = word.toLowerCase().replace(/\.$/, "").replace(/\s+/g, " ").trim();
+  return Object.hasOwn(LENGTHS, w) ? LENGTHS[w]! : "";
+};
+/**
+ * A size as a person types it. Any unit goes: "3 feet" is 3 ft, and "2 sleeves" stays as it is. Product names are read
+ * more strictly (readSize), for a number in one is often no size of the package.
+ */
+export function typedSize(text: string): { size: Size; pack: Pack | null } | null {
+  const own = plainNumbers(plainDigits(narrow(text)).trim()).match(
+      /^(\d+(?:\.\d+)?|\.\d+)\s*-?\s*(['"\u2032\u2033]|\p{L}[\p{L}\p{M}. ]*)$/u,
+    ),
+    length = own ? lengthUnit(own[2]!) : "";
+  if (own && length && Number(own[1]) > 0) return { size: { qty: Number(own[1]), unit: length }, pack: null };
+  const known = readSize(text);
+  if (known || !own || !(Number(own[1]) > 0) || own[2]!.trim().length > 12) return known;
+  return { size: { qty: Number(own[1]), unit: own[2]!.trim() }, pack: null };
+}
 /** The size of the whole package alone. */
 export const parseSize = (text: string): Size | null => readSize(text)?.size ?? null;
 /** The pack a saved size is, from its product's name, for sizes saved before packs were kept. */

@@ -101,6 +101,8 @@ const MOVES: Record<string, string> = {
   receiptName: "hk",
   alsoCalled: "hk",
   offerPack: "offerUid",
+  listShare: "hk",
+  keptFor: "hk",
 };
 
 const movingBy = (ctx: any) => {

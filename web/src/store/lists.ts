@@ -1,5 +1,5 @@
 // Lists, items, and what the household remembers of them.
-import { type ForRecipe, type Item, type Paid, asSpelled, namesOf } from "../overlay.ts";
+import { type ForRecipe, type Item, type List, type Paid, type Snapshot, asSpelled, namesOf } from "../overlay.ts";
 import { LIST_KEY, app, bump, n, newId } from "./base.ts";
 import { shown } from "./shown.ts";
 import { queue } from "./outbox.ts";
@@ -109,7 +109,7 @@ export type Bought = { at: number; storeUid: string; price: number; by: string }
 export async function itemHistory(key: string): Promise<Bought[] | null> {
   if (app.keeper)
     return app.keeper.home
-      .call("itemHistory", { key })
+      .call("itemHistory", { key }, app.keeper.account)
       .map(p => ({ at: n(p.at), storeUid: p.storeUid, price: p.price, by: p.by }));
   if (!app.conn || app.state !== "online") return null;
   try {
@@ -124,11 +124,20 @@ export async function itemHistory(key: string): Promise<Bought[] | null> {
   }
 }
 
-export const addList = (name: string) => {
+/** accounts: the members it is shared with; null: everyone. */
+export const addList = (name: string, accounts: string[] | null = null) => {
   const listUid = newId();
-  queue("addList", { listUid, name });
+  if (accounts) queue("addListFor", { listUid, name, accounts });
+  else queue("addList", { listUid, name });
   return listUid;
 };
+export const shareList = (listUid: string, accounts: string[] | null) =>
+  queue("shareList", { listUid, everyone: !accounts, accounts: accounts ?? [] });
+/** The household's other members: those a list can be shared with. */
+export const othersIn = (d: Pick<Snapshot, "people" | "account">) =>
+  d.account ? (d.people ?? []).filter(p => p.accountId !== d.account!.accountId) : [];
+/** A list everyone has always stays. */
+export const isLastOpen = (lists: List[], l: List) => !l.accounts && lists.filter(x => !x.accounts).length < 2;
 
 export const renameList = (listUid: string, name: string) => queue("renameList", { listUid, name });
 export const deleteList = (listUid: string) => queue("deleteList", { listUid });

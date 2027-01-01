@@ -5,6 +5,26 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.31.0, January 1, 2027
+
+New:
+
+- A new list asks which members to share it with. Others don't see the list, and its items stay out of their History and suggestions. Change it later with "Shared with" under Edit lists.
+
+Changed:
+
+- Lists only one member can see are deleted when that member leaves the household or is removed. The app says so first.
+
+## 1.30.0, January 1, 2027
+
+New:
+
+- Paste a product's link where you add items. It becomes an item with the product, its store and, where the store's page tells it, its price.
+
+Fixed:
+
+- An item's size at a store takes lengths, such as "3 feet", and any other unit. A size that can't be read says so.
+
 ## 1.29.1, January 1, 2027
 
 Changed:

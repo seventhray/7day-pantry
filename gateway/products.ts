@@ -7,6 +7,7 @@ import {
   siteOf,
   readsPrice,
   kindOfSite,
+  siteOfLink,
   inSite,
   productPage as looksLikeProduct,
 } from "../shared/stores.ts";
@@ -114,7 +115,7 @@ export async function productPage(req: IncomingMessage, res: ServerResponse) {
   if (!st) return json(res, 404, { error: "no such store" });
   // Any store's page may be tried, but for those that turn tools away: one page, asked for by a member.
   if (!readsPrice(u)) return json(res, 200, { price: -1 });
-  const kind = kindOfSite(new URL(u).hostname.replace(/^www\./, "")),
+  const kind = kindOfSite(siteOfLink(u)),
     { currency } = st;
   const key = `page|${currency === "USD" ? "" : currency + "|"}${u}`,
     kept = found.get(key);

@@ -256,6 +256,46 @@ await call(ann, "addItem", { ...change(), listUid: costco, itemUid: uid(), name:
 await settle();
 check("the same name on another list is its own line", items(ann).filter(x => x.key === "milk").length === 2);
 
+// A list for some of the household: the server sends its rows to them alone
+{
+  const id = (n: string) => String(rows(ann, "myPeople").find(p => p.name === n)!.accountId),
+    sees = (p: typeof ann, list: string, item: string) =>
+      [
+        rows(p, "myLists").some(l => l.uid === list),
+        items(p).some(x => x.name === item),
+        rows(p, "myKnownItems").some(k => k.name === item),
+        rows(p, "myListShares").some(x => x.listUid === list),
+      ].join(),
+    gifts = uid(),
+    ring = uid();
+  await call(ann, "addListFor", { ...change(), listUid: gifts, name: "Gifts", accounts: [id("Cat")] });
+  await call(ann, "addItem", { ...change(), listUid: gifts, itemUid: ring, name: "Ring", qty: 1, note: "" });
+  await settle();
+  const all = "true,true,true,true",
+    none = "false,false,false,false";
+  check(
+    "a list shared with one member is sent to both",
+    sees(ann, gifts, "Ring") === all && sees(cat, gifts, "Ring") === all,
+  );
+  check("…and nothing of it to the rest", sees(bob, gifts, "Ring") === none, sees(bob, gifts, "Ring"));
+  await call(ann, "checkItem", { ...change(), itemUid: ring, checked: true });
+  await call(ann, "clearChecked", { ...change(), listUid: gifts });
+  const past = async (p: typeof ann) =>
+    ((await (p.conn.procedures as any).itemHistory({ key: "ring" })) as any[]).length;
+  check("…nor what was bought from it", (await past(cat)) === 1 && (await past(bob)) === 0);
+  await call(ann, "shareList", { ...change(), listUid: gifts, everyone: false, accounts: [] });
+  await settle();
+  check("taken off it, a member no longer gets it", !rows(cat, "myLists").some(l => l.uid === gifts));
+  await call(ann, "shareList", { ...change(), listUid: gifts, everyone: true, accounts: [] });
+  await settle();
+  check(
+    "shared with everyone, everyone gets it",
+    [ann, bob, cat].every(p => rows(p, "myLists").some(l => l.uid === gifts)),
+  );
+  await call(ann, "deleteList", { ...change(), listUid: gifts });
+  await settle();
+}
+
 // Staying in
 const again = await connect(bob.token);
 await subscribe(again);
@@ -1678,6 +1718,8 @@ check("a member takes it off for everyone", !rows(ann, "myMeals").some(r => r.ui
       "receipt_name",
       "also_called",
       "offer_pack",
+      "list_share",
+      "kept_for",
     ]
       .filter(tb => /^ *\d/m.test(sqlOwner(`SELECT household_id FROM ${tb} WHERE household_id = ${hid}`)))
       .join(",");

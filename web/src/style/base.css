@@ -303,6 +303,9 @@ header {
   display: flex;
   gap: calc(var(--u) * 8);
 }
+.addbox form.paste {
+  margin-top: calc(var(--u) * 10);
+}
 .suggest {
   list-style: none;
   margin: calc(var(--u) * 4) 0 0;

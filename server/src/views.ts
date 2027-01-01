@@ -17,6 +17,7 @@ import {
   itemRecipe,
   knownItem,
   list,
+  listShare,
   meal,
   member,
   offerPack,
@@ -32,6 +33,7 @@ import {
   storeSite,
 } from "./tables.ts";
 import { keyOf } from "./common.ts";
+import { hiddenFrom } from "./shares.ts";
 
 // Product lookups go through the gateway (gateway/products.ts): SpacetimeDB refuses module requests to
 // private addresses such as the server's SearXNG.
@@ -44,6 +46,26 @@ export const newest = <T>(rows: T[], when: (r: T) => bigint, max: number, of: (r
   rows.length <= max
     ? rows
     : rows.sort((a, b) => (when(a) > when(b) ? -1 : when(a) < when(b) ? 1 : of(a) < of(b) ? -1 : 1)).slice(0, max);
+
+/** The rows of a table this member is shown, by what each has to do with: a list, an item's key or a purchase. */
+const shownOf = <T>(
+  ctx: any,
+  m: any,
+  rows: Iterable<T>,
+  of: (r: T) => { list?: string; key?: string; purchase?: bigint },
+): T[] => {
+  const { lists, keys, purchases } = hiddenFrom(ctx, m.householdId);
+  if (!lists.size && !keys.size && !purchases.size) return [...rows];
+  return [...rows].filter(r => {
+    const x = of(r);
+    return !(
+      (x.list && lists.has(x.list)) ||
+      (x.key && keys.has(x.key)) ||
+      (x.purchase !== undefined && purchases.has(String(x.purchase)))
+    );
+  });
+};
+const listOf = (ctx: any, itemUid: string) => ({ list: ctx.db.item.uid.find(itemUid)?.listUid });
 
 export const mine = (ctx: any) => ctx.db.member.identity.find(ctx.sender);
 
@@ -139,12 +161,22 @@ export const myLists = spacetimedb.view({ name: "my_lists", public: true }, t.ar
         storeAt: 0n,
       },
     ];
-  return m ? [...ctx.db.list.householdId.filter(m.householdId)] : [];
+  return m ? shownOf(ctx, m, ctx.db.list.householdId.filter(m.householdId), l => ({ list: l.uid })) : [];
 });
+
+/** Who the lists this member sees are shared with. A list that is everyone's has none. */
+export const myListShares = spacetimedb.view(
+  { name: "my_list_shares", public: true },
+  t.array(listShare.rowType),
+  ctx => {
+    const m = mine(ctx);
+    return m ? shownOf(ctx, m, ctx.db.listShare.householdId.filter(m.householdId), s => ({ list: s.listUid })) : [];
+  },
+);
 
 export const myItems = spacetimedb.view({ name: "my_items", public: true }, t.array(item.rowType), ctx => {
   const m = mine(ctx);
-  return m ? [...ctx.db.item.householdId.filter(m.householdId)] : [];
+  return m ? shownOf(ctx, m, ctx.db.item.householdId.filter(m.householdId), x => ({ list: x.listUid })) : [];
 });
 
 export const myKnownItems = spacetimedb.view(
@@ -154,7 +186,7 @@ export const myKnownItems = spacetimedb.view(
     const m = mine(ctx);
     return m
       ? newest(
-          [...ctx.db.knownItem.householdId.filter(m.householdId)],
+          shownOf(ctx, m, ctx.db.knownItem.householdId.filter(m.householdId), k => ({ key: keyOf(k.name) })),
           k => k.lastAt,
           KNOWN_SENT,
           k => k.hk,
@@ -165,7 +197,7 @@ export const myKnownItems = spacetimedb.view(
 
 export const myPaid = spacetimedb.view({ name: "my_paid", public: true }, t.array(itemPaid.rowType), ctx => {
   const m = mine(ctx);
-  return m ? [...ctx.db.itemPaid.householdId.filter(m.householdId)] : [];
+  return m ? shownOf(ctx, m, ctx.db.itemPaid.householdId.filter(m.householdId), x => listOf(ctx, x.itemUid)) : [];
 });
 
 export const myItemRecipes = spacetimedb.view(
@@ -173,7 +205,7 @@ export const myItemRecipes = spacetimedb.view(
   t.array(itemRecipe.rowType),
   ctx => {
     const m = mine(ctx);
-    return m ? [...ctx.db.itemRecipe.householdId.filter(m.householdId)] : [];
+    return m ? shownOf(ctx, m, ctx.db.itemRecipe.householdId.filter(m.householdId), x => listOf(ctx, x.itemUid)) : [];
   },
 );
 
@@ -191,7 +223,7 @@ export const myAlsoCalled = spacetimedb.view(
   t.array(alsoCalled.rowType),
   ctx => {
     const m = mine(ctx);
-    return m ? [...ctx.db.alsoCalled.householdId.filter(m.householdId)] : [];
+    return m ? shownOf(ctx, m, ctx.db.alsoCalled.householdId.filter(m.householdId), x => ({ key: x.target })) : [];
   },
 );
 
@@ -327,7 +359,7 @@ export const mySectionIcons = spacetimedb.view(
 
 export const myOptions = spacetimedb.view({ name: "my_options", public: true }, t.array(itemOption.rowType), ctx => {
   const m = mine(ctx);
-  return m ? [...ctx.db.itemOption.householdId.filter(m.householdId)] : [];
+  return m ? shownOf(ctx, m, ctx.db.itemOption.householdId.filter(m.householdId), x => ({ key: x.key })) : [];
 });
 
 export const myStorePrices = spacetimedb.view(
@@ -335,9 +367,13 @@ export const myStorePrices = spacetimedb.view(
   t.array(storePrice.rowType),
   ctx => {
     const m = mine(ctx);
-    return m ? [...ctx.db.storePrice.householdId.filter(m.householdId)] : [];
+    return m ? shownOf(ctx, m, ctx.db.storePrice.householdId.filter(m.householdId), x => ({ key: x.key })) : [];
   },
 );
+
+/** The purchases this member is shown. */
+const boughtBy = (ctx: any, m: any): any[] =>
+  shownOf(ctx, m, ctx.db.purchase.householdId.filter(m.householdId), (p: any) => ({ purchase: p.id }));
 
 /** When each item was last bought, where, and for how much (-1: not known). For History. */
 export const myLastBought = spacetimedb.view(
@@ -346,7 +382,7 @@ export const myLastBought = spacetimedb.view(
   ctx => {
     const m = mine(ctx),
       last = new Map<string, any>();
-    for (const p of m ? ctx.db.purchase.householdId.filter(m.householdId) : []) {
+    for (const p of m ? boughtBy(ctx, m) : []) {
       const o = last.get(p.key);
       if (!o || p.at > o.at) last.set(p.key, p);
     }
@@ -365,13 +401,11 @@ export const itemHistory = spacetimedb.procedure(
   t.array(t.object("BoughtRow", { at: t.u64(), storeUid: t.string(), price: t.i32(), by: t.string() })),
   (ctx, { key }) =>
     ctx.withTx(tx => {
+      const { onPhone, viewer } = ctx as any,
+        asks = { onPhone, viewer, sender: ctx.sender };
       const m = tx.db.member.identity.find(ctx.sender),
         k = keyOf(key);
-      return newest(
-        m ? [...tx.db.purchase.householdId.filter(m.householdId)].filter(p => p.key === k) : [],
-        p => p.at,
-        50,
-      )
+      return newest(m ? boughtBy({ ...asks, db: tx.db }, m).filter(p => p.key === k) : [], p => p.at, 50)
         .sort((a, b) => (a.at > b.at ? -1 : 1))
         .map(p => ({ at: p.at, storeUid: p.storeUid, price: p.price, by: p.by }));
     }),
@@ -381,7 +415,7 @@ export const itemHistory = spacetimedb.procedure(
 export const myPrices = spacetimedb.view({ name: "my_prices", public: true }, t.array(purchase.rowType), ctx => {
   const m = mine(ctx);
   const last = new Map<string, any>();
-  for (const p of m ? ctx.db.purchase.householdId.filter(m.householdId) : []) {
+  for (const p of m ? boughtBy(ctx, m) : []) {
     if (p.price < 0 || !p.storeUid) continue;
     const k = `${p.storeUid}|${p.key}`,
       o = last.get(k);
@@ -396,7 +430,9 @@ export const myReceiptNames = spacetimedb.view(
   t.array(receiptName.rowType),
   ctx => {
     const m = mine(ctx);
-    return m ? [...ctx.db.receiptName.householdId.filter(m.householdId)] : [];
+    return m
+      ? shownOf(ctx, m, ctx.db.receiptName.householdId.filter(m.householdId), x => ({ key: keyOf(x.name) }))
+      : [];
   },
 );
 

@@ -920,6 +920,11 @@ msgid "Add"
 msgstr "Ekle"
 
 #: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "Bu bir https bağlantısı değil."
+
+#: screens/AddBox.tsx
 #, python-brace-format
 msgid "{item} was already on the list. It is now {now}, and was {before}."
 msgstr "{item} zaten listedeydi. Şimdi {now}, önceden {before}."
@@ -961,6 +966,36 @@ msgstr "Kapat"
 #: screens/Receipt.tsx
 msgid "on list"
 msgstr "listede"
+
+#: screens/AddBox.tsx
+msgid "Item name"
+msgstr "Öğe adı"
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "Bulunuyor…"
+
+#: screens/AddBox.tsx
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "{store} mağazasından al"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{store} will be added to your stores."
+msgstr "{store} mağazalarına eklenecek."
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "Sunucu, fiyatını okumak için sayfayı açar."
 
 #: screens/AddBox.tsx
 #, python-brace-format
@@ -2172,6 +2207,10 @@ msgid "The invite code will stop working."
 msgstr "Davet kodu artık çalışmayacak."
 
 #: screens/Household.tsx
+msgid "Lists only they can see will be deleted."
+msgstr "Yalnızca bu kişinin görebildiği listeler silinecek."
+
+#: screens/Household.tsx
 msgid "If they have the calendar link, replace it under Meals, Calendar."
 msgstr "Bu kişide takvim bağlantısı varsa Yemekler, Takvim bölümünde bağlantıyı değiştirin."
 
@@ -2440,6 +2479,10 @@ msgstr "Çıkış yap"
 #: screens/Household.tsx
 msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
 msgstr "Haneden ayrılmak istiyor musunuz? Hesabınız ve kurtarma kodunuz silinecek, cihazlarınızdan verilerini silmeleri istenecek. Diğer üyeler hanenin verilerini tutar."
+
+#: screens/Household.tsx
+msgid "Lists only you can see will be deleted."
+msgstr "Yalnızca senin görebildiğin listeler silinecek."
 
 #: screens/Household.tsx
 msgid "Leave"
@@ -3271,6 +3314,22 @@ msgid "Add a store"
 msgstr "Mağaza ekle"
 
 #: screens/Lists.tsx
+msgid "Share with"
+msgstr "Paylaşılacak kişiler"
+
+#: screens/Lists.tsx
+msgid "Everyone"
+msgstr "Herkes"
+
+#: screens/Lists.tsx
+msgid "Only you"
+msgstr "Yalnızca sen"
+
+#: screens/Lists.tsx
+msgid "One list must be shared with everyone."
+msgstr "Bir liste herkesle paylaşılmalıdır."
+
+#: screens/Lists.tsx
 #, python-brace-format
 msgid "Delete {list}? Items on this list will not be deleted from history."
 msgstr "{list} silinsin mi? Bu listedeki öğeler geçmişten silinmez."
@@ -3284,6 +3343,11 @@ msgstr "{list} listesinin adı"
 #, python-brace-format
 msgid "Store for {list}"
 msgstr "{list} listesinin mağazası"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Shared with: {names}"
+msgstr "Paylaşılan: {names}"
 
 #: screens/Lists.tsx
 msgid "Empty"
@@ -3339,10 +3403,6 @@ msgstr "Alışveriş"
 #: screens/Lists.tsx
 msgid "List name"
 msgstr "Liste adı"
-
-#: screens/Lists.tsx
-msgid "Lists are shared with everyone in the household. Rename them in Settings."
-msgstr "Listeler hanedeki herkesle paylaşılır. Adlarını Ayarlar'da değiştirebilirsiniz."
 
 #: screens/Meals.tsx
 #: screens/PlanSheet.tsx
@@ -3987,15 +4047,6 @@ msgid "Source code"
 msgstr "Kaynak kodu"
 
 #: screens/Offers.tsx
-#, python-brace-format
-msgid "Buy at {store}"
-msgstr "{store} mağazasından al"
-
-#: screens/Offers.tsx
-msgid "Finding…"
-msgstr "Bulunuyor…"
-
-#: screens/Offers.tsx
 msgid "Find"
 msgstr "Bul"
 
@@ -4042,10 +4093,6 @@ msgid "These products have different sizes. Which size is right?"
 msgstr "Bu ürünlerin boyutları farklı. Hangisi doğru?"
 
 #: screens/Offers.tsx
-msgid "The server opens the page to read its price."
-msgstr "Sunucu, fiyatını okumak için sayfayı açar."
-
-#: screens/Offers.tsx
 #, python-brace-format
 msgid "Paste a {store} product link"
 msgstr "{store} ürün bağlantısı yapıştırın"
@@ -4054,10 +4101,6 @@ msgstr "{store} ürün bağlantısı yapıştırın"
 #, python-brace-format
 msgid "Product link at {store}"
 msgstr "{store} ürün bağlantısı"
-
-#: screens/Offers.tsx
-msgid "That isn't an https link."
-msgstr "Bu bir https bağlantısı değil."
 
 #: screens/Offers.tsx
 #: screens/Receipt.tsx
@@ -4140,6 +4183,10 @@ msgstr "Kaldır: {product}, {store}"
 #: screens/Offers.tsx
 msgid "Remove (Undo appears)"
 msgstr "Kaldır (Geri al görünür)"
+
+#: screens/Offers.tsx
+msgid "Enter a size such as 64 oz or 3 ft."
+msgstr "500 g veya 2 m gibi bir boyut girin."
 
 #: screens/Offers.tsx
 #, python-brace-format
@@ -5389,10 +5436,6 @@ msgstr "Herhangi bir mağaza"
 #: screens/Stores.tsx
 msgid "Store name"
 msgstr "Mağaza adı"
-
-#: screens/Stores.tsx
-msgid "Suggestions"
-msgstr "Öneriler"
 
 #: screens/Stores.tsx
 msgid "Website"

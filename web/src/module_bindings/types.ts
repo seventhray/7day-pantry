@@ -219,6 +219,13 @@ export const ItemRecipe = __t.object("ItemRecipe", {
 });
 export type ItemRecipe = __Infer<typeof ItemRecipe>;
 
+export const KeptFor = __t.object("KeptFor", {
+  hk: __t.string(),
+  householdId: __t.u64(),
+  accounts: __t.string(),
+});
+export type KeptFor = __Infer<typeof KeptFor>;
+
 export const KeyBox = __t.object("KeyBox", {
   who: __t.string(),
   box: __t.byteArray(),
@@ -272,6 +279,14 @@ export const List = __t.object("List", {
   storeAt: __t.u64(),
 });
 export type List = __Infer<typeof List>;
+
+export const ListShare = __t.object("ListShare", {
+  hk: __t.string(),
+  householdId: __t.u64(),
+  listUid: __t.string(),
+  account: __t.string(),
+});
+export type ListShare = __Infer<typeof ListShare>;
 
 export const Meal = __t.object("Meal", {
   uid: __t.string(),
@@ -348,6 +363,9 @@ export type MyLastBought = __Infer<typeof MyLastBought>;
 
 export const MyLastDays = __t.object("MyLastDays", {});
 export type MyLastDays = __Infer<typeof MyLastDays>;
+
+export const MyListShares = __t.object("MyListShares", {});
+export type MyListShares = __Infer<typeof MyListShares>;
 
 export const MyLists = __t.object("MyLists", {});
 export type MyLists = __Infer<typeof MyLists>;

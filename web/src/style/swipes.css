@@ -116,7 +116,8 @@ main:has(> .undo.over) .sheet {
 .spread > .small-note {
   margin: 0;
 }
-.paste {
+.paste,
+.addbox form.paste {
   display: grid;
   gap: calc(var(--u) * 6);
 }

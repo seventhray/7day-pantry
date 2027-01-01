@@ -84,6 +84,10 @@
 :root:not([data-fit="tight"]) .storeopt:has(.offer-pack) .offer {
   grid-template-columns: 1fr calc(var(--u) * 122) calc(var(--u) * 80) calc(var(--u) * 32);
 }
+.offer-unread {
+  grid-column: 1 / -1;
+  margin: 0;
+}
 .offer-pack {
   grid-column: 1 / -1;
   display: flex;

@@ -54,6 +54,13 @@ export function siteOf(text: string): string {
   return t.length <= 80 && /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(t) ? t : "";
 }
 export const inSite = (host: string, site: string) => !!site && (host === site || host.endsWith("." + site));
+/** The short links a store's own Share button gives, by the website they open. */
+const SHORT: Record<string, string> = { "a.co": "amazon.com", "amzn.to": "amazon.com", "amzn.com": "amazon.com" };
+/** The website a link leads to: "amazon.com" for "https://a.co/d/3xYz9" too, "" for no link. */
+export const siteOfLink = (url: string) => {
+  const site = siteOf(url);
+  return SHORT[site] ?? site;
+};
 /** The kind above that a website is, or "other". */
 export const kindOfSite = (site: string) =>
   Object.keys(STORE_KINDS).find(k => inSite(site, STORE_KINDS[k].domain)) ?? "other";
@@ -95,8 +102,10 @@ export function searchLink(s: StoreSite, words: string): string {
 export function readsPrice(url: string): boolean {
   try {
     const u = new URL(url),
-      k = STORE_KINDS[kindOfSite(u.hostname.replace(/^www\./, ""))];
-    return u.protocol === "https:" && (!k.domain || (!!k.pagePrice && !!k.product?.test(url)));
+      site = siteOfLink(url),
+      short = !inSite(u.hostname, site),
+      k = STORE_KINDS[kindOfSite(site)];
+    return u.protocol === "https:" && (!k.domain || (!!k.pagePrice && (short || !!k.product?.test(url))));
   } catch {
     return false;
   }
@@ -221,7 +230,10 @@ export const plainStore = (s: string): string =>
 export function readPastedLink(text: string): { url: string; product: string } | null {
   const m = String(text ?? "").match(/https:\/\/[^\s<>"]+/);
   if (!m) return null;
-  const url = m[0].replace(/[).,;]+$/, "");
+  let url = m[0].replace(/[).,;]+$/, "");
+  // Longer than one is kept: what follows the address is mostly where the visitor came from.
+  if (url.length > 600) url = url.replace(/[?#].*$/, "");
+  if (url.length > 600) return null;
   const around = String(text)
     .replace(m[0], " ")
     .replace(/\s+/g, " ")

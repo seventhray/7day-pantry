@@ -1,7 +1,7 @@
 // The household's lists: a new one, their names and order.
 import { useState } from "react";
 import { domainOf } from "../../../shared/stores.ts";
-import { walkingOrder } from "../overlay.ts";
+import { type List, walkingOrder } from "../overlay.ts";
 import * as S from "../store.ts";
 import { RenameField, Reorder, Typed } from "./fields.tsx";
 import { type Ask, Sheet, ConfirmSheet } from "./Sheet.tsx";
@@ -12,11 +12,68 @@ import { many, t } from "../words.ts";
 import { sectionName } from "../section-names.ts";
 import { IconSheet, SectionIconButton } from "./SectionIcon.tsx";
 
-/** Each list's name and the store it is for, to change, and a button to delete it. The last one stays. */
+/** The other members, to check who a list is shared with. value: their accounts, or null for everyone. */
+function ShareWith({ value, onChange }: { value: string[] | null; onChange: (v: string[] | null) => void }) {
+  const others = S.othersIn(S.useList()),
+    all = others.map(p => p.accountId),
+    on = value ?? all;
+  const pick = (next: string[]) => onChange(all.every(a => next.includes(a)) ? null : next);
+  return (
+    <fieldset className="share-with">
+      <legend>{t("Share with")}</legend>
+      {others.length > 1 && (
+        <label className="tick">
+          <input type="checkbox" checked={!value} onChange={() => onChange(value ? null : [])} />
+          <span>{t("Everyone")}</span>
+        </label>
+      )}
+      {others.map(p => (
+        <label key={p.accountId} className="tick">
+          <input
+            type="checkbox"
+            checked={on.includes(p.accountId)}
+            onChange={() => pick(on.includes(p.accountId) ? on.filter(a => a !== p.accountId) : [...on, p.accountId])}
+          />
+          <Typed>{p.name}</Typed>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+/** Who a list is shared with, in words. */
+function sharedWith(d: ReturnType<typeof S.useList>, l: List) {
+  if (!l.accounts) return t("Everyone");
+  const names = S.othersIn(d)
+    .filter(p => l.accounts!.includes(p.accountId))
+    .map(p => p.name);
+  return names.length ? names.join(", ") : t("Only you");
+}
+
+/** Changed at once, as each box is checked. */
+function ShareSheet({ list: l, onClose }: { list: List; onClose: () => void }) {
+  const d = S.useList();
+  return (
+    <Sheet title={l.name} onClose={onClose}>
+      {S.isLastOpen(d.lists, l) ? (
+        <p className="muted">{t("One list must be shared with everyone.")}</p>
+      ) : (
+        <ShareWith value={l.accounts ?? null} onChange={v => S.shareList(l.uid, v)} />
+      )}
+    </Sheet>
+  );
+}
+
+/**
+ * Each list's name, the store it is for and who it is shared with, to change, and a button to delete it. The last one
+ * everyone has stays.
+ */
 function ListRows() {
   const d = S.useList(),
     stores = [...d.stores].sort((a, b) => a.position - b.position),
-    [ask, setAsk] = useState<Ask>(null);
+    [ask, setAsk] = useState<Ask>(null),
+    [sharing, setSharing] = useState(""),
+    shared = d.lists.find(l => l.uid === sharing);
   const remove = (uid: string, list: string) =>
     setAsk({
       text: t("Delete {list}? Items on this list will not be deleted from history.", { list }),
@@ -33,7 +90,7 @@ function ListRows() {
               label={t("Name of the list {list}", { list: l.name })}
               onSave={v => S.renameList(l.uid, v)}
             />
-            {d.lists.length > 1 && (
+            {!S.isLastOpen(d.lists, l) && (
               <button
                 className="plain"
                 aria-label={t("Delete {name}", { name: l.name })}
@@ -54,9 +111,15 @@ function ListRows() {
                 </option>
               ))}
             </select>
+            {S.othersIn(d).length > 0 && (
+              <button className="plain small share-line" onClick={() => setSharing(l.uid)}>
+                {t("Shared with: {names}", { names: sharedWith(d, l) })}
+              </button>
+            )}
           </li>
         ))}
       </ul>
+      {shared && <ShareSheet list={shared} onClose={() => setSharing("")} />}
       {ask && <ConfirmSheet {...ask} onClose={() => setAsk(null)} />}
     </>
   );
@@ -89,6 +152,7 @@ export function PickListSheet({
             >
               <CheckIcon size={18} />
               <Typed>{l.name}</Typed>
+              {l.accounts && <span className="muted share-note">{sharedWith(d, l)}</span>}
               <span className="muted">{left(l.uid) ? many(left(l.uid), "{n} item", "{n} items") : t("Empty")}</span>
             </button>
           </li>
@@ -116,26 +180,15 @@ export function EditListsSheet({ onSheet, onClose }: { onSheet: (s: SheetName) =
 
 /** The lists, and a new one. At the top of Settings. */
 export function ListsSettings({ onClose }: { onClose: () => void }) {
-  const [name, setName] = useState("");
+  const [adding, setAdding] = useState(false);
   return (
     <>
       <h3>{t("Lists")}</h3>
       <ListRows />
-      <form
-        className="inline"
-        onSubmit={e => {
-          e.preventDefault();
-          if (name.trim()) {
-            S.setCurrentList(S.addList(name.trim()));
-            onClose();
-          }
-        }}
-      >
-        <input value={name} onChange={e => setName(e.target.value)} placeholder={t("New list")} maxLength={40} />
-        <button className="primary small" disabled={!name.trim()}>
-          {t("Add")}
-        </button>
-      </form>
+      <button className="plain with-icon" onClick={() => setAdding(true)}>
+        <PlusIcon size={16} /> {t("New list")}
+      </button>
+      {adding && <NewListSheet onClose={() => setAdding(false)} onAdded={onClose} />}
     </>
   );
 }
@@ -228,17 +281,20 @@ export function ListsSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function NewListSheet({ onClose }: { onClose: () => void }) {
-  const [name, setName] = useState("");
+export function NewListSheet({ onClose, onAdded }: { onClose: () => void; onAdded?: () => void }) {
+  const [name, setName] = useState(""),
+    [accounts, setAccounts] = useState<string[] | null>(null),
+    others = S.othersIn(S.useList());
   return (
     <Sheet title={t("New list")} onClose={onClose}>
       <form
-        className="inline"
+        className="new-list"
         onSubmit={e => {
           e.preventDefault();
           if (name.trim()) {
-            S.setCurrentList(S.addList(name.trim()));
+            S.setCurrentList(S.addList(name.trim(), accounts));
             onClose();
+            onAdded?.();
           }
         }}
       >
@@ -250,11 +306,11 @@ export function NewListSheet({ onClose }: { onClose: () => void }) {
           autoFocus
           aria-label={t("List name")}
         />
-        <button className="primary small" disabled={!name.trim()}>
+        {others.length > 0 && <ShareWith value={accounts} onChange={setAccounts} />}
+        <button className="primary" disabled={!name.trim()}>
           {t("Add")}
         </button>
       </form>
-      <p className="muted">{t("Lists are shared with everyone in the household. Rename them in Settings.")}</p>
     </Sheet>
   );
 }

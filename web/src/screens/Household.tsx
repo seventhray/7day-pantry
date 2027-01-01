@@ -119,6 +119,7 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
                           "Their {n} devices stop syncing, and the app there is asked to delete its copy.",
                         ),
                         t("The invite code will stop working."),
+                        t("Lists only they can see will be deleted."),
                         d.calendar && t("If they have the calendar link, replace it under Meals, Calendar."),
                       ),
                       yes: t("Remove"),
@@ -436,8 +437,11 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
           aria-describedby={cantLeave ? "cant-leave" : undefined}
           onClick={() =>
             setAsk({
-              text: t(
-                "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data.",
+              text: together(
+                t(
+                  "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data.",
+                ),
+                d.lists.some(l => l.accounts?.length === 1) && t("Lists only you can see will be deleted."),
               ),
               yes: t("Leave"),
               onYes: () => void act(S.leaveHousehold()),

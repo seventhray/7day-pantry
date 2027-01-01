@@ -33,8 +33,9 @@ const rules = all as unknown as Record<string, unknown>;
 // 2, 2026-12-23: another device of a person's, and signing one out. 3, the same day: a store's price stays with the
 // store; weight is not volume. 4: a second note joins the first. 5: an invite outlasts a new key made for a recovery
 // code, and nothing else. 6, 2026-12-24: a price with no size. 7, 2026-12-23: the recipes an item is for is not
-// multiplied by a weight, unless it was typed for a pound. 8: a section's icon, and lists can be deleted
-export const RULES = 9;
+// multiplied by a weight, unless it was typed for a pound. 8: a section's icon, and lists can be deleted.
+// 10: a list shared with some of the household
+export const RULES = 10;
 /** Every household is number 1 on its own phones. */
 const HOME = 1n,
   READER = new Who("00");
@@ -106,6 +107,7 @@ function out(ctx: Ctx, accounts: string[], phones: string[]) {
     for (const p of ctx.db.phone.account.filter(a)) drop(p);
     ctx.db.recovery.account.delete(a);
     ctx.db.person.account.delete(a);
+    all.leaveLists(ctx, HOME, a);
     const l = ctx.db.link.account.find(a);
     if (l) ctx.db.link.account.update({ ...l, sign: "" });
   }
@@ -639,14 +641,22 @@ export class Home {
 
   // ---- what the screens read
 
-  /** A view of the module, as the household sees it: my_items, my_stores. */
-  view(name: string): Row[] {
+  /** Without what is not this member's: lists the others keep to themselves. */
+  onlyFor(account: string) {
+    const ctx = this.db.context(READER, this.time);
+    this.db.whole(() => {
+      for (const p of this.people()) if (p.account !== account) all.leaveLists(ctx, HOME, p.account);
+    });
+  }
+  /** A view of the module, as this member sees it: my_items, my_stores. */
+  view(name: string, account = ""): Row[] {
     const v = views.get(name);
     if (!v) throw new Error(`no view ${name}`);
-    return v.run(this.db.context(READER, Date.now()));
+    return v.run({ ...this.db.context(READER, Date.now()), viewer: account });
   }
-  call(name: "recipeTexts" | "itemHistory", args: Record<string, unknown>): Row[] {
-    return (rules[name] as Procedure).run(this.db.context(READER, Date.now()), args) as Row[];
+  call(name: "recipeTexts" | "itemHistory", args: Record<string, unknown>, account = ""): Row[] {
+    const ctx = { ...this.db.context(READER, Date.now()), viewer: account };
+    return (rules[name] as Procedure).run(ctx, args) as Row[];
   }
 
   // ---- to and from pieces

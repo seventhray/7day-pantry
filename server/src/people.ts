@@ -6,6 +6,7 @@ import { LINK_RE } from "../../shared/calendar.ts";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { spacetimedb } from "./tables.ts";
+import { leaveLists } from "./shares.ts";
 import { CODE_ALPHABET, checkUid, hereOf, isMoving, memberOf, nowMs, tidy } from "./common.ts";
 
 // The join code is made on the phone from its secure random source. The module's own random numbers are seeded from the
@@ -120,6 +121,7 @@ export function dropDevice(ctx: any, identity: any) {
 export function dropPerson(ctx: any, householdId: bigint, accountId: bigint, why = TAKEN_OUT) {
   for (const x of [...ctx.db.membership.accountId.filter(accountId)])
     if (x.householdId === householdId) ctx.db.membership.id.delete(x.id);
+  leaveLists(ctx, householdId, String(accountId));
   const phones = [...ctx.db.device.accountId.filter(accountId)];
   for (const d of phones)
     if (ctx.db.member.identity.find(d.identity)?.householdId === householdId) {

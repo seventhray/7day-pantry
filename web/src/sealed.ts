@@ -249,6 +249,7 @@ export function hasPhoneKeys(name: string): Keys | null {
 
 export const WORDS = [
   "Lists",
+  "ListShares",
   "Items",
   "KnownItems",
   "Stores",
@@ -285,7 +286,7 @@ export function rowsOf(k: Keeper, c: DbConnection): Rows {
     names = new Map(home.people().map(p => [p.account, p.name])),
     phones = home.phones();
   const rows: Record<string, () => any[]> = {
-    ...Object.fromEntries(WORDS.map(w => [`my${w}`, () => home.view(viewOf(w))])),
+    ...Object.fromEntries(WORDS.map(w => [`my${w}`, () => home.view(viewOf(w), k.account)])),
     myHousehold: () => all("myHousehold").map(h => ({ ...h, name: home.say("name"), code: home.invite()?.code ?? "" })),
     myMembers: () => phones.map(p => ({ identity: { toHexString: () => p.who }, name: names.get(p.account) ?? "" })),
     // Someone the server lists and the household does not: an invite taken up a moment ago, or a phone that lost its

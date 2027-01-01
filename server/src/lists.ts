@@ -27,6 +27,7 @@ import {
   seen,
   tidy,
 } from "./common.ts";
+import { accountOf, keepFor, moveKept, sharedWith } from "./shares.ts";
 import { dropPack, offersAt, putStorePrice } from "./stores.ts";
 
 const RECIPES_EACH = 20;
@@ -138,6 +139,7 @@ function moveName(ctx: any, id: bigint, a: string, b: string, name: string, also
         sectionUid: there.sectionUid || old.sectionUid,
       });
     else ctx.db.knownItem.insert({ ...old, hk: `${id}:${b}`, name });
+    moveKept(ctx, id, a, b, !!there);
   }
   const linked = new Set(
     [...ctx.db.itemOption.householdId.filter(id)].filter((o: any) => o.key === b).map((o: any) => o.storeUid),
@@ -283,10 +285,30 @@ export const forgetItem = spacetimedb.reducer(
       k = ctx.db.knownItem.hk.find(hk);
     if (!k || k.lastAt > clientAt) return; // entered again since: kept
     ctx.db.knownItem.hk.delete(hk);
+    ctx.db.keptFor.hk.delete(`${m.householdId}:k:${keyOf(name)}`);
     for (const x of [...ctx.db.alsoCalled.householdId.filter(m.householdId)])
       if (x.target === keyOf(name)) ctx.db.alsoCalled.hk.delete(x.hk);
   },
 );
+
+function addListCore(ctx: any, householdId: bigint, clientAt: bigint, listUid: string, name: string): boolean {
+  checkUid(listUid);
+  const n = tidy(name);
+  if (!n || n.length > 40) throw new SenderError("a list name is 1 to 40 characters");
+  if (ctx.db.list.uid.find(listUid)) return false;
+  const lists = [...ctx.db.list.householdId.filter(householdId)];
+  if (lists.length >= MAX_LISTS) throw new SenderError(`a household keeps at most ${MAX_LISTS} lists`);
+  ctx.db.list.insert({
+    uid: listUid,
+    householdId,
+    name: n,
+    position: Math.max(-1, ...lists.map((l: any) => l.position)) + 1, // one before it may be gone
+    nameAt: clientAt,
+    storeUid: "",
+    storeAt: 0n,
+  });
+  return true;
+}
 
 export const addList = spacetimedb.reducer(
   { changeId: t.string(), clientAt: t.u64(), listUid: t.string(), name: t.string() },
@@ -294,21 +316,66 @@ export const addList = spacetimedb.reducer(
     const m = memberOf(ctx);
     if (seen(ctx, changeId)) return;
     if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
-    checkUid(listUid);
-    const n = tidy(name);
-    if (!n || n.length > 40) throw new SenderError("a list name is 1 to 40 characters");
-    if (ctx.db.list.uid.find(listUid)) return;
-    const lists = [...ctx.db.list.householdId.filter(m.householdId)];
-    if (lists.length >= MAX_LISTS) throw new SenderError(`a household keeps at most ${MAX_LISTS} lists`);
-    ctx.db.list.insert({
-      uid: listUid,
-      householdId: m.householdId,
-      name: n,
-      position: Math.max(-1, ...lists.map((l: any) => l.position)) + 1, // one before it may be gone
-      nameAt: clientAt,
-      storeUid: "",
-      storeAt: 0n,
-    });
+    addListCore(ctx, m.householdId, clientAt, listUid, name);
+  },
+);
+
+/** The list is for these people of the household, and whoever says so. */
+function shareWith(ctx: any, householdId: bigint, listUid: string, accounts: string[]) {
+  const here = (a: string) =>
+    ctx.onPhone
+      ? !!ctx.db.person.account.find(a)
+      : /^\d{1,20}$/.test(a) &&
+        [...ctx.db.membership.accountId.filter(BigInt(a))].some((x: any) => x.householdId === householdId);
+  for (const s of [...ctx.db.listShare.listUid.filter(listUid)]) ctx.db.listShare.hk.delete(s.hk);
+  for (const account of new Set([accountOf(ctx), ...accounts.filter(here)]))
+    ctx.db.listShare.insert({ hk: `${listUid}|${account}`, householdId, listUid, account });
+}
+
+/** A new list for some of the household. In one change, so the others never see it. */
+export const addListFor = spacetimedb.reducer(
+  {
+    changeId: t.string(),
+    clientAt: t.u64(),
+    listUid: t.string(),
+    name: t.string(),
+    accounts: t.array(t.string()),
+  },
+  (ctx, { changeId, clientAt, listUid, name, accounts }) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, changeId)) return;
+    if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
+    if (addListCore(ctx, m.householdId, clientAt, listUid, name)) shareWith(ctx, m.householdId, listUid, accounts);
+  },
+);
+
+/** The household's lists that are everyone's. One always stays. */
+const openLists = (ctx: any, householdId: bigint) =>
+  [...ctx.db.list.householdId.filter(householdId)].filter((l: any) => !sharedWith(ctx, l.uid).length);
+
+/** Who a list is shared with: everyone, those who join later as well, or these. */
+export const shareList = spacetimedb.reducer(
+  {
+    changeId: t.string(),
+    clientAt: t.u64(),
+    listUid: t.string(),
+    everyone: t.bool(),
+    accounts: t.array(t.string()),
+  },
+  (ctx, { changeId, clientAt, listUid, everyone, accounts }) => {
+    const m = memberOf(ctx);
+    if (seen(ctx, changeId)) return;
+    if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
+    const l = ctx.db.list.uid.find(listUid),
+      now = sharedWith(ctx, listUid);
+    if (!l || l.householdId !== m.householdId) return;
+    if (now.length && !now.includes(accountOf(ctx))) return; // taken off it meanwhile
+    if (everyone) for (const s of [...ctx.db.listShare.listUid.filter(listUid)]) ctx.db.listShare.hk.delete(s.hk);
+    else {
+      if (!now.length && openLists(ctx, m.householdId).length < 2) return;
+      shareWith(ctx, m.householdId, listUid, accounts);
+    }
+    for (const x of [...ctx.db.item.listUid.filter(listUid)]) keepFor(ctx, m.householdId, `k:${x.key}`, listUid, false);
   },
 );
 
@@ -338,12 +405,14 @@ export const deleteList = spacetimedb.reducer(
     if ((clientAt = clampAt(ctx, clientAt)) === 0n) return;
     const l = ctx.db.list.uid.find(listUid);
     if (!l || l.householdId !== m.householdId) return;
-    if ([...ctx.db.list.householdId.filter(m.householdId)].length < 2) return;
+    const shares = [...ctx.db.listShare.listUid.filter(listUid)];
+    if (!shares.length && openLists(ctx, m.householdId).length < 2) return;
     for (const x of [...ctx.db.item.listUid.filter(listUid)]) {
       if (x.checked) recordPurchase(ctx, x);
       else dropBeside(ctx, x.uid);
       ctx.db.item.uid.delete(x.uid);
     }
+    for (const s of shares) ctx.db.listShare.hk.delete(s.hk);
     ctx.db.list.uid.delete(listUid);
   },
 );
@@ -390,7 +459,7 @@ function addItemCore(
   const l = ctx.db.list.uid.find(listUid);
   if (!l || l.householdId !== m.householdId) return; // the list was removed while this phone was offline
   if (ctx.db.item.uid.find(itemUid) || ctx.db.itemAlias.uid.find(itemUid)) return;
-  learn(ctx, m.householdId, n, nowMs(ctx));
+  learn(ctx, m.householdId, n, nowMs(ctx), listUid);
   const same: any = sameOnList([...ctx.db.item.listUid.filter(listUid)] as any[], key, u);
   if (same) {
     ctx.db.itemAlias.insert({ uid: itemUid, target: same.uid });
@@ -573,7 +642,7 @@ export const editItem = spacetimedb.reducer(
       next.noteAt = clientAt;
     }
     ctx.db.item.uid.update(next);
-    if (next.name !== row.name) learn(ctx, m.householdId, n, nowMs(ctx));
+    if (next.name !== row.name) learn(ctx, m.householdId, n, nowMs(ctx), row.listUid);
   },
 );
 
@@ -622,7 +691,7 @@ export const editItemFields = spacetimedb.reducer(
       }
     }
     ctx.db.item.uid.update(next);
-    if (next.name !== row.name) learn(ctx, m.householdId, next.name, nowMs(ctx));
+    if (next.name !== row.name) learn(ctx, m.householdId, next.name, nowMs(ctx), row.listUid);
   },
 );
 
@@ -677,6 +746,7 @@ export const moveItem = spacetimedb.reducer(
     if (!old || !l || l.householdId !== m.householdId || old.listUid === listUid) return;
     const row = { ...old, listUid, ...(old.checked ? {} : { askedAt: clientAt, askedBy: m.name }) };
     ctx.db.item.uid.update(row);
+    keepFor(ctx, m.householdId, `k:${row.key}`, listUid, false);
     joinThere(ctx, row, clientAt);
   },
 );

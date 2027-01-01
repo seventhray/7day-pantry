@@ -920,6 +920,11 @@ msgid "Add"
 msgstr "Toevoegen"
 
 #: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "That isn't an https link."
+msgstr "Dat is geen https-link."
+
+#: screens/AddBox.tsx
 #, python-brace-format
 msgid "{item} was already on the list. It is now {now}, and was {before}."
 msgstr "{item} stond al op de lijst. Het is nu {now} en was {before}."
@@ -961,6 +966,36 @@ msgstr "Sluiten"
 #: screens/Receipt.tsx
 msgid "on list"
 msgstr "op lijst"
+
+#: screens/AddBox.tsx
+msgid "Item name"
+msgstr "Naam van het artikel"
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "Finding…"
+msgstr "Opzoeken…"
+
+#: screens/AddBox.tsx
+#: screens/Stores.tsx
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+#, python-brace-format
+msgid "Buy at {store}"
+msgstr "Kopen bij {store}"
+
+#: screens/AddBox.tsx
+#, python-brace-format
+msgid "{store} will be added to your stores."
+msgstr "{store} wordt aan je winkels toegevoegd."
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "The server opens the page to read its price."
+msgstr "De server opent de pagina om de prijs te lezen."
 
 #: screens/AddBox.tsx
 #, python-brace-format
@@ -2172,6 +2207,10 @@ msgid "The invite code will stop working."
 msgstr "De uitnodigingscode werkt niet meer."
 
 #: screens/Household.tsx
+msgid "Lists only they can see will be deleted."
+msgstr "Lijsten die alleen deze persoon kan zien, worden verwijderd."
+
+#: screens/Household.tsx
 msgid "If they have the calendar link, replace it under Meals, Calendar."
 msgstr "Heeft deze persoon de agendalink? Vervang die dan bij Maaltijden, Agenda."
 
@@ -2440,6 +2479,10 @@ msgstr "Uitloggen"
 #: screens/Household.tsx
 msgid "Leave the household? Your account and recovery code will be deleted, and your devices will be asked to delete their data. Other members keep the household's data."
 msgstr "Het huishouden verlaten? Je account en herstelcode worden verwijderd, en je apparaten worden gevraagd hun gegevens te verwijderen. Andere leden behouden de gegevens van het huishouden."
+
+#: screens/Household.tsx
+msgid "Lists only you can see will be deleted."
+msgstr "Lijsten die alleen jij kunt zien, worden verwijderd."
 
 #: screens/Household.tsx
 msgid "Leave"
@@ -3271,6 +3314,22 @@ msgid "Add a store"
 msgstr "Winkel toevoegen"
 
 #: screens/Lists.tsx
+msgid "Share with"
+msgstr "Delen met"
+
+#: screens/Lists.tsx
+msgid "Everyone"
+msgstr "Iedereen"
+
+#: screens/Lists.tsx
+msgid "Only you"
+msgstr "Alleen jij"
+
+#: screens/Lists.tsx
+msgid "One list must be shared with everyone."
+msgstr "Eén lijst moet met iedereen gedeeld zijn."
+
+#: screens/Lists.tsx
 #, python-brace-format
 msgid "Delete {list}? Items on this list will not be deleted from history."
 msgstr "{list} verwijderen? Artikelen op deze lijst worden niet uit de geschiedenis verwijderd."
@@ -3284,6 +3343,11 @@ msgstr "Naam van de lijst {list}"
 #, python-brace-format
 msgid "Store for {list}"
 msgstr "Winkel voor {list}"
+
+#: screens/Lists.tsx
+#, python-brace-format
+msgid "Shared with: {names}"
+msgstr "Gedeeld met: {names}"
 
 #: screens/Lists.tsx
 msgid "Empty"
@@ -3339,10 +3403,6 @@ msgstr "Boodschappen doen"
 #: screens/Lists.tsx
 msgid "List name"
 msgstr "Naam van de lijst"
-
-#: screens/Lists.tsx
-msgid "Lists are shared with everyone in the household. Rename them in Settings."
-msgstr "Lijsten worden gedeeld met iedereen in het huishouden. Je kunt de namen wijzigen bij Instellingen."
 
 #: screens/Meals.tsx
 #: screens/PlanSheet.tsx
@@ -3987,15 +4047,6 @@ msgid "Source code"
 msgstr "Broncode"
 
 #: screens/Offers.tsx
-#, python-brace-format
-msgid "Buy at {store}"
-msgstr "Kopen bij {store}"
-
-#: screens/Offers.tsx
-msgid "Finding…"
-msgstr "Opzoeken…"
-
-#: screens/Offers.tsx
 msgid "Find"
 msgstr "Opzoeken"
 
@@ -4042,10 +4093,6 @@ msgid "These products have different sizes. Which size is right?"
 msgstr "Deze producten hebben verschillende groottes. Welke is juist?"
 
 #: screens/Offers.tsx
-msgid "The server opens the page to read its price."
-msgstr "De server opent de pagina om de prijs te lezen."
-
-#: screens/Offers.tsx
 #, python-brace-format
 msgid "Paste a {store} product link"
 msgstr "Plak een productlink van {store}"
@@ -4054,10 +4101,6 @@ msgstr "Plak een productlink van {store}"
 #, python-brace-format
 msgid "Product link at {store}"
 msgstr "Productlink bij {store}"
-
-#: screens/Offers.tsx
-msgid "That isn't an https link."
-msgstr "Dat is geen https-link."
 
 #: screens/Offers.tsx
 #: screens/Receipt.tsx
@@ -4140,6 +4183,10 @@ msgstr "{product} bij {store} verwijderen"
 #: screens/Offers.tsx
 msgid "Remove (Undo appears)"
 msgstr "Verwijderen (Ongedaan maken verschijnt)"
+
+#: screens/Offers.tsx
+msgid "Enter a size such as 64 oz or 3 ft."
+msgstr "Voer een maat in, zoals 500 g of 2 m."
 
 #: screens/Offers.tsx
 #, python-brace-format
@@ -5389,10 +5436,6 @@ msgstr "Elke winkel"
 #: screens/Stores.tsx
 msgid "Store name"
 msgstr "Naam van de winkel"
-
-#: screens/Stores.tsx
-msgid "Suggestions"
-msgstr "Suggesties"
 
 #: screens/Stores.tsx
 msgid "Website"

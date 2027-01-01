@@ -39,7 +39,13 @@ export type Item = {
 };
 /** said: only the item's note says so, in words, as items added before 2026-12-24 do. */
 export type ForRecipe = { uid: string; name: string; line: string; said?: boolean };
-export type List = { uid: string; name: string; position: number; storeUid: string };
+export type List = {
+  uid: string;
+  name: string;
+  position: number;
+  storeUid: string;
+  /** The members it is shared with. None: everyone. */ accounts?: string[];
+};
 export type Known = { name: string; count: number; lastAt: number; sectionUid: string };
 export type Member = { identityHex: string; name: string };
 export type Household = { name: string; code: string; id?: string }; // id: absent in a copy saved before 2026-12-22
@@ -338,6 +344,7 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
       paid.set(uid, { itemUid: uid, ...UNPAID, sizeQty: 0, sizeUnit: "", currency: "", ...paid.get(uid), ...change });
   const alias = new Map<string, string>();
   const me = base.members.find(m => m.identityHex === identityHex)?.name ?? "";
+  const withMe = (accounts: string[]) => [...new Set([...(base.account ? [base.account.accountId] : []), ...accounts])];
   const find = (uid: string) => items.find(x => x.uid === (alias.get(uid) ?? uid));
   /** As on the server: part of the same item there, where nothing is lost by it. */
   const joinThere = (x: Item, at: number) => {
@@ -602,18 +609,24 @@ export function applyOps(base: Snapshot, ops: Op[], identityHex: string): Snapsh
     } else if (reducer === "clearChecked") {
       for (let i = items.length - 1; i >= 0; i--)
         if (items[i].listUid === a.listUid && items[i].checked) items.splice(i, 1);
-    } else if (reducer === "addList") {
+    } else if (reducer === "addList" || reducer === "addListFor") {
       if (!lists.some(l => l.uid === a.listUid))
         lists.push({
           uid: str(a.listUid),
           name: str(a.name),
           position: Math.max(-1, ...lists.map(l => l.position)) + 1,
           storeUid: "",
+          ...(reducer === "addListFor" ? { accounts: withMe(a.accounts as string[]) } : {}),
         });
+    } else if (reducer === "shareList") {
+      const l = lists.find(l => l.uid === a.listUid);
+      if (l && (a.everyone || l.accounts || lists.filter(x => !x.accounts).length > 1))
+        l.accounts = a.everyone ? undefined : withMe(a.accounts as string[]);
     } else if (reducer === "renameList") {
       lists = lists.map(l => (l.uid === a.listUid ? { ...l, name: str(a.name) } : l));
     } else if (reducer === "deleteList") {
-      if (lists.length > 1 && lists.some(l => l.uid === a.listUid)) {
+      const gone = lists.find(l => l.uid === a.listUid);
+      if (gone && (gone.accounts || lists.filter(l => !l.accounts).length > 1)) {
         lists = lists.filter(l => l.uid !== a.listUid);
         for (let i = items.length - 1; i >= 0; i--) if (items[i].listUid === a.listUid) items.splice(i, 1);
       }

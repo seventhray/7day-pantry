@@ -259,6 +259,90 @@ check(
   "…also after it was changed",
   (await until(ann2, s => s.includes("Butter"))) && (await until(ann, s => s.includes("Butter"))),
 );
+
+// A list for one person's devices, and then for the other as well
+{
+  const lists = async (p: Page) => {
+    await p.click(".list-name");
+    await p.waitForSelector(".list-pick");
+    return p.$$eval(".list-pick > :nth-child(2)", els => els.map(e => e.textContent).join());
+  };
+  const pick = (p: Page, name: string) =>
+    p.evaluate(
+      n =>
+        [...document.querySelectorAll<HTMLElement>(".list-pick")]
+          .find(b => b.querySelector(":nth-child(2)")?.textContent === n)!
+          .click(),
+      name,
+    );
+  await lists(ann);
+  await tap(ann, "New list");
+  await ann.waitForSelector(".share-with input");
+  check(
+    "a new list asks who to share it with, everyone at first",
+    await ann.$eval(".share-with", e => e.textContent === "Share withBob" && e.querySelector("input")!.checked),
+    await text(ann),
+  );
+  await ann.type("input[aria-label='List name']", "Gifts");
+  await ann.click(".share-with input");
+  await ann.screenshot({ path: SHOTS + "sealed-7-new-list.png" });
+  await audit(ann, "accessibility of a new list", check);
+  await ann.click(".new-list .primary");
+  await until(ann, s => s.includes("Gifts"));
+  await add(ann, "Ring");
+  await until(ann, s => s.includes("Ring"));
+  check(
+    "a list of one's own is on one's other device",
+    await (async () => {
+      for (let i = 0; i < 40; i++) {
+        const l = await lists(ann2);
+        await tap(ann2, "Done");
+        if (l === "Groceries,Gifts") return true;
+        await sleep(200);
+      }
+      return false;
+    })(),
+  );
+  await add(ann, "Butter");
+  await sleep(1500);
+  check("…and not on the other member's", (await lists(bob)) === "Groceries", await text(bob));
+  await bob.screenshot({ path: SHOTS + "sealed-7-not-shared.png" });
+  await tap(bob, "Done");
+  await bob.type(".addbox input", "Rin");
+  await sleep(300);
+  check("…nor suggested there", !/Ring/.test(await text(bob)), await text(bob));
+  for (let i = 0; i < 3; i++) await bob.keyboard.press("Backspace");
+  await lists(ann);
+  check("the lists say who sees it", (await text(ann)).includes("Only you"), await text(ann));
+  await ann.screenshot({ path: SHOTS + "sealed-7-lists.png" });
+  await tap(ann, "Edit lists");
+  await ann.waitForSelector(".share-line");
+  await ann.screenshot({ path: SHOTS + "sealed-7-edit.png" });
+  await tap(ann, "Shared with: Everyone");
+  check(
+    "the last list everyone has says it stays",
+    await until(ann, s => s.includes("One list must be shared with everyone.")),
+  );
+  await tap(ann, "Done");
+  await tap(ann, "Shared with: Only you");
+  await ann.waitForSelector(".share-with input");
+  await ann.click(".share-with input");
+  await sleep(1500);
+  check("shared later, the other member has it", (await lists(bob)) === "Groceries,Gifts", await text(bob));
+  await pick(bob, "Gifts");
+  check("…with what is on it", await until(bob, s => s.includes("Ring")), await text(bob));
+  await ann.click(".share-with input");
+  check(
+    "no longer shared, it leaves that screen",
+    await until(bob, s => !s.includes("Ring") && s.includes("Milk")),
+    await text(bob),
+  );
+  await ann.reload();
+  await inside(ann);
+  await lists(ann);
+  await pick(ann, "Groceries");
+  await until(ann, s => s.includes("Milk"));
+}
 await menu(bob, "Household");
 await menu(ann, "Household");
 check(

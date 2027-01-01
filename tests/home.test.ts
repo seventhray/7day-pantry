@@ -994,11 +994,132 @@ check(
     7: "8e6ffd317cf3b331",
     8: "8e6ffd317cf3b331",
     9: "8e6ffd317cf3b331",
+    10: "8e6ffd317cf3b331",
   } as Record<number, string>;
   check(
     "a fixed log comes out as it always has under these rules",
     OUTCOME[RULES] === h.digest,
     `rules ${RULES}: ${h.digest}, ${words.length} words`,
+  );
+}
+
+// A list for some of the household: who is shown what, and what becomes of it
+{
+  const T0 = 1_800_000_000_000,
+    h = new Home(ID),
+    [a, b, c] = [newKeys(), newKeys(), newKeys()],
+    inv = newSecret("invite"),
+    [L, P] = ["list-0001", "list-0002"];
+  let i = 0;
+  const g = (k: typeof a, who: string, r: string, args: Record<string, unknown>) =>
+    h.apply(change(h, who, k, r, { changeId: `change-${++i}`, clientAt: T0 + i, ...args }, T0 + i * 1000));
+  const ann = (r: string, x: Record<string, unknown>) => g(a, "aa", r, x),
+    names = (view: string, account: string) =>
+      h
+        .view(view, account)
+        .map(x => x.name ?? x.key)
+        .sort()
+        .join();
+  ann(
+    "hello",
+    hello("aa", a, "1", "Ann", "start", undefined, {
+      home: "Home",
+      listUid: L,
+      currency: "USD",
+      measures: "us",
+      mark: MARK,
+    } as any) as any,
+  );
+  ann("invite", { code: inv });
+  g(b, "bb", "hello", hello("bb", b, "2", "Bob", "invite", codeKeys(inv, "invite")) as any);
+  g(c, "cc", "hello", hello("cc", c, "3", "Cat", "invite", codeKeys(inv, "invite")) as any);
+  const add = (listUid: string, n: number, name: string) =>
+    ann("addItemWithUnit", { listUid, itemUid: `item-000${n}`, name, qty: 1, note: "", unit: "" });
+  add(L, 1, "Milk");
+  const made = ann("addListFor", { listUid: P, name: "Party", accounts: ["2", "99"] });
+  add(P, 2, "Cake");
+  add(P, 3, "Milk");
+  check("a list for some is made", !made.refused && h.view("my_lists", "1").length === 2, made.refused);
+  check(
+    "…with whoever made it and the people picked, and nobody who is not here",
+    h
+      .view("my_list_shares", "1")
+      .map(s => s.account)
+      .sort()
+      .join() === "1,2",
+  );
+  check("…they see it", names("my_lists", "2") === "Groceries,Party" && names("my_items", "2") === "Cake,Milk,Milk");
+  check(
+    "…and the others do not, nor its items",
+    names("my_lists", "3") === "Groceries" && names("my_items", "3") === "Milk",
+  );
+  check(
+    "…nor are its items suggested to them, but for what the household knew",
+    names("my_known_items", "3") === "Milk" && names("my_known_items", "1") === "Cake,Milk",
+  );
+  ann("setStorePrice", { name: "Cake", storeUid: "store-001", cents: 500 });
+  ann("addStore", { storeUid: "store-001", kind: "aldi", name: "Aldi" });
+  ann("checkItemAt", { itemUid: "item-0002", checked: true, storeUid: "store-001" });
+  ann("setPrice", { itemUid: "item-0002", cents: 900 });
+  ann("clearChecked", { listUid: P });
+  check(
+    "what was bought there is in their History alone",
+    names("my_last_bought", "2") === "cake" &&
+      names("my_last_bought", "3") === "" &&
+      h.call("itemHistory", { key: "Cake" }, "1").length === 1 &&
+      h.call("itemHistory", { key: "Cake" }, "3").length === 0,
+  );
+  check(
+    "…and so are its prices",
+    names("my_prices", "3") === "" && names("my_store_prices", "3") === "" && names("my_store_prices", "1") === "cake",
+  );
+  const only = ann("shareList", { listUid: L, everyone: false, accounts: [] });
+  check("the last list everyone has stays everyone's", !only.refused && names("my_lists", "3") === "Groceries");
+  ann("deleteList", { listUid: L });
+  check("…and can't be deleted", names("my_lists", "3") === "Groceries");
+  const other = g(c, "cc", "shareList", { listUid: P, everyone: true, accounts: [] });
+  check("who does not see a list can't share it", !other.refused && names("my_lists", "3") === "Groceries");
+  add(P, 4, "Candles");
+  ann("moveItem", { itemUid: "item-0004", listUid: L });
+  check("an item moved to everyone's list is everyone's", names("my_known_items", "3") === "Candles,Milk");
+  ann("renameKnown", { from: "Cake", to: "Torte" });
+  check(
+    "another name for an item stays with them",
+    names("my_known_items", "3") === "Candles,Milk" && names("my_known_items", "2") === "Candles,Milk,Torte",
+  );
+  add(P, 5, "Balloons");
+  const back = Home.from(ID, h.manifest(), n => h.piece(n).text);
+  check("a snapshot keeps who sees what", back.digest === h.digest && back.view("my_lists", "3").length === 1);
+  ann("shareList", { listUid: P, everyone: true, accounts: [] });
+  check(
+    "shared with everyone, its items are everyone's",
+    names("my_lists", "3") === "Groceries,Party" && names("my_known_items", "3").includes("Balloons"),
+  );
+  ann("shareList", { listUid: P, everyone: false, accounts: [] });
+  check(
+    "taken back, it is for one alone",
+    names("my_lists", "2") === "Groceries" && names("my_lists", "1") === "Groceries,Party",
+  );
+  g(b, "bb", "addListFor", { listUid: "list-0003", name: "Gifts", accounts: [] });
+  g(b, "bb", "addItemWithUnit", {
+    listUid: "list-0003",
+    itemUid: "item-0009",
+    name: "Ring",
+    qty: 1,
+    note: "",
+    unit: "",
+  });
+  check(
+    "nobody else sees the list of another",
+    names("my_lists", "1") === "Groceries,Party" && !names("my_known_items", "1").includes("Ring"),
+  );
+  g(b, "bb", "leave", {});
+  check(
+    "who leaves takes the lists nobody else had",
+    !h.db.tables.list!.uid.find("list-0003") &&
+      !h.db.tables.item!.uid.find("item-0009") &&
+      !h.db.tables.knownItem!.iter().some(k => k.name === "Ring") &&
+      !h.db.tables.listShare!.iter().some(s => s.account === "2"),
   );
 }
 

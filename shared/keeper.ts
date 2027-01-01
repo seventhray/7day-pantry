@@ -220,6 +220,8 @@ export const MOVED = [
   "receiptName",
   "alsoCalled",
   "offerPack",
+  "listShare",
+  "keptFor",
 ];
 
 /** When a snapshot is due: after so many changes, and sooner where the household takes up a lot of its room. */
@@ -607,25 +609,37 @@ export class Keeper {
       await store.me(old.me);
     }
     const {
-        ring,
-        keys,
-        log,
-        logs: [first],
-      } = old.me.next,
-      db = old.home.db.tables;
+      ring,
+      keys,
+      log,
+      logs: [first],
+    } = old.me.next;
     if (wire.home()?.pub !== ring.home) await wire.call("startSealed", { home: ring.home, log: first!, rules: RULES });
     for (let i = 0; i < 200 && !(wire.home()?.pub === ring.home && wire.account()); i++) await wait(50);
     const account = wire.account();
     if (wire.home()?.pub !== ring.home || !account) throw new Error("no connection");
-    const home = Home.moved(ring.home, Object.fromEntries([...MOVED, "itemAlias"].map(t => [t, db[t]!.iter()])), {
-      number: "1",
-      name: old.home.say("name"),
-      mark: markOf(ring),
-      calendar: "",
-      people: [{ account, name: h.name }],
-      phones: [{ who: wire.who, account, box: keys.box.pub, sign: keys.sign.pub, label: h.label }],
-      done: [],
-    });
+    // Everyone gets another account there. Lists of others' alone are not this person's to bring along.
+    const rest = Home.from(old.me.home, old.home.manifest(), n => old.home.piece(n).text);
+    rest.onlyFor(old.account);
+    const mine = rest.db.tables,
+      again = (r: Record<string, any>) => ({
+        ...r,
+        ...("accounts" in r ? { accounts: account } : {}),
+        ...("account" in r ? { account, hk: `${r.listUid}|${account}` } : {}),
+      });
+    const home = Home.moved(
+      ring.home,
+      Object.fromEntries([...MOVED, "itemAlias"].map(t => [t, mine[t]!.iter().map(again)])),
+      {
+        number: "1",
+        name: old.home.say("name"),
+        mark: markOf(ring),
+        calendar: "",
+        people: [{ account, name: h.name }],
+        phones: [{ who: wire.who, account, box: keys.box.pub, sign: keys.sign.pub, label: h.label }],
+        done: [],
+      },
+    );
     home.renew({ seq: 1, time: 0, chain: hashOf("moved", ring.home, log), epoch: 1, mark: markOf(ring) });
     const k = new Keeper({ home: ring.home, keys, ring, log, logs: [first!], sure: true }, home, store, on),
       { m, texts } = k.taken();

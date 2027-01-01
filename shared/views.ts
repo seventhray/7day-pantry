@@ -7,6 +7,7 @@ export const VIEWS = [
   "my_members",
   "my_status",
   "my_lists",
+  "my_list_shares",
   "my_items",
   "my_known_items",
   "my_applied_changes",
