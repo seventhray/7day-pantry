@@ -981,6 +981,10 @@ msgid "Suggestions"
 msgstr "추천"
 
 #: screens/AddBox.tsx
+msgid "No product name found. Enter a name."
+msgstr "상품 이름을 찾지 못했습니다. 이름을 입력하세요."
+
+#: screens/AddBox.tsx
 #: screens/Offers.tsx
 #, python-brace-format
 msgid "Buy at {store}"
@@ -995,6 +999,11 @@ msgstr "{store}이(가) 매장에 추가됩니다."
 #: screens/Offers.tsx
 msgid "The server opens the page to read its price."
 msgstr "서버가 페이지를 열어 가격을 읽습니다."
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "The server searches for the product by its number."
+msgstr "서버가 상품 번호로 상품을 검색합니다."
 
 #: screens/AddBox.tsx
 #, python-brace-format

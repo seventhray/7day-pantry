@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.31.1, January 1, 2027
+
+Fixed:
+
+- A pasted link with only a product number, such as walmart.com/ip/730623278, now fills in the product's name, and its size and price when they are found. This works where you add items and under an item's store.
+
 ## 1.31.0, January 1, 2027
 
 New:

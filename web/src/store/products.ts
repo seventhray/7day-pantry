@@ -59,10 +59,12 @@ function aboutStore(uid: string) {
 export async function readPage(
   storeUid: string,
   url: string,
+  /** The link doesn't tell the product's name: a search for its number may, where the page doesn't either. */ named = false,
 ): Promise<{ price: number; title: string; code: string; currency: string }> {
   try {
-    const r = await fetch(`/api/page?${aboutStore(storeUid)}&u=${encodeURIComponent(url)}`, {
+    const r = await fetch(`/api/page?${aboutStore(storeUid)}&u=${encodeURIComponent(url)}${named ? "&name=1" : ""}`, {
       headers: signedIn(),
+      ...(named ? { signal: AbortSignal.timeout(20_000) } : {}),
     });
     const b = await r.json().catch(() => ({}));
     return {

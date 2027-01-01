@@ -8,6 +8,7 @@ import {
   readsPrice,
   kindOfSite,
   siteOfLink,
+  numberInLink,
   inSite,
   productPage as looksLikeProduct,
 } from "../shared/stores.ts";
@@ -103,64 +104,13 @@ async function webOf(storeUid: string, household: string, kind: string): Promise
   return { site, currency: storeCurrency(String(w?.[1] ?? ""), site, String(r?.[0] ?? "")) };
 }
 
-export async function productPage(req: IncomingMessage, res: ServerResponse) {
-  const url = urlOf(req),
-    storeUid = url.searchParams.get("store") ?? "",
-    u = url.searchParams.get("u") ?? "";
-  if (!u.startsWith("https://") || u.length > 600) return json(res, 400, { error: "bad request" });
-  const id = await identityOf(req.headers.authorization);
-  if (!id) return json(res, 401, { error: "not signed in" });
-  const [m] = await sql(`SELECT household_id FROM member WHERE identity = 0x${id}`);
-  const st = m && (saidStore(url.searchParams) ?? (await storeBefore(storeUid, String(m[0]))));
-  if (!st) return json(res, 404, { error: "no such store" });
-  // Any store's page may be tried, but for those that turn tools away: one page, asked for by a member.
-  if (!readsPrice(u)) return json(res, 200, { price: -1 });
-  const kind = kindOfSite(siteOfLink(u)),
-    { currency } = st;
-  const key = `page|${currency === "USD" ? "" : currency + "|"}${u}`,
-    kept = found.get(key);
-  if (kept?.page && Date.now() - kept.at < FRESH_MS) return json(res, 200, kept.page);
-  if (!lookupLeft(String(m[0]))) return json(res, 429, { error: "Too many searches. Try again in a minute." });
-  try {
-    // The same guarded fetch, named honestly: a store that turns tools away keeps its price to itself.
-    const { body, type } = await fetchBytes(PAGE_BASE ? `${PAGE_BASE}?u=${encodeURIComponent(u)}` : u, {
-      timeoutMs: 12000,
-      max: 3 * 1024 * 1024,
-      accept: "text/html",
-      plain: !!PAGE_BASE,
-    });
-    const page = readProductPage(textOf(body, [], type), kind, currency);
-    if (page.price > 0) keep(key, { page });
-    json(res, 200, page);
-  } catch {
-    json(res, 200, kept?.page ?? { price: -1 });
-  }
-}
-
-export async function products(req: IncomingMessage, res: ServerResponse) {
-  const url = urlOf(req),
-    storeUid = url.searchParams.get("store") ?? "",
-    q = (url.searchParams.get("q") ?? "").replace(/\s+/g, " ").trim();
-  if (!has.search) return json(res, 404, NOT_HERE);
-  if (!q || q.length > 120) return json(res, 400, { error: "bad request" });
-  const id = await identityOf(req.headers.authorization);
-  if (!id) return json(res, 401, { error: "not signed in" });
-  const [m] = await sql(`SELECT household_id FROM member WHERE identity = 0x${id}`);
-  const st = m && (saidStore(url.searchParams) ?? (await storeBefore(storeUid, String(m[0]))));
-  if (!st) return json(res, 404, { error: "no such store" });
-  const { kind, site, currency } = st,
-    k = STORE_KINDS[kind];
-  if (!site) return json(res, 200, { hits: [] });
-  const key = `${site}|${currency === "USD" ? "" : currency + "|"}${q.toLowerCase()}`,
-    kept = found.get(key);
-  if (kept?.hits && Date.now() - kept.at < FRESH_MS) return json(res, 200, served(kept.hits, kept.at));
-  // Only searches that reach the search engine count toward the limit.
-  if (!lookupLeft(String(m[0]))) return json(res, 429, { error: "Too many searches. Try again in a minute." });
+/** The products a search finds at a store's website, at most 8. null: the search engine didn't answer. */
+async function search(q: string, kind: string, site: string, currency: string): Promise<Hit[] | null> {
+  const k = STORE_KINDS[kind];
   const r = await fetch(`${SEARXNG}?format=json&q=${encodeURIComponent(`${q} site:${site}`)}`, {
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
-  if (!r?.ok)
-    return kept?.hits ? json(res, 200, served(kept.hits, kept.at)) : json(res, 502, { error: "Search failed." });
+  if (!r?.ok) return null;
   let hits: (Hit & { sure: number })[] = [];
   type Result = { url?: string; title?: string; content?: string; thumbnail?: string; img_src?: string };
   for (const x of ((await r.json()) as { results?: Result[] }).results ?? []) {
@@ -168,7 +118,10 @@ export async function products(req: IncomingMessage, res: ServerResponse) {
       title = String(x.title ?? "")
         .replace(/\s+/g, " ")
         .trim()
-        .replace(/\s*[-|]\s*(Walmart\.com|Sam's Club|Samsclub\.com|BJ's.*|ALDI.*|Amazon\.com.*)$/i, "");
+        .replace(
+          /\s*[-|:]\s*(Walmart(?:\.com| Business)?|Target|Sam's Club|Samsclub\.com|BJ's.*|ALDI.*|Amazon\.com.*)$/i,
+          "",
+        );
     let host = "";
     try {
       host = new URL(u).hostname;
@@ -187,9 +140,86 @@ export async function products(req: IncomingMessage, res: ServerResponse) {
   }
   // Surely products first, and the maybes only when there are none of those.
   if (hits.some(h => h.sure === 2)) hits = hits.filter(h => h.sure === 2);
-  hits = hits.slice(0, 8);
+  return hits.slice(0, 8).map(({ sure: _, ...h }) => h);
+}
+
+/** A link's product by its number there: the one a search finds at the same website under the same number. */
+async function byNumber(link: string, currency: string): Promise<ProductPage | null> {
+  const number = numberInLink(link),
+    site = siteOfLink(link);
+  if (!has.search || !number || !site) return null;
+  const hits = await search(number, kindOfSite(site), site, currency).catch(() => null),
+    hit = hits?.find(h => h.title !== h.url && numberInLink(h.url).toUpperCase() === number.toUpperCase());
+  return hit ? { price: hit.price, title: hit.title, code: "", currency: hit.price > 0 ? currency : "" } : null;
+}
+
+export async function productPage(req: IncomingMessage, res: ServerResponse) {
+  const url = urlOf(req),
+    storeUid = url.searchParams.get("store") ?? "",
+    u = url.searchParams.get("u") ?? "",
+    named = url.searchParams.has("name"); // the link doesn't tell the product's name, and it is asked for too
+  if (!u.startsWith("https://") || u.length > 600) return json(res, 400, { error: "bad request" });
+  const id = await identityOf(req.headers.authorization);
+  if (!id) return json(res, 401, { error: "not signed in" });
+  const [m] = await sql(`SELECT household_id FROM member WHERE identity = 0x${id}`);
+  const st = m && (saidStore(url.searchParams) ?? (await storeBefore(storeUid, String(m[0]))));
+  if (!st) return json(res, 404, { error: "no such store" });
+  // Any store's page may be tried, but for those that turn tools away: one page, asked for by a member.
+  if (!readsPrice(u) && !named) return json(res, 200, { price: -1 });
+  const kind = kindOfSite(siteOfLink(u)),
+    { currency } = st;
+  const key = `page|${currency === "USD" ? "" : currency + "|"}${u}`,
+    kept = found.get(key);
+  if (kept?.page && (kept.page.title || !named) && Date.now() - kept.at < FRESH_MS) return json(res, 200, kept.page);
+  if (!lookupLeft(String(m[0]))) return json(res, 429, { error: "Too many searches. Try again in a minute." });
+  let page: ProductPage | null = null;
+  if (readsPrice(u))
+    try {
+      // The same guarded fetch, named honestly: a store that turns tools away keeps its price to itself.
+      const { body, type } = await fetchBytes(PAGE_BASE ? `${PAGE_BASE}?u=${encodeURIComponent(u)}` : u, {
+        timeoutMs: 12000,
+        max: 3 * 1024 * 1024,
+        accept: "text/html",
+        plain: !!PAGE_BASE,
+      });
+      page = readProductPage(textOf(body, [], type), kind, currency);
+      if (page.price > 0) keep(key, { page });
+    } catch {
+      page = kept?.page ?? null;
+    }
+  if (named && !page?.title) {
+    const found = await byNumber(u, currency);
+    if (found) {
+      page = page && page.price > 0 ? { ...page, title: found.title } : found;
+      keep(key, { page });
+    }
+  }
+  json(res, 200, page ?? { price: -1 });
+}
+
+export async function products(req: IncomingMessage, res: ServerResponse) {
+  const url = urlOf(req),
+    storeUid = url.searchParams.get("store") ?? "",
+    q = (url.searchParams.get("q") ?? "").replace(/\s+/g, " ").trim();
+  if (!has.search) return json(res, 404, NOT_HERE);
+  if (!q || q.length > 120) return json(res, 400, { error: "bad request" });
+  const id = await identityOf(req.headers.authorization);
+  if (!id) return json(res, 401, { error: "not signed in" });
+  const [m] = await sql(`SELECT household_id FROM member WHERE identity = 0x${id}`);
+  const st = m && (saidStore(url.searchParams) ?? (await storeBefore(storeUid, String(m[0]))));
+  if (!st) return json(res, 404, { error: "no such store" });
+  const { kind, site, currency } = st;
+  if (!site) return json(res, 200, { hits: [] });
+  const key = `${site}|${currency === "USD" ? "" : currency + "|"}${q.toLowerCase()}`,
+    kept = found.get(key);
+  if (kept?.hits && Date.now() - kept.at < FRESH_MS) return json(res, 200, served(kept.hits, kept.at));
+  // Only searches that reach the search engine count toward the limit.
+  if (!lookupLeft(String(m[0]))) return json(res, 429, { error: "Too many searches. Try again in a minute." });
+  const hits = await search(q, kind, site, currency);
+  if (!hits)
+    return kept?.hits ? json(res, 200, served(kept.hits, kept.at)) : json(res, 502, { error: "Search failed." });
   // An empty answer is not kept: the search engine sometimes returns nothing on a bad minute.
-  if (hits.length) keep(key, { hits: hits.map(({ sure: _, ...h }) => h) });
+  if (hits.length) keep(key, { hits });
   json(res, 200, served(hits, Date.now()));
 }
 

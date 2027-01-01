@@ -986,6 +986,10 @@ msgid "Suggestions"
 msgstr "اقتراحات"
 
 #: screens/AddBox.tsx
+msgid "No product name found. Enter a name."
+msgstr "لم يُعثر على اسم المنتج. أدخل اسمًا."
+
+#: screens/AddBox.tsx
 #: screens/Offers.tsx
 #, python-brace-format
 msgid "Buy at {store}"
@@ -1000,6 +1004,11 @@ msgstr "ستتم إضافة {store} إلى متاجرك."
 #: screens/Offers.tsx
 msgid "The server opens the page to read its price."
 msgstr "يفتح الخادم الصفحة لقراءة سعرها."
+
+#: screens/AddBox.tsx
+#: screens/Offers.tsx
+msgid "The server searches for the product by its number."
+msgstr "يبحث الخادم عن المنتج برقمه."
 
 #: screens/AddBox.tsx
 #, python-brace-format

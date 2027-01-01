@@ -13,6 +13,7 @@ import { CloseIcon, PlusIcon } from "./icons.tsx";
 import { itemName, itemsIn } from "../../../shared/link-name.ts";
 import { storeOfLink } from "../../../shared/known-stores.ts";
 import { readPastedLink, readsPrice } from "../../../shared/stores.ts";
+import { searched, useLinkProduct } from "../link-product.ts";
 import { saveProduct } from "../save-product.ts";
 import { Sheet } from "./Sheet.tsx";
 import { along, t } from "../words.ts";
@@ -105,7 +106,7 @@ export function AddBox({
     else setLast(name);
   };
   /** A product's link: its item on the list, with the product and its price at the link's store. */
-  const addLinked = (said: string, product: string) => {
+  const addLinked = (said: string, product: string, cents: number) => {
     const at = link && storeOfLink(link.url, d.stores);
     if (!link || !at || !said.trim()) return;
     const c = called(d.also, known, asSpelled(d, said.trim())),
@@ -115,7 +116,7 @@ export function AddBox({
     if (!same) S.addItem(listUid, asSpelled(d, said.trim()), 1, "", "");
     saveProduct(
       d.storePrices.filter(p => p.key === c.key && p.storeUid === store.uid),
-      { name, store, product: product || name, url: link.url, cents: -1 },
+      { name, store, product: product || name, url: link.url, cents },
     );
     if (!d.options.some(o => o.key === c.key && o.storeUid === store.uid)) S.linkOption(name, store.uid, "", "");
     setText("");
@@ -265,28 +266,12 @@ function LinkedItem({
   link: { url: string; product: string };
   form: React.Ref<HTMLFormElement>;
   known: S.Known[];
-  onAdd: (name: string, product: string) => void;
+  onAdd: (name: string, product: string, cents: number) => void;
 }) {
   const d = S.useList();
   const at = storeOfLink(link.url, d.stores);
-  const [title, setTitle] = useState("");
-  const product = link.product || title;
+  const { product, cents, busy } = useLinkProduct(link, at?.store?.uid ?? "");
   const [typed, setTyped] = useState<string | null>(null); // until someone edits the name, it follows the product
-  const [busy, setBusy] = useState(false);
-  // A short link says nothing of its product: its page does.
-  useEffect(() => {
-    if (link.product || !readsPrice(link.url)) return;
-    let gone = false;
-    setBusy(true);
-    void S.readPage(at?.store?.uid ?? "", link.url).then(r => {
-      if (gone) return;
-      setTitle(r.title);
-      setBusy(false);
-    });
-    return () => {
-      gone = true;
-    };
-  }, [link.url]);
   const name = typed ?? itemName(product);
   const others = [
     itemName(product),
@@ -301,7 +286,7 @@ function LinkedItem({
       className="paste"
       onSubmit={e => {
         e.preventDefault();
-        onAdd(name, product);
+        onAdd(name, product, cents);
       }}
     >
       <label>
@@ -323,6 +308,11 @@ function LinkedItem({
           ))}
         </div>
       )}
+      {!product && !busy && typed === null && (
+        <p className="muted small-note" role="status">
+          {t("No product name found. Enter a name.")}
+        </p>
+      )}
       <p className="muted small-note">
         {at?.store
           ? rich("Buy at {store}", { store: <Typed>{at.store.name}</Typed> })
@@ -330,6 +320,9 @@ function LinkedItem({
       </p>
       {d.sealed && readsPrice(link.url) && (
         <p className="muted small-note">{t("The server opens the page to read its price.")}</p>
+      )}
+      {d.sealed && searched(link) && (
+        <p className="muted small-note">{t("The server searches for the product by its number.")}</p>
       )}
       <button className="primary small" disabled={!name.trim()}>
         {t("Add")}

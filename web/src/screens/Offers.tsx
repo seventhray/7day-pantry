@@ -8,6 +8,7 @@ import { searchLink, readPastedLink, domainOf } from "../../../shared/stores.ts"
 import { has } from "../extras.ts";
 import { money, plain, readPrice, about, perUnit, sizeText } from "../format.ts";
 import { keyOf } from "../parse.ts";
+import { searched, useLinkProduct } from "../link-product.ts";
 import { oneSize, saveProduct } from "../save-product.ts";
 import * as S from "../store.ts";
 import type { Store } from "../store.ts";
@@ -104,13 +105,11 @@ export function StoreOption({
   const [pastedName, setPastedName] = useState("");
   const [nameEdited, setNameEdited] = useState(false); // until someone edits the name, it follows the link
   const link = readPastedLink(pasted);
-  const onPaste = (v: string) => {
-    setPasted(v);
-    if (!nameEdited) setPastedName(readPastedLink(v)?.product ?? "");
-  };
+  const linked = useLinkProduct(link, store.uid);
+  const productName = nameEdited ? pastedName : linked.product;
   const savePasted = () => {
     if (!link) return;
-    addProduct(upTo(pastedName.trim() || link.product || name, 160), link.url, -1);
+    addProduct(upTo(productName.trim() || linked.product || name, 160), link.url, linked.cents);
     setPasting(false);
     setPasted("");
     setPastedName("");
@@ -255,7 +254,13 @@ export function StoreOption({
           </div>
         </div>
       )}
-      {pasting && d.sealed && <p className="muted small-note">{t("The server opens the page to read its price.")}</p>}
+      {pasting && d.sealed && (
+        <p className="muted small-note">
+          {link && searched(link)
+            ? t("The server searches for the product by its number.")
+            : t("The server opens the page to read its price.")}
+        </p>
+      )}
       {pasting && (
         <form
           className="paste"
@@ -266,7 +271,7 @@ export function StoreOption({
         >
           <input
             value={pasted}
-            onChange={e => onPaste(e.target.value)}
+            onChange={e => setPasted(e.target.value)}
             placeholder={t("Paste a {store} product link", { store: store.name })}
             aria-label={t("Product link at {store}", { store: store.name })}
             inputMode="url"
@@ -279,17 +284,17 @@ export function StoreOption({
           )}
           {link && (
             <input
-              value={pastedName}
+              value={productName}
               onChange={e => {
                 setPastedName(e.target.value);
                 setNameEdited(true);
               }}
-              placeholder={name}
+              placeholder={linked.busy ? t("Finding…") : name}
               maxLength={160}
               aria-label={t("Product name")}
             />
           )}
-          <button className="primary small" disabled={!link} aria-label={t("Save link")}>
+          <button className="primary small" disabled={!link || linked.busy} aria-label={t("Save link")}>
             {t("Save")}
           </button>
         </form>

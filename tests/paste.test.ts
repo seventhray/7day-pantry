@@ -1,7 +1,7 @@
 // Pasted product links: npx tsx tests/paste.test.ts
 import { storeOfLink } from "../shared/known-stores.ts";
 import { itemName, itemsIn } from "../shared/link-name.ts";
-import { readPastedLink, readsPrice } from "../shared/stores.ts";
+import { numberInLink, readPastedLink, readsPrice } from "../shared/stores.ts";
 let failed = 0;
 const eq = (input: string, want: { url: string; product: string } | null) => {
   const got = readPastedLink(input),
@@ -70,4 +70,12 @@ is("any other website", of("https://www.corner-shop.example.com/p/1"), [
 ]);
 is("the page of a short link may be read", readsPrice("https://a.co/d/3xYz9"), true);
 is("…and no search page", readsPrice("https://www.amazon.com/s?k=milk"), false);
+for (const [url, number] of [
+  ["https://www.walmart.com/ip/730623278?from=12345678", "730623278"],
+  ["https://www.target.com/p/-/A-13276134", "13276134"],
+  ["https://www.amazon.com/dp/B00ABC1234/ref=sr_1_1", "B00ABC1234"],
+  ["https://www.corner-shop.example/p/milk-2", ""],
+  ["https://a.co/d/3xYz9", ""],
+] as const)
+  is(`the number in ${url}`, numberInLink(url), number);
 process.exit(failed ? 1 : 0);

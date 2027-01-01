@@ -111,6 +111,22 @@ export function readsPrice(url: string): boolean {
   }
 }
 /**
+ * The product's number at its store, from its link: "730623278" for ".../ip/730623278", "" when there is none. It finds
+ * the product's name where neither the link nor its page tells it.
+ */
+export function numberInLink(url: string): string {
+  try {
+    const path = new URL(url).pathname;
+    return (
+      path.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?![A-Z0-9])/i)?.[1] ??
+      path.match(/(?<![A-Za-z0-9])\d{6,14}(?![A-Za-z0-9])/g)?.slice(-1)[0] ??
+      ""
+    );
+  } catch {
+    return "";
+  }
+}
+/**
  * Whether a page found at a website is likely a product's, by its address: 2 surely, 1 maybe, 0 no (a search, a
  * category, help).
  */

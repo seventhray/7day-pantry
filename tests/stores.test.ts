@@ -74,6 +74,20 @@ const searx = http.createServer((req, res) => {
   }
   asked = new URL(req.url ?? "", "http://x").searchParams.get("q") ?? "";
   res.setHeader("content-type", "application/json");
+  // A product's number, as the search engines answer it: another product first, and the store's other website
+  if (asked.includes("730623278"))
+    return void res.end(
+      JSON.stringify({
+        results: [
+          { url: "https://www.walmart.com/ip/Other-Cable/999999999", title: "Other Cable - Walmart.com" },
+          {
+            url: "https://www.walmart.com/ip/onn-3ft-Micro-USB-to-USB-Charging-Cable-Black/730623278",
+            title: "onn 3ft Micro-USB to USB Charging Cable, Black - Walmart.com",
+            content: "Now $4.88",
+          },
+        ],
+      }),
+    );
   res.end(
     JSON.stringify({
       results: [
@@ -915,10 +929,52 @@ try {
     await sizeNow(),
   );
   await click(ann, "Done");
+  // A link with only the product's number, at a store whose pages turn tools away
+  pageAsked = "";
+  await paste("https://www.walmart.com/ip/730623278");
+  check(
+    "a link with only a number gets its name from a search",
+    await waitFor(async () => (await itsName()) === "onn 3ft Micro-USB to USB Charging Cable"),
+    await itsName(),
+  );
+  check("…for the number at that store", asked === "730623278 site:walmart.com" && !pageAsked, asked + pageAsked);
+  await ann.screenshot({ path: SHOTS + "m4-12-paste-number.png" });
+  await click(ann, "Add", ".sheet .paste button");
+  await until(ann, s => s.includes("onn 3ft Micro-USB"));
+  await edit(ann, "onn 3ft Micro-USB to USB Charging Cable");
+  await until(ann, s => s.includes("Buy at"));
+  const cableOffer = () =>
+    ann.evaluate(() => {
+      const li = [...document.querySelectorAll(".storeopt")].find(e => e.textContent?.includes("Walmart"))!;
+      return [...li.querySelectorAll<HTMLInputElement>(".offer input")].map(i => i.value).join("|");
+    });
+  check("…with its price", await waitFor(async () => /4\.88/.test(await cableOffer())), await cableOffer());
+  await click(ann, "Done");
+  // The same link under an item that is there
+  await edit(ann, "Great Value Rolled Oats");
+  await until(ann, s => s.includes("Buy at"));
+  await ann.evaluate(() => {
+    const li = [...document.querySelectorAll(".storeopt")].find(e => e.textContent?.includes("Walmart"))!;
+    [...li.querySelectorAll("button")].find(b => b.textContent === "Paste link")!.click();
+  });
+  await ann.waitForSelector("input[aria-label='Product link at Walmart']");
+  await ann.type("input[aria-label='Product link at Walmart']", "https://www.walmart.com/ip/730623278");
+  const productName = () =>
+    ann.$eval("input[aria-label='Product name']", e => (e as HTMLInputElement).value).catch(() => "");
+  check(
+    "…and names the product under an item too",
+    await waitFor(async () => (await productName()) === "onn 3ft Micro-USB to USB Charging Cable, Black"),
+    await productName(),
+  );
+  await click(ann, "Done");
   await paste("https://www.target.com/p/-/A-730623278");
   check(
     "a store the household doesn't have is to be added",
     await until(ann, s => s.includes("Target will be added to your stores.")),
+  );
+  check(
+    "…and a product at another store with the same number isn't this one",
+    (await until(ann, s => s.includes("Target will be added"))) && (await itsName()) !== "Other Cable",
   );
   await click(ann, "Done");
   await until(ann, s => !s.includes("Add to Groceries"));
