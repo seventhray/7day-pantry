@@ -92,7 +92,7 @@ async function reads(languages: string[], photo: string, script: Script, wants: 
   await later(p);
   await until(s => s.includes("Groceries"));
   if (pick) {
-    const its = "select[aria-label='Additional receipt language']";
+    const its = "select[aria-label='Additional script recognition']";
     await press("More");
     await p.waitForSelector(".menu-item");
     await p.evaluate(() =>

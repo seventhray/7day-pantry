@@ -762,7 +762,7 @@ msgid "Improve a translation"
 msgstr ""
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
+msgid "Additional script recognition"
 msgstr ""
 
 #: screens/Access.tsx
@@ -772,7 +772,7 @@ msgstr ""
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
+msgid "This device also reads receipts in this script. The download is {size} MB."
 msgstr ""
 
 #: screens/Access.tsx
@@ -826,7 +826,7 @@ msgid "Restart to apply"
 msgstr ""
 
 #: screens/Access.tsx
-msgid "+ button position"
+msgid "\"Add Item\" button position"
 msgstr ""
 
 #: screens/Access.tsx
@@ -2061,7 +2061,7 @@ msgid "Your name"
 msgstr ""
 
 #: screens/Household.tsx
-msgid "People"
+msgid "Members"
 msgstr ""
 
 #: screens/Household.tsx
@@ -2142,7 +2142,7 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr ""
 
 #: screens/Household.tsx
-msgid "Invite a member"
+msgid "Invite household member"
 msgstr ""
 
 #: screens/Household.tsx
@@ -2258,7 +2258,7 @@ msgid "Create recovery code"
 msgstr ""
 
 #: screens/Household.tsx
-msgid "Other devices"
+msgid "Devices"
 msgstr ""
 
 #: screens/Household.tsx
@@ -3880,7 +3880,7 @@ msgid "Report a problem or suggest an improvement"
 msgstr ""
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
+msgid "Issues or suggestions"
 msgstr ""
 
 #: screens/Menu.tsx

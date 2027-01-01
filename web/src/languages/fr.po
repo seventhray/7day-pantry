@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "Améliorer une traduction"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "Langue supplémentaire des tickets"
+msgid "Additional script recognition"
+msgstr "Reconnaissance d’une autre écriture"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "Aucune"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "Cet appareil lit aussi les tickets dans cette langue. Le téléchargement est de {size} Mo."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "Cet appareil lit aussi les tickets dans cette écriture. Le téléchargement est de {size} Mo."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "Redémarrer pour appliquer"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "Position du bouton +"
+msgid "\"Add Item\" button position"
+msgstr "Position du bouton « Ajouter un article »"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2118,8 +2118,8 @@ msgid "Your name"
 msgstr "Votre nom"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "Personnes"
+msgid "Members"
+msgstr "Membres"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2199,8 +2199,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "Les administrateurs peuvent inviter et retirer des personnes, et supprimer le foyer."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "Inviter un membre"
+msgid "Invite household member"
+msgstr "Inviter un membre du foyer"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2315,8 +2315,8 @@ msgid "Create recovery code"
 msgstr "Créer un code de récupération"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "Autres appareils"
+msgid "Devices"
+msgstr "Appareils"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3937,8 +3937,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "Signalez un problème ou proposez une amélioration"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "Ce que vous avez fait, ce que vous attendiez et ce qui s'est passé"
+msgid "Issues or suggestions"
+msgstr "Problèmes ou suggestions"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

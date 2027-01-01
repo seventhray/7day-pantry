@@ -76,7 +76,7 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
         {t("Your name")}
         <RenameField own value={d.me?.name ?? ""} onSave={v => void act(S.renameMe(v))} />
       </label>
-      <h3>{t("People")}</h3>
+      <h3>{t("Members")}</h3>
       <ul className="plainlist people">
         {people.map(p => (
           <li key={p.accountId}>
@@ -156,7 +156,7 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
       {people.length > 1 && (
         <p className="muted small-note">{t("Admins can invite and remove people, and delete the household.")}</p>
       )}
-      <h3>{t("Invite a member")}</h3>
+      <h4>{t("Invite household member")}</h4>
       {joining ? (
         <>
           <p className="muted">{t("Scan with a camera to join. On iPhone, add the app to the home screen first.")}</p>
@@ -293,7 +293,7 @@ export function HouseholdSheet({ onClose }: { onClose: () => void }) {
           )}
         </>
       )}
-      {(d.sealed || others.length > 0) && <h3>{t("Other devices")}</h3>}
+      {(d.sealed || others.length > 0) && <h3>{t("Devices")}</h3>}
       {d.sealed && <AddDevice onError={setError} />}
       {others.length > 0 && (
         <>

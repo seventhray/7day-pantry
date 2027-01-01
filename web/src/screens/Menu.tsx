@@ -347,7 +347,7 @@ export function FeedbackSheet({ onClose }: { onClose: () => void }) {
           onChange={e => setText(e.target.value)}
           rows={6}
           maxLength={S.feedbackMax()}
-          placeholder={t("What you did, what you expected, and what happened")}
+          placeholder={t("Issues or suggestions")}
         />
       </label>
       <label>

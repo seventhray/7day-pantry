@@ -49,11 +49,11 @@ function ReceiptLanguage() {
   const [script, set] = useState(receiptScript);
   return (
     <>
-      <h3>{t("Additional receipt language")}</h3>
+      <h3>{t("Additional script recognition")}</h3>
       <select
         className="whole"
         value={script ?? ""}
-        aria-label={t("Additional receipt language")}
+        aria-label={t("Additional script recognition")}
         onChange={e => {
           pickReceiptScript(e.target.value as Script | "");
           set(receiptScript());
@@ -68,7 +68,7 @@ function ReceiptLanguage() {
       </select>
       {script && S.phoneReads() && (
         <p className="muted small-note">
-          {t("This device also reads receipts in this language. The download is {size} MB.", {
+          {t("This device also reads receipts in this script. The download is {size} MB.", {
             size: megabytes(script) - megabytes(null),
           })}
         </p>
@@ -164,11 +164,11 @@ function ButtonSpot() {
   const spot = useSpot();
   return (
     <>
-      <h3>{t("+ button position")}</h3>
+      <h3>{t('"Add Item" button position')}</h3>
       <select
         className="whole"
         value={spot}
-        aria-label={t("+ button position")}
+        aria-label={t('"Add Item" button position')}
         onChange={e => setSpot(e.target.value as Spot)}
       >
         {Object.entries(SPOT_NAMES).map(([s, name]) => (

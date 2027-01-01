@@ -318,7 +318,7 @@ async function use(readable: boolean) {
     await sleep(500);
     await tap(a, "Plan", ".bottombar button");
     await menu(a, "Household");
-    await until(a, s => s.includes("Invite a member"));
+    await until(a, s => s.includes("Invite household member"));
     if (!readable) await tap(a, "Create invite code");
     await until(a, s => /Code\s*[A-Z2-9]{4}-/.test(s));
     const code = (await text(a)).match(/Code\s*((?:[A-Z2-9]{4}-)+[A-Z2-9]{4})/)![1]!.replace(/-/g, "");

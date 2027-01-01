@@ -875,26 +875,26 @@ await ann.focus("button.fab");
 await ann.keyboard.press("ArrowRight");
 check("arrow keys move it too", (await fab()).spot === "br");
 await menu(ann, "Language and Accessibility");
-await until(ann, s => s.includes("+ button position"));
+await until(ann, s => s.includes('"Add Item" button position'));
 check(
   "Language and Accessibility has the languages, text size and + button, in that order",
-  /^Language and Accessibility\s*Done\s*Language[\s\S]*Additional receipt language[\s\S]*Text size: 100%[\s\S]*\+ button position/.test(
+  /^Language and Accessibility\s*Done\s*Language[\s\S]*Additional script recognition[\s\S]*Text size: 100%[\s\S]*"Add Item" button position/.test(
     await ann.$eval(".sheet", e => (e as HTMLElement).innerText),
   ),
   await ann.$eval(".sheet", e => (e as HTMLElement).innerText.slice(0, 600)),
 );
-await ann.$eval("select[aria-label='+ button position']", e => e.scrollIntoView({ block: "center" }));
+await ann.$eval("select[aria-label*='button position']", e => e.scrollIntoView({ block: "center" }));
 await ann.screenshot({ path: SHOTS + "11-fab-settings.png" });
-await ann.select("select[aria-label='+ button position']", "tl");
+await ann.select("select[aria-label*='button position']", "tl");
 await clickText(ann, "Done");
-await until(ann, s => !s.includes("+ button position"));
+await until(ann, s => !s.includes('"Add Item" button position'));
 f = await fab();
 check("…and so does its setting, without dragging", f.spot === "tl" && f.x < 60, JSON.stringify(f));
 await menu(ann, "Language and Accessibility");
-await until(ann, s => s.includes("+ button position"));
-await ann.select("select[aria-label='+ button position']", "br");
+await until(ann, s => s.includes('"Add Item" button position'));
+await ann.select("select[aria-label*='button position']", "br");
 await clickText(ann, "Done");
-await until(ann, s => !s.includes("+ button position"));
+await until(ann, s => !s.includes('"Add Item" button position'));
 await ann.screenshot({ path: SHOTS + "11-fab.png" });
 
 // Rows stay put under the finger
@@ -2062,7 +2062,7 @@ check(
       (document.querySelector(".sheet") as HTMLElement).innerText,
     ),
   )) &&
-    !/Find duplicates|Test features|First day of the week|Text size|button position|receipt language/.test(
+    !/Find duplicates|Test features|First day of the week|Text size|button position|script recognition/.test(
       await text(bob),
     ),
   (await text(bob)).slice(0, 400),
@@ -2357,7 +2357,7 @@ check("…until OK", await until(ann, s => !s.includes("New sign-in to your acco
 await menu(spare, "Household");
 check(
   "the new phone is the admin, and lists the old one",
-  await untilSheet(spare, s => s.includes("Other devices") && s.includes("Delete household")),
+  await untilSheet(spare, s => s.includes("Devices") && s.includes("Delete household")),
 );
 await clickText(spare, "Delete household");
 await sleep(200);

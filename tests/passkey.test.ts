@@ -104,7 +104,7 @@ const household = async (p: Page) => {
   await p.evaluate(() =>
     ([...document.querySelectorAll(".menu-item")].find(b => /^Household/.test(b.textContent!)) as HTMLElement)?.click(),
   );
-  await until(p, s => s.includes("Invite a member"));
+  await until(p, s => s.includes("Invite household member"));
 };
 
 // Whoever has a passkey has no other copy of its code: if either of these moves, every passkey there is stops working.

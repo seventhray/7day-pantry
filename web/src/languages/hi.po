@@ -820,8 +820,8 @@ msgid "Improve a translation"
 msgstr "अनुवाद सुधारें"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "रसीदों की दूसरी भाषा"
+msgid "Additional script recognition"
+msgstr "दूसरी लिपि की पहचान"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -830,8 +830,8 @@ msgstr "कोई नहीं"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "यह डिवाइस इस भाषा की रसीदें भी पढ़ता है। डाउनलोड {size} MB का है।"
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "यह डिवाइस इस लिपि की रसीदें भी पढ़ता है। डाउनलोड {size} MB का है।"
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -884,8 +884,8 @@ msgid "Restart to apply"
 msgstr "लागू करने के लिए रीस्टार्ट करें"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "+ बटन की स्थिति"
+msgid "\"Add Item\" button position"
+msgstr "\"आइटम जोड़ें\" बटन की स्थिति"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2119,8 +2119,8 @@ msgid "Your name"
 msgstr "आपका नाम"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "लोग"
+msgid "Members"
+msgstr "सदस्य"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2200,8 +2200,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "एडमिन लोगों को न्योता दे सकते हैं, उन्हें हटा सकते हैं और परिवार मिटा सकते हैं।"
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "सदस्य को न्योता दें"
+msgid "Invite household member"
+msgstr "परिवार के सदस्य को न्योता दें"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2316,8 +2316,8 @@ msgid "Create recovery code"
 msgstr "रिकवरी कोड बनाएँ"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "अन्य डिवाइस"
+msgid "Devices"
+msgstr "डिवाइस"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3938,8 +3938,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "समस्या बताएँ या सुझाव दें"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "आपने क्या किया, आप क्या चाहते थे, और क्या हुआ"
+msgid "Issues or suggestions"
+msgstr "समस्याएँ या सुझाव"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "Cải thiện bản dịch"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "Ngôn ngữ hóa đơn bổ sung"
+msgid "Additional script recognition"
+msgstr "Nhận dạng chữ viết bổ sung"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "Không có"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "Thiết bị này cũng đọc hóa đơn bằng ngôn ngữ này. Dung lượng tải là {size} MB."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "Thiết bị này cũng đọc hóa đơn bằng chữ viết này. Dung lượng tải là {size} MB."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "Khởi động lại để áp dụng"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "Vị trí nút +"
+msgid "\"Add Item\" button position"
+msgstr "Vị trí nút \"Thêm món\""
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2109,8 +2109,8 @@ msgid "Your name"
 msgstr "Tên của bạn"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "Mọi người"
+msgid "Members"
+msgstr "Thành viên"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2189,8 +2189,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "Quản trị viên có thể mời và xóa người, và xóa gia đình."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "Mời thành viên"
+msgid "Invite household member"
+msgstr "Mời thành viên gia đình"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2305,8 +2305,8 @@ msgid "Create recovery code"
 msgstr "Tạo mã khôi phục"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "Thiết bị khác"
+msgid "Devices"
+msgstr "Thiết bị"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3904,8 +3904,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "Báo vấn đề hoặc đề xuất cải tiến"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "Bạn đã làm gì, bạn mong đợi gì và điều gì đã xảy ra"
+msgid "Issues or suggestions"
+msgstr "Vấn đề hoặc đề xuất"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

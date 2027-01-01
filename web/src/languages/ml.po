@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "വിവർത്തനം മെച്ചപ്പെടുത്തുക"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "ബില്ലിനുള്ള അധിക ഭാഷ"
+msgid "Additional script recognition"
+msgstr "അധിക ലിപി തിരിച്ചറിയൽ"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "ഒന്നുമില്ല"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "ഈ ഉപകരണം ഈ ഭാഷയിലുള്ള ബില്ലുകളും വായിക്കും. ഡൗൺലോഡ് {size} MB ആണ്."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "ഈ ഉപകരണം ഈ ലിപിയിലുള്ള ബില്ലുകളും വായിക്കും. ഡൗൺലോഡ് {size} MB ആണ്."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "നടപ്പാക്കാൻ വീണ്ടും തുറക്കുക"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "+ ബട്ടണിന്റെ സ്ഥാനം"
+msgid "\"Add Item\" button position"
+msgstr "\"ഇനം ചേർക്കുക\" ബട്ടണിന്റെ സ്ഥാനം"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2118,8 +2118,8 @@ msgid "Your name"
 msgstr "നിങ്ങളുടെ പേര്"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "ആളുകൾ"
+msgid "Members"
+msgstr "അംഗങ്ങൾ"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2199,8 +2199,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "അഡ്മിന്മാർക്ക് ആളുകളെ ക്ഷണിക്കാനും നീക്കാനും കുടുംബം ഇല്ലാതാക്കാനും കഴിയും."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "അംഗത്തെ ക്ഷണിക്കുക"
+msgid "Invite household member"
+msgstr "കുടുംബാംഗത്തെ ക്ഷണിക്കുക"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2315,8 +2315,8 @@ msgid "Create recovery code"
 msgstr "റിക്കവറി കോഡ് ഉണ്ടാക്കുക"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "മറ്റ് ഉപകരണങ്ങൾ"
+msgid "Devices"
+msgstr "ഉപകരണങ്ങൾ"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3937,8 +3937,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "പ്രശ്നം അറിയിക്കുക അല്ലെങ്കിൽ മെച്ചപ്പെടുത്താൻ നിർദ്ദേശിക്കുക"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "നിങ്ങൾ എന്തു ചെയ്തു, എന്തു പ്രതീക്ഷിച്ചു, എന്തു സംഭവിച്ചു"
+msgid "Issues or suggestions"
+msgstr "പ്രശ്നങ്ങൾ അല്ലെങ്കിൽ നിർദ്ദേശങ്ങൾ"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

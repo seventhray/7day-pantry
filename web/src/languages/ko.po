@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "번역 개선하기"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "추가 영수증 언어"
+msgid "Additional script recognition"
+msgstr "추가 문자 인식"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "없음"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "이 기기에서 이 언어로 된 영수증도 읽습니다. 다운로드 크기는 {size}MB입니다."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "이 기기에서 이 문자로 된 영수증도 읽습니다. 다운로드 크기는 {size}MB입니다."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "다시 시작하여 적용"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "+ 버튼 위치"
+msgid "\"Add Item\" button position"
+msgstr "\"품목 추가\" 버튼 위치"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2109,7 +2109,7 @@ msgid "Your name"
 msgstr "내 이름"
 
 #: screens/Household.tsx
-msgid "People"
+msgid "Members"
 msgstr "구성원"
 
 #: screens/Household.tsx
@@ -2189,8 +2189,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "관리자는 구성원을 초대하거나 내보내고 가족 그룹을 삭제할 수 있습니다."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "구성원 초대"
+msgid "Invite household member"
+msgstr "가족 그룹 구성원 초대"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2305,8 +2305,8 @@ msgid "Create recovery code"
 msgstr "복구 코드 만들기"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "다른 기기"
+msgid "Devices"
+msgstr "기기"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3904,8 +3904,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "문제를 신고하거나 개선 사항을 제안하세요"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "무엇을 했는지, 무엇을 기대했는지, 무슨 일이 있었는지"
+msgid "Issues or suggestions"
+msgstr "문제 또는 제안"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

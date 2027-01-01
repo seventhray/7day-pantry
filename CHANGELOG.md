@@ -5,6 +5,12 @@ The newest version is at the top. About, in the app's More menu, shows which one
 The first number goes up when people who run a server have to do something by hand. The second goes up for something new, and the third for
 fixes only. The Android app has a number of its own, as it shows whatever version the server has.
 
+## 1.29.1, January 1, 2027
+
+Changed:
+
+- Clearer names in Household, in Language and Accessibility and in Send feedback: "Members", "Invite household member", "Devices", "Add Item" button position, "Additional script recognition" and "Issues or suggestions".
+
 ## 1.29.0, December 30, 2026
 
 New:

@@ -820,8 +820,8 @@ msgid "Improve a translation"
 msgstr "Çeviriyi iyileştir"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "Ek fiş dili"
+msgid "Additional script recognition"
+msgstr "Ek yazı tanıma"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -830,8 +830,8 @@ msgstr "Yok"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "Bu cihaz bu dildeki fişleri de okur. İndirme boyutu {size} MB."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "Bu cihaz bu yazıdaki fişleri de okur. İndirme boyutu {size} MB."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -884,8 +884,8 @@ msgid "Restart to apply"
 msgstr "Uygulamak için yeniden başlat"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "+ düğmesinin konumu"
+msgid "\"Add Item\" button position"
+msgstr "\"Öğe ekle\" düğmesinin konumu"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2119,8 +2119,8 @@ msgid "Your name"
 msgstr "Adınız"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "Kişiler"
+msgid "Members"
+msgstr "Üyeler"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2200,8 +2200,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "Yöneticiler üye davet edip çıkarabilir ve haneyi silebilir."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "Üye davet et"
+msgid "Invite household member"
+msgstr "Hane üyesi davet et"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2316,8 +2316,8 @@ msgid "Create recovery code"
 msgstr "Kurtarma kodu oluştur"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "Diğer cihazlar"
+msgid "Devices"
+msgstr "Cihazlar"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3938,8 +3938,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "Sorun bildirin veya iyileştirme önerin"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "Ne yaptığınız, ne beklediğiniz ve ne olduğu"
+msgid "Issues or suggestions"
+msgstr "Sorunlar veya öneriler"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

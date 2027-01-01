@@ -824,8 +824,8 @@ msgid "Improve a translation"
 msgstr "تحسين ترجمة"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "لغة إضافية للإيصالات"
+msgid "Additional script recognition"
+msgstr "التعرّف على كتابة إضافية"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -834,8 +834,8 @@ msgstr "بلا"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "يقرأ هذا الجهاز أيضًا الإيصالات بهذه اللغة. حجم التنزيل {size} ميغابايت."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "يقرأ هذا الجهاز أيضًا الإيصالات بهذه الكتابة. حجم التنزيل {size} ميغابايت."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -888,8 +888,8 @@ msgid "Restart to apply"
 msgstr "أعِد التشغيل للتطبيق"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "موضع زر +"
+msgid "\"Add Item\" button position"
+msgstr "موضع زر \"إضافة صنف\""
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2159,8 +2159,8 @@ msgid "Your name"
 msgstr "اسمك"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "الأشخاص"
+msgid "Members"
+msgstr "الأعضاء"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2244,8 +2244,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "يمكن للمشرفين دعوة الأشخاص وإزالتهم وحذف مجموعة العائلة."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "دعوة عضو"
+msgid "Invite household member"
+msgstr "دعوة عضو إلى مجموعة العائلة"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2360,8 +2360,8 @@ msgid "Create recovery code"
 msgstr "إنشاء رمز استرداد"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "أجهزة أخرى"
+msgid "Devices"
+msgstr "الأجهزة"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -4074,8 +4074,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "الإبلاغ عن مشكلة أو اقتراح تحسين"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "ما الذي فعلته، وما الذي توقعته، وما الذي حدث"
+msgid "Issues or suggestions"
+msgstr "مشكلات أو اقتراحات"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

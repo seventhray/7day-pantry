@@ -821,8 +821,8 @@ msgid "Improve a translation"
 msgstr "Popraw tłumaczenie"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "Dodatkowy język paragonów"
+msgid "Additional script recognition"
+msgstr "Rozpoznawanie innego pisma"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -831,8 +831,8 @@ msgstr "Brak"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "To urządzenie odczytuje też paragony w tym języku. Do pobrania: {size} MB."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "To urządzenie odczytuje też paragony w tym piśmie. Do pobrania: {size} MB."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -885,8 +885,8 @@ msgid "Restart to apply"
 msgstr "Uruchom ponownie, aby zastosować"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "Położenie przycisku +"
+msgid "\"Add Item\" button position"
+msgstr "Położenie przycisku „Dodaj pozycję”"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2129,8 +2129,8 @@ msgid "Your name"
 msgstr "Twoje imię"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "Osoby"
+msgid "Members"
+msgstr "Członkowie"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2211,8 +2211,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "Administratorzy mogą zapraszać i usuwać osoby oraz usunąć gospodarstwo domowe."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "Zaproś osobę"
+msgid "Invite household member"
+msgstr "Zaproś członka gospodarstwa"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2327,8 +2327,8 @@ msgid "Create recovery code"
 msgstr "Utwórz kod odzyskiwania"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "Inne urządzenia"
+msgid "Devices"
+msgstr "Urządzenia"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3972,8 +3972,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "Zgłoś problem lub zaproponuj ulepszenie"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "Co nastąpiło, jakie były kroki przed tym i jaki był oczekiwany wynik"
+msgid "Issues or suggestions"
+msgstr "Problemy lub sugestie"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

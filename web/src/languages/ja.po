@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "翻訳を改善"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "レシートの追加言語"
+msgid "Additional script recognition"
+msgstr "追加の文字認識"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "なし"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "このデバイスでこの言語のレシートも読み取ります。ダウンロードのサイズは{size}MBです。"
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "このデバイスでこの文字のレシートも読み取ります。ダウンロードのサイズは{size}MBです。"
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "再起動して適用"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "「+」ボタンの位置"
+msgid "\"Add Item\" button position"
+msgstr "「品物を追加」ボタンの位置"
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2109,7 +2109,7 @@ msgid "Your name"
 msgstr "自分の名前"
 
 #: screens/Household.tsx
-msgid "People"
+msgid "Members"
 msgstr "メンバー"
 
 #: screens/Household.tsx
@@ -2189,8 +2189,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "管理者は、メンバーの招待と削除、家族グループの削除ができます。"
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "メンバーを招待"
+msgid "Invite household member"
+msgstr "家族グループのメンバーを招待"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2305,8 +2305,8 @@ msgid "Create recovery code"
 msgstr "復元コードを作成"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "ほかのデバイス"
+msgid "Devices"
+msgstr "デバイス"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3904,8 +3904,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "問題の報告や改善のご提案"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "何をしたか、どうなると思ったか、実際にどうなったか"
+msgid "Issues or suggestions"
+msgstr "問題の報告や提案"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"

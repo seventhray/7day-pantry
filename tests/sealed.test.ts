@@ -320,7 +320,7 @@ check(
 );
 check(
   "…and is off the list of people",
-  await until(ann, s => !/\bBob\b/.test(s.split("Invite a member")[0]!)),
+  await until(ann, s => !/\bBob\b/.test(s.split("Invite household member")[0]!)),
   await text(ann),
 );
 await tap(ann, "Done");
@@ -1112,7 +1112,7 @@ check("…and keeps nothing on the phone", (await heldBy(fay, /Rice|Beans/)).len
     const c = await codeOn(rae, 5);
     await sleep(300);
     await rae.evaluate(() =>
-      [...document.querySelectorAll("h3")].find(h => h.textContent === "Other devices")?.scrollIntoView(),
+      [...document.querySelectorAll("h3")].find(h => h.textContent === "Devices")?.scrollIntoView(),
     );
     await rae.screenshot({ path: SHOTS + "sealed-10-device.png" });
     check(

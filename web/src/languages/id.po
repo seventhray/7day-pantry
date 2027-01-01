@@ -819,8 +819,8 @@ msgid "Improve a translation"
 msgstr "Perbaiki terjemahan"
 
 #: screens/Access.tsx
-msgid "Additional receipt language"
-msgstr "Bahasa struk tambahan"
+msgid "Additional script recognition"
+msgstr "Pengenalan aksara tambahan"
 
 #: screens/Access.tsx
 msgctxt "language"
@@ -829,8 +829,8 @@ msgstr "Tidak ada"
 
 #: screens/Access.tsx
 #, python-brace-format
-msgid "This device also reads receipts in this language. The download is {size} MB."
-msgstr "Perangkat ini juga membaca struk dalam bahasa ini. Unduhannya {size} MB."
+msgid "This device also reads receipts in this script. The download is {size} MB."
+msgstr "Perangkat ini juga membaca struk dalam aksara ini. Unduhannya {size} MB."
 
 #: screens/Access.tsx
 #, python-brace-format
@@ -883,8 +883,8 @@ msgid "Restart to apply"
 msgstr "Mulai ulang untuk menerapkan"
 
 #: screens/Access.tsx
-msgid "+ button position"
-msgstr "Posisi tombol +"
+msgid "\"Add Item\" button position"
+msgstr "Posisi tombol \"Tambah barang\""
 
 #: screens/Access.tsx
 #: screens/Menu.tsx
@@ -2109,8 +2109,8 @@ msgid "Your name"
 msgstr "Nama Anda"
 
 #: screens/Household.tsx
-msgid "People"
-msgstr "Orang"
+msgid "Members"
+msgstr "Anggota"
 
 #: screens/Household.tsx
 msgid "New person"
@@ -2189,8 +2189,8 @@ msgid "Admins can invite and remove people, and delete the household."
 msgstr "Admin bisa mengundang dan mengeluarkan orang, serta menghapus rumah tangga."
 
 #: screens/Household.tsx
-msgid "Invite a member"
-msgstr "Undang anggota"
+msgid "Invite household member"
+msgstr "Undang anggota rumah tangga"
 
 #: screens/Household.tsx
 msgid "Scan with a camera to join. On iPhone, add the app to the home screen first."
@@ -2305,8 +2305,8 @@ msgid "Create recovery code"
 msgstr "Buat kode pemulihan"
 
 #: screens/Household.tsx
-msgid "Other devices"
-msgstr "Perangkat lain"
+msgid "Devices"
+msgstr "Perangkat"
 
 #: screens/Household.tsx
 msgid "Device"
@@ -3904,8 +3904,8 @@ msgid "Report a problem or suggest an improvement"
 msgstr "Laporkan masalah atau sarankan perbaikan"
 
 #: screens/Menu.tsx
-msgid "What you did, what you expected, and what happened"
-msgstr "Apa yang Anda lakukan, apa yang Anda harapkan, dan apa yang terjadi"
+msgid "Issues or suggestions"
+msgstr "Masalah atau saran"
 
 #: screens/Menu.tsx
 msgid "Email address (optional, for replies)"
